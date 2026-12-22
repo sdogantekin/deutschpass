@@ -11511,24 +11511,38 @@
     "state": "bw",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Baden-Württemberg gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Baden-Württemberg gewählt?",
+      "tr": "Baden-Württemberg'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Baden-Württemberg'in eyalet parlamentosu (Landtag von Baden-Württemberg) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Baden-Württemberg (Landtag von Baden-Württemberg) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-004",
@@ -11536,24 +11550,38 @@
     "state": "bw",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Baden-Württemberg bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Baden-Württemberg bei Kommunalwahlen wählen?",
+      "tr": "Baden-Württemberg'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Baden-Württemberg'de yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Baden-Württemberg, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-005",
@@ -11586,24 +11614,38 @@
     "state": "bw",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Baden-Württemberg über politische Themen informieren?"
+      "de": "Wo können Sie sich in Baden-Württemberg über politische Themen informieren?",
+      "tr": "Baden-Württemberg'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Baden-Württemberg'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Baden-Württemberg and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-007",
@@ -11611,24 +11653,38 @@
     "state": "bw",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Baden-Württemberg heißt …"
+      "de": "Die Landeshauptstadt von Baden-Württemberg heißt …",
+      "tr": "Baden-Württemberg'in başkenti …",
+      "en": "The state capital of Baden-Württemberg is …"
     },
     "answers": [
       {
-        "de": "Heidelberg."
+        "de": "Heidelberg.",
+        "tr": "Heidelberg'dir.",
+        "en": "Heidelberg."
       },
       {
-        "de": "Stuttgart."
+        "de": "Stuttgart.",
+        "tr": "Stuttgart'tır.",
+        "en": "Stuttgart."
       },
       {
-        "de": "Karlsruhe."
+        "de": "Karlsruhe.",
+        "tr": "Karlsruhe'dir.",
+        "en": "Karlsruhe."
       },
       {
-        "de": "Mannheim."
+        "de": "Mannheim.",
+        "tr": "Mannheim'dır.",
+        "en": "Mannheim."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Stuttgart'tadır. Karlsruhe eskiden Baden'in başkentiydi, ama bugünkü eyaletin başkenti değildir. Orada Federal Anayasa Mahkemesi (Bundesverfassungsgericht) bulunur.",
+      "en": "The state parliament and the state government are in Stuttgart. Karlsruhe used to be the capital of Baden, but it is not the capital of today's state. It is the seat of the Federal Constitutional Court (Bundesverfassungsgericht)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-008",
@@ -11662,24 +11718,38 @@
     "state": "bw",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Baden-Württemberg?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Baden-Württemberg?",
+      "tr": "Baden-Württemberg'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Baden-Württemberg called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Baden-Württemberg'de eyalet hükümetini Ministerpräsident yönetir. Onu Stuttgart'taki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Baden-Württemberg, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Stuttgart. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-010",
@@ -11687,24 +11757,38 @@
     "state": "bw",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Baden-Württemberg nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Baden-Württemberg nicht?",
+      "tr": "Baden-Württemberg'de hangi bakan yoktur?",
+      "en": "Which minister does Baden-Württemberg not have?"
     },
     "answers": [
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Baden-Württemberg'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Baden-Württemberg does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-001",
@@ -11763,24 +11847,38 @@
     "state": "by",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Bayern gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Bayern gewählt?",
+      "tr": "Bayern'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Bavaria?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bayern'in eyalet parlamentosu (Bayerischer Landtag) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Bavaria (Bayerischer Landtag) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-004",
@@ -11852,24 +11950,38 @@
     "state": "by",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Bayern über politische Themen informieren?"
+      "de": "Wo können Sie sich in Bayern über politische Themen informieren?",
+      "tr": "Bayern'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Bavaria?"
     },
     "answers": [
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bayerische Landeszentrale für politische Bildungsarbeit, Bayern'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Bayerische Landeszentrale für politische Bildungsarbeit is the agency for civic education in Bavaria and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-007",
@@ -11877,24 +11989,38 @@
     "state": "by",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Bayern heißt …"
+      "de": "Die Landeshauptstadt von Bayern heißt …",
+      "tr": "Bayern'in başkenti …",
+      "en": "The state capital of Bavaria is …"
     },
     "answers": [
       {
-        "de": "Ingolstadt."
+        "de": "Ingolstadt.",
+        "tr": "Ingolstadt'tır.",
+        "en": "Ingolstadt."
       },
       {
-        "de": "Regensburg."
+        "de": "Regensburg.",
+        "tr": "Regensburg'dur.",
+        "en": "Regensburg."
       },
       {
-        "de": "Nürnberg."
+        "de": "Nürnberg.",
+        "tr": "Nürnberg'dir.",
+        "en": "Nuremberg."
       },
       {
-        "de": "München."
+        "de": "München.",
+        "tr": "München'dir.",
+        "en": "Munich."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti München'dedir. München aynı zamanda Bayern'in en büyük şehridir. Nürnberg ikinci büyük şehirdir, ama eyalet başkenti değildir.",
+      "en": "The state parliament and the state government are in Munich. Munich is also the largest city in Bavaria. Nuremberg is the second largest, but it is not the state capital."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-008",
@@ -11928,24 +12054,38 @@
     "state": "by",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Bayern?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Bayern?",
+      "tr": "Bayern'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Bavaria called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bayern'de eyalet hükümetini Ministerpräsident yönetir. Onu München'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Bavaria, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Munich. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-010",
@@ -12061,24 +12201,38 @@
     "state": "be",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird das Landesparlament in Berlin gewählt?"
+      "de": "Für wie viele Jahre wird das Landesparlament in Berlin gewählt?",
+      "tr": "Berlin'de eyalet parlamentosu (Landesparlament) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landesparlament) elected in Berlin?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin'in eyalet parlamentosuna Abgeordnetenhaus denir ve bu parlamento beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Abgeordnete \"milletvekilleri\", Haus \"ev\" demektir.",
+      "en": "Berlin's state parliament is called the Abgeordnetenhaus, and it is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Abgeordnete means \"members of parliament\" and Haus means \"house\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-004",
@@ -12150,24 +12304,38 @@
     "state": "be",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Berlin über politische Themen informieren?"
+      "de": "Wo können Sie sich in Berlin über politische Themen informieren?",
+      "tr": "Berlin'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Berlin?"
     },
     "answers": [
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berliner Landeszentrale für politische Bildung, Berlin'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Berliner Landeszentrale für politische Bildung is the agency for civic education in Berlin and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-007",
@@ -12175,24 +12343,38 @@
     "state": "be",
     "number": 7,
     "text": {
-      "de": "Welches Bundesland ist ein Stadtstaat?"
+      "de": "Welches Bundesland ist ein Stadtstaat?",
+      "tr": "Hangi eyalet bir şehir eyaletidir (Stadtstaat)?",
+      "en": "Which state is a city state (Stadtstaat)?"
     },
     "answers": [
       {
-        "de": "Berlin"
+        "de": "Berlin",
+        "tr": "Berlin",
+        "en": "Berlin"
       },
       {
-        "de": "Saarland"
+        "de": "Saarland",
+        "tr": "Saarland",
+        "en": "Saarland"
       },
       {
-        "de": "Brandenburg"
+        "de": "Brandenburg",
+        "tr": "Brandenburg",
+        "en": "Brandenburg"
       },
       {
-        "de": "Hessen"
+        "de": "Hessen",
+        "tr": "Hessen",
+        "en": "Hesse"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da üç şehir eyaleti vardır: Berlin, Bremen ve Hamburg. Berlin hem bir şehir hem de bir eyalettir. Stadt \"şehir\", Staat \"devlet\" demektir.",
+      "en": "Germany has three city states: Berlin, Bremen, and Hamburg. Berlin is both a city and a state. Stadt means \"city\" and Staat means \"state\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-008",
@@ -12265,24 +12447,38 @@
     "state": "be",
     "number": 10,
     "text": {
-      "de": "Welche Senatorin/welchen Senator hat Berlin nicht?"
+      "de": "Welche Senatorin/welchen Senator hat Berlin nicht?",
+      "tr": "Berlin'de hangi senatör (eyalet bakanı) yoktur?",
+      "en": "Which senator (state minister) does Berlin not have?"
     },
     "answers": [
       {
-        "de": "Finanzsenatorin/Finanzsenator"
+        "de": "Finanzsenatorin/Finanzsenator",
+        "tr": "maliye senatörü",
+        "en": "senator for finance"
       },
       {
-        "de": "Innensenatorin/Innensenator"
+        "de": "Innensenatorin/Innensenator",
+        "tr": "içişleri senatörü",
+        "en": "senator for the interior"
       },
       {
-        "de": "Senatorin/Senator für Außenbeziehungen"
+        "de": "Senatorin/Senator für Außenbeziehungen",
+        "tr": "dış ilişkiler senatörü",
+        "en": "senator for external relations"
       },
       {
-        "de": "Justizsenatorin/Justizsenator"
+        "de": "Justizsenatorin/Justizsenator",
+        "tr": "adalet senatörü",
+        "en": "senator for justice"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin'de eyalet hükümetine Senat, bakanlarına Senator denir. Dış politika federal düzeyde belirlenir, bu yüzden dış ilişkiler (Außenbeziehungen) için bir senatör yoktur. Adalet, maliye ve içişleri için ise senatörler vardır.",
+      "en": "In Berlin, the state government is called the Senat and its ministers are called senators (Senatoren). Foreign policy is decided at federal level, so there is no senator for external relations (Außenbeziehungen). There are senators for justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-001",
@@ -12341,24 +12537,38 @@
     "state": "bb",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Brandenburg gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Brandenburg gewählt?",
+      "tr": "Brandenburg'da eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Brandenburg?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Brandenburg'un eyalet parlamentosu (Landtag Brandenburg) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Brandenburg (Landtag Brandenburg) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-004",
@@ -12366,24 +12576,38 @@
     "state": "bb",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Brandenburg bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Brandenburg bei Kommunalwahlen wählen?",
+      "tr": "Brandenburg'da yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Brandenburg?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Brandenburg'da yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Brandenburg, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-005",
@@ -12416,24 +12640,38 @@
     "state": "bb",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Brandenburg über politische Themen informieren?"
+      "de": "Wo können Sie sich in Brandenburg über politische Themen informieren?",
+      "tr": "Brandenburg'da siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Brandenburg?"
     },
     "answers": [
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Brandenburgische Landeszentrale für politische Bildung, Brandenburg'un siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Brandenburgische Landeszentrale für politische Bildung is the agency for civic education in Brandenburg and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-007",
@@ -12441,24 +12679,38 @@
     "state": "bb",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Brandenburg heißt …"
+      "de": "Die Landeshauptstadt von Brandenburg heißt …",
+      "tr": "Brandenburg'un başkenti …",
+      "en": "The state capital of Brandenburg is …"
     },
     "answers": [
       {
-        "de": "Potsdam."
+        "de": "Potsdam.",
+        "tr": "Potsdam'dır.",
+        "en": "Potsdam."
       },
       {
-        "de": "Cottbus."
+        "de": "Cottbus.",
+        "tr": "Cottbus'tur.",
+        "en": "Cottbus."
       },
       {
-        "de": "Brandenburg."
+        "de": "Brandenburg.",
+        "tr": "Brandenburg'dur.",
+        "en": "Brandenburg."
       },
       {
-        "de": "Frankfurt/Oder."
+        "de": "Frankfurt/Oder.",
+        "tr": "Frankfurt/Oder'dir.",
+        "en": "Frankfurt/Oder."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Potsdam'dadır. Brandenburg adında bir şehir de vardır, ama eyalet başkenti o değildir. Frankfurt/Oder ise Polonya sınırındadır, onu Hessen'deki Frankfurt ile karıştırma.",
+      "en": "The state parliament and the state government are in Potsdam. There is also a city called Brandenburg, but it is not the state capital. Frankfurt/Oder is on the Polish border and is not the same city as Frankfurt in Hesse."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-008",
@@ -12492,24 +12744,38 @@
     "state": "bb",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Brandenburg?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Brandenburg?",
+      "tr": "Brandenburg'da hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Brandenburg called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Brandenburg'da eyalet hükümetini Ministerpräsident yönetir. Onu Potsdam'daki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Brandenburg, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Potsdam. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-010",
@@ -12517,24 +12783,38 @@
     "state": "bb",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Brandenburg nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Brandenburg nicht?",
+      "tr": "Brandenburg'da hangi bakan yoktur?",
+      "en": "Which minister does Brandenburg not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Brandenburg'da ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Brandenburg does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-001",
@@ -12593,24 +12873,38 @@
     "state": "hb",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird das Landesparlament in Bremen gewählt?"
+      "de": "Für wie viele Jahre wird das Landesparlament in Bremen gewählt?",
+      "tr": "Bremen'de eyalet parlamentosu (Landesparlament) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landesparlament) elected in Bremen?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bremen'in eyalet parlamentosuna Bürgerschaft denir ve bu parlamento dört yıl için seçilir. Diğer 15 eyalette süre beş yıldır. Aklında kalsın: Bremen'deki süre, Federal Meclisin (Bundestag) süresiyle aynıdır.",
+      "en": "Bremen's state parliament is called the Bürgerschaft, and it is elected for four years. In the other 15 states, the term is five years. To remember it: the term in Bremen is the same as for the Bundestag."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-004",
@@ -12682,24 +12976,38 @@
     "state": "hb",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Bremen über politische Themen informieren?"
+      "de": "Wo können Sie sich in Bremen über politische Themen informieren?",
+      "tr": "Bremen'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Bremen?"
     },
     "answers": [
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Bremen'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Bremen and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-007",
@@ -12707,24 +13015,38 @@
     "state": "hb",
     "number": 7,
     "text": {
-      "de": "Was ist ein deutscher Stadtstaat?"
+      "de": "Was ist ein deutscher Stadtstaat?",
+      "tr": "Aşağıdakilerden hangisi bir Alman şehir eyaletidir (Stadtstaat)?",
+      "en": "Which of these is a German city state (Stadtstaat)?"
     },
     "answers": [
       {
-        "de": "Bremen"
+        "de": "Bremen",
+        "tr": "Bremen",
+        "en": "Bremen"
       },
       {
-        "de": "München"
+        "de": "München",
+        "tr": "München",
+        "en": "Munich"
       },
       {
-        "de": "Frankfurt"
+        "de": "Frankfurt",
+        "tr": "Frankfurt",
+        "en": "Frankfurt"
       },
       {
-        "de": "Erfurt"
+        "de": "Erfurt",
+        "tr": "Erfurt",
+        "en": "Erfurt"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da üç şehir eyaleti vardır: Berlin, Bremen ve Hamburg. Bremen eyaleti iki şehirden oluşur: Bremen ve Bremerhaven. Diğer cevaplar da şehirdir, ama eyalet değildir: örneğin München Bayern'de, Erfurt Thüringen'dedir.",
+      "en": "Germany has three city states: Berlin, Bremen, and Hamburg. The state of Bremen consists of two cities, Bremen and Bremerhaven. The other answers are cities too, but not states: for example, Munich is in Bavaria and Erfurt is in Thuringia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-008",
@@ -12758,24 +13080,38 @@
     "state": "hb",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Bremen?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Bremen?",
+      "tr": "Bremen şehir eyaletinin (Stadtstaat) hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government of the city state (Stadtstaat) of Bremen called?"
     },
     "answers": [
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       },
       {
-        "de": "Erste Bürgermeisterin/Erster Bürgermeister"
+        "de": "Erste Bürgermeisterin/Erster Bürgermeister",
+        "tr": "Erster Bürgermeister (birinci belediye başkanı)",
+        "en": "Erster Bürgermeister (first mayor)"
       },
       {
-        "de": "Präsidentin/Präsident des Senates"
+        "de": "Präsidentin/Präsident des Senates",
+        "tr": "Präsident des Senates (senato başkanı)",
+        "en": "Präsident des Senates (president of the senate)"
       },
       {
-        "de": "Regierende Bürgermeisterin/Regierender Bürgermeister"
+        "de": "Regierende Bürgermeisterin/Regierender Bürgermeister",
+        "tr": "Regierender Bürgermeister (yöneten belediye başkanı)",
+        "en": "Regierender Bürgermeister (governing mayor)"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bremen'de eyalet hükümetine Senat denir. Hükümet başkanının unvanı bu yüzden Präsident des Senates'tir, ayrıca Bürgermeister unvanını da taşır. Diğer iki şehir eyaletiyle karıştırma: Regierender Bürgermeister Berlin'de, Erster Bürgermeister Hamburg'dadır.",
+      "en": "In Bremen, the state government is called the Senat. That is why the title of its head is Präsident des Senates, and this person also has the title Bürgermeister. Do not mix this up with the other two city states: the Regierender Bürgermeister is in Berlin, and the Erster Bürgermeister is in Hamburg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-010",
@@ -12783,24 +13119,38 @@
     "state": "hb",
     "number": 10,
     "text": {
-      "de": "Welche Senatorin/welchen Senator hat Bremen nicht?"
+      "de": "Welche Senatorin/welchen Senator hat Bremen nicht?",
+      "tr": "Bremen'de hangi senatör (eyalet bakanı) yoktur?",
+      "en": "Which senator (state minister) does Bremen not have?"
     },
     "answers": [
       {
-        "de": "Senatorin/Senator für Außenbeziehungen"
+        "de": "Senatorin/Senator für Außenbeziehungen",
+        "tr": "dış ilişkiler senatörü",
+        "en": "senator for external relations"
       },
       {
-        "de": "Finanzsenatorin/Finanzsenator"
+        "de": "Finanzsenatorin/Finanzsenator",
+        "tr": "maliye senatörü",
+        "en": "senator for finance"
       },
       {
-        "de": "Justizsenatorin/Justizsenator"
+        "de": "Justizsenatorin/Justizsenator",
+        "tr": "adalet senatörü",
+        "en": "senator for justice"
       },
       {
-        "de": "Innensenatorin/Innensenator"
+        "de": "Innensenatorin/Innensenator",
+        "tr": "içişleri senatörü",
+        "en": "senator for the interior"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bremen'de eyalet hükümetine Senat, bakanlarına Senator denir. Dış politika federal düzeyde belirlenir, bu yüzden dış ilişkiler (Außenbeziehungen) için bir senatör yoktur. Adalet, maliye ve içişleri için ise senatörler vardır.",
+      "en": "In Bremen, the state government is called the Senat and its ministers are called senators (Senatoren). Foreign policy is decided at federal level, so there is no senator for external relations (Außenbeziehungen). There are senators for justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-001",
@@ -12859,24 +13209,38 @@
     "state": "hh",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird das Landesparlament in Hamburg gewählt?"
+      "de": "Für wie viele Jahre wird das Landesparlament in Hamburg gewählt?",
+      "tr": "Hamburg'da eyalet parlamentosu (Landesparlament) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landesparlament) elected in Hamburg?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hamburg'un eyalet parlamentosuna Bürgerschaft denir ve bu parlamento beş yıl için seçilir. Bunu Bremen ile karıştırma: oradaki parlamentonun adı da Bürgerschaft'tır, ama süre dört yıldır.",
+      "en": "Hamburg's state parliament is called the Bürgerschaft, and it is elected for five years. Do not mix this up with Bremen: its parliament is also called the Bürgerschaft, but the term there is four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-004",
@@ -12884,24 +13248,38 @@
     "state": "hh",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Hamburg bei Kommunalwahlen (Wahl der Bezirksversammlungen) wählen?"
+      "de": "Ab welchem Alter darf man in Hamburg bei Kommunalwahlen (Wahl der Bezirksversammlungen) wählen?",
+      "tr": "Hamburg'da yerel seçimlerde (ilçe meclisleri, yani Bezirksversammlung seçimi) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections in Hamburg (election of the district assemblies, Bezirksversammlungen)?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hamburg'da ilçe meclisi seçimlerinde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Hamburg, the voting age for the district assemblies is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-005",
@@ -12934,24 +13312,38 @@
     "state": "hh",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Hamburg über politische Themen informieren?"
+      "de": "Wo können Sie sich in Hamburg über politische Themen informieren?",
+      "tr": "Hamburg'da siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Hamburg?"
     },
     "answers": [
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Hamburg'un siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Hamburg and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-007",
@@ -12959,24 +13351,38 @@
     "state": "hh",
     "number": 7,
     "text": {
-      "de": "Welches Bundesland ist ein Stadtstaat?"
+      "de": "Welches Bundesland ist ein Stadtstaat?",
+      "tr": "Hangi eyalet bir şehir eyaletidir (Stadtstaat)?",
+      "en": "Which state is a city state (Stadtstaat)?"
     },
     "answers": [
       {
-        "de": "Hamburg"
+        "de": "Hamburg",
+        "tr": "Hamburg",
+        "en": "Hamburg"
       },
       {
-        "de": "Sachsen"
+        "de": "Sachsen",
+        "tr": "Sachsen",
+        "en": "Saxony"
       },
       {
-        "de": "Bayern"
+        "de": "Bayern",
+        "tr": "Bayern",
+        "en": "Bavaria"
       },
       {
-        "de": "Thüringen"
+        "de": "Thüringen",
+        "tr": "Thüringen",
+        "en": "Thuringia"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da üç şehir eyaleti vardır: Berlin, Bremen ve Hamburg. Hamburg hem bir şehir hem de bir eyalettir. Stadt \"şehir\", Staat \"devlet\" demektir.",
+      "en": "Germany has three city states: Berlin, Bremen, and Hamburg. Hamburg is both a city and a state. Stadt means \"city\" and Staat means \"state\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-008",
@@ -13010,24 +13416,38 @@
     "state": "hh",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Hamburg?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Hamburg?",
+      "tr": "Hamburg şehir eyaletinin (Stadtstaat) hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government of the city state (Stadtstaat) of Hamburg called?"
     },
     "answers": [
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       },
       {
-        "de": "Erste Bürgermeisterin/Erster Bürgermeister"
+        "de": "Erste Bürgermeisterin/Erster Bürgermeister",
+        "tr": "Erster Bürgermeister (birinci belediye başkanı)",
+        "en": "Erster Bürgermeister (first mayor)"
       },
       {
-        "de": "Regierende Senatorin/Regierender Senator"
+        "de": "Regierende Senatorin/Regierender Senator",
+        "tr": "Regierender Senator (yöneten senatör)",
+        "en": "Regierender Senator (governing senator)"
       },
       {
-        "de": "Oberbürgermeisterin/Oberbürgermeister"
+        "de": "Oberbürgermeisterin/Oberbürgermeister",
+        "tr": "Oberbürgermeister (büyükşehir belediye başkanı)",
+        "en": "Oberbürgermeister (lord mayor)"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hamburg hem bir şehir hem de bir eyalettir. Bu yüzden belediye başkanı aynı zamanda eyalet hükümetini yönetir. Erster \"birinci\" demektir, yardımcısının unvanı ise Zweiter Bürgermeister'dir (ikinci belediye başkanı).",
+      "en": "Hamburg is both a city and a state. That is why its mayor also leads the state government. Erster means \"first\": the deputy is called the Zweiter Bürgermeister (second mayor)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-010",
@@ -13035,24 +13455,38 @@
     "state": "hh",
     "number": 10,
     "text": {
-      "de": "Welche Senatorin/welchen Senator hat Hamburg nicht?"
+      "de": "Welche Senatorin/welchen Senator hat Hamburg nicht?",
+      "tr": "Hamburg'da hangi senatör (eyalet bakanı) yoktur?",
+      "en": "Which senator (state minister) does Hamburg not have?"
     },
     "answers": [
       {
-        "de": "Justizsenatorin/Justizsenator"
+        "de": "Justizsenatorin/Justizsenator",
+        "tr": "adalet senatörü",
+        "en": "senator for justice"
       },
       {
-        "de": "Senatorin/Senator für Außenbeziehungen"
+        "de": "Senatorin/Senator für Außenbeziehungen",
+        "tr": "dış ilişkiler senatörü",
+        "en": "senator for external relations"
       },
       {
-        "de": "Finanzsenatorin/Finanzsenator"
+        "de": "Finanzsenatorin/Finanzsenator",
+        "tr": "maliye senatörü",
+        "en": "senator for finance"
       },
       {
-        "de": "Innensenatorin/Innensenator"
+        "de": "Innensenatorin/Innensenator",
+        "tr": "içişleri senatörü",
+        "en": "senator for the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hamburg'da eyalet hükümetine Senat, bakanlarına Senator denir. Dış politika federal düzeyde belirlenir, bu yüzden dış ilişkiler (Außenbeziehungen) için bir senatör yoktur. Adalet, maliye ve içişleri için ise senatörler vardır.",
+      "en": "In Hamburg, the state government is called the Senat and its ministers are called senators (Senatoren). Foreign policy is decided at federal level, so there is no senator for external relations (Außenbeziehungen). There are senators for justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-001",
@@ -13111,24 +13545,38 @@
     "state": "he",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Hessen gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Hessen gewählt?",
+      "tr": "Hessen'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Hesse?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hessen'in eyalet parlamentosu (Hessischer Landtag) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Hesse (Hessischer Landtag) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-004",
@@ -13136,24 +13584,38 @@
     "state": "he",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Hessen bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Hessen bei Kommunalwahlen wählen?",
+      "tr": "Hessen'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Hesse?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hessen'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "In Hesse, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-005",
@@ -13186,24 +13648,38 @@
     "state": "he",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Hessen über politische Themen informieren?"
+      "de": "Wo können Sie sich in Hessen über politische Themen informieren?",
+      "tr": "Hessen'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Hesse?"
     },
     "answers": [
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hessische Landeszentrale für politische Bildung, Hessen'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Hessische Landeszentrale für politische Bildung is the agency for civic education in Hesse and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-007",
@@ -13211,24 +13687,38 @@
     "state": "he",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Hessen heißt …"
+      "de": "Die Landeshauptstadt von Hessen heißt …",
+      "tr": "Hessen'in başkenti …",
+      "en": "The state capital of Hesse is …"
     },
     "answers": [
       {
-        "de": "Kassel."
+        "de": "Kassel.",
+        "tr": "Kassel'dir.",
+        "en": "Kassel."
       },
       {
-        "de": "Darmstadt."
+        "de": "Darmstadt.",
+        "tr": "Darmstadt'tır.",
+        "en": "Darmstadt."
       },
       {
-        "de": "Frankfurt."
+        "de": "Frankfurt.",
+        "tr": "Frankfurt'tur.",
+        "en": "Frankfurt."
       },
       {
-        "de": "Wiesbaden."
+        "de": "Wiesbaden.",
+        "tr": "Wiesbaden'dir.",
+        "en": "Wiesbaden."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Wiesbaden'dedir. Frankfurt eyaletin en büyük şehridir, ama eyalet başkenti değildir.",
+      "en": "The state parliament and the state government are in Wiesbaden. Frankfurt is the largest city in the state, but it is not the state capital."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-008",
@@ -13262,24 +13752,38 @@
     "state": "he",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Hessen?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Hessen?",
+      "tr": "Hessen'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Hesse called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hessen'de eyalet hükümetini Ministerpräsident yönetir. Onu Wiesbaden'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Hesse, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Wiesbaden. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-010",
@@ -13287,24 +13791,38 @@
     "state": "he",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Hessen nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Hessen nicht?",
+      "tr": "Hessen'de hangi bakan yoktur?",
+      "en": "Which minister does Hesse not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Hessen'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Hesse does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-001",
@@ -13363,24 +13881,38 @@
     "state": "mv",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Mecklenburg-Vorpommern gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Mecklenburg-Vorpommern gewählt?",
+      "tr": "Mecklenburg-Vorpommern'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mecklenburg-Vorpommern'in eyalet parlamentosu (Landtag Mecklenburg-Vorpommern) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Mecklenburg-Vorpommern (Landtag Mecklenburg-Vorpommern) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-004",
@@ -13388,24 +13920,38 @@
     "state": "mv",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Mecklenburg-Vorpommern bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Mecklenburg-Vorpommern bei Kommunalwahlen wählen?",
+      "tr": "Mecklenburg-Vorpommern'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mecklenburg-Vorpommern'de yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Mecklenburg-Vorpommern, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-005",
@@ -13438,24 +13984,38 @@
     "state": "mv",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Mecklenburg-Vorpommern über politische Themen informieren?"
+      "de": "Wo können Sie sich in Mecklenburg-Vorpommern über politische Themen informieren?",
+      "tr": "Mecklenburg-Vorpommern'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Mecklenburg-Vorpommern'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Mecklenburg-Vorpommern and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-007",
@@ -13463,24 +14023,38 @@
     "state": "mv",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Mecklenburg-Vorpommern heißt …"
+      "de": "Die Landeshauptstadt von Mecklenburg-Vorpommern heißt …",
+      "tr": "Mecklenburg-Vorpommern'in başkenti …",
+      "en": "The state capital of Mecklenburg-Vorpommern is …"
     },
     "answers": [
       {
-        "de": "Greifswald."
+        "de": "Greifswald.",
+        "tr": "Greifswald'dır.",
+        "en": "Greifswald."
       },
       {
-        "de": "Schwerin."
+        "de": "Schwerin.",
+        "tr": "Schwerin'dir.",
+        "en": "Schwerin."
       },
       {
-        "de": "Rostock."
+        "de": "Rostock.",
+        "tr": "Rostock'tur.",
+        "en": "Rostock."
       },
       {
-        "de": "Wismar."
+        "de": "Wismar.",
+        "tr": "Wismar'dır.",
+        "en": "Wismar."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Schwerin'dedir. Rostock daha büyük bir şehirdir, ama eyalet başkenti değildir.",
+      "en": "The state parliament and the state government are in Schwerin. Rostock is a larger city, but it is not the state capital."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-008",
@@ -13514,24 +14088,38 @@
     "state": "mv",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Mecklenburg-Vorpommern?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Mecklenburg-Vorpommern?",
+      "tr": "Mecklenburg-Vorpommern'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Mecklenburg-Vorpommern called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mecklenburg-Vorpommern'de eyalet hükümetini Ministerpräsident yönetir. Onu Schwerin'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Mecklenburg-Vorpommern, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Schwerin. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-010",
@@ -13539,24 +14127,38 @@
     "state": "mv",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Mecklenburg-Vorpommern nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Mecklenburg-Vorpommern nicht?",
+      "tr": "Mecklenburg-Vorpommern'de hangi bakan yoktur?",
+      "en": "Which minister does Mecklenburg-Vorpommern not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Mecklenburg-Vorpommern'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Mecklenburg-Vorpommern does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-001",
@@ -13615,24 +14217,38 @@
     "state": "ni",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Niedersachsen gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Niedersachsen gewählt?",
+      "tr": "Niedersachsen'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Lower Saxony?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Niedersachsen'in eyalet parlamentosu (Niedersächsischer Landtag) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Lower Saxony (Niedersächsischer Landtag) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-004",
@@ -13640,24 +14256,38 @@
     "state": "ni",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Niedersachsen bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Niedersachsen bei Kommunalwahlen wählen?",
+      "tr": "Niedersachsen'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Lower Saxony?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Niedersachsen'de yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Lower Saxony, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-005",
@@ -13690,24 +14320,38 @@
     "state": "ni",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Niedersachsen über politische Themen informieren?"
+      "de": "Wo können Sie sich in Niedersachsen über politische Themen informieren?",
+      "tr": "Niedersachsen'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Lower Saxony?"
     },
     "answers": [
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Niedersächsische Landeszentrale für politische Bildung, Niedersachsen'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Niedersächsische Landeszentrale für politische Bildung is the agency for civic education in Lower Saxony and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-007",
@@ -13715,24 +14359,38 @@
     "state": "ni",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Niedersachsen heißt …"
+      "de": "Die Landeshauptstadt von Niedersachsen heißt …",
+      "tr": "Niedersachsen'in başkenti …",
+      "en": "The state capital of Lower Saxony is …"
     },
     "answers": [
       {
-        "de": "Hannover."
+        "de": "Hannover.",
+        "tr": "Hannover'dir.",
+        "en": "Hannover."
       },
       {
-        "de": "Braunschweig."
+        "de": "Braunschweig.",
+        "tr": "Braunschweig'dır.",
+        "en": "Braunschweig."
       },
       {
-        "de": "Wolfsburg."
+        "de": "Wolfsburg.",
+        "tr": "Wolfsburg'dur.",
+        "en": "Wolfsburg."
       },
       {
-        "de": "Osnabrück."
+        "de": "Osnabrück.",
+        "tr": "Osnabrück'tür.",
+        "en": "Osnabrück."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Hannover'dedir. Hannover aynı zamanda Niedersachsen'in en büyük şehridir. Wolfsburg ise Volkswagen'in merkezi olarak bilinir.",
+      "en": "The state parliament and the state government are in Hannover. Hannover is also the largest city in Lower Saxony. Wolfsburg is known as the home of Volkswagen."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-008",
@@ -13766,24 +14424,38 @@
     "state": "ni",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Niedersachsen?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Niedersachsen?",
+      "tr": "Niedersachsen'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Lower Saxony called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Niedersachsen'de eyalet hükümetini Ministerpräsident yönetir. Onu Hannover'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Lower Saxony, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Hannover. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-010",
@@ -13791,24 +14463,38 @@
     "state": "ni",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Niedersachsen nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Niedersachsen nicht?",
+      "tr": "Niedersachsen'de hangi bakan yoktur?",
+      "en": "Which minister does Lower Saxony not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Niedersachsen'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Lower Saxony does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-001",
@@ -13881,24 +14567,38 @@
     "state": "nw",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Nordrhein-Westfalen gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Nordrhein-Westfalen gewählt?",
+      "tr": "Nordrhein-Westfalen'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in North Rhine-Westphalia?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nordrhein-Westfalen'in eyalet parlamentosu (Landtag Nordrhein-Westfalen) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of North Rhine-Westphalia (Landtag Nordrhein-Westfalen) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-004",
@@ -13906,24 +14606,38 @@
     "state": "nw",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Nordrhein-Westfalen bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Nordrhein-Westfalen bei Kommunalwahlen wählen?",
+      "tr": "Nordrhein-Westfalen'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in North Rhine-Westphalia?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nordrhein-Westfalen'de yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In North Rhine-Westphalia, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-005",
@@ -14078,24 +14792,38 @@
     "state": "nw",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Nordrhein-Westfalen?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Nordrhein-Westfalen?",
+      "tr": "Nordrhein-Westfalen'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in North Rhine-Westphalia called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nordrhein-Westfalen'de eyalet hükümetini Ministerpräsident yönetir. Onu Düsseldorf'taki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In North Rhine-Westphalia, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Düsseldorf. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-010",
@@ -14103,24 +14831,38 @@
     "state": "nw",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Nordrhein-Westfalen nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Nordrhein-Westfalen nicht?",
+      "tr": "Nordrhein-Westfalen'de hangi bakan yoktur?",
+      "en": "Which minister does North Rhine-Westphalia not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Nordrhein-Westfalen'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. North Rhine-Westphalia does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-001",
@@ -14179,24 +14921,38 @@
     "state": "rp",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Rheinland-Pfalz gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Rheinland-Pfalz gewählt?",
+      "tr": "Rheinland-Pfalz'ta eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Rhineland-Palatinate?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rheinland-Pfalz'ın eyalet parlamentosu (Landtag Rheinland-Pfalz) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Rhineland-Palatinate (Landtag Rheinland-Pfalz) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-004",
@@ -14204,24 +14960,38 @@
     "state": "rp",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Rheinland-Pfalz bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Rheinland-Pfalz bei Kommunalwahlen wählen?",
+      "tr": "Rheinland-Pfalz'ta yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Rhineland-Palatinate?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rheinland-Pfalz'ta yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "In Rhineland-Palatinate, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-005",
@@ -14254,24 +15024,38 @@
     "state": "rp",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Rheinland-Pfalz über politische Themen informieren?"
+      "de": "Wo können Sie sich in Rheinland-Pfalz über politische Themen informieren?",
+      "tr": "Rheinland-Pfalz'ta siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Rhineland-Palatinate?"
     },
     "answers": [
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Rheinland-Pfalz'ın siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Rhineland-Palatinate and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-007",
@@ -14279,24 +15063,38 @@
     "state": "rp",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Rheinland-Pfalz heißt …"
+      "de": "Die Landeshauptstadt von Rheinland-Pfalz heißt …",
+      "tr": "Rheinland-Pfalz'ın başkenti …",
+      "en": "The state capital of Rhineland-Palatinate is …"
     },
     "answers": [
       {
-        "de": "Mainz."
+        "de": "Mainz.",
+        "tr": "Mainz'tır.",
+        "en": "Mainz."
       },
       {
-        "de": "Kaiserslautern."
+        "de": "Kaiserslautern.",
+        "tr": "Kaiserslautern'dir.",
+        "en": "Kaiserslautern."
       },
       {
-        "de": "Ludwigshafen."
+        "de": "Ludwigshafen.",
+        "tr": "Ludwigshafen'dir.",
+        "en": "Ludwigshafen."
       },
       {
-        "de": "Koblenz."
+        "de": "Koblenz.",
+        "tr": "Koblenz'tir.",
+        "en": "Koblenz."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Mainz'tadır. Mainz aynı zamanda Rheinland-Pfalz'ın en büyük şehridir. Koblenz ise eyaletin ilk yıllarında hükümetin geçici merkeziydi.",
+      "en": "The state parliament and the state government are in Mainz. Mainz is also the largest city in Rhineland-Palatinate. Koblenz was the temporary seat of government in the first years of the state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-008",
@@ -14330,24 +15128,38 @@
     "state": "rp",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Rheinland-Pfalz?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Rheinland-Pfalz?",
+      "tr": "Rheinland-Pfalz'ta hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Rhineland-Palatinate called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rheinland-Pfalz'ta eyalet hükümetini Ministerpräsident yönetir. Onu Mainz'taki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Rhineland-Palatinate, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Mainz. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-010",
@@ -14355,24 +15167,38 @@
     "state": "rp",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Rheinland-Pfalz nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Rheinland-Pfalz nicht?",
+      "tr": "Rheinland-Pfalz'ta hangi bakan yoktur?",
+      "en": "Which minister does Rhineland-Palatinate not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Rheinland-Pfalz'ta ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Rhineland-Palatinate does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-001",
@@ -14431,24 +15257,38 @@
     "state": "sl",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag des Saarlandes gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag des Saarlandes gewählt?",
+      "tr": "Saarland'ın eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) of Saarland elected?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Saarland'ın eyalet parlamentosu (Landtag des Saarlandes) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Saarland (Landtag des Saarlandes) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-004",
@@ -14456,24 +15296,38 @@
     "state": "sl",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man im Saarland bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man im Saarland bei Kommunalwahlen wählen?",
+      "tr": "Saarland'da yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Saarland?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Saarland'da yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "In Saarland, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-005",
@@ -14506,24 +15360,38 @@
     "state": "sl",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich im Saarland über politische Themen informieren?"
+      "de": "Wo können Sie sich im Saarland über politische Themen informieren?",
+      "tr": "Saarland'da siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Saarland?"
     },
     "answers": [
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Saarland'ın siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Saarland and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-007",
@@ -14531,24 +15399,38 @@
     "state": "sl",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt des Saarlandes heißt …"
+      "de": "Die Landeshauptstadt des Saarlandes heißt …",
+      "tr": "Saarland'ın başkenti …",
+      "en": "The state capital of Saarland is …"
     },
     "answers": [
       {
-        "de": "Neunkirchen."
+        "de": "Neunkirchen.",
+        "tr": "Neunkirchen'dir.",
+        "en": "Neunkirchen."
       },
       {
-        "de": "Homburg."
+        "de": "Homburg.",
+        "tr": "Homburg'dur.",
+        "en": "Homburg."
       },
       {
-        "de": "Saarbrücken."
+        "de": "Saarbrücken.",
+        "tr": "Saarbrücken'dir.",
+        "en": "Saarbrücken."
       },
       {
-        "de": "Völklingen."
+        "de": "Völklingen.",
+        "tr": "Völklingen'dir.",
+        "en": "Völklingen."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Saarbrücken'dedir. Aklında kalsın: Saarland ve Saarbrücken aynı heceyle başlar, ikisinin adında da Saar nehri vardır.",
+      "en": "The state parliament and the state government are in Saarbrücken. To remember it: Saarland and Saarbrücken start with the same syllable. Both names contain the name of the river Saar."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-008",
@@ -14582,24 +15464,38 @@
     "state": "sl",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Saarlandes?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Saarlandes?",
+      "tr": "Saarland'ın hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government of Saarland called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Saarland'da eyalet hükümetini Ministerpräsident yönetir. Onu Saarbrücken'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Saarland, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Saarbrücken. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-010",
@@ -14607,24 +15503,38 @@
     "state": "sl",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat das Saarland nicht?"
+      "de": "Welche Ministerin/welchen Minister hat das Saarland nicht?",
+      "tr": "Saarland'da hangi bakan yoktur?",
+      "en": "Which minister does Saarland not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Saarland'da ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Saarland does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-001",
@@ -14683,24 +15593,38 @@
     "state": "sn",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Sachsen gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Sachsen gewählt?",
+      "tr": "Sachsen'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Saxony?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen'in eyalet parlamentosu (Sächsischer Landtag) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Saxony (Sächsischer Landtag) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-004",
@@ -14708,24 +15632,38 @@
     "state": "sn",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Sachsen bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Sachsen bei Kommunalwahlen wählen?",
+      "tr": "Sachsen'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Saxony?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "In Saxony, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-005",
@@ -14758,24 +15696,38 @@
     "state": "sn",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Sachsen über politische Themen informieren?"
+      "de": "Wo können Sie sich in Sachsen über politische Themen informieren?",
+      "tr": "Sachsen'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Saxony?"
     },
     "answers": [
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sächsische Landeszentrale für politische Bildung, Sachsen'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Sächsische Landeszentrale für politische Bildung is the agency for civic education in Saxony and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-007",
@@ -14783,24 +15735,38 @@
     "state": "sn",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Sachsen heißt …"
+      "de": "Die Landeshauptstadt von Sachsen heißt …",
+      "tr": "Sachsen'in başkenti …",
+      "en": "The state capital of Saxony is …"
     },
     "answers": [
       {
-        "de": "Leipzig."
+        "de": "Leipzig.",
+        "tr": "Leipzig'dir.",
+        "en": "Leipzig."
       },
       {
-        "de": "Dresden."
+        "de": "Dresden.",
+        "tr": "Dresden'dir.",
+        "en": "Dresden."
       },
       {
-        "de": "Chemnitz."
+        "de": "Chemnitz.",
+        "tr": "Chemnitz'tir.",
+        "en": "Chemnitz."
       },
       {
-        "de": "Zwickau."
+        "de": "Zwickau.",
+        "tr": "Zwickau'dur.",
+        "en": "Zwickau."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Dresden'dedir. Leipzig daha büyük bir şehirdir, ama eyalet başkenti değildir.",
+      "en": "The state parliament and the state government are in Dresden. Leipzig is a larger city, but it is not the state capital."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-008",
@@ -14834,24 +15800,38 @@
     "state": "sn",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen?",
+      "tr": "Sachsen'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Saxony called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen'de eyalet hükümetini Ministerpräsident yönetir. Onu Dresden'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Saxony, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Dresden. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-010",
@@ -14859,24 +15839,38 @@
     "state": "sn",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Sachsen nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Sachsen nicht?",
+      "tr": "Sachsen'de hangi bakan yoktur?",
+      "en": "Which minister does Saxony not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Sachsen'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Saxony does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-001",
@@ -14935,24 +15929,38 @@
     "state": "st",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Sachsen-Anhalt gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Sachsen-Anhalt gewählt?",
+      "tr": "Sachsen-Anhalt'ta eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Saxony-Anhalt?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen-Anhalt'ın eyalet parlamentosu (Landtag von Sachsen-Anhalt) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Saxony-Anhalt (Landtag von Sachsen-Anhalt) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-004",
@@ -14960,24 +15968,38 @@
     "state": "st",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Sachsen-Anhalt bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Sachsen-Anhalt bei Kommunalwahlen wählen?",
+      "tr": "Sachsen-Anhalt'ta yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Saxony-Anhalt?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen-Anhalt'ta yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Saxony-Anhalt, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-005",
@@ -15010,24 +16032,38 @@
     "state": "st",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Sachsen-Anhalt über politische Themen informieren?"
+      "de": "Wo können Sie sich in Sachsen-Anhalt über politische Themen informieren?",
+      "tr": "Sachsen-Anhalt'ta siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Saxony-Anhalt?"
     },
     "answers": [
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, Sachsen-Anhalt'ın siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the agency for civic education in Saxony-Anhalt and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-007",
@@ -15035,24 +16071,38 @@
     "state": "st",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Sachsen-Anhalt heißt …"
+      "de": "Die Landeshauptstadt von Sachsen-Anhalt heißt …",
+      "tr": "Sachsen-Anhalt'ın başkenti …",
+      "en": "The state capital of Saxony-Anhalt is …"
     },
     "answers": [
       {
-        "de": "Halle."
+        "de": "Halle.",
+        "tr": "Halle'dir.",
+        "en": "Halle."
       },
       {
-        "de": "Dessau."
+        "de": "Dessau.",
+        "tr": "Dessau'dur.",
+        "en": "Dessau."
       },
       {
-        "de": "Magdeburg."
+        "de": "Magdeburg.",
+        "tr": "Magdeburg'dur.",
+        "en": "Magdeburg."
       },
       {
-        "de": "Wittenberg."
+        "de": "Wittenberg.",
+        "tr": "Wittenberg'dir.",
+        "en": "Wittenberg."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Magdeburg'dadır. Halle de büyük bir şehirdir, ama eyalet başkenti değildir. Wittenberg ise Martin Luther ile bilinir.",
+      "en": "The state parliament and the state government are in Magdeburg. Halle is a large city too, but it is not the state capital. Wittenberg is known for Martin Luther."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-008",
@@ -15086,24 +16136,38 @@
     "state": "st",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen-Anhalt?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen-Anhalt?",
+      "tr": "Sachsen-Anhalt'ta hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Saxony-Anhalt called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen-Anhalt'ta eyalet hükümetini Ministerpräsident yönetir. Onu Magdeburg'daki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Saxony-Anhalt, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Magdeburg. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-010",
@@ -15111,24 +16175,38 @@
     "state": "st",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Sachsen-Anhalt nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Sachsen-Anhalt nicht?",
+      "tr": "Sachsen-Anhalt'ta hangi bakan yoktur?",
+      "en": "Which minister does Saxony-Anhalt not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Sachsen-Anhalt'ta ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Saxony-Anhalt does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-001",
@@ -15187,24 +16265,38 @@
     "state": "sh",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Schleswig-Holstein gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Schleswig-Holstein gewählt?",
+      "tr": "Schleswig-Holstein'da eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Schleswig-Holstein'ın eyalet parlamentosu (Schleswig-Holsteinischer Landtag) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Schleswig-Holstein (Schleswig-Holsteinischer Landtag) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-004",
@@ -15212,24 +16304,38 @@
     "state": "sh",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Schleswig-Holstein bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Schleswig-Holstein bei Kommunalwahlen wählen?",
+      "tr": "Schleswig-Holstein'da yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Schleswig-Holstein'da yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Schleswig-Holstein, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-005",
@@ -15262,24 +16368,38 @@
     "state": "sh",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Schleswig-Holstein über politische Themen informieren?"
+      "de": "Wo können Sie sich in Schleswig-Holstein über politische Themen informieren?",
+      "tr": "Schleswig-Holstein'da siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "beim / bei der Landesbeauftragten für politische Bildung"
+        "de": "beim / bei der Landesbeauftragten für politische Bildung",
+        "tr": "eyalet siyasi eğitim sorumlusundan",
+        "en": "from the state commissioner for civic education"
       },
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landesbeauftragter für politische Bildung, Schleswig-Holstein'da siyasi eğitimden sorumludur ve siyaset hakkında bilgi sunar. Diğer eyaletlerde bu görevi bir Landeszentrale yapar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "In Schleswig-Holstein, the Landesbeauftragter für politische Bildung is responsible for civic education and offers information about politics. In the other states, a Landeszentrale does this work. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-007",
@@ -15287,24 +16407,38 @@
     "state": "sh",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Schleswig-Holstein heißt …"
+      "de": "Die Landeshauptstadt von Schleswig-Holstein heißt …",
+      "tr": "Schleswig-Holstein'ın başkenti …",
+      "en": "The state capital of Schleswig-Holstein is …"
     },
     "answers": [
       {
-        "de": "Husum."
+        "de": "Husum.",
+        "tr": "Husum'dur.",
+        "en": "Husum."
       },
       {
-        "de": "Flensburg."
+        "de": "Flensburg.",
+        "tr": "Flensburg'dur.",
+        "en": "Flensburg."
       },
       {
-        "de": "Lübeck."
+        "de": "Lübeck.",
+        "tr": "Lübeck'tir.",
+        "en": "Lübeck."
       },
       {
-        "de": "Kiel."
+        "de": "Kiel.",
+        "tr": "Kiel'dir.",
+        "en": "Kiel."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Kiel'dedir. Kiel aynı zamanda Schleswig-Holstein'ın en büyük şehridir. Lübeck ikinci büyük şehirdir, ama eyalet başkenti değildir.",
+      "en": "The state parliament and the state government are in Kiel. Kiel is also the largest city in Schleswig-Holstein. Lübeck is the second largest, but it is not the state capital."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-008",
@@ -15338,24 +16472,38 @@
     "state": "sh",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Schleswig-Holstein?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Schleswig-Holstein?",
+      "tr": "Schleswig-Holstein'da hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Schleswig-Holstein called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Schleswig-Holstein'da eyalet hükümetini Ministerpräsident yönetir. Onu Kiel'deki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Schleswig-Holstein, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Kiel. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-010",
@@ -15363,24 +16511,38 @@
     "state": "sh",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Schleswig-Holstein nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Schleswig-Holstein nicht?",
+      "tr": "Schleswig-Holstein'da hangi bakan yoktur?",
+      "en": "Which minister does Schleswig-Holstein not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Schleswig-Holstein'da ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Schleswig-Holstein does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-001",
@@ -15439,24 +16601,38 @@
     "state": "th",
     "number": 3,
     "text": {
-      "de": "Für wie viele Jahre wird der Landtag in Thüringen gewählt?"
+      "de": "Für wie viele Jahre wird der Landtag in Thüringen gewählt?",
+      "tr": "Thüringen'de eyalet parlamentosu (Landtag) kaç yıl için seçilir?",
+      "en": "For how many years is the state parliament (Landtag) elected in Thuringia?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Thüringen'in eyalet parlamentosu (Thüringer Landtag) beş yıl için seçilir. Bunu Federal Meclis (Bundestag) ile karıştırma, orada süre dört yıldır. Eyaletler arasında yalnızca Bremen'de süre dört yıldır.",
+      "en": "The state parliament of Thuringia (Thüringer Landtag) is elected for five years. Do not mix this up with the Bundestag, where the term is four years. Bremen is the only state with a term of four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-004",
@@ -15464,24 +16640,38 @@
     "state": "th",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Thüringen bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Thüringen bei Kommunalwahlen wählen?",
+      "tr": "Thüringen'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Thuringia?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Thüringen'de yerel seçimlerde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis (Bundestag) seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Thuringia, the voting age for local elections is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-005",
@@ -15514,24 +16704,38 @@
     "state": "th",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Thüringen über politische Themen informieren?"
+      "de": "Wo können Sie sich in Thüringen über politische Themen informieren?",
+      "tr": "Thüringen'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in Thuringia?"
     },
     "answers": [
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Thüringer Landeszentrale für politische Bildung, Thüringen'in siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Thüringer Landeszentrale für politische Bildung is the agency for civic education in Thuringia and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-007",
@@ -15539,24 +16743,38 @@
     "state": "th",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Thüringen heißt …"
+      "de": "Die Landeshauptstadt von Thüringen heißt …",
+      "tr": "Thüringen'in başkenti …",
+      "en": "The state capital of Thuringia is …"
     },
     "answers": [
       {
-        "de": "Eisenach."
+        "de": "Eisenach.",
+        "tr": "Eisenach'tır.",
+        "en": "Eisenach."
       },
       {
-        "de": "Erfurt."
+        "de": "Erfurt.",
+        "tr": "Erfurt'tur.",
+        "en": "Erfurt."
       },
       {
-        "de": "Gera."
+        "de": "Gera.",
+        "tr": "Gera'dır.",
+        "en": "Gera."
       },
       {
-        "de": "Jena."
+        "de": "Jena.",
+        "tr": "Jena'dır.",
+        "en": "Jena."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Erfurt'tadır. Erfurt aynı zamanda Thüringen'in en büyük şehridir. Eisenach ise Wartburg kalesiyle bilinir.",
+      "en": "The state parliament and the state government are in Erfurt. Erfurt is also the largest city in Thuringia. Eisenach is known for Wartburg Castle."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-008",
@@ -15590,24 +16808,38 @@
     "state": "th",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Thüringen?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef in Thüringen?",
+      "tr": "Thüringen'de hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government in Thuringia called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Bürgermeisterin/Bürgermeister"
+        "de": "Bürgermeisterin/Bürgermeister",
+        "tr": "Bürgermeister (belediye başkanı)",
+        "en": "Bürgermeister (mayor)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Thüringen'de eyalet hükümetini Ministerpräsident yönetir. Onu Erfurt'taki eyalet parlamentosu (Landtag) seçer. Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.",
+      "en": "In Thuringia, the Ministerpräsident leads the state government and is elected by the state parliament (Landtag) in Erfurt. Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-010",
@@ -15615,23 +16847,37 @@
     "state": "th",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Thüringen nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Thüringen nicht?",
+      "tr": "Thüringen'de hangi bakan yoktur?",
+      "en": "Which minister does Thuringia not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Thüringen'de ise adalet, maliye ve içişleri bakanları vardır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. Thuringia does have ministers of justice, finance, and the interior."
+    },
+    "translationStatus": "draft"
   }
 ]

@@ -16,7 +16,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 - **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)". If the meaning in brackets repeats words of the question only for the correct answer, all four answers have no brackets, and the meanings move to the explanation (gen-062, gen-089, gen-128). The same applies if the meaning itself answers the question (gen-146).
 - **"What does X mean" questions:** if the translated term answers the question and the German word does not contain the hint itself, only the German word stands in the question, and the translation moves to the explanation (gen-019). The same applies if the translation of a term in the question repeats a word of the correct answer, but the German does not (gen-080). If the German word contains the hint, as in Volkssouveränität or Trennungsjahr, the translation stays in the question.
 - **Comprehension comes first:** a term stands only in German in the question when the question asks for its meaning (gen-115, gen-123, gen-131, gen-132, gen-140, gen-150) or the translation would clearly give the answer away. In all other questions the translation stays, with the German term in brackets. A shared root is no reason to leave it out: "judge (Richter)" with the answer "judiciary" (gen-143, gen-145).
-- **Answers that can change:** the facts come first, then this ending: "Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak." and "This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test." If the sentence before already says that the answer can change, only the second sentence follows. Never "check the current situation", because the answer in the test counts, even if reality has changed. Used in gen-072, gen-073, gen-075, gen-213, gen-236, and by-004. gen-297 has its own wording with the same meaning.
+- **Answers that can change:** the facts come first, then this ending: "Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak." and "This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test." If the sentence before already says that the answer can change, only the second sentence follows. Never "check the current situation", because the answer in the test counts, even if reality has changed. Used in gen-072, gen-073, gen-075, gen-213, gen-236, by-004, he-004, rp-004, sl-004, and sn-004. gen-297 has its own wording with the same meaning.
 - **Pictures:** "Resim 1 (Bild 1)" and "Image 1 (Bild 1)". Descriptions use "Bild 1", like the label in the picture.
 - **Gender:** Turkish and English use one neutral form for "Bürgerinnen und Bürger".
 - **Rights that only citizens have**, such as voting: many readers are not German citizens yet, so explanations use an impersonal form ("16 yaşından itibaren oy kullanılabilir", "the voting age is 16"), never "you can vote".
@@ -48,10 +48,17 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Regierender Bürgermeister | yöneten belediye başkanı | governing mayor | Berlin |
 | Oberbürgermeister | büyükşehir belediye başkanı | lord mayor | Some smaller towns have one too |
 | Erster Bürgermeister | birinci belediye başkanı | first mayor | Hamburg |
+| Zweiter Bürgermeister | ikinci belediye başkanı | second mayor | Hamburg, deputy of the Erster Bürgermeister |
+| Präsident des Senates | senato başkanı | president of the senate | Bremen |
 | Bürgermeister | belediye başkanı | mayor | |
 | Senator | senatör (eyalet bakanı) | senator (state minister) | Minister in Berlin, Bremen, and Hamburg |
+| Senator für Außenbeziehungen | dış ilişkiler senatörü | senator for external relations | Only as a wrong office in be-010, hb-010, and hh-010. Not "dışişleri", which is the foreign minister |
+| Regierender Senator | yöneten senatör | governing senator | Only as a wrong answer in hh-009 |
+| Justizminister, Finanzminister, Innenminister, Außenminister | adalet bakanı, maliye bakanı, içişleri bakanı, dışişleri bakanı | minister of justice, minister of finance, minister of the interior, foreign minister | For senators "senatörü" instead of "bakanı", and "senator for justice" and so on |
 | Landtag | eyalet parlamentosu | state parliament | Bürgerschaft in Bremen and Hamburg |
+| Landesparlament | eyalet parlamentosu | state parliament | Same translation as Landtag. The German word stands in brackets in be-003, hb-003, and hh-003 |
 | Bezirksverordnetenversammlung | ilçe meclisi | district assembly | Berlin |
+| Bezirksversammlung | ilçe meclisi | district assembly | Hamburg. Same translation as Bezirksverordnetenversammlung in Berlin |
 | Landrat | ilçe yöneticisi | district administrator | Head of a Landkreis |
 | Bezirksamt | ilçe yönetimi | district office | |
 | Abgeordnete | milletvekili | member of parliament | |
@@ -79,6 +86,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Zentralstaat | merkezî devlet | centralised state | |
 | Staatsform | devlet şekli | form of state | |
 | Bundesland | eyalet | state | |
+| Landeshauptstadt | eyalet başkenti | state capital | "başkenti" after the name of the state |
 | Stadtstaat | şehir eyaleti | city state | |
 | Freistaat | özgür devlet | Free State | Part of the name of Bavaria, Saxony, and Thuringia |
 | Staatsgewalt | devlet gücü | state authority | |
