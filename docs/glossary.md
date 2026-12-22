@@ -24,7 +24,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
   1. The sentence stays open at the end, and the verb or ending is part of each answer: "… başkenti …" + "Düsseldorf'tur."
   2. The sentence ends with "şunlardır: …" or "şunu ifade eder: …", mainly for names and long lists.
   3. The sentence becomes a question with "Aşağıdakilerden hangisi …", mainly with "nicht". The answers then have no full stop.
-- **Turkish spelling:** no apostrophe after the name of an institution ("Federal Meclisin"), but one after names of people, places, countries, abbreviations, and "Anayasa" ("Berlin'de", "Anayasa'nın"). The ending follows the German pronunciation ("Rheinland-Pfalz'ta"), but a final b, d, or g counts as written ("Hamburg'da", "Dortmund'dur").
+- **Turkish spelling:** no apostrophe after the name of an institution ("Federal Meclisin"), but one after names of people, places, countries, abbreviations, treaties, and laws, including "Anayasa" ("Berlin'de", "Schengen Anlaşması'nın", "Medeni Kanun'un", "Anayasa'nın"). International organisations count as institutions ("Avrupa Birliğinin", "Varşova Paktının"). The ending follows the German pronunciation ("Rheinland-Pfalz'ta"), but a final b, d, or g counts as written ("Hamburg'da", "Dortmund'dur").
 - **English spelling:** British.
 
 ## Institutions and offices
@@ -57,6 +57,9 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Fraktion | meclis grubu | parliamentary group | |
 | Opposition | muhalefet | opposition | |
 | Koalition | koalisyon | coalition | |
+| Plenarsaal | genel kurul salonu | plenary chamber |  |
+| Bundesadler | federal kartal | federal eagle |  |
+| Statistisches Bundesamt | Federal İstatistik Dairesi | Federal Statistical Office |  |
 | Verfassungsorgan | anayasal organ | constitutional body | |
 | Bürgerversammlung | vatandaş toplantısı | citizens' meeting | Local meeting in a municipality. Not the Bundesversammlung |
 
@@ -104,6 +107,10 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Amtsgericht | yerel mahkeme | local court | |
 | Prozess | dava, yargılama | trial | No brackets in gen-146 |
 | Pflicht | yükümlülük | duty | Not "ödev", which is also "homework". Compounds can have "zorunluluk", see Schulpflicht |
+| volljährig | reşit | of age | From the age of 18 |
+| Bürgerliches Gesetzbuch | Medeni Kanun | Civil Code |  |
+| Demonstration | gösteri | demonstration |  |
+| anmelden | bildirmek | register | For a demonstration. No permission is needed |
 | strafmündig | cezai sorumluluk taşıyan | criminally responsible | From the age of 14 |
 
 ## Elections
@@ -112,7 +119,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 |--------|---------|---------|------|
 | Bundestagswahl | Federal Meclis seçimi | Bundestag election | |
 | Landtagswahl | eyalet parlamentosu seçimi | state election | No brackets in gen-062 |
-| Europawahl | Avrupa Parlamentosu seçimi | European election | No brackets in gen-062 |
+| Europawahl | Avrupa Parlamentosu seçimi | European election | No brackets in gen-062. "Avrupa seçimi" in gen-232, because the usual term repeats the correct answer |
 | Kommunalwahl | yerel seçim | local election | |
 | Erststimme | birinci oy | first vote | For a candidate |
 | Zweitstimme | ikinci oy | second vote | For a party |
@@ -175,6 +182,17 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Mahnverfahren | ödeme emri işlemi | payment order procedure | For unpaid money |
 | Mutterschutzgesetz | Annelik Koruma Kanunu | Maternity Protection Act | |
 | Kündigungsfrist | ihbar süresi | notice period | |
+| Mutterschutz | annelik koruması | maternity protection |  |
+| Elternzeit | ebeveyn izni | parental leave |  |
+| Elterngeld | ebeveyn parası | parental allowance |  |
+| Elterngeldstelle | ebeveyn parası dairesi | parental allowance office |  |
+| Wochenbett | lohusalık | postnatal period |  |
+| Kindererziehung | çocukların yetiştirilmesi | bringing up children |  |
+| Erziehungsberechtigte | veliler | legal guardians |  |
+| elterliche Sorge | velayet | parental custody |  |
+| Schulabschluss | okul bitirme belgesi | school-leaving qualification |  |
+| Abitur, Diplom, Prokura, Gesellenprüfung | only German in the answers | only German in the answers | gen-244: the meaning of Abitur would answer the question. In the explanation, Gesellenprüfung is "kalfalık sınavı" and "final exam of an apprenticeship in a skilled trade" |
+| Arbeitsamt | iş kurumu | employment office | Old name, today Agentur für Arbeit |
 | Trennungsjahr | ayrılık yılı | year of separation | |
 | ehrenamtlich | gönüllü | voluntary, as a volunteer | Only the German word in the question of gen-132 |
 | Bürgerinitiative | vatandaş girişimi | citizens' initiative | |
@@ -194,10 +212,41 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Luftbrücke | hava köprüsü | airlift | |
 | Wiedervereinigung | yeniden birleşme | reunification | |
 | Tag der Deutschen Einheit | Alman Birliği Günü | Day of German Unity | 3 October |
+| Kanzler der Deutschen Einheit | Alman birliğinin şansölyesi | Chancellor of German Unity | Helmut Kohl |
+| Zwei-plus-Vier-Vertrag | İki Artı Dört Antlaşması | Two Plus Four Treaty |  |
+| Kalter Krieg | Soğuk Savaş | Cold War |  |
+| Warschauer Pakt | Varşova Paktı | Warsaw Pact |  |
+| Westmächte | Batılı güçler | Western powers |  |
+| blockfreie Staaten | bağlantısız devletler | non-aligned states |  |
+| Ostverträge | Doğu antlaşmaları | treaties with the East |  |
+| Ministerium für Staatssicherheit | Devlet Güvenlik Bakanlığı | Ministry for State Security | Stasi |
+| Geheimdienst | gizli servis | secret service |  |
+| Volksaufstand | halk ayaklanması | popular uprising |  |
+| Parteitag | parti kongresi | party congress | Not "party conference", which is a Parteikonferenz |
+| Stolpersteine | tökezleme taşları | stumbling stones |  |
+| Reparationen | savaş tazminatı | reparations |  |
+| Rheinbund | Ren Konfederasyonu | Confederation of the Rhine | The usual Turkish name |
+| Reichsadler | imparatorluk kartalı | imperial eagle |  |
+| Reichskrone | imparatorluk tacı | imperial crown |  |
+
+## Europe
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Europäische Union (EU) | Avrupa Birliği (AB) | European Union (EU) |  |
+| Europäisches Parlament | Avrupa Parlamentosu | European Parliament |  |
+| Europäische Kommission | Avrupa Komisyonu | European Commission |  |
+| Europäische Wirtschaftsgemeinschaft (EWG) | Avrupa Ekonomik Topluluğu | European Economic Community | gen-237 keeps "(EWG)", because the German has it |
+| Europäische Verteidigungsgemeinschaft | Avrupa Savunma Topluluğu | European Defence Community |  |
+| europäische Integration | Avrupa entegrasyonu | European integration | Not "bütünleşme", which is too close to "birleşme" in the correct answer of gen-231 |
+| Römische Verträge | Roma Antlaşmaları | Treaties of Rome |  |
+| Pariser Verträge | Paris Antlaşmaları | Treaties of Paris |  |
+| Schengener Abkommen | Schengen Anlaşması | Schengen Agreement |  |
 
 ## Names
 
 - **States in Turkish:** always the German name, as people in Germany say it. Endings: Baden-Württemberg'de, Bayern'de, Berlin'de, Brandenburg'da, Bremen'de, Hamburg'da, Hessen'de, Mecklenburg-Vorpommern'de, Niedersachsen'de, Nordrhein-Westfalen'de, Rheinland-Pfalz'ta, Saarland'da, Sachsen'de, Sachsen-Anhalt'ta, Schleswig-Holstein'da, Thüringen'de.
 - **States in English:** the English name if there is one: Bavaria, Hesse, Lower Saxony, North Rhine-Westphalia, Rhineland-Palatinate, Saxony, Saxony-Anhalt, Thuringia. The others stay German. Add the German name in brackets if the question shows a map or a coat of arms.
-- **Cities:** German cities stay German in Turkish. English uses Cologne, Munich, and Nuremberg.
-- **Parties and people:** as in German. Party names are translated only if the question asks what the abbreviation means.
+- **Cities:** German cities stay German in Turkish. English uses Cologne, Munich, and Nuremberg. Cities in other countries have their usual Turkish and English names: Strazburg, Strasbourg.
+- **Countries:** the usual names. Tschechien is "Çekya" and "Czechia".
+- **Parties and people:** as in German. Names from other alphabets have the usual Turkish and English spelling: "Mihail Gorbaçov", "Mikhail Gorbachev" (gen-211). Party names are translated only if the question asks what the abbreviation means.

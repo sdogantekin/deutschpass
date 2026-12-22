@@ -50,6 +50,22 @@ Items where the wording or a fact is not certain, for the reviewer and the human
 ### Facts
 
 - **gen-111:** no law was found that names this call. The explanation says "forbidden", as in the official answer, and names no law.
-- **gen-118:** the official question says about 40 clubs, German Wikipedia names 33. The explanation gives no number. That the clubs are open to everyone is from https://makkabi.de/ueber-uns/, which the reviewer has not checked.
+- **gen-118:** the official question says about 40 clubs, German Wikipedia names 33. The explanation gives no number. The reviewer has confirmed at https://makkabi.de/ueber-uns/ that the clubs are open to everyone. That page also speaks of about 40 clubs.
 - **gen-120:** the law now names only proportional representation (see `docs/sources.md`). The explanation is right either way.
 - **From general knowledge, without a source:** what trade unions negotiate (gen-101), no penalty for not voting (gen-114), why small parties make it harder to form a government (gen-127), the election of the minister-president by the state parliament (gen-129), the title Oberbürgermeister (gen-131), and what citizens' initiatives do (gen-134).
+
+## Batch 5 (gen-201 to gen-250)
+
+### Wording
+
+- **gen-202:** "Zu wem gehörte" is "kimin tarafındaydı" (on whose side), so that all four answers fit.
+- **gen-242:** die Bundesländer is "the federal states" in English, to keep it apart from "the state".
+
+### Facts
+
+- **gen-213:** the official answer is 84 million, the current figure is 83.2 million (see `docs/sources.md`). The explanation names both.
+- **gen-234, gen-238:** Strasbourg as the official seat, and what happens in Brussels and Luxembourg, are from German Wikipedia. The page of the European Parliament did not load.
+- **gen-243:** the explanation says "normally" and names no deadline. Some states have their own assembly law, and spontaneous demonstrations are an exception.
+- **gen-244:** that a Meister can go to university without the Abitur is from German Wikipedia only. The reviewer has not checked it.
+- **gen-250:** the claim about unemployment rests on figures for 2019. It says nothing about pay.
+- **From general knowledge, without a source:** which states border Denmark, Luxembourg, and Czechia (gen-227, gen-229, gen-233), the Soviet Union as the most powerful member of the Warsaw Pact (gen-202), and German in Austria and Switzerland (gen-225).

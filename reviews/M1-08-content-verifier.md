@@ -344,3 +344,115 @@ Open, not blocking:
 1. `reviews/M1-08-uncertain.md`, gen-118: "which the reviewer has not checked" is out of date. The source is now checked, and the club's own page also says about 40 clubs.
 
 The other points under "Not verified" in round 1 still apply.
+
+## Batch 5, round 1
+
+Verdict: `CHANGES_REQUESTED`
+
+gen-201 to gen-250 without gen-204 and the pilot item gen-220, 48 questions, read from `.sources/translations/m1-08-batch-5.json`. No wrong official answer, no false explanation, and no question that gives away its answer. One English term and two Turkish sentences should be corrected.
+
+### Checked
+
+- All 48 questions were read in full, TR and EN against the German in `questions.json`. The answers are in the same order as the German. Negations (gen-245), numbers and years (gen-210, 213, 217 to 219, 230, 236, 237, 240, 246), and limiting words (gen-201, 221, 243, 244, 248, 249) are right. All answers complete their sentence.
+- Own script: 48 items in the right order, four different answers each, full stops used the same way within each question, no em or en dashes, all 48 still `none` in `questions.json`. `npm run validate:content` passes, but it does not cover this file. The status `draft` can only be checked after the merge.
+- I saved a copy of the batch file for round 2.
+
+### Findings
+
+#### Should be fixed
+
+1. `minor`, **gen-210**, answer 3 EN: a "Parteitag" is a party congress. The SED also had "Parteikonferenzen", which are party conferences. The Turkish "parti kongresi" is right. Write `the 1st party congress of the SED`.
+2. `minor`, **gen-239**, question TR: "hangi antlaşmalarla başka devletlerle" has two "ile" in a row and is hard to read. Write `Almanya Federal Cumhuriyeti ile başka devletler hangi antlaşmalarla Avrupa Ekonomik Topluluğunu (Europäische Wirtschaftsgemeinschaft) kurdu?`
+3. `minor`, **gen-214**, explanation TR: "resmî adı … gold (altın) kelimesidir" is not a natural sentence. Write the last sentence as `Son rengin resmî adı gelb (sarı) değil, gold'dur (altın sarısı).`
+
+#### Suggestions
+
+4. **gen-213**, explanation: clear and fair, but it could say directly which answer counts. Second sentence TR: `Testteki resmî cevap 84 milyondur, dört cevap içinde buna en yakın olan da odur.` EN: `The official answer in the test is 84 million, which is also the closest of the four.`
+5. **gen-231**, answer 4 EN: "joining together as the EU" is a little stiff. Better: `The term means European states joining together to form the EU.`
+
+### Answers to the points in the brief
+
+- **gen-213:** the figure is confirmed: Destatis, 21 December 2026, 83.2 million on 30 September 2026. 84 million is the closest answer (0.8 million away, 78 million is 5.2 million away). `docs/sources.md` already names gen-213 in the list of answers that can go out of date. Add the figures: "gen-213: Destatis gives 83.2 million for 30 September 2026 (read on 2026-12-22), and the number is falling. 84 million is still the closest of the four answers."
+- **gen-243, 242, 248, 249, 250:** all claims are right, see the table. In gen-243, "normally" is needed and enough. gen-250 speaks about unemployment and not about pay, which is fine as support.
+- **gen-222, 223, 227, 229, 233:** the nine neighbours and their positions are right.
+- **gen-202:** the Warsaw Pact facts are right. "kimin tarafındaydı" fits all four answers.
+- **gen-226:** right to leave Bild 4 without a name in the explanation. It looks like the flag of CEFTA, a trade agreement, which is not needed for the answer.
+- **gen-244:** "kalfalık sınavı" is right: the Gesellenprüfung is the exam at the end of an apprenticeship in a craft (§§ 31 and 32 HwO). Answers without brackets are right too, because the meaning of Abitur would answer the question.
+- **Length:** no change needed. In gen-206, 222, 231, 249, and 250 the difference is small. In gen-210 and gen-221 it comes from the language, and nothing was added to the correct answer.
+- **gen-232, "Avrupa seçimi (Europawahl)":** right. "Avrupa Parlamentosu seçimi" would repeat the correct answer. Add this exception to the glossary note for Europawahl.
+- **gen-247, "koruma" twice:** fine, the German does the same with "beschützt", "Schutz", and "Mutterschutz".
+- **`imageAlt`:** I viewed all four pictures, and all details are right. gen-209 and gen-021 use the identical file, so the same text is right. In gen-216, "a large figure of a bird" is a good choice: two answers are eagles, so "eagle" would rule out the other two. The text for gen-235 names nobody, and the question itself gives the names.
+- **History questions:** factual and respectful. gen-206 and gen-210 name the victims without drama, and gen-208 describes the Stasi correctly.
+- **gen-201:** the official German has the typo "Niedersachen" in answer 4. Keep it in the German. The translations are right to use the correct name.
+
+### Planned glossary terms
+
+All correct. Notes to add:
+
+| Term | Note |
+|---|---|
+| Europawahl | "Avrupa seçimi" in gen-232, because the usual term repeats the correct answer |
+| Rheinbund | "Ren Konfederasyonu" is the usual Turkish name |
+| Parteitag | Missing in the list: "parti kongresi", "party congress" |
+| Erziehungsberechtigte | "veliler", EN "legal guardians" |
+| Arbeitsamt | Old name, today Agentur für Arbeit |
+| Foreign people | "Mihail Gorbaçov" and "Mikhail Gorbachev" (gen-211) are right, but the rule "Parties and people: as in German" needs the exception for names from other alphabets |
+
+No apostrophe after Varşova Paktı and Avrupa Birliği fits our rule, because both are organisations. Treaties and laws keep it ("Schengen Anlaşması'nın", "Medeni Kanun'un"). Add this difference to the spelling rule.
+
+### What the facts were checked against
+
+Laws from www.gesetze-im-internet.de unless another source is named.
+
+| ID | Claim | Source |
+|---|---|---|
+| gen-202, 205, 207, 210 | Warsaw Pact: founded 14 May 1955, GDR as a member, dissolved 1 July 1991 | German Wikipedia |
+| gen-205 | European Defence Community failed in 1954 | German Wikipedia |
+| gen-206 | Project of Gunter Demnig since 1992, last freely chosen home, brass plate | German Wikipedia |
+| gen-207 | Rheinbund, 1806, initiative of Napoleon | German Wikipedia |
+| gen-208 | Founded in February 1950, instrument of the SED | German Wikipedia |
+| gen-209 | Meaning of hammer, compass, and ears of grain | German Wikipedia |
+| gen-210 | Higher work quotas, Soviet tanks | German Wikipedia |
+| gen-211 | Brandt Chancellor from 1969 to 1974, Nobel Peace Prize 1971 | German Wikipedia |
+| gen-213 | 83.2 million | Destatis |
+| gen-214 | Quoted sentence | Art. 22 (2) GG |
+| gen-216 | Imperial crown of the kings and emperors | German Wikipedia |
+| gen-219 | Two Plus Four Treaty, 12 September 1990, border with Poland | German Wikipedia |
+| gen-222, 223 | Nine neighbours, border along Oder and Neisse | German Wikipedia (390 of 460 km are water) |
+| gen-225 | About 9.2 million inhabitants | Statistik Austria |
+| gen-226 | Twelve stars, not the number of members, unity | european-union.europa.eu, German Wikipedia (completeness) |
+| gen-232 | Voting age 16 | § 6 EuWG |
+| gen-234, 238 | Works in Strasbourg, Brussels, and Luxembourg | German Wikipedia |
+| gen-235 | Kohl and Mitterrand in Verdun, 1984 | German Wikipedia |
+| gen-236 | 27 members | German Wikipedia |
+| gen-237, 239 | Rome, 25 March 1957, six states, in force 1 January 1958. Treaties of Paris in force 5 May 1955, NATO | German Wikipedia |
+| gen-240 | Euro without cash 1999, cash 1 January 2002 | German Wikipedia |
+| gen-241 | Written application, three months back | § 7 BEEG |
+| gen-242 | Right to a place from the age of one | § 24 (2) and (3) SGB VIII |
+| gen-243 | Registration outdoors, no permission | Art. 8 GG, § 14 VersammlG. Some states have their own law |
+| gen-244 | Abitur is the highest school qualification, Prokura | German Wikipedia, § 49 HGB |
+| gen-245 | Child under 14 | § 176 StGB |
+| gen-246 | Age 18, marriage only when of age | §§ 2 and 1303 BGB |
+| gen-247 | Six and eight weeks | § 3 MuSchG |
+| gen-248, 249 | Right and duty of parents, state watches, parental custody | Art. 6 (2) GG, § 1626 BGB |
+| gen-250 | More unemployment without vocational training. No favour or disadvantage | IAB (2019: 17 percent, against 5.2 percent overall), Art. 3 (3) GG |
+
+### Not verified
+
+- **gen-238 and gen-234:** Strasbourg as the "official" seat, and which bodies meet in Brussels and Luxembourg. The page of the European Parliament did not load.
+- **gen-244:** the way to university for Meister without Abitur.
+- **From general knowledge, no error seen:** the end of Kohl's time in office in 1998 (gen-215), the treaties with the Soviet Union and Poland in 1970 (gen-211), the founding day of the GDR (gen-217), the exact day in Verdun (gen-235), the first direct election in 1979 (gen-230), the date of the British exit (gen-236), the end of permanent border checks (gen-221), the six countries of the 1950s (gen-231), and the states that border Denmark, Luxembourg, and Czechia (gen-227, 229, 233).
+- **Tone:** how natural the Turkish sounds is for the human to judge.
+
+## Batch 5, round 2
+
+Verdict: `APPROVE`
+
+- **Findings:** all 5 points of round 1 are applied as proposed, and the texts are correct (gen-210, 213, 214, 231, 239).
+- **Nothing else changed:** compared by script with my own copy from round 1, only these 5 questions differ, and only in the texts named there. This includes the four `imageAlt` texts, which are the same.
+- **Data (own script):** the merged texts are the same as in `.sources/translations/m1-08-batch-5.json`. Against HEAD, only the 48 questions of the batch changed. German text, `correctIndex`, and image are unchanged in all 460. All 48 are `draft`. In total 215 are `draft`, 245 `none`, none `reviewed`. `npm run validate:content` passes.
+- **`docs/glossary.md`:** the section "Europe", the other new terms, the apostrophe rule, and the rules for countries, cities abroad, and names from other alphabets are right and match the batch.
+- **`docs/sources.md`:** the entry for gen-213 matches Destatis.
+- **`reviews/M1-08-uncertain.md`:** the section for batch 5 is correct, and the note on gen-118 is now up to date.
+
+The points under "Not verified" in round 1 still apply. None of them blocks the batch.

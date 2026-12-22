@@ -6941,72 +6941,114 @@
     "scope": "general",
     "number": 201,
     "text": {
-      "de": "Welche der folgenden Auflistungen enthält nur Bundesländer, die zum Gebiet der früheren DDR gehörten?"
+      "de": "Welche der folgenden Auflistungen enthält nur Bundesländer, die zum Gebiet der früheren DDR gehörten?",
+      "tr": "Aşağıdaki listelerden hangisi yalnızca eski Doğu Almanya'nın (DDR) topraklarında yer almış eyaletleri içerir?",
+      "en": "Which of the following lists contains only states that belonged to the territory of the former GDR (DDR)?"
     },
     "answers": [
       {
-        "de": "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg"
+        "de": "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg",
+        "tr": "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg",
+        "en": "Lower Saxony, North Rhine-Westphalia, Hesse, Schleswig-Holstein, Brandenburg"
       },
       {
-        "de": "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen"
+        "de": "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen",
+        "tr": "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen",
+        "en": "Mecklenburg-Vorpommern, Brandenburg, Saxony, Saxony-Anhalt, Thuringia"
       },
       {
-        "de": "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen"
+        "de": "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen",
+        "tr": "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen",
+        "en": "Bavaria, Baden-Württemberg, Rhineland-Palatinate, Thuringia, Saxony"
       },
       {
-        "de": "Sachsen, Thüringen, Hessen, Niedersachen, Brandenburg"
+        "de": "Sachsen, Thüringen, Hessen, Niedersachen, Brandenburg",
+        "tr": "Sachsen, Thüringen, Hessen, Niedersachsen, Brandenburg",
+        "en": "Saxony, Thuringia, Hesse, Lower Saxony, Brandenburg"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Diğer üç listede batıdaki eyaletler de var, örneğin Hessen veya Bayern. Benzer adlara dikkat et: Sachsen ve Sachsen-Anhalt doğudadır, Niedersachsen ise eski Doğu Almanya'ya ait değildi.",
+      "en": "The other three lists also contain western states, for example Hesse or Bavaria. Watch out for the similar names: Saxony (Sachsen) and Saxony-Anhalt (Sachsen-Anhalt) are in the east, but Lower Saxony (Niedersachsen) did not belong to the former GDR."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-202",
     "scope": "general",
     "number": 202,
     "text": {
-      "de": "Zu wem gehörte die DDR im \"Kalten Krieg\"?"
+      "de": "Zu wem gehörte die DDR im \"Kalten Krieg\"?",
+      "tr": "\"Soğuk Savaş\"ta (Kalter Krieg) Doğu Almanya (DDR) kimin tarafındaydı?",
+      "en": "Which side did the GDR (DDR) belong to in the \"Cold War\" (Kalter Krieg)?"
     },
     "answers": [
       {
-        "de": "zu den Westmächten"
+        "de": "zu den Westmächten",
+        "tr": "Batılı güçlerin",
+        "en": "the Western powers"
       },
       {
-        "de": "zum Warschauer Pakt"
+        "de": "zum Warschauer Pakt",
+        "tr": "Varşova Paktının",
+        "en": "the Warsaw Pact"
       },
       {
-        "de": "zur NATO"
+        "de": "zur NATO",
+        "tr": "NATO'nun",
+        "en": "NATO"
       },
       {
-        "de": "zu den blockfreien Staaten"
+        "de": "zu den blockfreien Staaten",
+        "tr": "bağlantısız devletlerin",
+        "en": "the non-aligned states"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Doğu Almanya, 1955'te Varşova Paktını (Warschauer Pakt) kuran devletlerden biriydi. Paktın en güçlü üyesi Sovyetler Birliği'ydi. Almanya Federal Cumhuriyeti ise aynı yıl NATO'ya katıldı.",
+      "en": "The GDR was one of the states that founded the Warsaw Pact (Warschauer Pakt) in 1955. The most powerful member was the Soviet Union. The Federal Republic of Germany joined NATO in the same year."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-203",
     "scope": "general",
     "number": 203,
     "text": {
-      "de": "Wie hieß das Wirtschaftssystem der DDR?"
+      "de": "Wie hieß das Wirtschaftssystem der DDR?",
+      "tr": "Doğu Almanya'nın (DDR) ekonomik sisteminin adı neydi?",
+      "en": "What was the economic system of the GDR (DDR) called?"
     },
     "answers": [
       {
-        "de": "Marktwirtschaft"
+        "de": "Marktwirtschaft",
+        "tr": "piyasa ekonomisi",
+        "en": "market economy"
       },
       {
-        "de": "Planwirtschaft"
+        "de": "Planwirtschaft",
+        "tr": "planlı ekonomi",
+        "en": "planned economy"
       },
       {
-        "de": "Angebot und Nachfrage"
+        "de": "Angebot und Nachfrage",
+        "tr": "arz ve talep",
+        "en": "supply and demand"
       },
       {
-        "de": "Kapitalismus"
+        "de": "Kapitalismus",
+        "tr": "kapitalizm",
+        "en": "capitalism"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Planlı ekonomide (Planwirtschaft) neyin ne kadar üretileceğini piyasa değil, devletin planları belirliyordu. Almanya Federal Cumhuriyeti'nde ise sosyal piyasa ekonomisi (soziale Marktwirtschaft) vardır.",
+      "en": "In the planned economy (Planwirtschaft), state plans decided what was produced and how much, not the market. The Federal Republic of Germany has a social market economy (soziale Marktwirtschaft)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-204",
@@ -7051,362 +7093,580 @@
     "scope": "general",
     "number": 205,
     "text": {
-      "de": "Mit dem Beitritt der DDR zur Bundesrepublik Deutschland gehören die neuen Bundesländer nun auch …"
+      "de": "Mit dem Beitritt der DDR zur Bundesrepublik Deutschland gehören die neuen Bundesländer nun auch …",
+      "tr": "Doğu Almanya'nın (DDR) Almanya Federal Cumhuriyeti'ne katılmasıyla yeni eyaletler artık …",
+      "en": "Since the GDR (DDR) joined the Federal Republic of Germany, the new states now also belong to …"
     },
     "answers": [
       {
-        "de": "zur Europäischen Union."
+        "de": "zur Europäischen Union.",
+        "tr": "Avrupa Birliğine de aittir.",
+        "en": "the European Union."
       },
       {
-        "de": "zum Warschauer Pakt."
+        "de": "zum Warschauer Pakt.",
+        "tr": "Varşova Paktına da aittir.",
+        "en": "the Warsaw Pact."
       },
       {
-        "de": "zur OPEC."
+        "de": "zur OPEC.",
+        "tr": "OPEC'e de aittir.",
+        "en": "OPEC."
       },
       {
-        "de": "zur Europäischen Verteidigungsgemeinschaft."
+        "de": "zur Europäischen Verteidigungsgemeinschaft.",
+        "tr": "Avrupa Savunma Topluluğuna da aittir.",
+        "en": "the European Defence Community."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya Avrupa Birliği (Europäische Union) üyesidir, bu yüzden yeni eyaletler de ona aittir. Varşova Paktı 1991'de dağıldı. Avrupa Savunma Topluluğu ise hiç kurulmadı, bu plan 1954'te başarısız oldu.",
+      "en": "Germany is a member of the European Union (Europäische Union), so the new states belong to it too. The Warsaw Pact was dissolved in 1991. The European Defence Community was never set up, because the plan failed in 1954."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-206",
     "scope": "general",
     "number": 206,
     "text": {
-      "de": "Woran erinnern die sogenannten „Stolpersteine“ in Deutschland?"
+      "de": "Woran erinnern die sogenannten „Stolpersteine“ in Deutschland?",
+      "tr": "Almanya'daki \"Stolpersteine\" (tökezleme taşları) kimleri hatırlatır?",
+      "en": "Who do the \"Stolpersteine\" (stumbling stones) in Germany commemorate?"
     },
     "answers": [
       {
-        "de": "an berühmte deutsche Politikerinnen und Politiker"
+        "de": "an berühmte deutsche Politikerinnen und Politiker",
+        "tr": "ünlü Alman siyasetçileri",
+        "en": "famous German politicians"
       },
       {
-        "de": "an die Opfer des Nationalsozialismus"
+        "de": "an die Opfer des Nationalsozialismus",
+        "tr": "nasyonal sosyalizmin kurbanlarını",
+        "en": "the victims of National Socialism"
       },
       {
-        "de": "an Verkehrstote"
+        "de": "an Verkehrstote",
+        "tr": "trafik kazalarında ölenleri",
+        "en": "people killed in road accidents"
       },
       {
-        "de": "an bekannte jüdische Musiker"
+        "de": "an bekannte jüdische Musiker",
+        "tr": "tanınmış Yahudi müzisyenleri",
+        "en": "well-known Jewish musicians"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Stolpersteine, kaldırıma yerleştirilen pirinç kaplı küçük anma taşlarıdır. Çoğunlukla Nazilerin zulmettiği veya öldürdüğü insanların özgürce seçtiği son evin önünde bulunur. Sanatçı Gunter Demnig bu projeyi 1992'de başlattı.",
+      "en": "Stolpersteine are small memorial stones with a brass plate, set into the pavement. They are usually in front of the last home that people persecuted or murdered by the Nazis had freely chosen. The artist Gunter Demnig started the project in 1992."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-207",
     "scope": "general",
     "number": 207,
     "text": {
-      "de": "In welchem Militärbündnis war die DDR Mitglied?"
+      "de": "In welchem Militärbündnis war die DDR Mitglied?",
+      "tr": "Doğu Almanya (DDR) hangi askerî ittifakın üyesiydi?",
+      "en": "Which military alliance was the GDR (DDR) a member of?"
     },
     "answers": [
       {
-        "de": "in der NATO"
+        "de": "in der NATO",
+        "tr": "NATO'nun",
+        "en": "NATO"
       },
       {
-        "de": "im Rheinbund"
+        "de": "im Rheinbund",
+        "tr": "Ren Konfederasyonunun",
+        "en": "the Confederation of the Rhine"
       },
       {
-        "de": "im Warschauer Pakt"
+        "de": "im Warschauer Pakt",
+        "tr": "Varşova Paktının",
+        "en": "the Warsaw Pact"
       },
       {
-        "de": "im Europabündnis"
+        "de": "im Europabündnis",
+        "tr": "Avrupa İttifakının",
+        "en": "the European Alliance"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Varşova Paktı (Warschauer Pakt), Sovyetler Birliği ile Doğu Avrupa devletlerinin askerî ittifakıydı ve 1991'de dağıldı. Ren Konfederasyonu (Rheinbund) çok daha eskidir: 1806'da Napoleon'un girişimiyle kuruldu.",
+      "en": "The Warsaw Pact (Warschauer Pakt) was the military alliance of the Soviet Union and Eastern European states. It was dissolved in 1991. The Confederation of the Rhine (Rheinbund) is much older: it was formed in 1806 on the initiative of Napoleon."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-208",
     "scope": "general",
     "number": 208,
     "text": {
-      "de": "Was war die \"Stasi\"?"
+      "de": "Was war die \"Stasi\"?",
+      "tr": "\"Stasi\" neydi?",
+      "en": "What was the \"Stasi\"?"
     },
     "answers": [
       {
-        "de": "der Geheimdienst im \"Dritten Reich\""
+        "de": "der Geheimdienst im \"Dritten Reich\"",
+        "tr": "\"Üçüncü Reich\"ın gizli servisi",
+        "en": "the secret service in the \"Third Reich\""
       },
       {
-        "de": "eine berühmte deutsche Gedenkstätte"
+        "de": "eine berühmte deutsche Gedenkstätte",
+        "tr": "ünlü bir Alman anma yeri",
+        "en": "a famous German memorial site"
       },
       {
-        "de": "der Geheimdienst der DDR"
+        "de": "der Geheimdienst der DDR",
+        "tr": "Doğu Almanya'nın gizli servisi",
+        "en": "the secret service of the GDR"
       },
       {
-        "de": "ein deutscher Sportverein während des Zweiten Weltkrieges"
+        "de": "ein deutscher Sportverein während des Zweiten Weltkrieges",
+        "tr": "İkinci Dünya Savaşı sırasında bir Alman spor kulübü",
+        "en": "a German sports club during the Second World War"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Stasi, Doğu Almanya'nın (DDR) Devlet Güvenlik Bakanlığının (Ministerium für Staatssicherheit) kısa adıdır. 1950'de kuruldu, halkı gizlice izledi ve SED partisinin iktidarını korudu. Staat \"devlet\", Sicherheit \"güvenlik\" demektir.",
+      "en": "Stasi is the short name of the Ministry for State Security (Ministerium für Staatssicherheit) of the GDR (DDR). It was founded in 1950, spied on the population, and protected the power of the SED party. Staat means \"state\" and Sicherheit means \"security\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-209",
     "scope": "general",
     "number": 209,
     "text": {
-      "de": "Welches war das Wappen der Deutschen Demokratischen Republik?"
+      "de": "Welches war das Wappen der Deutschen Demokratischen Republik?",
+      "tr": "Alman Demokratik Cumhuriyeti'nin (DDR) arması hangisiydi?",
+      "en": "Which was the coat of arms of the German Democratic Republic (DDR)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Çekiç işçileri, pergel aydınları, başaklar ise çiftçileri simgeliyordu. Bild 1'de Almanya Federal Cumhuriyeti'nin arması var: altın sarısı zemin üzerinde siyah bir kartal.",
+      "en": "The hammer stood for the workers, the drawing compass for the intellectuals, and the ears of grain for the farmers. Bild 1 shows the coat of arms of the Federal Republic of Germany: a black eagle on a golden background."
+    },
     "image": "gen-209.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört resim. Bild 1: sarı bir kalkan üzerinde kırmızı gagalı ve kırmızı ayaklı siyah bir kartal. Bild 2: P harfi ile çapraz iki çizgiden oluşan siyah bir işaret. Bild 3: mavi zemin üzerinde beyaz kenarlı gri bir haç. Bild 4: kırmızı zemin üzerinde çekiç ve pergel, çevresinde siyah, kırmızı ve altın sarısı şeritli başaklar.",
+      "en": "Four pictures. Bild 1: a black eagle with a red beak and red feet on a yellow shield. Bild 2: a black sign made of the letter P and two crossed lines. Bild 3: a grey cross with a white border on a blue background. Bild 4: a hammer and a drawing compass on a red background, surrounded by ears of grain with a black, red, and gold ribbon."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-210",
     "scope": "general",
     "number": 210,
     "text": {
-      "de": "Was ereignete sich am 17. Juni 1953 in der DDR?"
+      "de": "Was ereignete sich am 17. Juni 1953 in der DDR?",
+      "tr": "17 Haziran 1953'te Doğu Almanya'da (DDR) ne oldu?",
+      "en": "What happened in the GDR (DDR) on 17 June 1953?"
     },
     "answers": [
       {
-        "de": "der feierliche Beitritt zum Warschauer Pakt"
+        "de": "der feierliche Beitritt zum Warschauer Pakt",
+        "tr": "Varşova Paktına resmî törenle katılım",
+        "en": "the ceremonial accession to the Warsaw Pact"
       },
       {
-        "de": "landesweite Streiks und ein Volksaufstand"
+        "de": "landesweite Streiks und ein Volksaufstand",
+        "tr": "ülke çapında grevler ve bir halk ayaklanması",
+        "en": "nationwide strikes and a popular uprising"
       },
       {
-        "de": "der 1. SED-Parteitag"
+        "de": "der 1. SED-Parteitag",
+        "tr": "SED'nin 1. parti kongresi",
+        "en": "the 1st party congress of the SED"
       },
       {
-        "de": "der erste Besuch Fidel Castros"
+        "de": "der erste Besuch Fidel Castros",
+        "tr": "Fidel Castro'nun ilk ziyareti",
+        "en": "Fidel Castro's first visit"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Grevlerin bir nedeni, işçilerden aynı ücretle daha çok iş istenmesiydi. Sovyet tankları ayaklanmayı bastırdı ve insanlar öldürüldü. Varşova Paktı (Warschauer Pakt) ise ancak 1955'te kuruldu.",
+      "en": "One reason for the strikes was that workers were told to do more work for the same pay. Soviet tanks put down the uprising, and people were killed. The Warsaw Pact (Warschauer Pakt) was not founded until 1955."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-211",
     "scope": "general",
     "number": 211,
     "text": {
-      "de": "Welcher Politiker steht für die \"Ostverträge\"?"
+      "de": "Welcher Politiker steht für die \"Ostverträge\"?",
+      "tr": "\"Ostverträge\" (Doğu antlaşmaları) denince akla hangi siyasetçi gelir?",
+      "en": "Which politician is associated with the \"Ostverträge\" (treaties with the East)?"
     },
     "answers": [
       {
-        "de": "Helmut Kohl"
+        "de": "Helmut Kohl",
+        "tr": "Helmut Kohl",
+        "en": "Helmut Kohl"
       },
       {
-        "de": "Willy Brandt"
+        "de": "Willy Brandt",
+        "tr": "Willy Brandt",
+        "en": "Willy Brandt"
       },
       {
-        "de": "Michail Gorbatschow"
+        "de": "Michail Gorbatschow",
+        "tr": "Mihail Gorbaçov",
+        "en": "Mikhail Gorbachev"
       },
       {
-        "de": "Ludwig Erhard"
+        "de": "Ludwig Erhard",
+        "tr": "Ludwig Erhard",
+        "en": "Ludwig Erhard"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Willy Brandt 1969'dan 1974'e kadar federal şansölyeydi (Bundeskanzler). Bu dönemde, örneğin 1970'te Sovyetler Birliği ve Polonya ile antlaşmalar yapıldı. Brandt, doğu ile uzlaşma politikası için 1971'de Nobel Barış Ödülü'nü aldı.",
+      "en": "Willy Brandt was Federal Chancellor (Bundeskanzler) from 1969 to 1974. In this period, treaties were signed with the Soviet Union and Poland in 1970, for example. Brandt received the Nobel Peace Prize in 1971 for his policy of reconciliation with the East."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-212",
     "scope": "general",
     "number": 212,
     "text": {
-      "de": "Wie heißt Deutschland mit vollem Namen?"
+      "de": "Wie heißt Deutschland mit vollem Namen?",
+      "tr": "Almanya'nın tam adı nedir?",
+      "en": "What is Germany's full name?"
     },
     "answers": [
       {
-        "de": "Bundesstaat Deutschland"
+        "de": "Bundesstaat Deutschland",
+        "tr": "Bundesstaat Deutschland (Almanya Federal Devleti)",
+        "en": "Bundesstaat Deutschland (Federal State of Germany)"
       },
       {
-        "de": "Bundesländer Deutschland"
+        "de": "Bundesländer Deutschland",
+        "tr": "Bundesländer Deutschland (Almanya Eyaletleri)",
+        "en": "Bundesländer Deutschland (States of Germany)"
       },
       {
-        "de": "Bundesrepublik Deutschland"
+        "de": "Bundesrepublik Deutschland",
+        "tr": "Bundesrepublik Deutschland (Almanya Federal Cumhuriyeti)",
+        "en": "Bundesrepublik Deutschland (Federal Republic of Germany)"
       },
       {
-        "de": "Bundesbezirk Deutschland"
+        "de": "Bundesbezirk Deutschland",
+        "tr": "Bundesbezirk Deutschland (Almanya Federal Bölgesi)",
+        "en": "Bundesbezirk Deutschland (Federal District of Germany)"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu ad Anayasa'nın Almanca başlığında da geçer: Grundgesetz für die Bundesrepublik Deutschland. Almanya bir cumhuriyettir (Republik) ve 16 eyaletten (Bundesländer) oluşur.",
+      "en": "This name is also in the German title of the constitution: Grundgesetz für die Bundesrepublik Deutschland. Germany is a republic (Republik) and is made up of 16 states (Bundesländer)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-213",
     "scope": "general",
     "number": 213,
     "text": {
-      "de": "Wie viele Einwohner hat Deutschland?"
+      "de": "Wie viele Einwohner hat Deutschland?",
+      "tr": "Almanya'nın nüfusu kaçtır?",
+      "en": "How many inhabitants does Germany have?"
     },
     "answers": [
       {
-        "de": "70 Millionen"
+        "de": "70 Millionen",
+        "tr": "70 milyon",
+        "en": "70 million"
       },
       {
-        "de": "78 Millionen"
+        "de": "78 Millionen",
+        "tr": "78 milyon",
+        "en": "78 million"
       },
       {
-        "de": "84 Millionen"
+        "de": "84 Millionen",
+        "tr": "84 milyon",
+        "en": "84 million"
       },
       {
-        "de": "90 Millionen"
+        "de": "90 Millionen",
+        "tr": "90 milyon",
+        "en": "90 million"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal İstatistik Dairesine (Statistisches Bundesamt) göre 30 Eylül 2026'da Almanya'da 83,2 milyon kişi yaşıyordu. Testteki resmî cevap 84 milyondur, dört cevap içinde buna en yakın olan da odur. Bu sayı değişebilir, sınavdan önce güncel durumu kontrol et.",
+      "en": "According to the Federal Statistical Office (Statistisches Bundesamt), 83.2 million people lived in Germany on 30 September 2026. The official answer in the test is 84 million, which is also the closest of the four. This number can change, so check the current situation before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-214",
     "scope": "general",
     "number": 214,
     "text": {
-      "de": "Welche Farben hat die deutsche Flagge?"
+      "de": "Welche Farben hat die deutsche Flagge?",
+      "tr": "Alman bayrağının renkleri nelerdir?",
+      "en": "What are the colours of the German flag?"
     },
     "answers": [
       {
-        "de": "schwarz-rot-gold"
+        "de": "schwarz-rot-gold",
+        "tr": "siyah, kırmızı, altın sarısı",
+        "en": "black, red, gold"
       },
       {
-        "de": "rot-weiß-schwarz"
+        "de": "rot-weiß-schwarz",
+        "tr": "kırmızı, beyaz, siyah",
+        "en": "red, white, black"
       },
       {
-        "de": "schwarz-rot-grün"
+        "de": "schwarz-rot-grün",
+        "tr": "siyah, kırmızı, yeşil",
+        "en": "black, red, green"
       },
       {
-        "de": "schwarz-gelb-rot"
+        "de": "schwarz-gelb-rot",
+        "tr": "siyah, sarı, kırmızı",
+        "en": "black, yellow, red"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 22. maddesi şöyle der: \"Die Bundesflagge ist schwarz-rot-gold.\" Renkleri yukarıdan aşağıya bu sırayla öğren. Son rengin resmî adı gelb (sarı) değil, gold'dur (altın sarısı).",
+      "en": "Article 22 of the constitution says: \"Die Bundesflagge ist schwarz-rot-gold.\" Learn the colours in this order, from top to bottom. The official name of the last colour is gold, not gelb (yellow)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-215",
     "scope": "general",
     "number": 215,
     "text": {
-      "de": "Wer wird als \"Kanzler der Deutschen Einheit\" bezeichnet?"
+      "de": "Wer wird als \"Kanzler der Deutschen Einheit\" bezeichnet?",
+      "tr": "Kime \"Alman birliğinin şansölyesi\" (Kanzler der Deutschen Einheit) denir?",
+      "en": "Who is called the \"Chancellor of German Unity\" (Kanzler der Deutschen Einheit)?"
     },
     "answers": [
       {
-        "de": "Gerhard Schröder"
+        "de": "Gerhard Schröder",
+        "tr": "Gerhard Schröder",
+        "en": "Gerhard Schröder"
       },
       {
-        "de": "Helmut Kohl"
+        "de": "Helmut Kohl",
+        "tr": "Helmut Kohl",
+        "en": "Helmut Kohl"
       },
       {
-        "de": "Konrad Adenauer"
+        "de": "Konrad Adenauer",
+        "tr": "Konrad Adenauer",
+        "en": "Konrad Adenauer"
       },
       {
-        "de": "Helmut Schmidt"
+        "de": "Helmut Schmidt",
+        "tr": "Helmut Schmidt",
+        "en": "Helmut Schmidt"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Helmut Kohl 1982'den 1998'e kadar federal şansölyeydi (Bundeskanzler). Almanya'nın 3 Ekim 1990'daki yeniden birleşmesi onun döneminde gerçekleşti. Einheit \"birlik\" demektir.",
+      "en": "Helmut Kohl was Federal Chancellor (Bundeskanzler) from 1982 to 1998. The reunification of Germany on 3 October 1990 took place during his time in office. Einheit means \"unity\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-216",
     "scope": "general",
     "number": 216,
     "text": {
-      "de": "Welches Symbol ist im Plenarsaal des Deutschen Bundestages zu sehen?"
+      "de": "Welches Symbol ist im Plenarsaal des Deutschen Bundestages zu sehen?",
+      "tr": "Alman Federal Meclisinin (Bundestag) genel kurul salonunda (Plenarsaal) hangi sembol görülür?",
+      "en": "Which symbol can be seen in the plenary chamber (Plenarsaal) of the German Bundestag?"
     },
     "answers": [
       {
-        "de": "der Bundesadler"
+        "de": "der Bundesadler",
+        "tr": "federal kartal",
+        "en": "the federal eagle"
       },
       {
-        "de": "die Fahne der Stadt Berlin"
+        "de": "die Fahne der Stadt Berlin",
+        "tr": "Berlin şehrinin bayrağı",
+        "en": "the flag of the city of Berlin"
       },
       {
-        "de": "der Reichsadler"
+        "de": "der Reichsadler",
+        "tr": "imparatorluk kartalı",
+        "en": "the imperial eagle"
       },
       {
-        "de": "die Reichskrone"
+        "de": "die Reichskrone",
+        "tr": "imparatorluk tacı",
+        "en": "the imperial crown"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Federal kartal (Bundesadler), Almanya'nın arma hayvanıdır. Daha eski Alman devletlerindeki kartala Reichsadler denir. Reichskrone ise Kutsal Roma İmparatorluğu'nun krallarının ve imparatorlarının tacıydı.",
+      "en": "The federal eagle (Bundesadler) is Germany's heraldic animal. The eagle of earlier German states is called the Reichsadler. The Reichskrone was the crown of the kings and emperors of the Holy Roman Empire."
+    },
     "image": "gen-216.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Cam kubbenin altında büyük, yuvarlak bir salon. Mavi koltuklarda yüzlerce insan yarım daire şeklinde oturuyor. Karşı tarafta, konuşma kürsüsünün arkasında kanatlarını açmış, açık gri renkte büyük bir kuş figürü asılı. Figürün altında bir Almanya bayrağı ve bir Avrupa bayrağı var.",
+      "en": "A large round hall under a glass dome. Hundreds of people are sitting on blue seats in a semicircle. Opposite them, behind the speaker's desk, hangs a large, light grey figure of a bird with spread wings. Below it are a German flag and a European flag."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-217",
     "scope": "general",
     "number": 217,
     "text": {
-      "de": "In welchem Zeitraum gab es die Deutsche Demokratische Republik (DDR)?"
+      "de": "In welchem Zeitraum gab es die Deutsche Demokratische Republik (DDR)?",
+      "tr": "Alman Demokratik Cumhuriyeti (DDR) hangi dönemde vardı?",
+      "en": "In which period did the German Democratic Republic (DDR) exist?"
     },
     "answers": [
       {
-        "de": "1919 bis 1927"
+        "de": "1919 bis 1927",
+        "tr": "1919'dan 1927'ye kadar",
+        "en": "1919 to 1927"
       },
       {
-        "de": "1933 bis 1945"
+        "de": "1933 bis 1945",
+        "tr": "1933'ten 1945'e kadar",
+        "en": "1933 to 1945"
       },
       {
-        "de": "1945 bis 1961"
+        "de": "1945 bis 1961",
+        "tr": "1945'ten 1961'e kadar",
+        "en": "1945 to 1961"
       },
       {
-        "de": "1949 bis 1990"
+        "de": "1949 bis 1990",
+        "tr": "1949'dan 1990'a kadar",
+        "en": "1949 to 1990"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Alman Demokratik Cumhuriyeti 7 Ekim 1949'da Sovyet işgal bölgesinde (Besatzungszone) kuruldu. 3 Ekim 1990'da Almanya Federal Cumhuriyeti'ne katılmasıyla sona erdi.",
+      "en": "The German Democratic Republic was founded in the Soviet occupation zone (Besatzungszone) on 7 October 1949. It ended when it joined the Federal Republic of Germany on 3 October 1990."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-218",
     "scope": "general",
     "number": 218,
     "text": {
-      "de": "Wie viele Bundesländer kamen bei der Wiedervereinigung 1990 zur Bundesrepublik Deutschland hinzu?"
+      "de": "Wie viele Bundesländer kamen bei der Wiedervereinigung 1990 zur Bundesrepublik Deutschland hinzu?",
+      "tr": "1990'daki yeniden birleşmede (Wiedervereinigung) Almanya Federal Cumhuriyeti'ne kaç eyalet eklendi?",
+      "en": "How many states were added to the Federal Republic of Germany at reunification (Wiedervereinigung) in 1990?"
     },
     "answers": [
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       },
       {
-        "de": "7"
+        "de": "7",
+        "tr": "7",
+        "en": "7"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu eyaletler Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen'dir. Doğu Berlin ise Batı Berlin'le birleşti ve Berlin eyaletinin bir parçası oldu, bu yüzden ayrıca sayılmaz.",
+      "en": "These states are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia. East Berlin was united with West Berlin and became part of the state of Berlin, so it is not counted separately."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-219",
     "scope": "general",
     "number": 219,
     "text": {
-      "de": "Die Bundesrepublik Deutschland hat die Grenzen von heute seit …"
+      "de": "Die Bundesrepublik Deutschland hat die Grenzen von heute seit …",
+      "tr": "Almanya Federal Cumhuriyeti bugünkü sınırlarına …",
+      "en": "The Federal Republic of Germany has had its present borders since …"
     },
     "answers": [
       {
-        "de": "1933"
+        "de": "1933",
+        "tr": "1933'ten beri sahiptir",
+        "en": "1933"
       },
       {
-        "de": "1949"
+        "de": "1949",
+        "tr": "1949'dan beri sahiptir",
+        "en": "1949"
       },
       {
-        "de": "1971"
+        "de": "1971",
+        "tr": "1971'den beri sahiptir",
+        "en": "1971"
       },
       {
-        "de": "1990"
+        "de": "1990",
+        "tr": "1990'dan beri sahiptir",
+        "en": "1990"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "1990'da Doğu Almanya (DDR) Federal Cumhuriyet'e katıldı. Aynı yıl imzalanan İki Artı Dört Antlaşması (Zwei-plus-Vier-Vertrag) ile Polonya sınırı da kesin olarak tanındı.",
+      "en": "In 1990, the GDR (DDR) joined the Federal Republic. In the Two Plus Four Treaty (Zwei-plus-Vier-Vertrag), signed in the same year, the border with Poland was also finally recognised."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-220",
@@ -7451,722 +7711,1150 @@
     "scope": "general",
     "number": 221,
     "text": {
-      "de": "Deutschland ist Mitglied des Schengener Abkommens. Was bedeutet das?"
+      "de": "Deutschland ist Mitglied des Schengener Abkommens. Was bedeutet das?",
+      "tr": "Almanya, Schengen Anlaşması'nın (Schengener Abkommen) üyesidir. Bu ne demektir?",
+      "en": "Germany is a member of the Schengen Agreement (Schengener Abkommen). What does that mean?"
     },
     "answers": [
       {
-        "de": "Deutsche können in viele Länder Europas ohne Passkontrolle reisen."
+        "de": "Deutsche können in viele Länder Europas ohne Passkontrolle reisen.",
+        "tr": "Almanlar Avrupa'nın birçok ülkesine pasaport kontrolü olmadan seyahat edebilir.",
+        "en": "Germans can travel to many countries in Europe without passport checks."
       },
       {
-        "de": "Alle Menschen können ohne Personenkontrolle in Deutschland einreisen."
+        "de": "Alle Menschen können ohne Personenkontrolle in Deutschland einreisen.",
+        "tr": "Bütün insanlar kimlik kontrolü olmadan Almanya'ya girebilir.",
+        "en": "All people can enter Germany without identity checks."
       },
       {
-        "de": "Deutsche können ohne Passkontrolle in jedes Land reisen."
+        "de": "Deutsche können ohne Passkontrolle in jedes Land reisen.",
+        "tr": "Almanlar pasaport kontrolü olmadan her ülkeye seyahat edebilir.",
+        "en": "Germans can travel to every country without passport checks."
       },
       {
-        "de": "Deutsche können in jedem Land mit dem Euro bezahlen."
+        "de": "Deutsche können in jedem Land mit dem Euro bezahlen.",
+        "tr": "Almanlar her ülkede euro ile ödeme yapabilir.",
+        "en": "Germans can pay with the euro in every country."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anlaşma, katılan ülkeler arasındaki sınırlarda sabit kontrolleri kaldırdı. Geçici kontroller yine de yapılabilir. Yanlış cevaplardaki alle (bütün) ve jedes (her) kelimelerine dikkat et.",
+      "en": "The agreement ended permanent checks at the borders between the participating countries. Temporary checks are still possible. Watch out for the words alle (all) and jedes (every) in the wrong answers."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-222",
     "scope": "general",
     "number": 222,
     "text": {
-      "de": "Welches Land ist ein Nachbarland von Deutschland?"
+      "de": "Welches Land ist ein Nachbarland von Deutschland?",
+      "tr": "Hangi ülke Almanya'nın komşusudur?",
+      "en": "Which country is a neighbour of Germany?"
     },
     "answers": [
       {
-        "de": "Ungarn"
+        "de": "Ungarn",
+        "tr": "Macaristan",
+        "en": "Hungary"
       },
       {
-        "de": "Portugal"
+        "de": "Portugal",
+        "tr": "Portekiz",
+        "en": "Portugal"
       },
       {
-        "de": "Spanien"
+        "de": "Spanien",
+        "tr": "İspanya",
+        "en": "Spain"
       },
       {
-        "de": "Schweiz"
+        "de": "Schweiz",
+        "tr": "İsviçre",
+        "en": "Switzerland"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'nın dokuz komşusu vardır: Danimarka, Polonya, Çekya, Avusturya, İsviçre, Fransa, Lüksemburg, Belçika ve Hollanda. İsviçre (Schweiz) güneydedir. Nachbarland \"komşu ülke\" demektir.",
+      "en": "Germany has nine neighbours: Denmark, Poland, Czechia, Austria, Switzerland, France, Luxembourg, Belgium, and the Netherlands. Switzerland (Schweiz) is in the south. Nachbarland means \"neighbouring country\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-223",
     "scope": "general",
     "number": 223,
     "text": {
-      "de": "Welches Land ist ein Nachbarland von Deutschland?"
+      "de": "Welches Land ist ein Nachbarland von Deutschland?",
+      "tr": "Hangi ülke Almanya'nın komşusudur?",
+      "en": "Which country is a neighbour of Germany?"
     },
     "answers": [
       {
-        "de": "Rumänien"
+        "de": "Rumänien",
+        "tr": "Romanya",
+        "en": "Romania"
       },
       {
-        "de": "Bulgarien"
+        "de": "Bulgarien",
+        "tr": "Bulgaristan",
+        "en": "Bulgaria"
       },
       {
-        "de": "Polen"
+        "de": "Polen",
+        "tr": "Polonya",
+        "en": "Poland"
       },
       {
-        "de": "Griechenland"
+        "de": "Griechenland",
+        "tr": "Yunanistan",
+        "en": "Greece"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Polonya (Polen) Almanya'nın doğusundadır. Sınırın büyük bölümü Oder ve Neiße nehirlerini izler. Diğer üç ülke Avrupa'nın güneydoğusundadır ve Almanya'ya sınırı yoktur.",
+      "en": "Poland (Polen) is to the east of Germany. Most of the border follows the rivers Oder and Neisse (Neiße). The other three countries are in southeastern Europe and do not border Germany."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-224",
     "scope": "general",
     "number": 224,
     "text": {
-      "de": "Was bedeutet die Abkürzung EU?"
+      "de": "Was bedeutet die Abkürzung EU?",
+      "tr": "EU kısaltması ne anlama gelir?",
+      "en": "What does the abbreviation EU mean?"
     },
     "answers": [
       {
-        "de": "Europäische Unternehmen"
+        "de": "Europäische Unternehmen",
+        "tr": "Europäische Unternehmen (Avrupa Şirketleri)",
+        "en": "Europäische Unternehmen (European Companies)"
       },
       {
-        "de": "Europäische Union"
+        "de": "Europäische Union",
+        "tr": "Europäische Union (Avrupa Birliği)",
+        "en": "Europäische Union (European Union)"
       },
       {
-        "de": "Einheitliche Union"
+        "de": "Einheitliche Union",
+        "tr": "Einheitliche Union (Tek Tip Birlik)",
+        "en": "Einheitliche Union (Uniform Union)"
       },
       {
-        "de": "Euro Union"
+        "de": "Euro Union",
+        "tr": "Euro Union (Euro Birliği)",
+        "en": "Euro Union (Euro Union)"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Europäische Union, Avrupa Birliğinin Almanca adıdır. Türkçede kısaltması AB, Almancada EU'dur. Almanya bu birliğin üyesidir.",
+      "en": "Europäische Union is the German name of the European Union. The abbreviation is the same in German and English. Germany is a member of this union."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-225",
     "scope": "general",
     "number": 225,
     "text": {
-      "de": "In welchem anderen Land gibt es eine große deutschsprachige Bevölkerung?"
+      "de": "In welchem anderen Land gibt es eine große deutschsprachige Bevölkerung?",
+      "tr": "Başka hangi ülkede Almanca konuşan büyük bir nüfus vardır?",
+      "en": "In which other country is there a large German-speaking population?"
     },
     "answers": [
       {
-        "de": "Tschechien"
+        "de": "Tschechien",
+        "tr": "Çekya'da",
+        "en": "Czechia"
       },
       {
-        "de": "Norwegen"
+        "de": "Norwegen",
+        "tr": "Norveç'te",
+        "en": "Norway"
       },
       {
-        "de": "Spanien"
+        "de": "Spanien",
+        "tr": "İspanya'da",
+        "en": "Spain"
       },
       {
-        "de": "Österreich"
+        "de": "Österreich",
+        "tr": "Avusturya'da",
+        "en": "Austria"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Avusturya'nın (Österreich) resmî dili Almancadır ve ülkenin yaklaşık 9,2 milyon nüfusu vardır. İsviçre'nin bir bölümünde de Almanca konuşulur.",
+      "en": "German is the official language of Austria (Österreich), which has about 9.2 million inhabitants. German is also spoken in part of Switzerland."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-226",
     "scope": "general",
     "number": 226,
     "text": {
-      "de": "Welche ist die Flagge der Europäischen Union?"
+      "de": "Welche ist die Flagge der Europäischen Union?",
+      "tr": "Avrupa Birliğinin bayrağı hangisidir?",
+      "en": "Which is the flag of the European Union?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Avrupa bayrağında mavi zemin üzerinde daire şeklinde dizilmiş on iki altın sarısı yıldız vardır. Yıldızların sayısı üye ülkelerin sayısını göstermez, birliği ve bütünlüğü simgeler. Bild 1 ABD'nin, Bild 3 Birleşmiş Milletlerin bayrağıdır.",
+      "en": "The European flag has twelve golden stars in a circle on a blue background. The number of stars is not the number of member states: it stands for unity and completeness. Bild 1 is the flag of the USA, and Bild 3 is the flag of the United Nations."
+    },
     "image": "gen-226.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört bayrak. Bild 1: kırmızı ve beyaz yatay çizgiler, sol üstte lacivert alan üzerinde beyaz yıldızlar. Bild 2: mavi zemin üzerinde daire şeklinde dizilmiş on iki altın sarısı yıldız. Bild 3: açık mavi zemin üzerinde iki dal arasında beyaz bir dünya haritası. Bild 4: mavi zemin üzerinde iç içe iki sarı C harfi, çevresinde sarı çizgiler ve noktalar.",
+      "en": "Four flags. Bild 1: red and white horizontal stripes, with white stars on a dark blue field at the top left. Bild 2: twelve golden stars in a circle on a blue background. Bild 3: a white world map between two branches on a light blue background. Bild 4: two yellow letters C, one inside the other, on a blue background, with yellow lines and dots around them."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-227",
     "scope": "general",
     "number": 227,
     "text": {
-      "de": "Welches Land ist ein Nachbarland von Deutschland?"
+      "de": "Welches Land ist ein Nachbarland von Deutschland?",
+      "tr": "Hangi ülke Almanya'nın komşusudur?",
+      "en": "Which country is a neighbour of Germany?"
     },
     "answers": [
       {
-        "de": "Finnland"
+        "de": "Finnland",
+        "tr": "Finlandiya",
+        "en": "Finland"
       },
       {
-        "de": "Dänemark"
+        "de": "Dänemark",
+        "tr": "Danimarka",
+        "en": "Denmark"
       },
       {
-        "de": "Norwegen"
+        "de": "Norwegen",
+        "tr": "Norveç",
+        "en": "Norway"
       },
       {
-        "de": "Schweden"
+        "de": "Schweden",
+        "tr": "İsveç",
+        "en": "Sweden"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Danimarka (Dänemark), Almanya'nın kuzeyindeki tek komşusudur ve Schleswig-Holstein eyaletine sınırı vardır. Finlandiya, Norveç ve İsveç ile Almanya arasında kara sınırı yoktur.",
+      "en": "Denmark (Dänemark) is Germany's only neighbour in the north and borders the state of Schleswig-Holstein. Germany has no land border with Finland, Norway, or Sweden."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-228",
     "scope": "general",
     "number": 228,
     "text": {
-      "de": "Wie wird der Beitritt der DDR zur Bundesrepublik Deutschland im Jahr 1990 allgemein genannt?"
+      "de": "Wie wird der Beitritt der DDR zur Bundesrepublik Deutschland im Jahr 1990 allgemein genannt?",
+      "tr": "Doğu Almanya'nın (DDR) 1990 yılında Almanya Federal Cumhuriyeti'ne katılmasına genel olarak ne ad verilir?",
+      "en": "What is the accession of the GDR (DDR) to the Federal Republic of Germany in 1990 generally called?"
     },
     "answers": [
       {
-        "de": "NATO-Osterweiterung"
+        "de": "NATO-Osterweiterung",
+        "tr": "NATO'nun doğuya genişlemesi",
+        "en": "eastward enlargement of NATO"
       },
       {
-        "de": "EU-Osterweiterung"
+        "de": "EU-Osterweiterung",
+        "tr": "AB'nin doğuya genişlemesi",
+        "en": "eastward enlargement of the EU"
       },
       {
-        "de": "Deutsche Wiedervereinigung"
+        "de": "Deutsche Wiedervereinigung",
+        "tr": "Almanya'nın yeniden birleşmesi",
+        "en": "German reunification"
       },
       {
-        "de": "Europäische Gemeinschaft"
+        "de": "Europäische Gemeinschaft",
+        "tr": "Avrupa Topluluğu",
+        "en": "European Community"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almancada buna Deutsche Wiedervereinigung denir: wieder \"yeniden\", Vereinigung \"birleşme\" demektir. Birleşme 3 Ekim 1990'da gerçekleşti. Bu gün Alman Birliği Günü (Tag der Deutschen Einheit) olarak kutlanır.",
+      "en": "In German, it is called Deutsche Wiedervereinigung: wieder means \"again\" and Vereinigung means \"unification\". It took place on 3 October 1990. This day is celebrated as the Day of German Unity (Tag der Deutschen Einheit)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-229",
     "scope": "general",
     "number": 229,
     "text": {
-      "de": "Welches Land ist ein Nachbarland von Deutschland?"
+      "de": "Welches Land ist ein Nachbarland von Deutschland?",
+      "tr": "Hangi ülke Almanya'nın komşusudur?",
+      "en": "Which country is a neighbour of Germany?"
     },
     "answers": [
       {
-        "de": "Spanien"
+        "de": "Spanien",
+        "tr": "İspanya",
+        "en": "Spain"
       },
       {
-        "de": "Bulgarien"
+        "de": "Bulgarien",
+        "tr": "Bulgaristan",
+        "en": "Bulgaria"
       },
       {
-        "de": "Norwegen"
+        "de": "Norwegen",
+        "tr": "Norveç",
+        "en": "Norway"
       },
       {
-        "de": "Luxemburg"
+        "de": "Luxemburg",
+        "tr": "Lüksemburg",
+        "en": "Luxembourg"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Lüksemburg (Luxemburg), Almanya'nın batısında küçük bir ülkedir. Rheinland-Pfalz ve Saarland eyaletlerine sınırı vardır.",
+      "en": "Luxembourg (Luxemburg) is a small country to the west of Germany. It borders the states of Rhineland-Palatinate and Saarland."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-230",
     "scope": "general",
     "number": 230,
     "text": {
-      "de": "Das Europäische Parlament wird regelmäßig gewählt, nämlich alle …"
+      "de": "Das Europäische Parlament wird regelmäßig gewählt, nämlich alle …",
+      "tr": "Avrupa Parlamentosu düzenli olarak seçilir, yani …",
+      "en": "The European Parliament is elected regularly, namely every …"
     },
     "answers": [
       {
-        "de": "5 Jahre."
+        "de": "5 Jahre.",
+        "tr": "5 yılda bir.",
+        "en": "5 years."
       },
       {
-        "de": "6 Jahre."
+        "de": "6 Jahre.",
+        "tr": "6 yılda bir.",
+        "en": "6 years."
       },
       {
-        "de": "7 Jahre."
+        "de": "7 Jahre.",
+        "tr": "7 yılda bir.",
+        "en": "7 years."
       },
       {
-        "de": "8 Jahre."
+        "de": "8 Jahre.",
+        "tr": "8 yılda bir.",
+        "en": "8 years."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Avrupa Parlamentosu (Europäisches Parlament) 1979'dan beri beş yılda bir doğrudan seçilir. Bunu dört yıl için seçilen Federal Meclis (Bundestag) ile karıştırma.",
+      "en": "The European Parliament (Europäisches Parlament) has been directly elected every five years since 1979. Do not mix it up with the Bundestag, which is elected for four years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-231",
     "scope": "general",
     "number": 231,
     "text": {
-      "de": "Was bedeutet der Begriff \"europäische Integration\"?"
+      "de": "Was bedeutet der Begriff \"europäische Integration\"?",
+      "tr": "\"Europäische Integration\" (Avrupa entegrasyonu) terimi ne anlama gelir?",
+      "en": "What does the term \"europäische Integration\" (European integration) mean?"
     },
     "answers": [
       {
-        "de": "Damit sind amerikanische Einwanderinnen und Einwanderer in Europa gemeint."
+        "de": "Damit sind amerikanische Einwanderinnen und Einwanderer in Europa gemeint.",
+        "tr": "Bu terimle Avrupa'ya göç etmiş Amerikalılar kastedilir.",
+        "en": "This refers to Americans who have immigrated to Europe."
       },
       {
-        "de": "Der Begriff meint den Einwanderungsstopp nach Europa."
+        "de": "Der Begriff meint den Einwanderungsstopp nach Europa.",
+        "tr": "Terim, Avrupa'ya göçün durdurulmasını ifade eder.",
+        "en": "The term means a stop to immigration to Europe."
       },
       {
-        "de": "Damit sind europäische Auswanderinnen und Auswanderer in den USA gemeint."
+        "de": "Damit sind europäische Auswanderinnen und Auswanderer in den USA gemeint.",
+        "tr": "Bu terimle ABD'ye göç etmiş Avrupalılar kastedilir.",
+        "en": "This refers to Europeans who have emigrated to the USA."
       },
       {
-        "de": "Der Begriff meint den Zusammenschluss europäischer Staaten zur EU."
+        "de": "Der Begriff meint den Zusammenschluss europäischer Staaten zur EU.",
+        "tr": "Terim, Avrupa devletlerinin AB olarak birleşmesini ifade eder.",
+        "en": "The term means European states joining together to form the EU."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Integration burada göçmenlerin uyumu değil, devletlerin adım adım birbirine yakınlaşması demektir. Bu süreç 1950'li yıllarda altı ülkeyle başladı. Zusammenschluss \"birleşme\" demektir.",
+      "en": "Integration here does not mean the integration of immigrants, but countries moving closer together step by step. This process began with six countries in the 1950s. Zusammenschluss means \"joining together\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-232",
     "scope": "general",
     "number": 232,
     "text": {
-      "de": "Wer wird bei der Europawahl gewählt?"
+      "de": "Wer wird bei der Europawahl gewählt?",
+      "tr": "Avrupa seçiminde (Europawahl) kim seçilir?",
+      "en": "Who is elected in the European election (Europawahl)?"
     },
     "answers": [
       {
-        "de": "die Europäische Kommission"
+        "de": "die Europäische Kommission",
+        "tr": "Avrupa Komisyonu",
+        "en": "the European Commission"
       },
       {
-        "de": "die Länder, die in die EU eintreten dürfen"
+        "de": "die Länder, die in die EU eintreten dürfen",
+        "tr": "AB'ye girebilecek ülkeler",
+        "en": "the countries that are allowed to join the EU"
       },
       {
-        "de": "die Abgeordneten des Europäischen Parlaments"
+        "de": "die Abgeordneten des Europäischen Parlaments",
+        "tr": "Avrupa Parlamentosu milletvekilleri",
+        "en": "the members of the European Parliament"
       },
       {
-        "de": "die europäische Verfassung"
+        "de": "die europäische Verfassung",
+        "tr": "Avrupa anayasası",
+        "en": "the European constitution"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Avrupa Parlamentosunda (Europäisches Parlament) her üye ülkenin milletvekilleri vardır. Almanya'da bu seçimde oy verme yaşı 16'dır. Abgeordnete \"milletvekilleri\" demektir.",
+      "en": "The European Parliament (Europäisches Parlament) has members from every member state. In Germany, the voting age for this election is 16. Abgeordnete means \"members of parliament\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-233",
     "scope": "general",
     "number": 233,
     "text": {
-      "de": "Welches Land ist ein Nachbarland von Deutschland?"
+      "de": "Welches Land ist ein Nachbarland von Deutschland?",
+      "tr": "Hangi ülke Almanya'nın komşusudur?",
+      "en": "Which country is a neighbour of Germany?"
     },
     "answers": [
       {
-        "de": "Tschechien"
+        "de": "Tschechien",
+        "tr": "Çekya",
+        "en": "Czechia"
       },
       {
-        "de": "Bulgarien"
+        "de": "Bulgarien",
+        "tr": "Bulgaristan",
+        "en": "Bulgaria"
       },
       {
-        "de": "Griechenland"
+        "de": "Griechenland",
+        "tr": "Yunanistan",
+        "en": "Greece"
       },
       {
-        "de": "Portugal"
+        "de": "Portugal",
+        "tr": "Portekiz",
+        "en": "Portugal"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Çekya (Tschechien) Almanya'nın doğusundadır. Sachsen ve Bayern eyaletlerine sınırı vardır.",
+      "en": "Czechia (Tschechien) is to the east of Germany. It borders the states of Saxony and Bavaria."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-234",
     "scope": "general",
     "number": 234,
     "text": {
-      "de": "Wo ist ein Sitz des Europäischen Parlaments?"
+      "de": "Wo ist ein Sitz des Europäischen Parlaments?",
+      "tr": "Avrupa Parlamentosunun merkezlerinden biri nerededir?",
+      "en": "Where is one of the seats of the European Parliament?"
     },
     "answers": [
       {
-        "de": "London"
+        "de": "London",
+        "tr": "Londra'da",
+        "en": "London"
       },
       {
-        "de": "Paris"
+        "de": "Paris",
+        "tr": "Paris'te",
+        "en": "Paris"
       },
       {
-        "de": "Berlin"
+        "de": "Berlin",
+        "tr": "Berlin'de",
+        "en": "Berlin"
       },
       {
-        "de": "Straßburg"
+        "de": "Straßburg",
+        "tr": "Strazburg'da",
+        "en": "Strasbourg"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Parlamentonun resmî merkezi Fransa'daki Strazburg'dur (Straßburg). Parlamento ayrıca Brüksel'de ve Lüksemburg'da çalışır.",
+      "en": "The official seat of the Parliament is Strasbourg (Straßburg) in France. The Parliament also works in Brussels and Luxembourg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-235",
     "scope": "general",
     "number": 235,
     "text": {
-      "de": "Der damalige französische Staatspräsident François Mitterrand und der damalige deutsche Bundeskanzler Helmut Kohl gedenken in Verdun gemeinsam der Toten beider Weltkriege. Welches Ziel der Europäischen Union wird bei diesem Treffen deutlich?"
+      "de": "Der damalige französische Staatspräsident François Mitterrand und der damalige deutsche Bundeskanzler Helmut Kohl gedenken in Verdun gemeinsam der Toten beider Weltkriege. Welches Ziel der Europäischen Union wird bei diesem Treffen deutlich?",
+      "tr": "Dönemin Fransa cumhurbaşkanı François Mitterrand ile dönemin Almanya federal şansölyesi Helmut Kohl, Verdun'de her iki dünya savaşının ölülerini birlikte anıyor. Bu buluşmada Avrupa Birliğinin hangi hedefi açıkça görülür?",
+      "en": "The then French President François Mitterrand and the then German Federal Chancellor Helmut Kohl together commemorate the dead of both world wars in Verdun. Which goal of the European Union becomes clear at this meeting?"
     },
     "answers": [
       {
-        "de": "Freundschaft zwischen England und Deutschland"
+        "de": "Freundschaft zwischen England und Deutschland",
+        "tr": "İngiltere ile Almanya arasında dostluk",
+        "en": "friendship between England and Germany"
       },
       {
-        "de": "Reisefreiheit in alle Länder der EU"
+        "de": "Reisefreiheit in alle Länder der EU",
+        "tr": "AB'nin bütün ülkelerine seyahat özgürlüğü",
+        "en": "freedom to travel to all countries of the EU"
       },
       {
-        "de": "Frieden und Sicherheit in den Ländern der EU"
+        "de": "Frieden und Sicherheit in den Ländern der EU",
+        "tr": "AB ülkelerinde barış ve güvenlik",
+        "en": "peace and security in the countries of the EU"
       },
       {
-        "de": "einheitliche Feiertage in den Ländern der EU"
+        "de": "einheitliche Feiertage in den Ländern der EU",
+        "tr": "AB ülkelerinde ortak resmî tatil günleri",
+        "en": "standardised public holidays in the countries of the EU"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Almanya ile Fransa iki dünya savaşında birbirine karşı savaştı, 1916'da Verdun'de çok kanlı bir muharebe oldu. İki siyasetçi 22 Eylül 1984'te orada el ele tutuşarak barışın önemini gösterdi. Frieden \"barış\" demektir.",
+      "en": "Germany and France fought against each other in two world wars, and a very bloody battle took place at Verdun in 1916. By holding hands there on 22 September 1984, the two politicians showed the importance of peace. Frieden means \"peace\"."
+    },
     "image": "gen-235.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Renkli fotoğraf. Koyu renk paltolu iki adam taş döşeli bir alanda el ele duruyor. Önlerinde mavi, beyaz, kırmızı ve siyah, kırmızı, altın sarısı bayraklarla örtülü bir tabut, iki yanlarında kırmızı çiçekli birer çelenk var. Arkada büyük bir kalabalık onları izliyor.",
+      "en": "A colour photo. Two men in dark coats stand hand in hand on a paved square. In front of them is a coffin covered with flags in blue, white, and red and in black, red, and gold. On each side is a wreath with red flowers. A large crowd is watching behind them."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-236",
     "scope": "general",
     "number": 236,
     "text": {
-      "de": "Wie viele Mitgliedstaaten hat die EU heute?"
+      "de": "Wie viele Mitgliedstaaten hat die EU heute?",
+      "tr": "AB'nin bugün kaç üye devleti vardır?",
+      "en": "How many member states does the EU have today?"
     },
     "answers": [
       {
-        "de": "21"
+        "de": "21",
+        "tr": "21",
+        "en": "21"
       },
       {
-        "de": "23"
+        "de": "23",
+        "tr": "23",
+        "en": "23"
       },
       {
-        "de": "25"
+        "de": "25",
+        "tr": "25",
+        "en": "25"
       },
       {
-        "de": "27"
+        "de": "27",
+        "tr": "27",
+        "en": "27"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Birleşik Krallık 31 Ocak 2020'de Avrupa Birliğinden (Europäische Union) ayrıldı, o zamandan beri 27 üye vardır. Yeni ülkeler katılırsa bu cevap değişebilir. Sınavdan önce güncel sayıyı kontrol et.",
+      "en": "The United Kingdom left the European Union (Europäische Union) on 31 January 2020, and there have been 27 members since then. This answer can change if new countries join. Check the current number before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-237",
     "scope": "general",
     "number": 237,
     "text": {
-      "de": "2007 wurde das 50-jährige Jubiläum der \"Römischen Verträge\" gefeiert. Was war der Inhalt der Verträge?"
+      "de": "2007 wurde das 50-jährige Jubiläum der \"Römischen Verträge\" gefeiert. Was war der Inhalt der Verträge?",
+      "tr": "2007'de \"Roma Antlaşmaları\"nın (Römische Verträge) 50. yıl dönümü kutlandı. Bu antlaşmaların içeriği neydi?",
+      "en": "In 2007, the 50th anniversary of the \"Treaties of Rome\" (Römische Verträge) was celebrated. What was the content of the treaties?"
     },
     "answers": [
       {
-        "de": "Beitritt Deutschlands zur NATO"
+        "de": "Beitritt Deutschlands zur NATO",
+        "tr": "Almanya'nın NATO'ya katılması",
+        "en": "Germany joining NATO"
       },
       {
-        "de": "Gründung der Europäischen Wirtschaftsgemeinschaft (EWG)"
+        "de": "Gründung der Europäischen Wirtschaftsgemeinschaft (EWG)",
+        "tr": "Avrupa Ekonomik Topluluğunun (EWG) kurulması",
+        "en": "the founding of the European Economic Community (EWG)"
       },
       {
-        "de": "Verpflichtung Deutschlands zu Reparationsleistungen"
+        "de": "Verpflichtung Deutschlands zu Reparationsleistungen",
+        "tr": "Almanya'nın savaş tazminatı ödemekle yükümlü tutulması",
+        "en": "Germany's obligation to pay reparations"
       },
       {
-        "de": "Festlegung der Oder-Neiße-Linie als Ostgrenze"
+        "de": "Festlegung der Oder-Neiße-Linie als Ostgrenze",
+        "tr": "Oder-Neiße hattının doğu sınırı olarak belirlenmesi",
+        "en": "the establishment of the Oder-Neisse line as the eastern border"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Altı devlet antlaşmaları 25 Mart 1957'de Roma'da imzaladı: Almanya Federal Cumhuriyeti, Fransa, İtalya, Belçika, Hollanda ve Lüksemburg. Bu topluluk Avrupa Birliğinin öncülerinden biridir. EWG kısaltmasındaki W, Wirtschaft (ekonomi) kelimesinden gelir.",
+      "en": "Six states signed the treaties in Rome on 25 March 1957: the Federal Republic of Germany, France, Italy, Belgium, the Netherlands, and Luxembourg. This community was one of the forerunners of the European Union. The W in EWG stands for Wirtschaft (economy)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-238",
     "scope": "general",
     "number": 238,
     "text": {
-      "de": "An welchen Orten arbeitet das Europäische Parlament?"
+      "de": "An welchen Orten arbeitet das Europäische Parlament?",
+      "tr": "Avrupa Parlamentosu hangi yerlerde çalışır?",
+      "en": "In which places does the European Parliament work?"
     },
     "answers": [
       {
-        "de": "Paris, London und Den Haag"
+        "de": "Paris, London und Den Haag",
+        "tr": "Paris, Londra ve Lahey'de",
+        "en": "Paris, London, and The Hague"
       },
       {
-        "de": "Straßburg, Luxemburg und Brüssel"
+        "de": "Straßburg, Luxemburg und Brüssel",
+        "tr": "Strazburg, Lüksemburg ve Brüksel'de",
+        "en": "Strasbourg, Luxembourg, and Brussels"
       },
       {
-        "de": "Rom, Bern und Wien"
+        "de": "Rom, Bern und Wien",
+        "tr": "Roma, Bern ve Viyana'da",
+        "en": "Rome, Bern, and Vienna"
       },
       {
-        "de": "Bonn, Zürich und Mailand"
+        "de": "Bonn, Zürich und Mailand",
+        "tr": "Bonn, Zürih ve Milano'da",
+        "en": "Bonn, Zurich, and Milan"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Strazburg (Straßburg) parlamentonun resmî merkezidir. Komisyonlar ve siyasi gruplar Brüksel'de (Brüssel) toplanır, yönetimin bir bölümü ise Lüksemburg'dadır (Luxemburg).",
+      "en": "Strasbourg (Straßburg) is the official seat of the Parliament. The committees and political groups meet in Brussels (Brüssel), and part of the administration is in Luxembourg (Luxemburg)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-239",
     "scope": "general",
     "number": 239,
     "text": {
-      "de": "Durch welche Verträge schloss sich die Bundesrepublik Deutschland mit anderen Staaten zur Europäischen Wirtschaftsgemeinschaft zusammen?"
+      "de": "Durch welche Verträge schloss sich die Bundesrepublik Deutschland mit anderen Staaten zur Europäischen Wirtschaftsgemeinschaft zusammen?",
+      "tr": "Almanya Federal Cumhuriyeti ile başka devletler hangi antlaşmalarla Avrupa Ekonomik Topluluğunu (Europäische Wirtschaftsgemeinschaft) kurdu?",
+      "en": "Through which treaties did the Federal Republic of Germany join with other states to form the European Economic Community (Europäische Wirtschaftsgemeinschaft)?"
     },
     "answers": [
       {
-        "de": "durch die \"Hamburger Verträge\""
+        "de": "durch die \"Hamburger Verträge\"",
+        "tr": "\"Hamburg Antlaşmaları\" ile",
+        "en": "through the \"Treaties of Hamburg\""
       },
       {
-        "de": "durch die \"Römischen Verträge\""
+        "de": "durch die \"Römischen Verträge\"",
+        "tr": "\"Roma Antlaşmaları\" ile",
+        "en": "through the \"Treaties of Rome\""
       },
       {
-        "de": "durch die \"Pariser Verträge\""
+        "de": "durch die \"Pariser Verträge\"",
+        "tr": "\"Paris Antlaşmaları\" ile",
+        "en": "through the \"Treaties of Paris\""
       },
       {
-        "de": "durch die \"Londoner Verträge\""
+        "de": "durch die \"Londoner Verträge\"",
+        "tr": "\"Londra Antlaşmaları\" ile",
+        "en": "through the \"Treaties of London\""
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Roma Antlaşmaları (Römische Verträge) 1957'de Roma'da imzalandı ve 1 Ocak 1958'de yürürlüğe girdi. Paris Antlaşmaları (Pariser Verträge) ise 1955'te yürürlüğe girdi ve örneğin Federal Cumhuriyet'in NATO'ya katılmasını düzenledi.",
+      "en": "The Treaties of Rome (Römische Verträge) were signed in Rome in 1957 and came into force on 1 January 1958. The Treaties of Paris (Pariser Verträge) came into force in 1955 and dealt with the Federal Republic joining NATO, for example."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-240",
     "scope": "general",
     "number": 240,
     "text": {
-      "de": "Seit wann bezahlt man in Deutschland mit dem Euro in bar?"
+      "de": "Seit wann bezahlt man in Deutschland mit dem Euro in bar?",
+      "tr": "Almanya'da ne zamandan beri nakit olarak euro ile ödeme yapılıyor?",
+      "en": "Since when have people in Germany been paying in cash with the euro?"
     },
     "answers": [
       {
-        "de": "1995"
+        "de": "1995",
+        "tr": "1995'ten beri",
+        "en": "1995"
       },
       {
-        "de": "1998"
+        "de": "1998",
+        "tr": "1998'den beri",
+        "en": "1998"
       },
       {
-        "de": "2002"
+        "de": "2002",
+        "tr": "2002'den beri",
+        "en": "2002"
       },
       {
-        "de": "2005"
+        "de": "2005",
+        "tr": "2005'ten beri",
+        "en": "2005"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Euro banknotları ve madenî paraları 1 Ocak 2002'de geldi ve Alman markının (D-Mark) yerini aldı. Nakit olmayan ödemelerde euro 1999'dan beri vardı. Bar zahlen \"nakit ödemek\" demektir.",
+      "en": "Euro banknotes and coins arrived on 1 January 2002 and replaced the German mark (D-Mark). For payments without cash, the euro had existed since 1999. Bar zahlen means \"to pay in cash\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-241",
     "scope": "general",
     "number": 241,
     "text": {
-      "de": "Frau Seger bekommt ein Kind. Was muss sie tun, um Elterngeld zu erhalten?"
+      "de": "Frau Seger bekommt ein Kind. Was muss sie tun, um Elterngeld zu erhalten?",
+      "tr": "Bayan Seger'in bir çocuğu olacak. Ebeveyn parası (Elterngeld) almak için ne yapması gerekir?",
+      "en": "Ms Seger is having a baby. What must she do to receive parental allowance (Elterngeld)?"
     },
     "answers": [
       {
-        "de": "Sie muss an ihre Krankenkasse schreiben."
+        "de": "Sie muss an ihre Krankenkasse schreiben.",
+        "tr": "Sağlık sigortasına yazması gerekir.",
+        "en": "She must write to her health insurance company."
       },
       {
-        "de": "Sie muss einen Antrag bei der Elterngeldstelle stellen."
+        "de": "Sie muss einen Antrag bei der Elterngeldstelle stellen.",
+        "tr": "Ebeveyn parası dairesine başvuruda bulunması gerekir.",
+        "en": "She must submit an application to the parental allowance office."
       },
       {
-        "de": "Sie muss nichts tun, denn sie bekommt automatisch Elterngeld."
+        "de": "Sie muss nichts tun, denn sie bekommt automatisch Elterngeld.",
+        "tr": "Hiçbir şey yapması gerekmez, çünkü ebeveyn parasını otomatik olarak alır.",
+        "en": "She does not have to do anything, because she receives parental allowance automatically."
       },
       {
-        "de": "Sie muss das Arbeitsamt um Erlaubnis bitten."
+        "de": "Sie muss das Arbeitsamt um Erlaubnis bitten.",
+        "tr": "İş kurumundan izin istemesi gerekir.",
+        "en": "She must ask the employment office for permission."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ebeveyn parası için yazılı başvuru gerekir. Geriye dönük olarak yalnızca son üç ay için ödenir, bu yüzden başvuruyu geciktirme. Einen Antrag stellen \"başvuruda bulunmak\" demektir.",
+      "en": "Parental allowance requires a written application. It is only paid for up to three months before the application, so do not wait too long. Einen Antrag stellen means \"to submit an application\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-242",
     "scope": "general",
     "number": 242,
     "text": {
-      "de": "Wer entscheidet, ob ein Kind in Deutschland in den Kindergarten geht?"
+      "de": "Wer entscheidet, ob ein Kind in Deutschland in den Kindergarten geht?",
+      "tr": "Almanya'da bir çocuğun anaokuluna (Kindergarten) gidip gitmeyeceğine kim karar verir?",
+      "en": "Who decides whether a child in Germany goes to kindergarten?"
     },
     "answers": [
       {
-        "de": "der Staat"
+        "de": "der Staat",
+        "tr": "devlet",
+        "en": "the state"
       },
       {
-        "de": "die Bundesländer"
+        "de": "die Bundesländer",
+        "tr": "eyaletler",
+        "en": "the federal states"
       },
       {
-        "de": "die Eltern/die Erziehungsberechtigten"
+        "de": "die Eltern/die Erziehungsberechtigten",
+        "tr": "anne baba/veliler",
+        "en": "the parents/legal guardians"
       },
       {
-        "de": "die Schulen"
+        "de": "die Schulen",
+        "tr": "okullar",
+        "en": "the schools"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Çocukların bir yaşından itibaren gündüz bakımı için bir yere hakkı vardır, ama bu hakkı kullanıp kullanmamaya aile karar verir. Okulda ise durum farklıdır: orada okula gitme zorunluluğu (Schulpflicht) vardır.",
+      "en": "From the age of one, children have a right to a place in day care, but the family decides whether to use it. School is different: there, compulsory schooling (Schulpflicht) applies."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-243",
     "scope": "general",
     "number": 243,
     "text": {
-      "de": "Maik und Sybille wollen mit Freunden an ihrem deutschen Wohnort eine Demonstration auf der Straße abhalten. Was müssen sie vorher tun?"
+      "de": "Maik und Sybille wollen mit Freunden an ihrem deutschen Wohnort eine Demonstration auf der Straße abhalten. Was müssen sie vorher tun?",
+      "tr": "Maik ve Sybille, Almanya'da oturdukları yerde arkadaşlarıyla birlikte sokakta bir gösteri (Demonstration) düzenlemek istiyor. Önce ne yapmaları gerekir?",
+      "en": "Maik and Sybille want to hold a demonstration with friends on the street in the place where they live in Germany. What must they do beforehand?"
     },
     "answers": [
       {
-        "de": "Sie müssen die Demonstration anmelden."
+        "de": "Sie müssen die Demonstration anmelden.",
+        "tr": "Gösteriyi bildirmeleri gerekir.",
+        "en": "They must register the demonstration."
       },
       {
-        "de": "Sie müssen nichts tun. Man darf in Deutschland jederzeit überall demonstrieren."
+        "de": "Sie müssen nichts tun. Man darf in Deutschland jederzeit überall demonstrieren.",
+        "tr": "Hiçbir şey yapmaları gerekmez. Almanya'da her zaman her yerde gösteri yapılabilir.",
+        "en": "They do not have to do anything. In Germany, people may demonstrate anywhere at any time."
       },
       {
-        "de": "Sie können gar nichts tun, denn Demonstrationen sind in Deutschland grundsätzlich verboten."
+        "de": "Sie können gar nichts tun, denn Demonstrationen sind in Deutschland grundsätzlich verboten.",
+        "tr": "Hiçbir şey yapamazlar, çünkü Almanya'da gösteriler ilke olarak yasaktır.",
+        "en": "They cannot do anything, because demonstrations are forbidden in Germany as a matter of principle."
       },
       {
-        "de": "Maik und Sybille müssen einen neuen Verein gründen, weil nur Vereine demonstrieren dürfen."
+        "de": "Maik und Sybille müssen einen neuen Verein gründen, weil nur Vereine demonstrieren dürfen.",
+        "tr": "Maik ve Sybille'nin yeni bir dernek kurması gerekir, çünkü yalnızca dernekler gösteri yapabilir.",
+        "en": "Maik and Sybille must found a new association, because only associations may demonstrate."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Toplanma özgürlüğü (Versammlungsfreiheit) Anayasa'nın 8. maddesinde yer alır. Açık havadaki bir gösteri normalde yetkili makama önceden bildirilir, ama izin almak gerekmez. Anmelden \"bildirmek\", erlauben ise \"izin vermek\" demektir.",
+      "en": "Freedom of assembly (Versammlungsfreiheit) is in Article 8 of the constitution. An open-air demonstration must normally be registered with the authority in advance, but no permission is needed. Anmelden means \"to register\" and erlauben means \"to allow\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-244",
     "scope": "general",
     "number": 244,
     "text": {
-      "de": "Welchen Schulabschluss braucht man normalerweise, um an einer Universität in Deutschland ein Studium zu beginnen?"
+      "de": "Welchen Schulabschluss braucht man normalerweise, um an einer Universität in Deutschland ein Studium zu beginnen?",
+      "tr": "Almanya'da bir üniversitede öğrenime başlamak için normalde hangi okul bitirme belgesi (Schulabschluss) gerekir?",
+      "en": "Which school-leaving qualification (Schulabschluss) do people normally need to start studying at a university in Germany?"
     },
     "answers": [
       {
-        "de": "das Abitur"
+        "de": "das Abitur",
+        "tr": "Abitur",
+        "en": "Abitur"
       },
       {
-        "de": "ein Diplom"
+        "de": "ein Diplom",
+        "tr": "Diplom",
+        "en": "Diplom"
       },
       {
-        "de": "die Prokura"
+        "de": "die Prokura",
+        "tr": "Prokura",
+        "en": "Prokura"
       },
       {
-        "de": "eine Gesellenprüfung"
+        "de": "eine Gesellenprüfung",
+        "tr": "Gesellenprüfung",
+        "en": "Gesellenprüfung"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Abitur, Almanya'daki en yüksek okul bitirme derecesidir. Başka yollar da vardır, örneğin ustalar (Meister) Abitur olmadan üniversiteye girebilir. Diplom üniversitede alınan bir derece, Gesellenprüfung kalfalık sınavı, Prokura ise bir şirketi temsil etme yetkisidir.",
+      "en": "The Abitur is the highest school-leaving qualification in Germany. There are other ways too: master craftspeople (Meister), for example, can go to university without it. A Diplom is a university degree, the Gesellenprüfung is the final exam of an apprenticeship in a skilled trade, and Prokura is the authority to represent a company."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-245",
     "scope": "general",
     "number": 245,
     "text": {
-      "de": "Wer darf in Deutschland nicht als Paar zusammenleben?"
+      "de": "Wer darf in Deutschland nicht als Paar zusammenleben?",
+      "tr": "Almanya'da kimlerin çift olarak birlikte yaşamasına izin verilmez?",
+      "en": "Who is not allowed to live together as a couple in Germany?"
     },
     "answers": [
       {
-        "de": "Hans (20 Jahre) und Marie (19 Jahre)"
+        "de": "Hans (20 Jahre) und Marie (19 Jahre)",
+        "tr": "Hans (20 yaşında) ve Marie (19 yaşında)",
+        "en": "Hans (20 years old) and Marie (19 years old)"
       },
       {
-        "de": "Tom (20 Jahre) und Klaus (45 Jahre)"
+        "de": "Tom (20 Jahre) und Klaus (45 Jahre)",
+        "tr": "Tom (20 yaşında) ve Klaus (45 yaşında)",
+        "en": "Tom (20 years old) and Klaus (45 years old)"
       },
       {
-        "de": "Sofie (35 Jahre) und Lisa (40 Jahre)"
+        "de": "Sofie (35 Jahre) und Lisa (40 Jahre)",
+        "tr": "Sofie (35 yaşında) ve Lisa (40 yaşında)",
+        "en": "Sofie (35 years old) and Lisa (40 years old)"
       },
       {
-        "de": "Anne (13 Jahre) und Tim (25 Jahre)"
+        "de": "Anne (13 Jahre) und Tim (25 Jahre)",
+        "tr": "Anne (13 yaşında) ve Tim (25 yaşında)",
+        "en": "Anne (13 years old) and Tim (25 years old)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ceza kanunu 14 yaşından küçükleri çocuk sayar ve cinsel istismara karşı korur. Yetişkinler ise cinsiyetleri ve aralarındaki yaş farkı ne olursa olsun birlikte yaşayabilir. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "Criminal law treats people under 14 as children and protects them from sexual abuse. Adults may live together whatever their gender and the age difference between them. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-246",
     "scope": "general",
     "number": 246,
     "text": {
-      "de": "Ab welchem Alter ist man in Deutschland volljährig?"
+      "de": "Ab welchem Alter ist man in Deutschland volljährig?",
+      "tr": "Almanya'da kaç yaşından itibaren reşit (volljährig) olunur?",
+      "en": "At what age do people come of age (volljährig) in Germany?"
     },
     "answers": [
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "19"
+        "de": "19",
+        "tr": "19",
+        "en": "19"
       },
       {
-        "de": "21"
+        "de": "21",
+        "tr": "21",
+        "en": "21"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu kural Medeni Kanun'un (Bürgerliches Gesetzbuch) 2. paragrafında yer alır. Evlenmek için de reşit olmak gerekir. Voll \"tam\", Jahr \"yıl\" demektir.",
+      "en": "This rule is in Section 2 of the Civil Code (Bürgerliches Gesetzbuch). People must also be of age to marry. Voll means \"full\" and Jahr means \"year\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-247",
     "scope": "general",
     "number": 247,
     "text": {
-      "de": "Eine Frau ist schwanger. Sie ist kurz vor und nach der Geburt ihres Kindes vom Gesetz besonders beschützt. Wie heißt dieser Schutz?"
+      "de": "Eine Frau ist schwanger. Sie ist kurz vor und nach der Geburt ihres Kindes vom Gesetz besonders beschützt. Wie heißt dieser Schutz?",
+      "tr": "Bir kadın hamile. Çocuğunun doğumundan kısa süre önce ve sonra kanun onu özel olarak koruyor. Bu korumanın adı nedir?",
+      "en": "A woman is pregnant. Shortly before and after the birth of her child, she has special protection by law. What is this protection called?"
     },
     "answers": [
       {
-        "de": "Elternzeit"
+        "de": "Elternzeit",
+        "tr": "Elternzeit (ebeveyn izni)",
+        "en": "Elternzeit (parental leave)"
       },
       {
-        "de": "Mutterschutz"
+        "de": "Mutterschutz",
+        "tr": "Mutterschutz (annelik koruması)",
+        "en": "Mutterschutz (maternity protection)"
       },
       {
-        "de": "Geburtsvorbereitung"
+        "de": "Geburtsvorbereitung",
+        "tr": "Geburtsvorbereitung (doğuma hazırlık)",
+        "en": "Geburtsvorbereitung (preparation for birth)"
       },
       {
-        "de": "Wochenbett"
+        "de": "Wochenbett",
+        "tr": "Wochenbett (lohusalık)",
+        "en": "Wochenbett (postnatal period)"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Koruma süresi normalde doğumdan önce altı, doğumdan sonra sekiz haftadır. İşveren bu sekiz haftada anneyi çalıştıramaz. Mutter \"anne\", Schutz \"koruma\" demektir.",
+      "en": "The protection period is normally six weeks before and eight weeks after the birth. In these eight weeks, the employer may not let the mother work. Mutter means \"mother\" and Schutz means \"protection\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-248",
     "scope": "general",
     "number": 248,
     "text": {
-      "de": "Die Erziehung der Kinder ist in Deutschland vor allem Aufgabe …"
+      "de": "Die Erziehung der Kinder ist in Deutschland vor allem Aufgabe …",
+      "tr": "Almanya'da çocukların yetiştirilmesi her şeyden önce …",
+      "en": "In Germany, bringing up children is above all the task of …"
     },
     "answers": [
       {
-        "de": "des Staates."
+        "de": "des Staates.",
+        "tr": "devletin görevidir.",
+        "en": "the state."
       },
       {
-        "de": "der Eltern."
+        "de": "der Eltern.",
+        "tr": "anne babanın görevidir.",
+        "en": "the parents."
       },
       {
-        "de": "der Großeltern."
+        "de": "der Großeltern.",
+        "tr": "büyükanne ve büyükbabanın görevidir.",
+        "en": "the grandparents."
       },
       {
-        "de": "der Schulen."
+        "de": "der Schulen.",
+        "tr": "okulların görevidir.",
+        "en": "the schools."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 6. maddesine göre çocukların bakımı ve yetiştirilmesi anne babanın doğal hakkı ve öncelikle onlara düşen bir yükümlülüktür. Devlet bunun nasıl yapıldığını gözetir. Erziehung \"yetiştirme, terbiye\" demektir.",
+      "en": "Under Article 6 of the constitution, the care and upbringing of children is the natural right of parents and a duty that is primarily theirs. The state watches over how they carry it out. Erziehung means \"upbringing\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-249",
     "scope": "general",
     "number": 249,
     "text": {
-      "de": "Wer ist in Deutschland hauptsächlich verantwortlich für die Kindererziehung?"
+      "de": "Wer ist in Deutschland hauptsächlich verantwortlich für die Kindererziehung?",
+      "tr": "Almanya'da çocukların yetiştirilmesinden esas olarak kim sorumludur?",
+      "en": "Who is mainly responsible for bringing up children in Germany?"
     },
     "answers": [
       {
-        "de": "der Staat"
+        "de": "der Staat",
+        "tr": "devlet",
+        "en": "the state"
       },
       {
-        "de": "die Eltern"
+        "de": "die Eltern",
+        "tr": "anne baba",
+        "en": "the parents"
       },
       {
-        "de": "die Verwandten"
+        "de": "die Verwandten",
+        "tr": "akrabalar",
+        "en": "the relatives"
       },
       {
-        "de": "die Schulen"
+        "de": "die Schulen",
+        "tr": "okullar",
+        "en": "the schools"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anne babanın, reşit olana kadar çocuğuna bakma hakkı ve yükümlülüğü vardır. Bunun hukuktaki adı velayettir (elterliche Sorge). Eltern \"anne baba\", Verwandte \"akrabalar\" demektir.",
+      "en": "Parents have the right and the duty to care for their child until the child comes of age. The legal term is parental custody (elterliche Sorge). Eltern means \"parents\" and Verwandte means \"relatives\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-250",
     "scope": "general",
     "number": 250,
     "text": {
-      "de": "In Deutschland hat man die besten Chancen auf einen gut bezahlten Arbeitsplatz, wenn man …"
+      "de": "In Deutschland hat man die besten Chancen auf einen gut bezahlten Arbeitsplatz, wenn man …",
+      "tr": "Almanya'da iyi ücretli bir iş bulma şansı hangi durumda en yüksektir? Kişi …",
+      "en": "In Germany, people have the best chance of getting a well-paid job if they …"
     },
     "answers": [
       {
-        "de": "katholisch ist."
+        "de": "katholisch ist.",
+        "tr": "Katolikse.",
+        "en": "are Catholic."
       },
       {
-        "de": "gut ausgebildet ist."
+        "de": "gut ausgebildet ist.",
+        "tr": "iyi bir eğitim almışsa.",
+        "en": "are well trained."
       },
       {
-        "de": "eine Frau ist."
+        "de": "eine Frau ist.",
+        "tr": "kadınsa.",
+        "en": "are women."
       },
       {
-        "de": "Mitglied einer Partei ist."
+        "de": "Mitglied einer Partei ist.",
+        "tr": "bir partinin üyesiyse.",
+        "en": "are members of a party."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mesleki eğitimi olmayanlar daha sık işsiz kalır. Anayasa'nın 3. maddesine göre kimse cinsiyeti, inancı veya siyasi görüşü yüzünden kayrılamaz veya mağdur edilemez. Ausbildung \"meslek eğitimi\" demektir.",
+      "en": "People without vocational training are unemployed more often. Under Article 3 of the constitution, nobody may be favoured or disadvantaged because of their sex, faith, or political opinions. Ausbildung means \"vocational training\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-251",

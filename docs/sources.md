@@ -49,7 +49,8 @@ How the answers are matched (`scripts/merge-answers.ts`):
   - gen-075 (federal president): most urgent, probably out of date from March 2027.
   - gen-072 and gen-073: change with the government or the Bundestag.
   - by-004, he-004, rp-004, sl-004, and sn-004: voting age 18 in local elections, depends on state law.
-  - gen-213 (population), gen-236 (number of EU members), and gen-297 (largest group of migrants).
+  - gen-213: Destatis gives 83.2 million for 30 September 2026 (read on 2026-12-22), and the number is falling. 84 million is still the closest of the four answers.
+  - gen-236 (number of EU members) and gen-297 (largest group of migrants).
   - gen-256: the rules for opening a restaurant differ by state, and some only require a notification. The explanation should not say that a permit is needed everywhere.
   - gen-066 (largest Jewish communities): depends on the number of members. German Wikipedia, read on 2026-12-22: Berlin over 10,000, Munich 9,148 (2024). No official figure was found for Berlin.
   - gen-071: the guest house in Meseberg ends in January 2027, and Bellevue is being renovated from summer 2026 to about 2034 (German Wikipedia, read on 2026-12-22). The correct answer stays, but BAMF may change the wrong ones.
