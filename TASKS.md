@@ -12,8 +12,8 @@ Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW
 |----|-------|-------------|--------|--------------|---------------------|-------|
 | M0-01 | Architecture and folder structure | `architect` | IN_PROGRESS | 0 | `docs/decisions.md` records: folder structure with `/content` and `/src` separate; routing and rendering approach (D1); language in URLs (D2); i18n library; package list with a reason for each; how content will be loaded later. No feature code. Other agents can build from it without further questions. | Follows D1 to D3. Reviewed by the human through the decision log. |
 | M0-02 | Project scaffold and quality gates | `frontend-dev` | TODO | 0 | Vite, React, TypeScript (strict), and Tailwind run with `npm run dev`. `lint`, `test`, and `build` scripts exist and pass, with one smoke test. `.gitignore` covers `node_modules`, build output, `.env*`, and `.DS_Store`. No unused starter files. Developer instructions (run, test, build) are documented. | Depends on M0-01. Orchestrator first runs `git init`, commits the existing files as a baseline, and moves the owner's guide to `docs/factory-guide.md` (D8). Reviewer: `code-reviewer`. |
-| M0-03 | Routing, i18n, and app layout | `frontend-dev` | TODO | 0 | Layout has header, main, and footer. The TR/EN switcher works by keyboard, persists after reload, and updates `<html lang>`. Default language follows D3. Every UI string is in the `tr` and `en` files. `/test` and `/b1` show a simple "coming soon" page, and unknown URLs show a not-found page. The footer shows both disclaimers and links to the legal pages. Light and dark mode follow the system. No horizontal scroll at 375px. Gates pass. | Depends on M0-02. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
-| M0-04 | Confirm tracking events for M0 | `product-analyst` | IN_PROGRESS | 0 | `docs/tracking-plan.md` states exactly where `module_selected` and `ui_language_changed` fire and with which properties. Metrics that cookieless tracking cannot measure are flagged, with a proposed replacement. No new events without a decision they support. | Can run beside M0-02. Follows D5. |
+| M0-03 | Routing, i18n, and app layout | `frontend-dev` | TODO | 0 | Layout has header, main, and footer. The TR/EN switcher works by keyboard, persists after reload, and updates `<html lang>`. Default language follows D3. Every UI string is in the `tr` and `en` files. `/test` and `/b1` show a simple "coming soon" page, and unknown URLs show a not-found page. The footer shows both disclaimers and links to the legal pages. Light and dark mode follow the system. No horizontal scroll at 375px. Gates pass. | Depends on M0-02. The language switcher must use client-side navigation (see the tracking plan). Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M0-04 | Confirm tracking events for M0 | `product-analyst` | DONE | 0 | `docs/tracking-plan.md` states exactly where `module_selected` and `ui_language_changed` fire and with which properties. Metrics that cookieless tracking cannot measure are flagged, with a proposed replacement. No new events without a decision they support. | Can run beside M0-02. Follows D5. Open for the human, not blocking M0: replacement metrics P1 and P2, and a possible `visit_started` event (decide before M4). |
 | M0-05 | Typed `track()` wrapper | `frontend-dev` | TODO | 0 | `track(event, properties)` lives in `src/analytics`. An event name or property that is not in the tracking plan fails type checking. It does nothing unless the environment flag is on. It never throws. `ui_language_changed` is wired. No keys in the repo; `.env.example` documents the flag. Gates pass. | Depends on M0-03 and M0-04. Follows D4. Reviewers: `code-reviewer`, `product-analyst`. |
 
 ### Batch 2: pages and delivery
@@ -29,6 +29,13 @@ Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW
 ### Milestone wrap-up (orchestrator)
 
 Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
+
+## Follow-ups for later milestones
+
+- M1: decide whether study mode fires `question_answered`, because it shows the answer straight away (requirements 4.3).
+- M1: `exam_started` must not fire again if an exam is resumed after a reload.
+- M2: define exactly when `flashcard_session_completed` fires, for example when a session is left early.
+- M3: `tip_completed` fires at most once per tip opening.
 
 ## Assumptions
 
