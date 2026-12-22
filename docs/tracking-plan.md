@@ -40,7 +40,7 @@ Limits of the measurable metrics:
 |-------|------------|------------|--------|
 | `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | planned |
 | `state_selected` | User picks or changes the state | `state` | planned |
-| `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | planned |
+| `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User changes the content language mode | `mode`: `de`, `de_tr`, `de_en` | planned |
 | `progress_exported` | User exports progress | none | planned |
 | `progress_imported` | User imports progress | none | planned |
@@ -91,6 +91,7 @@ type M0Events = {
 - **Decision it supports:** whether the default language rule (D3) is right. Many `en` to `tr` switches would suggest that Turkish speakers land on English.
 - **Fires:** once when the user picks the other language in the header switcher, in the switcher's own handler. `from` is the language before the switch, `to` is the one chosen.
 - **Must not fire:** on the automatic language choice at `/` (browser language or saved choice); on opening a `/tr/...` or `/en/...` URL directly; on browser back and forward between languages; on initial i18n setup or reload; when the user picks the language that is already active. Do not attach it to a general "language changed" listener or to route changes.
+- **New tab or window:** a Cmd, Ctrl, or Shift click on the other language counts once, although the current page keeps its language. The user chose that language and the choice is saved. A middle click or the context menu is not counted (accepted gap, as for `module_selected`).
 - **Not the same as** `content_language_mode_changed`, which is about question content.
 
 Both events lead to a new URL. Use client-side navigation: a full page load would start a new visit and could lose the event. Nothing may fire during prerendering.

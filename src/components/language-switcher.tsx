@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import { track } from "../analytics";
 import { useT } from "../i18n";
 import {
   LANGUAGES,
@@ -14,8 +15,12 @@ export function LanguageSwitcher() {
   const current = languageFromPath(pathname);
 
   function handleClick(to: Language) {
-    if (to === current) return;
+    if (!current || to === current) return;
     saveLanguage(to);
+    track(
+      "ui_language_changed",
+      to === "tr" ? { from: "en", to } : { from: "tr", to },
+    );
   }
 
   return (

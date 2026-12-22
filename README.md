@@ -24,6 +24,10 @@ npm ci
 
 Content validation (`npm run validate:content`) arrives in milestone M1, together with the first content.
 
+## Environment variables
+
+Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which for now only logs events to the browser console. See `.env.example`.
+
 ## More
 
 - [Factory guide](docs/factory-guide.md): how this project is built with a team of agents
