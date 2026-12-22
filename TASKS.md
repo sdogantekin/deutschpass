@@ -2,7 +2,100 @@
 
 Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `CHANGES_REQUESTED`, `DONE`, `BLOCKED`.
 
-## Current milestone: M0 Setup (done and approved, M1 not started)
+## Current milestone: M1 Citizenship test MVP (in progress)
+
+Two checkpoints: **data first**, then **UI and exam mode**. No UI task starts before the human approves the data.
+
+"Gates" means `npm run lint`, `npm run test`, `npm run validate:content` (from M1-04, when content exists), and `npm run build`. Reviewers named in a task must all return `APPROVE`.
+
+### Reuse terms: first check (2026-12-22, orchestrator)
+
+This is a reading of public sources, not legal advice. M1-01 completes it in `docs/sources.md`.
+
+| Part | What the sources say | Working conclusion |
+|------|----------------------|--------------------|
+| German questions and answer options | The catalog is Anlage 1 of a federal ordinance ([EinbTestV](https://www.gesetze-im-internet.de/einbtestv/anlage_1.html)). Ordinances have no copyright protection ([UrhG §5](https://www.gesetze-im-internet.de/urhg/__5.html) Abs. 1). | Publishing looks fine. Name the source and keep the text unchanged. |
+| Text that is only in the newer BAMF PDF | The ordinance was last amended on 2024-06-21; the [BAMF catalog](https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.html) is dated 2025-05-26. The catalog page and the BAMF Impressum give no reuse terms for text. | Open. M1-01 compares both versions and lists the differences. |
+| Correct answers | Not marked in the ordinance (checked for questions 1 to 177). The BAMF [online test centre](https://oet.bamf.de/ords/oetut/f?p=514:1) labels the correct answer of each question. It has a BAMF copyright line and no reuse terms. | Take only which answer is correct. Do not copy its explanations. Possible database rights are not checked. |
+| Images | The test centre says its images were provided by the IQB institute, and sends questions about image sources there. | **Not cleared.** Do not commit, push, or deploy any image until the human decides. |
+
+**Publication lock.** Until the human lifts it after M1-01: no official question text, answers, or images in any commit, push, or Vercel preview (previews are public). Raw source files stay in a git-ignored folder for the whole milestone. This also applies to test fixtures, review reports, and logs. Removing a file later does not help, because the git history is public.
+
+### Decisions P1 to P5 (approved by the human on 2026-12-22, see D16)
+
+| ID | Question | Decision |
+|----|----------|----------------|
+| P1 | Which source is binding for the German text? | The current BAMF PDF. The ordinance is used for comparison. |
+| P2 | May `content-engineer` download the PDF (9 MB, from bamf.de) and the ordinance text (from gesetze-im-internet.de)? | Yes, into the git-ignored folder. |
+| P3 | May a script read the correct answers from the test centre? | Yes: one slow run over the 460 questions, storing only which answer is correct. |
+| P4 | What happens with image questions? | The human asks BAMF and IQB for permission now. Until then the app shows these questions with a note and a link to BAMF, and leaves them out of practice and exams. M1-01 counts them, then the human confirms. |
+| P5 | Requirements 4.4 asks for offline use, but the PWA is in M4. | Keep offline in M4. M1 then meets 4.4 except for that point. |
+
+### Checkpoint 1: data
+
+#### Batch 1: official data
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-01 | Sources and reuse terms | `content-engineer` | IN_PROGRESS | 0 | `docs/sources.md` records for each source: URL, retrieval date, version, checksum, and reuse terms with links. It answers: Does the PDF contain usage terms, marked answers, or official topics? Which questions differ between PDF and ordinance? Which question numbers have images, and what kind? The raw folder is git-ignored. No official question text is in the commit. | Needs P1 and P2. Reviewer: `content-verifier`. **Stop afterwards:** the human decides on the publication lock and P4. |
+| M1-02 | Architecture for M1 | `architect` | IN_PROGRESS | 0 | `docs/decisions.md` covers: content loading (follows D13), question types, versioned progress storage with migration, exam state that survives a reload, store or no store, subroutes of `/test`, and how questions without a cleared image are marked. Any data model change is listed for the human. No feature code. | Can run beside M1-01. Reviewed by the human through the decision log. |
+| M1-03 | `validate:content` script | `content-engineer` | TODO | 0 | Fails on: a count other than 300 general and 10 per state, not exactly 4 answers, an invalid `correctIndex`, duplicate ids or numbers, a missing or unknown state, empty German text, a missing image file, an unknown status, and `draft` without both translations. Tests with invented fixtures prove each rule. CI runs it. | Depends on M1-02. Reviewer: `code-reviewer`. |
+| M1-04 | Parse the German catalog | `content-engineer` | TODO | 0 | A script creates the 460 questions with 4 answers each from the PDF, with no hand-typed text. A second run gives the same file. A second script compares every question with the ordinance, and each difference is explained. Umlauts, quotes, and hyphenation are correct. | Depends on M1-01, M1-03, and the lifted lock. Parser and data are committed together with M1-05, because `correctIndex` is required. Reviewers: `content-verifier`, `code-reviewer`. |
+| M1-05 | Correct answers from the test centre | `content-engineer` | TODO | 0 | All 460 questions have a `correctIndex` from the test centre, matched by answer text and never by position. Missing or unclear matches stop the script and are reported. No answer comes from an agent's own knowledge. `content-verifier` checks all 460 against the stored source with its own script, and at least 30 by hand on the live site. Gates pass. | Depends on M1-04 and P3. The test centre shows the question text as an image, so match by question number and answer texts. The answer order may differ from the PDF. Reviewers: `content-verifier`, `code-reviewer`. |
+
+#### Batch 2: images and translations
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-06 | Question images | `content-engineer` | TODO | 0 | Every image question is handled as decided in P4. Each published image has a source and a licence or permission in `docs/sources.md`. Images have short alt text that does not give away the answer. | Depends on M1-05 and P4. Reviewer: `content-verifier`. |
+| M1-07 | Translation pilot | `content-engineer` | TODO | 0 | 30 questions (20 general, 10 state) have TR and EN text, answers, and short explanations, all `draft`. A glossary fixes recurring legal and political terms. The German text and `correctIndex` are unchanged, checked by script. | Depends on M1-05. Reviewer: `content-verifier`. The human checks tone and terms before M1-08. |
+| M1-08 | Draft translations: general questions | `content-engineer` | TODO | 0 | All 300 general questions are `draft`, in batches of about 50, each with its own commit. The glossary is used. German is unchanged, checked by script. A report lists uncertain items. No em dashes. | Depends on M1-07. Reviewer: `content-verifier`, with a sample of at least 10 per batch, plus all questions with a negation or a number. |
+| M1-09 | Draft translations: state questions | `content-engineer` | TODO | 0 | Same as M1-08 for the 160 state questions. Names of places, parties, and offices are consistent. | Depends on M1-07, after M1-08. Reviewer: `content-verifier`, with at least 2 per state. |
+
+**Checkpoint 1, stop for the human.** Report: counts, comparison with the official sources, open image questions, uncertain translations, and a short list of questions to spot-check. Push only after approval.
+
+### Checkpoint 2: UI and exam mode
+
+#### Batch 3: logic and foundation
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-10 | Tracking events for M1 | `product-analyst` | TODO | 0 | `docs/tracking-plan.md` defines when each citizenship test event fires and when it must not. Decides whether study mode fires `question_answered`. `exam_started` fires once per attempt, also after a reload. | Can run beside M1-11. |
+| M1-11 | Progress storage | `frontend-dev` | TODO | 0 | One storage module holds state, content language, answers, bookmarks, exam attempts, and the running exam, with a version and migration. Corrupted, blocked, or full storage never breaks the app. Nothing reads storage during prerendering. Tests included. | Depends on M1-02. Reviewer: `code-reviewer`. |
+| M1-12 | Exam, practice, and review logic | `frontend-dev` | TODO | 0 | Pure, tested functions: 33 questions as 30 general plus 3 of the chosen state, no duplicates; pass from 17; unanswered counts as wrong; time from start time, not from ticks; practice filters; a question leaves the wrong list after 2 correct answers in a row; readiness is the average of the last 3 exams. | Depends on M1-02. After M1-11. Reviewer: `code-reviewer`. |
+| M1-13 | Test home, state, and content language | `frontend-dev` | TODO | 0 | `/test` has the state choice (16 states), the content language choice (German, plus Turkish, plus English), and links to the modes. Both choices persist and can be changed at any time. A state change changes the state questions at once. Questions load lazily. Events as in M1-10. | Depends on M1-10 and M1-11. Set `escapeValue: false` in i18next here if a string uses an inserted value. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+| M1-14 | Question view and study mode | `frontend-dev` | TODO | 0 | One shared question component shows German with `lang="de"`, the chosen translation, the "unofficial translation" hint, the draft status, and the image or its note. Study mode filters by scope and topic, and shows the correct answer and explanation. Correct and wrong are never shown by color alone. | Depends on M1-13. Topics only if M1-01 finds official ones, otherwise ask the human. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+
+#### Batch 4: modes
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-15 | Practice mode and bookmarks | `frontend-dev` | TODO | 0 | Random or in order; general, state, or mixed; all, unseen, wrong, or bookmarked. Instant feedback that screen readers announce. Clear empty states. Bookmarks work in study and practice mode. Events as in M1-10. | Depends on M1-12 and M1-14. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+| M1-16 | Exam simulation | `frontend-dev` | TODO | 0 | 33 questions, 60 minute timer, navigator, flags, and a confirmation before submitting. No feedback on answers during the exam. A reload resumes the same exam with the correct remaining time. At 0:00 the exam is submitted. The timer does not flood screen readers. | Depends on M1-12 and M1-14. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+| M1-17 | Results and exam history | `frontend-dev` | TODO | 0 | Shows score, pass or fail, and wrong and unanswered questions with the correct answer and explanation. Each attempt is saved once with date, score, and duration, also after a reload. | Depends on M1-16. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M1-18 | Review page | `frontend-dev` | TODO | 0 | `/test/review` lists wrong answers and bookmarks, and starts a session with either. The rule of 2 correct answers in a row works. Events as in M1-10. | Depends on M1-15. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+| M1-19 | Progress and leftover texts | `frontend-dev` | TODO | 0 | Shows questions seen, accuracy per topic (or per scope if there are no topics), exam history, and readiness. The home page has a progress summary. "Coming soon" for the test and "you cannot practice yet" on About are gone. The source is named on About. | Depends on M1-17 and M1-18. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+
+#### Batch 5: check the whole
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-20 | Tests for M1 behavior | `qa-tester` | TODO | 0 | Covers the M1 list in `PROJECT.md`, except SRS and export and import. Runs many random exams for every state. Covers reload during an exam, expired time, broken storage, and migration. Deliberate breaking changes make tests fail. Bugs are reported, not fixed. | Depends on batch 4. Reviewer: `code-reviewer`. |
+| M1-21 | Full browser check | `ui-a11y-reviewer` | TODO | 0 | Every mode works in TR and EN, light and dark, at 375px, 768px, and 1280px, and by keyboard only. Focus is right after going back to a long, scrolled page. Load time of the question data is measured. | Depends on M1-20. Findings go to `frontend-dev`. |
+| M1-22 | Preview for the human | `frontend-dev` | TODO | 0 | A preview built from the final commit passes the M0-10 checks, and one full exam works on it. | Depends on M1-21. Needs human approval to deploy. Reviewer: `code-reviewer`. |
+
+**Checkpoint 2, stop for the human.** Run all gates, check requirements 4.4 point by point, fill in `docs/factory-metrics.md`, and report.
+
+### M1 assumptions
+
+- Work happens on a branch `m1-citizenship-test`. It is not pushed while the publication lock is on.
+- Progress export and import (requirements 7) move to M4. They are not in the M1 list of milestones. The storage version and migration are in M1.
+- All translations and explanations stay `draft` in M1. Only the human marks them `reviewed`.
+- Explanations are written for this project, not taken from the test centre.
+- Exams, state practice, and mixed practice need a chosen state. General practice and study do not.
+- Each agent gets its own temporary folder (lesson from M0).
+
+## Milestone M0 Setup (done and approved)
 
 "Gates" means `npm run lint`, `npm run test`, and `npm run build`. `validate:content` joins in M1, when content exists.
 
@@ -68,3 +161,7 @@ None.
 
 - [x] M0 plan approved (2026-12-22)
 - [x] M0 result approved (2026-12-22)
+- [x] M1 plan and P1 to P5 approved (2026-12-22)
+- [ ] M1 publication lock lifted, after M1-01
+- [ ] M1 checkpoint 1: data approved
+- [ ] M1 checkpoint 2: result approved

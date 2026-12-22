@@ -172,3 +172,15 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: The app launches first at `deutschpass.serkandogantekin.com`.
 - Consequences: Canonical links, hreflang, the sitemap, and Open Graph tags use this domain in M4. Connect it to Vercel only at launch, because production stays off until the legal pages are filled in.
 - Date: 2026-12-22 (decided by the human)
+
+## D16: Official data in M1
+
+- Context: The repo and the previews are public (D6, M0-10). Reuse terms are clear for some parts of the BAMF catalog only. Details are in `TASKS.md`, M1.
+- Decision:
+  - The current BAMF PDF is binding for the German text. The ordinance (EinbTestV, Anlage 1) is used for comparison.
+  - Raw source files are downloaded into a git-ignored folder.
+  - A script reads the correct answers from the BAMF online test centre, once and slowly, and stores only which answer is correct.
+  - Questions whose image is not cleared are shown with a note and a link to BAMF, and are left out of practice and exams. The human confirms this after M1-01 and asks BAMF and IQB for permission.
+  - Offline use stays in M4, although requirements 4.4 names it.
+- Consequences: No official question text, answers, or images in any commit, push, or preview until the human lifts the publication lock after M1-01.
+- Date: 2026-12-22 (decided by the human)
