@@ -2,7 +2,7 @@
 
 Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `CHANGES_REQUESTED`, `DONE`, `BLOCKED`.
 
-## Current milestone: M0 Setup (all tasks done, waiting for human approval)
+## Current milestone: M0 Setup (done and approved, M1 not started)
 
 "Gates" means `npm run lint`, `npm run test`, and `npm run build`. `validate:content` joins in M1, when content exists.
 
@@ -67,4 +67,4 @@ None.
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
-- [ ] M0 result approved
+- [x] M0 result approved (2026-12-22)
