@@ -14,6 +14,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 - **German term in brackets:** in the question or the explanation, at the first mention, if the learner needs it for the test. Brackets hold the base form, without the feminine form: "federal cumhurbaşkanı (Bundespräsident)".
 - **Answers:** no German term in brackets, so that nothing hints at the correct answer. Exceptions: all four answers get one (gen-086), or the German has brackets itself.
 - **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)".
+- **"What does X mean" questions:** if the translated term answers the question and the German word does not contain the hint itself, only the German word stands in the question, and the translation moves to the explanation (gen-019). If the German word contains the hint, as in Volkssouveränität or Trennungsjahr, the translation stays in the question.
 - **Pictures:** "Resim 1 (Bild 1)" and "Image 1 (Bild 1)". Descriptions use "Bild 1", like the label in the picture.
 - **Gender:** Turkish and English use one neutral form for "Bürgerinnen und Bürger".
 - **Rights that only citizens have**, such as voting: many readers are not German citizens yet, so explanations use an impersonal form ("16 yaşından itibaren oy kullanılabilir", "the voting age is 16"), never "you can vote".
@@ -54,6 +55,8 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Fraktion | meclis grubu | parliamentary group | |
 | Opposition | muhalefet | opposition | |
 | Koalition | koalisyon | coalition | |
+| Verfassungsorgan | anayasal organ | constitutional body | |
+| Bürgerversammlung | vatandaş toplantısı | citizens' meeting | Local meeting in a municipality. Not the Bundesversammlung |
 
 ## State and law
 
@@ -64,18 +67,27 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Rechtsstaat | hukuk devleti | state under the rule of law | |
 | Sozialstaat | sosyal devlet | welfare state | |
 | Bundesstaat | federal devlet | federal state | Not a Bundesland |
+| Staatenbund | konfederasyon | confederation | |
+| Staatenverbund | devletler topluluğu | association of states | Not "devletler birliği", which can also mean Staatenbund |
+| Zentralstaat | merkezî devlet | centralised state | |
+| Staatsform | devlet şekli | form of state | |
 | Bundesland | eyalet | state | |
 | Stadtstaat | şehir eyaleti | city state | |
 | Freistaat | özgür devlet | Free State | Part of the name of Bavaria, Saxony, and Thuringia |
 | Staatsgewalt | devlet gücü | state authority | |
+| verfassungswidrig | anayasaya aykırı | unconstitutional | |
 | Legislative, Exekutive, Judikative | yasama, yürütme, yargı | legislature, executive, judiciary | |
 | Volkssouveränität | halk egemenliği | popular sovereignty | |
 | Meinungsfreiheit | ifade özgürlüğü | freedom of expression | |
 | Pressefreiheit | basın özgürlüğü | freedom of the press | |
 | Religionsfreiheit | din özgürlüğü | freedom of religion | |
+| Glaubens- und Gewissensfreiheit | inanç ve vicdan özgürlüğü | freedom of faith and conscience | |
+| Religionsgemeinschaft | dinî topluluk | religious community | Not "cemaat", which has a narrower meaning in Turkish |
 | Versammlungsfreiheit | toplanma özgürlüğü | freedom of assembly | |
-| Freizügigkeit | yerleşme ve dolaşım özgürlüğü | freedom of movement | |
+| Freizügigkeit | yerleşme ve dolaşım özgürlüğü | freedom of movement | In gen-019 only the German word in the question, because the translation gives away the answer |
 | Menschenwürde | insan onuru | human dignity | |
+| Asyl | sığınma | asylum | |
+| Zwangsarbeit | zorla çalıştırma | forced labour | |
 | Gleichbehandlung | eşit muamele | equal treatment | |
 | Schöffe | meslekten olmayan yargıç | lay judge | Not "fahri yargıç", which sounds like an honorary title |
 | strafmündig | cezai sorumluluk taşıyan | criminally responsible | From the age of 14 |
@@ -112,8 +124,16 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Landesbeauftragter für politische Bildung | eyalet siyasi eğitim sorumlusu | state commissioner for civic education | Schleswig-Holstein |
 | Verbraucherzentrale | tüketici danışma merkezi | consumer advice centre | |
 | Sozialversicherung | sosyal sigorta | social insurance | |
+| Sozialabgaben | sosyal güvenlik primleri | social security contributions | |
+| Krankenversicherung | sağlık sigortası | health insurance | |
+| Pflegeversicherung | bakım sigortası | long-term care insurance | |
+| Haftpflichtversicherung | sorumluluk sigortası | liability insurance | |
+| Kindergeld | çocuk parası | child benefit | |
+| Religionsunterricht | din dersi | religious education | |
 | Betriebsrat | işyeri çalışan temsilciliği | works council | With "(Betriebsrat)" in the explanation, because "işyeri temsilcisi" is usually a union representative |
 | Gewerkschaft | sendika | trade union | |
+| soziale Marktwirtschaft | sosyal piyasa ekonomisi | social market economy | |
+| Planwirtschaft | planlı ekonomi | planned economy | |
 | Arbeitgeber, Arbeitnehmer | işveren, çalışan | employer, employee | |
 | Kündigungsfrist | ihbar süresi | notice period | |
 | Trennungsjahr | ayrılık yılı | year of separation | |

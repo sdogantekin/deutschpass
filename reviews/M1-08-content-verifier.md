@@ -1,0 +1,213 @@
+# M1-08 content verification
+
+## Batch 1, round 1
+
+Verdict: `CHANGES_REQUESTED`
+
+There is no wrong official answer and no false explanation. Two items must be fixed: the question gen-019 gives away its answer, and one word in gen-049 is wrong in Turkish. The rest is small.
+
+Rights questions were left out, as instructed.
+
+### Checked
+
+- **Translations:** all 45 new questions were read in full, TR and EN against the German, not a sample. This includes every question with a negation, a number, or a limiting word, and every item in `reviews/M1-08-uncertain.md`. Meaning, negations, numbers, and limiting words are right. All four answers complete their sentence in both languages.
+- **Data (own script against git HEAD):** 460 questions in the same order. German text, `correctIndex`, `image`, scope, state, and number are unchanged in all of them. 47 questions changed: the 45 new ones, gen-013, and gen-204. 75 are `draft`, 385 `none`, none `reviewed`. No em or en dashes in the changed texts, the glossary, or the list of uncertain items. `npm run validate:content` passes.
+- **Pilot items:** gen-013 changed only "monitor" to "scrutinise" (EN explanation). gen-204 changed only the order of the explanation, TR and EN. Both are as agreed and correct.
+- **Citizen rights:** gen-028 uses the impersonal form. "You can" in gen-014 is fine, because Art. 5 GG applies to everyone. No new explanation tells the reader that they can vote.
+- **Redone:** the checks at Destatis, gesetze-bayern.de, and German Wikipedia, and the comparison with HEAD, were run a second time from a separate folder, because a helper script had been touched from outside. The results were the same.
+
+### Findings
+
+#### Must be fixed
+
+1. `important`, **gen-019**, question TR and EN: the question asks what the German word means, and the translated term answers it. "Yerleşme" (settling) points straight at "yaşayacağı yeri". This differs from gen-052 and gen-254, where the German word itself contains the hint (Volk, Trennung). "Freizügigkeit" does not, and answer 4 even plays on its other sense. Use only the German word in the question and move the translation to the explanation.
+   - Question TR: `Almanya'da "Freizügigkeit" hakkından ne anlaşılır?`
+   - Question EN: `What is meant by the right of "Freizügigkeit" in Germany?`
+   - Explanation TR: `Freizügigkeit "yerleşme ve dolaşım özgürlüğü" demektir. Anayasa'nın 11. maddesi bu hakkı Almanlar için güvence altına alır. Yabancılar için oturum kuralları farklı olabilir. Kelimeyi ziehen fiiliyle hatırla: umziehen "taşınmak" demektir.`
+   - Explanation EN: `Freizügigkeit means "freedom of movement". Article 11 of the constitution guarantees this right to Germans. For foreigners, the residence rules can be different. To remember the word, think of the verb ziehen: umziehen means "to move house".`
+   - Add to the note for Freizügigkeit in the glossary: "In gen-019 only the German word in the question, because the translation gives away the answer".
+2. `minor`, **gen-049**, explanation TR: "ders planları" are a teacher's lesson plans. The English "curricula" is right.
+   - TR: `Okullar eyaletlerin (Bundesländer) sorumluluğundadır. Bu yüzden okul türleri, müfredat ve tatil tarihleri eyaletten eyalete değişebilir.`
+
+#### Should be fixed
+
+3. `minor`, **gen-011**, explanation TR: "Grundgesetz'dir" breaks the rule in our glossary. The word ends in the sound "ts", like "Rheinland-Pfalz'ta". Write `Adı Grundgesetz'tir, kısaltması GG'dir.` ("GG'dir" is right.)
+4. `minor`, **gen-045**, question TR: the spelling is "dâhil". The other texts use the circumflex too (merkezî, millî, resmî). Write `Bakım sigortası (Pflegeversicherung) hangi sigortaya dâhildir?`
+5. `minor`, **gen-048**, explanation TR and EN: the two bodies appear only in German. D26 and the glossary ask for the translation with the German name in brackets, and it also links the explanation to the answer.
+   - TR: `Vatandaş toplantısı (Bürgerversammlung), bir belediyede yerel konuların konuşulduğu toplantıdır. Onu Federal Kurul (Bundesversammlung) ile karıştırma: Federal Kurul, federal cumhurbaşkanını seçer ve Anayasa'da yer alır.`
+   - EN: `A citizens' meeting (Bürgerversammlung) is held in a municipality to discuss local matters. Do not mix it up with the Federal Convention (Bundesversammlung), which elects the Federal President and is in the constitution.`
+
+#### Suggestions
+
+6. **gen-016**, answers TR: correct, but stiff. More natural, in the same order: `tek tek kişiler hakkında yanlış iddialar herkese açık şekilde yayıldığında`, `Federal Hükümet hakkında görüş açıklandığında`, `dinler hakkında tartışıldığında`, `devlet eleştirildiğinde`.
+7. **gen-032**, explanation: it names the executive, but answer 2 is "the government". Link the two. TR: `Devlet gücü üçe ayrılır: yasama, yürütme (hükümet buraya girer) ve yargı.` EN: `State power is divided into three branches: legislature, executive (which includes the government), and judiciary.`
+8. **gen-037**, explanation TR: "Almanca bu kelimeyi … kullanır" is a literal construction. Better: `Premierminister de "başbakan" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır.`
+9. **gen-038**, explanation: Staatenverbund is the hardest wrong answer and is not explained. Add at the end, TR: `Staatenverbund ise Avrupa Birliği için kullanılan bir terimdir.` EN: `Staatenverbund is a term used for the European Union.`
+10. **gen-046**, explanation TR: "devlet bunları vergilerle öder" lacks a fitting object. Better: `Yollar ve okullar herkes içindir, devlet bunların masrafını vergilerle karşılar.`
+11. **gen-047**, answer 4 EN: "promotes athletes" sounds like advertising. Better: `It gives support to athletes.`
+
+### Answers to the questions in the brief
+
+- **gen-037, "(başbakan)" twice:** no objection. Two equal brackets do not point to either answer. The learner has to know the German title, which is what the question tests.
+- **gen-038, wording:** acceptable. The three wrong answers are clearly different from each other and from "federal devlet". German Wikipedia says that Staatenverbund has no equivalent in other languages, so any translation is an approximation.
+- **Length and detail:** where the correct answer is clearly the longest (for example gen-003, 007, 016, 018, 028, 041, 047), it is so in the German too. Smaller differences, such as gen-033 EN and gen-035, come from the language and add no detail. Brackets are even in gen-006, 011, 037, and 040.
+- **gen-025:** "Elsass-Lothringen" in the Turkish answer is right, for the reason given in the list.
+- **gen-004, 007, 040:** the choices in the list are good.
+- **19 new glossary terms:** I read them as correct, and they are used the same way in the batch. No term needs to change. This is a language judgement, not checked against a dictionary.
+
+### What the facts were checked against
+
+Laws from www.gesetze-im-internet.de unless another source is named.
+
+| ID | Claim | Source |
+|---|---|---|
+| gen-002 | Parents decide on religious education, own choice of religion from 14 | Art. 7 (2) GG, § 5 KErzG |
+| gen-002 | In Bavaria, pupils can opt out themselves only from 18 | Confirmed: Art. 137 of the Bavarian constitution, Art. 46 (4) BayEUG (gesetze-bayern.de). Saarland: German Wikipedia only. The explanation speaks of the choice of religion, not of opting out, so it is true everywhere. No change needed |
+| gen-003 | The state is bound by law | Art. 20 (3) GG |
+| gen-004, 016, 030 | Freedom of expression and the press, personal honour as a limit, no censorship | Art. 5 GG |
+| gen-006 | Proclaimed on 23 May 1949 | Opening text of the GG |
+| gen-007 | Freedom of faith and conscience, free choice of occupation | Art. 4 and 12 GG |
+| gen-009 | Right to asylum, the other three apply to everyone | Art. 16a, 1, 5, and 6 GG |
+| gen-010 | Death penalty abolished, no physical or mental abuse of detained persons, fines | Art. 102, 1, and 104 GG, § 40 StGB |
+| gen-012 | The essence of a basic right may never be touched | Art. 19 (2) GG, almost word for word. It supports the marked answer. Leaving out the debate about changing Art. 5 (Art. 79 GG) is right for a short explanation |
+| gen-014 | Insults and symbols of banned organisations can be punished | §§ 185, 86, and 86a StGB. "Can be" is right, because § 86 (4) has exceptions. Hamas and Islamic State: German Wikipedia, which reports a ban for both |
+| gen-015 | Forced labour only for people imprisoned by a court | Art. 12 (3) GG |
+| gen-016 | False claims about a person can be a crime | §§ 186 and 187 StGB |
+| gen-017, 018 | Equality, human dignity, right to life | Art. 3, 1, and 2 GG |
+| gen-019 | Guaranteed to Germans | Art. 11 GG |
+| gen-020, 043 | Unconstitutional parties, only the Constitutional Court bans them | Art. 21 (2) and (4) GG, § 46 BVerfGG |
+| gen-023 | More than nine in ten are employees | Destatis, 2025, people working in Germany: 42.214 of 45.878 million, 92 percent |
+| gen-026, 038 | Quoted words | Art. 20 (1) GG |
+| gen-028 | General, direct, and secret election, age 18, German citizenship | Art. 38 GG, § 12 BWahlG |
+| gen-033 | No state church, communities manage their own affairs | Art. 140 GG with Art. 137 WRV |
+| gen-035 | Contributions of employees and employers | § 20 SGB IV. The law also names state subsidies. The explanation does not say that contributions are the only source, so it is true |
+| gen-037 | Title in the states, other titles in the three city states | German Wikipedia |
+| gen-039 | Foreign policy, defence, and currency are federal | Art. 32, 73, 87a, and 88 GG |
+| gen-040 | Third verse, line from the GDR anthem | German Wikipedia |
+| gen-042 | The Bundestag passes federal laws | Art. 77 (1) GG, same words |
+| gen-044, 048 | The Bundesversammlung elects the Federal President | Art. 54 GG |
+| gen-045 | Five branches of social insurance | §§ 1 and 20 SGB IV |
+
+### Not verified
+
+- **gen-002:** the law text of Saarland.
+- **gen-014:** the official notices of the two bans. I rely on Wikipedia.
+- **From general knowledge, without a source, no error seen:** the state coats of arms (gen-029), Alsace-Lorraine in France today (gen-025), the state's neutrality towards religions (gen-033), differences between schools (gen-049), and the planned economy of the GDR (gen-050).
+- **Tone:** how natural a Turkish term sounds to Turkish speakers in Germany is for the human to judge.
+
+## Batch 1, round 2
+
+Verdict: `APPROVE`
+
+- **Findings:** all 11 points of round 1 are applied as proposed (gen-011, 016, 019, 032, 037, 038, 045 to 049), and the texts are correct.
+- **Extra changes:** gen-031 and the pilot item gen-086 now give the translation with the German name. The meaning is the same, and both are correct.
+- **Nothing else changed:** against the state of round 1, only these 13 items differ. Against HEAD, German text, `correctIndex`, and image are unchanged in all 460. 75 are `draft`, none `reviewed`. `npm run validate:content` passes.
+- **New glossary rule:** right, and gen-019 follows it. Batch 2 shows that it should also cover "What is it called" questions, see gen-062 below.
+
+Open, not blocking:
+
+1. `reviews/M1-08-uncertain.md`: two notes are out of date. gen-002: the rule for Bavaria is now confirmed in state law, only Saarland rests on Wikipedia. gen-014: German Wikipedia reports a ban for both organisations.
+2. `.sources/translations/m1-08-batch-1.json` still has the old texts. If the merge script is run on it again, it could overwrite the corrections. I did not check how the script handles this.
+
+## Batch 2, round 1
+
+Verdict: `CHANGES_REQUESTED`
+
+gen-051 to gen-100 without the pilot items, 43 questions, read from `.sources/translations/m1-08-batch-2.json`. No wrong official answer and no false explanation. One question gives away its answer (gen-062) and must be fixed.
+
+### Checked
+
+- All 43 questions were read in full, TR and EN against the German in `questions.json`. The answers are in the same order as the German. Negations (gen-051, 054, 063, 100), numbers (gen-059, 064, 094, 096), and limiting words (gen-053, 068, 099) are right. All answers complete their sentence.
+- No em or en dashes. All 43 were still `none` in `questions.json`, so no translated item is overwritten. The two questions with a picture have an `imageAlt`, the others have none. The status `draft` can only be checked after the merge.
+
+### Findings
+
+#### Must be fixed
+
+1. `important`, **gen-062**, answers TR and EN: the bracket of the correct answer repeats the words of the question ("eyaletinin parlamentosu" and "eyalet parlamentosu seçimi", "a German state" and "state election"). No other answer does. The German question says "Parlament" and "Bundesland", not "Landtag". Leave out the brackets in all four answers and move the meanings to the explanation.
+   - Question TR: `Bir Alman eyaletinin parlamentosu seçildiğinde bu seçime ne ad verilir?` ("seçilirken" means "while it is being elected")
+   - Answers TR and EN: `Kommunalwahl`, `Landtagswahl`, `Europawahl`, `Bundestagswahl`
+   - Explanation TR: `Eyalet parlamentosunun adı çoğu eyalette Landtag'dır, bu yüzden seçimine Landtagswahl denir. Wahl "seçim" demektir. Kommunalwahl yerel seçim, Europawahl Avrupa Parlamentosu seçimi, Bundestagswahl ise Federal Meclis seçimidir.`
+   - Explanation EN: `In most states, the state parliament is called the Landtag, so its election is the Landtagswahl. Wahl means "election". A Kommunalwahl is a local election, a Europawahl is a European election, and a Bundestagswahl is a Bundestag election.`
+   - Glossary, add to the rule for "What is it called" questions: "If the meaning in brackets repeats words of the question only for the correct answer, all four answers have no brackets, and the meanings move to the explanation (gen-062, gen-089)."
+
+#### Should be fixed
+
+2. `minor`, **gen-089**, answers: the same effect, but weaker. In English only the correct bracket has the word "parliamentary", and "meclis grubu" is the everyday Turkish term for what the question describes. Use the four German names without brackets.
+   - Explanation TR: `Aynı partinin milletvekilleri parlamentoda bir meclis grubu (Fraktion) oluşturur ve birlikte çalışır. Muhalefet (Opposition) ise iktidar partilerinden olmayan bütün milletvekillerini kapsar. Verband "birlik", Ältestenrat "yaşlılar kurulu" demektir.`
+   - Explanation EN: `Members of parliament from the same party form a parliamentary group (Fraktion) and work together. The opposition (Opposition) includes all members who do not belong to the governing parties. Verband means "association" and Ältestenrat means "council of elders".`
+3. `minor`, **gen-088**, explanation TR: "hükümette yer almayan milletvekilleri" also covers members of the governing parties who are not ministers. The English is right. Write `Muhalefet, iktidar partilerinden olmayan milletvekillerinden oluşur.` The new text for gen-089 already has this correction.
+4. `minor`, **gen-051**, answer 3 TR: "özel bir polis gücü" is easily read as "a special police unit". Write `insanların devlete ait olmayan özel bir polis gücü tarafından sebepsiz yere tutuklanması`.
+5. `minor`, **gen-067 and gen-069**, explanations: "federal devlet" is our term for Bundesstaat, here it stands for Bund. In gen-067 EN, "federal government" is easily confused with the Bundesregierung.
+   - gen-067 TR: `Savunma ve dış politika federal düzeyde belirlenir.`
+   - gen-067 EN: `Defence and foreign policy are decided at federal level.`
+   - gen-069 TR: `Üç kademe şunlardır: federal düzey (Bund), eyaletler (Länder) ve belediyeler (Gemeinden).` The English is right.
+6. `minor`, **gen-066**, explanation: leave out the order of the two cities. German Wikipedia puts Berlin first, but with undated numbers that differ from article to article (over 10,000 and about 11,000), against 9,148 for Munich in 2024. I found no current official figure. The answer does not need the order.
+   - TR: `Bugün en çok üyesi olan cemaatler Berlin ve München'dedir. Worms ve Speyer ise Orta Çağ'daki önemli Yahudi cemaatleriyle bilinir.`
+   - EN: `Today, the communities with the most members are in Berlin and Munich. Worms and Speyer are known for their important Jewish communities in the Middle Ages.`
+
+#### Suggestions
+
+7. **gen-091**, answers 1 to 3 TR: "bununla" is stiff. Use "bu yüzden": `bu yüzden Federal Meclisteki çoğunluk değişirse zorlaşır.`, `bu yüzden Federal Konseye yeni partiler girerse kolaylaşır.`, `bu yüzden Federal Konseydeki çoğunluk değişirse zorlaşır.`
+8. **gen-076 and gen-092**, explanations EN: "runs for election" is American, and the glossary asks for British English. gen-076: `The CDU contests elections in every state except Bavaria, where its sister party, the CSU, does.` gen-092: `The CSU only contests elections in Bavaria.`
+9. **gen-056**, explanation EN: "to the state" can be read as the state in general. Better: `the tax office (Finanzamt) to the federal state (Land)`.
+10. **gen-096**, explanation TR: "toplum içinde" can also mean "in company". Better: `Bunu herkesin önünde veya bir toplantıda inkâr etmek …` EN: `denying this in public or at a meeting …`
+
+### Answers to the points in the brief
+
+- **gen-080:** right to leave "Grundgesetz" without a translation. "Anayasa" in the question would point to "Federal Anayasa Mahkemesi", while the German question does not contain "Verfassung". The learner knows the word from gen-006 and gen-011, and the explanation starts with its meaning. Add an exception to the glossary note for Grundgesetz.
+- **gen-062:** see finding 1.
+- **gen-071:** do not mention it in the explanation. Both palaces are only in wrong answers, and neither is the place where the Chancellor works. Do add a line to the list in `docs/sources.md` of answers that can go out of date: "gen-071: the guest house in Meseberg ends on 31 January 2027, and Bellevue is being renovated from summer 2026 to about 2034. The correct answer stays, but BAMF may change the wrong ones."
+- **gen-066:** no hint in the explanation if the order is left out. Add it to the same list in `docs/sources.md`.
+- **gen-057:** "by tradition" fits. Art. 40 GG only says that the Bundestag elects its President. No law I read gives the office to the largest group.
+- **gen-096:** precise enough for a learner. § 130 (3) StGB says "in public or at a meeting" and in a way that can disturb the public peace. The second condition can be left out. Finding 10 adds the meeting.
+- **gen-054 and gen-060, "direktif":** good. It sounds similar to the other words only in German, but it is clearly not a branch of state power in any language.
+- **gen-059 and gen-066, "Yahudi cemaati":** right, it is the usual Turkish term. Our note against "cemaat" is about the general word Religionsgemeinschaft. Say so in the glossary.
+- **`imageAlt`:** I viewed both pictures. All details are right, and neither text names the building or a person. The glass dome in gen-055 and the folder in gen-070 are what the picture shows, so they are fair.
+
+### Planned glossary terms
+
+All correct. Notes to add:
+
+| Term | Note |
+|---|---|
+| Bund | "federal düzey" in lists of levels. Never "federal devlet", which is Bundesstaat |
+| jüdische Gemeinde | "cemaat" is right here, unlike for Religionsgemeinschaft |
+| Schulpflicht | "okula gitme zorunluluğu" is closer to the German than "zorunlu eğitim" |
+| Sozialhilfe | gen-096 uses "sosyal yardımlar" for soziale Leistungen in general. The German name in brackets keeps them apart where needed |
+| Europawahl, Landtagswahl | No brackets in gen-062 |
+| Volkskammer | Always with "(Volkskammer)", because "Halk Meclisi" is close to "Federal Meclis" |
+
+Bundeskanzleramt, Schulwesen, Gemeindeverwaltung, gesetzliche Sozialversicherung, Wohngeld, Lebensversicherung, Rentenversicherung, Arbeitslosenversicherung, and Direktive need no note.
+
+### What the facts were checked against
+
+Laws from www.gesetze-im-internet.de unless another source is named.
+
+| ID | Claim | Source |
+|---|---|---|
+| gen-051 | Law and judge needed to take away freedom | Art. 104 GG |
+| gen-053, 061 | State bound by law, quoted sentence | Art. 20 GG |
+| gen-055 | Seat of the Bundestag since 1999 | German Wikipedia |
+| gen-056 | Tax offices belong to the states | Art. 108 GG (state tax authorities) |
+| gen-058 | Ministers proposed by the Chancellor, appointed by the President | Art. 64 GG |
+| gen-059 | Document of 321 on Jews in Cologne, celebrations in 2021 | German Wikipedia |
+| gen-068 | State supervision, right to private schools | Art. 7 GG |
+| gen-070, 081, 083 | Proposal, election, majority, and appointment of the Chancellor | Art. 63 GG |
+| gen-071 | Meseberg and Bellevue | German Wikipedia, citing a government announcement and a press release of the President |
+| gen-072 | Friedrich Merz, since 6 May 2025 and still in office | German Wikipedia |
+| gen-080 | Interprets the constitution, seat in Karlsruhe | Art. 94 GG, § 1 BVerfGG |
+| gen-082 | Members of the government, general direction of policy | Art. 62 and 65 GG |
+| gen-085, 090 | Members and votes of the Bundesrat, part in law-making | Art. 50 and 51 GG |
+| gen-094 | Voting age 18, German citizenship | Art. 38 GG, § 12 BWahlG |
+| gen-096 | Up to five years or a fine | § 130 (3) StGB |
+| gen-099 | Contributions shared, accident insurance paid by the employer | § 168 SGB VI (pension, half each), § 150 SGB VII |
+| gen-100 | Five branches | § 1 SGB IV |
+
+### Not verified
+
+- **gen-057:** a source for the tradition. The rules of procedure of the Bundestag were not at the address I tried.
+- **gen-066:** the current number of members in Berlin.
+- **gen-099:** equal shares in health, long-term care, and unemployment insurance. I checked only pension and accident insurance.
+- **From general knowledge, no error seen:** the CDU and CSU as sister parties (gen-076, 092), the voting age of 16 in some states (gen-094, checked for Berlin and Bremen in M1-07), Worms and Speyer in the Middle Ages (gen-066), the work of the Ordnungsamt (gen-056), the Volkskammer (gen-074), and who receives the benefits in gen-097.
+- **Tone:** how natural the Turkish sounds is for the human to judge.

@@ -42,72 +42,114 @@
     "scope": "general",
     "number": 2,
     "text": {
-      "de": "In Deutschland können Eltern bis zum 14. Lebensjahr ihres Kindes entscheiden, ob es in der Schule am …"
+      "de": "In Deutschland können Eltern bis zum 14. Lebensjahr ihres Kindes entscheiden, ob es in der Schule am …",
+      "tr": "Almanya'da anne babalar, çocukları 14 yaşına gelene kadar onun okulda hangi derse katılıp katılmayacağına karar verebilir?",
+      "en": "In Germany, until their child is 14, parents can decide whether the child takes part at school in …"
     },
     "answers": [
       {
-        "de": "Geschichtsunterricht teilnimmt."
+        "de": "Geschichtsunterricht teilnimmt.",
+        "tr": "tarih dersine",
+        "en": "history lessons."
       },
       {
-        "de": "Religionsunterricht teilnimmt."
+        "de": "Religionsunterricht teilnimmt.",
+        "tr": "din dersine",
+        "en": "religious education."
       },
       {
-        "de": "Politikunterricht teilnimmt."
+        "de": "Politikunterricht teilnimmt.",
+        "tr": "siyaset dersine",
+        "en": "politics lessons."
       },
       {
-        "de": "Sprachunterricht teilnimmt."
+        "de": "Sprachunterricht teilnimmt.",
+        "tr": "dil dersine",
+        "en": "language lessons."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 7. maddesine göre çocuğun din dersine (Religionsunterricht) katılıp katılmayacağına anne babası karar verir. Çocuk 14 yaşına gelince hangi dine bağlı olacağına kendisi karar verebilir. Diğer derslere katılmak normalde zorunludur.",
+      "en": "Under Article 7 of the constitution, the parents decide whether their child takes part in religious education (Religionsunterricht). From the age of 14, children may choose their religion for themselves. The other lessons are normally compulsory."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-003",
     "scope": "general",
     "number": 3,
     "text": {
-      "de": "Deutschland ist ein Rechtsstaat. Was ist damit gemeint?"
+      "de": "Deutschland ist ein Rechtsstaat. Was ist damit gemeint?",
+      "tr": "Almanya bir hukuk devletidir (Rechtsstaat). Bununla ne kastedilir?",
+      "en": "Germany is a state under the rule of law (Rechtsstaat). What does that mean?"
     },
     "answers": [
       {
-        "de": "Alle Einwohnerinnen/Einwohner und der Staat müssen sich an die Gesetze halten."
+        "de": "Alle Einwohnerinnen/Einwohner und der Staat müssen sich an die Gesetze halten.",
+        "tr": "Ülkede yaşayan herkes ve devlet kanunlara uymak zorundadır.",
+        "en": "All residents and the state must obey the laws."
       },
       {
-        "de": "Der Staat muss sich nicht an die Gesetze halten."
+        "de": "Der Staat muss sich nicht an die Gesetze halten.",
+        "tr": "Devlet kanunlara uymak zorunda değildir.",
+        "en": "The state does not have to obey the laws."
       },
       {
-        "de": "Nur Deutsche müssen die Gesetze befolgen."
+        "de": "Nur Deutsche müssen die Gesetze befolgen.",
+        "tr": "Kanunlara yalnızca Almanlar uymak zorundadır.",
+        "en": "Only Germans have to follow the laws."
       },
       {
-        "de": "Die Gerichte machen die Gesetze."
+        "de": "Die Gerichte machen die Gesetze.",
+        "tr": "Kanunları mahkemeler yapar.",
+        "en": "The courts make the laws."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hukuk devletinde kanunlar yalnızca halkı değil, devleti de bağlar. Hükümet, resmî makamlar ve mahkemeler de kurallara uymak zorundadır. Kelimeyi ikiye böl: Recht \"hukuk\", Staat \"devlet\" demektir.",
+      "en": "In a state under the rule of law, the laws bind the state as well as the people. The government, the authorities, and the courts have to follow the rules too. Split the word in two: Recht means \"law\" and Staat means \"state\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-004",
     "scope": "general",
     "number": 4,
     "text": {
-      "de": "Welches Recht gehört zu den Grundrechten in Deutschland?"
+      "de": "Welches Recht gehört zu den Grundrechten in Deutschland?",
+      "tr": "Almanya'da hangi hak temel haklar (Grundrechte) arasında yer alır?",
+      "en": "Which right is one of the basic rights (Grundrechte) in Germany?"
     },
     "answers": [
       {
-        "de": "Waffenbesitz"
+        "de": "Waffenbesitz",
+        "tr": "silah bulundurma",
+        "en": "possession of weapons"
       },
       {
-        "de": "Faustrecht"
+        "de": "Faustrecht",
+        "tr": "orman kanunu",
+        "en": "the law of the jungle"
       },
       {
-        "de": "Meinungsfreiheit"
+        "de": "Meinungsfreiheit",
+        "tr": "ifade özgürlüğü",
+        "en": "freedom of expression"
       },
       {
-        "de": "Selbstjustiz"
+        "de": "Selbstjustiz",
+        "tr": "kendi adaletini kendi sağlama",
+        "en": "vigilante justice"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İfade özgürlüğü (Meinungsfreiheit) Anayasa'nın 5. maddesinde yer alır. Faustrecht ve Selbstjustiz ise hukuk devletine aykırıdır: ilkinde güçlü olan kazanır, ikincisinde insanlar mahkeme yerine kendileri ceza verir. Faust \"yumruk\", selbst \"kendi\" demektir.",
+      "en": "Freedom of expression (Meinungsfreiheit) is in Article 5 of the constitution. Faustrecht and Selbstjustiz go against the rule of law: in the first, the strongest wins, and in the second, people punish others themselves instead of going to court. Faust means \"fist\" and selbst means \"self\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-005",
@@ -152,48 +194,76 @@
     "scope": "general",
     "number": 6,
     "text": {
-      "de": "Wie heißt die deutsche Verfassung?"
+      "de": "Wie heißt die deutsche Verfassung?",
+      "tr": "Alman anayasasının adı nedir?",
+      "en": "What is the German constitution called?"
     },
     "answers": [
       {
-        "de": "Volksgesetz"
+        "de": "Volksgesetz",
+        "tr": "Volksgesetz (halk kanunu)",
+        "en": "Volksgesetz (People's Law)"
       },
       {
-        "de": "Bundesgesetz"
+        "de": "Bundesgesetz",
+        "tr": "Bundesgesetz (federal kanun)",
+        "en": "Bundesgesetz (Federal Law)"
       },
       {
-        "de": "Deutsches Gesetz"
+        "de": "Deutsches Gesetz",
+        "tr": "Deutsches Gesetz (Alman kanunu)",
+        "en": "Deutsches Gesetz (German Law)"
       },
       {
-        "de": "Grundgesetz"
+        "de": "Grundgesetz",
+        "tr": "Grundgesetz (temel kanun)",
+        "en": "Grundgesetz (Basic Law)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Grundgesetz 23 Mayıs 1949'da ilan edildi. Diğer kanunlar ona aykırı olamaz. Grund \"temel\", Gesetz \"kanun\" demektir.",
+      "en": "The Grundgesetz was proclaimed on 23 May 1949. Other laws may not contradict it. Grund means \"basis\" and Gesetz means \"law\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-007",
     "scope": "general",
     "number": 7,
     "text": {
-      "de": "Welches Recht gehört zu den Grundrechten, die nach der deutschen Verfassung garantiert werden? Das Recht auf …"
+      "de": "Welches Recht gehört zu den Grundrechten, die nach der deutschen Verfassung garantiert werden? Das Recht auf …",
+      "tr": "Alman anayasasının güvence altına aldığı temel haklar (Grundrechte) arasında hangisi yer alır?",
+      "en": "Which right is one of the basic rights (Grundrechte) guaranteed by the German constitution? The right to …"
     },
     "answers": [
       {
-        "de": "Glaubens- und Gewissensfreiheit"
+        "de": "Glaubens- und Gewissensfreiheit",
+        "tr": "inanç ve vicdan özgürlüğü hakkı",
+        "en": "freedom of faith and conscience"
       },
       {
-        "de": "Unterhaltung"
+        "de": "Unterhaltung",
+        "tr": "eğlence hakkı",
+        "en": "entertainment"
       },
       {
-        "de": "Arbeit"
+        "de": "Arbeit",
+        "tr": "çalışma hakkı",
+        "en": "work"
       },
       {
-        "de": "Wohnung"
+        "de": "Wohnung",
+        "tr": "konut hakkı",
+        "en": "housing"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İnanç ve vicdan özgürlüğü Anayasa'nın 4. maddesinde yer alır. Anayasa mesleğini özgürce seçme hakkını korur, ama herkese bir iş veya konut vadetmez. Glaube \"inanç\", Gewissen \"vicdan\" demektir.",
+      "en": "Freedom of faith and conscience is in Article 4 of the constitution. The constitution protects the free choice of occupation, but it does not promise everyone a job or a home. Glaube means \"faith\" and Gewissen means \"conscience\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-008",
@@ -238,96 +308,152 @@
     "scope": "general",
     "number": 9,
     "text": {
-      "de": "Welches Grundrecht gilt in Deutschland nur für Ausländerinnen/Ausländer? Das Grundrecht auf …"
+      "de": "Welches Grundrecht gilt in Deutschland nur für Ausländerinnen/Ausländer? Das Grundrecht auf …",
+      "tr": "Almanya'da hangi temel hak yalnızca yabancılar için geçerlidir?",
+      "en": "Which basic right in Germany applies only to foreigners? The basic right to …"
     },
     "answers": [
       {
-        "de": "Schutz der Familie"
+        "de": "Schutz der Familie",
+        "tr": "ailenin korunması",
+        "en": "protection of the family"
       },
       {
-        "de": "Menschenwürde"
+        "de": "Menschenwürde",
+        "tr": "insan onuru",
+        "en": "human dignity"
       },
       {
-        "de": "Asyl"
+        "de": "Asyl",
+        "tr": "sığınma",
+        "en": "asylum"
       },
       {
-        "de": "Meinungsfreiheit"
+        "de": "Meinungsfreiheit",
+        "tr": "ifade özgürlüğü",
+        "en": "freedom of expression"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sığınma hakkı (Asylrecht) Anayasa'nın 16a maddesinde yer alır ve siyasi nedenlerle zulüm gören insanları korur. Başka bir ülkeden kaçanlar içindir, bu yüzden Almanlar için geçerli değildir. Diğer üç temel hak herkes için geçerlidir.",
+      "en": "The right to asylum (Asylrecht) is in Article 16a of the constitution and protects people who are persecuted for political reasons. It is for people who flee from another country, so it does not apply to Germans. The other three basic rights apply to everyone."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-010",
     "scope": "general",
     "number": 10,
     "text": {
-      "de": "Was ist mit dem deutschen Grundgesetz vereinbar?"
+      "de": "Was ist mit dem deutschen Grundgesetz vereinbar?",
+      "tr": "Aşağıdakilerden hangisi Alman Anayasası'na (Grundgesetz) uygundur?",
+      "en": "Which of these is compatible with the German constitution (Grundgesetz)?"
     },
     "answers": [
       {
-        "de": "die Prügelstrafe"
+        "de": "die Prügelstrafe",
+        "tr": "dayak cezası",
+        "en": "corporal punishment"
       },
       {
-        "de": "die Folter"
+        "de": "die Folter",
+        "tr": "işkence",
+        "en": "torture"
       },
       {
-        "de": "die Todesstrafe"
+        "de": "die Todesstrafe",
+        "tr": "ölüm cezası",
+        "en": "the death penalty"
       },
       {
-        "de": "die Geldstrafe"
+        "de": "die Geldstrafe",
+        "tr": "para cezası",
+        "en": "a fine"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mahkemeler para cezası (Geldstrafe) verebilir. Dayak ve işkence insan onuruna aykırıdır, ölüm cezası ise Anayasa'nın 102. maddesiyle kaldırılmıştır. Geld \"para\", Strafe \"ceza\" demektir.",
+      "en": "Courts may impose a fine (Geldstrafe). Corporal punishment and torture violate human dignity, and Article 102 of the constitution abolished the death penalty. Geld means \"money\" and Strafe means \"punishment\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-011",
     "scope": "general",
     "number": 11,
     "text": {
-      "de": "Wie wird die Verfassung der Bundesrepublik Deutschland genannt?"
+      "de": "Wie wird die Verfassung der Bundesrepublik Deutschland genannt?",
+      "tr": "Almanya Federal Cumhuriyeti'nin anayasasına ne ad verilir?",
+      "en": "What is the constitution of the Federal Republic of Germany called?"
     },
     "answers": [
       {
-        "de": "Grundgesetz"
+        "de": "Grundgesetz",
+        "tr": "Grundgesetz (temel kanun)",
+        "en": "Grundgesetz (Basic Law)"
       },
       {
-        "de": "Bundesverfassung"
+        "de": "Bundesverfassung",
+        "tr": "Bundesverfassung (federal anayasa)",
+        "en": "Bundesverfassung (Federal Constitution)"
       },
       {
-        "de": "Gesetzbuch"
+        "de": "Gesetzbuch",
+        "tr": "Gesetzbuch (kanun kitabı)",
+        "en": "Gesetzbuch (Code of Law)"
       },
       {
-        "de": "Verfassungsvertrag"
+        "de": "Verfassungsvertrag",
+        "tr": "Verfassungsvertrag (anayasa antlaşması)",
+        "en": "Verfassungsvertrag (Constitutional Treaty)"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Verfassung \"anayasa\" demektir, ama Almanya'nın anayasasının adında bu kelime geçmez. Adı Grundgesetz'tir, kısaltması GG'dir.",
+      "en": "Verfassung means \"constitution\", but this word is not in the name of Germany's constitution. It is called the Grundgesetz, or GG for short."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-012",
     "scope": "general",
     "number": 12,
     "text": {
-      "de": "Eine Partei im Deutschen Bundestag will die Pressefreiheit abschaffen. Ist das möglich?"
+      "de": "Eine Partei im Deutschen Bundestag will die Pressefreiheit abschaffen. Ist das möglich?",
+      "tr": "Federal Meclisteki (Bundestag) bir parti basın özgürlüğünü (Pressefreiheit) kaldırmak istiyor. Bu mümkün müdür?",
+      "en": "A party in the German Bundestag wants to abolish freedom of the press (Pressefreiheit). Is that possible?"
     },
     "answers": [
       {
-        "de": "Ja, wenn mehr als die Hälfte der Abgeordneten im Bundestag dafür sind."
+        "de": "Ja, wenn mehr als die Hälfte der Abgeordneten im Bundestag dafür sind.",
+        "tr": "Evet, Federal Meclisteki milletvekillerinin yarısından fazlası bunu desteklerse.",
+        "en": "Yes, if more than half of the members of the Bundestag are in favour."
       },
       {
-        "de": "Ja, aber dazu müssen zwei Drittel der Abgeordneten im Bundestag dafür sein."
+        "de": "Ja, aber dazu müssen zwei Drittel der Abgeordneten im Bundestag dafür sein.",
+        "tr": "Evet, ama bunun için Federal Meclisteki milletvekillerinin üçte ikisinin bunu desteklemesi gerekir.",
+        "en": "Yes, but two thirds of the members of the Bundestag must be in favour."
       },
       {
-        "de": "Nein, denn die Pressefreiheit ist ein Grundrecht. Sie kann nicht abgeschafft werden."
+        "de": "Nein, denn die Pressefreiheit ist ein Grundrecht. Sie kann nicht abgeschafft werden.",
+        "tr": "Hayır, çünkü basın özgürlüğü bir temel haktır. Kaldırılamaz.",
+        "en": "No, because freedom of the press is a basic right. It cannot be abolished."
       },
       {
-        "de": "Nein, denn nur der Bundesrat kann die Pressefreiheit abschaffen."
+        "de": "Nein, denn nur der Bundesrat kann die Pressefreiheit abschaffen.",
+        "tr": "Hayır, çünkü basın özgürlüğünü yalnızca Federal Konsey kaldırabilir.",
+        "en": "No, because only the Bundesrat can abolish freedom of the press."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Basın özgürlüğü Anayasa'nın 5. maddesinde yer alır. 19. maddeye göre bir temel hakkın özüne hiçbir durumda dokunulamaz. Sınav için aklında kalsın: temel haklar kaldırılamaz.",
+      "en": "Freedom of the press is in Article 5 of the constitution. Under Article 19, the essence of a basic right may never be touched. Remember for the test: basic rights cannot be abolished."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-013",
@@ -363,7 +489,7 @@
     "correctIndex": 3,
     "explanation": {
       "tr": "Hükümeti kuran partilerin dışında kalan milletvekilleri muhalefeti oluşturur. Muhalefetin önemli bir görevi hükümeti denetlemek ve eleştirmektir.",
-      "en": "The members of parliament outside the governing parties form the opposition. One of its important tasks is to monitor and criticise the government."
+      "en": "The members of parliament outside the governing parties form the opposition. One of its important tasks is to scrutinise and criticise the government."
     },
     "translationStatus": "draft"
   },
@@ -372,168 +498,266 @@
     "scope": "general",
     "number": 14,
     "text": {
-      "de": "Meinungsfreiheit in Deutschland heißt, dass ich …"
+      "de": "Meinungsfreiheit in Deutschland heißt, dass ich …",
+      "tr": "Almanya'da ifade özgürlüğü (Meinungsfreiheit), …",
+      "en": "Freedom of expression (Meinungsfreiheit) in Germany means that …"
     },
     "answers": [
       {
-        "de": "Passanten auf der Straße beschimpfen darf."
+        "de": "Passanten auf der Straße beschimpfen darf.",
+        "tr": "sokakta yoldan geçenlere hakaret edebileceğim anlamına gelir.",
+        "en": "I may insult passers-by in the street."
       },
       {
-        "de": "meine Meinung im Internet äußern kann."
+        "de": "meine Meinung im Internet äußern kann.",
+        "tr": "internette görüşümü açıklayabileceğim anlamına gelir.",
+        "en": "I can express my opinion on the internet."
       },
       {
-        "de": "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf."
+        "de": "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf.",
+        "tr": "Nazi, Hamas veya İslam Devleti sembollerini herkesin önünde taşıyabileceğim anlamına gelir.",
+        "en": "I may wear Nazi, Hamas, or Islamic State symbols in public."
       },
       {
-        "de": "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche."
+        "de": "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche.",
+        "tr": "görüşümü ancak hükümete karşı çıkmadığım sürece açıklayabileceğim anlamına gelir.",
+        "en": "I may express my opinion only as long as I do not contradict the government."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Görüşünü konuşarak, yazarak veya internette açıklayabilirsin, hükümeti de eleştirebilirsin. Ama bu özgürlüğün sınırları vardır: hakaret etmek ve yasaklanmış örgütlerin sembollerini herkesin önünde kullanmak cezalandırılabilir.",
+      "en": "You can express your opinion in speech, in writing, or on the internet, and you can criticise the government. But this freedom has limits: insulting people and using the symbols of banned organisations in public can be punished."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-015",
     "scope": "general",
     "number": 15,
     "text": {
-      "de": "Was verbietet das deutsche Grundgesetz?"
+      "de": "Was verbietet das deutsche Grundgesetz?",
+      "tr": "Alman Anayasası (Grundgesetz) neyi yasaklar?",
+      "en": "What does the German constitution (Grundgesetz) prohibit?"
     },
     "answers": [
       {
-        "de": "Militärdienst"
+        "de": "Militärdienst",
+        "tr": "askerlik hizmetini",
+        "en": "military service"
       },
       {
-        "de": "Zwangsarbeit"
+        "de": "Zwangsarbeit",
+        "tr": "zorla çalıştırmayı",
+        "en": "forced labour"
       },
       {
-        "de": "freie Berufswahl"
+        "de": "freie Berufswahl",
+        "tr": "mesleği özgürce seçmeyi",
+        "en": "free choice of occupation"
       },
       {
-        "de": "Arbeit im Ausland"
+        "de": "Arbeit im Ausland",
+        "tr": "yurt dışında çalışmayı",
+        "en": "working abroad"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 12. maddesi meslek seçme özgürlüğünü korur ve zorla çalıştırmayı yasaklar. Tek istisna, mahkeme kararıyla hapsedilen kişilerdir. Zwang \"zorlama\", Arbeit \"çalışma\" demektir.",
+      "en": "Article 12 of the constitution protects the free choice of occupation and prohibits forced labour. The only exception is for people imprisoned by order of a court. Zwang means \"force\" and Arbeit means \"work\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-016",
     "scope": "general",
     "number": 16,
     "text": {
-      "de": "Wann ist die Meinungsfreiheit in Deutschland eingeschränkt?"
+      "de": "Wann ist die Meinungsfreiheit in Deutschland eingeschränkt?",
+      "tr": "Almanya'da ifade özgürlüğü (Meinungsfreiheit) hangi durumda sınırlıdır?",
+      "en": "When is freedom of expression (Meinungsfreiheit) restricted in Germany?"
     },
     "answers": [
       {
-        "de": "bei der öffentlichen Verbreitung falscher Behauptungen über einzelne Personen"
+        "de": "bei der öffentlichen Verbreitung falscher Behauptungen über einzelne Personen",
+        "tr": "tek tek kişiler hakkında yanlış iddialar herkese açık şekilde yayıldığında",
+        "en": "when false claims about individual people are spread in public"
       },
       {
-        "de": "bei Meinungsäußerungen über die Bundesregierung"
+        "de": "bei Meinungsäußerungen über die Bundesregierung",
+        "tr": "Federal Hükümet hakkında görüş açıklandığında",
+        "en": "when opinions about the Federal Government are expressed"
       },
       {
-        "de": "bei Diskussionen über Religionen"
+        "de": "bei Diskussionen über Religionen",
+        "tr": "dinler hakkında tartışıldığında",
+        "en": "in discussions about religions"
       },
       {
-        "de": "bei Kritik am Staat"
+        "de": "bei Kritik am Staat",
+        "tr": "devlet eleştirildiğinde",
+        "en": "when the state is criticised"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bir kişi hakkında onu küçük düşüren yanlış iddialar yaymak suç olabilir. Anayasa'nın 5. maddesi de kişisel onurun korunmasını ifade özgürlüğünün bir sınırı olarak sayar. Hükümeti veya devleti eleştirmek ise serbesttir.",
+      "en": "Spreading false claims that damage a person's reputation can be a criminal offence. Article 5 of the constitution also names the protection of personal honour as a limit to freedom of expression. Criticism of the government or the state is allowed."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-017",
     "scope": "general",
     "number": 17,
     "text": {
-      "de": "Die deutschen Gesetze verbieten …"
+      "de": "Die deutschen Gesetze verbieten …",
+      "tr": "Alman kanunları …",
+      "en": "German laws prohibit …"
     },
     "answers": [
       {
-        "de": "Meinungsfreiheit der Einwohnerinnen und Einwohner."
+        "de": "Meinungsfreiheit der Einwohnerinnen und Einwohner.",
+        "tr": "ülkede yaşayanların ifade özgürlüğünü yasaklar.",
+        "en": "freedom of expression for residents."
       },
       {
-        "de": "Petitionen der Bürgerinnen und Bürger."
+        "de": "Petitionen der Bürgerinnen und Bürger.",
+        "tr": "vatandaşların dilekçe vermesini yasaklar.",
+        "en": "petitions by citizens."
       },
       {
-        "de": "Versammlungsfreiheit der Einwohnerinnen und Einwohner."
+        "de": "Versammlungsfreiheit der Einwohnerinnen und Einwohner.",
+        "tr": "ülkede yaşayanların toplanma özgürlüğünü yasaklar.",
+        "en": "freedom of assembly for residents."
       },
       {
-        "de": "Ungleichbehandlung der Bürgerinnen und Bürger durch den Staat."
+        "de": "Ungleichbehandlung der Bürgerinnen und Bürger durch den Staat.",
+        "tr": "devletin vatandaşlara eşit olmayan muamele yapmasını yasaklar.",
+        "en": "unequal treatment of citizens by the state."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 3. maddesine göre herkes kanun önünde eşittir. Devlet örneğin kökeni, dili veya dini yüzünden kimseye ayrımcılık yapamaz. Gleichbehandlung \"eşit muamele\" demektir, baştaki Un- ise anlamı tersine çevirir.",
+      "en": "Under Article 3 of the constitution, all people are equal before the law. The state may not discriminate against anyone because of their origin, language, or religion, for example. Gleichbehandlung means \"equal treatment\", and Un- at the beginning turns it into the opposite."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-018",
     "scope": "general",
     "number": 18,
     "text": {
-      "de": "Welches Grundrecht ist in Artikel 1 des Grundgesetzes der Bundesrepublik Deutschland garantiert?"
+      "de": "Welches Grundrecht ist in Artikel 1 des Grundgesetzes der Bundesrepublik Deutschland garantiert?",
+      "tr": "Almanya Federal Cumhuriyeti Anayasası'nın (Grundgesetz) 1. maddesinde hangi temel hak güvence altına alınmıştır?",
+      "en": "Which basic right is guaranteed in Article 1 of the constitution (Grundgesetz) of the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "die Unantastbarkeit der Menschenwürde"
+        "de": "die Unantastbarkeit der Menschenwürde",
+        "tr": "insan onurunun dokunulmazlığı",
+        "en": "the inviolability of human dignity"
       },
       {
-        "de": "das Recht auf Leben"
+        "de": "das Recht auf Leben",
+        "tr": "yaşama hakkı",
+        "en": "the right to life"
       },
       {
-        "de": "Religionsfreiheit"
+        "de": "Religionsfreiheit",
+        "tr": "din özgürlüğü",
+        "en": "freedom of religion"
       },
       {
-        "de": "Meinungsfreiheit"
+        "de": "Meinungsfreiheit",
+        "tr": "ifade özgürlüğü",
+        "en": "freedom of expression"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 1. maddesi şu cümleyle başlar: \"Die Würde des Menschen ist unantastbar.\" Yani insan onuru dokunulmazdır. Yaşama hakkı 2., din özgürlüğü 4., ifade özgürlüğü 5. maddede yer alır.",
+      "en": "Article 1 of the constitution begins with the sentence \"Die Würde des Menschen ist unantastbar\": human dignity is inviolable. The right to life is in Article 2, freedom of religion in Article 4, and freedom of expression in Article 5."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-019",
     "scope": "general",
     "number": 19,
     "text": {
-      "de": "Was versteht man unter dem Recht der \"Freizügigkeit\" in Deutschland?"
+      "de": "Was versteht man unter dem Recht der \"Freizügigkeit\" in Deutschland?",
+      "tr": "Almanya'da \"Freizügigkeit\" hakkından ne anlaşılır?",
+      "en": "What is meant by the right of \"Freizügigkeit\" in Germany?"
     },
     "answers": [
       {
-        "de": "Man darf sich seinen Wohnort selbst aussuchen."
+        "de": "Man darf sich seinen Wohnort selbst aussuchen.",
+        "tr": "İnsan yaşayacağı yeri kendisi seçebilir.",
+        "en": "You may choose for yourself where you live."
       },
       {
-        "de": "Man kann seinen Beruf wechseln."
+        "de": "Man kann seinen Beruf wechseln.",
+        "tr": "İnsan mesleğini değiştirebilir.",
+        "en": "You can change your occupation."
       },
       {
-        "de": "Man darf sich für eine andere Religion entscheiden."
+        "de": "Man darf sich für eine andere Religion entscheiden.",
+        "tr": "İnsan başka bir dini seçebilir.",
+        "en": "You may choose a different religion."
       },
       {
-        "de": "Man darf sich in der Öffentlichkeit nur leicht bekleidet bewegen."
+        "de": "Man darf sich in der Öffentlichkeit nur leicht bekleidet bewegen.",
+        "tr": "İnsan herkesin içinde çok az giysiyle dolaşabilir.",
+        "en": "You may go around in public wearing very little."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Freizügigkeit \"yerleşme ve dolaşım özgürlüğü\" demektir. Anayasa'nın 11. maddesi bu hakkı Almanlar için güvence altına alır. Yabancılar için oturum kuralları farklı olabilir. Kelimeyi ziehen fiiliyle hatırla: umziehen \"taşınmak\" demektir.",
+      "en": "Freizügigkeit means \"freedom of movement\". Article 11 of the constitution guarantees this right to Germans. For foreigners, the residence rules can be different. To remember the word, think of the verb ziehen: umziehen means \"to move house\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-020",
     "scope": "general",
     "number": 20,
     "text": {
-      "de": "Eine Partei in Deutschland verfolgt das Ziel, eine Diktatur zu errichten. Sie ist dann …"
+      "de": "Eine Partei in Deutschland verfolgt das Ziel, eine Diktatur zu errichten. Sie ist dann …",
+      "tr": "Almanya'da bir parti diktatörlük kurmayı amaçlıyor. Bu durumda bu parti …",
+      "en": "A party in Germany has the aim of setting up a dictatorship. It is then …"
     },
     "answers": [
       {
-        "de": "tolerant."
+        "de": "tolerant.",
+        "tr": "hoşgörülüdür.",
+        "en": "tolerant."
       },
       {
-        "de": "rechtsstaatlich orientiert."
+        "de": "rechtsstaatlich orientiert.",
+        "tr": "hukuk devleti ilkelerine bağlıdır.",
+        "en": "committed to the rule of law."
       },
       {
-        "de": "gesetzestreu."
+        "de": "gesetzestreu.",
+        "tr": "kanunlara saygılıdır.",
+        "en": "law-abiding."
       },
       {
-        "de": "verfassungswidrig."
+        "de": "verfassungswidrig.",
+        "tr": "anayasaya aykırıdır.",
+        "en": "unconstitutional."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 21. maddesine göre özgürlükçü demokratik düzeni ortadan kaldırmak isteyen partiler anayasaya aykırıdır. Buna Federal Anayasa Mahkemesi (Bundesverfassungsgericht) karar verir. Verfassung \"anayasa\", widrig \"aykırı\" demektir.",
+      "en": "Under Article 21 of the constitution, parties that want to abolish the free democratic order are unconstitutional. The Federal Constitutional Court (Bundesverfassungsgericht) decides on this. Verfassung means \"constitution\" and widrig means \"contrary to\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-021",
@@ -583,696 +807,1102 @@
     "scope": "general",
     "number": 22,
     "text": {
-      "de": "Was für eine Staatsform hat Deutschland?"
+      "de": "Was für eine Staatsform hat Deutschland?",
+      "tr": "Almanya'nın devlet şekli (Staatsform) nedir?",
+      "en": "What form of state (Staatsform) does Germany have?"
     },
     "answers": [
       {
-        "de": "Monarchie"
+        "de": "Monarchie",
+        "tr": "monarşi",
+        "en": "monarchy"
       },
       {
-        "de": "Diktatur"
+        "de": "Diktatur",
+        "tr": "diktatörlük",
+        "en": "dictatorship"
       },
       {
-        "de": "Republik"
+        "de": "Republik",
+        "tr": "cumhuriyet",
+        "en": "republic"
       },
       {
-        "de": "Fürstentum"
+        "de": "Fürstentum",
+        "tr": "prenslik",
+        "en": "principality"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Cevap ülkenin adında saklıdır: Bundesrepublik Deutschland. Cumhuriyette devletin başında bir kral veya prens değil, belirli bir süre için seçilen biri bulunur. Almanya'da bu kişi federal cumhurbaşkanıdır.",
+      "en": "The answer is in the name of the country: Bundesrepublik Deutschland. In a republic, the head of state is not a king or a prince, but someone elected for a limited time. In Germany, this is the Federal President."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-023",
     "scope": "general",
     "number": 23,
     "text": {
-      "de": "In Deutschland sind die meisten Erwerbstätigen …"
+      "de": "In Deutschland sind die meisten Erwerbstätigen …",
+      "tr": "Almanya'da çalışma hayatındaki insanların çoğu …",
+      "en": "In Germany, most working people …"
     },
     "answers": [
       {
-        "de": "in kleinen Familienunternehmen beschäftigt."
+        "de": "in kleinen Familienunternehmen beschäftigt.",
+        "tr": "küçük aile işletmelerinde çalışır.",
+        "en": "are employed in small family businesses."
       },
       {
-        "de": "ehrenamtlich für ein Bundesland tätig."
+        "de": "ehrenamtlich für ein Bundesland tätig.",
+        "tr": "bir eyalet için gönüllü olarak çalışır.",
+        "en": "work as volunteers for a state."
       },
       {
-        "de": "selbstständig mit einer eigenen Firma tätig."
+        "de": "selbstständig mit einer eigenen Firma tätig.",
+        "tr": "kendi firmasında serbest çalışır.",
+        "en": "are self-employed with their own company."
       },
       {
-        "de": "bei einer Firma oder Behörde beschäftigt."
+        "de": "bei einer Firma oder Behörde beschäftigt.",
+        "tr": "bir firmada veya resmî dairede çalışır.",
+        "en": "are employed by a company or an authority."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Çalışma hayatındaki her on kişiden dokuzundan fazlası bir işverenin yanında çalışır. Serbest çalışanlar azınlıktadır. Cevaplardaki selbstständig \"serbest, kendi hesabına\", ehrenamtlich \"gönüllü\" demektir.",
+      "en": "More than nine in ten working people are employees and work for an employer. The self-employed are a minority. In the answers, selbstständig means \"self-employed\" and ehrenamtlich means \"as a volunteer\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-024",
     "scope": "general",
     "number": 24,
     "text": {
-      "de": "Wie viele Bundesländer hat die Bundesrepublik Deutschland?"
+      "de": "Wie viele Bundesländer hat die Bundesrepublik Deutschland?",
+      "tr": "Almanya Federal Cumhuriyeti'nin kaç eyaleti (Bundesland) vardır?",
+      "en": "How many states (Bundesländer) does the Federal Republic of Germany have?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "15"
+        "de": "15",
+        "tr": "15",
+        "en": "15"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "17"
+        "de": "17",
+        "tr": "17",
+        "en": "17"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'nın 16 eyaleti vardır. Bunlardan üçü şehir eyaletidir (Stadtstaat): Berlin, Bremen ve Hamburg.",
+      "en": "Germany has 16 states. Three of them are city states (Stadtstaaten): Berlin, Bremen, and Hamburg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-025",
     "scope": "general",
     "number": 25,
     "text": {
-      "de": "Was ist kein Bundesland der Bundesrepublik Deutschland?"
+      "de": "Was ist kein Bundesland der Bundesrepublik Deutschland?",
+      "tr": "Aşağıdakilerden hangisi Almanya Federal Cumhuriyeti'nin bir eyaleti (Bundesland) değildir?",
+      "en": "Which of these is not a state (Bundesland) of the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "Elsass-Lothringen"
+        "de": "Elsass-Lothringen",
+        "tr": "Elsass-Lothringen",
+        "en": "Alsace-Lorraine"
       },
       {
-        "de": "Nordrhein-Westfalen"
+        "de": "Nordrhein-Westfalen",
+        "tr": "Nordrhein-Westfalen",
+        "en": "North Rhine-Westphalia"
       },
       {
-        "de": "Mecklenburg-Vorpommern"
+        "de": "Mecklenburg-Vorpommern",
+        "tr": "Mecklenburg-Vorpommern",
+        "en": "Mecklenburg-Vorpommern"
       },
       {
-        "de": "Sachsen-Anhalt"
+        "de": "Sachsen-Anhalt",
+        "tr": "Sachsen-Anhalt",
+        "en": "Saxony-Anhalt"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Elsass-Lothringen, Türkçe adıyla Alsas-Loren, bugün Fransa'dadır. Diğer üçü Almanya'nın 16 eyaletinden üçüdür. Soruda kein (değil) kelimesine dikkat et.",
+      "en": "Alsace-Lorraine (Elsass-Lothringen) is in France today. The other three are among Germany's 16 states. Watch out for the word kein (not a) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-026",
     "scope": "general",
     "number": 26,
     "text": {
-      "de": "Deutschland ist …"
+      "de": "Deutschland ist …",
+      "tr": "Almanya …",
+      "en": "Germany is …"
     },
     "answers": [
       {
-        "de": "eine kommunistische Republik."
+        "de": "eine kommunistische Republik.",
+        "tr": "komünist bir cumhuriyettir.",
+        "en": "a communist republic."
       },
       {
-        "de": "ein demokratischer und sozialer Bundesstaat."
+        "de": "ein demokratischer und sozialer Bundesstaat.",
+        "tr": "demokratik ve sosyal bir federal devlettir.",
+        "en": "a democratic and social federal state."
       },
       {
-        "de": "eine kapitalistische und soziale Monarchie."
+        "de": "eine kapitalistische und soziale Monarchie.",
+        "tr": "kapitalist ve sosyal bir monarşidir.",
+        "en": "a capitalist and social monarchy."
       },
       {
-        "de": "ein sozialer und sozialistischer Bundesstaat."
+        "de": "ein sozialer und sozialistischer Bundesstaat.",
+        "tr": "sosyal ve sosyalist bir federal devlettir.",
+        "en": "a social and socialist federal state."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu ifade Anayasa'nın 20. maddesinde aynen geçer: \"ein demokratischer und sozialer Bundesstaat\". Sozial ile sozialistisch kelimelerini karıştırma: ilki \"sosyal\", ikincisi \"sosyalist\" demektir.",
+      "en": "Article 20 of the constitution uses exactly these words: \"ein demokratischer und sozialer Bundesstaat\". Do not mix up sozial (social) and sozialistisch (socialist)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-027",
     "scope": "general",
     "number": 27,
     "text": {
-      "de": "Deutschland ist …"
+      "de": "Deutschland ist …",
+      "tr": "Almanya …",
+      "en": "Germany is …"
     },
     "answers": [
       {
-        "de": "ein sozialistischer Staat."
+        "de": "ein sozialistischer Staat.",
+        "tr": "sosyalist bir devlettir.",
+        "en": "a socialist state."
       },
       {
-        "de": "ein Bundesstaat."
+        "de": "ein Bundesstaat.",
+        "tr": "federal bir devlettir.",
+        "en": "a federal state."
       },
       {
-        "de": "eine Diktatur."
+        "de": "eine Diktatur.",
+        "tr": "bir diktatörlüktür.",
+        "en": "a dictatorship."
       },
       {
-        "de": "eine Monarchie."
+        "de": "eine Monarchie.",
+        "tr": "bir monarşidir.",
+        "en": "a monarchy."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya 16 eyaletten oluşur ve her eyaletin kendi parlamentosu ve hükümeti vardır. Böyle bir devlete Bundesstaat denir. Bund \"birlik, federasyon\", Staat \"devlet\" demektir.",
+      "en": "Germany is made up of 16 states, and each state has its own parliament and government. A country like this is called a Bundesstaat. Bund means \"federation\" and Staat means \"state\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-028",
     "scope": "general",
     "number": 28,
     "text": {
-      "de": "Wer wählt in Deutschland die Abgeordneten zum Bundestag?"
+      "de": "Wer wählt in Deutschland die Abgeordneten zum Bundestag?",
+      "tr": "Almanya'da Federal Meclisin (Bundestag) milletvekillerini kim seçer?",
+      "en": "Who elects the members of the Bundestag in Germany?"
     },
     "answers": [
       {
-        "de": "das Militär"
+        "de": "das Militär",
+        "tr": "ordu",
+        "en": "the military"
       },
       {
-        "de": "die Wirtschaft"
+        "de": "die Wirtschaft",
+        "tr": "iş dünyası",
+        "en": "the business world"
       },
       {
-        "de": "das wahlberechtigte Volk"
+        "de": "das wahlberechtigte Volk",
+        "tr": "seçme hakkına sahip halk",
+        "en": "the people who are entitled to vote"
       },
       {
-        "de": "die Verwaltung"
+        "de": "die Verwaltung",
+        "tr": "kamu yönetimi",
+        "en": "the public administration"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Milletvekillerini halk, genel ve gizli bir seçimle doğrudan belirler. Federal Meclis seçiminde oy kullanmak için Alman vatandaşı ve en az 18 yaşında olmak gerekir. Wahl \"seçim\", berechtigt \"hakkı olan\" demektir.",
+      "en": "The people elect the members directly, in general and secret elections. German citizenship and a minimum age of 18 are required to vote in a Bundestag election. Wahl means \"election\" and berechtigt means \"entitled\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-029",
     "scope": "general",
     "number": 29,
     "text": {
-      "de": "Welches Tier ist das Wappentier der Bundesrepublik Deutschland?"
+      "de": "Welches Tier ist das Wappentier der Bundesrepublik Deutschland?",
+      "tr": "Almanya Federal Cumhuriyeti'nin arma hayvanı (Wappentier) hangisidir?",
+      "en": "Which animal is the heraldic animal (Wappentier) of the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "Löwe"
+        "de": "Löwe",
+        "tr": "aslan",
+        "en": "lion"
       },
       {
-        "de": "Adler"
+        "de": "Adler",
+        "tr": "kartal",
+        "en": "eagle"
       },
       {
-        "de": "Bär"
+        "de": "Bär",
+        "tr": "ayı",
+        "en": "bear"
       },
       {
-        "de": "Pferd"
+        "de": "Pferd",
+        "tr": "at",
+        "en": "horse"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'nın armasında siyah bir kartal vardır. Diğer hayvanları eyalet armalarında görürsün, örneğin Berlin'de ayı, Hessen'de aslan, Niedersachsen'de at.",
+      "en": "Germany's coat of arms shows a black eagle. You can find the other animals on the coats of arms of states, for example the bear in Berlin, the lion in Hesse, and the horse in Lower Saxony."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-030",
     "scope": "general",
     "number": 30,
     "text": {
-      "de": "Was ist kein Merkmal unserer Demokratie?"
+      "de": "Was ist kein Merkmal unserer Demokratie?",
+      "tr": "Aşağıdakilerden hangisi demokrasimizin bir özelliği değildir?",
+      "en": "Which of these is not a feature of our democracy?"
     },
     "answers": [
       {
-        "de": "regelmäßige Wahlen"
+        "de": "regelmäßige Wahlen",
+        "tr": "düzenli seçimler",
+        "en": "regular elections"
       },
       {
-        "de": "Pressezensur"
+        "de": "Pressezensur",
+        "tr": "basın sansürü",
+        "en": "press censorship"
       },
       {
-        "de": "Meinungsfreiheit"
+        "de": "Meinungsfreiheit",
+        "tr": "ifade özgürlüğü",
+        "en": "freedom of expression"
       },
       {
-        "de": "verschiedene Parteien"
+        "de": "verschiedene Parteien",
+        "tr": "farklı partiler",
+        "en": "different parties"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 5. maddesi basın özgürlüğünü korur ve sansürü açıkça yasaklar: \"Eine Zensur findet nicht statt.\" Soruda kein (değil) kelimesine dikkat et.",
+      "en": "Article 5 of the constitution protects freedom of the press and clearly rules out censorship: \"Eine Zensur findet nicht statt.\" Watch out for the word kein (not a) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-031",
     "scope": "general",
     "number": 31,
     "text": {
-      "de": "Die Zusammenarbeit von Parteien zur Bildung einer Regierung nennt man in Deutschland …"
+      "de": "Die Zusammenarbeit von Parteien zur Bildung einer Regierung nennt man in Deutschland …",
+      "tr": "Almanya'da partilerin hükümet kurmak için yaptığı iş birliğinin adı …",
+      "en": "In Germany, when parties work together to form a government, this is called a …"
     },
     "answers": [
       {
-        "de": "Einheit."
+        "de": "Einheit.",
+        "tr": "birliktir.",
+        "en": "unity."
       },
       {
-        "de": "Koalition."
+        "de": "Koalition.",
+        "tr": "koalisyondur.",
+        "en": "coalition."
       },
       {
-        "de": "Ministerium."
+        "de": "Ministerium.",
+        "tr": "bakanlıktır.",
+        "en": "ministry."
       },
       {
-        "de": "Fraktion."
+        "de": "Fraktion.",
+        "tr": "meclis grubudur.",
+        "en": "parliamentary group."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Tek bir parti çoğunluğa sahip değilse genellikle birkaç parti birlikte hükümet kurar. Buna koalisyon (Koalition) denir. Meclis grubu (Fraktion) ise bir partinin parlamentodaki milletvekillerinden oluşan gruptur.",
+      "en": "If no single party has a majority, several parties usually form a government together. This is called a coalition (Koalition). A parliamentary group (Fraktion) is the group of a party's members in parliament."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-032",
     "scope": "general",
     "number": 32,
     "text": {
-      "de": "Was ist keine staatliche Gewalt in Deutschland?"
+      "de": "Was ist keine staatliche Gewalt in Deutschland?",
+      "tr": "Almanya'da aşağıdakilerden hangisi bir devlet gücü (staatliche Gewalt) değildir?",
+      "en": "Which of these is not a branch of state power (staatliche Gewalt) in Germany?"
     },
     "answers": [
       {
-        "de": "Gesetzgebung"
+        "de": "Gesetzgebung",
+        "tr": "yasama",
+        "en": "the legislature"
       },
       {
-        "de": "Regierung"
+        "de": "Regierung",
+        "tr": "hükümet",
+        "en": "the government"
       },
       {
-        "de": "Presse"
+        "de": "Presse",
+        "tr": "basın",
+        "en": "the press"
       },
       {
-        "de": "Rechtsprechung"
+        "de": "Rechtsprechung",
+        "tr": "yargı",
+        "en": "the judiciary"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Devlet gücü üçe ayrılır: yasama, yürütme (hükümet buraya girer) ve yargı. Basın bunlardan biri değildir, devletten bağımsızdır. Gewalt burada \"şiddet\" değil, \"güç\" anlamına gelir.",
+      "en": "State power is divided into three branches: legislature, executive (which includes the government), and judiciary. The press is not one of them. It is independent of the state. Gewalt means \"power\" here, not \"violence\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-033",
     "scope": "general",
     "number": 33,
     "text": {
-      "de": "Welche Aussage ist richtig? In Deutschland …"
+      "de": "Welche Aussage ist richtig? In Deutschland …",
+      "tr": "Hangi ifade doğrudur? Almanya'da …",
+      "en": "Which statement is correct? In Germany, …"
     },
     "answers": [
       {
-        "de": "sind Staat und Religionsgemeinschaften voneinander getrennt."
+        "de": "sind Staat und Religionsgemeinschaften voneinander getrennt.",
+        "tr": "devlet ile dinî topluluklar birbirinden ayrıdır.",
+        "en": "the state and religious communities are separate from each other."
       },
       {
-        "de": "bilden die Religionsgemeinschaften den Staat."
+        "de": "bilden die Religionsgemeinschaften den Staat.",
+        "tr": "devleti dinî topluluklar oluşturur.",
+        "en": "the religious communities form the state."
       },
       {
-        "de": "ist der Staat abhängig von den Religionsgemeinschaften."
+        "de": "ist der Staat abhängig von den Religionsgemeinschaften.",
+        "tr": "devlet dinî topluluklara bağımlıdır.",
+        "en": "the state is dependent on the religious communities."
       },
       {
-        "de": "bilden Staat und Religionsgemeinschaften eine Einheit."
+        "de": "bilden Staat und Religionsgemeinschaften eine Einheit.",
+        "tr": "devlet ile dinî topluluklar bir bütün oluşturur.",
+        "en": "the state and religious communities form a single unit."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da devlet kilisesi yoktur. Devlet bütün dinlere karşı tarafsız olmalıdır, dinî topluluklar da (Religionsgemeinschaften) kendi işlerini kendileri yönetir. Getrennt \"ayrı\" demektir.",
+      "en": "There is no state church in Germany. The state must be neutral towards all religions, and the religious communities (Religionsgemeinschaften) manage their own affairs. Getrennt means \"separate\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-034",
     "scope": "general",
     "number": 34,
     "text": {
-      "de": "Was ist Deutschland nicht?"
+      "de": "Was ist Deutschland nicht?",
+      "tr": "Almanya aşağıdakilerden hangisi değildir?",
+      "en": "What is Germany not?"
     },
     "answers": [
       {
-        "de": "eine Demokratie"
+        "de": "eine Demokratie",
+        "tr": "demokrasi",
+        "en": "a democracy"
       },
       {
-        "de": "ein Rechtsstaat"
+        "de": "ein Rechtsstaat",
+        "tr": "hukuk devleti",
+        "en": "a state under the rule of law"
       },
       {
-        "de": "eine Monarchie"
+        "de": "eine Monarchie",
+        "tr": "monarşi",
+        "en": "a monarchy"
       },
       {
-        "de": "ein Sozialstaat"
+        "de": "ein Sozialstaat",
+        "tr": "sosyal devlet",
+        "en": "a welfare state"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya bir cumhuriyettir, kralı veya kraliçesi yoktur. Demokrasi, hukuk devleti ve sosyal devlet ise Anayasa'nın temel ilkelerindendir. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "Germany is a republic and has no king or queen. Democracy, the rule of law, and the welfare state are basic principles of the constitution. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-035",
     "scope": "general",
     "number": 35,
     "text": {
-      "de": "Womit finanziert der deutsche Staat die Sozialversicherung?"
+      "de": "Womit finanziert der deutsche Staat die Sozialversicherung?",
+      "tr": "Alman devleti sosyal sigortayı (Sozialversicherung) neyle finanse eder?",
+      "en": "How does the German state finance social insurance (Sozialversicherung)?"
     },
     "answers": [
       {
-        "de": "Kirchensteuer"
+        "de": "Kirchensteuer",
+        "tr": "kilise vergisiyle",
+        "en": "with church tax"
       },
       {
-        "de": "Sozialabgaben"
+        "de": "Sozialabgaben",
+        "tr": "sosyal güvenlik primleriyle",
+        "en": "with social security contributions"
       },
       {
-        "de": "Spendengeldern"
+        "de": "Spendengeldern",
+        "tr": "bağışlarla",
+        "en": "with donations"
       },
       {
-        "de": "Vereinsbeiträgen"
+        "de": "Vereinsbeiträgen",
+        "tr": "dernek aidatlarıyla",
+        "en": "with club membership fees"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sosyal güvenlik primleri (Sozialabgaben) çalışanların maaşından kesilir, işverenler de pay öder. Bu para örneğin sağlık ve emeklilik sigortasına gider. Maaş bordrona bakarsan bu kesintileri görebilirsin.",
+      "en": "Social security contributions (Sozialabgaben) are deducted from employees' pay, and employers pay a share too. The money goes to health and pension insurance, for example. You can see these deductions on a payslip."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-036",
     "scope": "general",
     "number": 36,
     "text": {
-      "de": "Welche Maßnahme schafft in Deutschland soziale Sicherheit?"
+      "de": "Welche Maßnahme schafft in Deutschland soziale Sicherheit?",
+      "tr": "Almanya'da hangi önlem sosyal güvenlik sağlar?",
+      "en": "Which measure provides social security in Germany?"
     },
     "answers": [
       {
-        "de": "die Krankenversicherung"
+        "de": "die Krankenversicherung",
+        "tr": "sağlık sigortası",
+        "en": "health insurance"
       },
       {
-        "de": "die Autoversicherung"
+        "de": "die Autoversicherung",
+        "tr": "araba sigortası",
+        "en": "car insurance"
       },
       {
-        "de": "die Gebäudeversicherung"
+        "de": "die Gebäudeversicherung",
+        "tr": "bina sigortası",
+        "en": "buildings insurance"
       },
       {
-        "de": "die Haftpflichtversicherung"
+        "de": "die Haftpflichtversicherung",
+        "tr": "sorumluluk sigortası",
+        "en": "liability insurance"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sağlık sigortası (Krankenversicherung) sosyal sigortanın bir parçasıdır ve hastalıkta insanları korur. Diğer üçü ise araç, bina veya başkasına verilen zararlar içindir. Krank \"hasta\" demektir.",
+      "en": "Health insurance (Krankenversicherung) is part of social insurance and protects people when they are ill. The other three are for vehicles, buildings, or damage caused to others. Krank means \"ill\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-037",
     "scope": "general",
     "number": 37,
     "text": {
-      "de": "Wie werden die Regierungschefinnen/Regierungschefs der meisten Bundesländer in Deutschland genannt?"
+      "de": "Wie werden die Regierungschefinnen/Regierungschefs der meisten Bundesländer in Deutschland genannt?",
+      "tr": "Almanya'da eyaletlerin çoğunda hükümet başkanına ne ad verilir?",
+      "en": "What are the heads of government of most states in Germany called?"
     },
     "answers": [
       {
-        "de": "Erste Ministerin/Erster Minister"
+        "de": "Erste Ministerin/Erster Minister",
+        "tr": "Erster Minister (birinci bakan)",
+        "en": "Erster Minister (first minister)"
       },
       {
-        "de": "Premierministerin/Premierminister"
+        "de": "Premierministerin/Premierminister",
+        "tr": "Premierminister (başbakan)",
+        "en": "Premierminister (prime minister)"
       },
       {
-        "de": "Senatorin/Senator"
+        "de": "Senatorin/Senator",
+        "tr": "Senator (senatör)",
+        "en": "Senator (senator)"
       },
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Premierminister de \"başbakan\" demektir, ama Almancada bu kelime Büyük Britanya gibi başka ülkeler için kullanılır. Alman eyaletlerinde unvan Ministerpräsident'tir. Yalnızca üç şehir eyaletinde, yani Berlin, Bremen ve Hamburg'da adı farklıdır.",
+      "en": "Premierminister is a head of government too, but German uses this word for other countries, such as the United Kingdom. In the German states, the title is Ministerpräsident. Only the three city states, Berlin, Bremen, and Hamburg, use other titles."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-038",
     "scope": "general",
     "number": 38,
     "text": {
-      "de": "Die Bundesrepublik Deutschland ist ein demokratischer und sozialer …"
+      "de": "Die Bundesrepublik Deutschland ist ein demokratischer und sozialer …",
+      "tr": "Almanya Federal Cumhuriyeti demokratik ve sosyal bir …",
+      "en": "The Federal Republic of Germany is a democratic and social …"
     },
     "answers": [
       {
-        "de": "Staatenverbund."
+        "de": "Staatenverbund.",
+        "tr": "devletler topluluğudur.",
+        "en": "association of states."
       },
       {
-        "de": "Bundesstaat."
+        "de": "Bundesstaat.",
+        "tr": "federal devlettir.",
+        "en": "federal state."
       },
       {
-        "de": "Staatenbund."
+        "de": "Staatenbund.",
+        "tr": "konfederasyondur.",
+        "en": "confederation."
       },
       {
-        "de": "Zentralstaat."
+        "de": "Zentralstaat.",
+        "tr": "merkezî devlettir.",
+        "en": "centralised state."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu cümle Anayasa'nın 20. maddesinde yer alır. Benzer kelimeleri karıştırma: Bundesstaat'ta eyaletler birlikte tek bir devlet oluşturur, Staatenbund'da ise bağımsız devletler bir araya gelir. Staatenverbund ise Avrupa Birliği için kullanılan bir terimdir.",
+      "en": "This sentence is in Article 20 of the constitution. Do not mix up the similar words: in a Bundesstaat, the states form one country together, while a Staatenbund is a union of independent countries. Staatenverbund is a term used for the European Union."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-039",
     "scope": "general",
     "number": 39,
     "text": {
-      "de": "Was hat jedes deutsche Bundesland?"
+      "de": "Was hat jedes deutsche Bundesland?",
+      "tr": "Her Alman eyaletinin (Bundesland) nesi vardır?",
+      "en": "What does every German state (Bundesland) have?"
     },
     "answers": [
       {
-        "de": "eine eigene Außenministerin/einen eigenen Außenminister"
+        "de": "eine eigene Außenministerin/einen eigenen Außenminister",
+        "tr": "kendi dışişleri bakanı",
+        "en": "its own foreign minister"
       },
       {
-        "de": "eine eigene Währung"
+        "de": "eine eigene Währung",
+        "tr": "kendi para birimi",
+        "en": "its own currency"
       },
       {
-        "de": "eine eigene Armee"
+        "de": "eine eigene Armee",
+        "tr": "kendi ordusu",
+        "en": "its own army"
       },
       {
-        "de": "eine eigene Regierung"
+        "de": "eine eigene Regierung",
+        "tr": "kendi hükümeti",
+        "en": "its own government"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Her eyaletin kendi parlamentosu ve kendi hükümeti (Landesregierung) vardır. Dış politika, para ve savunma ise bütün ülke için ortaktır, bunlardan eyaletler sorumlu değildir.",
+      "en": "Every state has its own parliament and its own government (Landesregierung). Foreign policy, money, and defence are shared by the whole country, and the states are not responsible for them."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-040",
     "scope": "general",
     "number": 40,
     "text": {
-      "de": "Mit welchen Worten beginnt die deutsche Nationalhymne?"
+      "de": "Mit welchen Worten beginnt die deutsche Nationalhymne?",
+      "tr": "Alman millî marşı (Nationalhymne) hangi sözlerle başlar?",
+      "en": "With which words does the German national anthem (Nationalhymne) begin?"
     },
     "answers": [
       {
-        "de": "Völker, hört die Signale …"
+        "de": "Völker, hört die Signale …",
+        "tr": "Völker, hört die Signale … (Halklar, işaretleri duyun …)",
+        "en": "Völker, hört die Signale … (Peoples, hear the signals …)"
       },
       {
-        "de": "Einigkeit und Recht und Freiheit …"
+        "de": "Einigkeit und Recht und Freiheit …",
+        "tr": "Einigkeit und Recht und Freiheit … (Birlik ve adalet ve özgürlük …)",
+        "en": "Einigkeit und Recht und Freiheit … (Unity and justice and freedom …)"
       },
       {
-        "de": "Freude schöner Götterfunken …"
+        "de": "Freude schöner Götterfunken …",
+        "tr": "Freude schöner Götterfunken … (Neşe, tanrıların güzel kıvılcımı …)",
+        "en": "Freude schöner Götterfunken … (Joy, beautiful spark of the gods …)"
       },
       {
-        "de": "Deutschland einig Vaterland …"
+        "de": "Deutschland einig Vaterland …",
+        "tr": "Deutschland einig Vaterland … (Almanya, birleşik vatan …)",
+        "en": "Deutschland einig Vaterland … (Germany, united fatherland …)"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Millî marş, \"Lied der Deutschen\" adlı şiirin üçüncü kıtasıdır. Benzer sözler seni yanıltmasın: \"Deutschland einig Vaterland\" eski Doğu Almanya'nın (DDR) marşında geçer.",
+      "en": "The national anthem is the third verse of the \"Lied der Deutschen\". Do not let similar words mislead you: \"Deutschland einig Vaterland\" is from the anthem of the former GDR (DDR)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-041",
     "scope": "general",
     "number": 41,
     "text": {
-      "de": "Warum gibt es in einer Demokratie mehr als eine Partei?"
+      "de": "Warum gibt es in einer Demokratie mehr als eine Partei?",
+      "tr": "Bir demokraside neden birden fazla parti vardır?",
+      "en": "Why is there more than one party in a democracy?"
     },
     "answers": [
       {
-        "de": "weil dadurch die unterschiedlichen Meinungen der Bürgerinnen und Bürger vertreten werden"
+        "de": "weil dadurch die unterschiedlichen Meinungen der Bürgerinnen und Bürger vertreten werden",
+        "tr": "çünkü böylece vatandaşların farklı görüşleri temsil edilir",
+        "en": "because this way the different opinions of citizens are represented"
       },
       {
-        "de": "damit Bestechung in der Politik begrenzt wird"
+        "de": "damit Bestechung in der Politik begrenzt wird",
+        "tr": "siyasette rüşvet sınırlansın diye",
+        "en": "so that bribery in politics is limited"
       },
       {
-        "de": "um politische Demonstrationen zu verhindern"
+        "de": "um politische Demonstrationen zu verhindern",
+        "tr": "siyasi gösterileri engellemek için",
+        "en": "to prevent political demonstrations"
       },
       {
-        "de": "um wirtschaftlichen Wettbewerb anzuregen"
+        "de": "um wirtschaftlichen Wettbewerb anzuregen",
+        "tr": "ekonomik rekabeti canlandırmak için",
+        "en": "to stimulate economic competition"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İnsanların farklı görüşleri vardır, farklı partiler de bu görüşleri siyasete taşır. Böylece seçmenler gerçekten seçim yapabilir. Tek parti olsaydı seçim anlamını kaybederdi.",
+      "en": "People have different opinions, and different parties bring them into politics. This gives voters a real choice. With only one party, an election would lose its meaning."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-042",
     "scope": "general",
     "number": 42,
     "text": {
-      "de": "Wer beschließt in Deutschland ein neues Gesetz?"
+      "de": "Wer beschließt in Deutschland ein neues Gesetz?",
+      "tr": "Almanya'da yeni bir kanunu kim kabul eder?",
+      "en": "Who passes a new law in Germany?"
     },
     "answers": [
       {
-        "de": "die Regierung"
+        "de": "die Regierung",
+        "tr": "hükümet",
+        "en": "the government"
       },
       {
-        "de": "das Parlament"
+        "de": "das Parlament",
+        "tr": "parlamento",
+        "en": "parliament"
       },
       {
-        "de": "die Gerichte"
+        "de": "die Gerichte",
+        "tr": "mahkemeler",
+        "en": "the courts"
       },
       {
-        "de": "die Polizei"
+        "de": "die Polizei",
+        "tr": "polis",
+        "en": "the police"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal kanunları Federal Meclis (Bundestag) kabul eder. Hükümet kanun önerebilir, ama kararı parlamento verir. Mahkemeler ve polis kanun yapmaz, kanunları uygular.",
+      "en": "The Bundestag passes federal laws. The government can propose a law, but parliament makes the decision. The courts and the police do not make laws, they apply them."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-043",
     "scope": "general",
     "number": 43,
     "text": {
-      "de": "Wann kann in Deutschland eine Partei verboten werden?"
+      "de": "Wann kann in Deutschland eine Partei verboten werden?",
+      "tr": "Almanya'da bir parti hangi durumda yasaklanabilir?",
+      "en": "When can a party be banned in Germany?"
     },
     "answers": [
       {
-        "de": "wenn ihr Wahlkampf zu teuer ist"
+        "de": "wenn ihr Wahlkampf zu teuer ist",
+        "tr": "seçim kampanyası fazla pahalıysa",
+        "en": "if its election campaign is too expensive"
       },
       {
-        "de": "wenn sie gegen die Verfassung kämpft"
+        "de": "wenn sie gegen die Verfassung kämpft",
+        "tr": "Anayasa'ya karşı mücadele ediyorsa",
+        "en": "if it fights against the constitution"
       },
       {
-        "de": "wenn sie Kritik am Staatsoberhaupt äußert"
+        "de": "wenn sie Kritik am Staatsoberhaupt äußert",
+        "tr": "devlet başkanını eleştiriyorsa",
+        "en": "if it criticises the head of state"
       },
       {
-        "de": "wenn ihr Programm eine neue Richtung vorschlägt"
+        "de": "wenn ihr Programm eine neue Richtung vorschlägt",
+        "tr": "programı yeni bir yön öneriyorsa",
+        "en": "if its programme proposes a new direction"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bir partiyi hükümet değil, yalnızca Federal Anayasa Mahkemesi (Bundesverfassungsgericht) yasaklayabilir. Eleştiri ve yeni fikirler demokrasinin parçasıdır ve yasak nedeni değildir.",
+      "en": "Only the Federal Constitutional Court (Bundesverfassungsgericht) can ban a party, not the government. Criticism and new ideas are part of democracy and are no reason for a ban."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-044",
     "scope": "general",
     "number": 44,
     "text": {
-      "de": "Wen kann man als Bürgerin/Bürger in Deutschland nicht direkt wählen?"
+      "de": "Wen kann man als Bürgerin/Bürger in Deutschland nicht direkt wählen?",
+      "tr": "Almanya'da bir vatandaş kimi doğrudan seçemez?",
+      "en": "Who can a citizen in Germany not elect directly?"
     },
     "answers": [
       {
-        "de": "Abgeordnete des EU-Parlaments"
+        "de": "Abgeordnete des EU-Parlaments",
+        "tr": "Avrupa Parlamentosu milletvekillerini",
+        "en": "members of the European Parliament"
       },
       {
-        "de": "Die Bundespräsidentin/den Bundespräsidenten"
+        "de": "Die Bundespräsidentin/den Bundespräsidenten",
+        "tr": "federal cumhurbaşkanını",
+        "en": "the Federal President"
       },
       {
-        "de": "Landtagsabgeordnete"
+        "de": "Landtagsabgeordnete",
+        "tr": "eyalet parlamentosu milletvekillerini",
+        "en": "members of the state parliament"
       },
       {
-        "de": "Bundestagsabgeordnete"
+        "de": "Bundestagsabgeordnete",
+        "tr": "Federal Meclis milletvekillerini",
+        "en": "members of the Bundestag"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal cumhurbaşkanını (Bundespräsident) halk değil, Federal Kurul (Bundesversammlung) seçer. Parlamentoların üyelerini ise halk doğrudan seçer. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "The Federal Convention (Bundesversammlung) elects the Federal President (Bundespräsident), not the people. The people elect the members of the parliaments directly. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-045",
     "scope": "general",
     "number": 45,
     "text": {
-      "de": "Zu welcher Versicherung gehört die Pflegeversicherung?"
+      "de": "Zu welcher Versicherung gehört die Pflegeversicherung?",
+      "tr": "Bakım sigortası (Pflegeversicherung) hangi sigortaya dâhildir?",
+      "en": "Which insurance does long-term care insurance (Pflegeversicherung) belong to?"
     },
     "answers": [
       {
-        "de": "Sozialversicherung"
+        "de": "Sozialversicherung",
+        "tr": "sosyal sigortaya",
+        "en": "social insurance"
       },
       {
-        "de": "Unfallversicherung"
+        "de": "Unfallversicherung",
+        "tr": "kaza sigortasına",
+        "en": "accident insurance"
       },
       {
-        "de": "Hausratsversicherung"
+        "de": "Hausratsversicherung",
+        "tr": "ev eşyası sigortasına",
+        "en": "household contents insurance"
       },
       {
-        "de": "Haftpflicht- und Feuerversicherung"
+        "de": "Haftpflicht- und Feuerversicherung",
+        "tr": "sorumluluk ve yangın sigortasına",
+        "en": "liability and fire insurance"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bakım sigortası, örneğin yaşlılık veya hastalık nedeniyle bakıma muhtaç olanlara destek olur. Sağlık, emeklilik, işsizlik ve kaza sigortasıyla birlikte sosyal sigortanın (Sozialversicherung) beş kolundan biridir. Pflege \"bakım\" demektir.",
+      "en": "Long-term care insurance supports people who need care, for example because of old age or illness. It is one of the five branches of social insurance (Sozialversicherung), together with health, pension, unemployment, and accident insurance. Pflege means \"care\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-046",
     "scope": "general",
     "number": 46,
     "text": {
-      "de": "Der deutsche Staat hat viele Aufgaben. Welche Aufgabe gehört dazu?"
+      "de": "Der deutsche Staat hat viele Aufgaben. Welche Aufgabe gehört dazu?",
+      "tr": "Alman devletinin birçok görevi vardır. Hangisi bu görevlerden biridir?",
+      "en": "The German state has many tasks. Which of these is one of them?"
     },
     "answers": [
       {
-        "de": "Er baut Straßen und Schulen."
+        "de": "Er baut Straßen und Schulen.",
+        "tr": "Yollar ve okullar yapar.",
+        "en": "It builds roads and schools."
       },
       {
-        "de": "Er verkauft Lebensmittel und Kleidung."
+        "de": "Er verkauft Lebensmittel und Kleidung.",
+        "tr": "Yiyecek ve giysi satar.",
+        "en": "It sells food and clothes."
       },
       {
-        "de": "Er versorgt alle Einwohnerinnen und Einwohner kostenlos mit Zeitungen."
+        "de": "Er versorgt alle Einwohnerinnen und Einwohner kostenlos mit Zeitungen.",
+        "tr": "Ülkede yaşayan herkese ücretsiz gazete sağlar.",
+        "en": "It supplies all residents with newspapers free of charge."
       },
       {
-        "de": "Er produziert Autos und Busse."
+        "de": "Er produziert Autos und Busse.",
+        "tr": "Araba ve otobüs üretir.",
+        "en": "It produces cars and buses."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Yollar ve okullar herkes içindir, devlet bunların masrafını vergilerle karşılar. Yiyecek, giysi, gazete ve araba ise normalde şirketlerin işidir.",
+      "en": "Roads and schools are for everyone, and the state pays for them with taxes. Food, clothes, newspapers, and cars are normally the business of companies."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-047",
     "scope": "general",
     "number": 47,
     "text": {
-      "de": "Der deutsche Staat hat viele Aufgaben. Welche Aufgabe gehört nicht dazu?"
+      "de": "Der deutsche Staat hat viele Aufgaben. Welche Aufgabe gehört nicht dazu?",
+      "tr": "Alman devletinin birçok görevi vardır. Hangisi bu görevlerden biri değildir?",
+      "en": "The German state has many tasks. Which of these is not one of them?"
     },
     "answers": [
       {
-        "de": "Er bezahlt für alle Staatsangehörigen Urlaubsreisen."
+        "de": "Er bezahlt für alle Staatsangehörigen Urlaubsreisen.",
+        "tr": "Bütün vatandaşların tatil seyahatlerinin parasını öder.",
+        "en": "It pays for holiday trips for all citizens."
       },
       {
-        "de": "Er zahlt Kindergeld."
+        "de": "Er zahlt Kindergeld.",
+        "tr": "Çocuk parası öder.",
+        "en": "It pays child benefit."
       },
       {
-        "de": "Er unterstützt Museen."
+        "de": "Er unterstützt Museen.",
+        "tr": "Müzelere destek verir.",
+        "en": "It supports museums."
       },
       {
-        "de": "Er fördert Sportlerinnen und Sportler."
+        "de": "Er fördert Sportlerinnen und Sportler.",
+        "tr": "Sporcuları teşvik eder.",
+        "en": "It gives support to athletes."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Tatil masrafını herkes kendisi karşılar. Devlet ise ailelere çocuk parası (Kindergeld) öder, kültürü ve sporu destekler. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "People pay for their own holidays. The state does pay child benefit (Kindergeld) to families, and it supports culture and sport. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-048",
     "scope": "general",
     "number": 48,
     "text": {
-      "de": "Welches Organ gehört nicht zu den Verfassungsorganen Deutschlands?"
+      "de": "Welches Organ gehört nicht zu den Verfassungsorganen Deutschlands?",
+      "tr": "Aşağıdakilerden hangisi Almanya'nın anayasal organlarından (Verfassungsorgane) biri değildir?",
+      "en": "Which of these is not one of Germany's constitutional bodies (Verfassungsorgane)?"
     },
     "answers": [
       {
-        "de": "der Bundesrat"
+        "de": "der Bundesrat",
+        "tr": "Federal Konsey",
+        "en": "the Bundesrat"
       },
       {
-        "de": "die Bundespräsidentin/der Bundespräsident"
+        "de": "die Bundespräsidentin/der Bundespräsident",
+        "tr": "federal cumhurbaşkanı",
+        "en": "the Federal President"
       },
       {
-        "de": "die Bürgerversammlung"
+        "de": "die Bürgerversammlung",
+        "tr": "vatandaş toplantısı",
+        "en": "the citizens' meeting"
       },
       {
-        "de": "die Regierung"
+        "de": "die Regierung",
+        "tr": "hükümet",
+        "en": "the government"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Vatandaş toplantısı (Bürgerversammlung), bir belediyede yerel konuların konuşulduğu toplantıdır. Onu Federal Kurul (Bundesversammlung) ile karıştırma: Federal Kurul, federal cumhurbaşkanını seçer ve Anayasa'da yer alır.",
+      "en": "A citizens' meeting (Bürgerversammlung) is held in a municipality to discuss local matters. Do not mix it up with the Federal Convention (Bundesversammlung), which elects the Federal President and is in the constitution."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-049",
     "scope": "general",
     "number": 49,
     "text": {
-      "de": "Wer bestimmt in Deutschland die Schulpolitik?"
+      "de": "Wer bestimmt in Deutschland die Schulpolitik?",
+      "tr": "Almanya'da okul politikasını kim belirler?",
+      "en": "Who decides on school policy in Germany?"
     },
     "answers": [
       {
-        "de": "die Lehrer und Lehrerinnen"
+        "de": "die Lehrer und Lehrerinnen",
+        "tr": "öğretmenler",
+        "en": "the teachers"
       },
       {
-        "de": "die Bundesländer"
+        "de": "die Bundesländer",
+        "tr": "eyaletler",
+        "en": "the states"
       },
       {
-        "de": "das Familienministerium"
+        "de": "das Familienministerium",
+        "tr": "aile bakanlığı",
+        "en": "the ministry for family affairs"
       },
       {
-        "de": "die Universitäten"
+        "de": "die Universitäten",
+        "tr": "üniversiteler",
+        "en": "the universities"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Okullar eyaletlerin (Bundesländer) sorumluluğundadır. Bu yüzden okul türleri, müfredat ve tatil tarihleri eyaletten eyalete değişebilir.",
+      "en": "Schools are the responsibility of the states (Bundesländer). That is why school types, curricula, and holiday dates can differ from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-050",
     "scope": "general",
     "number": 50,
     "text": {
-      "de": "Die Wirtschaftsform in Deutschland nennt man …"
+      "de": "Die Wirtschaftsform in Deutschland nennt man …",
+      "tr": "Almanya'daki ekonomik düzenin adı …",
+      "en": "The economic system in Germany is called a …"
     },
     "answers": [
       {
-        "de": "freie Zentralwirtschaft."
+        "de": "freie Zentralwirtschaft.",
+        "tr": "serbest merkezî ekonomidir.",
+        "en": "free centralised economy."
       },
       {
-        "de": "soziale Marktwirtschaft."
+        "de": "soziale Marktwirtschaft.",
+        "tr": "sosyal piyasa ekonomisidir.",
+        "en": "social market economy."
       },
       {
-        "de": "gelenkte Zentralwirtschaft."
+        "de": "gelenkte Zentralwirtschaft.",
+        "tr": "güdümlü merkezî ekonomidir.",
+        "en": "controlled centralised economy."
       },
       {
-        "de": "Planwirtschaft."
+        "de": "Planwirtschaft.",
+        "tr": "planlı ekonomidir.",
+        "en": "planned economy."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sosyal piyasa ekonomisinde (soziale Marktwirtschaft) şirketler serbestçe rekabet eder, devlet ise kurallar koyar ve sosyal güvenlik sağlar. Markt \"piyasa\", Wirtschaft \"ekonomi\" demektir. Planlı ekonomi (Planwirtschaft) eski Doğu Almanya'da (DDR) vardı.",
+      "en": "In a social market economy (soziale Marktwirtschaft), companies compete freely, while the state sets rules and provides social security. Markt means \"market\" and Wirtschaft means \"economy\". The former GDR (DDR) had a planned economy (Planwirtschaft)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-051",
@@ -2205,8 +2835,8 @@
     ],
     "correctIndex": 0,
     "explanation": {
-      "tr": "Bundesversammlung yalnızca federal cumhurbaşkanını seçmek için toplanır. Üyelerinin yarısı Federal Meclisin milletvekilleridir, diğer yarısını eyalet parlamentoları seçer. Halk, cumhurbaşkanını doğrudan seçmez.",
-      "en": "The Bundesversammlung meets only to elect the Federal President. Half of its members are the members of the Bundestag, and the state parliaments elect the other half. The people do not elect the President directly."
+      "tr": "Federal Kurul (Bundesversammlung) yalnızca federal cumhurbaşkanını seçmek için toplanır. Üyelerinin yarısı Federal Meclisin milletvekilleridir, diğer yarısını eyalet parlamentoları seçer. Halk, cumhurbaşkanını doğrudan seçmez.",
+      "en": "The Federal Convention (Bundesversammlung) meets only to elect the Federal President. Half of its members are the members of the Bundestag, and the state parliaments elect the other half. The people do not elect the President directly."
     },
     "translationStatus": "draft"
   },
@@ -5115,8 +5745,8 @@
     ],
     "correctIndex": 1,
     "explanation": {
-      "tr": "Doğudaki eyaletler 3 Ekim 1990'da Federal Cumhuriyet'e katıldı, işgal olmadı. Bu yüzden 3 Ekim, Alman Birliği Günü (Tag der Deutschen Einheit) olarak kutlanır. Beş eyalet şunlardır: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen.",
-      "en": "The eastern states joined the Federal Republic on 3 October 1990. There was no occupation. That is why 3 October is celebrated as the Day of German Unity (Tag der Deutschen Einheit). The five states are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia."
+      "tr": "İşgal olmadı: doğudaki eyaletler 3 Ekim 1990'da Federal Cumhuriyet'e katıldı. Bu yüzden 3 Ekim, Alman Birliği Günü (Tag der Deutschen Einheit) olarak kutlanır. Beş eyalet şunlardır: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen.",
+      "en": "There was no occupation: the eastern states joined the Federal Republic on 3 October 1990. That is why 3 October is celebrated as the Day of German Unity (Tag der Deutschen Einheit). The five states are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia."
     },
     "translationStatus": "draft"
   },
