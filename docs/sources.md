@@ -28,10 +28,34 @@ Used for comparison only.
 - SHA-256 of `anlage_1.html`: `ad855f9fbc60cb60f00ddc72bd3e27c23af56389b26e0aa82c40198f0add38bf`
 - Reuse terms: handled by the project owner
 
+## Correct answers (BAMF online test centre)
+
+Used only to find out which answer is correct. The German text comes from the PDF, and the test centre's texts, explanations, and images are not in the repository.
+
+- URL: https://oet.bamf.de/ords/oetut/f?p=514:1 (choose a state, then "Zum Fragenkatalog")
+- Retrieved on: 2026-12-22, once, with `scripts/fetch-test-centre.ts`: the 300 general questions and the 10 questions of each state, with a pause of 1.6 seconds between requests
+- Version: the site shows none
+- Reuse terms: handled by the project owner
+
+How the answers are matched (`scripts/merge-answers.ts`):
+
+- The question is found by section and number, and the correct answer by its text, never by its position. Every page has exactly one answer marked as correct.
+- The page number is the same for every state, so the state is checked too: each page has the site's question list, and the key of its entry 301 is different for each state. The 16 keys were confirmed with the question images, which name the state. If the site changes its keys, the scripts stop.
+- 338 questions have the same texts as the PDF. The other 122 have an explained difference: 19 image labels, 8 punctuation or spaces, 81 gendered wording, 10 spelling, and one each in gen-014, gen-035, gen-111, and gen-159. All are in `scripts/explained-answer-differences.ts`.
+- The question text is an image on most pages, so it is only compared where the site has it as text (gen-014, gen-059, gen-066, gen-096, gen-111, gen-118, gen-149, gen-182, gen-184, gen-206, gen-234, gen-288).
+- Some questions in the same section have the same four answers, so the answers alone do not prove the number: gen-054/060, gen-082/087, gen-117/175, gen-257/261, gen-021/130/209/226, and 001/008 of every state. They were confirmed with the question images or the site's topic labels.
+- The images of all 43 image questions were compared by eye with the PDF: the numbers point to the same coat of arms, flag, state, zone, or ballot. The site often uses older, black and white pictures.
+- Some answers can go out of date. Check them again before each release:
+  - gen-075 (federal president): most urgent, probably out of date from March 2027.
+  - gen-072 and gen-073: change with the government or the Bundestag.
+  - by-004, he-004, rp-004, sl-004, and sn-004: voting age 18 in local elections, depends on state law.
+  - gen-213 (population), gen-236 (number of EU members), and gen-297 (largest group of migrants).
+  - gen-256: the rules for opening a restaurant differ by state, and some only require a notification. The explanation should not say that a permit is needed everywhere.
+
 ## What the sources contain
 
 - **Count:** both have 300 general questions and 10 for each of the 16 states, 460 in total, with 4 answers each.
-- **Correct answers:** not marked in either source. They come from the BAMF online test centre (M1-05).
+- **Correct answers:** not marked in either source. They come from the BAMF online test centre (see above).
 - **Topics:** no topic per question. The PDF only has the headings for general and state questions. The ordinance names three subject areas for the general questions, but does not say which question belongs to which.
 - **Image descriptions:** the PDF has a German text description for each of its 100 question images.
 
@@ -43,6 +67,7 @@ Used for comparison only.
 - The PDF uses two different checkbox characters. The second one is in gen-059, gen-066, gen-096, gen-111, gen-118, gen-149, gen-182, gen-184, gen-206, and gen-288.
 - 31 words in question texts are underlined for emphasis (30 times "nicht", once "keine"). Plain text extraction loses this, and the app does not keep it. The line below gen-066 is a separator.
 - Quotation marks are straight in the PDF, except in gen-206. gen-052 has three dots instead of the ellipsis character.
+- gen-044: answer 2 starts with a capital "Die" in the PDF, a slip that the translations should not copy.
 - gen-201: the PDF has a spelling mistake in answer 4.
 - gen-287: the PDF has a lower-case "ihr" where the ordinance has "Ihr". The German text stays as in the PDF, and the translations use "your".
 - Images: the BAMF logo is on every page, also with a description. Skip it. Some images have a separate transparency mask (for example on pages 9, 48, 64, 78, and 85), which is lost if only the raw image is extracted.
@@ -57,8 +82,8 @@ Compared by script on 2026-12-22. The answer order is the same in all 460 questi
 | None | 281 | |
 | Image label only ("Bild 1" instead of "1") | 19 | gen-021, gen-209, gen-226, and 001 of every state |
 | Only spaces, quotation marks, dots, or final punctuation | 37 | gen-013, gen-019, gen-052, gen-062, gen-093, gen-102, gen-115, gen-117, gen-121, gen-123, gen-149, gen-158, gen-166, gen-167, gen-168, gen-183, gen-185, gen-187, gen-196, gen-199, gen-202, gen-208, gen-211, gen-215, gen-219, gen-237, gen-239, gen-254, gen-260, gen-261, gen-262, gen-291, bb-007, bw-007, by-007, he-007, mv-007 |
-| Only gendered wording (order or form of the pairs) | 96 | gen-003, gen-005, gen-009, gen-017, gen-037, gen-039, gen-041, gen-044, gen-046, gen-047, gen-048, gen-053, gen-057, gen-058, gen-061, gen-065, gen-068, gen-070, gen-071, gen-081, gen-082, gen-083, gen-084, gen-085, gen-086, gen-087, gen-088, gen-098, gen-099, gen-105, gen-106, gen-108, gen-113, gen-119, gen-124, gen-125, gen-126, gen-127, gen-128, gen-129, gen-131, gen-132, gen-135, gen-136, gen-140, gen-141, gen-142, gen-143, gen-144, gen-145, gen-147, gen-150, gen-178, gen-231, gen-252, gen-270, gen-273, gen-275, gen-276, gen-279, gen-282, gen-286, gen-297, gen-298, gen-299, bw-009, bw-010, by-009, by-010, be-010, bb-009, bb-010, hb-010, hh-009, hh-010, he-009, he-010, mv-009, mv-010, ni-009, ni-010, nw-009, nw-010, rp-009, rp-010, sl-009, sl-010, sn-009, sn-010, st-009, st-010, sh-006, sh-009, sh-010, th-009, th-010 |
-| Spelling, capital letters, or word form | 11 | gen-023, gen-045, gen-101, gen-103, gen-134, gen-138, gen-201, gen-272, gen-287, be-009, hb-009 |
+| Only gendered wording (order or form of the pairs) | 95 | gen-003, gen-005, gen-009, gen-017, gen-037, gen-039, gen-041, gen-046, gen-047, gen-048, gen-053, gen-057, gen-058, gen-061, gen-065, gen-068, gen-070, gen-071, gen-081, gen-082, gen-083, gen-084, gen-085, gen-086, gen-087, gen-088, gen-098, gen-099, gen-105, gen-106, gen-108, gen-113, gen-119, gen-124, gen-125, gen-126, gen-127, gen-128, gen-129, gen-131, gen-132, gen-135, gen-136, gen-140, gen-141, gen-142, gen-143, gen-144, gen-145, gen-147, gen-150, gen-178, gen-231, gen-252, gen-270, gen-273, gen-275, gen-276, gen-279, gen-282, gen-286, gen-297, gen-298, gen-299, bw-009, bw-010, by-009, by-010, be-010, bb-009, bb-010, hb-010, hh-009, hh-010, he-009, he-010, mv-009, mv-010, ni-009, ni-010, nw-009, nw-010, rp-009, rp-010, sl-009, sl-010, sn-009, sn-010, st-009, st-010, sh-006, sh-009, sh-010, th-009, th-010 |
+| Spelling, capital letters, or word form | 12 | gen-023, gen-044, gen-045, gen-101, gen-103, gen-134, gen-138, gen-201, gen-272, gen-287, be-009, hb-009 |
 | Extra number or caption in the PDF, same question | 6 | gen-055, gen-130, gen-181, gen-184, gen-206, gen-216 |
 | Changed wording | 8 | See below |
 | Changed answer options | 2 | gen-072, gen-073 |

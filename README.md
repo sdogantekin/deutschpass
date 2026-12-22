@@ -23,6 +23,19 @@ npm ci
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
+## Question catalog
+
+These scripts need the source files, which are not in the repository. `docs/sources.md` has the URLs. Save them as `.sources/raw/bamf/katalog.pdf` and `.sources/raw/gii/anlage_1.html`. The scripts stop if a checksum is different. The parser also needs `pdftotext` (`brew install poppler`).
+
+Always run `compare-ordinance.ts` after the parser. The parser checks the structure, but only the comparison notices a changed or missing word.
+
+| Command | What it does |
+|---------|--------------|
+| `node scripts/parse-bamf-pdf.ts` | Writes the 460 German questions from the PDF to `.sources/questions-without-answers.json` |
+| `node scripts/compare-ordinance.ts` | Compares them with the ordinance and fails on any unexplained difference. Takes another questions file as an argument. `--list` prints the explained differences |
+| `node scripts/fetch-test-centre.ts` | Saves the 460 pages of the BAMF online test centre to `.sources/`, slowly (about 40 minutes). Continues where it stopped |
+| `node scripts/merge-answers.ts` | Adds the correct answers to the parsed questions and writes `content/citizenship/questions.json`. Stops if the file already has images or translations |
+
 ## Environment variables
 
 Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which for now only logs events to the browser console. See `.env.example`.
