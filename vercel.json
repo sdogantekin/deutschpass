@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build/client",
   "trailingSlash": false,
+  "cleanUrls": true,
   "git": {
     "deploymentEnabled": {
       "main": false
