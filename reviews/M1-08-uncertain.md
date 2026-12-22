@@ -54,6 +54,20 @@ Items where the wording or a fact is not certain, for the reviewer and the human
 - **gen-120:** the law now names only proportional representation (see `docs/sources.md`). The explanation is right either way.
 - **From general knowledge, without a source:** what trade unions negotiate (gen-101), no penalty for not voting (gen-114), why small parties make it harder to form a government (gen-127), the election of the minister-president by the state parliament (gen-129), the title Oberbürgermeister (gen-131), and what citizens' initiatives do (gen-134).
 
+## Batch 4 (gen-151 to gen-200)
+
+### Wording
+
+- **gen-161:** "Eine Politik …" is "Şuna dayanan bir politika: …" (a policy based on), so that all four answers fit in Turkish.
+- **gen-173:** the abbreviations are the usual Turkish and English ones ("BM", "UN" for VN).
+- **gen-184:** Resolution and Beschluss are both "karar" in Turkish. The answers differ by who decided.
+
+### Facts
+
+- **gen-162:** the sources differ on the number of people executed. German Wikipedia has "more than 200" in one article and "about 200" in another, so the explanation says "about 200".
+- **gen-184:** a politically sensitive topic. The explanation names only the resolution, the proclamation, and the reference to the resolution in the declaration of independence.
+- **From general knowledge, without a source:** the religions of the buildings (gen-182), the years of the later chancellors (gen-165, gen-180), the social market economy (gen-171), Leipzig and Dresden as the best-known cities in Saxony (gen-198), and the origin of the words Einheit and Wende (gen-194, gen-196).
+
 ## Batch 5 (gen-201 to gen-250)
 
 ### Wording

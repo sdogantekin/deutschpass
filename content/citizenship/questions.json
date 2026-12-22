@@ -5724,649 +5724,1031 @@
     "scope": "general",
     "number": 151,
     "text": {
-      "de": "Wer baute die Mauer in Berlin?"
+      "de": "Wer baute die Mauer in Berlin?",
+      "tr": "Berlin Duvarı'nı kim yaptı?",
+      "en": "Who built the Berlin Wall?"
     },
     "answers": [
       {
-        "de": "Großbritannien"
+        "de": "Großbritannien",
+        "tr": "Büyük Britanya",
+        "en": "Great Britain"
       },
       {
-        "de": "die DDR"
+        "de": "die DDR",
+        "tr": "Doğu Almanya",
+        "en": "the GDR"
       },
       {
-        "de": "die Bundesrepublik Deutschland"
+        "de": "die Bundesrepublik Deutschland",
+        "tr": "Almanya Federal Cumhuriyeti",
+        "en": "the Federal Republic of Germany"
       },
       {
-        "de": "die USA"
+        "de": "die USA",
+        "tr": "ABD",
+        "en": "the USA"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Doğu Almanya (DDR) yönetimi, Berlin Duvarı'nın (Berliner Mauer) yapımına 13 Ağustos 1961'de başladı. Amaç, insanların Batı'ya kaçmasını engellemekti.",
+      "en": "The government of the GDR (DDR) started to build the Berlin Wall (Berliner Mauer) on 13 August 1961. The aim was to stop people from fleeing to the West."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-152",
     "scope": "general",
     "number": 152,
     "text": {
-      "de": "Wann waren die Nationalsozialisten mit Adolf Hitler in Deutschland an der Macht?"
+      "de": "Wann waren die Nationalsozialisten mit Adolf Hitler in Deutschland an der Macht?",
+      "tr": "Nasyonal sosyalistler, Adolf Hitler ile birlikte Almanya'da ne zaman iktidardaydı?",
+      "en": "When were the National Socialists with Adolf Hitler in power in Germany?"
     },
     "answers": [
       {
-        "de": "1918 bis 1923"
+        "de": "1918 bis 1923",
+        "tr": "1918'den 1923'e kadar",
+        "en": "1918 to 1923"
       },
       {
-        "de": "1932 bis 1950"
+        "de": "1932 bis 1950",
+        "tr": "1932'den 1950'ye kadar",
+        "en": "1932 to 1950"
       },
       {
-        "de": "1933 bis 1945"
+        "de": "1933 bis 1945",
+        "tr": "1933'ten 1945'e kadar",
+        "en": "1933 to 1945"
       },
       {
-        "de": "1945 bis 1989"
+        "de": "1945 bis 1989",
+        "tr": "1945'ten 1989'a kadar",
+        "en": "1945 to 1989"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hitler 30 Ocak 1933'te Reich şansölyesi (Reichskanzler) oldu. Nasyonal sosyalistlerin yönetimi, Almanya'nın Mayıs 1945'te savaşta yenilmesiyle sona erdi.",
+      "en": "Hitler became Reich Chancellor (Reichskanzler) on 30 January 1933. The rule of the National Socialists ended when Germany was defeated in the war in May 1945."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-153",
     "scope": "general",
     "number": 153,
     "text": {
-      "de": "Was war am 8. Mai 1945?"
+      "de": "Was war am 8. Mai 1945?",
+      "tr": "8 Mayıs 1945'te ne oldu?",
+      "en": "What happened on 8 May 1945?"
     },
     "answers": [
       {
-        "de": "Tod Adolf Hitlers"
+        "de": "Tod Adolf Hitlers",
+        "tr": "Adolf Hitler'in ölümü",
+        "en": "Death of Adolf Hitler"
       },
       {
-        "de": "Beginn des Berliner Mauerbaus"
+        "de": "Beginn des Berliner Mauerbaus",
+        "tr": "Berlin Duvarı'nın yapımının başlaması",
+        "en": "Start of the building of the Berlin Wall"
       },
       {
-        "de": "Wahl von Konrad Adenauer zum Bundeskanzler"
+        "de": "Wahl von Konrad Adenauer zum Bundeskanzler",
+        "tr": "Konrad Adenauer'in federal şansölye seçilmesi",
+        "en": "Election of Konrad Adenauer as Federal Chancellor"
       },
       {
-        "de": "Ende des Zweiten Weltkriegs in Europa"
+        "de": "Ende des Zweiten Weltkriegs in Europa",
+        "tr": "Avrupa'da İkinci Dünya Savaşı'nın sona ermesi",
+        "en": "End of the Second World War in Europe"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "8 Mayıs 1945'te Alman ordusunun koşulsuz teslim olması yürürlüğe girdi. Hitler daha önce, 30 Nisan 1945'te ölmüştü. Adenauer 1949'da federal şansölye (Bundeskanzler) oldu, duvarın yapımı ise 1961'de başladı.",
+      "en": "On 8 May 1945, the unconditional surrender of the German armed forces took effect. Hitler had already died on 30 April 1945. Adenauer became Federal Chancellor (Bundeskanzler) in 1949, and the building of the Wall started in 1961."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-154",
     "scope": "general",
     "number": 154,
     "text": {
-      "de": "Wann war der Zweite Weltkrieg zu Ende?"
+      "de": "Wann war der Zweite Weltkrieg zu Ende?",
+      "tr": "İkinci Dünya Savaşı (Zweiter Weltkrieg) ne zaman sona erdi?",
+      "en": "When did the Second World War (Zweiter Weltkrieg) end?"
     },
     "answers": [
       {
-        "de": "1933"
+        "de": "1933",
+        "tr": "1933",
+        "en": "1933"
       },
       {
-        "de": "1945"
+        "de": "1945",
+        "tr": "1945",
+        "en": "1945"
       },
       {
-        "de": "1949"
+        "de": "1949",
+        "tr": "1949",
+        "en": "1949"
       },
       {
-        "de": "1961"
+        "de": "1961",
+        "tr": "1961",
+        "en": "1961"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Savaş Avrupa'da 8 Mayıs 1945'te, Asya'da ise 2 Eylül 1945'te sona erdi. Diğer yıllarda başka olaylar oldu: 1933'te Hitler iktidara geldi, 1949'da iki Alman devleti kuruldu, 1961'de Berlin Duvarı yapıldı.",
+      "en": "The war ended in Europe on 8 May 1945 and in Asia on 2 September 1945. The other years stand for other events: Hitler came to power in 1933, the two German states were founded in 1949, and the Berlin Wall was built in 1961."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-155",
     "scope": "general",
     "number": 155,
     "text": {
-      "de": "Wann waren die Nationalsozialisten in Deutschland an der Macht?"
+      "de": "Wann waren die Nationalsozialisten in Deutschland an der Macht?",
+      "tr": "Nasyonal sosyalistler Almanya'da ne zaman iktidardaydı?",
+      "en": "When were the National Socialists in power in Germany?"
     },
     "answers": [
       {
-        "de": "1888 bis 1918"
+        "de": "1888 bis 1918",
+        "tr": "1888'den 1918'e kadar",
+        "en": "1888 to 1918"
       },
       {
-        "de": "1921 bis 1934"
+        "de": "1921 bis 1934",
+        "tr": "1921'den 1934'e kadar",
+        "en": "1921 to 1934"
       },
       {
-        "de": "1933 bis 1945"
+        "de": "1933 bis 1945",
+        "tr": "1933'ten 1945'e kadar",
+        "en": "1933 to 1945"
       },
       {
-        "de": "1949 bis 1963"
+        "de": "1949 bis 1963",
+        "tr": "1949'dan 1963'e kadar",
+        "en": "1949 to 1963"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nasyonal sosyalistlerin yönetimi, Hitler'in Ocak 1933'te Reich şansölyesi (Reichskanzler) olmasıyla başladı. Almanya'nın Mayıs 1945'teki yenilgisiyle bitti. 1949'dan 1963'e kadar ise Konrad Adenauer federal şansölyeydi (Bundeskanzler).",
+      "en": "The rule of the National Socialists began when Hitler became Reich Chancellor (Reichskanzler) in January 1933. It ended with Germany's defeat in May 1945. From 1949 to 1963, Konrad Adenauer was Federal Chancellor (Bundeskanzler)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-156",
     "scope": "general",
     "number": 156,
     "text": {
-      "de": "In welchem Jahr wurde Hitler Reichskanzler?"
+      "de": "In welchem Jahr wurde Hitler Reichskanzler?",
+      "tr": "Hitler hangi yıl Reich şansölyesi (Reichskanzler) oldu?",
+      "en": "In which year did Hitler become Reich Chancellor (Reichskanzler)?"
     },
     "answers": [
       {
-        "de": "1923"
+        "de": "1923",
+        "tr": "1923",
+        "en": "1923"
       },
       {
-        "de": "1927"
+        "de": "1927",
+        "tr": "1927",
+        "en": "1927"
       },
       {
-        "de": "1933"
+        "de": "1933",
+        "tr": "1933",
+        "en": "1933"
       },
       {
-        "de": "1936"
+        "de": "1936",
+        "tr": "1936",
+        "en": "1936"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Reich cumhurbaşkanı (Reichspräsident) Paul von Hindenburg, Hitler'i 30 Ocak 1933'te bu göreve atadı. Hitler ve nasyonal sosyalistler birkaç ay içinde demokrasiyi ortadan kaldırdı.",
+      "en": "The Reich President (Reichspräsident), Paul von Hindenburg, appointed Hitler to this office on 30 January 1933. Within a few months, Hitler and the National Socialists abolished democracy."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-157",
     "scope": "general",
     "number": 157,
     "text": {
-      "de": "Die Nationalsozialisten mit Adolf Hitler errichteten 1933 in Deutschland …"
+      "de": "Die Nationalsozialisten mit Adolf Hitler errichteten 1933 in Deutschland …",
+      "tr": "Nasyonal sosyalistler, Adolf Hitler ile birlikte 1933'te Almanya'da …",
+      "en": "In Germany in 1933, the National Socialists with Adolf Hitler established …"
     },
     "answers": [
       {
-        "de": "eine Diktatur."
+        "de": "eine Diktatur.",
+        "tr": "bir diktatörlük kurdu.",
+        "en": "a dictatorship."
       },
       {
-        "de": "einen demokratischen Staat."
+        "de": "einen demokratischen Staat.",
+        "tr": "demokratik bir devlet kurdu.",
+        "en": "a democratic state."
       },
       {
-        "de": "eine Monarchie."
+        "de": "eine Monarchie.",
+        "tr": "bir monarşi kurdu.",
+        "en": "a monarchy."
       },
       {
-        "de": "ein Fürstentum."
+        "de": "ein Fürstentum.",
+        "tr": "bir prenslik kurdu.",
+        "en": "a principality."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mart 1933'teki Yetki Kanunu (Ermächtigungsgesetz) ile Hitler hükümeti, parlamento olmadan kanun çıkarabildi. Nasyonal sosyalistler diğer partileri ortadan kaldırdı ve siyasi rakiplerini toplama kamplarına kapattı.",
+      "en": "With the Enabling Act (Ermächtigungsgesetz) of March 1933, Hitler's government could make laws without parliament. The National Socialists eliminated the other parties and imprisoned political opponents in concentration camps."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-158",
     "scope": "general",
     "number": 158,
     "text": {
-      "de": "Das \"Dritte Reich\" war eine …"
+      "de": "Das \"Dritte Reich\" war eine …",
+      "tr": "\"Üçüncü Reich\" (Drittes Reich) bir …",
+      "en": "The \"Third Reich\" (Drittes Reich) was a …"
     },
     "answers": [
       {
-        "de": "Diktatur."
+        "de": "Diktatur.",
+        "tr": "diktatörlüktü.",
+        "en": "dictatorship."
       },
       {
-        "de": "Demokratie."
+        "de": "Demokratie.",
+        "tr": "demokrasiydi.",
+        "en": "democracy."
       },
       {
-        "de": "Monarchie."
+        "de": "Monarchie.",
+        "tr": "monarşiydi.",
+        "en": "monarchy."
       },
       {
-        "de": "Räterepublik."
+        "de": "Räterepublik.",
+        "tr": "konsey cumhuriyetiydi.",
+        "en": "council republic."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "\"Drittes Reich\", nasyonal sosyalizm dönemindeki (1933-1945) Almanya için kullanılan bir addır. Bu dönemde Hitler ülkeyi diktatör olarak yönetti. Konsey cumhuriyetinde (Räterepublik) ise seçilmiş konseyler yönetir.",
+      "en": "\"Drittes Reich\" is a name for Germany in the time of National Socialism (1933 to 1945). Hitler ruled the country as a dictator. In a council republic (Räterepublik), elected councils govern."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-159",
     "scope": "general",
     "number": 159,
     "text": {
-      "de": "Was gab es in Deutschland nicht während der Zeit des Nationalsozialismus?"
+      "de": "Was gab es in Deutschland nicht während der Zeit des Nationalsozialismus?",
+      "tr": "Nasyonal sosyalizm döneminde Almanya'da aşağıdakilerden hangisi yoktu?",
+      "en": "What did not exist in Germany during the time of National Socialism?"
     },
     "answers": [
       {
-        "de": "freie Wahlen"
+        "de": "freie Wahlen",
+        "tr": "özgür seçimler",
+        "en": "free elections"
       },
       {
-        "de": "Pressezensur"
+        "de": "Pressezensur",
+        "tr": "basın sansürü",
+        "en": "press censorship"
       },
       {
-        "de": "willkürliche Verhaftungen"
+        "de": "willkürliche Verhaftungen",
+        "tr": "keyfî tutuklamalar",
+        "en": "arbitrary arrests"
       },
       {
-        "de": "Verfolgung von Juden"
+        "de": "Verfolgung von Juden",
+        "tr": "Yahudilere yönelik zulüm",
+        "en": "persecution of Jews"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Temmuz 1933'ten itibaren yalnızca Hitler'in partisi NSDAP'ye izin vardı, bu yüzden seçmenlerin gerçek bir seçeneği kalmadı. Nasyonal sosyalistler basını denetledi, insanları keyfî olarak tutukladı, Yahudilere zulmetti ve onları öldürdü. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "From July 1933, Hitler's party, the NSDAP, was the only party allowed, so voters had no real choice. The National Socialists controlled the press, arrested people arbitrarily, and persecuted and murdered Jews. Note the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-160",
     "scope": "general",
     "number": 160,
     "text": {
-      "de": "Welcher Krieg dauerte von 1939 bis 1945?"
+      "de": "Welcher Krieg dauerte von 1939 bis 1945?",
+      "tr": "1939'dan 1945'e kadar hangi savaş sürdü?",
+      "en": "Which war lasted from 1939 to 1945?"
     },
     "answers": [
       {
-        "de": "der Erste Weltkrieg"
+        "de": "der Erste Weltkrieg",
+        "tr": "Birinci Dünya Savaşı",
+        "en": "the First World War"
       },
       {
-        "de": "der Zweite Weltkrieg"
+        "de": "der Zweite Weltkrieg",
+        "tr": "İkinci Dünya Savaşı",
+        "en": "the Second World War"
       },
       {
-        "de": "der Vietnamkrieg"
+        "de": "der Vietnamkrieg",
+        "tr": "Vietnam Savaşı",
+        "en": "the Vietnam War"
       },
       {
-        "de": "der Golfkrieg"
+        "de": "der Golfkrieg",
+        "tr": "Körfez Savaşı",
+        "en": "the Gulf War"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İkinci Dünya Savaşı (Zweiter Weltkrieg), Almanya'nın 1 Eylül 1939'da Polonya'ya saldırmasıyla başladı. Birinci Dünya Savaşı (Erster Weltkrieg) 1914'ten 1918'e kadar sürdü.",
+      "en": "The Second World War (Zweiter Weltkrieg) began when Germany attacked Poland on 1 September 1939. The First World War (Erster Weltkrieg) lasted from 1914 to 1918."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-161",
     "scope": "general",
     "number": 161,
     "text": {
-      "de": "Was kennzeichnete den NS-Staat? Eine Politik …"
+      "de": "Was kennzeichnete den NS-Staat? Eine Politik …",
+      "tr": "Nasyonal sosyalist devletin (NS-Staat) özelliği neydi? Şuna dayanan bir politika: …",
+      "en": "What characterised the Nazi state (NS-Staat)? A policy …"
     },
     "answers": [
       {
-        "de": "des staatlichen Rassismus"
+        "de": "des staatlichen Rassismus",
+        "tr": "devlet ırkçılığı",
+        "en": "of state racism"
       },
       {
-        "de": "der Meinungsfreiheit"
+        "de": "der Meinungsfreiheit",
+        "tr": "ifade özgürlüğü",
+        "en": "of freedom of expression"
       },
       {
-        "de": "der allgemeinen Religionsfreiheit"
+        "de": "der allgemeinen Religionsfreiheit",
+        "tr": "genel din özgürlüğü",
+        "en": "of general freedom of religion"
       },
       {
-        "de": "der Entwicklung der Demokratie"
+        "de": "der Entwicklung der Demokratie",
+        "tr": "demokrasinin geliştirilmesi",
+        "en": "of developing democracy"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nasyonal sosyalistler ırkçılığı kanun hâline getirdi: 1935'teki Nürnberg Yasaları (Nürnberger Gesetze) ile Yahudilerin haklarını ellerinden aldılar. Daha sonra milyonlarca Yahudiyi, ayrıca Sinti ve Romanları ve başka birçok insanı öldürdüler.",
+      "en": "The National Socialists turned racism into law: with the Nuremberg Laws (Nürnberger Gesetze) of 1935, they took rights away from Jews. Later they murdered millions of Jews, as well as Sinti and Roma and many other people."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-162",
     "scope": "general",
     "number": 162,
     "text": {
-      "de": "Claus Schenk Graf von Stauffenberg wurde bekannt durch …"
+      "de": "Claus Schenk Graf von Stauffenberg wurde bekannt durch …",
+      "tr": "Claus Schenk Graf von Stauffenberg …",
+      "en": "Claus Schenk Graf von Stauffenberg became known for …"
     },
     "answers": [
       {
-        "de": "eine Goldmedaille bei den Olympischen Spielen 1936."
+        "de": "eine Goldmedaille bei den Olympischen Spielen 1936.",
+        "tr": "1936 Olimpiyat Oyunları'nda kazandığı altın madalyayla tanındı.",
+        "en": "a gold medal at the 1936 Olympic Games."
       },
       {
-        "de": "den Bau des Reichstagsgebäudes."
+        "de": "den Bau des Reichstagsgebäudes.",
+        "tr": "Reichstag binasının yapımıyla tanındı.",
+        "en": "the construction of the Reichstag building."
       },
       {
-        "de": "den Aufbau der Wehrmacht."
+        "de": "den Aufbau der Wehrmacht.",
+        "tr": "Wehrmacht'ın kurulmasıyla tanındı.",
+        "en": "the building up of the Wehrmacht."
       },
       {
-        "de": "das Attentat auf Hitler am 20. Juli 1944."
+        "de": "das Attentat auf Hitler am 20. Juli 1944.",
+        "tr": "20 Temmuz 1944'te Hitler'e yapılan suikast girişimiyle tanındı.",
+        "en": "the assassination attempt on Hitler on 20 July 1944."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Stauffenberg, Alman ordusunda (Wehrmacht) subaydı ve nasyonal sosyalizme karşı direnişe katıldı. 20 Temmuz 1944'te Hitler'in karargâhına bomba koydu, ama Hitler hayatta kaldı. General Friedrich Fromm, Stauffenberg'i aynı gece kurşuna dizdirdi. Nasyonal sosyalistler, darbe girişimi nedeniyle yaklaşık 200 kişiyi idam etti.",
+      "en": "Stauffenberg was an officer in the German armed forces (Wehrmacht) and joined the resistance against National Socialism. On 20 July 1944, he placed a bomb in Hitler's headquarters, but Hitler survived. General Friedrich Fromm had Stauffenberg shot that same night. The National Socialists executed about 200 people because of the attempted coup."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-163",
     "scope": "general",
     "number": 163,
     "text": {
-      "de": "In welchem Jahr zerstörten die Nationalsozialisten Synagogen und jüdische Geschäfte in Deutschland?"
+      "de": "In welchem Jahr zerstörten die Nationalsozialisten Synagogen und jüdische Geschäfte in Deutschland?",
+      "tr": "Nasyonal sosyalistler hangi yıl Almanya'da sinagogları ve Yahudilere ait dükkânları tahrip etti?",
+      "en": "In which year did the National Socialists destroy synagogues and Jewish shops in Germany?"
     },
     "answers": [
       {
-        "de": "1925"
+        "de": "1925",
+        "tr": "1925",
+        "en": "1925"
       },
       {
-        "de": "1930"
+        "de": "1930",
+        "tr": "1930",
+        "en": "1930"
       },
       {
-        "de": "1938"
+        "de": "1938",
+        "tr": "1938",
+        "en": "1938"
       },
       {
-        "de": "1945"
+        "de": "1945",
+        "tr": "1945",
+        "en": "1945"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "9 Kasım'ı 10 Kasım 1938'e bağlayan gece nasyonal sosyalistler sinagoglara, Yahudilere ait dükkânlara ve evlere saldırıp bunları tahrip etti ve Yahudileri öldürdü. Ardından en az 30.000 Yahudiyi tutuklayıp toplama kamplarına götürdüler. Bu olaylara Kasım Pogromları (Novemberpogrome) denir.",
+      "en": "On the night of 9 to 10 November 1938, the National Socialists attacked and destroyed synagogues, Jewish shops, and homes, and they murdered Jews. They then arrested at least 30,000 Jews and took them to concentration camps. These events are called the November Pogroms (Novemberpogrome)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-164",
     "scope": "general",
     "number": 164,
     "text": {
-      "de": "Was passierte am 9. November 1938 in Deutschland?"
+      "de": "Was passierte am 9. November 1938 in Deutschland?",
+      "tr": "9 Kasım 1938'de Almanya'da ne oldu?",
+      "en": "What happened in Germany on 9 November 1938?"
     },
     "answers": [
       {
-        "de": "Mit dem Angriff auf Polen beginnt der Zweite Weltkrieg."
+        "de": "Mit dem Angriff auf Polen beginnt der Zweite Weltkrieg.",
+        "tr": "Polonya'ya yapılan saldırıyla İkinci Dünya Savaşı başlar.",
+        "en": "The Second World War begins with the attack on Poland."
       },
       {
-        "de": "Die Nationalsozialisten verlieren eine Wahl und lösen den Reichstag auf."
+        "de": "Die Nationalsozialisten verlieren eine Wahl und lösen den Reichstag auf.",
+        "tr": "Nasyonal sosyalistler bir seçimi kaybeder ve Reichstag'ı fesheder.",
+        "en": "The National Socialists lose an election and dissolve the Reichstag."
       },
       {
-        "de": "Jüdische Geschäfte und Synagogen werden durch Nationalsozialisten und ihre Anhänger zerstört."
+        "de": "Jüdische Geschäfte und Synagogen werden durch Nationalsozialisten und ihre Anhänger zerstört.",
+        "tr": "Yahudilere ait dükkânlar ve sinagoglar, nasyonal sosyalistler ve yandaşları tarafından tahrip edilir.",
+        "en": "Jewish shops and synagogues are destroyed by National Socialists and their supporters."
       },
       {
-        "de": "Hitler wird Reichspräsident und lässt alle Parteien verbieten."
+        "de": "Hitler wird Reichspräsident und lässt alle Parteien verbieten.",
+        "tr": "Hitler Reich cumhurbaşkanı olur ve bütün partileri yasaklatır.",
+        "en": "Hitler becomes Reich President and has all parties banned."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nasyonal sosyalist rejim bu şiddeti örgütledi ve yönetti. Nasyonal sosyalistler Yahudileri öldürdü, en az 30.000 Yahudiyi de tutuklayıp toplama kamplarına götürdü. Bugün bu olaylara Kasım Pogromları (Novemberpogrome) veya Reichspogromnacht denir. İkinci Dünya Savaşı ise 1 Eylül 1939'da başladı.",
+      "en": "The Nazi regime organised and directed this violence. The National Socialists murdered Jews, arrested at least 30,000 of them, and took them to concentration camps. Today these events are called the November Pogroms (Novemberpogrome) or Reichspogromnacht. The Second World War began on 1 September 1939."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-165",
     "scope": "general",
     "number": 165,
     "text": {
-      "de": "Wie hieß der erste Bundeskanzler der Bundesrepublik Deutschland?"
+      "de": "Wie hieß der erste Bundeskanzler der Bundesrepublik Deutschland?",
+      "tr": "Almanya Federal Cumhuriyeti'nin ilk federal şansölyesinin (Bundeskanzler) adı neydi?",
+      "en": "What was the name of the first Federal Chancellor (Bundeskanzler) of the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "Konrad Adenauer"
+        "de": "Konrad Adenauer",
+        "tr": "Konrad Adenauer",
+        "en": "Konrad Adenauer"
       },
       {
-        "de": "Kurt Georg Kiesinger"
+        "de": "Kurt Georg Kiesinger",
+        "tr": "Kurt Georg Kiesinger",
+        "en": "Kurt Georg Kiesinger"
       },
       {
-        "de": "Helmut Schmidt"
+        "de": "Helmut Schmidt",
+        "tr": "Helmut Schmidt",
+        "en": "Helmut Schmidt"
       },
       {
-        "de": "Willy Brandt"
+        "de": "Willy Brandt",
+        "tr": "Willy Brandt",
+        "en": "Willy Brandt"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Konrad Adenauer 1949'dan 1963'e kadar federal şansölyeydi. CDU'nun kurucularından biriydi. Diğer üç kişi de federal şansölye oldu, ama daha sonra.",
+      "en": "Konrad Adenauer was Federal Chancellor from 1949 to 1963. He was one of the founders of the CDU. The other three were also Federal Chancellors, but later."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-166",
     "scope": "general",
     "number": 166,
     "text": {
-      "de": "Bei welchen Demonstrationen in Deutschland riefen die Menschen \"Wir sind das Volk\"?"
+      "de": "Bei welchen Demonstrationen in Deutschland riefen die Menschen \"Wir sind das Volk\"?",
+      "tr": "Almanya'da insanlar hangi gösterilerde \"Wir sind das Volk\" (Halk biziz) diye seslendi?",
+      "en": "At which demonstrations in Germany did people shout \"Wir sind das Volk\" (We are the people)?"
     },
     "answers": [
       {
-        "de": "beim Arbeiteraufstand 1953 in der DDR"
+        "de": "beim Arbeiteraufstand 1953 in der DDR",
+        "tr": "1953'te Doğu Almanya'daki işçi ayaklanmasında",
+        "en": "at the workers' uprising in the GDR in 1953"
       },
       {
-        "de": "bei den Demonstrationen 1968 in der Bundesrepublik Deutschland"
+        "de": "bei den Demonstrationen 1968 in der Bundesrepublik Deutschland",
+        "tr": "1968'de Almanya Federal Cumhuriyeti'ndeki gösterilerde",
+        "en": "at the demonstrations in the Federal Republic of Germany in 1968"
       },
       {
-        "de": "bei den Anti-Atomkraft-Demonstrationen 1985 in der Bundesrepublik Deutschland"
+        "de": "bei den Anti-Atomkraft-Demonstrationen 1985 in der Bundesrepublik Deutschland",
+        "tr": "1985'te Almanya Federal Cumhuriyeti'ndeki nükleer enerji karşıtı gösterilerde",
+        "en": "at the demonstrations against nuclear power in the Federal Republic of Germany in 1985"
       },
       {
-        "de": "bei den Montagsdemonstrationen 1989 in der DDR"
+        "de": "bei den Montagsdemonstrationen 1989 in der DDR",
+        "tr": "1989'da Doğu Almanya'daki pazartesi gösterilerinde",
+        "en": "at the Monday demonstrations in the GDR in 1989"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Pazartesi gösterileri (Montagsdemonstrationen) Eylül 1989'da Leipzig'de başladı. İnsanlar demokrasi ve seyahat özgürlüğü istedi. Bu gösteriler, Doğu Almanya'daki (DDR) barışçıl devrimin (Friedliche Revolution) önemli bir parçasıydı.",
+      "en": "The Monday demonstrations (Montagsdemonstrationen) began in Leipzig in September 1989. People demanded democracy and the freedom to travel. The demonstrations were an important part of the Peaceful Revolution (Friedliche Revolution) in the GDR (DDR)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-167",
     "scope": "general",
     "number": 167,
     "text": {
-      "de": "Welche Länder wurden nach dem Zweiten Weltkrieg in Deutschland als \"Alliierte Besatzungsmächte\" bezeichnet?"
+      "de": "Welche Länder wurden nach dem Zweiten Weltkrieg in Deutschland als \"Alliierte Besatzungsmächte\" bezeichnet?",
+      "tr": "İkinci Dünya Savaşı'ndan sonra Almanya'da hangi ülkelere \"müttefik işgal devletleri\" (Alliierte Besatzungsmächte) denirdi?",
+      "en": "Which countries were called the \"Allied occupying powers\" (Alliierte Besatzungsmächte) in Germany after the Second World War?"
     },
     "answers": [
       {
-        "de": "Sowjetunion, Großbritannien, Polen, Schweden"
+        "de": "Sowjetunion, Großbritannien, Polen, Schweden",
+        "tr": "Sovyetler Birliği, Büyük Britanya, Polonya, İsveç",
+        "en": "Soviet Union, Great Britain, Poland, Sweden"
       },
       {
-        "de": "Frankreich, Sowjetunion, Italien, Japan"
+        "de": "Frankreich, Sowjetunion, Italien, Japan",
+        "tr": "Fransa, Sovyetler Birliği, İtalya, Japonya",
+        "en": "France, Soviet Union, Italy, Japan"
       },
       {
-        "de": "USA, Sowjetunion, Spanien, Portugal"
+        "de": "USA, Sowjetunion, Spanien, Portugal",
+        "tr": "ABD, Sovyetler Birliği, İspanya, Portekiz",
+        "en": "USA, Soviet Union, Spain, Portugal"
       },
       {
-        "de": "USA, Sowjetunion, Großbritannien, Frankreich"
+        "de": "USA, Sowjetunion, Großbritannien, Frankreich",
+        "tr": "ABD, Sovyetler Birliği, Büyük Britanya, Fransa",
+        "en": "USA, Soviet Union, Great Britain, France"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu dört ülke 1945'te Almanya'da yönetimi devraldı ve ülkeyi dört işgal bölgesine (Besatzungszonen) ayırdı. Berlin de dört sektöre bölündü.",
+      "en": "These four countries took over the government of Germany in 1945 and divided the country into four occupation zones (Besatzungszonen). Berlin was divided into four sectors as well."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-168",
     "scope": "general",
     "number": 168,
     "text": {
-      "de": "Welches Land war keine \"Alliierte Besatzungsmacht\" in Deutschland?"
+      "de": "Welches Land war keine \"Alliierte Besatzungsmacht\" in Deutschland?",
+      "tr": "Aşağıdaki ülkelerden hangisi Almanya'da \"müttefik işgal devleti\" (Alliierte Besatzungsmacht) değildi?",
+      "en": "Which country was not an \"Allied occupying power\" (Alliierte Besatzungsmacht) in Germany?"
     },
     "answers": [
       {
-        "de": "USA"
+        "de": "USA",
+        "tr": "ABD",
+        "en": "USA"
       },
       {
-        "de": "Sowjetunion"
+        "de": "Sowjetunion",
+        "tr": "Sovyetler Birliği",
+        "en": "Soviet Union"
       },
       {
-        "de": "Frankreich"
+        "de": "Frankreich",
+        "tr": "Fransa",
+        "en": "France"
       },
       {
-        "de": "Japan"
+        "de": "Japan",
+        "tr": "Japonya",
+        "en": "Japan"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Japonya, İkinci Dünya Savaşı'nda müttefiklere karşı Almanya'nın yanında yer aldı. Dördüncü işgal devleti Büyük Britanya'ydı. Soruda keine (hiçbir, değil) kelimesine dikkat et.",
+      "en": "In the Second World War, Japan was on Germany's side against the Allies. The fourth occupying power was Great Britain. Note the word keine (not a) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-169",
     "scope": "general",
     "number": 169,
     "text": {
-      "de": "Wann wurde die Bundesrepublik Deutschland gegründet?"
+      "de": "Wann wurde die Bundesrepublik Deutschland gegründet?",
+      "tr": "Almanya Federal Cumhuriyeti ne zaman kuruldu?",
+      "en": "When was the Federal Republic of Germany founded?"
     },
     "answers": [
       {
-        "de": "1939"
+        "de": "1939",
+        "tr": "1939",
+        "en": "1939"
       },
       {
-        "de": "1945"
+        "de": "1945",
+        "tr": "1945",
+        "en": "1945"
       },
       {
-        "de": "1949"
+        "de": "1949",
+        "tr": "1949",
+        "en": "1949"
       },
       {
-        "de": "1951"
+        "de": "1951",
+        "tr": "1951",
+        "en": "1951"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa (Grundgesetz) 23 Mayıs 1949'da ilan edildi ve Federal Cumhuriyet böylece kuruldu. Doğu Almanya (DDR) da aynı yıl, 7 Ekim'de kuruldu.",
+      "en": "The constitution (Grundgesetz) was proclaimed on 23 May 1949, and with it the Federal Republic was founded. The GDR (DDR) was founded in the same year, on 7 October."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-170",
     "scope": "general",
     "number": 170,
     "text": {
-      "de": "Was gab es während der Zeit des Nationalsozialismus in Deutschland?"
+      "de": "Was gab es während der Zeit des Nationalsozialismus in Deutschland?",
+      "tr": "Nasyonal sosyalizm döneminde Almanya'da aşağıdakilerden hangisi vardı?",
+      "en": "What existed in Germany during the time of National Socialism?"
     },
     "answers": [
       {
-        "de": "das Verbot von Parteien"
+        "de": "das Verbot von Parteien",
+        "tr": "partilerin yasaklanması",
+        "en": "the banning of parties"
       },
       {
-        "de": "das Recht zur freien Entfaltung der Persönlichkeit"
+        "de": "das Recht zur freien Entfaltung der Persönlichkeit",
+        "tr": "kişiliğini serbestçe geliştirme hakkı",
+        "en": "the right to free development of one's personality"
       },
       {
-        "de": "Pressefreiheit"
+        "de": "Pressefreiheit",
+        "tr": "basın özgürlüğü",
+        "en": "freedom of the press"
       },
       {
-        "de": "den Schutz der Menschenwürde"
+        "de": "den Schutz der Menschenwürde",
+        "tr": "insan onurunun korunması",
+        "en": "the protection of human dignity"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hitler hükümeti 14 Temmuz 1933'te bir kanun çıkardı: NSDAP tek parti oldu ve yeni parti kurmak yasaklandı. Diğer üç cevap bugün Anayasa'nın (Grundgesetz) koruduğu temel haklardır.",
+      "en": "On 14 July 1933, Hitler's government passed a law that made the NSDAP the only party and banned new ones. The other three answers are basic rights that the constitution (Grundgesetz) protects today."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-171",
     "scope": "general",
     "number": 171,
     "text": {
-      "de": "Soziale Marktwirtschaft bedeutet, die Wirtschaft …"
+      "de": "Soziale Marktwirtschaft bedeutet, die Wirtschaft …",
+      "tr": "Sosyal piyasa ekonomisinde (soziale Marktwirtschaft) ekonomi …",
+      "en": "In a social market economy (soziale Marktwirtschaft), the economy …"
     },
     "answers": [
       {
-        "de": "steuert sich allein nach Angebot und Nachfrage."
+        "de": "steuert sich allein nach Angebot und Nachfrage.",
+        "tr": "yalnızca arz ve talebe göre kendi kendini yönlendirir.",
+        "en": "regulates itself only by supply and demand."
       },
       {
-        "de": "wird vom Staat geplant und gesteuert, Angebot und Nachfrage werden nicht berücksichtigt."
+        "de": "wird vom Staat geplant und gesteuert, Angebot und Nachfrage werden nicht berücksichtigt.",
+        "tr": "devlet tarafından planlanır ve yönlendirilir, arz ve talep dikkate alınmaz.",
+        "en": "is planned and controlled by the state, and supply and demand are not taken into account."
       },
       {
-        "de": "richtet sich nach der Nachfrage im Ausland."
+        "de": "richtet sich nach der Nachfrage im Ausland.",
+        "tr": "yurt dışındaki talebe göre işler.",
+        "en": "is guided by demand abroad."
       },
       {
-        "de": "richtet sich nach Angebot und Nachfrage, aber der Staat sorgt für einen sozialen Ausgleich."
+        "de": "richtet sich nach Angebot und Nachfrage, aber der Staat sorgt für einen sozialen Ausgleich.",
+        "tr": "arz ve talebe göre işler, ama devlet sosyal dengeyi sağlar.",
+        "en": "is guided by supply and demand, but the state ensures a social balance."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Aklında kalsın: Markt \"piyasa\" demektir, yani arz ve talep. Sozial kelimesi ise devletin zayıf olanları koruduğunu gösterir, örneğin sosyal sigortayla (Sozialversicherung). İkinci cevap planlı ekonomiyi (Planwirtschaft) anlatır.",
+      "en": "To remember it: Markt means \"market\", so supply and demand. Sozial shows that the state protects people who are weaker, for example with social insurance (Sozialversicherung). The second answer describes a planned economy (Planwirtschaft)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-172",
     "scope": "general",
     "number": 172,
     "text": {
-      "de": "In welcher Besatzungszone wurde die DDR gegründet? In der …"
+      "de": "In welcher Besatzungszone wurde die DDR gegründet? In der …",
+      "tr": "Alman Demokratik Cumhuriyeti (DDR) hangi işgal bölgesinde (Besatzungszone) kuruldu?",
+      "en": "In which occupation zone (Besatzungszone) was the GDR (DDR) founded? In the …"
     },
     "answers": [
       {
-        "de": "amerikanischen Besatzungszone"
+        "de": "amerikanischen Besatzungszone",
+        "tr": "Amerikan işgal bölgesinde",
+        "en": "American occupation zone"
       },
       {
-        "de": "französischen Besatzungszone"
+        "de": "französischen Besatzungszone",
+        "tr": "Fransız işgal bölgesinde",
+        "en": "French occupation zone"
       },
       {
-        "de": "britischen Besatzungszone"
+        "de": "britischen Besatzungszone",
+        "tr": "İngiliz işgal bölgesinde",
+        "en": "British occupation zone"
       },
       {
-        "de": "sowjetischen Besatzungszone"
+        "de": "sowjetischen Besatzungszone",
+        "tr": "Sovyet işgal bölgesinde",
+        "en": "Soviet occupation zone"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu devlete Türkçede Doğu Almanya da denir. 7 Ekim 1949'da ülkenin doğusundaki Sovyet işgal bölgesinde kuruldu. Diğer üç bölgeden ise Almanya Federal Cumhuriyeti ortaya çıktı.",
+      "en": "The GDR is also called East Germany. It was founded on 7 October 1949 in the Soviet occupation zone in the east of the country. The Federal Republic of Germany was formed from the other three zones."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-173",
     "scope": "general",
     "number": 173,
     "text": {
-      "de": "Die Bundesrepublik Deutschland ist ein Gründungsmitglied …"
+      "de": "Die Bundesrepublik Deutschland ist ein Gründungsmitglied …",
+      "tr": "Almanya Federal Cumhuriyeti, …",
+      "en": "The Federal Republic of Germany is a founding member of …"
     },
     "answers": [
       {
-        "de": "des Nordatlantikpakts (NATO)."
+        "de": "des Nordatlantikpakts (NATO).",
+        "tr": "Kuzey Atlantik Paktının (NATO) kurucu üyesidir.",
+        "en": "the North Atlantic Treaty Organization (NATO)."
       },
       {
-        "de": "der Vereinten Nationen (VN)."
+        "de": "der Vereinten Nationen (VN).",
+        "tr": "Birleşmiş Milletlerin (BM) kurucu üyesidir.",
+        "en": "the United Nations (UN)."
       },
       {
-        "de": "der Europäischen Union (EU)."
+        "de": "der Europäischen Union (EU).",
+        "tr": "Avrupa Birliğinin (AB) kurucu üyesidir.",
+        "en": "the European Union (EU)."
       },
       {
-        "de": "des Warschauer Pakts."
+        "de": "des Warschauer Pakts.",
+        "tr": "Varşova Paktının kurucu üyesidir.",
+        "en": "the Warsaw Pact."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya, Avrupa Birliğini (Europäische Union) kuran ülkelerden biridir. Birliğin başlangıcı olan 1951'deki Kömür ve Çelik Topluluğunda da vardı. NATO'ya ise daha sonra, 1955'te, Birleşmiş Milletlere (Vereinte Nationen) de 1973'te katıldı.",
+      "en": "Germany is one of the countries that founded the European Union (Europäische Union). It was also part of its beginning, the Coal and Steel Community of 1951. It joined NATO later, in 1955, and the United Nations (Vereinte Nationen) in 1973."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-174",
     "scope": "general",
     "number": 174,
     "text": {
-      "de": "Wann wurde die DDR gegründet?"
+      "de": "Wann wurde die DDR gegründet?",
+      "tr": "Doğu Almanya (DDR) ne zaman kuruldu?",
+      "en": "When was the GDR (DDR) founded?"
     },
     "answers": [
       {
-        "de": "1947"
+        "de": "1947",
+        "tr": "1947",
+        "en": "1947"
       },
       {
-        "de": "1949"
+        "de": "1949",
+        "tr": "1949",
+        "en": "1949"
       },
       {
-        "de": "1953"
+        "de": "1953",
+        "tr": "1953",
+        "en": "1953"
       },
       {
-        "de": "1956"
+        "de": "1956",
+        "tr": "1956",
+        "en": "1956"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Doğu Almanya 7 Ekim 1949'da kuruldu. Almanya Federal Cumhuriyeti de aynı yılın mayıs ayında kurulmuştu. Aklında kalsın: iki Alman devleti, tek yıl.",
+      "en": "The GDR was founded on 7 October 1949. The Federal Republic of Germany had been founded in May of the same year. To remember it: two German states, one year."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-175",
     "scope": "general",
     "number": 175,
     "text": {
-      "de": "Wie viele Besatzungszonen gab es in Deutschland nach dem Zweiten Weltkrieg?"
+      "de": "Wie viele Besatzungszonen gab es in Deutschland nach dem Zweiten Weltkrieg?",
+      "tr": "İkinci Dünya Savaşı'ndan sonra Almanya'da kaç işgal bölgesi (Besatzungszone) vardı?",
+      "en": "How many occupation zones (Besatzungszonen) were there in Germany after the Second World War?"
     },
     "answers": [
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       },
       {
-        "de": "5"
+        "de": "5",
+        "tr": "5",
+        "en": "5"
       },
       {
-        "de": "6"
+        "de": "6",
+        "tr": "6",
+        "en": "6"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Her işgal devletinin bir bölgesi vardı: ABD, Sovyetler Birliği, Büyük Britanya ve Fransa. Berlin de aynı şekilde dört sektöre ayrıldı.",
+      "en": "Each occupying power had one zone: the USA, the Soviet Union, Great Britain, and France. Berlin was divided into four sectors in the same way."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-176",
     "scope": "general",
     "number": 176,
     "text": {
-      "de": "Wie waren die Besatzungszonen Deutschlands nach 1945 verteilt?"
+      "de": "Wie waren die Besatzungszonen Deutschlands nach 1945 verteilt?",
+      "tr": "1945'ten sonra Almanya'nın işgal bölgeleri (Besatzungszonen) nasıl paylaştırılmıştı?",
+      "en": "How were the occupation zones (Besatzungszonen) of Germany distributed after 1945?"
     },
     "answers": [
       {
-        "de": "1=Großbritannien, 2=Sowjetunion, 3=Frankreich, 4=USA"
+        "de": "1=Großbritannien, 2=Sowjetunion, 3=Frankreich, 4=USA",
+        "tr": "1=Büyük Britanya, 2=Sovyetler Birliği, 3=Fransa, 4=ABD",
+        "en": "1=Great Britain, 2=Soviet Union, 3=France, 4=USA"
       },
       {
-        "de": "1=Sowjetunion, 2=Großbritannien, 3=USA, 4=Frankreich"
+        "de": "1=Sowjetunion, 2=Großbritannien, 3=USA, 4=Frankreich",
+        "tr": "1=Sovyetler Birliği, 2=Büyük Britanya, 3=ABD, 4=Fransa",
+        "en": "1=Soviet Union, 2=Great Britain, 3=USA, 4=France"
       },
       {
-        "de": "1=Großbritannien, 2=Sowjetunion, 3=USA, 4=Frankreich"
+        "de": "1=Großbritannien, 2=Sowjetunion, 3=USA, 4=Frankreich",
+        "tr": "1=Büyük Britanya, 2=Sovyetler Birliği, 3=ABD, 4=Fransa",
+        "en": "1=Great Britain, 2=Soviet Union, 3=USA, 4=France"
       },
       {
-        "de": "1=Großbritannien, 2=USA, 3=Sowjetunion, 4=Frankreich"
+        "de": "1=Großbritannien, 2=USA, 3=Sowjetunion, 4=Frankreich",
+        "tr": "1=Büyük Britanya, 2=ABD, 3=Sovyetler Birliği, 4=Fransa",
+        "en": "1=Great Britain, 2=USA, 3=Soviet Union, 4=France"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "İngiliz bölgesi kuzeybatıda, Sovyet bölgesi doğuda, Amerikan bölgesi güneydeydi. Fransız bölgesi güneybatıda, Fransa sınırındaydı. Önce doğuyu bul: sonradan Doğu Almanya (DDR) olan yer Sovyet bölgesidir.",
+      "en": "The British zone was in the northwest, the Soviet zone in the east, and the American zone in the south. The French zone was in the southwest, on the border with France. Look for the east first: the area that later became the GDR (DDR) is the Soviet zone."
+    },
     "image": "gen-176.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört renge ayrılmış ve numaralanmış bir Almanya haritası. 1: kuzeybatıda, denize kıyısı olan mavi bölge. 2: doğudaki yeşil bölge. 3: ortadan güneydoğuya uzanan mor bölge. 4: güneybatıda, iki parçalı sarı bölge. 2 numaralı bölgenin içindeki Berlin'de dört renk de var. 1 numaralı bölgenin içinde iki küçük mor alan var.",
+      "en": "A map of Germany divided into four coloured areas with numbers. 1: a blue area in the northwest with a coast. 2: a green area in the east. 3: a purple area from the centre to the southeast. 4: a yellow area in two parts in the southwest. Berlin, inside area 2, has all four colours. Inside area 1, there are two small purple spots."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-177",
     "scope": "general",
     "number": 177,
     "text": {
-      "de": "Welche deutsche Stadt wurde nach dem Zweiten Weltkrieg in vier Sektoren aufgeteilt?"
+      "de": "Welche deutsche Stadt wurde nach dem Zweiten Weltkrieg in vier Sektoren aufgeteilt?",
+      "tr": "İkinci Dünya Savaşı'ndan sonra hangi Alman şehri dört sektöre ayrıldı?",
+      "en": "Which German city was divided into four sectors after the Second World War?"
     },
     "answers": [
       {
-        "de": "München"
+        "de": "München",
+        "tr": "München",
+        "en": "Munich"
       },
       {
-        "de": "Berlin"
+        "de": "Berlin",
+        "tr": "Berlin",
+        "en": "Berlin"
       },
       {
-        "de": "Dresden"
+        "de": "Dresden",
+        "tr": "Dresden",
+        "en": "Dresden"
       },
       {
-        "de": "Frankfurt/Oder"
+        "de": "Frankfurt/Oder",
+        "tr": "Frankfurt/Oder",
+        "en": "Frankfurt/Oder"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin'de her işgal devletinin bir sektörü vardı: ABD, Büyük Britanya, Fransa ve Sovyetler Birliği. İlk üç sektör Batı Berlin, Sovyet sektörü ise Doğu Berlin oldu.",
+      "en": "Each occupying power had a sector in Berlin: the USA, Great Britain, France, and the Soviet Union. The first three sectors became West Berlin, and the Soviet sector became East Berlin."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-178",
@@ -6411,530 +6793,846 @@
     "scope": "general",
     "number": 179,
     "text": {
-      "de": "Wie endete der Zweite Weltkrieg in Europa offiziell?"
+      "de": "Wie endete der Zweite Weltkrieg in Europa offiziell?",
+      "tr": "Avrupa'da İkinci Dünya Savaşı resmî olarak nasıl sona erdi?",
+      "en": "How did the Second World War in Europe officially end?"
     },
     "answers": [
       {
-        "de": "mit dem Tod Adolf Hitlers"
+        "de": "mit dem Tod Adolf Hitlers",
+        "tr": "Adolf Hitler'in ölümüyle",
+        "en": "with the death of Adolf Hitler"
       },
       {
-        "de": "durch die bedingungslose Kapitulation Deutschlands"
+        "de": "durch die bedingungslose Kapitulation Deutschlands",
+        "tr": "Almanya'nın koşulsuz teslim olmasıyla",
+        "en": "through the unconditional surrender of Germany"
       },
       {
-        "de": "mit dem Rückzug der Deutschen aus den besetzten Gebieten"
+        "de": "mit dem Rückzug der Deutschen aus den besetzten Gebieten",
+        "tr": "Almanların işgal ettikleri bölgelerden çekilmesiyle",
+        "en": "with the withdrawal of the Germans from the occupied territories"
       },
       {
-        "de": "durch eine Revolution in Deutschland"
+        "de": "durch eine Revolution in Deutschland",
+        "tr": "Almanya'daki bir devrimle",
+        "en": "through a revolution in Germany"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Koşulsuz teslim olma (bedingungslose Kapitulation) 8 Mayıs 1945'te yürürlüğe girdi. Hitler 30 Nisan'da ölmüştü, ama savaş o gün bitmedi. Bedingungslos \"koşulsuz\" demektir.",
+      "en": "The unconditional surrender (bedingungslose Kapitulation) took effect on 8 May 1945. Hitler had died on 30 April, but the war did not end that day. Bedingungslos means \"without conditions\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-180",
     "scope": "general",
     "number": 180,
     "text": {
-      "de": "Der erste Bundeskanzler der Bundesrepublik Deutschland war …"
+      "de": "Der erste Bundeskanzler der Bundesrepublik Deutschland war …",
+      "tr": "Almanya Federal Cumhuriyeti'nin ilk federal şansölyesi (Bundeskanzler) …",
+      "en": "The first Federal Chancellor (Bundeskanzler) of the Federal Republic of Germany was …"
     },
     "answers": [
       {
-        "de": "Ludwig Erhard."
+        "de": "Ludwig Erhard.",
+        "tr": "Ludwig Erhard'dı.",
+        "en": "Ludwig Erhard."
       },
       {
-        "de": "Willy Brandt."
+        "de": "Willy Brandt.",
+        "tr": "Willy Brandt'tı.",
+        "en": "Willy Brandt."
       },
       {
-        "de": "Konrad Adenauer."
+        "de": "Konrad Adenauer.",
+        "tr": "Konrad Adenauer'di.",
+        "en": "Konrad Adenauer."
       },
       {
-        "de": "Gerhard Schröder."
+        "de": "Gerhard Schröder.",
+        "tr": "Gerhard Schröder'di.",
+        "en": "Gerhard Schröder."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Konrad Adenauer 1949'dan 1963'e kadar görev yaptı. Ondan sonra Ludwig Erhard ikinci federal şansölye oldu. Willy Brandt ve Gerhard Schröder daha sonra geldi.",
+      "en": "Konrad Adenauer was in office from 1949 to 1963. Ludwig Erhard followed him as the second Federal Chancellor. Willy Brandt and Gerhard Schröder came later."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-181",
     "scope": "general",
     "number": 181,
     "text": {
-      "de": "Was wollte Willy Brandt mit seinem Kniefall 1970 im ehemaligen jüdischen Ghetto in Warschau ausdrücken?"
+      "de": "Was wollte Willy Brandt mit seinem Kniefall 1970 im ehemaligen jüdischen Ghetto in Warschau ausdrücken?",
+      "tr": "Willy Brandt, 1970'te Varşova'daki eski Yahudi gettosunda diz çökerek (Kniefall) neyi ifade etmek istedi?",
+      "en": "What did Willy Brandt want to express when he knelt down (Kniefall) in the former Jewish ghetto in Warsaw in 1970?"
     },
     "answers": [
       {
-        "de": "Er hat sich den ehemaligen Alliierten unterworfen."
+        "de": "Er hat sich den ehemaligen Alliierten unterworfen.",
+        "tr": "Eski müttefiklere boyun eğdi.",
+        "en": "He submitted to the former Allies."
       },
       {
-        "de": "Er bat Polen und die polnischen Juden um Vergebung."
+        "de": "Er bat Polen und die polnischen Juden um Vergebung.",
+        "tr": "Polonya'dan ve Polonyalı Yahudilerden af diledi.",
+        "en": "He asked Poland and the Polish Jews for forgiveness."
       },
       {
-        "de": "Er zeigte seine Demut vor dem Warschauer Pakt."
+        "de": "Er zeigte seine Demut vor dem Warschauer Pakt.",
+        "tr": "Varşova Paktı karşısında tevazu gösterdi.",
+        "en": "He showed his humility towards the Warsaw Pact."
       },
       {
-        "de": "Er sprach ein Gebet am Grab des Unbekannten Soldaten."
+        "de": "Er sprach ein Gebet am Grab des Unbekannten Soldaten.",
+        "tr": "Meçhul Asker'in mezarında dua etti.",
+        "en": "He said a prayer at the Tomb of the Unknown Soldier."
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Willy Brandt o sırada federal şansölyeydi (Bundeskanzler). 7 Aralık 1970'te, Varşova Gettosu kahramanlarının anıtı önünde diz çöktü. Bu hareket, Almanların İkinci Dünya Savaşı'nda işlediği suçlar için af dilemek olarak anlaşıldı.",
+      "en": "Willy Brandt was Federal Chancellor (Bundeskanzler) at the time. On 7 December 1970, he knelt down in front of the memorial to the heroes of the Warsaw Ghetto. The gesture was understood as a request for forgiveness for the crimes that Germans had committed in the Second World War."
+    },
     "image": "gen-181.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Siyah beyaz fotoğraf. Koyu renk paltolu bir adam, taş bir zeminde iki dizinin üzerinde duruyor. Ellerini önünde birleştirmiş, başını hafifçe eğmiş. Arkasında paltolu insanlar, fotoğrafçılar ve üniformalı kişilerden oluşan bir kalabalık onu izliyor.",
+      "en": "A black and white photo. A man in a dark coat is on both knees on a stone floor. His hands are folded in front of him, and his head is slightly bowed. Behind him, a crowd of people in coats, photographers, and people in uniform is watching."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-182",
     "scope": "general",
     "number": 182,
     "text": {
-      "de": "Wie heißt das jüdische Gebetshaus?"
+      "de": "Wie heißt das jüdische Gebetshaus?",
+      "tr": "Yahudilerin ibadethanesine ne ad verilir?",
+      "en": "What is the Jewish house of prayer called?"
     },
     "answers": [
       {
-        "de": "Basilika"
+        "de": "Basilika",
+        "tr": "bazilika",
+        "en": "basilica"
       },
       {
-        "de": "Moschee"
+        "de": "Moschee",
+        "tr": "cami",
+        "en": "mosque"
       },
       {
-        "de": "Synagoge"
+        "de": "Synagoge",
+        "tr": "sinagog",
+        "en": "synagogue"
       },
       {
-        "de": "Kirche"
+        "de": "Kirche",
+        "tr": "kilise",
+        "en": "church"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanca adları öğren: Synagoge \"sinagog\", Moschee \"cami\", Kirche \"kilise\", Basilika \"bazilika\" demektir. Cami Müslümanların, kilise ve bazilika Hristiyanların ibadethanesidir.",
+      "en": "Learn the German names: Synagoge means \"synagogue\", Moschee \"mosque\", Kirche \"church\", and Basilika \"basilica\". A mosque is a Muslim house of prayer, and a church or a basilica is a Christian one."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-183",
     "scope": "general",
     "number": 183,
     "text": {
-      "de": "Wann war in der Bundesrepublik Deutschland das \"Wirtschaftswunder\"?"
+      "de": "Wann war in der Bundesrepublik Deutschland das \"Wirtschaftswunder\"?",
+      "tr": "Almanya Federal Cumhuriyeti'nde \"ekonomik mucize\" (Wirtschaftswunder) ne zaman yaşandı?",
+      "en": "When was the \"economic miracle\" (Wirtschaftswunder) in the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "40er Jahre"
+        "de": "40er Jahre",
+        "tr": "1940'lı yıllarda",
+        "en": "the 1940s"
       },
       {
-        "de": "50er Jahre"
+        "de": "50er Jahre",
+        "tr": "1950'li yıllarda",
+        "en": "the 1950s"
       },
       {
-        "de": "70er Jahre"
+        "de": "70er Jahre",
+        "tr": "1970'li yıllarda",
+        "en": "the 1970s"
       },
       {
-        "de": "80er Jahre"
+        "de": "80er Jahre",
+        "tr": "1980'li yıllarda",
+        "en": "the 1980s"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Cumhuriyet'in ekonomisi 1950'li yıllarda beklenenden çok daha hızlı büyüdü. O dönemin ekonomi bakanı Ludwig Erhard bu yükselişin simgesi oldu. Wirtschaft \"ekonomi\", Wunder \"mucize\" demektir.",
+      "en": "In the 1950s, the economy of the Federal Republic grew much faster than expected. Ludwig Erhard, the economics minister of the time, became a symbol of this growth. Wirtschaft means \"economy\" and Wunder means \"miracle\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-184",
     "scope": "general",
     "number": 184,
     "text": {
-      "de": "Auf welcher rechtlichen Grundlage wurde der Staat Israel gegründet?"
+      "de": "Auf welcher rechtlichen Grundlage wurde der Staat Israel gegründet?",
+      "tr": "İsrail Devleti hangi hukuki temele dayanarak kuruldu?",
+      "en": "On what legal basis was the State of Israel founded?"
     },
     "answers": [
       {
-        "de": "eine Resolution der Vereinten Nationen"
+        "de": "eine Resolution der Vereinten Nationen",
+        "tr": "Birleşmiş Milletlerin bir kararı",
+        "en": "a resolution of the United Nations"
       },
       {
-        "de": "ein Beschluss des Zionistenkongresses"
+        "de": "ein Beschluss des Zionistenkongresses",
+        "tr": "Siyonist Kongresinin bir kararı",
+        "en": "a decision of the Zionist Congress"
       },
       {
-        "de": "ein Vorschlag der Bundesregierung"
+        "de": "ein Vorschlag der Bundesregierung",
+        "tr": "Federal Hükümetin bir önerisi",
+        "en": "a proposal of the Federal Government"
       },
       {
-        "de": "ein Vorschlag der UdSSR"
+        "de": "ein Vorschlag der UdSSR",
+        "tr": "SSCB'nin bir önerisi",
+        "en": "a proposal of the USSR"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Birleşmiş Milletler (Vereinte Nationen) Genel Kurulu, 29 Kasım 1947'de 181 sayılı kararı kabul etti. Bu karar, Filistin'de bir Yahudi ve bir Arap devleti kurulmasını öngörüyordu. İsrail Devleti 14 Mayıs 1948'de ilan edildi. Bağımsızlık bildirgesi, dayanaklarından biri olarak bu kararı gösterir.",
+      "en": "The General Assembly of the United Nations (Vereinte Nationen) adopted Resolution 181 on 29 November 1947. It provided for a Jewish and an Arab state in Palestine. The State of Israel was proclaimed on 14 May 1948. Its declaration of independence names this resolution as one of its foundations."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-185",
     "scope": "general",
     "number": 185,
     "text": {
-      "de": "Wofür stand der Ausdruck \"Eiserner Vorhang\"? Für die Abschottung …"
+      "de": "Wofür stand der Ausdruck \"Eiserner Vorhang\"? Für die Abschottung …",
+      "tr": "\"Demir Perde\" (Eiserner Vorhang) ifadesi neyi anlatıyordu?",
+      "en": "What did the expression \"Iron Curtain\" (Eiserner Vorhang) stand for? For the sealing-off …"
     },
     "answers": [
       {
-        "de": "des Warschauer Pakts gegen den Westen"
+        "de": "des Warschauer Pakts gegen den Westen",
+        "tr": "Varşova Paktının kendini Batı'ya karşı kapatmasını",
+        "en": "of the Warsaw Pact against the West"
       },
       {
-        "de": "Norddeutschlands gegen Süddeutschland"
+        "de": "Norddeutschlands gegen Süddeutschland",
+        "tr": "Kuzey Almanya'nın kendini Güney Almanya'ya karşı kapatmasını",
+        "en": "of northern Germany against southern Germany"
       },
       {
-        "de": "Nazi-Deutschlands gegen die Alliierten"
+        "de": "Nazi-Deutschlands gegen die Alliierten",
+        "tr": "Nazi Almanyası'nın kendini müttefiklere karşı kapatmasını",
+        "en": "of Nazi Germany against the Allies"
       },
       {
-        "de": "Europas gegen die USA"
+        "de": "Europas gegen die USA",
+        "tr": "Avrupa'nın kendini ABD'ye karşı kapatmasını",
+        "en": "of Europe against the USA"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Demir Perde, Soğuk Savaş'ta Avrupa'yı ikiye ayıran sınırdı. Doğudaki komünist devletler sınırlarını Batı'ya kapattı. Berlin Duvarı da bu sınırın bir parçasıydı.",
+      "en": "The Iron Curtain was the border that divided Europe in the Cold War. The communist states in the East closed their borders to the West. The Berlin Wall was part of this border."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-186",
     "scope": "general",
     "number": 186,
     "text": {
-      "de": "Im Jahr 1953 gab es in der DDR einen Aufstand, an den lange Zeit in der Bundesrepublik Deutschland ein Feiertag erinnerte. Wann war das?"
+      "de": "Im Jahr 1953 gab es in der DDR einen Aufstand, an den lange Zeit in der Bundesrepublik Deutschland ein Feiertag erinnerte. Wann war das?",
+      "tr": "1953 yılında Doğu Almanya'da (DDR) bir ayaklanma oldu. Almanya Federal Cumhuriyeti'nde bir resmî tatil günü uzun süre bu ayaklanmayı hatırlattı. Ayaklanma ne zamandı?",
+      "en": "In 1953, there was an uprising in the GDR (DDR). For a long time, a public holiday in the Federal Republic of Germany commemorated it. When was the uprising?"
     },
     "answers": [
       {
-        "de": "1. Mai"
+        "de": "1. Mai",
+        "tr": "1 Mayıs",
+        "en": "1 May"
       },
       {
-        "de": "17. Juni"
+        "de": "17. Juni",
+        "tr": "17 Haziran",
+        "en": "17 June"
       },
       {
-        "de": "20. Juli"
+        "de": "20. Juli",
+        "tr": "20 Temmuz",
+        "en": "20 July"
       },
       {
-        "de": "9. November"
+        "de": "9. November",
+        "tr": "9 Kasım",
+        "en": "9 November"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "17 Haziran 1953 ve yakın günlerde Doğu Almanya'nın yüzlerce yerinde insanlar grev ve gösteri yaptı, özgür seçimler istedi. Bu gün, 1990'a kadar Federal Cumhuriyet'te \"Tag der deutschen Einheit\" adıyla resmî tatildi. Bugünkü bayram ise 3 Ekim'dedir.",
+      "en": "Around 17 June 1953, people went on strike and demonstrated in hundreds of places in the GDR and demanded free elections. Until 1990, this day was a public holiday in the Federal Republic called \"Tag der deutschen Einheit\". Today's holiday is on 3 October."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-187",
     "scope": "general",
     "number": 187,
     "text": {
-      "de": "Welcher deutsche Staat hatte eine schwarz-rot-goldene Flagge mit Hammer, Zirkel und Ährenkranz?"
+      "de": "Welcher deutsche Staat hatte eine schwarz-rot-goldene Flagge mit Hammer, Zirkel und Ährenkranz?",
+      "tr": "Hangi Alman devletinin bayrağı siyah, kırmızı ve altın sarısı renklerdeydi ve üzerinde çekiç, pergel ve başak çelengi vardı?",
+      "en": "Which German state had a black, red, and gold flag with a hammer, a drawing compass, and a wreath of grain?"
     },
     "answers": [
       {
-        "de": "Preußen"
+        "de": "Preußen",
+        "tr": "Prusya",
+        "en": "Prussia"
       },
       {
-        "de": "Bundesrepublik Deutschland"
+        "de": "Bundesrepublik Deutschland",
+        "tr": "Almanya Federal Cumhuriyeti",
+        "en": "Federal Republic of Germany"
       },
       {
-        "de": "\"Drittes Reich\""
+        "de": "\"Drittes Reich\"",
+        "tr": "\"Üçüncü Reich\"",
+        "en": "\"Third Reich\""
       },
       {
-        "de": "DDR"
+        "de": "DDR",
+        "tr": "Doğu Almanya",
+        "en": "GDR"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Doğu Almanya'nın (DDR) bayrağında 1959'dan itibaren bu arma vardı. Federal Cumhuriyet'in bayrağı da aynı renklerdedir, ama üzerinde çekiç ve pergel yoktur. Hammer \"çekiç\", Zirkel \"pergel\" demektir.",
+      "en": "The flag of the GDR (DDR) had this coat of arms from 1959. The flag of the Federal Republic has the same colours, but no hammer and compass. Hammer means \"hammer\" and Zirkel means \"drawing compass\"."
+    },
     "image": "gen-187.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Siyah, kırmızı ve altın sarısı yatay şeritli bir bayrak. Ortasında kırmızı zemin üzerinde bir çekiç ve bir pergel var. Çevrelerinde, siyah, kırmızı ve altın sarısı kurdele sarılı bir başak çelengi bulunuyor.",
+      "en": "A flag with horizontal stripes in black, red, and gold. In the middle, there is a hammer and a drawing compass on a red background. Around them is a wreath of grain with a black, red, and gold ribbon."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-188",
     "scope": "general",
     "number": 188,
     "text": {
-      "de": "In welchem Jahr wurde die Mauer in Berlin gebaut?"
+      "de": "In welchem Jahr wurde die Mauer in Berlin gebaut?",
+      "tr": "Berlin Duvarı hangi yıl yapıldı?",
+      "en": "In which year was the Berlin Wall built?"
     },
     "answers": [
       {
-        "de": "1953"
+        "de": "1953",
+        "tr": "1953",
+        "en": "1953"
       },
       {
-        "de": "1956"
+        "de": "1956",
+        "tr": "1956",
+        "en": "1956"
       },
       {
-        "de": "1959"
+        "de": "1959",
+        "tr": "1959",
+        "en": "1959"
       },
       {
-        "de": "1961"
+        "de": "1961",
+        "tr": "1961",
+        "en": "1961"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Duvarın yapımı 13 Ağustos 1961'de başladı. Duvar, Batı Berlin'i tamamen çevreledi ve 28 yıl boyunca şehri böldü. Mauer \"duvar\" demektir.",
+      "en": "The building of the Wall began on 13 August 1961. It surrounded West Berlin completely and divided the city for 28 years. Mauer means \"wall\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-189",
     "scope": "general",
     "number": 189,
     "text": {
-      "de": "Wann baute die DDR die Mauer in Berlin?"
+      "de": "Wann baute die DDR die Mauer in Berlin?",
+      "tr": "Doğu Almanya (DDR), Berlin Duvarı'nı ne zaman yaptı?",
+      "en": "When did the GDR (DDR) build the Berlin Wall?"
     },
     "answers": [
       {
-        "de": "1919"
+        "de": "1919",
+        "tr": "1919",
+        "en": "1919"
       },
       {
-        "de": "1933"
+        "de": "1933",
+        "tr": "1933",
+        "en": "1933"
       },
       {
-        "de": "1961"
+        "de": "1961",
+        "tr": "1961",
+        "en": "1961"
       },
       {
-        "de": "1990"
+        "de": "1990",
+        "tr": "1990",
+        "en": "1990"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Doğu Almanya 1949'dan 1990'a kadar vardı, duvarı da 1961'de yaptı. 1990'da ise Almanya yeniden birleşti, duvar o zaman zaten açılmıştı.",
+      "en": "The GDR existed from 1949 to 1990 and built the Wall in 1961. In 1990, Germany was reunified, and the Wall was already open by then."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-190",
     "scope": "general",
     "number": 190,
     "text": {
-      "de": "Was bedeutet die Abkürzung DDR?"
+      "de": "Was bedeutet die Abkürzung DDR?",
+      "tr": "DDR kısaltması ne anlama gelir?",
+      "en": "What does the abbreviation DDR stand for?"
     },
     "answers": [
       {
-        "de": "Dritter Deutscher Rundfunk"
+        "de": "Dritter Deutscher Rundfunk",
+        "tr": "Dritter Deutscher Rundfunk (Üçüncü Alman Radyosu)",
+        "en": "Dritter Deutscher Rundfunk (Third German Broadcasting)"
       },
       {
-        "de": "Die Deutsche Republik"
+        "de": "Die Deutsche Republik",
+        "tr": "Die Deutsche Republik (Alman Cumhuriyeti)",
+        "en": "Die Deutsche Republik (The German Republic)"
       },
       {
-        "de": "Dritte Deutsche Republik"
+        "de": "Dritte Deutsche Republik",
+        "tr": "Dritte Deutsche Republik (Üçüncü Alman Cumhuriyeti)",
+        "en": "Dritte Deutsche Republik (Third German Republic)"
       },
       {
-        "de": "Deutsche Demokratische Republik"
+        "de": "Deutsche Demokratische Republik",
+        "tr": "Deutsche Demokratische Republik (Alman Demokratik Cumhuriyeti)",
+        "en": "Deutsche Demokratische Republik (German Democratic Republic)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "DDR, 1949'dan 1990'a kadar var olan bir devletti. Bu devlete Türkçede genellikle Doğu Almanya denir. Adında \"demokratisch\" geçse de bir diktatörlüktü.",
+      "en": "The DDR was a state that existed from 1949 to 1990. In English it is called the GDR or East Germany. Its name contains \"demokratisch\", but the state was a dictatorship."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-191",
     "scope": "general",
     "number": 191,
     "text": {
-      "de": "Wann wurde die Mauer in Berlin für alle geöffnet?"
+      "de": "Wann wurde die Mauer in Berlin für alle geöffnet?",
+      "tr": "Berlin Duvarı ne zaman herkese açıldı?",
+      "en": "When was the Berlin Wall opened to everyone?"
     },
     "answers": [
       {
-        "de": "1987"
+        "de": "1987",
+        "tr": "1987",
+        "en": "1987"
       },
       {
-        "de": "1989"
+        "de": "1989",
+        "tr": "1989",
+        "en": "1989"
       },
       {
-        "de": "1992"
+        "de": "1992",
+        "tr": "1992",
+        "en": "1992"
       },
       {
-        "de": "1995"
+        "de": "1995",
+        "tr": "1995",
+        "en": "1995"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Duvar 9 Kasım 1989 akşamı açıldı. Bundan önce Doğu Almanya'da (DDR) çok sayıda insan haftalarca barışçıl gösteri yapmıştı. Almanya yaklaşık bir yıl sonra, 3 Ekim 1990'da yeniden birleşti.",
+      "en": "The Wall was opened on the evening of 9 November 1989. Before that, large numbers of people in the GDR (DDR) had demonstrated peacefully for weeks. Germany was reunified about a year later, on 3 October 1990."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-192",
     "scope": "general",
     "number": 192,
     "text": {
-      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?"
+      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?",
+      "tr": "Bugünkü Alman eyaletlerinden hangisi eskiden Alman Demokratik Cumhuriyeti (DDR) topraklarındaydı?",
+      "en": "Which of today's German states used to be part of the territory of the GDR (DDR)?"
     },
     "answers": [
       {
-        "de": "Brandenburg"
+        "de": "Brandenburg",
+        "tr": "Brandenburg",
+        "en": "Brandenburg"
       },
       {
-        "de": "Bayern"
+        "de": "Bayern",
+        "tr": "Bayern",
+        "en": "Bavaria"
       },
       {
-        "de": "Saarland"
+        "de": "Saarland",
+        "tr": "Saarland",
+        "en": "Saarland"
       },
       {
-        "de": "Hessen"
+        "de": "Hessen",
+        "tr": "Hessen",
+        "en": "Hesse"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Brandenburg ülkenin doğusundadır ve Berlin'i çevreler. Eski Doğu Almanya (DDR) topraklarındaki beş eyalet şunlardır: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen.",
+      "en": "Brandenburg is in the east of the country and surrounds Berlin. The five states on the territory of the former GDR are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-193",
     "scope": "general",
     "number": 193,
     "text": {
-      "de": "Von 1961 bis 1989 war Berlin …"
+      "de": "Von 1961 bis 1989 war Berlin …",
+      "tr": "1961'den 1989'a kadar Berlin …",
+      "en": "From 1961 to 1989, Berlin was …"
     },
     "answers": [
       {
-        "de": "ohne Bürgermeister."
+        "de": "ohne Bürgermeister.",
+        "tr": "belediye başkanı olmayan bir şehirdi.",
+        "en": "without a mayor."
       },
       {
-        "de": "ein eigener Staat."
+        "de": "ein eigener Staat.",
+        "tr": "ayrı bir devletti.",
+        "en": "a state of its own."
       },
       {
-        "de": "durch eine Mauer geteilt."
+        "de": "durch eine Mauer geteilt.",
+        "tr": "bir duvarla bölünmüştü.",
+        "en": "divided by a wall."
       },
       {
-        "de": "nur mit dem Flugzeug erreichbar."
+        "de": "nur mit dem Flugzeug erreichbar.",
+        "tr": "yalnızca uçakla ulaşılabilen bir şehirdi.",
+        "en": "accessible only by plane."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin Duvarı (Berliner Mauer) 1961'den 1989'a kadar Batı Berlin'i Doğu Berlin'den ayırdı. Batı Berlin'e uçağın yanı sıra kara yoluyla ve trenle de gidilebiliyordu.",
+      "en": "From 1961 to 1989, the Berlin Wall (Berliner Mauer) separated West Berlin from East Berlin. West Berlin could be reached not only by plane, but also by road and by train."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-194",
     "scope": "general",
     "number": 194,
     "text": {
-      "de": "Am 3. Oktober feiert man in Deutschland den Tag der Deutschen …"
+      "de": "Am 3. Oktober feiert man in Deutschland den Tag der Deutschen …",
+      "tr": "Almanya'da 3 Ekim'de kutlanan günün adı şudur: Alman …",
+      "en": "On 3 October, people in Germany celebrate the Day …"
     },
     "answers": [
       {
-        "de": "Einheit."
+        "de": "Einheit.",
+        "tr": "Birliği Günü.",
+        "en": "of German Unity."
       },
       {
-        "de": "Nation."
+        "de": "Nation.",
+        "tr": "Ulusu Günü.",
+        "en": "of the German Nation."
       },
       {
-        "de": "Bundesländer."
+        "de": "Bundesländer.",
+        "tr": "Eyaletleri Günü.",
+        "en": "of the German States."
       },
       {
-        "de": "Städte."
+        "de": "Städte.",
+        "tr": "Şehirleri Günü.",
+        "en": "of the German Cities."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu gün Almancada \"Tag der Deutschen Einheit\" adını taşır. Doğu Almanya (DDR) 3 Ekim 1990'da Federal Cumhuriyet'e katıldı ve Almanya yeniden birleşti. Einheit \"birlik\" demektir, ein \"bir\" kelimesinden hatırla.",
+      "en": "The German name of this day is \"Tag der Deutschen Einheit\". On 3 October 1990, the GDR (DDR) joined the Federal Republic, and Germany was reunified. Einheit means \"unity\". To remember it, think of ein, \"one\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-195",
     "scope": "general",
     "number": 195,
     "text": {
-      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?"
+      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?",
+      "tr": "Bugünkü Alman eyaletlerinden hangisi eskiden Alman Demokratik Cumhuriyeti (DDR) topraklarındaydı?",
+      "en": "Which of today's German states used to be part of the territory of the GDR (DDR)?"
     },
     "answers": [
       {
-        "de": "Hessen"
+        "de": "Hessen",
+        "tr": "Hessen",
+        "en": "Hesse"
       },
       {
-        "de": "Sachsen-Anhalt"
+        "de": "Sachsen-Anhalt",
+        "tr": "Sachsen-Anhalt",
+        "en": "Saxony-Anhalt"
       },
       {
-        "de": "Nordrhein-Westfalen"
+        "de": "Nordrhein-Westfalen",
+        "tr": "Nordrhein-Westfalen",
+        "en": "North Rhine-Westphalia"
       },
       {
-        "de": "Saarland"
+        "de": "Saarland",
+        "tr": "Saarland",
+        "en": "Saarland"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sachsen-Anhalt, 1990'da Federal Cumhuriyet'e katılan beş doğu eyaletinden biridir. Diğerleri Brandenburg, Mecklenburg-Vorpommern, Sachsen ve Thüringen'dir. Bu eyaletlere \"neue Bundesländer\" (yeni eyaletler) de denir.",
+      "en": "Saxony-Anhalt is one of the five eastern states that joined the Federal Republic in 1990. The others are Brandenburg, Mecklenburg-Vorpommern, Saxony, and Thuringia. These states are also called \"neue Bundesländer\" (new states)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-196",
     "scope": "general",
     "number": 196,
     "text": {
-      "de": "Warum nennt man die Zeit im Herbst 1989 in der DDR \"Die Wende\"? In dieser Zeit veränderte sich die DDR politisch …"
+      "de": "Warum nennt man die Zeit im Herbst 1989 in der DDR \"Die Wende\"? In dieser Zeit veränderte sich die DDR politisch …",
+      "tr": "1989 sonbaharında Doğu Almanya'da (DDR) yaşanan döneme neden \"Die Wende\" (dönüm noktası) denir? Bu dönemde Doğu Almanya siyasi olarak …",
+      "en": "Why is the time in the GDR (DDR) in autumn 1989 called \"Die Wende\" (the turning point)? During this time, the GDR changed politically …"
     },
     "answers": [
       {
-        "de": "von einer Diktatur zur Demokratie."
+        "de": "von einer Diktatur zur Demokratie.",
+        "tr": "diktatörlükten demokrasiye geçti.",
+        "en": "from a dictatorship to a democracy."
       },
       {
-        "de": "von einer liberalen Marktwirtschaft zum Sozialismus."
+        "de": "von einer liberalen Marktwirtschaft zum Sozialismus.",
+        "tr": "liberal piyasa ekonomisinden sosyalizme geçti.",
+        "en": "from a liberal market economy to socialism."
       },
       {
-        "de": "von einer Monarchie zur Sozialdemokratie."
+        "de": "von einer Monarchie zur Sozialdemokratie.",
+        "tr": "monarşiden sosyal demokrasiye geçti.",
+        "en": "from a monarchy to social democracy."
       },
       {
-        "de": "von einem religiösen Staat zu einem kommunistischen Staat."
+        "de": "von einem religiösen Staat zu einem kommunistischen Staat.",
+        "tr": "dinî bir devletten komünist bir devlete geçti.",
+        "en": "from a religious state to a communist state."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Barışçıl gösteriler, ülkeyi yöneten SED partisinin iktidarını sona erdirdi. Doğu Almanya'da ilk ve tek özgür parlamento seçimi 18 Mart 1990'da yapıldı. Wende kelimesi wenden (dönmek, çevirmek) fiilinden gelir.",
+      "en": "Peaceful demonstrations ended the rule of the SED, the party in power. The first and only free parliamentary election in the GDR was held on 18 March 1990. Wende comes from the verb wenden (to turn)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-197",
     "scope": "general",
     "number": 197,
     "text": {
-      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?"
+      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?",
+      "tr": "Bugünkü Alman eyaletlerinden hangisi eskiden Alman Demokratik Cumhuriyeti (DDR) topraklarındaydı?",
+      "en": "Which of today's German states used to be part of the territory of the GDR (DDR)?"
     },
     "answers": [
       {
-        "de": "Thüringen"
+        "de": "Thüringen",
+        "tr": "Thüringen",
+        "en": "Thuringia"
       },
       {
-        "de": "Hessen"
+        "de": "Hessen",
+        "tr": "Hessen",
+        "en": "Hesse"
       },
       {
-        "de": "Bayern"
+        "de": "Bayern",
+        "tr": "Bayern",
+        "en": "Bavaria"
       },
       {
-        "de": "Bremen"
+        "de": "Bremen",
+        "tr": "Bremen",
+        "en": "Bremen"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Thüringen, Hessen ve Bayern birbirine komşudur, ama eskiden aralarından iki Alman devletinin sınırı geçiyordu. Thüringen doğu tarafında, yani Doğu Almanya'daydı (DDR). Hessen, Bayern ve Bremen ise Federal Cumhuriyet'e aitti.",
+      "en": "Thuringia is next to Hesse and Bavaria, but the former border between the two German states ran between them. Thuringia was on the eastern side, in the GDR (DDR). Hesse, Bavaria, and Bremen belonged to the Federal Republic."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-198",
     "scope": "general",
     "number": 198,
     "text": {
-      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?"
+      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?",
+      "tr": "Bugünkü Alman eyaletlerinden hangisi eskiden Alman Demokratik Cumhuriyeti (DDR) topraklarındaydı?",
+      "en": "Which of today's German states used to be part of the territory of the GDR (DDR)?"
     },
     "answers": [
       {
-        "de": "Bayern"
+        "de": "Bayern",
+        "tr": "Bayern",
+        "en": "Bavaria"
       },
       {
-        "de": "Niedersachsen"
+        "de": "Niedersachsen",
+        "tr": "Niedersachsen",
+        "en": "Lower Saxony"
       },
       {
-        "de": "Sachsen"
+        "de": "Sachsen",
+        "tr": "Sachsen",
+        "en": "Saxony"
       },
       {
-        "de": "Baden-Württemberg"
+        "de": "Baden-Württemberg",
+        "tr": "Baden-Württemberg",
+        "en": "Baden-Württemberg"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Benzer adları karıştırma: Sachsen ve Sachsen-Anhalt Doğu Almanya'daydı (DDR), Niedersachsen ise Federal Cumhuriyet'e aitti. Sachsen'in en bilinen şehirleri Leipzig ve Dresden'dir.",
+      "en": "Do not mix up the similar names: Saxony (Sachsen) and Saxony-Anhalt (Sachsen-Anhalt) were in the GDR (DDR), but Lower Saxony (Niedersachsen) belonged to the Federal Republic. The best-known cities in Saxony are Leipzig and Dresden."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-199",
     "scope": "general",
     "number": 199,
     "text": {
-      "de": "Mit der Abkürzung \"Stasi\" meinte man in der DDR …"
+      "de": "Mit der Abkürzung \"Stasi\" meinte man in der DDR …",
+      "tr": "Doğu Almanya'da (DDR) \"Stasi\" kısaltmasıyla …",
+      "en": "In the GDR (DDR), the abbreviation \"Stasi\" meant …"
     },
     "answers": [
       {
-        "de": "das Parlament."
+        "de": "das Parlament.",
+        "tr": "parlamento kastedilirdi.",
+        "en": "the parliament."
       },
       {
-        "de": "das Ministerium für Staatssicherheit."
+        "de": "das Ministerium für Staatssicherheit.",
+        "tr": "Devlet Güvenlik Bakanlığı kastedilirdi.",
+        "en": "the Ministry for State Security."
       },
       {
-        "de": "eine regierende Partei."
+        "de": "eine regierende Partei.",
+        "tr": "iktidardaki bir parti kastedilirdi.",
+        "en": "a governing party."
       },
       {
-        "de": "das Ministerium für Volksbildung."
+        "de": "das Ministerium für Volksbildung.",
+        "tr": "Halk Eğitim Bakanlığı kastedilirdi.",
+        "en": "the Ministry of National Education."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Stasi, \"Staatssicherheit\" (devlet güvenliği) kelimesinin kısaltmasıdır. Bu bakanlık hem gizli servis hem de gizli polisti: halkı gizlice izledi ve rejime karşı çıkanlara baskı yaptı.",
+      "en": "Stasi is short for \"Staatssicherheit\" (state security). The ministry was both a secret service and a secret police force: it spied on the population and persecuted opponents of the regime."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-200",
     "scope": "general",
     "number": 200,
     "text": {
-      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?"
+      "de": "Welches heutige deutsche Bundesland gehörte früher zum Gebiet der DDR?",
+      "tr": "Bugünkü Alman eyaletlerinden hangisi eskiden Alman Demokratik Cumhuriyeti (DDR) topraklarındaydı?",
+      "en": "Which of today's German states used to be part of the territory of the GDR (DDR)?"
     },
     "answers": [
       {
-        "de": "Hessen"
+        "de": "Hessen",
+        "tr": "Hessen",
+        "en": "Hesse"
       },
       {
-        "de": "Schleswig-Holstein"
+        "de": "Schleswig-Holstein",
+        "tr": "Schleswig-Holstein",
+        "en": "Schleswig-Holstein"
       },
       {
-        "de": "Mecklenburg-Vorpommern"
+        "de": "Mecklenburg-Vorpommern",
+        "tr": "Mecklenburg-Vorpommern",
+        "en": "Mecklenburg-Vorpommern"
       },
       {
-        "de": "Saarland"
+        "de": "Saarland",
+        "tr": "Saarland",
+        "en": "Saarland"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mecklenburg-Vorpommern kuzeydoğuda, Baltık Denizi (Ostsee) kıyısındadır ve Doğu Almanya (DDR) topraklarındaydı. Komşusu Schleswig-Holstein'ın da Baltık Denizi'ne kıyısı vardır, ama o Federal Cumhuriyet'e aitti.",
+      "en": "Mecklenburg-Vorpommern is in the northeast, on the Baltic Sea (Ostsee), and was on the territory of the GDR (DDR). Its neighbour Schleswig-Holstein is on the Baltic Sea too, but it belonged to the Federal Republic."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-201",

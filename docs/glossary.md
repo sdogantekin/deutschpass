@@ -203,23 +203,46 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 
 | German | Turkish | English | Note |
 |--------|---------|---------|------|
-| DDR | Doğu Almanya (DDR) | GDR (DDR) | Full name: Alman Demokratik Cumhuriyeti, German Democratic Republic |
+| DDR | Doğu Almanya (DDR) | GDR (DDR) | Full name: Alman Demokratik Cumhuriyeti, German Democratic Republic. The questions gen-172, gen-192, gen-195, gen-197, gen-198, and gen-200 have "Alman Demokratik Cumhuriyeti (DDR)", because "Doğu" points to the answer |
 | Volkskammer | Halk Meclisi | People's Chamber | Always with "(Volkskammer)", because "Halk Meclisi" is close to "Federal Meclis" |
 | Bundesrepublik Deutschland | Almanya Federal Cumhuriyeti | Federal Republic of Germany | |
 | Nationalsozialismus | nasyonal sosyalizm | National Socialism | "Naziler" and "Nazis" are fine in explanations |
+| NS-Staat | nasyonal sosyalist devlet | Nazi state | |
+| Drittes Reich | Üçüncü Reich | Third Reich | |
+| Reichskanzler | Reich şansölyesi | Reich Chancellor | |
+| Reichspräsident | Reich cumhurbaşkanı | Reich President | |
+| Ermächtigungsgesetz | Yetki Kanunu | Enabling Act | |
+| Nürnberger Gesetze | Nürnberg Yasaları | Nuremberg Laws | |
+| Novemberpogrome | Kasım Pogromları | November Pogroms | |
+| Konzentrationslager | toplama kampı | concentration camp | |
+| Attentat | suikast girişimi | assassination attempt | For 20 July 1944. Not "suikast", which can mean a successful killing |
+| bedingungslose Kapitulation | koşulsuz teslim olma | unconditional surrender | |
+| Räterepublik | konsey cumhuriyeti | council republic | |
 | Alliierte | müttefikler | Allies | |
+| Alliierte Besatzungsmacht | müttefik işgal devleti | Allied occupying power | |
 | Besatzungszone | işgal bölgesi | occupation zone | |
+| Sektor | sektör | sector | Part of Berlin |
 | Luftbrücke | hava köprüsü | airlift | |
+| Berliner Mauer, Mauer in Berlin | Berlin Duvarı | Berlin Wall | |
+| Montagsdemonstrationen | pazartesi gösterileri | Monday demonstrations | |
+| Friedliche Revolution | barışçıl devrim | Peaceful Revolution | |
+| Wende | dönüm noktası | turning point | "Die Wende" with the translation in brackets in gen-196 |
 | Wiedervereinigung | yeniden birleşme | reunification | |
 | Tag der Deutschen Einheit | Alman Birliği Günü | Day of German Unity | 3 October |
 | Kanzler der Deutschen Einheit | Alman birliğinin şansölyesi | Chancellor of German Unity | Helmut Kohl |
 | Zwei-plus-Vier-Vertrag | İki Artı Dört Antlaşması | Two Plus Four Treaty |  |
 | Kalter Krieg | Soğuk Savaş | Cold War |  |
+| Eiserner Vorhang | Demir Perde | Iron Curtain | |
+| Kniefall | diz çökme | kneeling down | Willy Brandt in Warsaw, 1970 |
+| Wirtschaftswunder | ekonomik mucize | economic miracle | |
 | Warschauer Pakt | Varşova Paktı | Warsaw Pact |  |
+| Nordatlantikpakt (NATO) | Kuzey Atlantik Paktı (NATO) | North Atlantic Treaty Organization (NATO) | |
+| Vereinte Nationen (VN) | Birleşmiş Milletler (BM) | United Nations (UN) | |
 | Westmächte | Batılı güçler | Western powers |  |
 | blockfreie Staaten | bağlantısız devletler | non-aligned states |  |
 | Ostverträge | Doğu antlaşmaları | treaties with the East |  |
 | Ministerium für Staatssicherheit | Devlet Güvenlik Bakanlığı | Ministry for State Security | Stasi |
+| Ministerium für Volksbildung | Halk Eğitim Bakanlığı | Ministry of National Education | |
 | Geheimdienst | gizli servis | secret service |  |
 | Volksaufstand | halk ayaklanması | popular uprising |  |
 | Parteitag | parti kongresi | party congress | Not "party conference", which is a Parteikonferenz |
