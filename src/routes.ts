@@ -1,3 +1,28 @@
-import { index, type RouteConfig } from "@react-router/dev/routes";
+import {
+  index,
+  prefix,
+  route,
+  type RouteConfig,
+} from "@react-router/dev/routes";
 
-export default [index("routes/language-redirect.tsx")] satisfies RouteConfig;
+// Both languages use the same files, so each route needs its own id.
+function pages(language: "tr" | "en") {
+  return prefix(language, [
+    index("routes/home.tsx", { id: `${language}-home` }),
+    route("test", "routes/test.tsx", { id: `${language}-test` }),
+    route("b1", "routes/b1.tsx", { id: `${language}-b1` }),
+    route("about", "routes/about.tsx", { id: `${language}-about` }),
+    route("impressum", "routes/impressum.tsx", { id: `${language}-impressum` }),
+    route("datenschutz", "routes/datenschutz.tsx", {
+      id: `${language}-datenschutz`,
+    }),
+    route("*", "routes/not-found.tsx", { id: `${language}-not-found` }),
+  ]);
+}
+
+export default [
+  index("routes/language-redirect.tsx"),
+  ...pages("tr"),
+  ...pages("en"),
+  route("*", "routes/not-found.tsx"),
+] satisfies RouteConfig;

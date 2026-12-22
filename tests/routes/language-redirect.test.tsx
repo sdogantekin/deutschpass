@@ -1,11 +1,24 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { beforeEach, expect, test } from "vitest";
+import { saveLanguage } from "../../src/i18n/language";
 import LanguageRedirect from "../../src/routes/language-redirect";
 
-test("the index page shows the app name", () => {
-  render(<LanguageRedirect />);
+beforeEach(() => {
+  localStorage.clear();
+});
 
-  expect(
-    screen.getByRole("heading", { level: 1, name: "Deutschpass" }),
-  ).toBeDefined();
+test("the index page forwards to the saved language", async () => {
+  saveLanguage("tr");
+
+  render(
+    <MemoryRouter>
+      <Routes>
+        <Route path="/" element={<LanguageRedirect />} />
+        <Route path="/tr" element={<p>Turkish home</p>} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+  expect(await screen.findByText("Turkish home")).toBeDefined();
 });

@@ -1,21 +1,40 @@
-import type { ReactNode } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { useEffect, type ReactNode } from "react";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useLocation,
+} from "react-router";
 import "./app.css";
+import { BilingualPage } from "./components/bilingual-page";
+import { Footer } from "./components/footer";
+import { Header } from "./components/header";
+import { getT, useT } from "./i18n";
+import { languageFromPath } from "./i18n/language";
 
 export function meta() {
-  return [{ title: "Deutschpass" }];
+  return [{ title: getT("en")("appName") }];
 }
 
 export function Layout({ children }: { children: ReactNode }) {
+  const language = languageFromPath(useLocation().pathname) ?? "en";
+
+  // 404.html is built once for all URLs, so its lang can be wrong until this runs (D10).
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   return (
-    <html lang="en">
+    <html lang={language} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="bg-page text-ink">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -24,6 +43,34 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
+// Shown only from 404.html, before the app knows the URL (D10).
+export function HydrateFallback() {
+  return <BilingualPage page="notFound" />;
+}
+
 export default function Root() {
-  return <Outlet />;
+  const t = useT();
+  const language = languageFromPath(useLocation().pathname);
+
+  if (!language) return <Outlet />;
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-page focus:px-4 focus:py-3 focus:underline"
+      >
+        {t("skipLink")}
+      </a>
+      <Header language={language} />
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 outline-none"
+      >
+        <Outlet />
+      </main>
+      <Footer language={language} />
+    </div>
+  );
 }

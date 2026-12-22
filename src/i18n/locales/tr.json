@@ -1,0 +1,61 @@
+{
+  "appName": "Deutschpass",
+  "comingSoon": "Yakında",
+  "skipLink": "Ana içeriğe geç",
+  "languageSwitcher": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "linksLabel": "Hakkında ve yasal sayfalar",
+    "independence": "Deutschpass bağımsız bir hazırlık platformudur. BAMF, telc veya herhangi bir devlet kurumuyla bağlantısı yoktur.",
+    "translations": "Çeviriler ve açıklamalar resmî değildir, öğrenme amaçlıdır. Bağlayıcı olan tek sürüm resmî Almanca metindir."
+  },
+  "pages": {
+    "languageRedirect": {
+      "title": "Deutschpass",
+      "description": "Almanya vatandaşlık testi ve telc Deutsch B1 sınavı için Türkçe ve İngilizce destekli ücretsiz alıştırmalar.",
+      "heading": "Alman vatandaşlığına hazırlan",
+      "text": "Vatandaşlık testi ve telc Deutsch B1 için ücretsiz alıştırmalar.",
+      "link": "Türkçe devam et"
+    },
+    "home": {
+      "title": "Deutschpass: Alman vatandaşlığına hazırlan",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) ve telc Deutsch B1 için Türkçe destekli ücretsiz alıştırmalar. Üyelik gerekmez.",
+      "heading": "Alman vatandaşlığına hazırlan"
+    },
+    "test": {
+      "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) için Türkçe destekli alıştırmalar. Yakında.",
+      "heading": "Vatandaşlık testi (Einbürgerungstest)"
+    },
+    "b1": {
+      "title": "telc Deutsch B1 | Deutschpass",
+      "description": "telc Deutsch B1 sınavı için kelime kartları ve pratik ipuçları. Yakında.",
+      "heading": "telc Deutsch B1"
+    },
+    "about": {
+      "title": "Hakkında | Deutschpass",
+      "description": "Deutschpass nedir? Alman vatandaşlığına hazırlık için ücretsiz ve bağımsız bir platform.",
+      "heading": "Hakkında"
+    },
+    "impressum": {
+      "title": "Künye (Impressum) | Deutschpass",
+      "description": "Deutschpass künye (Impressum) sayfası.",
+      "heading": "Künye (Impressum)"
+    },
+    "datenschutz": {
+      "title": "Gizlilik (Datenschutz) | Deutschpass",
+      "description": "Deutschpass gizlilik (Datenschutz) sayfası.",
+      "heading": "Gizlilik (Datenschutz)"
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı | Deutschpass",
+      "description": "Bu sayfa Deutschpass'ta yok.",
+      "heading": "Sayfa bulunamadı",
+      "text": "Böyle bir sayfa yok. Adres yanlış yazılmış veya sayfa taşınmış olabilir.",
+      "link": "Ana sayfaya git"
+    }
+  }
+}
