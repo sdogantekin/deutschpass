@@ -5,7 +5,8 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { getT } from "../src/i18n";
 import { LANGUAGES, saveLanguage } from "../src/i18n/language";
 import { HydrateFallback } from "../src/root";
-import { openApp } from "./app";
+import { pageMeta } from "../src/lib/page-meta";
+import { metaOf, openApp } from "./app";
 import { DISCLAIMER_PHRASES } from "./disclaimers";
 
 const PAGES = [
@@ -43,6 +44,7 @@ test.each(
   expect(within(main).getByRole("heading", { level: 1 }).textContent).toBe(
     t(`pages.${page}.heading`),
   );
+  expect(metaOf(url)).toEqual(pageMeta(url, page));
   expect(
     within(screen.getByRole("banner"))
       .getByRole("link", { name: "Deutschpass" })
@@ -76,8 +78,13 @@ test.each(["/about", "/de", "/no/such/page"])(
   (url) => {
     openApp(url);
     expectBilingualNotFound();
+    expect(metaOf(url)).toEqual(pageMeta(url, "notFound"));
   },
 );
+
+test("/ has its own title and description", () => {
+  expect(metaOf("/")).toEqual(pageMeta("/", "languageRedirect"));
+});
 
 test("the 404.html fallback shows not-found in both languages", () => {
   render(<HydrateFallback />, { wrapper: MemoryRouter });
@@ -140,6 +147,26 @@ test("opening another page focuses its heading without scrolling to it", async (
     (_, call) => focus.mock.contexts[call] === heading(),
   );
   expect(headingCalls).toEqual([[{ preventScroll: true }]]);
+});
+
+test("going back focuses the heading of the earlier page", async () => {
+  const user = userEvent.setup();
+  const router = openApp("/tr");
+  await user.click(screen.getByRole("link", { name: /^Vatandaşlık testi/ }));
+
+  await act(() => router.navigate(-1));
+
+  expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
+  expect(document.activeElement).toBe(heading());
+});
+
+test("leaving a page without a language focuses the new heading", async () => {
+  const router = openApp("/no-such-page");
+
+  await act(() => router.navigate("/tr"));
+
+  expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
+  expect(document.activeElement).toBe(heading());
 });
 
 test("a language switch translates the page and keeps focus on the switcher", async () => {

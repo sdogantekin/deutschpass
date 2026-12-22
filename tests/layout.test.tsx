@@ -1,7 +1,7 @@
-import { render } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { Layout } from "../src/root";
 
 // These only work inside the framework build, which adds the page's assets.
@@ -12,6 +12,16 @@ vi.mock("react-router", async (importOriginal) => ({
   Scripts: () => null,
   ScrollRestoration: () => null,
 }));
+
+const originalHtml = document.documentElement;
+
+afterEach(() => {
+  // Unmount first, because React must not lose the document it rendered into.
+  cleanup();
+  if (document.documentElement !== originalHtml) {
+    document.replaceChild(originalHtml, document.documentElement);
+  }
+});
 
 const page = (url: string) => (
   <MemoryRouter initialEntries={[url]}>

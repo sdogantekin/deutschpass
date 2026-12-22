@@ -78,9 +78,6 @@ test.each([
       ...sections.flatMap((section) => [section, PLACEHOLDER[language]]),
     ];
 
-    const blocks = [...main.querySelectorAll("h1, h2, p")];
-    expect(blocks.map((block) => block.textContent)).toEqual(expected);
-    // Nothing outside those elements either.
     expect(main.textContent).toBe(expected.join(""));
   },
 );

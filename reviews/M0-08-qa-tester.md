@@ -43,3 +43,7 @@ None.
 - Which title and description each route file asks for. `pageMeta` itself is tested, but a route using the wrong page key would pass.
 - Whether a middle click saves the choice. The tracking plan says only that it is not counted. Today it does not save.
 - Exam, SRS, storage migration and content validation: they do not exist until M1 or later.
+
+## Update after the code review (2026-12-22)
+
+The four suggestions in `M0-08-code-reviewer.md` were applied. There are now 104 tests in 12 files, and page titles are checked per route, so that gap above is closed.
