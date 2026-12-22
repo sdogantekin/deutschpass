@@ -211,3 +211,21 @@ Laws from www.gesetze-im-internet.de unless another source is named.
 - **gen-099:** equal shares in health, long-term care, and unemployment insurance. I checked only pension and accident insurance.
 - **From general knowledge, no error seen:** the CDU and CSU as sister parties (gen-076, 092), the voting age of 16 in some states (gen-094, checked for Berlin and Bremen in M1-07), Worms and Speyer in the Middle Ages (gen-066), the work of the Ordnungsamt (gen-056), the Volkskammer (gen-074), and who receives the benefits in gen-097.
 - **Tone:** how natural the Turkish sounds is for the human to judge.
+
+## Batch 2, round 2
+
+Verdict: `APPROVE`
+
+- **Findings:** all 10 points of round 1 are applied, and the texts are correct (gen-051, 056, 062, 066, 067, 069, 076, 088, 089, 091, 092, 096).
+- **gen-056 EN:** "to one of the states (Länder)" is better than my proposal, because "federal state" is our term for Bundesstaat.
+- **by-010:** the new first sentence is correct in TR and EN (Art. 32 and 73 GG) and now matches gen-067.
+- **Nothing else changed:** I had not saved my own copy of the batch in round 1. I compared with the producer's merged test copy, written just before my review. Only these 12 items and by-010 differ from it.
+- **Data (own script):** the merged texts are the same as in `.sources/translations/m1-08-batch-2.json`. Against HEAD, only the 43 questions of the batch and by-010 changed. German text, `correctIndex`, and image are unchanged in all 460. 118 are `draft`, 342 `none`, none `reviewed`. No em or en dashes in the batch. `npm run validate:content` passes.
+- **Documents:** the new terms, notes, and rules in `docs/glossary.md` are right. The two entries in `docs/sources.md` match what I read. The section for batch 2 in `reviews/M1-08-uncertain.md` is correct.
+
+Open, not blocking:
+
+1. `reviews/M1-08-uncertain.md`: the notes on gen-002 and gen-014 were removed instead of updated. Two small points are still unverified and now stand only in this report: the law text of Saarland (gen-002) and the official notices of the two bans (gen-014).
+2. `.sources/translations/m1-08-batch-1.json` still has the old texts of 13 questions. Do not merge it again without updating it.
+
+The points under "Not verified" in round 1 still apply, except the order of Berlin and Munich in gen-066, which was removed.

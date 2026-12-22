@@ -1909,24 +1909,38 @@
     "scope": "general",
     "number": 51,
     "text": {
-      "de": "Zu einem demokratischen Rechtsstaat gehört es nicht, dass …"
+      "de": "Zu einem demokratischen Rechtsstaat gehört es nicht, dass …",
+      "tr": "Aşağıdakilerden hangisi demokratik bir hukuk devletinin (Rechtsstaat) özelliklerinden biri değildir?",
+      "en": "It is not part of a democratic state under the rule of law (Rechtsstaat) that …"
     },
     "answers": [
       {
-        "de": "Menschen sich kritisch über die Regierung äußern können."
+        "de": "Menschen sich kritisch über die Regierung äußern können.",
+        "tr": "insanların hükümeti eleştirebilmesi",
+        "en": "people can speak critically about the government."
       },
       {
-        "de": "Bürger friedlich demonstrieren gehen dürfen."
+        "de": "Bürger friedlich demonstrieren gehen dürfen.",
+        "tr": "vatandaşların barışçıl gösteri yapabilmesi",
+        "en": "citizens are allowed to demonstrate peacefully."
       },
       {
-        "de": "Menschen von einer Privatpolizei ohne Grund verhaftet werden."
+        "de": "Menschen von einer Privatpolizei ohne Grund verhaftet werden.",
+        "tr": "insanların devlete ait olmayan özel bir polis gücü tarafından sebepsiz yere tutuklanması",
+        "en": "people are arrested by a private police force for no reason."
       },
       {
-        "de": "jemand ein Verbrechen begeht und deshalb verhaftet wird."
+        "de": "jemand ein Verbrechen begeht und deshalb verhaftet wird.",
+        "tr": "birinin suç işlemesi ve bu yüzden tutuklanması",
+        "en": "someone commits a crime and is arrested for it."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hukuk devletinde kimse sebepsiz yere tutuklanamaz. Özgürlüğün kısıtlanması için bir kanun gerekir ve bir kişinin tutuklu kalıp kalmayacağına yargıç karar verir. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "In a state under the rule of law, nobody may be arrested for no reason. Taking away someone's freedom must be based on a law, and a judge decides whether the person stays in custody. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-052",
@@ -1971,289 +1985,461 @@
     "scope": "general",
     "number": 53,
     "text": {
-      "de": "Was bedeutet \"Rechtsstaat\" in Deutschland?"
+      "de": "Was bedeutet \"Rechtsstaat\" in Deutschland?",
+      "tr": "Almanya'da \"hukuk devleti\" (Rechtsstaat) ne demektir?",
+      "en": "What does \"state under the rule of law\" (Rechtsstaat) mean in Germany?"
     },
     "answers": [
       {
-        "de": "Der Staat hat Recht."
+        "de": "Der Staat hat Recht.",
+        "tr": "Devlet haklıdır.",
+        "en": "The state is right."
       },
       {
-        "de": "Es gibt nur rechte Parteien."
+        "de": "Es gibt nur rechte Parteien.",
+        "tr": "Yalnızca sağ partiler vardır.",
+        "en": "There are only right-wing parties."
       },
       {
-        "de": "Die Bürgerinnen und Bürger entscheiden über Gesetze."
+        "de": "Die Bürgerinnen und Bürger entscheiden über Gesetze.",
+        "tr": "Kanunlara vatandaşlar karar verir.",
+        "en": "The citizens decide on laws."
       },
       {
-        "de": "Der Staat muss die Gesetze einhalten."
+        "de": "Der Staat muss die Gesetze einhalten.",
+        "tr": "Devlet kanunlara uymak zorundadır.",
+        "en": "The state must obey the laws."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 20. maddesine göre devletin bütün organları hukuka bağlıdır. Cevaplar kelime oyunu yapar: Recht \"hukuk\" demektir, ama Recht haben \"haklı olmak\", rechte Parteien ise \"sağ partiler\" anlamına gelir.",
+      "en": "Under Article 20 of the constitution, all parts of the state are bound by the law. The answers play with words: Recht means \"law\", but Recht haben means \"to be right\" and rechte Parteien means \"right-wing parties\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-054",
     "scope": "general",
     "number": 54,
     "text": {
-      "de": "Was ist keine staatliche Gewalt in Deutschland?"
+      "de": "Was ist keine staatliche Gewalt in Deutschland?",
+      "tr": "Almanya'da aşağıdakilerden hangisi bir devlet gücü (staatliche Gewalt) değildir?",
+      "en": "Which of these is not a branch of state power (staatliche Gewalt) in Germany?"
     },
     "answers": [
       {
-        "de": "Legislative"
+        "de": "Legislative",
+        "tr": "yasama",
+        "en": "the legislature"
       },
       {
-        "de": "Judikative"
+        "de": "Judikative",
+        "tr": "yargı",
+        "en": "the judiciary"
       },
       {
-        "de": "Exekutive"
+        "de": "Exekutive",
+        "tr": "yürütme",
+        "en": "the executive"
       },
       {
-        "de": "Direktive"
+        "de": "Direktive",
+        "tr": "direktif",
+        "en": "the directive"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Devletin üç gücü vardır: Legislative (yasama), Exekutive (yürütme) ve Judikative (yargı). Direktive yalnızca kulağa benzer gelir, \"talimat\" demektir. Soruda keine (değil) kelimesine dikkat et.",
+      "en": "There are three branches of state power: Legislative (legislature), Exekutive (executive), and Judikative (judiciary). Direktive only sounds similar and means \"instruction\". Watch out for the word keine (not a) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-055",
     "scope": "general",
     "number": 55,
     "text": {
-      "de": "Was zeigt dieses Bild?"
+      "de": "Was zeigt dieses Bild?",
+      "tr": "Bu resimde ne görülüyor?",
+      "en": "What does this picture show?"
     },
     "answers": [
       {
-        "de": "den Bundestagssitz in Berlin"
+        "de": "den Bundestagssitz in Berlin",
+        "tr": "Berlin'deki Federal Meclis binası",
+        "en": "the seat of the Bundestag in Berlin"
       },
       {
-        "de": "das Bundesverfassungsgericht in Karlsruhe"
+        "de": "das Bundesverfassungsgericht in Karlsruhe",
+        "tr": "Karlsruhe'deki Federal Anayasa Mahkemesi",
+        "en": "the Federal Constitutional Court in Karlsruhe"
       },
       {
-        "de": "das Bundesratsgebäude in Berlin"
+        "de": "das Bundesratsgebäude in Berlin",
+        "tr": "Berlin'deki Federal Konsey binası",
+        "en": "the Bundesrat building in Berlin"
       },
       {
-        "de": "das Bundeskanzleramt in Berlin"
+        "de": "das Bundeskanzleramt in Berlin",
+        "tr": "Berlin'deki Federal Şansölyelik",
+        "en": "the Federal Chancellery in Berlin"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Bu, Reichstag binasıdır (Reichstagsgebäude). Federal Meclis (Bundestag) 1999'dan beri burada çalışıyor. Binayı cam kubbesinden tanıyabilirsin.",
+      "en": "This is the Reichstag building (Reichstagsgebäude). It has been the seat of the Bundestag since 1999. You can recognise it by its glass dome."
+    },
     "image": "gen-055.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Büyük, eski bir taş bina. Ortadaki girişte yüksek sütunlar ve üçgen bir alınlık, köşelerde kuleler, çatıda yuvarlak bir cam kubbe var. Binanın üzerinde ve önünde Almanya bayrakları dalgalanıyor, önünde geniş merdivenler görülüyor.",
+      "en": "A large, old stone building. It has tall columns and a triangular gable at the entrance in the middle, towers at the corners, and a round glass dome on the roof. German flags fly on and in front of the building, and there are wide steps in front of it."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-056",
     "scope": "general",
     "number": 56,
     "text": {
-      "de": "Welches Amt gehört in Deutschland zur Gemeindeverwaltung?"
+      "de": "Welches Amt gehört in Deutschland zur Gemeindeverwaltung?",
+      "tr": "Almanya'da hangi daire belediye yönetimine (Gemeindeverwaltung) bağlıdır?",
+      "en": "Which office is part of the municipal administration (Gemeindeverwaltung) in Germany?"
     },
     "answers": [
       {
-        "de": "Pfarramt"
+        "de": "Pfarramt",
+        "tr": "kilise bürosu",
+        "en": "the parish office"
       },
       {
-        "de": "Ordnungsamt"
+        "de": "Ordnungsamt",
+        "tr": "kamu düzeni dairesi",
+        "en": "the public order office"
       },
       {
-        "de": "Finanzamt"
+        "de": "Finanzamt",
+        "tr": "vergi dairesi",
+        "en": "the tax office"
       },
       {
-        "de": "Auswärtiges Amt"
+        "de": "Auswärtiges Amt",
+        "tr": "dışişleri bakanlığı",
+        "en": "the foreign ministry"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Kamu düzeni dairesi (Ordnungsamt) belediyede kamu düzeniyle ilgilenir. Amt kelimesi seni yanıltmasın: kilise bürosu (Pfarramt) kiliseye, vergi dairesi (Finanzamt) eyalete bağlıdır, Auswärtiges Amt ise federal dışişleri bakanlığıdır.",
+      "en": "The public order office (Ordnungsamt) deals with public order in the municipality. Do not let the word Amt (office) mislead you: the parish office (Pfarramt) belongs to the church, the tax office (Finanzamt) to one of the states (Länder), and the Auswärtiges Amt is the federal foreign ministry."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-057",
     "scope": "general",
     "number": 57,
     "text": {
-      "de": "Wer wird meistens zur Präsidentin/zum Präsidenten des Deutschen Bundestages gewählt?"
+      "de": "Wer wird meistens zur Präsidentin/zum Präsidenten des Deutschen Bundestages gewählt?",
+      "tr": "Federal Meclis başkanlığına (Bundestagspräsident) çoğunlukla kim seçilir?",
+      "en": "Who is usually elected President of the German Bundestag (Bundestagspräsident)?"
     },
     "answers": [
       {
-        "de": "die/der älteste Abgeordnete im Parlament"
+        "de": "die/der älteste Abgeordnete im Parlament",
+        "tr": "parlamentodaki en yaşlı milletvekili",
+        "en": "the oldest member of parliament"
       },
       {
-        "de": "die Ministerpräsidentin/der Ministerpräsident des größten Bundeslandes"
+        "de": "die Ministerpräsidentin/der Ministerpräsident des größten Bundeslandes",
+        "tr": "en büyük eyaletin başbakanı",
+        "en": "the minister-president of the largest state"
       },
       {
-        "de": "eine ehemalige Bundeskanzlerin/ein ehemaliger Bundeskanzler"
+        "de": "eine ehemalige Bundeskanzlerin/ein ehemaliger Bundeskanzler",
+        "tr": "eski bir federal şansölye",
+        "en": "a former Federal Chancellor"
       },
       {
-        "de": "eine Abgeordnete/ein Abgeordneter der stärksten Fraktion"
+        "de": "eine Abgeordnete/ein Abgeordneter der stärksten Fraktion",
+        "tr": "en güçlü meclis grubundan bir milletvekili",
+        "en": "a member of the largest parliamentary group"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclis (Bundestag) başkanını kendi üyeleri arasından seçer. Geleneğe göre başkan, en çok milletvekili olan gruptan (Fraktion) gelir. Soruda meistens \"çoğunlukla\" demektir.",
+      "en": "The Bundestag elects its President from among its own members. By tradition, the President comes from the group (Fraktion) with the most members. In the question, meistens means \"usually\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-058",
     "scope": "general",
     "number": 58,
     "text": {
-      "de": "Wer ernennt in Deutschland die Ministerinnen/die Minister der Bundesregierung?"
+      "de": "Wer ernennt in Deutschland die Ministerinnen/die Minister der Bundesregierung?",
+      "tr": "Almanya'da Federal Hükümetin (Bundesregierung) bakanlarını kim atar?",
+      "en": "Who appoints the ministers of the Federal Government (Bundesregierung) in Germany?"
     },
     "answers": [
       {
-        "de": "die Präsidentin/der Präsident des Bundesverfassungsgerichtes"
+        "de": "die Präsidentin/der Präsident des Bundesverfassungsgerichtes",
+        "tr": "Federal Anayasa Mahkemesi başkanı",
+        "en": "the President of the Federal Constitutional Court"
       },
       {
-        "de": "die Bundespräsidentin/der Bundespräsident"
+        "de": "die Bundespräsidentin/der Bundespräsident",
+        "tr": "federal cumhurbaşkanı",
+        "en": "the Federal President"
       },
       {
-        "de": "die Bundesratspräsidentin/der Bundesratspräsident"
+        "de": "die Bundesratspräsidentin/der Bundesratspräsident",
+        "tr": "Federal Konsey başkanı",
+        "en": "the President of the Bundesrat"
       },
       {
-        "de": "die Bundestagspräsidentin/der Bundestagspräsident"
+        "de": "die Bundestagspräsidentin/der Bundestagspräsident",
+        "tr": "Federal Meclis başkanı",
+        "en": "the President of the Bundestag"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bakanları federal şansölye önerir, federal cumhurbaşkanı (Bundespräsident) atar. Bu, Anayasa'nın 64. maddesinde yazar. Fiilleri karıştırma: vorschlagen \"önermek\", ernennen \"atamak\" demektir.",
+      "en": "The Federal Chancellor proposes the ministers, and the Federal President (Bundespräsident) appoints them. This is in Article 64 of the constitution. Do not mix up the verbs: vorschlagen means \"to propose\" and ernennen means \"to appoint\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-059",
     "scope": "general",
     "number": 59,
     "text": {
-      "de": "Vor wie vielen Jahren gab es erstmals eine jüdische Gemeinde auf dem Gebiet des heutigen Deutschlands?"
+      "de": "Vor wie vielen Jahren gab es erstmals eine jüdische Gemeinde auf dem Gebiet des heutigen Deutschlands?",
+      "tr": "Bugünkü Almanya topraklarındaki ilk Yahudi cemaati kaç yıl öncesine dayanır?",
+      "en": "How many years ago was there a Jewish community in the area of today's Germany for the first time?"
     },
     "answers": [
       {
-        "de": "vor etwa 300 Jahren"
+        "de": "vor etwa 300 Jahren",
+        "tr": "yaklaşık 300 yıl öncesine",
+        "en": "about 300 years ago"
       },
       {
-        "de": "vor etwa 700 Jahren"
+        "de": "vor etwa 700 Jahren",
+        "tr": "yaklaşık 700 yıl öncesine",
+        "en": "about 700 years ago"
       },
       {
-        "de": "vor etwa 1150 Jahren"
+        "de": "vor etwa 1150 Jahren",
+        "tr": "yaklaşık 1150 yıl öncesine",
+        "en": "about 1150 years ago"
       },
       {
-        "de": "vor etwa 1700 Jahren"
+        "de": "vor etwa 1700 Jahren",
+        "tr": "yaklaşık 1700 yıl öncesine",
+        "en": "about 1700 years ago"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bilinen en eski belge 321 yılından kalmadır ve Köln'deki Yahudilerden söz eder. Bu yüzden Almanya 2021'de 1700 yıllık Yahudi yaşamını kutladı.",
+      "en": "The oldest known document is from the year 321 and mentions Jews in Cologne. That is why Germany celebrated 1700 years of Jewish life in 2021."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-060",
     "scope": "general",
     "number": 60,
     "text": {
-      "de": "In Deutschland gehören der Bundestag und der Bundesrat zur …"
+      "de": "In Deutschland gehören der Bundestag und der Bundesrat zur …",
+      "tr": "Almanya'da Federal Meclis (Bundestag) ile Federal Konsey (Bundesrat) …",
+      "en": "In Germany, the Bundestag and the Bundesrat are part of the …"
     },
     "answers": [
       {
-        "de": "Exekutive."
+        "de": "Exekutive.",
+        "tr": "yürütmeye aittir.",
+        "en": "executive."
       },
       {
-        "de": "Legislative."
+        "de": "Legislative.",
+        "tr": "yasamaya aittir.",
+        "en": "legislature."
       },
       {
-        "de": "Direktive."
+        "de": "Direktive.",
+        "tr": "direktife aittir.",
+        "en": "directive."
       },
       {
-        "de": "Judikative."
+        "de": "Judikative.",
+        "tr": "yargıya aittir.",
+        "en": "judiciary."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Kanunları Federal Meclis kabul eder, Federal Konsey de bu sürece katılır. Bu yüzden ikisi de yasamaya (Legislative) aittir. Direktive bir devlet gücü değildir.",
+      "en": "The Bundestag passes the laws, and the Bundesrat takes part in the process. That is why both belong to the legislature (Legislative). Direktive is not a branch of state power."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-061",
     "scope": "general",
     "number": 61,
     "text": {
-      "de": "Was bedeutet \"Volkssouveränität\"?"
+      "de": "Was bedeutet \"Volkssouveränität\"?",
+      "tr": "\"Halk egemenliği\" (Volkssouveränität) ne demektir?",
+      "en": "What does \"popular sovereignty\" (Volkssouveränität) mean?"
     },
     "answers": [
       {
-        "de": "Die Königin/der König herrscht über das Volk."
+        "de": "Die Königin/der König herrscht über das Volk.",
+        "tr": "Kral veya kraliçe halka hükmeder.",
+        "en": "The king or queen rules over the people."
       },
       {
-        "de": "Das Bundesverfassungsgericht steht über der Verfassung."
+        "de": "Das Bundesverfassungsgericht steht über der Verfassung.",
+        "tr": "Federal Anayasa Mahkemesi Anayasa'nın üstündedir.",
+        "en": "The Federal Constitutional Court stands above the constitution."
       },
       {
-        "de": "Die Interessenverbände üben die Souveränität zusammen mit der Regierung aus."
+        "de": "Die Interessenverbände üben die Souveränität zusammen mit der Regierung aus.",
+        "tr": "Çıkar grupları egemenliği hükümetle birlikte kullanır.",
+        "en": "Interest groups exercise sovereignty together with the government."
       },
       {
-        "de": "Die Staatsgewalt geht vom Volke aus."
+        "de": "Die Staatsgewalt geht vom Volke aus.",
+        "tr": "Devlet gücünün kaynağı halktır.",
+        "en": "State authority comes from the people."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 20. maddesi şöyle der: \"Alle Staatsgewalt geht vom Volke aus.\" Yani devletin gücü halktan gelir, bir kraldan veya mahkemeden değil. Volk \"halk\" demektir.",
+      "en": "Article 20 of the constitution says: \"Alle Staatsgewalt geht vom Volke aus.\" So the power of the state comes from the people, not from a king or a court. Volk means \"people\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-062",
     "scope": "general",
     "number": 62,
     "text": {
-      "de": "Wenn das Parlament eines deutschen Bundeslandes gewählt wird, nennt man das …"
+      "de": "Wenn das Parlament eines deutschen Bundeslandes gewählt wird, nennt man das …",
+      "tr": "Bir Alman eyaletinin parlamentosu seçildiğinde bu seçime ne ad verilir?",
+      "en": "What is it called when the parliament of a German state is elected?"
     },
     "answers": [
       {
-        "de": "Kommunalwahl"
+        "de": "Kommunalwahl",
+        "tr": "Kommunalwahl",
+        "en": "Kommunalwahl"
       },
       {
-        "de": "Landtagswahl"
+        "de": "Landtagswahl",
+        "tr": "Landtagswahl",
+        "en": "Landtagswahl"
       },
       {
-        "de": "Europawahl"
+        "de": "Europawahl",
+        "tr": "Europawahl",
+        "en": "Europawahl"
       },
       {
-        "de": "Bundestagswahl"
+        "de": "Bundestagswahl",
+        "tr": "Bundestagswahl",
+        "en": "Bundestagswahl"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosunun adı çoğu eyalette Landtag'dır, bu yüzden seçimine Landtagswahl denir. Wahl \"seçim\" demektir. Kommunalwahl yerel seçim, Europawahl Avrupa Parlamentosu seçimi, Bundestagswahl ise Federal Meclis seçimidir.",
+      "en": "In most states, the state parliament is called the Landtag, so its election is the Landtagswahl. Wahl means \"election\". A Kommunalwahl is a local election, a Europawahl is a European election, and a Bundestagswahl is a Bundestag election."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-063",
     "scope": "general",
     "number": 63,
     "text": {
-      "de": "Was gehört in Deutschland nicht zur Exekutive?"
+      "de": "Was gehört in Deutschland nicht zur Exekutive?",
+      "tr": "Almanya'da aşağıdakilerden hangisi yürütmeye (Exekutive) ait değildir?",
+      "en": "What is not part of the executive (Exekutive) in Germany?"
     },
     "answers": [
       {
-        "de": "die Polizei"
+        "de": "die Polizei",
+        "tr": "polis",
+        "en": "the police"
       },
       {
-        "de": "die Gerichte"
+        "de": "die Gerichte",
+        "tr": "mahkemeler",
+        "en": "the courts"
       },
       {
-        "de": "das Finanzamt"
+        "de": "das Finanzamt",
+        "tr": "vergi dairesi",
+        "en": "the tax office"
       },
       {
-        "de": "die Ministerien"
+        "de": "die Ministerien",
+        "tr": "bakanlıklar",
+        "en": "the ministries"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mahkemeler yargıdır (Judikative) ve bağımsızdır. Polis, vergi dairesi ve bakanlıklar ise kanunları hayata geçirir, yani yürütmeye aittir. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "The courts are the judiciary (Judikative) and are independent. The police, the tax office, and the ministries put the laws into practice, so they are part of the executive. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-064",
     "scope": "general",
     "number": 64,
     "text": {
-      "de": "Die Bundesrepublik Deutschland ist heute gegliedert in …"
+      "de": "Die Bundesrepublik Deutschland ist heute gegliedert in …",
+      "tr": "Almanya Federal Cumhuriyeti bugün …",
+      "en": "Today, the Federal Republic of Germany is divided into …"
     },
     "answers": [
       {
-        "de": "vier Besatzungszonen."
+        "de": "vier Besatzungszonen.",
+        "tr": "dört işgal bölgesine ayrılır.",
+        "en": "four occupation zones."
       },
       {
-        "de": "einen Oststaat und einen Weststaat."
+        "de": "einen Oststaat und einen Weststaat.",
+        "tr": "bir doğu ve bir batı devletine ayrılır.",
+        "en": "an eastern state and a western state."
       },
       {
-        "de": "16 Kantone."
+        "de": "16 Kantone.",
+        "tr": "16 kantona ayrılır.",
+        "en": "16 cantons."
       },
       {
-        "de": "Bund, Länder und Kommunen."
+        "de": "Bund, Länder und Kommunen.",
+        "tr": "federal düzeye, eyaletlere ve belediyelere ayrılır.",
+        "en": "the Federation, the states, and the municipalities."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da üç düzey vardır: bütün ülke için Bund, 16 eyalet (Länder) ve belediyeler (Kommunen). İşgal bölgeleri savaş sonrasına, iki ayrı devlet ise 1990'dan öncesine aittir. Kantonlar İsviçre'dedir.",
+      "en": "Germany has three levels: the Bund for the whole country, the 16 states (Länder), and the municipalities (Kommunen). The occupation zones belong to the time after the war, and the two separate states to the time before 1990. Cantons are in Switzerland."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-065",
@@ -2298,169 +2484,271 @@
     "scope": "general",
     "number": 66,
     "text": {
-      "de": "Welche Städte haben die größten jüdischen Gemeinden in Deutschland?"
+      "de": "Welche Städte haben die größten jüdischen Gemeinden in Deutschland?",
+      "tr": "Almanya'daki en büyük Yahudi cemaatleri hangi şehirlerdedir?",
+      "en": "Which cities have the largest Jewish communities in Germany?"
     },
     "answers": [
       {
-        "de": "Berlin und München"
+        "de": "Berlin und München",
+        "tr": "Berlin ve München",
+        "en": "Berlin and Munich"
       },
       {
-        "de": "Hamburg und Essen"
+        "de": "Hamburg und Essen",
+        "tr": "Hamburg ve Essen",
+        "en": "Hamburg and Essen"
       },
       {
-        "de": "Nürnberg und Stuttgart"
+        "de": "Nürnberg und Stuttgart",
+        "tr": "Nürnberg ve Stuttgart",
+        "en": "Nuremberg and Stuttgart"
       },
       {
-        "de": "Worms und Speyer"
+        "de": "Worms und Speyer",
+        "tr": "Worms ve Speyer",
+        "en": "Worms and Speyer"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bugün en çok üyesi olan cemaatler Berlin ve München'dedir. Worms ve Speyer ise Orta Çağ'daki önemli Yahudi cemaatleriyle bilinir.",
+      "en": "Today, the communities with the most members are in Berlin and Munich. Worms and Speyer are known for their important Jewish communities in the Middle Ages."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-067",
     "scope": "general",
     "number": 67,
     "text": {
-      "de": "Was ist in Deutschland vor allem eine Aufgabe der Bundesländer?"
+      "de": "Was ist in Deutschland vor allem eine Aufgabe der Bundesländer?",
+      "tr": "Almanya'da aşağıdakilerden hangisi özellikle eyaletlerin (Bundesländer) görevidir?",
+      "en": "What is mainly a task of the states (Bundesländer) in Germany?"
     },
     "answers": [
       {
-        "de": "Verteidigungspolitik"
+        "de": "Verteidigungspolitik",
+        "tr": "savunma politikası",
+        "en": "defence policy"
       },
       {
-        "de": "Außenpolitik"
+        "de": "Außenpolitik",
+        "tr": "dış politika",
+        "en": "foreign policy"
       },
       {
-        "de": "Wirtschaftspolitik"
+        "de": "Wirtschaftspolitik",
+        "tr": "ekonomi politikası",
+        "en": "economic policy"
       },
       {
-        "de": "Schulpolitik"
+        "de": "Schulpolitik",
+        "tr": "okul politikası",
+        "en": "school policy"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Okullardan eyaletler sorumludur. Savunma ve dış politika federal düzeyde belirlenir. Soruda vor allem \"özellikle, her şeyden önce\" demektir.",
+      "en": "The states are responsible for schools. Defence and foreign policy are decided at federal level. In the question, vor allem means \"mainly\" or \"above all\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-068",
     "scope": "general",
     "number": 68,
     "text": {
-      "de": "Warum kontrolliert der Staat in Deutschland das Schulwesen?"
+      "de": "Warum kontrolliert der Staat in Deutschland das Schulwesen?",
+      "tr": "Almanya'da devlet okul sistemini (Schulwesen) neden denetler?",
+      "en": "Why does the state supervise the school system (Schulwesen) in Germany?"
     },
     "answers": [
       {
-        "de": "weil es in Deutschland nur staatliche Schulen gibt"
+        "de": "weil es in Deutschland nur staatliche Schulen gibt",
+        "tr": "çünkü Almanya'da yalnızca devlet okulları vardır",
+        "en": "because there are only state schools in Germany"
       },
       {
-        "de": "weil alle Schülerinnen und Schüler einen Schulabschluss haben müssen"
+        "de": "weil alle Schülerinnen und Schüler einen Schulabschluss haben müssen",
+        "tr": "çünkü bütün öğrenciler okuldan mezun olmak zorundadır",
+        "en": "because all pupils must have a school-leaving qualification"
       },
       {
-        "de": "weil es in den Bundesländern verschiedene Schulen gibt"
+        "de": "weil es in den Bundesländern verschiedene Schulen gibt",
+        "tr": "çünkü eyaletlerde farklı okullar vardır",
+        "en": "because there are different schools in the states"
       },
       {
-        "de": "weil es nach dem Grundgesetz seine Aufgabe ist"
+        "de": "weil es nach dem Grundgesetz seine Aufgabe ist",
+        "tr": "çünkü bu, Anayasa'ya göre devletin görevidir",
+        "en": "because it is the state's task under the constitution"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 7. maddesine göre bütün okul sistemi devletin gözetimi altındadır. Aynı madde özel okul açma hakkını da tanır, yani yalnızca devlet okulları yoktur.",
+      "en": "Under Article 7 of the constitution, the whole school system is under the supervision of the state. The same article also guarantees the right to set up private schools, so there are not only state schools."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-069",
     "scope": "general",
     "number": 69,
     "text": {
-      "de": "Die Bundesrepublik Deutschland hat einen dreistufigen Verwaltungsaufbau. Wie heißt die unterste politische Stufe?"
+      "de": "Die Bundesrepublik Deutschland hat einen dreistufigen Verwaltungsaufbau. Wie heißt die unterste politische Stufe?",
+      "tr": "Almanya Federal Cumhuriyeti'nin üç kademeli bir idari yapısı vardır. En alttaki siyasi kademenin adı nedir?",
+      "en": "The Federal Republic of Germany has a three-level administrative structure. What is the lowest political level called?"
     },
     "answers": [
       {
-        "de": "Stadträte"
+        "de": "Stadträte",
+        "tr": "belediye meclisleri",
+        "en": "city councils"
       },
       {
-        "de": "Landräte"
+        "de": "Landräte",
+        "tr": "ilçe yöneticileri",
+        "en": "district administrators"
       },
       {
-        "de": "Gemeinden"
+        "de": "Gemeinden",
+        "tr": "belediyeler",
+        "en": "municipalities"
       },
       {
-        "de": "Bezirksämter"
+        "de": "Bezirksämter",
+        "tr": "ilçe yönetimleri",
+        "en": "district offices"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üç kademe şunlardır: federal düzey (Bund), eyaletler (Länder) ve belediyeler (Gemeinden). Diğer cevaplar birer kademe değil, belirli kurullar, kişiler veya dairelerdir.",
+      "en": "The three levels are the federal level (Bund), the states (Länder), and the municipalities (Gemeinden). The other answers are not levels, but particular councils, people, or offices."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-070",
     "scope": "general",
     "number": 70,
     "text": {
-      "de": "Der deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt 1974 die Ernennungsurkunde zum deutschen Bundeskanzler. Was gehört zu den Aufgaben der deutschen Bundespräsidentin/des deutschen Bundespräsidenten?"
+      "de": "Der deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt 1974 die Ernennungsurkunde zum deutschen Bundeskanzler. Was gehört zu den Aufgaben der deutschen Bundespräsidentin/des deutschen Bundespräsidenten?",
+      "tr": "Alman federal cumhurbaşkanı Gustav Heinemann, 1974'te Helmut Schmidt'e federal şansölye olarak atama belgesini veriyor. Aşağıdakilerden hangisi federal cumhurbaşkanının (Bundespräsident) görevlerinden biridir?",
+      "en": "The German Federal President Gustav Heinemann gives Helmut Schmidt the certificate of his appointment as Federal Chancellor in 1974. What is one of the tasks of the Federal President (Bundespräsident)?"
     },
     "answers": [
       {
-        "de": "Sie/Er führt die Regierungsgeschäfte."
+        "de": "Sie/Er führt die Regierungsgeschäfte.",
+        "tr": "Hükümet işlerini yürütür.",
+        "en": "The President runs the business of government."
       },
       {
-        "de": "Sie/Er kontrolliert die Regierungspartei."
+        "de": "Sie/Er kontrolliert die Regierungspartei.",
+        "tr": "İktidar partisini denetler.",
+        "en": "The President supervises the governing party."
       },
       {
-        "de": "Sie/Er wählt die Ministerinnen/Minister aus."
+        "de": "Sie/Er wählt die Ministerinnen/Minister aus.",
+        "tr": "Bakanları belirler.",
+        "en": "The President selects the ministers."
       },
       {
-        "de": "Sie/Er schlägt die Kanzlerin/den Kanzler zur Wahl vor."
+        "de": "Sie/Er schlägt die Kanzlerin/den Kanzler zur Wahl vor.",
+        "tr": "Şansölye adayını seçim için önerir.",
+        "en": "The President proposes the Chancellor for election."
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Anayasa'nın 63. maddesine göre federal cumhurbaşkanı bir şansölye adayı önerir, Federal Meclis (Bundestag) seçer. Sonra cumhurbaşkanı seçilen kişiyi atar. Resimdeki belge bu atamanın belgesidir.",
+      "en": "Under Article 63 of the constitution, the Federal President proposes a candidate for Chancellor, and the Bundestag holds the election. The President then appoints the person elected. The document in the picture is the certificate of this appointment."
+    },
     "image": "gen-070.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Siyah beyaz fotoğraf. Sağda gözlüklü, beyaz saçlı yaşlı bir adam, ortadaki takım elbiseli adama açık bir dosya uzatıyor. Ortadaki adam dosyaya bakıyor. Solda duran bir kadın onları izliyor, arkada başka kişiler var.",
+      "en": "A black and white photo. On the right, an older man with glasses and white hair hands an open folder to a man in a suit in the middle, who is looking down at it. A woman standing on the left is watching, and there are other people behind her."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-071",
     "scope": "general",
     "number": 71,
     "text": {
-      "de": "Wo hält sich die deutsche Bundeskanzlerin/der deutsche Bundeskanzler am häufigsten auf? Am häufigsten ist sie/er …"
+      "de": "Wo hält sich die deutsche Bundeskanzlerin/der deutsche Bundeskanzler am häufigsten auf? Am häufigsten ist sie/er …",
+      "tr": "Alman federal şansölyesi (Bundeskanzler) en çok nerede bulunur? En çok …",
+      "en": "Where does the German Federal Chancellor (Bundeskanzler) spend the most time? Most often, the Chancellor is …"
     },
     "answers": [
       {
-        "de": "in Bonn, weil sich dort das Bundeskanzleramt und der Bundestag befinden."
+        "de": "in Bonn, weil sich dort das Bundeskanzleramt und der Bundestag befinden.",
+        "tr": "Bonn'dadır, çünkü Federal Şansölyelik ve Federal Meclis oradadır.",
+        "en": "in Bonn, because the Federal Chancellery and the Bundestag are there."
       },
       {
-        "de": "auf Schloss Meseberg, dem Gästehaus der Bundesregierung, um Staatsgäste zu empfangen."
+        "de": "auf Schloss Meseberg, dem Gästehaus der Bundesregierung, um Staatsgäste zu empfangen.",
+        "tr": "devlet konuklarını ağırlamak için Federal Hükümetin konukevi olan Meseberg Sarayı'ndadır.",
+        "en": "at Schloss Meseberg, the guest house of the Federal Government, to receive state guests."
       },
       {
-        "de": "auf Schloss Bellevue, dem Amtssitz der Bundespräsidentin/des Bundespräsidenten, um Staatsgäste zu empfangen."
+        "de": "auf Schloss Bellevue, dem Amtssitz der Bundespräsidentin/des Bundespräsidenten, um Staatsgäste zu empfangen.",
+        "tr": "devlet konuklarını ağırlamak için federal cumhurbaşkanının makamı olan Bellevue Sarayı'ndadır.",
+        "en": "at Schloss Bellevue, the official seat of the Federal President, to receive state guests."
       },
       {
-        "de": "in Berlin, weil sich dort das Bundeskanzleramt und der Bundestag befinden."
+        "de": "in Berlin, weil sich dort das Bundeskanzleramt und der Bundestag befinden.",
+        "tr": "Berlin'dedir, çünkü Federal Şansölyelik ve Federal Meclis oradadır.",
+        "en": "in Berlin, because the Federal Chancellery and the Bundestag are there."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin Almanya'nın başkentidir. Şansölyenin çalıştığı yer olan Federal Şansölyelik (Bundeskanzleramt) de Federal Meclis (Bundestag) de oradadır. Bonn ise Batı Almanya'nın başkentiydi.",
+      "en": "Berlin is the capital of Germany. The Federal Chancellery (Bundeskanzleramt), where the Chancellor works, and the Bundestag are both there. Bonn was the capital of West Germany."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-072",
     "scope": "general",
     "number": 72,
     "text": {
-      "de": "Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler von Deutschland?"
+      "de": "Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler von Deutschland?",
+      "tr": "Almanya'nın şimdiki federal şansölyesinin (Bundeskanzler) adı nedir?",
+      "en": "What is the name of the current Federal Chancellor (Bundeskanzler) of Germany?"
     },
     "answers": [
       {
-        "de": "Gerhard Schröder"
+        "de": "Gerhard Schröder",
+        "tr": "Gerhard Schröder",
+        "en": "Gerhard Schröder"
       },
       {
-        "de": "Angela Merkel"
+        "de": "Angela Merkel",
+        "tr": "Angela Merkel",
+        "en": "Angela Merkel"
       },
       {
-        "de": "Ursula von der Leyen"
+        "de": "Ursula von der Leyen",
+        "tr": "Ursula von der Leyen",
+        "en": "Ursula von der Leyen"
       },
       {
-        "de": "Friedrich Merz"
+        "de": "Friedrich Merz",
+        "tr": "Friedrich Merz",
+        "en": "Friedrich Merz"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Friedrich Merz Mayıs 2025'ten beri federal şansölyedir. Gerhard Schröder ve Angela Merkel eski şansölyelerdir. Bu cevap değişebilir: sınavdan önce güncel ismi kontrol et.",
+      "en": "Friedrich Merz has been Federal Chancellor since May 2025. Gerhard Schröder and Angela Merkel are former Chancellors. This answer can change: check the current name before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-073",
@@ -2505,24 +2793,38 @@
     "scope": "general",
     "number": 74,
     "text": {
-      "de": "Wie heißt das Parlament für ganz Deutschland?"
+      "de": "Wie heißt das Parlament für ganz Deutschland?",
+      "tr": "Bütün Almanya'nın parlamentosunun adı nedir?",
+      "en": "What is the parliament for the whole of Germany called?"
     },
     "answers": [
       {
-        "de": "Bundesversammlung"
+        "de": "Bundesversammlung",
+        "tr": "Bundesversammlung (Federal Kurul)",
+        "en": "Bundesversammlung (Federal Convention)"
       },
       {
-        "de": "Volkskammer"
+        "de": "Volkskammer",
+        "tr": "Volkskammer (Halk Meclisi)",
+        "en": "Volkskammer (People's Chamber)"
       },
       {
-        "de": "Bundestag"
+        "de": "Bundestag",
+        "tr": "Bundestag (Federal Meclis)",
+        "en": "Bundestag (Federal Diet)"
       },
       {
-        "de": "Bundesgerichtshof"
+        "de": "Bundesgerichtshof",
+        "tr": "Bundesgerichtshof (Federal Yargıtay)",
+        "en": "Bundesgerichtshof (Federal Court of Justice)"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclisin (Bundestag) milletvekillerini halk seçer. Halk Meclisi (Volkskammer) eski Doğu Almanya'nın (DDR) parlamentosuydu, Federal Kurul (Bundesversammlung) yalnızca federal cumhurbaşkanını seçer. Federal Yargıtay (Bundesgerichtshof) ise bir mahkemedir.",
+      "en": "The people elect the members of the Bundestag. The People's Chamber (Volkskammer) was the parliament of the former GDR (DDR), and the Federal Convention (Bundesversammlung) only elects the Federal President. The Federal Court of Justice (Bundesgerichtshof) is a court."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-075",
@@ -2567,240 +2869,380 @@
     "scope": "general",
     "number": 76,
     "text": {
-      "de": "Was bedeutet die Abkürzung CDU in Deutschland?"
+      "de": "Was bedeutet die Abkürzung CDU in Deutschland?",
+      "tr": "Almanya'da CDU kısaltması ne anlama gelir?",
+      "en": "What does the abbreviation CDU stand for in Germany?"
     },
     "answers": [
       {
-        "de": "Christliche Deutsche Union"
+        "de": "Christliche Deutsche Union",
+        "tr": "Christliche Deutsche Union (Hristiyan Alman Birliği)",
+        "en": "Christliche Deutsche Union (Christian German Union)"
       },
       {
-        "de": "Club Deutscher Unternehmer"
+        "de": "Club Deutscher Unternehmer",
+        "tr": "Club Deutscher Unternehmer (Alman Girişimciler Kulübü)",
+        "en": "Club Deutscher Unternehmer (Club of German Entrepreneurs)"
       },
       {
-        "de": "Christlicher Deutscher Umweltschutz"
+        "de": "Christlicher Deutscher Umweltschutz",
+        "tr": "Christlicher Deutscher Umweltschutz (Hristiyan Alman Çevre Koruması)",
+        "en": "Christlicher Deutscher Umweltschutz (Christian German Environmental Protection)"
       },
       {
-        "de": "Christlich Demokratische Union"
+        "de": "Christlich Demokratische Union",
+        "tr": "Christlich Demokratische Union (Hristiyan Demokrat Birlik)",
+        "en": "Christlich Demokratische Union (Christian Democratic Union)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Buradaki D harfi \"deutsch\" değil, \"demokratisch\" kelimesinden gelir. CDU, Bayern dışındaki bütün eyaletlerde seçime girer, Bayern'de ise kardeş partisi CSU vardır.",
+      "en": "The D stands for \"demokratisch\" here, not for \"deutsch\". The CDU contests elections in every state except Bavaria, where its sister party, the CSU, does."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-077",
     "scope": "general",
     "number": 77,
     "text": {
-      "de": "Was ist die Bundeswehr?"
+      "de": "Was ist die Bundeswehr?",
+      "tr": "Bundeswehr nedir?",
+      "en": "What is the Bundeswehr?"
     },
     "answers": [
       {
-        "de": "die deutsche Polizei"
+        "de": "die deutsche Polizei",
+        "tr": "Alman polisi",
+        "en": "the German police"
       },
       {
-        "de": "ein deutscher Hafen"
+        "de": "ein deutscher Hafen",
+        "tr": "bir Alman limanı",
+        "en": "a German port"
       },
       {
-        "de": "eine deutsche Bürgerinitiative"
+        "de": "eine deutsche Bürgerinitiative",
+        "tr": "bir Alman vatandaş girişimi",
+        "en": "a German citizens' initiative"
       },
       {
-        "de": "die deutsche Armee"
+        "de": "die deutsche Armee",
+        "tr": "Alman ordusu",
+        "en": "the German army"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bundeswehr, Almanya'nın silahlı kuvvetleridir ve ülkeyi savunur. Kelimeyi sich wehren fiiliyle hatırla: \"kendini savunmak\" demektir.",
+      "en": "The Bundeswehr is Germany's armed forces, and it defends the country. To remember the word, think of the verb sich wehren, which means \"to defend yourself\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-078",
     "scope": "general",
     "number": 78,
     "text": {
-      "de": "Was bedeutet die Abkürzung SPD?"
+      "de": "Was bedeutet die Abkürzung SPD?",
+      "tr": "SPD kısaltması ne anlama gelir?",
+      "en": "What does the abbreviation SPD stand for?"
     },
     "answers": [
       {
-        "de": "Sozialistische Partei Deutschlands"
+        "de": "Sozialistische Partei Deutschlands",
+        "tr": "Sozialistische Partei Deutschlands (Almanya Sosyalist Partisi)",
+        "en": "Sozialistische Partei Deutschlands (Socialist Party of Germany)"
       },
       {
-        "de": "Sozialpolitische Partei Deutschlands"
+        "de": "Sozialpolitische Partei Deutschlands",
+        "tr": "Sozialpolitische Partei Deutschlands (Almanya Sosyal Politika Partisi)",
+        "en": "Sozialpolitische Partei Deutschlands (Social Policy Party of Germany)"
       },
       {
-        "de": "Sozialdemokratische Partei Deutschlands"
+        "de": "Sozialdemokratische Partei Deutschlands",
+        "tr": "Sozialdemokratische Partei Deutschlands (Almanya Sosyal Demokrat Partisi)",
+        "en": "Sozialdemokratische Partei Deutschlands (Social Democratic Party of Germany)"
       },
       {
-        "de": "Sozialgerechte Partei Deutschlands"
+        "de": "Sozialgerechte Partei Deutschlands",
+        "tr": "Sozialgerechte Partei Deutschlands (Almanya Sosyal Adalet Partisi)",
+        "en": "Sozialgerechte Partei Deutschlands (Social Justice Party of Germany)"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "SPD'nin üyelerine Sozialdemokraten, yani sosyal demokratlar denir. Buradaki D harfi \"demokratisch\" değil, \"Deutschlands\" (Almanya'nın) kelimesinden gelir.",
+      "en": "Members of the SPD are called Sozialdemokraten, social democrats. The D stands for \"Deutschlands\" (of Germany) here, not for \"demokratisch\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-079",
     "scope": "general",
     "number": 79,
     "text": {
-      "de": "Was bedeutet die Abkürzung FDP in Deutschland?"
+      "de": "Was bedeutet die Abkürzung FDP in Deutschland?",
+      "tr": "Almanya'da FDP kısaltması ne anlama gelir?",
+      "en": "What does the abbreviation FDP stand for in Germany?"
     },
     "answers": [
       {
-        "de": "Friedliche Demonstrative Partei"
+        "de": "Friedliche Demonstrative Partei",
+        "tr": "Friedliche Demonstrative Partei (Barışçıl Gösteri Partisi)",
+        "en": "Friedliche Demonstrative Partei (Peaceful Demonstrative Party)"
       },
       {
-        "de": "Freie Deutschland Partei"
+        "de": "Freie Deutschland Partei",
+        "tr": "Freie Deutschland Partei (Hür Almanya Partisi)",
+        "en": "Freie Deutschland Partei (Free Germany Party)"
       },
       {
-        "de": "Führende Demokratische Partei"
+        "de": "Führende Demokratische Partei",
+        "tr": "Führende Demokratische Partei (Önder Demokrat Parti)",
+        "en": "Führende Demokratische Partei (Leading Democratic Party)"
       },
       {
-        "de": "Freie Demokratische Partei"
+        "de": "Freie Demokratische Partei",
+        "tr": "Freie Demokratische Partei (Hür Demokrat Parti)",
+        "en": "Freie Demokratische Partei (Free Democratic Party)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "FDP liberal bir partidir. Aklında kalsın: F \"frei\" (hür), D \"demokratisch\" (demokrat) kelimesinden gelir.",
+      "en": "The FDP is a liberal party. To remember it: F stands for \"frei\" (free) and D for \"demokratisch\" (democratic)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-080",
     "scope": "general",
     "number": 80,
     "text": {
-      "de": "Welches Gericht in Deutschland ist zuständig für die Auslegung des Grundgesetzes?"
+      "de": "Welches Gericht in Deutschland ist zuständig für die Auslegung des Grundgesetzes?",
+      "tr": "Almanya'da Grundgesetz'in yorumlanmasından hangi mahkeme sorumludur?",
+      "en": "Which court in Germany is responsible for interpreting the Grundgesetz?"
     },
     "answers": [
       {
-        "de": "Oberlandesgericht"
+        "de": "Oberlandesgericht",
+        "tr": "Oberlandesgericht (eyalet yüksek mahkemesi)",
+        "en": "Oberlandesgericht (higher regional court)"
       },
       {
-        "de": "Amtsgericht"
+        "de": "Amtsgericht",
+        "tr": "Amtsgericht (yerel mahkeme)",
+        "en": "Amtsgericht (local court)"
       },
       {
-        "de": "Bundesverfassungsgericht"
+        "de": "Bundesverfassungsgericht",
+        "tr": "Bundesverfassungsgericht (Federal Anayasa Mahkemesi)",
+        "en": "Bundesverfassungsgericht (Federal Constitutional Court)"
       },
       {
-        "de": "Verwaltungsgericht"
+        "de": "Verwaltungsgericht",
+        "tr": "Verwaltungsgericht (idare mahkemesi)",
+        "en": "Verwaltungsgericht (administrative court)"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Grundgesetz Almanya'nın anayasasıdır. Federal Anayasa Mahkemesi (Bundesverfassungsgericht) Karlsruhe'dedir ve bir kanunun Anayasa'ya uygun olup olmadığına da karar verir. Verfassung \"anayasa\", Gericht \"mahkeme\" demektir.",
+      "en": "The Grundgesetz is Germany's constitution. The Federal Constitutional Court (Bundesverfassungsgericht) is in Karlsruhe and also decides whether a law is compatible with the constitution. Verfassung means \"constitution\" and Gericht means \"court\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-081",
     "scope": "general",
     "number": 81,
     "text": {
-      "de": "Wer wählt die Bundeskanzlerin/den Bundeskanzler in Deutschland?"
+      "de": "Wer wählt die Bundeskanzlerin/den Bundeskanzler in Deutschland?",
+      "tr": "Almanya'da federal şansölyeyi (Bundeskanzler) kim seçer?",
+      "en": "Who elects the Federal Chancellor (Bundeskanzler) in Germany?"
     },
     "answers": [
       {
-        "de": "der Bundesrat"
+        "de": "der Bundesrat",
+        "tr": "Federal Konsey",
+        "en": "the Bundesrat"
       },
       {
-        "de": "die Bundesversammlung"
+        "de": "die Bundesversammlung",
+        "tr": "Federal Kurul",
+        "en": "the Federal Convention"
       },
       {
-        "de": "das Volk"
+        "de": "das Volk",
+        "tr": "halk",
+        "en": "the people"
       },
       {
-        "de": "der Bundestag"
+        "de": "der Bundestag",
+        "tr": "Federal Meclis",
+        "en": "the Bundestag"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Halk milletvekillerini seçer, Federal Meclis de (Bundestag) federal şansölyeyi seçer. Aklında kalsın: Federal Meclis şansölyeyi, Federal Kurul (Bundesversammlung) cumhurbaşkanını seçer.",
+      "en": "The people elect the members of the Bundestag, and the Bundestag elects the Federal Chancellor. To remember it: the Bundestag elects the Chancellor, the Federal Convention (Bundesversammlung) elects the President."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-082",
     "scope": "general",
     "number": 82,
     "text": {
-      "de": "Wer leitet das deutsche Bundeskabinett?"
+      "de": "Wer leitet das deutsche Bundeskabinett?",
+      "tr": "Alman Federal Kabinesini (Bundeskabinett) kim yönetir?",
+      "en": "Who leads the German Federal Cabinet (Bundeskabinett)?"
     },
     "answers": [
       {
-        "de": "die Bundestagspräsidentin/der Bundestagspräsident"
+        "de": "die Bundestagspräsidentin/der Bundestagspräsident",
+        "tr": "Federal Meclis başkanı",
+        "en": "the President of the Bundestag"
       },
       {
-        "de": "die Bundespräsidentin/der Bundespräsident"
+        "de": "die Bundespräsidentin/der Bundespräsident",
+        "tr": "federal cumhurbaşkanı",
+        "en": "the Federal President"
       },
       {
-        "de": "die Bundesratspräsidentin/der Bundesratspräsident"
+        "de": "die Bundesratspräsidentin/der Bundesratspräsident",
+        "tr": "Federal Konsey başkanı",
+        "en": "the President of the Bundesrat"
       },
       {
-        "de": "die Bundeskanzlerin/der Bundeskanzler"
+        "de": "die Bundeskanzlerin/der Bundeskanzler",
+        "tr": "federal şansölye",
+        "en": "the Federal Chancellor"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Kabine, federal şansölye (Bundeskanzler) ve federal bakanlardan oluşur. Anayasa'nın 65. maddesine göre siyasetin ana hatlarını şansölye belirler ve hükümetin işlerini o yönetir.",
+      "en": "The Federal Cabinet is made up of the Federal Chancellor (Bundeskanzler) and the federal ministers. Under Article 65 of the constitution, the Chancellor sets the general direction of policy and manages the work of the government."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-083",
     "scope": "general",
     "number": 83,
     "text": {
-      "de": "Wer wählt die deutsche Bundeskanzlerin/den deutschen Bundeskanzler?"
+      "de": "Wer wählt die deutsche Bundeskanzlerin/den deutschen Bundeskanzler?",
+      "tr": "Alman federal şansölyesini (Bundeskanzler) kim seçer?",
+      "en": "Who elects the German Federal Chancellor (Bundeskanzler)?"
     },
     "answers": [
       {
-        "de": "das Volk"
+        "de": "das Volk",
+        "tr": "halk",
+        "en": "the people"
       },
       {
-        "de": "die Bundesversammlung"
+        "de": "die Bundesversammlung",
+        "tr": "Federal Kurul",
+        "en": "the Federal Convention"
       },
       {
-        "de": "der Bundestag"
+        "de": "der Bundestag",
+        "tr": "Federal Meclis",
+        "en": "the Bundestag"
       },
       {
-        "de": "die Bundesregierung"
+        "de": "die Bundesregierung",
+        "tr": "Federal Hükümet",
+        "en": "the Federal Government"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 63. maddesine göre şansölyeyi Federal Meclis (Bundestag) seçer. Seçilmek için normalde bütün milletvekillerinin yarısından fazlasının oyu gerekir. Halk şansölyeyi doğrudan seçmez.",
+      "en": "Under Article 63 of the constitution, the Bundestag elects the Chancellor. To be elected, a candidate normally needs the votes of more than half of all members. The people do not elect the Chancellor directly."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-084",
     "scope": "general",
     "number": 84,
     "text": {
-      "de": "Welche Hauptaufgabe hat die deutsche Bundespräsidentin/der deutsche Bundespräsident? Sie/Er …"
+      "de": "Welche Hauptaufgabe hat die deutsche Bundespräsidentin/der deutsche Bundespräsident? Sie/Er …",
+      "tr": "Alman federal cumhurbaşkanının (Bundespräsident) başlıca görevi nedir? Federal cumhurbaşkanı …",
+      "en": "What is the main task of the German Federal President (Bundespräsident)? The Federal President …"
     },
     "answers": [
       {
-        "de": "regiert das Land."
+        "de": "regiert das Land.",
+        "tr": "ülkeyi yönetir.",
+        "en": "governs the country."
       },
       {
-        "de": "entwirft die Gesetze."
+        "de": "entwirft die Gesetze.",
+        "tr": "kanunların taslağını hazırlar.",
+        "en": "drafts the laws."
       },
       {
-        "de": "repräsentiert das Land."
+        "de": "repräsentiert das Land.",
+        "tr": "ülkeyi temsil eder.",
+        "en": "represents the country."
       },
       {
-        "de": "überwacht die Einhaltung der Gesetze."
+        "de": "überwacht die Einhaltung der Gesetze.",
+        "tr": "kanunlara uyulup uyulmadığını denetler.",
+        "en": "monitors whether the laws are obeyed."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal cumhurbaşkanı devlet başkanıdır ve Almanya'yı ülke içinde ve dışında temsil eder. Ülkeyi yöneten ise federal şansölye ile bakanlardır. Repräsentieren \"temsil etmek\" demektir.",
+      "en": "The Federal President is the head of state and represents Germany at home and abroad. The Federal Chancellor and the ministers govern the country. Repräsentieren means \"to represent\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-085",
     "scope": "general",
     "number": 85,
     "text": {
-      "de": "Wer bildet den deutschen Bundesrat?"
+      "de": "Wer bildet den deutschen Bundesrat?",
+      "tr": "Alman Federal Konseyi (Bundesrat) kimlerden oluşur?",
+      "en": "Who makes up the German Bundesrat?"
     },
     "answers": [
       {
-        "de": "die Abgeordneten des Bundestages"
+        "de": "die Abgeordneten des Bundestages",
+        "tr": "Federal Meclisin milletvekillerinden",
+        "en": "the members of the Bundestag"
       },
       {
-        "de": "die Ministerinnen und Minister der Bundesregierung"
+        "de": "die Ministerinnen und Minister der Bundesregierung",
+        "tr": "Federal Hükümetin bakanlarından",
+        "en": "the ministers of the Federal Government"
       },
       {
-        "de": "die Regierungsvertreter der Bundesländer"
+        "de": "die Regierungsvertreter der Bundesländer",
+        "tr": "eyaletlerin hükümet temsilcilerinden",
+        "en": "the government representatives of the states"
       },
       {
-        "de": "die Parteimitglieder"
+        "de": "die Parteimitglieder",
+        "tr": "parti üyelerinden",
+        "en": "the party members"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Her eyalet hükümeti bazı üyelerini Federal Konseye gönderir. Halk bu üyeleri doğrudan seçmez. Nüfusu fazla olan eyaletlerin daha çok oyu vardır, her eyaletin en az üç oyu bulunur.",
+      "en": "Each state government sends some of its own members to the Bundesrat. The people do not elect them directly. States with more inhabitants have more votes, and every state has at least three."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-086",
@@ -2845,144 +3287,228 @@
     "scope": "general",
     "number": 87,
     "text": {
-      "de": "Wer ist das Staatsoberhaupt der Bundesrepublik Deutschland?"
+      "de": "Wer ist das Staatsoberhaupt der Bundesrepublik Deutschland?",
+      "tr": "Almanya Federal Cumhuriyeti'nin devlet başkanı (Staatsoberhaupt) kimdir?",
+      "en": "Who is the head of state (Staatsoberhaupt) of the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "die Bundeskanzlerin/der Bundeskanzler"
+        "de": "die Bundeskanzlerin/der Bundeskanzler",
+        "tr": "federal şansölye",
+        "en": "the Federal Chancellor"
       },
       {
-        "de": "die Bundespräsidentin/der Bundespräsident"
+        "de": "die Bundespräsidentin/der Bundespräsident",
+        "tr": "federal cumhurbaşkanı",
+        "en": "the Federal President"
       },
       {
-        "de": "die Bundesratspräsidentin/der Bundesratspräsident"
+        "de": "die Bundesratspräsidentin/der Bundesratspräsident",
+        "tr": "Federal Konsey başkanı",
+        "en": "the President of the Bundesrat"
       },
       {
-        "de": "die Bundestagspräsidentin/der Bundestagspräsident"
+        "de": "die Bundestagspräsidentin/der Bundestagspräsident",
+        "tr": "Federal Meclis başkanı",
+        "en": "the President of the Bundestag"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Devlet başkanı federal cumhurbaşkanıdır (Bundespräsident), hükümetin başı ise federal şansölyedir (Bundeskanzler). Bu ikisini karıştırma. Oberhaupt \"baş, başkan\" demektir.",
+      "en": "The Federal President (Bundespräsident) is the head of state, while the Federal Chancellor (Bundeskanzler) is the head of government. Do not mix up the two. Oberhaupt means \"head\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-088",
     "scope": "general",
     "number": 88,
     "text": {
-      "de": "Die parlamentarische Opposition im Deutschen Bundestag …"
+      "de": "Die parlamentarische Opposition im Deutschen Bundestag …",
+      "tr": "Federal Meclisteki (Bundestag) parlamenter muhalefet (Opposition) …",
+      "en": "The parliamentary opposition (Opposition) in the German Bundestag …"
     },
     "answers": [
       {
-        "de": "kontrolliert die Regierung."
+        "de": "kontrolliert die Regierung.",
+        "tr": "hükümeti denetler.",
+        "en": "scrutinises the government."
       },
       {
-        "de": "entscheidet, wer Bundesministerin/Bundesminister wird."
+        "de": "entscheidet, wer Bundesministerin/Bundesminister wird.",
+        "tr": "kimin federal bakan olacağına karar verir.",
+        "en": "decides who becomes a federal minister."
       },
       {
-        "de": "bestimmt, wer im Bundesrat sitzt."
+        "de": "bestimmt, wer im Bundesrat sitzt.",
+        "tr": "Federal Konseyde kimin yer alacağını belirler.",
+        "en": "determines who sits in the Bundesrat."
       },
       {
-        "de": "schlägt die Regierungschefinnen/Regierungschefs der Länder vor."
+        "de": "schlägt die Regierungschefinnen/Regierungschefs der Länder vor.",
+        "tr": "eyaletlerin hükümet başkanlarını önerir.",
+        "en": "proposes the heads of government of the states."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Muhalefet, iktidar partilerinden olmayan milletvekillerinden oluşur. Hükümete sorular sorar, onu eleştirir ve başka çözümler önerir. Kontrollieren burada \"denetlemek\" demektir.",
+      "en": "The opposition is made up of the members of parliament who do not belong to the governing parties. It asks the government questions, criticises it, and suggests other solutions. Kontrollieren means \"to scrutinise\" here."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-089",
     "scope": "general",
     "number": 89,
     "text": {
-      "de": "Wie nennt man in Deutschland die Vereinigung von Abgeordneten einer Partei im Parlament?"
+      "de": "Wie nennt man in Deutschland die Vereinigung von Abgeordneten einer Partei im Parlament?",
+      "tr": "Almanya'da bir partinin parlamentodaki milletvekillerinin oluşturduğu topluluğa ne ad verilir?",
+      "en": "In Germany, what is the union of a party's members in parliament called?"
     },
     "answers": [
       {
-        "de": "Verband"
+        "de": "Verband",
+        "tr": "Verband",
+        "en": "Verband"
       },
       {
-        "de": "Ältestenrat"
+        "de": "Ältestenrat",
+        "tr": "Ältestenrat",
+        "en": "Ältestenrat"
       },
       {
-        "de": "Fraktion"
+        "de": "Fraktion",
+        "tr": "Fraktion",
+        "en": "Fraktion"
       },
       {
-        "de": "Opposition"
+        "de": "Opposition",
+        "tr": "Opposition",
+        "en": "Opposition"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Aynı partinin milletvekilleri parlamentoda bir meclis grubu (Fraktion) oluşturur ve birlikte çalışır. Muhalefet (Opposition) ise iktidar partilerinden olmayan bütün milletvekillerini kapsar. Verband \"birlik\", Ältestenrat \"yaşlılar kurulu\" demektir.",
+      "en": "Members of parliament from the same party form a parliamentary group (Fraktion) and work together. The opposition (Opposition) includes all members who do not belong to the governing parties. Verband means \"association\" and Ältestenrat means \"council of elders\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-090",
     "scope": "general",
     "number": 90,
     "text": {
-      "de": "Die deutschen Bundesländer wirken an der Gesetzgebung des Bundes mit durch …"
+      "de": "Die deutschen Bundesländer wirken an der Gesetzgebung des Bundes mit durch …",
+      "tr": "Alman eyaletleri (Bundesländer) federal kanunların yapılmasına …",
+      "en": "The German states (Bundesländer) take part in federal law-making through …"
     },
     "answers": [
       {
-        "de": "den Bundesrat."
+        "de": "den Bundesrat.",
+        "tr": "Federal Konsey aracılığıyla katılır.",
+        "en": "the Bundesrat."
       },
       {
-        "de": "die Bundesversammlung."
+        "de": "die Bundesversammlung.",
+        "tr": "Federal Kurul aracılığıyla katılır.",
+        "en": "the Federal Convention."
       },
       {
-        "de": "den Bundestag."
+        "de": "den Bundestag.",
+        "tr": "Federal Meclis aracılığıyla katılır.",
+        "en": "the Bundestag."
       },
       {
-        "de": "die Bundesregierung."
+        "de": "die Bundesregierung.",
+        "tr": "Federal Hükümet aracılığıyla katılır.",
+        "en": "the Federal Government."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Konseyde (Bundesrat) eyalet hükümetlerinin temsilcileri bulunur. Anayasa'nın 50. maddesine göre eyaletler federal kanunların yapılmasına onun aracılığıyla katılır. Federal Mecliste (Bundestag) ise halkın seçtiği milletvekilleri vardır.",
+      "en": "Representatives of the state governments sit in the Bundesrat. Under Article 50 of the constitution, the states take part in federal law-making through it. The members of the Bundestag are elected by the people."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-091",
     "scope": "general",
     "number": 91,
     "text": {
-      "de": "In Deutschland kann ein Regierungswechsel in einem Bundesland Auswirkungen auf die Bundespolitik haben. Das Regieren wird …"
+      "de": "In Deutschland kann ein Regierungswechsel in einem Bundesland Auswirkungen auf die Bundespolitik haben. Das Regieren wird …",
+      "tr": "Almanya'da bir eyaletteki hükümet değişikliği federal siyaseti etkileyebilir. Hükümet etmek …",
+      "en": "In Germany, a change of government in a state can affect federal politics. Governing becomes …"
     },
     "answers": [
       {
-        "de": "schwieriger, wenn sich dadurch die Mehrheit im Bundestag ändert."
+        "de": "schwieriger, wenn sich dadurch die Mehrheit im Bundestag ändert.",
+        "tr": "bu yüzden Federal Meclisteki çoğunluk değişirse zorlaşır.",
+        "en": "more difficult if this changes the majority in the Bundestag."
       },
       {
-        "de": "leichter, wenn dadurch neue Parteien in den Bundesrat kommen."
+        "de": "leichter, wenn dadurch neue Parteien in den Bundesrat kommen.",
+        "tr": "bu yüzden Federal Konseye yeni partiler girerse kolaylaşır.",
+        "en": "easier if this brings new parties into the Bundesrat."
       },
       {
-        "de": "schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird."
+        "de": "schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird.",
+        "tr": "bu yüzden Federal Konseydeki çoğunluk değişirse zorlaşır.",
+        "en": "more difficult if this changes the majority in the Bundesrat."
       },
       {
-        "de": "leichter, wenn es sich um ein reiches Bundesland handelt."
+        "de": "leichter, wenn es sich um ein reiches Bundesland handelt.",
+        "tr": "söz konusu olan zengin bir eyaletse kolaylaşır.",
+        "en": "easier if it is a rich state."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Konseyin (Bundesrat) üyelerini eyalet hükümetleri gönderir. Bir eyalette hükümet değişirse oradaki çoğunluk da değişebilir. Bazı kanunlar Federal Konseyin onayını gerektirdiği için hükümetin işi zorlaşabilir.",
+      "en": "The state governments send the members of the Bundesrat. If the government of a state changes, the majority there can change too. Some laws need the consent of the Bundesrat, so this can make governing more difficult."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-092",
     "scope": "general",
     "number": 92,
     "text": {
-      "de": "Was bedeutet die Abkürzung CSU in Deutschland?"
+      "de": "Was bedeutet die Abkürzung CSU in Deutschland?",
+      "tr": "Almanya'da CSU kısaltması ne anlama gelir?",
+      "en": "What does the abbreviation CSU stand for in Germany?"
     },
     "answers": [
       {
-        "de": "Christlich Sichere Union"
+        "de": "Christlich Sichere Union",
+        "tr": "Christlich Sichere Union (Hristiyan Güvenli Birlik)",
+        "en": "Christlich Sichere Union (Christian Secure Union)"
       },
       {
-        "de": "Christlich Süddeutsche Union"
+        "de": "Christlich Süddeutsche Union",
+        "tr": "Christlich Süddeutsche Union (Hristiyan Güney Alman Birliği)",
+        "en": "Christlich Süddeutsche Union (Christian South German Union)"
       },
       {
-        "de": "Christlich Sozialer Unternehmerverband"
+        "de": "Christlich Sozialer Unternehmerverband",
+        "tr": "Christlich Sozialer Unternehmerverband (Hristiyan Sosyal Girişimciler Birliği)",
+        "en": "Christlich Sozialer Unternehmerverband (Christian Social Entrepreneurs' Association)"
       },
       {
-        "de": "Christlich Soziale Union"
+        "de": "Christlich Soziale Union",
+        "tr": "Christlich Soziale Union (Hristiyan Sosyal Birlik)",
+        "en": "Christlich Soziale Union (Christian Social Union)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "CSU yalnızca Bayern'de seçime girer. Federal Mecliste (Bundestag) kardeş partisi CDU ile ortak bir meclis grubu oluşturur. Buradaki S harfi \"sozial\" kelimesinden gelir.",
+      "en": "The CSU only contests elections in Bavaria. In the Bundestag, it forms one parliamentary group with its sister party, the CDU. The S stands for \"sozial\" (social)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-093",
@@ -3027,96 +3553,152 @@
     "scope": "general",
     "number": 94,
     "text": {
-      "de": "Ab welchem Alter darf man in Deutschland an der Wahl zum Deutschen Bundestag teilnehmen?"
+      "de": "Ab welchem Alter darf man in Deutschland an der Wahl zum Deutschen Bundestag teilnehmen?",
+      "tr": "Almanya'da insanlar Federal Meclis seçimine (Bundestagswahl) kaç yaşından itibaren katılabilir?",
+      "en": "From what age may people take part in the election to the German Bundestag (Bundestagswahl)?"
     },
     "answers": [
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "21"
+        "de": "21",
+        "tr": "21",
+        "en": "21"
       },
       {
-        "de": "23"
+        "de": "23",
+        "tr": "23",
+        "en": "23"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 38. maddesine göre Federal Meclis seçiminde oy kullanma yaşı 18'dir. Oy kullanmak için Alman vatandaşı olmak da gerekir. Bazı eyalet seçimlerinde ve yerel seçimlerde yaş sınırı 16'dır.",
+      "en": "Under Article 38 of the constitution, the voting age for the Bundestag is 18. German citizenship is also required. In some state and local elections, the voting age is 16."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-095",
     "scope": "general",
     "number": 95,
     "text": {
-      "de": "Was gilt für die meisten Kinder in Deutschland?"
+      "de": "Was gilt für die meisten Kinder in Deutschland?",
+      "tr": "Almanya'da çocukların çoğu için hangisi geçerlidir?",
+      "en": "What applies to most children in Germany?"
     },
     "answers": [
       {
-        "de": "Wahlpflicht"
+        "de": "Wahlpflicht",
+        "tr": "oy kullanma zorunluluğu",
+        "en": "compulsory voting"
       },
       {
-        "de": "Schulpflicht"
+        "de": "Schulpflicht",
+        "tr": "okula gitme zorunluluğu",
+        "en": "compulsory schooling"
       },
       {
-        "de": "Schweigepflicht"
+        "de": "Schweigepflicht",
+        "tr": "sır saklama yükümlülüğü",
+        "en": "a duty of confidentiality"
       },
       {
-        "de": "Religionspflicht"
+        "de": "Religionspflicht",
+        "tr": "din zorunluluğu",
+        "en": "compulsory religion"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Schule \"okul\", Pflicht \"zorunluluk\" demektir. Okula gitme zorunluluğunun ayrıntılarını eyaletler belirler. Almanya'da oy kullanma veya bir dine bağlı olma zorunluluğu yoktur, Schweigepflicht ise örneğin doktorlar için geçerlidir.",
+      "en": "Schule means \"school\" and Pflicht means \"duty\". The states set the details of compulsory schooling. In Germany, nobody has to vote or belong to a religion, and the Schweigepflicht applies to doctors, for example."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-096",
     "scope": "general",
     "number": 96,
     "text": {
-      "de": "Wie kann jemand, der den Holocaust leugnet, bestraft werden?"
+      "de": "Wie kann jemand, der den Holocaust leugnet, bestraft werden?",
+      "tr": "Holokost'u inkâr eden bir kişi nasıl cezalandırılabilir?",
+      "en": "How can someone who denies the Holocaust be punished?"
     },
     "answers": [
       {
-        "de": "Kürzung sozialer Leistungen"
+        "de": "Kürzung sozialer Leistungen",
+        "tr": "sosyal yardımların azaltılmasıyla",
+        "en": "with a cut in social benefits"
       },
       {
-        "de": "bis zu 100 Sozialstunden"
+        "de": "bis zu 100 Sozialstunden",
+        "tr": "100 saate kadar kamu yararına çalışmayla",
+        "en": "with up to 100 hours of community service"
       },
       {
-        "de": "gar nicht, Holocaustleugnung ist erlaubt"
+        "de": "gar nicht, Holocaustleugnung ist erlaubt",
+        "tr": "hiçbir şekilde, Holokost'u inkâr etmek serbesttir",
+        "en": "not at all, Holocaust denial is allowed"
       },
       {
-        "de": "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe"
+        "de": "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe",
+        "tr": "beş yıla kadar hapis cezasıyla veya para cezasıyla",
+        "en": "with imprisonment of up to five years or a fine"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nasyonal sosyalistler Holokost'ta milyonlarca Yahudi'yi öldürdü. Bunu herkesin önünde veya bir toplantıda inkâr etmek Almanya'da ifade özgürlüğüne girmez, Ceza Kanunu'nun (Strafgesetzbuch) 130. maddesine göre suçtur. Leugnen \"inkâr etmek\" demektir.",
+      "en": "The National Socialists murdered millions of Jews in the Holocaust. In Germany, denying this in public or at a meeting is not covered by freedom of expression. It is a crime under section 130 of the Criminal Code (Strafgesetzbuch). Leugnen means \"to deny\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-097",
     "scope": "general",
     "number": 97,
     "text": {
-      "de": "Was bezahlt man in Deutschland automatisch, wenn man fest angestellt ist?"
+      "de": "Was bezahlt man in Deutschland automatisch, wenn man fest angestellt ist?",
+      "tr": "Almanya'da sürekli bir işte çalışan biri otomatik olarak neyi öder?",
+      "en": "What do you pay automatically in Germany if you are in permanent employment?"
     },
     "answers": [
       {
-        "de": "Sozialversicherung"
+        "de": "Sozialversicherung",
+        "tr": "sosyal sigortayı",
+        "en": "social insurance"
       },
       {
-        "de": "Sozialhilfe"
+        "de": "Sozialhilfe",
+        "tr": "sosyal yardımı",
+        "en": "social assistance"
       },
       {
-        "de": "Kindergeld"
+        "de": "Kindergeld",
+        "tr": "çocuk parasını",
+        "en": "child benefit"
       },
       {
-        "de": "Wohngeld"
+        "de": "Wohngeld",
+        "tr": "kira yardımını",
+        "en": "housing benefit"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İşveren, sosyal sigorta (Sozialversicherung) primlerini doğrudan maaştan keser. Diğer üçü ise senin ödediğin değil, ihtiyacı veya hakkı olanların devletten aldığı paralardır.",
+      "en": "The employer deducts the social insurance (Sozialversicherung) contributions directly from the pay. The other three are not payments you make. They are money that people who need it or are entitled to it receive from the state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-098",
@@ -3161,48 +3743,76 @@
     "scope": "general",
     "number": 99,
     "text": {
-      "de": "Wer bezahlt in Deutschland die Sozialversicherungen?"
+      "de": "Wer bezahlt in Deutschland die Sozialversicherungen?",
+      "tr": "Almanya'da sosyal sigortaları (Sozialversicherungen) kim öder?",
+      "en": "Who pays for social insurance (Sozialversicherungen) in Germany?"
     },
     "answers": [
       {
-        "de": "Arbeitgeberinnen/Arbeitgeber und Arbeitnehmerinnen/Arbeitnehmer"
+        "de": "Arbeitgeberinnen/Arbeitgeber und Arbeitnehmerinnen/Arbeitnehmer",
+        "tr": "işverenler ve çalışanlar",
+        "en": "employers and employees"
       },
       {
-        "de": "nur Arbeitnehmerinnen/Arbeitnehmer"
+        "de": "nur Arbeitnehmerinnen/Arbeitnehmer",
+        "tr": "yalnızca çalışanlar",
+        "en": "only employees"
       },
       {
-        "de": "alle Staatsangehörigen"
+        "de": "alle Staatsangehörigen",
+        "tr": "bütün vatandaşlar",
+        "en": "all citizens"
       },
       {
-        "de": "nur Arbeitgeberinnen/Arbeitgeber"
+        "de": "nur Arbeitgeberinnen/Arbeitgeber",
+        "tr": "yalnızca işverenler",
+        "en": "only employers"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İşverenler ve çalışanlar primlerin çoğunu paylaşır. Kaza sigortasını ise işveren tek başına öder. Arbeitgeber \"işveren\", Arbeitnehmer \"çalışan\" demektir.",
+      "en": "Employers and employees share most of the contributions. The employer alone pays for accident insurance. Arbeitgeber means \"employer\" and Arbeitnehmer means \"employee\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-100",
     "scope": "general",
     "number": 100,
     "text": {
-      "de": "Was gehört nicht zur gesetzlichen Sozialversicherung?"
+      "de": "Was gehört nicht zur gesetzlichen Sozialversicherung?",
+      "tr": "Aşağıdakilerden hangisi yasal sosyal sigortaya (gesetzliche Sozialversicherung) dâhil değildir?",
+      "en": "What is not part of statutory social insurance (gesetzliche Sozialversicherung)?"
     },
     "answers": [
       {
-        "de": "die Lebensversicherung"
+        "de": "die Lebensversicherung",
+        "tr": "hayat sigortası",
+        "en": "life insurance"
       },
       {
-        "de": "die gesetzliche Rentenversicherung"
+        "de": "die gesetzliche Rentenversicherung",
+        "tr": "yasal emeklilik sigortası",
+        "en": "statutory pension insurance"
       },
       {
-        "de": "die Arbeitslosenversicherung"
+        "de": "die Arbeitslosenversicherung",
+        "tr": "işsizlik sigortası",
+        "en": "unemployment insurance"
       },
       {
-        "de": "die Pflegeversicherung"
+        "de": "die Pflegeversicherung",
+        "tr": "bakım sigortası",
+        "en": "long-term care insurance"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hayat sigortası (Lebensversicherung) özel ve gönüllüdür. Sosyal sigortanın beş kolu şunlardır: sağlık, bakım, emeklilik, işsizlik ve kaza sigortası. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "Life insurance (Lebensversicherung) is private and voluntary. The five branches of social insurance are health, long-term care, pension, unemployment, and accident insurance. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-101",
@@ -8655,8 +9265,8 @@
     ],
     "correctIndex": 1,
     "explanation": {
-      "tr": "Dış politika federal devletin görevidir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Aynı soru başka eyaletler için de sorulur ve mantığı aynıdır.",
-      "en": "Foreign policy is a task of the federal government. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. The same question exists for other states, and the logic is the same."
+      "tr": "Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Aynı soru başka eyaletler için de sorulur ve mantığı aynıdır.",
+      "en": "Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. The same question exists for other states, and the logic is the same."
     },
     "translationStatus": "draft"
   },

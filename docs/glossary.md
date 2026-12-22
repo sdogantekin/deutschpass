@@ -13,8 +13,8 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 
 - **German term in brackets:** in the question or the explanation, at the first mention, if the learner needs it for the test. Brackets hold the base form, without the feminine form: "federal cumhurbaşkanı (Bundespräsident)".
 - **Answers:** no German term in brackets, so that nothing hints at the correct answer. Exceptions: all four answers get one (gen-086), or the German has brackets itself.
-- **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)".
-- **"What does X mean" questions:** if the translated term answers the question and the German word does not contain the hint itself, only the German word stands in the question, and the translation moves to the explanation (gen-019). If the German word contains the hint, as in Volkssouveränität or Trennungsjahr, the translation stays in the question.
+- **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)". If the meaning in brackets repeats words of the question only for the correct answer, all four answers have no brackets, and the meanings move to the explanation (gen-062, gen-089).
+- **"What does X mean" questions:** if the translated term answers the question and the German word does not contain the hint itself, only the German word stands in the question, and the translation moves to the explanation (gen-019). The same applies if the translation of a term in the question repeats a word of the correct answer, but the German does not (gen-080). If the German word contains the hint, as in Volkssouveränität or Trennungsjahr, the translation stays in the question.
 - **Pictures:** "Resim 1 (Bild 1)" and "Image 1 (Bild 1)". Descriptions use "Bild 1", like the label in the picture.
 - **Gender:** Turkish and English use one neutral form for "Bürgerinnen und Bürger".
 - **Rights that only citizens have**, such as voting: many readers are not German citizens yet, so explanations use an impersonal form ("16 yaşından itibaren oy kullanılabilir", "the voting age is 16"), never "you can vote".
@@ -36,6 +36,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Bundesregierung | Federal Hükümet | Federal Government | |
 | Bundeskabinett | Federal Kabine | Federal Cabinet | |
 | Bundeskanzler | federal şansölye | Federal Chancellor | Not "başbakan", which would be mixed up with Ministerpräsident |
+| Bundeskanzleramt | Federal Şansölyelik | Federal Chancellery | |
 | Bundespräsident | federal cumhurbaşkanı | Federal President | |
 | Staatsoberhaupt | devlet başkanı | head of state | |
 | Bundestagspräsident | Federal Meclis başkanı | President of the Bundestag | |
@@ -62,11 +63,12 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 
 | German | Turkish | English | Note |
 |--------|---------|---------|------|
-| Grundgesetz | Anayasa | constitution | With "(Grundgesetz)" in the question. English "Basic Law" only if the question asks for the name |
+| Grundgesetz | Anayasa | constitution | With "(Grundgesetz)" in the question. English "Basic Law" only if the question asks for the name. Exception: gen-080 has only "Grundgesetz" in the question, because "Anayasa" would point to "Federal Anayasa Mahkemesi" |
 | Grundrecht | temel hak | basic right | |
 | Rechtsstaat | hukuk devleti | state under the rule of law | |
 | Sozialstaat | sosyal devlet | welfare state | |
 | Bundesstaat | federal devlet | federal state | Not a Bundesland |
+| Bund | federal düzey | federal level, the Federation | In lists of levels. Never "federal devlet", which is Bundesstaat |
 | Staatenbund | konfederasyon | confederation | |
 | Staatenverbund | devletler topluluğu | association of states | Not "devletler birliği", which can also mean Staatenbund |
 | Zentralstaat | merkezî devlet | centralised state | |
@@ -77,12 +79,14 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Staatsgewalt | devlet gücü | state authority | |
 | verfassungswidrig | anayasaya aykırı | unconstitutional | |
 | Legislative, Exekutive, Judikative | yasama, yürütme, yargı | legislature, executive, judiciary | |
+| Direktive | direktif | directive | |
 | Volkssouveränität | halk egemenliği | popular sovereignty | |
 | Meinungsfreiheit | ifade özgürlüğü | freedom of expression | |
 | Pressefreiheit | basın özgürlüğü | freedom of the press | |
 | Religionsfreiheit | din özgürlüğü | freedom of religion | |
 | Glaubens- und Gewissensfreiheit | inanç ve vicdan özgürlüğü | freedom of faith and conscience | |
-| Religionsgemeinschaft | dinî topluluk | religious community | Not "cemaat", which has a narrower meaning in Turkish |
+| Religionsgemeinschaft | dinî topluluk | religious community | Not "cemaat", which has a narrower meaning in Turkish. Exception: jüdische Gemeinde |
+| jüdische Gemeinde | Yahudi cemaati | Jewish community | "Cemaat" is right here, unlike for Religionsgemeinschaft |
 | Versammlungsfreiheit | toplanma özgürlüğü | freedom of assembly | |
 | Freizügigkeit | yerleşme ve dolaşım özgürlüğü | freedom of movement | In gen-019 only the German word in the question, because the translation gives away the answer |
 | Menschenwürde | insan onuru | human dignity | |
@@ -97,7 +101,8 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | German | Turkish | English | Note |
 |--------|---------|---------|------|
 | Bundestagswahl | Federal Meclis seçimi | Bundestag election | |
-| Landtagswahl | eyalet parlamentosu seçimi | state election | |
+| Landtagswahl | eyalet parlamentosu seçimi | state election | No brackets in gen-062 |
+| Europawahl | Avrupa Parlamentosu seçimi | European election | No brackets in gen-062 |
 | Kommunalwahl | yerel seçim | local election | |
 | Erststimme | birinci oy | first vote | For a candidate |
 | Zweitstimme | ikinci oy | second vote | For a party |
@@ -113,6 +118,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 |--------|---------|---------|------|
 | Behörde | resmî makam, resmî daire | authority | "zuständige Behörde": yetkili makam |
 | Gemeinde | belediye | municipality | |
+| Gemeindeverwaltung | belediye yönetimi | municipal administration | |
 | Landkreis | ilçe | district | Always with "(Landkreis)" in the question. Contains several municipalities |
 | Bezirk | ilçe | district | Always with "(Bezirk)" in the question. Part of a city |
 | Einwohnermeldeamt | nüfus kayıt dairesi | residents' registration office | |
@@ -124,11 +130,19 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Landesbeauftragter für politische Bildung | eyalet siyasi eğitim sorumlusu | state commissioner for civic education | Schleswig-Holstein |
 | Verbraucherzentrale | tüketici danışma merkezi | consumer advice centre | |
 | Sozialversicherung | sosyal sigorta | social insurance | |
+| gesetzliche Sozialversicherung | yasal sosyal sigorta | statutory social insurance | |
 | Sozialabgaben | sosyal güvenlik primleri | social security contributions | |
 | Krankenversicherung | sağlık sigortası | health insurance | |
 | Pflegeversicherung | bakım sigortası | long-term care insurance | |
+| Rentenversicherung | emeklilik sigortası | pension insurance | |
+| Arbeitslosenversicherung | işsizlik sigortası | unemployment insurance | |
+| Lebensversicherung | hayat sigortası | life insurance | |
 | Haftpflichtversicherung | sorumluluk sigortası | liability insurance | |
 | Kindergeld | çocuk parası | child benefit | |
+| Sozialhilfe | sosyal yardım | social assistance | gen-096 uses "sosyal yardımlar" for soziale Leistungen in general. The German name in brackets keeps them apart where needed |
+| Wohngeld | kira yardımı | housing benefit | |
+| Schulwesen | okul sistemi | school system | |
+| Schulpflicht | okula gitme zorunluluğu | compulsory schooling | Closer to the German than "zorunlu eğitim" |
 | Religionsunterricht | din dersi | religious education | |
 | Betriebsrat | işyeri çalışan temsilciliği | works council | With "(Betriebsrat)" in the explanation, because "işyeri temsilcisi" is usually a union representative |
 | Gewerkschaft | sendika | trade union | |
@@ -144,6 +158,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | German | Turkish | English | Note |
 |--------|---------|---------|------|
 | DDR | Doğu Almanya (DDR) | GDR (DDR) | Full name: Alman Demokratik Cumhuriyeti, German Democratic Republic |
+| Volkskammer | Halk Meclisi | People's Chamber | Always with "(Volkskammer)", because "Halk Meclisi" is close to "Federal Meclis" |
 | Bundesrepublik Deutschland | Almanya Federal Cumhuriyeti | Federal Republic of Germany | |
 | Nationalsozialismus | nasyonal sosyalizm | National Socialism | "Naziler" and "Nazis" are fine in explanations |
 | Alliierte | müttefikler | Allies | |
