@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { track } from "../../src/analytics";
 import { LanguageSwitcher } from "../../src/components/language-switcher";
 import { readSavedLanguage } from "../../src/i18n/language";
@@ -12,6 +12,25 @@ beforeEach(() => {
   vi.mocked(track).mockClear();
   localStorage.clear();
 });
+
+let stopListening: (() => void) | undefined;
+
+afterEach(() => {
+  stopListening?.();
+  stopListening = undefined;
+});
+
+/** Records mouse events that the app leaves to the browser, which jsdom cannot handle. */
+function leftToBrowser(type: "click" | "auxclick") {
+  const events: Event[] = [];
+  const listener = (event: Event) => {
+    if (!event.defaultPrevented) events.push(event);
+    event.preventDefault();
+  };
+  window.addEventListener(type, listener);
+  stopListening = () => window.removeEventListener(type, listener);
+  return events;
+}
 
 function renderAt(path: string) {
   render(
@@ -60,4 +79,40 @@ test.each([
     "ui_language_changed",
     properties,
   );
+});
+
+test.each(["Control", "Meta", "Shift"])(
+  "a %s click on the other language saves and tracks once, and leaves this page as it is",
+  async (key) => {
+    const user = userEvent.setup();
+    const clicks = leftToBrowser("click");
+    renderAt("/tr/about");
+
+    await user.keyboard(`{${key}>}`);
+    await user.click(screen.getByRole("link", { name: "English" }));
+
+    expect(track).toHaveBeenCalledExactlyOnceWith("ui_language_changed", {
+      from: "tr",
+      to: "en",
+    });
+    expect(readSavedLanguage()).toBe("en");
+    expect(clicks).toHaveLength(1);
+    expect(
+      screen.getByRole("link", { name: "Türkçe" }).getAttribute("aria-current"),
+    ).toBe("true");
+  },
+);
+
+test("a middle click on the other language is not tracked", async () => {
+  const user = userEvent.setup();
+  const clicks = leftToBrowser("auxclick");
+  renderAt("/tr/about");
+
+  await user.pointer({
+    keys: "[MouseMiddle]",
+    target: screen.getByRole("link", { name: "English" }),
+  });
+
+  expect(clicks).toHaveLength(1);
+  expect(track).not.toHaveBeenCalled();
 });
