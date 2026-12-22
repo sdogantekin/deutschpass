@@ -30,9 +30,16 @@ Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which
 
 ## Preview
 
-Vercel builds a preview for every push to a branch other than `main` and posts the link on the pull request. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
+Previews are made with the Vercel CLI. Link the folder once, then deploy:
 
-Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
+```
+npx vercel link --project deutschpass
+npx vercel deploy
+```
+
+Anyone with a preview link can open it. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
+
+Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`, in case the GitHub repository is connected later. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
 
 Vercel always treats a project's first deployment as production, so two things in the dashboard are intentional:
 
