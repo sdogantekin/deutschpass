@@ -44,6 +44,7 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M3: `tip_completed` fires at most once per tip opening.
 - M4: reconsider the title of `404.html` without JavaScript, and disclaimers and legal links on the bilingual pages (`/` and not-found).
 - M4, at launch: remove `git.deploymentEnabled` from `vercel.json`, the `exit 1` override and the login protection in Vercel, and the "Production is off" text in the README.
+- M4, at launch: connect `deutschpass.serkandogantekin.com` (D15). Another product called "DeutschPass" (telc Deutsch B2 and C1) exists, so the human may want to check the name before launch.
 - M4: the legal page tests hold the exact placeholder text, so update them together with the real legal text.
 - M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size.
 - M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
@@ -61,7 +62,7 @@ D1 to D8 are answered. See `docs/decisions.md`.
 
 ## Blocked items (need the human)
 
-- Product name, before M4: `deutschpass.vercel.app` belongs to another product called "DeutschPass" (telc Deutsch B2 and C1 practice). Decide whether to keep the name.
+None.
 
 ## Human checkpoints
 

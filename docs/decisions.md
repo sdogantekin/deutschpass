@@ -165,3 +165,10 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Call `track()` only in event handlers and effects, never while rendering.
 - Consequences: Unplanned events and properties fail `npm run build`. Tests mock `send.ts` to cover on, off, and throwing. M4 replaces the body of `send.ts`. `VITE_` variables are visible in the browser, so they must never hold secrets. The flag stays unset on Vercel until M4.
 - Date: 2026-12-22 (architect)
+
+## D15: Production domain
+
+- Context: The domain was open in `requirements.md` section 12. `deutschpass.vercel.app` belongs to another product.
+- Decision: The app launches first at `deutschpass.serkandogantekin.com`.
+- Consequences: Canonical links, hreflang, the sitemap, and Open Graph tags use this domain in M4. Connect it to Vercel only at launch, because production stays off until the legal pages are filled in.
+- Date: 2026-12-22 (decided by the human)
