@@ -11,7 +11,7 @@
     "linksLabel": "About and legal pages"
   },
   "disclaimers": {
-    "independence": "Deutschpass is an independent preparation platform. It is not affiliated with BAMF, telc, or any government body.",
+    "independence": "Deutschpass is an independent preparation platform. It is not affiliated with BAMF, any exam provider, or any government body.",
     "translations": "Translations and explanations are unofficial and for learning purposes. The official German text is the only binding version."
   },
   "legalPlaceholder": {
@@ -22,14 +22,14 @@
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
-      "description": "Free practice for the German citizenship test and the telc Deutsch B1 exam, in Turkish and English.",
+      "description": "Free practice for the German citizenship test and the German B1 exam, in Turkish and English.",
       "heading": "Prepare for German citizenship",
-      "text": "Free practice for the citizenship test and telc Deutsch B1.",
+      "text": "Free practice for the citizenship test and the German B1 exam.",
       "link": "Continue in English"
     },
     "home": {
       "title": "Deutschpass: prepare for German citizenship",
-      "description": "Free practice for the German citizenship test (Einbürgerungstest) and telc Deutsch B1, with support in English. No sign-up.",
+      "description": "Free practice for the German citizenship test (Einbürgerungstest) and the German B1 exam, with support in English. No sign-up.",
       "heading": "Prepare for German citizenship",
       "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
       "cards": {
@@ -43,16 +43,16 @@
       "heading": "Citizenship test (Einbürgerungstest)"
     },
     "b1": {
-      "title": "telc Deutsch B1 | Deutschpass",
-      "description": "Vocabulary flashcards and practical tips for the telc Deutsch B1 exam. Coming soon.",
-      "heading": "telc Deutsch B1"
+      "title": "Deutsch B1 | Deutschpass",
+      "description": "Vocabulary flashcards and practical tips for the German B1 exam. Coming soon.",
+      "heading": "Deutsch B1"
     },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
       "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
-      "modules": "It will have two modules: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the telc Deutsch B1 exam.",
+      "modules": "It will have two modules: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the German B1 exam.",
       "status": "Both modules are still being built, so you cannot practice yet.",
       "notesHeading": "Independent and unofficial"
     },

@@ -9,7 +9,7 @@ Owner: Serkan
 Deutschpass is a free web app that helps people prepare for German citizenship. It has two modules in v1:
 
 1. **Einbürgerungstest**: practice for the official German naturalization test (fixed question catalog, state selection, study and exam modes).
-2. **telc Deutsch B1**: vocabulary flashcards and tips and tricks content for the telc B1 exam.
+2. **Deutsch B1**: vocabulary flashcards and tips and tricks for passing a German B1 exam, whichever provider the user chooses (for example telc or Goethe).
 
 The product owner has personally passed both the telc B1 exam and the citizenship test, so practical, experience-based tips are a core differentiator.
 
@@ -30,7 +30,7 @@ The product owner has personally passed both the telc B1 exam and the citizenshi
 - No copying of official telc or Goethe exam materials.
 
 ### Important disclaimers (must be visible in the app)
-- Deutschpass is an independent preparation platform and is **not** affiliated with BAMF, telc, or any government body.
+- Deutschpass is an independent preparation platform and is **not** affiliated with BAMF, any exam provider, or any government body.
 - Translations and explanations are unofficial and for learning purposes. The official German text is the only binding version.
 
 ## 2. Tech stack (default, open to change)
@@ -48,7 +48,7 @@ The product owner has personally passed both the telc B1 exam and the citizenshi
 
 Routes:
 
-- `/` Home: two big entry cards (Einbürgerungstest, telc B1), progress summary, language switcher
+- `/` Home: two big entry cards (Einbürgerungstest, Deutsch B1), progress summary, language switcher
 - `/test` Citizenship test home: state selector, mode selection, stats
 - `/test/study` Study mode (browse and learn)
 - `/test/practice` Practice mode (instant feedback)
@@ -123,7 +123,7 @@ type Question = {
 - Scoring and the pass threshold are covered by unit tests.
 - Everything works offline after the first load (see section 7).
 
-## 5. Module B: telc Deutsch B1
+## 5. Module B: Deutsch B1
 
 ### 5.1 Vocabulary flashcards
 
@@ -198,7 +198,7 @@ order: 1
 - Adding a new `.md` file in `/content/b1/tips` makes it appear in the list without code changes.
 - Tips render correctly on mobile.
 
-Note: Verify the current telc B1 exam format and timings from the official telc website before writing exam-structure content.
+Note: Tips are for the B1 exam in general. Exam formats and timings differ between providers. If a tip depends on them, verify them on the official website of the provider and say which exam the tip is about.
 
 ## 6. UX and design requirements
 
@@ -232,7 +232,7 @@ Note: Verify the current telc B1 exam format and timings from the official telc 
 - Optional accounts and cloud sync of progress
 - Audio pronunciation for cards (TTS or recorded)
 - B1 mock exams written by the owner (reading, writing prompts, speaking scenarios)
-- AI feedback on writing tasks (for example, emails scored against telc criteria) using the Claude API
+- AI feedback on writing tasks (for example, emails scored against B1 criteria) using the Claude API
 - More languages for UI and translations (Arabic, Ukrainian, Russian, Persian)
 - Other exams and levels (A2, B2, DTZ, Leben in Deutschland test)
 - Community or sharing features, email reminders

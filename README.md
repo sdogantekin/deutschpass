@@ -1,8 +1,8 @@
 # Deutschpass
 
-A free web app for German citizenship prep: the Einbürgerungstest and telc Deutsch B1. It is a static site with no backend.
+A free web app for German citizenship prep: the Einbürgerungstest and the German B1 exam. It is a static site with no backend.
 
-Deutschpass is independent and not affiliated with BAMF, telc, or any government body.
+Deutschpass is independent and not affiliated with BAMF, any exam provider, or any government body.
 
 ## Setup
 

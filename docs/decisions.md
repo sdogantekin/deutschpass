@@ -429,3 +429,10 @@ Format for each entry: Context, Decision, Consequences, Date.
   - The review page starts a session by setting this store and navigating to `/test/practice`.
 - Consequences: No new dependency in M1. D12 left Zustand open for M1; this closes it. Never read the clock or a random number while rendering, and read storage only through `useProgress`.
 - Date: 2026-12-22 (architect)
+
+## D25: The B1 module is not tied to telc
+
+- Context: The app and the project files named the module "telc Deutsch B1". The cards and tips are meant to help with any German B1 exam.
+- Decision: The module is called "Deutsch B1". User-facing text does not present it as telc preparation. The independence disclaimer says "any exam provider" instead of telc.
+- Consequences: Tips (M3) are general. Where formats differ between providers, a tip names the exam it is about. The rule against copying telc or Goethe material stays.
+- Date: 2026-12-22 (decided by the human)

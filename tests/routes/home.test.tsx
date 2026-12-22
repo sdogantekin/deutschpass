@@ -13,9 +13,9 @@ beforeEach(() => {
 
 test.each([
   ["/tr", /^Vatandaşlık testi/, "/tr/test", "citizenship_test"],
-  ["/tr", /^telc Deutsch B1/, "/tr/b1", "b1"],
+  ["/tr", /^Deutsch B1/, "/tr/b1", "b1"],
   ["/en", /^Citizenship test/, "/en/test", "citizenship_test"],
-  ["/en", /^telc Deutsch B1/, "/en/b1", "b1"],
+  ["/en", /^Deutsch B1/, "/en/b1", "b1"],
 ] as const)("on %s the card %s opens %s and tracks once", async (...args) => {
   const [home, name, target, module] = args;
   const user = userEvent.setup();

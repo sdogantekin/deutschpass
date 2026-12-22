@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { MarkGerman } from "../../src/components/mark-german";
 
 test("marks German words, but not the brand name, and keeps the text", () => {
-  const text = "Deutschpass: telc Deutsch B1 (Einbürgerungstest)";
+  const text = "Deutschpass: Deutsch B1 (Einbürgerungstest)";
   const { container } = render(<MarkGerman>{text}</MarkGerman>);
 
   const marked = [...container.querySelectorAll('[lang="de"]')];
