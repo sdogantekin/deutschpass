@@ -57,3 +57,105 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: Move the guide to `docs/factory-guide.md`.
 - Consequences: `README.md` becomes the developer README in M0-02.
 - Date: 2026-12-22 (decided by the human)
+
+## D9: Folder structure
+
+- Context: Content must be editable without touching code. React Router framework mode expects an app folder (default `app/`).
+- Decision: Set `appDirectory: "src"`. Create folders only when their first file exists.
+
+  ```
+  content/                  data only, no code (from M1): citizenship/, b1/decks/, b1/tips/
+  public/                   favicon, later images/questions/
+  scripts/                  content parsing and validation (from M1)
+  src/
+    root.tsx                html document, app shell (header, main, footer)
+    routes.ts               route config
+    app.css                 Tailwind entry and theme colors
+    routes/                 one file per page: language-redirect, home, test, b1, about,
+                            impressum, datenschutz, not-found
+    components/             shared UI: header, footer, language-switcher, ...
+    i18n/                   see D11
+    lib/                    small shared helpers, for example page-meta.ts
+    analytics/              see D14
+  tests/                    all tests, mirroring src/ (tests/i18n/language.test.ts)
+  react-router.config.ts  vite.config.ts  vitest.config.ts  eslint.config.js
+  tsconfig.json  vercel.json  .nvmrc  .env.example
+  ```
+
+- Consequences: `qa-tester` owns `tests/`, apart from tests a developer adds with a feature. Feature logic (exam engine, SRS) gets its own folder under `src/` in its milestone. UI strings are code and live in `src/i18n`, not in `content/`. Imports are relative, with no path aliases. Add `.react-router/` (generated types) to `.gitignore` and to the ESLint ignores.
+- Date: 2026-12-22 (architect)
+
+## D10: Routing, prerendering, and not-found
+
+- Context: Implements D1 to D3 with static files only.
+- Decision:
+  - **Config:** `react-router.config.ts` has `appDirectory: "src"`, `ssr: false`, `prerender: true` (all static routes). Output is `build/client`.
+  - **Routes:** `routes.ts` has an index route (`language-redirect`), then the same page list for each language with `prefix("tr", ...)` and `prefix("en", ...)`, then a top-level `*`. Each language list also ends with `*`. Both `*` routes use `not-found.tsx`. Use fixed prefixes, not a `:lang` parameter, so `/foo` can never match as a language. Route files used twice need unique ids, for example `{ id: "tr-about" }`.
+  - **Prerendered in M0 (13):** `/`, and under both `/tr` and `/en`: the home page, `/test`, `/b1`, `/about`, `/impressum`, `/datenschutz`.
+  - **Shell:** Header, main, and footer live in the default component of `root.tsx`, not in a language layout route. The header then stays mounted when the language changes, and the switcher keeps keyboard focus. If the URL has no language, `root.tsx` renders only the page, without the shell.
+  - **`/`:** A small bilingual page with links to `/tr` and `/en`, which also works without JavaScript. After hydration, an effect calls `navigate("/<lang>", { replace: true })`. The language is the saved choice, else `tr` if `navigator.language` starts with `tr`, else `en`. In-app links to home use `/tr` or `/en`, never `/`.
+  - **Unprefixed paths** such as `/about` are not found. There are no redirects, because no such URL was ever published.
+  - **Not found:** With `/` prerendered, the build also writes `__spa-fallback.html`, a shell that can hydrate on any URL. The build script copies it to `build/client/404.html`, which Vercel serves with status 404. `HydrateFallback` in `root.tsx` shows a bilingual not-found message with links to `/tr` and `/en`. After hydration, `not-found.tsx` shows the URL's language inside the shell, or the bilingual message if the URL has none. Never copy another prerendered page to `404.html`: it would not match the URL when it hydrates.
+  - **Vercel:** `vercel.json` sets `framework: null`, `buildCommand: "npm run build"`, `outputDirectory: "build/client"`, and `trailingSlash: false`. Do not add a catch-all rewrite, because it would turn 404s into 200s.
+  - **`<html lang>`:** The root `Layout` sets it from the URL path, with `en` when there is none. Because `404.html` is built once for all URLs, `<html>` also has `suppressHydrationWarning`, and an effect sets `document.documentElement.lang`.
+  - **Title and description:** Every page exports `meta` and calls one helper, `pageMeta(location.pathname, page)`, which reads both texts from the locale files. The root `meta` is only the app name, used by the fallback. Canonical, hreflang, sitemap, and Open Graph tags wait for M4, because they need the final domain.
+- Consequences: Pages must render without browser APIs; use those only in effects and event handlers. Route `loader`s run at build time and are allowed only on prerendered routes. A route that later uses a hydrating `clientLoader` needs its own `HydrateFallback`, or the not-found message would flash. `/b1/tips/:slug` (M3) needs `prerender` to become a function that adds the slugs.
+- Date: 2026-12-22 (architect)
+
+## D11: i18n
+
+- Context: The URL decides the language. A global "current language" can leak between pages during prerendering and cause hydration mismatches.
+- Decision: Use `i18next` alone, without `react-i18next` or a language detector.
+  - `src/i18n/locales/tr.json` and `en.json`: one namespace, nested keys grouped by page or component.
+  - `src/i18n/language.ts`: `type Language = "tr" | "en"`, `languageFromPath(pathname): Language | undefined`, `switchLanguagePath(pathname, to)`, `detectLanguage(saved, browserLanguage)`, and reading and saving the choice. All but the last are pure functions.
+  - `src/i18n/index.ts`: one i18next instance with both files imported directly. `getT(lang)` returns `i18n.getFixedT(lang)`. The hook `useT()` calls it with the language from `useLocation()`, with `en` as the fallback. Never call `changeLanguage`. Keys are typed from `en.json`.
+  - **URL and saved choice:** The URL alone decides the language of the page shown. The saved choice is read only on `/`, and written only when the user uses the switcher. Opening an `/en` link does not change it.
+  - **Storage:** `localStorage` key `deutschpass.uiLanguage`, value `tr` or `en`. Any other value counts as no choice. Reads and writes are wrapped in try/catch.
+  - **Switcher:** Two links to the same page in each language, with `lang`, `hreflang`, and `aria-current` on the active one. A click on the other language saves the choice and calls `track()`.
+- Consequences: The first browser render always equals the prerendered HTML, because both depend only on the URL. The fallback shell behind `404.html` is the one exception (D10). Both languages ship in the bundle, which is fine for UI strings. There is no `<Trans>` component; add `react-i18next` only if texts with inline markup need it. The M1 storage layer can leave this key as it is.
+- Date: 2026-12-22 (architect)
+
+## D12: Packages
+
+- Context: Keep the list minimal. Local Node is 22.14.0. The architect had no web access, so **every major version below is unverified**.
+- Decision: `frontend-dev` checks each version at install time. Use the current stable major that supports Node 22.14.0 and fits the peer ranges of `@react-router/dev`. If it differs from the table, note it in the M0-02 report. Do not use `--force` or `--legacy-peer-deps`. If React Router is newer than 7, re-check the config and API names in D10. If nothing fits Node 22.14.0, stop and ask.
+
+  | Package | Expected major | Reason |
+  |---------|----------------|--------|
+  | `react`, `react-dom` | 19 | UI |
+  | `react-router` | 7 | Routing |
+  | `@react-router/node` | same as `react-router` | Needed by the default build-time renderer |
+  | `isbot` | 5 | Needed by the same default renderer |
+  | `i18next` | 25 | UI strings (D11) |
+  | `@react-router/dev` (dev) | same as `react-router` | Vite plugin, build, prerendering, route types |
+  | `vite` (dev) | 7 or 8 | Build tool |
+  | `tailwindcss`, `@tailwindcss/vite` (dev) | 4 | Styling; follows the system dark mode by default |
+  | `typescript` (dev) | 5 or 6 | Strict type checking |
+  | `@types/react`, `@types/react-dom`, `@types/node` (dev) | 19, 19, 22 | Types |
+  | `eslint`, `@eslint/js`, `typescript-eslint` (dev) | 9 or 10, same, 8 | Linting |
+  | `eslint-plugin-react-hooks` (dev) | 7 | Catches hook mistakes |
+  | `vitest`, `jsdom` (dev) | 4, 27 | Test runner and browser environment |
+  | `@testing-library/react`, `@testing-library/dom`, `@testing-library/user-event` (dev) | 16, 10, 14 | Component and keyboard tests |
+
+  Scripts: `dev` = `react-router dev`; `typecheck` = `react-router typegen && tsc --noEmit`; `lint` = `eslint .`; `test` = `vitest run`; `build` = `npm run typecheck && react-router build && cp build/client/__spa-fallback.html build/client/404.html`.
+
+- Consequences: No major dependency beyond `requirements.md` section 2 and D1. `build` fails on type errors, including in `tests/`. `vitest.config.ts` is separate and does not load the React Router Vite plugin, which is not made for unit tests. `.nvmrc` holds `22.14.0` and CI reads it; `engines.node` is `22.x` for Vercel. Not installed: a Node server package, Zustand (M1 at the earliest), a component library, PostHog, a formatter.
+- Date: 2026-12-22 (architect)
+
+## D13: Direction for loading content
+
+- Context: Question and deck data must load lazily and later work offline. Nothing is built in M0.
+- Decision: From M1, a small module in `src/` is the only code that imports from `/content`. It uses Vite dynamic imports: `import()` for `questions.json`, and `import.meta.glob` for decks, so that new files need no code change. Tips are read and rendered at build time during prerendering (M3).
+- Consequences: Content becomes separate hashed files, which the M4 service worker can cache. No content API and no runtime fetch URLs. Details are decided in each milestone.
+- Date: 2026-12-22 (architect)
+
+## D14: `track()` wrapper
+
+- Context: Implements `requirements.md` section 14.2 and D4.
+- Decision:
+  - `src/analytics/events.ts`: `type AnalyticsEvents`, which maps each event name to its properties type. It is written by hand from `docs/tracking-plan.md` and holds only events that are in use. In M0 these are `module_selected` and `ui_language_changed`, with the properties the plan gives after M0-04.
+  - `src/analytics/send.ts`: `send(event, properties)`, the only place that will know PostHog. In M0 it calls `console.debug`.
+  - `src/analytics/index.ts`: `track<E extends keyof AnalyticsEvents>(event: E, properties: AnalyticsEvents[E]): void`. It returns at once unless `import.meta.env.VITE_ANALYTICS_ENABLED === "true"`, read inside the function so tests can change it. The call to `send` is in try/catch.
+  - Call `track()` only in event handlers and effects, never while rendering.
+- Consequences: Unplanned events and properties fail `npm run build`. Tests mock `send.ts` to cover on, off, and throwing. M4 replaces the body of `send.ts`. `VITE_` variables are visible in the browser, so they must never hold secrets. The flag stays unset on Vercel until M4.
+- Date: 2026-12-22 (architect)
