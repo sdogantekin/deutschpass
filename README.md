@@ -35,6 +35,7 @@ Always run `compare-ordinance.ts` after the parser. The parser checks the struct
 | `node scripts/compare-ordinance.ts` | Compares them with the ordinance and fails on any unexplained difference. Takes another questions file as an argument. `--list` prints the explained differences |
 | `node scripts/fetch-test-centre.ts` | Saves the 460 pages of the BAMF online test centre to `.sources/`, slowly (about 40 minutes). Continues where it stopped |
 | `node scripts/merge-answers.ts` | Adds the correct answers to the parsed questions and writes `content/citizenship/questions.json`. Stops if the file already has images or translations |
+| `node scripts/extract-images.ts` | Cuts the pictures of the 43 image questions out of the PDF, writes them to `public/images/questions/`, and sets `image` in `questions.json`. Keeps translations. Also needs `cwebp` (`brew install webp`) |
 
 ## Environment variables
 

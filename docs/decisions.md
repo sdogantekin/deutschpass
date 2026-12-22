@@ -264,7 +264,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Context: Some questions include an image. The model in requirements 4.2 has no field for alt text, but M1-06 asks for it.
 - Decision:
   - Image questions are ordinary questions in study, practice, and exams.
-  - `image` holds the file name only, for example `gen-001.png`. The file is in `public/images/questions/`, and the app adds `/images/questions/`. `validate:content` fails if the file is missing.
+  - `image` holds the file name only, for example `gen-021.webp`. The file is in `public/images/questions/`, and the app adds `/images/questions/`. `validate:content` fails if the file is missing.
   - **Approved by the human on 2026-12-22:** add `imageAlt?: { tr: string; en: string }` to `Question`, required when `image` is set, covered by `translationStatus`, and shown in the UI language. While the status is `none`, the app uses a general UI string such as "Image for question 21".
 - Consequences: Screen reader users can answer questions that depend on the image. The PDF underlines some words for emphasis; this is not kept, so the model needs no field for it (decided by the human on 2026-12-22).
 - Date: 2026-12-22 (architect)

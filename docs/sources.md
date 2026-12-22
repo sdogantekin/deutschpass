@@ -57,7 +57,7 @@ How the answers are matched (`scripts/merge-answers.ts`):
 - **Count:** both have 300 general questions and 10 for each of the 16 states, 460 in total, with 4 answers each.
 - **Correct answers:** not marked in either source. They come from the BAMF online test centre (see above).
 - **Topics:** no topic per question. The PDF only has the headings for general and state questions. The ordinance names three subject areas for the general questions, but does not say which question belongs to which.
-- **Image descriptions:** the PDF has a German text description for each of its 100 question images.
+- **Image descriptions:** the PDF has a German text description for each of its 100 question images. They can help with `imageAlt`, but some may give away the answer. `pdfinfo -struct-text` prints them.
 
 ### Points for the parser
 
@@ -106,6 +106,8 @@ gen-072 and gen-073 depend on current politics, so the correct answer may differ
 ## Questions with images
 
 43 questions have images: 11 general and 32 state questions. The same 43 have images in the ordinance, but in black and white or grey, and some show a different picture (for example gen-181 and image 3 of mv-001). Use the PDF images.
+
+`scripts/extract-images.ts` cuts them out of the rendered PDF pages. Four pictures become one image, two by two, each with its own label copied from the page. Question text, captions, and the logo are left out. All 43 results were compared by eye with their page.
 
 | ID | PDF page | Kind |
 |---|---|---|
