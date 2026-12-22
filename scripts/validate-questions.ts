@@ -218,6 +218,14 @@ function translationProblems(question: Fields, answers: Fields[]): string[] {
         }
       }
     }
+    for (const language of ["tr", "en"]) {
+      const texts = answers.map((answer) => answer[language]);
+      texts.forEach((text, index) => {
+        if (isText(text) && texts.indexOf(text) < index) {
+          problems.push(`answer ${index + 1} (${language}) repeats an earlier answer`);
+        }
+      });
+    }
   } else {
     problems.push('translationStatus must be "none", "draft", or "reviewed"');
   }

@@ -4,24 +4,38 @@
     "scope": "general",
     "number": 1,
     "text": {
-      "de": "In Deutschland dürfen Menschen offen etwas gegen die Regierung sagen, weil …"
+      "de": "In Deutschland dürfen Menschen offen etwas gegen die Regierung sagen, weil …",
+      "tr": "Almanya'da insanlar hükümete karşı açıkça konuşabilir, çünkü …",
+      "en": "In Germany, people are allowed to openly say something against the government because …"
     },
     "answers": [
       {
-        "de": "hier Religionsfreiheit gilt."
+        "de": "hier Religionsfreiheit gilt.",
+        "tr": "burada din özgürlüğü vardır.",
+        "en": "there is freedom of religion here."
       },
       {
-        "de": "die Menschen Steuern zahlen."
+        "de": "die Menschen Steuern zahlen.",
+        "tr": "insanlar vergi öder.",
+        "en": "people pay taxes."
       },
       {
-        "de": "die Menschen das Wahlrecht haben."
+        "de": "die Menschen das Wahlrecht haben.",
+        "tr": "insanların seçme hakkı vardır.",
+        "en": "people have the right to vote."
       },
       {
-        "de": "hier Meinungsfreiheit gilt."
+        "de": "hier Meinungsfreiheit gilt.",
+        "tr": "burada ifade özgürlüğü vardır.",
+        "en": "there is freedom of expression here."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İfade özgürlüğü (Meinungsfreiheit) Anayasa'nın 5. maddesinde yer alan bir temel haktır. Hükümeti eleştirmek de bu hakka girer. Aklında kalsın: Meinung \"görüş\", Freiheit \"özgürlük\" demektir.",
+      "en": "Freedom of expression (Meinungsfreiheit) is a basic right in Article 5 of the constitution. It includes criticism of the government. To remember it: Meinung means \"opinion\" and Freiheit means \"freedom\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-002",
@@ -100,24 +114,38 @@
     "scope": "general",
     "number": 5,
     "text": {
-      "de": "Wahlen in Deutschland sind frei. Was bedeutet das?"
+      "de": "Wahlen in Deutschland sind frei. Was bedeutet das?",
+      "tr": "Almanya'da seçimler serbesttir. Bu ne demektir?",
+      "en": "Elections in Germany are free. What does that mean?"
     },
     "answers": [
       {
-        "de": "Man darf Geld annehmen, wenn man dafür eine bestimmte Kandidatin/einen bestimmten Kandidaten wählt."
+        "de": "Man darf Geld annehmen, wenn man dafür eine bestimmte Kandidatin/einen bestimmten Kandidaten wählt.",
+        "tr": "Belirli bir adaya oy vermek karşılığında para kabul edilebilir.",
+        "en": "You may accept money in return for voting for a particular candidate."
       },
       {
-        "de": "Nur Personen, die noch nie im Gefängnis waren, dürfen wählen."
+        "de": "Nur Personen, die noch nie im Gefängnis waren, dürfen wählen.",
+        "tr": "Yalnızca daha önce hiç hapse girmemiş kişiler oy kullanabilir.",
+        "en": "Only people who have never been in prison may vote."
       },
       {
-        "de": "Die Wählerin/der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben."
+        "de": "Die Wählerin/der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben.",
+        "tr": "Seçmen oy verirken etki altında bırakılamaz, belirli bir şekilde oy vermeye zorlanamaz ve seçim yüzünden dezavantajlı duruma düşürülemez.",
+        "en": "Voters must not be influenced or forced to vote in a particular way, and they must not suffer any disadvantage because of the election."
       },
       {
-        "de": "Alle wahlberechtigten Personen müssen wählen."
+        "de": "Alle wahlberechtigten Personen müssen wählen.",
+        "tr": "Oy kullanma hakkı olan herkes oy kullanmak zorundadır.",
+        "en": "Everyone who is entitled to vote must vote."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Serbest seçimde kimse seçmenlere baskı yapamaz. Kime oy vereceklerine de sandığa gidip gitmeyeceklerine de kendileri karar verir. Almanya'da oy kullanmak bir zorunluluk değil, bir haktır.",
+      "en": "In a free election, nobody may put pressure on voters. They decide for themselves who to vote for, and also whether to vote at all. In Germany, voting is a right, not a duty."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-006",
@@ -172,24 +200,38 @@
     "scope": "general",
     "number": 8,
     "text": {
-      "de": "Was steht nicht im Grundgesetz von Deutschland?"
+      "de": "Was steht nicht im Grundgesetz von Deutschland?",
+      "tr": "Almanya Anayasası'nda (Grundgesetz) aşağıdakilerden hangisi yer almaz?",
+      "en": "What is not in Germany's constitution (Grundgesetz)?"
     },
     "answers": [
       {
-        "de": "Die Würde des Menschen ist unantastbar."
+        "de": "Die Würde des Menschen ist unantastbar.",
+        "tr": "İnsan onuru dokunulmazdır.",
+        "en": "Human dignity is inviolable."
       },
       {
-        "de": "Alle sollen gleich viel Geld haben."
+        "de": "Alle sollen gleich viel Geld haben.",
+        "tr": "Herkes eşit miktarda paraya sahip olmalıdır.",
+        "en": "Everyone should have the same amount of money."
       },
       {
-        "de": "Jeder Mensch darf seine Meinung sagen."
+        "de": "Jeder Mensch darf seine Meinung sagen.",
+        "tr": "Her insan görüşünü söyleyebilir.",
+        "en": "Every person may express their opinion."
       },
       {
-        "de": "Alle sind vor dem Gesetz gleich."
+        "de": "Alle sind vor dem Gesetz gleich.",
+        "tr": "Herkes kanun önünde eşittir.",
+        "en": "All people are equal before the law."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa herkese eşit haklar tanır, ama eşit miktarda para vadetmez. Diğer üç cümle temel haklardandır: insan onuru 1. maddede, eşitlik 3. maddede, ifade özgürlüğü 5. maddede yer alır. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "The constitution gives everyone equal rights, but it does not promise everyone the same amount of money. The other three sentences are basic rights: human dignity is in Article 1, equality in Article 3, and freedom of expression in Article 5. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-009",
@@ -292,24 +334,38 @@
     "scope": "general",
     "number": 13,
     "text": {
-      "de": "Im Parlament steht der Begriff \"Opposition\" für …"
+      "de": "Im Parlament steht der Begriff \"Opposition\" für …",
+      "tr": "Parlamentoda \"muhalefet\" (Opposition) terimi şunu ifade eder: …",
+      "en": "In parliament, the term \"opposition\" stands for …"
     },
     "answers": [
       {
-        "de": "die regierenden Parteien."
+        "de": "die regierenden Parteien.",
+        "tr": "iktidardaki partileri.",
+        "en": "the governing parties."
       },
       {
-        "de": "die Fraktion mit den meisten Abgeordneten."
+        "de": "die Fraktion mit den meisten Abgeordneten.",
+        "tr": "en çok milletvekiline sahip meclis grubunu.",
+        "en": "the parliamentary group with the most members."
       },
       {
-        "de": "alle Parteien, die bei der letzten Wahl die 5%-Hürde erreichen konnten."
+        "de": "alle Parteien, die bei der letzten Wahl die 5%-Hürde erreichen konnten.",
+        "tr": "son seçimde yüzde 5 barajına ulaşabilen bütün partileri.",
+        "en": "all parties that were able to reach the 5% threshold in the last election."
       },
       {
-        "de": "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören."
+        "de": "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören.",
+        "tr": "iktidar partisine veya partilerine ait olmayan bütün milletvekillerini.",
+        "en": "all members of parliament who do not belong to the governing party or parties."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hükümeti kuran partilerin dışında kalan milletvekilleri muhalefeti oluşturur. Muhalefetin önemli bir görevi hükümeti denetlemek ve eleştirmektir.",
+      "en": "The members of parliament outside the governing parties form the opposition. One of its important tasks is to monitor and criticise the government."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-014",
@@ -484,25 +540,43 @@
     "scope": "general",
     "number": 21,
     "text": {
-      "de": "Welches ist das Wappen der Bundesrepublik Deutschland?"
+      "de": "Welches ist das Wappen der Bundesrepublik Deutschland?",
+      "tr": "Almanya Federal Cumhuriyeti'nin arması hangisidir?",
+      "en": "Which is the coat of arms of the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Almanya'nın arma hayvanı kartaldır: altın sarısı zemin üzerinde siyah bir kartal. Çekiçli ve pergelli arma ise eski Doğu Almanya'nın (DDR) armasıydı.",
+      "en": "Germany's heraldic animal is the eagle: a black eagle on a golden background. The coat of arms with the hammer and the drawing compass belonged to the former GDR (DDR)."
+    },
     "image": "gen-021.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört resim. Bild 1: sarı bir kalkan üzerinde kırmızı gagalı ve kırmızı ayaklı siyah bir kartal. Bild 2: P harfi ile çapraz iki çizgiden oluşan siyah bir işaret. Bild 3: mavi zemin üzerinde beyaz kenarlı gri bir haç. Bild 4: kırmızı zemin üzerinde çekiç ve pergel, çevresinde siyah, kırmızı ve altın sarısı şeritli başaklar.",
+      "en": "Four pictures. Bild 1: a black eagle with a red beak and red feet on a yellow shield. Bild 2: a black sign made of the letter P and two crossed lines. Bild 3: a grey cross with a white border on a blue background. Bild 4: a hammer and a drawing compass on a red background, surrounded by ears of grain with a black, red, and gold ribbon."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-022",
@@ -1229,24 +1303,38 @@
     "scope": "general",
     "number": 52,
     "text": {
-      "de": "Was bedeutet \"Volkssouveränität\"? Alle Staatsgewalt geht vom ..."
+      "de": "Was bedeutet \"Volkssouveränität\"? Alle Staatsgewalt geht vom ...",
+      "tr": "\"Halk egemenliği\" (Volkssouveränität) ne demektir? Bütün devlet gücünün kaynağı …",
+      "en": "What does \"popular sovereignty\" (Volkssouveränität) mean? All state authority comes from …"
     },
     "answers": [
       {
-        "de": "Volke aus."
+        "de": "Volke aus.",
+        "tr": "halktır.",
+        "en": "the people."
       },
       {
-        "de": "Bundestag aus."
+        "de": "Bundestag aus.",
+        "tr": "Federal Meclistir.",
+        "en": "the Bundestag."
       },
       {
-        "de": "preußischen König aus."
+        "de": "preußischen König aus.",
+        "tr": "Prusya kralıdır.",
+        "en": "the Prussian king."
       },
       {
-        "de": "Bundesverfassungsgericht aus."
+        "de": "Bundesverfassungsgericht aus.",
+        "tr": "Federal Anayasa Mahkemesidir.",
+        "en": "the Federal Constitutional Court."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu ilke Anayasa'nın 20. maddesinde yer alır. Halk bu gücü özellikle seçimlerle kullanır. Kelimeyi ikiye böl: Volk \"halk\", Souveränität \"egemenlik\" demektir.",
+      "en": "This principle is in Article 20 of the constitution. The people use this power above all in elections. Split the word in two: Volk means \"people\" and Souveränität means \"sovereignty\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-053",
@@ -1542,24 +1630,38 @@
     "scope": "general",
     "number": 65,
     "text": {
-      "de": "Es gehört nicht zu den Aufgaben des Deutschen Bundestages, …"
+      "de": "Es gehört nicht zu den Aufgaben des Deutschen Bundestages, …",
+      "tr": "Aşağıdakilerden hangisi Federal Meclisin (Bundestag) görevlerinden biri değildir?",
+      "en": "It is not one of the tasks of the German Bundestag to …"
     },
     "answers": [
       {
-        "de": "Gesetze zu entwerfen."
+        "de": "Gesetze zu entwerfen.",
+        "tr": "kanun taslağı hazırlamak",
+        "en": "draft laws."
       },
       {
-        "de": "die Bundesregierung zu kontrollieren."
+        "de": "die Bundesregierung zu kontrollieren.",
+        "tr": "Federal Hükümeti denetlemek",
+        "en": "scrutinise the Federal Government."
       },
       {
-        "de": "die Bundeskanzlerin/den Bundeskanzler zu wählen."
+        "de": "die Bundeskanzlerin/den Bundeskanzler zu wählen.",
+        "tr": "federal şansölyeyi seçmek",
+        "en": "elect the Federal Chancellor."
       },
       {
-        "de": "das Bundeskabinett zu bilden."
+        "de": "das Bundeskabinett zu bilden.",
+        "tr": "Federal Kabineyi kurmak",
+        "en": "form the Federal Cabinet."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclis şansölyeyi seçer, ama bakanları seçmez. Bakanları federal şansölye önerir, federal cumhurbaşkanı atar. Şansölye ve bakanlar birlikte Federal Kabineyi (Bundeskabinett) oluşturur.",
+      "en": "The Bundestag elects the Chancellor, but not the ministers. The Federal Chancellor proposes the ministers, and the Federal President appoints them. Together, the Chancellor and the ministers are the Federal Cabinet (Bundeskabinett)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-066",
@@ -1735,24 +1837,38 @@
     "scope": "general",
     "number": 73,
     "text": {
-      "de": "Die beiden größten Fraktionen im Deutschen Bundestag heißen zurzeit …"
+      "de": "Die beiden größten Fraktionen im Deutschen Bundestag heißen zurzeit …",
+      "tr": "Federal Meclisteki (Bundestag) en büyük iki meclis grubu (Fraktion) şu anda şunlardır: …",
+      "en": "The two largest parliamentary groups (Fraktionen) in the German Bundestag are currently …"
     },
     "answers": [
       {
-        "de": "CDU/CSU und AfD."
+        "de": "CDU/CSU und AfD.",
+        "tr": "CDU/CSU ve AfD.",
+        "en": "the CDU/CSU and the AfD."
       },
       {
-        "de": "Die Linke und Bündnis 90/Die Grünen."
+        "de": "Die Linke und Bündnis 90/Die Grünen.",
+        "tr": "Die Linke ve Bündnis 90/Die Grünen.",
+        "en": "Die Linke and Bündnis 90/Die Grünen."
       },
       {
-        "de": "Bündnis 90/Die Grünen und SPD."
+        "de": "Bündnis 90/Die Grünen und SPD.",
+        "tr": "Bündnis 90/Die Grünen ve SPD.",
+        "en": "Bündnis 90/Die Grünen and the SPD."
       },
       {
-        "de": "Die Linke und CDU/CSU."
+        "de": "Die Linke und CDU/CSU.",
+        "tr": "Die Linke ve CDU/CSU.",
+        "en": "Die Linke and the CDU/CSU."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "2025'teki Federal Meclis seçiminden en büyük iki grup olarak CDU/CSU ve AfD çıktı. Bu cevap güncel siyasete bağlıdır ve değişebilir. Sınavdan önce güncel durumu kontrol et.",
+      "en": "The CDU/CSU and the AfD became the two largest groups in the 2025 Bundestag election. This answer depends on current politics and can change. Check the current situation before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-074",
@@ -1783,24 +1899,38 @@
     "scope": "general",
     "number": 75,
     "text": {
-      "de": "Wie heißt Deutschlands heutiges Staatsoberhaupt?"
+      "de": "Wie heißt Deutschlands heutiges Staatsoberhaupt?",
+      "tr": "Almanya'nın bugünkü devlet başkanının adı nedir?",
+      "en": "What is the name of Germany's current head of state?"
     },
     "answers": [
       {
-        "de": "Frank-Walter Steinmeier"
+        "de": "Frank-Walter Steinmeier",
+        "tr": "Frank-Walter Steinmeier",
+        "en": "Frank-Walter Steinmeier"
       },
       {
-        "de": "Bärbel Bas"
+        "de": "Bärbel Bas",
+        "tr": "Bärbel Bas",
+        "en": "Bärbel Bas"
       },
       {
-        "de": "Bodo Ramelow"
+        "de": "Bodo Ramelow",
+        "tr": "Bodo Ramelow",
+        "en": "Bodo Ramelow"
       },
       {
-        "de": "Joachim Gauck"
+        "de": "Joachim Gauck",
+        "tr": "Joachim Gauck",
+        "en": "Joachim Gauck"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da devlet başkanı (Staatsoberhaupt) federal şansölye değil, federal cumhurbaşkanıdır (Bundespräsident). Bu cevap değişebilir: Frank-Walter Steinmeier'in görev süresi Mart 2027'de doluyor. Sınavdan önce güncel ismi kontrol et.",
+      "en": "In Germany, the head of state (Staatsoberhaupt) is the Federal President (Bundespräsident), not the Federal Chancellor. This answer can change: Frank-Walter Steinmeier's term of office ends in March 2027. Check the current name before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-076",
@@ -2047,24 +2177,38 @@
     "scope": "general",
     "number": 86,
     "text": {
-      "de": "Wer wählt in Deutschland die Bundespräsidentin/den Bundespräsidenten?"
+      "de": "Wer wählt in Deutschland die Bundespräsidentin/den Bundespräsidenten?",
+      "tr": "Almanya'da federal cumhurbaşkanını (Bundespräsident) kim seçer?",
+      "en": "Who elects the Federal President (Bundespräsident) in Germany?"
     },
     "answers": [
       {
-        "de": "die Bundesversammlung"
+        "de": "die Bundesversammlung",
+        "tr": "Federal Kurul (Bundesversammlung)",
+        "en": "the Federal Convention (Bundesversammlung)"
       },
       {
-        "de": "der Bundesrat"
+        "de": "der Bundesrat",
+        "tr": "Federal Konsey (Bundesrat)",
+        "en": "the Federal Council (Bundesrat)"
       },
       {
-        "de": "das Bundesparlament"
+        "de": "das Bundesparlament",
+        "tr": "Federal Parlamento (Bundesparlament)",
+        "en": "the Federal Parliament (Bundesparlament)"
       },
       {
-        "de": "das Bundesverfassungsgericht"
+        "de": "das Bundesverfassungsgericht",
+        "tr": "Federal Anayasa Mahkemesi (Bundesverfassungsgericht)",
+        "en": "the Federal Constitutional Court (Bundesverfassungsgericht)"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bundesversammlung yalnızca federal cumhurbaşkanını seçmek için toplanır. Üyelerinin yarısı Federal Meclisin milletvekilleridir, diğer yarısını eyalet parlamentoları seçer. Halk, cumhurbaşkanını doğrudan seçmez.",
+      "en": "The Bundesversammlung meets only to elect the Federal President. Half of its members are the members of the Bundestag, and the state parliaments elect the other half. The people do not elect the President directly."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-087",
@@ -2215,24 +2359,38 @@
     "scope": "general",
     "number": 93,
     "text": {
-      "de": "Je mehr \"Zweitstimmen\" eine Partei bei einer Bundestagswahl bekommt, desto …"
+      "de": "Je mehr \"Zweitstimmen\" eine Partei bei einer Bundestagswahl bekommt, desto …",
+      "tr": "Bir parti Federal Meclis seçiminde (Bundestagswahl) ne kadar çok \"ikinci oy\" (Zweitstimme) alırsa …",
+      "en": "The more \"second votes\" (Zweitstimmen) a party gets in a Bundestag election, the …"
     },
     "answers": [
       {
-        "de": "weniger Erststimmen kann sie haben."
+        "de": "weniger Erststimmen kann sie haben.",
+        "tr": "o kadar az birinci oy alabilir.",
+        "en": "fewer first votes it can have."
       },
       {
-        "de": "mehr Direktkandidaten der Partei ziehen ins Parlament ein."
+        "de": "mehr Direktkandidaten der Partei ziehen ins Parlament ein.",
+        "tr": "partinin o kadar çok doğrudan adayı parlamentoya girer.",
+        "en": "more of the party's direct candidates enter parliament."
       },
       {
-        "de": "größer ist das Risiko, eine Koalition bilden zu müssen."
+        "de": "größer ist das Risiko, eine Koalition bilden zu müssen.",
+        "tr": "koalisyon kurmak zorunda kalma riski o kadar büyür.",
+        "en": "greater the risk of having to form a coalition."
       },
       {
-        "de": "mehr Sitze erhält die Partei im Parlament."
+        "de": "mehr Sitze erhält die Partei im Parlament.",
+        "tr": "parlamentoda o kadar çok sandalye alır.",
+        "en": "more seats the party gets in parliament."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İkinci oy bir partiye verilir ve parlamentodaki sandalye dağılımını bu oy belirler. Birinci oy (Erststimme) ise seçim bölgesindeki bir adaya verilir. Adı seni yanıltmasın: daha önemli olan ikinci oydur.",
+      "en": "The second vote goes to a party and decides how the seats in parliament are shared out. The first vote (Erststimme) goes to a candidate in the constituency. Do not let the name mislead you: the second vote is the more important one."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-094",
@@ -2335,24 +2493,38 @@
     "scope": "general",
     "number": 98,
     "text": {
-      "de": "Wenn Abgeordnete im Deutschen Bundestag ihre Fraktion wechseln, …"
+      "de": "Wenn Abgeordnete im Deutschen Bundestag ihre Fraktion wechseln, …",
+      "tr": "Federal Meclisteki (Bundestag) milletvekilleri meclis grubunu (Fraktion) değiştirirse …",
+      "en": "If members of the German Bundestag change their parliamentary group (Fraktion), …"
     },
     "answers": [
       {
-        "de": "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen."
+        "de": "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen.",
+        "tr": "artık parlamento oturumlarına katılamazlar.",
+        "en": "they may no longer take part in the sessions of parliament."
       },
       {
-        "de": "kann die Regierung ihre Mehrheit verlieren."
+        "de": "kann die Regierung ihre Mehrheit verlieren.",
+        "tr": "hükümet çoğunluğunu kaybedebilir.",
+        "en": "the government can lose its majority."
       },
       {
-        "de": "muss die Bundespräsidentin/der Bundespräsident zuvor ihr/sein Einverständnis geben."
+        "de": "muss die Bundespräsidentin/der Bundespräsident zuvor ihr/sein Einverständnis geben.",
+        "tr": "önce federal cumhurbaşkanının buna onay vermesi gerekir.",
+        "en": "the Federal President must give their consent beforehand."
       },
       {
-        "de": "dürfen die Wählerinnen/Wähler dieser Abgeordneten noch einmal wählen."
+        "de": "dürfen die Wählerinnen/Wähler dieser Abgeordneten noch einmal wählen.",
+        "tr": "bu milletvekillerinin seçmenleri bir kez daha oy kullanabilir.",
+        "en": "the voters of these members may vote once more."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hükümet normalde meclisteki çoğunluğa dayanır. İktidar partilerinin milletvekilleri başka bir gruba geçerse bu çoğunluk kaybolabilir. Milletvekilleri vicdanlarına göre karar verir. Grup değiştirmek için federal cumhurbaşkanının onayı gerekmez.",
+      "en": "The government normally relies on a majority in the Bundestag. If members of the governing parties move to another group, this majority can be lost. Members of parliament follow their conscience. They do not need the Federal President's consent to change groups."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-099",
@@ -3103,25 +3275,43 @@
     "scope": "general",
     "number": 130,
     "text": {
-      "de": "Welcher Stimmzettel wäre bei einer Bundestagswahl gültig?"
+      "de": "Welcher Stimmzettel wäre bei einer Bundestagswahl gültig?",
+      "tr": "Bir Federal Meclis seçiminde (Bundestagswahl) hangi oy pusulası (Stimmzettel) geçerli olurdu?",
+      "en": "Which ballot paper (Stimmzettel) would be valid in a Bundestag election?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Federal Meclis seçiminde her seçmenin iki oyu vardır: sol sütunda bir birinci oy, sağ sütunda bir ikinci oy. Aynı sütunda birden fazla işaret varsa o oy geçersiz olur.",
+      "en": "Each voter has two votes in a Bundestag election: one first vote in the left column and one second vote in the right column. If there is more than one cross in the same column, that vote is invalid."
+    },
     "image": "gen-130.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört örnek oy pusulası. Her birinde solda \"Erststimme\" (birinci oy), sağda \"Zweitstimme\" (ikinci oy) sütunu var. 1: solda bir, sağda bir işaret. 2: solda işaret yok, sağda iki işaret. 3: solda iki işaret, sağda işaret yok. 4: solda üç işaret, sağda işaret yok.",
+      "en": "Four sample ballot papers. Each has a left column \"Erststimme\" (first vote) and a right column \"Zweitstimme\" (second vote). 1: one cross on the left, one on the right. 2: no cross on the left, two on the right. 3: two crosses on the left, none on the right. 4: three crosses on the left, none on the right."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-131",
@@ -4257,24 +4447,38 @@
     "scope": "general",
     "number": 178,
     "text": {
-      "de": "Vom Juni 1948 bis zum Mai 1949 wurden die Bürgerinnen und Bürger von West-Berlin durch eine Luftbrücke versorgt. Welcher Umstand war dafür verantwortlich?"
+      "de": "Vom Juni 1948 bis zum Mai 1949 wurden die Bürgerinnen und Bürger von West-Berlin durch eine Luftbrücke versorgt. Welcher Umstand war dafür verantwortlich?",
+      "tr": "Haziran 1948'den Mayıs 1949'a kadar Batı Berlin halkının ihtiyaçları bir hava köprüsüyle (Luftbrücke) karşılandı. Bunun nedeni neydi?",
+      "en": "From June 1948 to May 1949, the people of West Berlin were supplied by an airlift (Luftbrücke). What was the reason for this?"
     },
     "answers": [
       {
-        "de": "Für Frankreich war eine Versorgung der West-Berliner Bevölkerung mit dem Flugzeug kostengünstiger."
+        "de": "Für Frankreich war eine Versorgung der West-Berliner Bevölkerung mit dem Flugzeug kostengünstiger.",
+        "tr": "Fransa için Batı Berlin halkının ihtiyaçlarını uçakla karşılamak daha ucuzdu.",
+        "en": "For France, it was cheaper to supply the people of West Berlin by plane."
       },
       {
-        "de": "Die amerikanischen Soldatinnen und Soldaten hatten beim Landtransport Angst vor Überfällen."
+        "de": "Die amerikanischen Soldatinnen und Soldaten hatten beim Landtransport Angst vor Überfällen.",
+        "tr": "Amerikan askerleri kara yoluyla taşıma sırasında saldırıya uğramaktan korkuyordu.",
+        "en": "The American soldiers were afraid of attacks during transport by land."
       },
       {
-        "de": "Für Großbritannien war die Versorgung über die Luftbrücke schneller."
+        "de": "Für Großbritannien war die Versorgung über die Luftbrücke schneller.",
+        "tr": "Büyük Britanya için ihtiyaçları hava köprüsüyle karşılamak daha hızlıydı.",
+        "en": "For Great Britain, it was faster to bring supplies by airlift."
       },
       {
-        "de": "Die Sowjetunion unterbrach den gesamten Verkehr auf dem Landwege."
+        "de": "Die Sowjetunion unterbrach den gesamten Verkehr auf dem Landwege.",
+        "tr": "Sovyetler Birliği kara üzerinden yapılan bütün ulaşımı kesti.",
+        "en": "The Soviet Union cut off all traffic by land."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sovyetler Birliği, Batı Berlin'e giden kara ve demir yollarını kapattı. Buna Berlin Ablukası (Berlin-Blockade) denir. Batılı müttefikler de yiyecek ve kömür gibi ihtiyaçları şehre uçakla taşıdı.",
+      "en": "The Soviet Union closed the roads and railway lines to West Berlin. This is called the Berlin Blockade (Berlin-Blockade). The Western Allies then flew supplies such as food and coal into the city."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-179",
@@ -4883,24 +5087,38 @@
     "scope": "general",
     "number": 204,
     "text": {
-      "de": "Wie wurden die Bundesrepublik Deutschland und die DDR zu einem Staat?"
+      "de": "Wie wurden die Bundesrepublik Deutschland und die DDR zu einem Staat?",
+      "tr": "Almanya Federal Cumhuriyeti ile Doğu Almanya (DDR) nasıl tek bir devlet oldu?",
+      "en": "How did the Federal Republic of Germany and the GDR (DDR) become one state?"
     },
     "answers": [
       {
-        "de": "Die Bundesrepublik hat die DDR besetzt."
+        "de": "Die Bundesrepublik hat die DDR besetzt.",
+        "tr": "Federal Cumhuriyet Doğu Almanya'yı işgal etti.",
+        "en": "The Federal Republic occupied the GDR."
       },
       {
-        "de": "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten."
+        "de": "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten.",
+        "tr": "Bugünkü beş doğu eyaleti Almanya Federal Cumhuriyeti'ne katıldı.",
+        "en": "Today's five eastern states joined the Federal Republic of Germany."
       },
       {
-        "de": "Die westlichen Bundesländer sind der DDR beigetreten."
+        "de": "Die westlichen Bundesländer sind der DDR beigetreten.",
+        "tr": "Batı eyaletleri Doğu Almanya'ya katıldı.",
+        "en": "The western states joined the GDR."
       },
       {
-        "de": "Die DDR hat die Bundesrepublik Deutschland besetzt."
+        "de": "Die DDR hat die Bundesrepublik Deutschland besetzt.",
+        "tr": "Doğu Almanya, Almanya Federal Cumhuriyeti'ni işgal etti.",
+        "en": "The GDR occupied the Federal Republic of Germany."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Doğudaki eyaletler 3 Ekim 1990'da Federal Cumhuriyet'e katıldı, işgal olmadı. Bu yüzden 3 Ekim, Alman Birliği Günü (Tag der Deutschen Einheit) olarak kutlanır. Beş eyalet şunlardır: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen.",
+      "en": "The eastern states joined the Federal Republic on 3 October 1990. There was no occupation. That is why 3 October is celebrated as the Day of German Unity (Tag der Deutschen Einheit). The five states are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-205",
@@ -5269,24 +5487,38 @@
     "scope": "general",
     "number": 220,
     "text": {
-      "de": "Der 27. Januar ist in Deutschland ein offizieller Gedenktag. Woran erinnert dieser Tag?"
+      "de": "Der 27. Januar ist in Deutschland ein offizieller Gedenktag. Woran erinnert dieser Tag?",
+      "tr": "27 Ocak, Almanya'da resmî bir anma günüdür. Bu gün neyi hatırlatır?",
+      "en": "27 January is an official day of remembrance in Germany. What does this day commemorate?"
     },
     "answers": [
       {
-        "de": "an das Ende des Zweiten Weltkrieges"
+        "de": "an das Ende des Zweiten Weltkrieges",
+        "tr": "İkinci Dünya Savaşı'nın sona ermesini",
+        "en": "the end of the Second World War"
       },
       {
-        "de": "an die Verabschiedung des Grundgesetzes"
+        "de": "an die Verabschiedung des Grundgesetzes",
+        "tr": "Anayasa'nın kabul edilmesini",
+        "en": "the adoption of the constitution"
       },
       {
-        "de": "an die Wiedervereinigung Deutschlands"
+        "de": "an die Wiedervereinigung Deutschlands",
+        "tr": "Almanya'nın yeniden birleşmesini",
+        "en": "the reunification of Germany"
       },
       {
-        "de": "an die Opfer des Nationalsozialismus (Tag der Befreiung des Vernichtungslagers Auschwitz)"
+        "de": "an die Opfer des Nationalsozialismus (Tag der Befreiung des Vernichtungslagers Auschwitz)",
+        "tr": "nasyonal sosyalizmin kurbanlarını (Auschwitz imha kampının kurtarıldığı gün)",
+        "en": "the victims of National Socialism (day of the liberation of the Auschwitz extermination camp)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sovyet askerleri 27 Ocak 1945'te Auschwitz'i kurtardı. Almanya bu günde Nazilerin zulmettiği ve öldürdüğü insanları anar.",
+      "en": "Soviet soldiers liberated Auschwitz on 27 January 1945. On this day, Germany remembers the people who were persecuted and murdered by the Nazis."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-221",
@@ -6087,24 +6319,38 @@
     "scope": "general",
     "number": 254,
     "text": {
-      "de": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das \"Trennungsjahr\" einhalten. Was bedeutet das?"
+      "de": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das \"Trennungsjahr\" einhalten. Was bedeutet das?",
+      "tr": "Almanya'da evli çiftler boşanabilir. Bunun için çoğu zaman \"ayrılık yılı\" (Trennungsjahr) şartını yerine getirmeleri gerekir. Bu ne demektir?",
+      "en": "In Germany, married couples are allowed to get divorced. In most cases, they must first complete the \"year of separation\" (Trennungsjahr). What does that mean?"
     },
     "answers": [
       {
-        "de": "Der Scheidungsprozess dauert ein Jahr."
+        "de": "Der Scheidungsprozess dauert ein Jahr.",
+        "tr": "Boşanma davası bir yıl sürer.",
+        "en": "The divorce proceedings take one year."
       },
       {
-        "de": "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich."
+        "de": "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich.",
+        "tr": "Eşler bir yıl evli kalır, ondan sonra boşanmak mümkündür.",
+        "en": "The spouses are married for one year, then divorce is possible."
       },
       {
-        "de": "Das Besuchsrecht für die Kinder gilt ein Jahr."
+        "de": "Das Besuchsrecht für die Kinder gilt ein Jahr.",
+        "tr": "Çocukları ziyaret hakkı bir yıl geçerlidir.",
+        "en": "The right to visit the children is valid for one year."
       },
       {
-        "de": "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich."
+        "de": "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich.",
+        "tr": "Eşler en az bir yıl birbirinden ayrı, kendi hayatlarını yaşar. Ondan sonra boşanmak mümkündür.",
+        "en": "The spouses live separate lives for at least one year. After that, divorce is possible."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Trennung \"ayrılık\", Jahr \"yıl\" demektir. Yani önemli olan evliliğin veya davanın süresi değil, eşlerin ayrı yaşadığı süredir.",
+      "en": "Trennung means \"separation\" and Jahr means \"year\". So what counts is how long the spouses have lived apart, not how long the marriage or the court case lasts."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-255",
@@ -6135,24 +6381,38 @@
     "scope": "general",
     "number": 256,
     "text": {
-      "de": "Ein Ehepaar möchte in Deutschland ein Restaurant eröffnen. Was braucht es dazu unbedingt?"
+      "de": "Ein Ehepaar möchte in Deutschland ein Restaurant eröffnen. Was braucht es dazu unbedingt?",
+      "tr": "Evli bir çift Almanya'da restoran açmak istiyor. Bunun için mutlaka ne gerekir?",
+      "en": "A married couple wants to open a restaurant in Germany. What do they definitely need for this?"
     },
     "answers": [
       {
-        "de": "eine Erlaubnis der Polizei"
+        "de": "eine Erlaubnis der Polizei",
+        "tr": "polisin izni",
+        "en": "permission from the police"
       },
       {
-        "de": "eine Genehmigung einer Partei"
+        "de": "eine Genehmigung einer Partei",
+        "tr": "bir partinin onayı",
+        "en": "approval from a political party"
       },
       {
-        "de": "eine Genehmigung des Einwohnermeldeamts"
+        "de": "eine Genehmigung des Einwohnermeldeamts",
+        "tr": "nüfus kayıt dairesinin onayı",
+        "en": "approval from the residents' registration office"
       },
       {
-        "de": "eine Gaststättenerlaubnis von der zuständigen Behörde"
+        "de": "eine Gaststättenerlaubnis von der zuständigen Behörde",
+        "tr": "yetkili makamdan alınan restoran işletme izni",
+        "en": "a restaurant licence from the responsible authority"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sınavdaki doğru cevap Gaststättenerlaubnis, yani restoran işletme iznidir. Gerçek hayatta kurallar eyalete göre değişir, bazı eyaletlerde bildirimde bulunmak yeterlidir. Restoran açacaksan yetkili makama sor.",
+      "en": "The correct answer in the test is the Gaststättenerlaubnis, the restaurant licence. In real life, the rules differ from state to state, and in some states it is enough to notify the authority. If you want to open a restaurant, ask the responsible authority."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-257",
@@ -6303,24 +6563,38 @@
     "scope": "general",
     "number": 263,
     "text": {
-      "de": "In Deutschland sind Jugendliche ab 14 Jahren strafmündig. Das bedeutet: Jugendliche, die 14 Jahre und älter sind und gegen Strafgesetze verstoßen, …"
+      "de": "In Deutschland sind Jugendliche ab 14 Jahren strafmündig. Das bedeutet: Jugendliche, die 14 Jahre und älter sind und gegen Strafgesetze verstoßen, …",
+      "tr": "Almanya'da gençler 14 yaşından itibaren cezai sorumluluk taşır (strafmündig). Yani ceza kanunlarına aykırı davranan 14 yaşındaki ve daha büyük gençler …",
+      "en": "In Germany, young people are criminally responsible (strafmündig) from the age of 14. This means: young people who are 14 or older and break criminal laws …"
     },
     "answers": [
       {
-        "de": "werden bestraft."
+        "de": "werden bestraft.",
+        "tr": "cezalandırılır.",
+        "en": "are punished."
       },
       {
-        "de": "werden wie Erwachsene behandelt."
+        "de": "werden wie Erwachsene behandelt.",
+        "tr": "yetişkinler gibi muamele görür.",
+        "en": "are treated like adults."
       },
       {
-        "de": "teilen die Strafe mit ihren Eltern."
+        "de": "teilen die Strafe mit ihren Eltern.",
+        "tr": "cezayı anne babalarıyla paylaşır.",
+        "en": "share the punishment with their parents."
       },
       {
-        "de": "werden nicht bestraft."
+        "de": "werden nicht bestraft.",
+        "tr": "cezalandırılmaz.",
+        "en": "are not punished."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bir genç 14 yaşından itibaren işlediği suçtan sorumlu tutulur. Ama 18 yaşından küçükler için yetişkinlerden farklı kurallar, yani gençlik ceza hukuku (Jugendstrafrecht) geçerlidir. 14 yaşından küçük çocuklar cezalandırılmaz.",
+      "en": "From the age of 14, young people are held responsible for crimes they commit. But for those under 18, different rules apply than for adults: juvenile criminal law (Jugendstrafrecht). Children under 14 are not punished."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-264",
@@ -6879,24 +7153,38 @@
     "scope": "general",
     "number": 287,
     "text": {
-      "de": "Sie möchten bei einer Firma in Deutschland ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?"
+      "de": "Sie möchten bei einer Firma in Deutschland ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?",
+      "tr": "Almanya'da bir firmadaki iş ilişkinizi sona erdirmek istiyorsunuz. Neye dikkat etmelisiniz?",
+      "en": "You want to end your employment with a company in Germany. What must you pay attention to?"
     },
     "answers": [
       {
-        "de": "die Gehaltszahlungen"
+        "de": "die Gehaltszahlungen",
+        "tr": "maaş ödemelerine",
+        "en": "the salary payments"
       },
       {
-        "de": "die Arbeitszeit"
+        "de": "die Arbeitszeit",
+        "tr": "çalışma saatlerine",
+        "en": "the working hours"
       },
       {
-        "de": "die Kündigungsfrist"
+        "de": "die Kündigungsfrist",
+        "tr": "ihbar süresine",
+        "en": "the notice period"
       },
       {
-        "de": "die Versicherungspflicht"
+        "de": "die Versicherungspflicht",
+        "tr": "sigorta yükümlülüğüne",
+        "en": "the insurance obligation"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İstifa ettiğinde iş ilişkin normalde hemen bitmez, önce ihbar süresinin (Kündigungsfrist) dolması gerekir. Bu sürenin ne kadar olduğunu öğrenmek için iş sözleşmene bak, orada yazmıyorsa yasal süre geçerlidir. Kündigung \"fesih\", Frist \"süre\" demektir.",
+      "en": "When you resign, your job does not normally end at once. The notice period (Kündigungsfrist) has to pass first. Check your employment contract to find out how long it is. If it says nothing, the legal period applies. Kündigung means \"notice\" and Frist means \"period\" or \"deadline\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-288",
@@ -7544,24 +7832,38 @@
     "state": "by",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Bayern bei Kommunalwahlen wählen?"
+      "de": "Ab welchem Alter darf man in Bayern bei Kommunalwahlen wählen?",
+      "tr": "Bayern'de yerel seçimlerde (Kommunalwahl) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections (Kommunalwahlen) in Bavaria?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bayern'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Kural değişebilir, sınavdan önce güncel durumu kontrol et.",
+      "en": "In Bavaria, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. The rule can change, so check the current situation before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-005",
@@ -7695,24 +7997,38 @@
     "state": "by",
     "number": 10,
     "text": {
-      "de": "Welche Ministerin/welchen Minister hat Bayern nicht?"
+      "de": "Welche Ministerin/welchen Minister hat Bayern nicht?",
+      "tr": "Bayern'de hangi bakan yoktur?",
+      "en": "Which minister does Bavaria not have?"
     },
     "answers": [
       {
-        "de": "Justizministerin/Justizminister"
+        "de": "Justizministerin/Justizminister",
+        "tr": "adalet bakanı",
+        "en": "minister of justice"
       },
       {
-        "de": "Außenministerin/Außenminister"
+        "de": "Außenministerin/Außenminister",
+        "tr": "dışişleri bakanı",
+        "en": "foreign minister"
       },
       {
-        "de": "Finanzministerin/Finanzminister"
+        "de": "Finanzministerin/Finanzminister",
+        "tr": "maliye bakanı",
+        "en": "minister of finance"
       },
       {
-        "de": "Innenministerin/Innenminister"
+        "de": "Innenministerin/Innenminister",
+        "tr": "içişleri bakanı",
+        "en": "minister of the interior"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Dış politika federal devletin görevidir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Aynı soru başka eyaletler için de sorulur ve mantığı aynıdır.",
+      "en": "Foreign policy is a task of the federal government. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. The same question exists for other states, and the logic is the same."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-001",
@@ -7720,25 +8036,43 @@
     "state": "be",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Berlin?"
+      "de": "Welches Wappen gehört zum Bundesland Berlin?",
+      "tr": "Berlin eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Berlin?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Berlin'in arma hayvanı ayıdır. Aklında kalsın: Berlin ve Bär (ayı) aynı harfle başlar. Diğer armalar Hamburg (kale), Bremen (anahtar) ve Hessen (aslan) eyaletlerine aittir.",
+      "en": "Berlin's heraldic animal is the bear. To remember it: Berlin and Bär (bear) start with the same letter. The other coats of arms belong to Hamburg (castle), Bremen (key), and Hesse (lion)."
+    },
     "image": "be-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: kırmızı zemin üzerinde üç kuleli, kapısı kapalı beyaz bir kale. Bild 2: kırmızı zemin üzerinde gümüş renkli bir anahtar, üstte altın sarısı bir taç. Bild 3: mavi zemin üzerinde kırmızı beyaz çizgili bir aslan, üstte altın sarısı bir taç. Bild 4: beyaz zemin üzerinde ayakta duran siyah bir ayı, üstte altın sarısı bir taç.",
+      "en": "Four coats of arms. Bild 1: a white castle with three towers and a closed gate on a red background. Bild 2: a silver key on a red background, with a golden crown on top. Bild 3: a lion with red and white stripes on a blue background, with a golden crown on top. Bild 4: a black bear standing upright on a white background, with a golden crown on top."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-002",
@@ -7796,24 +8130,38 @@
     "state": "be",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Berlin bei Kommunalwahlen (Wahl der Bezirksverordnetenversammlung) wählen?"
+      "de": "Ab welchem Alter darf man in Berlin bei Kommunalwahlen (Wahl der Bezirksverordnetenversammlung) wählen?",
+      "tr": "Berlin'de yerel seçimlerde (ilçe meclisi, yani Bezirksverordnetenversammlung seçimi) kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in local elections in Berlin (election of the district assembly, Bezirksverordnetenversammlung)?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin'de ilçe meclisi seçimlerinde 16 yaşından itibaren oy kullanılabilir. Bunu Federal Meclis seçimiyle karıştırma, orada sınır 18'dir. Yerel seçimlerdeki yaş sınırı eyalete göre değişir.",
+      "en": "In Berlin, the voting age for the district assembly is 16. Do not mix this up with Bundestag elections, where the age is 18. The age limit for local elections differs from state to state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-005",
@@ -7922,24 +8270,38 @@
     "state": "be",
     "number": 9,
     "text": {
-      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?"
+      "de": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?",
+      "tr": "Berlin şehir eyaletinin (Stadtstaat) hükümet başkanına ne ad verilir?",
+      "en": "What is the head of government of the city state (Stadtstaat) of Berlin called?"
     },
     "answers": [
       {
-        "de": "Ministerpräsidentin/Ministerpräsident"
+        "de": "Ministerpräsidentin/Ministerpräsident",
+        "tr": "Ministerpräsident (başbakan)",
+        "en": "Ministerpräsident (minister-president)"
       },
       {
-        "de": "Oberbürgermeisterin/Oberbürgermeister"
+        "de": "Oberbürgermeisterin/Oberbürgermeister",
+        "tr": "Oberbürgermeister (büyükşehir belediye başkanı)",
+        "en": "Oberbürgermeister (lord mayor)"
       },
       {
-        "de": "Präsidentin/Präsident des Senates"
+        "de": "Präsidentin/Präsident des Senates",
+        "tr": "Präsident des Senates (senato başkanı)",
+        "en": "Präsident des Senates (president of the senate)"
       },
       {
-        "de": "Regierende Bürgermeisterin/Regierender Bürgermeister"
+        "de": "Regierende Bürgermeisterin/Regierender Bürgermeister",
+        "tr": "Regierender Bürgermeister (yöneten belediye başkanı)",
+        "en": "Regierender Bürgermeister (governing mayor)"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin hem bir şehir hem de bir eyalettir. Bu yüzden belediye başkanı aynı zamanda eyalet hükümetini yönetir. Bunu adından da anlarsın: regieren \"yönetmek\", Bürgermeister \"belediye başkanı\" demektir.",
+      "en": "Berlin is both a city and a state. That is why its mayor also leads the state government. The name tells you this too: regieren means \"to govern\" and Bürgermeister means \"mayor\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-010",
@@ -8300,24 +8662,38 @@
     "state": "hb",
     "number": 4,
     "text": {
-      "de": "Ab welchem Alter darf man in Bremen bei den Wahlen zur Bürgerschaft (Landtag) wählen?"
+      "de": "Ab welchem Alter darf man in Bremen bei den Wahlen zur Bürgerschaft (Landtag) wählen?",
+      "tr": "Bremen'de eyalet parlamentosu (Bürgerschaft, Landtag) seçimlerinde kaç yaşından itibaren oy kullanılabilir?",
+      "en": "From what age may you vote in elections to the state parliament (Bürgerschaft, Landtag) in Bremen?"
     },
     "answers": [
       {
-        "de": "14"
+        "de": "14",
+        "tr": "14",
+        "en": "14"
       },
       {
-        "de": "16"
+        "de": "16",
+        "tr": "16",
+        "en": "16"
       },
       {
-        "de": "18"
+        "de": "18",
+        "tr": "18",
+        "en": "18"
       },
       {
-        "de": "20"
+        "de": "20",
+        "tr": "20",
+        "en": "20"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bremen'in eyalet parlamentosuna Bürgerschaft denir ve bu seçimde 16 yaşından itibaren oy kullanılabilir. Eyalet seçimlerindeki yaş sınırını her eyalet kendisi belirler. Federal Meclis seçiminde ise sınır 18'dir.",
+      "en": "Bremen's state parliament is called the Bürgerschaft, and the voting age for this election is 16. Each state sets the voting age for its own state elections. For Bundestag elections, the age is 18."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-005",
@@ -9510,24 +9886,38 @@
     "state": "nw",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Nordrhein-Westfalen?"
+      "de": "Welches ist ein Landkreis in Nordrhein-Westfalen?",
+      "tr": "Aşağıdakilerden hangisi Nordrhein-Westfalen'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in North Rhine-Westphalia?"
     },
     "answers": [
       {
-        "de": "Ammerland"
+        "de": "Ammerland",
+        "tr": "Ammerland",
+        "en": "Ammerland"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       },
       {
-        "de": "Vogtlandkreis"
+        "de": "Vogtlandkreis",
+        "tr": "Vogtlandkreis",
+        "en": "Vogtlandkreis"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rhein-Sieg-Kreis, Bonn şehrinin çevresindedir ve adını Rhein (Ren) ile Sieg nehirlerinden alır. Aklında kalsın: Nordrhein-Westfalen'in adında da \"rhein\" geçer. Diğer ilçeler başka eyaletlerdedir.",
+      "en": "The Rhein-Sieg-Kreis lies around the city of Bonn and is named after two rivers, the Rhine (Rhein) and the Sieg. To remember it: the German name Nordrhein-Westfalen also contains \"rhein\". The other districts are in other states."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-003",
@@ -9610,24 +10000,38 @@
     "state": "nw",
     "number": 6,
     "text": {
-      "de": "Wo können Sie sich in Nordrhein-Westfalen über politische Themen informieren?"
+      "de": "Wo können Sie sich in Nordrhein-Westfalen über politische Themen informieren?",
+      "tr": "Nordrhein-Westfalen'de siyasi konular hakkında nereden bilgi alabilirsiniz?",
+      "en": "Where can you get information about political topics in North Rhine-Westphalia?"
     },
     "answers": [
       {
-        "de": "bei den Kirchen"
+        "de": "bei den Kirchen",
+        "tr": "kiliselerden",
+        "en": "from the churches"
       },
       {
-        "de": "beim Ordnungsamt der Gemeinde"
+        "de": "beim Ordnungsamt der Gemeinde",
+        "tr": "belediyenin kamu düzeni dairesinden",
+        "en": "from the municipality's public order office"
       },
       {
-        "de": "bei der Verbraucherzentrale"
+        "de": "bei der Verbraucherzentrale",
+        "tr": "tüketici danışma merkezinden",
+        "en": "from the consumer advice centre"
       },
       {
-        "de": "bei der Landeszentrale für politische Bildung"
+        "de": "bei der Landeszentrale für politische Bildung",
+        "tr": "eyalet siyasi eğitim merkezinden",
+        "en": "from the state agency for civic education"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Landeszentrale für politische Bildung, eyaletin siyasi eğitim kurumudur ve siyaset hakkında bilgi sunar. İpucu cevabın içinde: soruda politische Themen, cevapta politische Bildung geçer.",
+      "en": "The Landeszentrale für politische Bildung is the state's agency for civic education and offers information about politics. The hint is in the answer: the question says politische Themen, the answer says politische Bildung."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-007",
@@ -9635,24 +10039,38 @@
     "state": "nw",
     "number": 7,
     "text": {
-      "de": "Die Landeshauptstadt von Nordrhein-Westfalen heißt …"
+      "de": "Die Landeshauptstadt von Nordrhein-Westfalen heißt …",
+      "tr": "Nordrhein-Westfalen'in başkenti …",
+      "en": "The state capital of North Rhine-Westphalia is …"
     },
     "answers": [
       {
-        "de": "Köln."
+        "de": "Köln.",
+        "tr": "Köln'dür.",
+        "en": "Cologne."
       },
       {
-        "de": "Bonn."
+        "de": "Bonn.",
+        "tr": "Bonn'dur.",
+        "en": "Bonn."
       },
       {
-        "de": "Düsseldorf."
+        "de": "Düsseldorf.",
+        "tr": "Düsseldorf'tur.",
+        "en": "Düsseldorf."
       },
       {
-        "de": "Dortmund."
+        "de": "Dortmund.",
+        "tr": "Dortmund'dur.",
+        "en": "Dortmund."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Eyalet parlamentosu ve eyalet hükümeti Düsseldorf'tadır. Köln daha büyük bir şehirdir, ama eyalet başkenti değildir. Bonn ise eskiden Batı Almanya'nın başkentiydi.",
+      "en": "The state parliament and the state government are in Düsseldorf. Cologne is a larger city, but it is not the state capital. Bonn used to be the capital of West Germany."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-008",
@@ -9660,25 +10078,43 @@
     "state": "nw",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Nordrhein-Westfalen?"
+      "de": "Welches Bundesland ist Nordrhein-Westfalen?",
+      "tr": "Nordrhein-Westfalen hangi eyalettir?",
+      "en": "Which state is North Rhine-Westphalia (Nordrhein-Westfalen)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Nordrhein-Westfalen Almanya'nın batısındadır, Hollanda ve Belçika'ya komşudur. Haritadaki diğer numaralar: 1 Niedersachsen, 2 Rheinland-Pfalz, 4 Hessen.",
+      "en": "North Rhine-Westphalia is in the west of Germany, next to the Netherlands and Belgium. The other numbers on the map: 1 is Lower Saxony, 2 is Rhineland-Palatinate, 4 is Hesse."
+    },
     "image": "nw-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda, denize kıyısı olan büyük bir eyalet. 2: batı sınırında, 3'ün güneyinde. 3: batı sınırında, 1'in güneyinde. 4: ülkenin ortasında, 3'ün güneydoğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a large state in the northwest with a coast. 2: on the western border, south of 3. 3: on the western border, south of 1. 4: in the middle of the country, southeast of 3."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-009",

@@ -1,0 +1,140 @@
+# Glossary for the translations
+
+How recurring terms of the question catalog are translated into Turkish and English. Status: draft, except for the decisions below. If a term changes here, change it in `content/citizenship/questions.json` too.
+
+## Decided by the human (2026-12-22)
+
+- Bundeskanzler is "federal şansölye" in Turkish.
+- German states keep their German names in Turkish: "Bayern", not "Bavyera".
+- Institutions are translated, with the German term in brackets at the first mention: "Federal Meclis (Bundestag)", "Federal Konsey (Bundesrat)", "Federal Kurul (Bundesversammlung)".
+- Turkish uses "siz" in questions and "sen" in explanations.
+
+## Rules
+
+- **German term in brackets:** in the question or the explanation, at the first mention, if the learner needs it for the test. Brackets hold the base form, without the feminine form: "federal cumhurbaşkanı (Bundespräsident)".
+- **Answers:** no German term in brackets, so that nothing hints at the correct answer. Exceptions: all four answers get one (gen-086), or the German has brackets itself.
+- **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)".
+- **Pictures:** "Resim 1 (Bild 1)" and "Image 1 (Bild 1)". Descriptions use "Bild 1", like the label in the picture.
+- **Gender:** Turkish and English use one neutral form for "Bürgerinnen und Bürger".
+- **Rights that only citizens have**, such as voting: many readers are not German citizens yet, so explanations use an impersonal form ("16 yaşından itibaren oy kullanılabilir", "the voting age is 16"), never "you can vote".
+- **"Sie" in a question:** "siz" in Turkish. Explanations use "sen".
+- **Sentence completions in Turkish**, in this order of preference:
+  1. The sentence stays open at the end, and the verb or ending is part of each answer: "… başkenti …" + "Düsseldorf'tur."
+  2. The sentence ends with "şunlardır: …" or "şunu ifade eder: …", mainly for names and long lists.
+  3. The sentence becomes a question with "Aşağıdakilerden hangisi …", mainly with "nicht". The answers then have no full stop.
+- **Turkish spelling:** no apostrophe after the name of an institution ("Federal Meclisin"), but one after names of people, places, countries, abbreviations, and "Anayasa" ("Berlin'de", "Anayasa'nın"). The ending follows the German pronunciation ("Rheinland-Pfalz'ta"), but a final b, d, or g counts as written ("Hamburg'da", "Dortmund'dur").
+- **English spelling:** British.
+
+## Institutions and offices
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Bundestag | Federal Meclis | Bundestag | |
+| Bundesrat | Federal Konsey | Bundesrat | In gen-086 "Federal Council (Bundesrat)", so that all four answers look alike |
+| Bundesversammlung | Federal Kurul | Federal Convention | Elects only the federal president. Never "Seçim Kurulu", which gives away the answer to gen-086 |
+| Bundesregierung | Federal Hükümet | Federal Government | |
+| Bundeskabinett | Federal Kabine | Federal Cabinet | |
+| Bundeskanzler | federal şansölye | Federal Chancellor | Not "başbakan", which would be mixed up with Ministerpräsident |
+| Bundespräsident | federal cumhurbaşkanı | Federal President | |
+| Staatsoberhaupt | devlet başkanı | head of state | |
+| Bundestagspräsident | Federal Meclis başkanı | President of the Bundestag | |
+| Bundesratspräsident | Federal Konsey başkanı | President of the Bundesrat | |
+| Bundesverfassungsgericht | Federal Anayasa Mahkemesi | Federal Constitutional Court | |
+| Ministerpräsident | eyalet başbakanı | minister-president | As a name among answers: "Ministerpräsident (başbakan)" |
+| Regierender Bürgermeister | yöneten belediye başkanı | governing mayor | Berlin |
+| Oberbürgermeister | büyükşehir belediye başkanı | lord mayor | Some smaller towns have one too |
+| Erster Bürgermeister | birinci belediye başkanı | first mayor | Hamburg |
+| Bürgermeister | belediye başkanı | mayor | |
+| Senator | senatör (eyalet bakanı) | senator (state minister) | Minister in Berlin, Bremen, and Hamburg |
+| Landtag | eyalet parlamentosu | state parliament | Bürgerschaft in Bremen and Hamburg |
+| Bezirksverordnetenversammlung | ilçe meclisi | district assembly | Berlin |
+| Landrat | ilçe yöneticisi | district administrator | Head of a Landkreis |
+| Bezirksamt | ilçe yönetimi | district office | |
+| Abgeordnete | milletvekili | member of parliament | |
+| Fraktion | meclis grubu | parliamentary group | |
+| Opposition | muhalefet | opposition | |
+| Koalition | koalisyon | coalition | |
+
+## State and law
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Grundgesetz | Anayasa | constitution | With "(Grundgesetz)" in the question. English "Basic Law" only if the question asks for the name |
+| Grundrecht | temel hak | basic right | |
+| Rechtsstaat | hukuk devleti | state under the rule of law | |
+| Sozialstaat | sosyal devlet | welfare state | |
+| Bundesstaat | federal devlet | federal state | Not a Bundesland |
+| Bundesland | eyalet | state | |
+| Stadtstaat | şehir eyaleti | city state | |
+| Freistaat | özgür devlet | Free State | Part of the name of Bavaria, Saxony, and Thuringia |
+| Staatsgewalt | devlet gücü | state authority | |
+| Legislative, Exekutive, Judikative | yasama, yürütme, yargı | legislature, executive, judiciary | |
+| Volkssouveränität | halk egemenliği | popular sovereignty | |
+| Meinungsfreiheit | ifade özgürlüğü | freedom of expression | |
+| Pressefreiheit | basın özgürlüğü | freedom of the press | |
+| Religionsfreiheit | din özgürlüğü | freedom of religion | |
+| Versammlungsfreiheit | toplanma özgürlüğü | freedom of assembly | |
+| Freizügigkeit | yerleşme ve dolaşım özgürlüğü | freedom of movement | |
+| Menschenwürde | insan onuru | human dignity | |
+| Gleichbehandlung | eşit muamele | equal treatment | |
+| Schöffe | meslekten olmayan yargıç | lay judge | Not "fahri yargıç", which sounds like an honorary title |
+| strafmündig | cezai sorumluluk taşıyan | criminally responsible | From the age of 14 |
+
+## Elections
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Bundestagswahl | Federal Meclis seçimi | Bundestag election | |
+| Landtagswahl | eyalet parlamentosu seçimi | state election | |
+| Kommunalwahl | yerel seçim | local election | |
+| Erststimme | birinci oy | first vote | For a candidate |
+| Zweitstimme | ikinci oy | second vote | For a party |
+| 5%-Hürde | yüzde 5 barajı | 5% threshold | |
+| aktives Wahlrecht | seçme hakkı | right to vote | |
+| Stimmzettel | oy pusulası | ballot paper | |
+| Wahlhelfer | sandık görevlisi | polling station volunteer | |
+| Briefwahl | mektupla oy | postal vote | |
+
+## Authorities and everyday life
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Behörde | resmî makam, resmî daire | authority | "zuständige Behörde": yetkili makam |
+| Gemeinde | belediye | municipality | |
+| Landkreis | ilçe | district | Always with "(Landkreis)" in the question. Contains several municipalities |
+| Bezirk | ilçe | district | Always with "(Bezirk)" in the question. Part of a city |
+| Einwohnermeldeamt | nüfus kayıt dairesi | residents' registration office | |
+| Standesamt | evlendirme dairesi | registry office | |
+| Ordnungsamt | kamu düzeni dairesi | public order office | Not "zabıta", which in Turkey always belongs to the municipality and gives away the answer to gen-056 |
+| Jugendamt | gençlik dairesi | youth welfare office | |
+| Finanzamt | vergi dairesi | tax office | |
+| Landeszentrale für politische Bildung | eyalet siyasi eğitim merkezi | state agency for civic education | |
+| Landesbeauftragter für politische Bildung | eyalet siyasi eğitim sorumlusu | state commissioner for civic education | Schleswig-Holstein |
+| Verbraucherzentrale | tüketici danışma merkezi | consumer advice centre | |
+| Sozialversicherung | sosyal sigorta | social insurance | |
+| Betriebsrat | işyeri çalışan temsilciliği | works council | With "(Betriebsrat)" in the explanation, because "işyeri temsilcisi" is usually a union representative |
+| Gewerkschaft | sendika | trade union | |
+| Arbeitgeber, Arbeitnehmer | işveren, çalışan | employer, employee | |
+| Kündigungsfrist | ihbar süresi | notice period | |
+| Trennungsjahr | ayrılık yılı | year of separation | |
+| Gaststättenerlaubnis | restoran işletme izni | restaurant licence | The rules differ by state |
+
+## History
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| DDR | Doğu Almanya (DDR) | GDR (DDR) | Full name: Alman Demokratik Cumhuriyeti, German Democratic Republic |
+| Bundesrepublik Deutschland | Almanya Federal Cumhuriyeti | Federal Republic of Germany | |
+| Nationalsozialismus | nasyonal sosyalizm | National Socialism | "Naziler" and "Nazis" are fine in explanations |
+| Alliierte | müttefikler | Allies | |
+| Besatzungszone | işgal bölgesi | occupation zone | |
+| Luftbrücke | hava köprüsü | airlift | |
+| Wiedervereinigung | yeniden birleşme | reunification | |
+| Tag der Deutschen Einheit | Alman Birliği Günü | Day of German Unity | 3 October |
+
+## Names
+
+- **States in Turkish:** always the German name, as people in Germany say it. Endings: Baden-Württemberg'de, Bayern'de, Berlin'de, Brandenburg'da, Bremen'de, Hamburg'da, Hessen'de, Mecklenburg-Vorpommern'de, Niedersachsen'de, Nordrhein-Westfalen'de, Rheinland-Pfalz'ta, Saarland'da, Sachsen'de, Sachsen-Anhalt'ta, Schleswig-Holstein'da, Thüringen'de.
+- **States in English:** the English name if there is one: Bavaria, Hesse, Lower Saxony, North Rhine-Westphalia, Rhineland-Palatinate, Saxony, Saxony-Anhalt, Thuringia. The others stay German. Add the German name in brackets if the question shows a map or a coat of arms.
+- **Cities:** German cities stay German in Turkish. English uses Cologne, Munich, and Nuremberg.
+- **Parties and people:** as in German. Party names are translated only if the question asks what the abbreviation means.

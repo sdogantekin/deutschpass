@@ -269,7 +269,10 @@ describe("translations", () => {
       const withImage = withTranslations(createCatalog()[IMAGE], status);
       const changes = {
         text: { ...withImage.text, ...dash },
-        answers: withImage.answers.map((answer) => ({ ...answer, ...dash })),
+        answers: withImage.answers.map((answer, index) => ({
+          ...answer,
+          [language]: `${index} \u2014 b`,
+        })),
         explanation: { ...withImage.explanation, ...dash },
         imageAlt: { ...withImage.imageAlt, ...dash },
       };
@@ -279,6 +282,15 @@ describe("translations", () => {
           (label) => `gen-021: ${label} (${language}) contains an em dash`,
         ),
       );
+    });
+
+    test.each(["tr", "en"])("two answers with the same %s text", (language) => {
+      const same = translated.answers.map((answer, index) =>
+        index === 1 || index === 3 ? { ...answer, [language]: "Same" } : answer,
+      );
+      expect(problemsWith(GENERAL, { ...translated, answers: same })).toEqual([
+        `gen-001: answer 4 (${language}) repeats an earlier answer`,
+      ]);
     });
 
     test("a missing explanation", () => {

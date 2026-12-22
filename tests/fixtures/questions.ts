@@ -37,7 +37,11 @@ export function withTranslations(
   return {
     ...question,
     text: { ...question.text, ...translated },
-    answers: question.answers.map((answer) => ({ ...answer, ...translated })),
+    answers: question.answers.map((answer, index) => ({
+      ...answer,
+      tr: `Uydurma cevap ${index + 1}`,
+      en: `Invented answer ${index + 1}`,
+    })),
     explanation: translated,
     ...(question.image && { imageAlt: translated }),
     translationStatus,

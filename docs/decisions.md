@@ -436,3 +436,14 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: The module is called "Deutsch B1". User-facing text does not present it as telc preparation. The independence disclaimer says "any exam provider" instead of telc.
 - Consequences: Tips (M3) are general. Where formats differ between providers, a tip names the exam it is about. The rule against copying telc or Goethe material stays.
 - Date: 2026-12-22 (decided by the human)
+
+## D26: Terms and tone of the translations
+
+- Context: The pilot (M1-07) needed choices that shape all 460 translations.
+- Decision:
+  - Bundeskanzler is "federal şansölye" in Turkish, not "başbakan".
+  - The states keep their German names in Turkish.
+  - Institutions are translated, with the German name at the first mention: "Federal Meclis (Bundestag)", "Federal Konsey (Bundesrat)", "Federal Kurul (Bundesversammlung)".
+  - Turkish questions use "siz", explanations use "sen".
+- Consequences: `docs/glossary.md` holds these terms and applies to M1-08 and M1-09. All translations stay `draft` until the human reviews them.
+- Date: 2026-12-22 (decided by the human)
