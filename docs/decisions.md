@@ -256,7 +256,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **`number`:** 1 to 300 for general questions and 1 to 10 within each state. It is unique within its scope and state, not across the file. If the PDF numbers state questions differently, stop and report it.
   - **Order in the file:** general questions by number, then the states in the order above.
   - **Topics:** `topic` is filled only from an official source that assigns a topic to each question, with the official German wording. If M1-01 finds none, the field is left out everywhere, M1 builds no topic filter, and accuracy is shown per scope (general, state). Nobody groups questions by their own judgment.
-- Consequences: Without official topics, "browse by topic" and "per-topic accuracy" in requirements 4.3 are not met in M1, and the human must accept that. If a later catalog replaces a question under the same number, old results stay attached to it; decide that when it happens.
+- Consequences: Without official topics, "browse by topic" and "per-topic accuracy" in requirements 4.3 are not met in M1. The human accepted that on 2026-12-22. If a later catalog replaces a question under the same number, old results stay attached to it; decide that when it happens.
 - Date: 2026-12-22 (architect)
 
 ## D20: Question images
@@ -265,8 +265,8 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision:
   - Image questions are ordinary questions in study, practice, and exams.
   - `image` holds the file name only, for example `gen-001.png`. The file is in `public/images/questions/`, and the app adds `/images/questions/`. `validate:content` fails if the file is missing.
-  - **Proposal, needs human approval:** add `imageAlt?: { tr: string; en: string }` to `Question`, required when `image` is set, covered by `translationStatus`, and shown in the UI language. Until it is approved, the app uses a general UI string such as "Image for question 21".
-- Consequences: Without the proposal, screen reader users cannot answer questions that depend on the image.
+  - **Approved by the human on 2026-12-22:** add `imageAlt?: { tr: string; en: string }` to `Question`, required when `image` is set, covered by `translationStatus`, and shown in the UI language. While the status is `none`, the app uses a general UI string such as "Image for question 21".
+- Consequences: Screen reader users can answer questions that depend on the image. The PDF underlines some words for emphasis; this is not kept, so the model needs no field for it (decided by the human on 2026-12-22).
 - Date: 2026-12-22 (architect)
 
 ## D21: Progress storage

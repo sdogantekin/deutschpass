@@ -84,7 +84,8 @@ type Question = {
   answers: Array<{ de: string; tr?: string; en?: string }>; // length 4
   correctIndex: number;     // 0..3
   explanation?: { tr?: string; en?: string };
-  image?: string;           // path in /public/images/questions
+  image?: string;           // file name in /public/images/questions
+  imageAlt?: { tr: string; en: string }; // image description, required with image once translated
   translationStatus: "none" | "draft" | "reviewed";
 };
 ```
