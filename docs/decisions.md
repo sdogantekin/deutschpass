@@ -99,8 +99,9 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Vercel:** `vercel.json` sets `framework: null`, `buildCommand: "npm run build"`, `outputDirectory: "build/client"`, and `trailingSlash: false`. Do not add a catch-all rewrite, because it would turn 404s into 200s.
   - **`<html lang>`:** The root `Layout` sets it from the URL path, with `en` when there is none. Because `404.html` is built once for all URLs, `<html>` also has `suppressHydrationWarning`, and an effect sets `document.documentElement.lang`.
   - **Title and description:** Every page exports `meta` and calls one helper, `pageMeta(location.pathname, page)`, which reads both texts from the locale files. The root `meta` is only the app name, used by the fallback. Canonical, hreflang, sitemap, and Open Graph tags wait for M4, because they need the final domain.
-- Consequences: Pages must render without browser APIs; use those only in effects and event handlers. Route `loader`s run at build time and are allowed only on prerendered routes. A route that later uses a hydrating `clientLoader` needs its own `HydrateFallback`, or the not-found message would flash. `/b1/tips/:slug` (M3) needs `prerender` to become a function that adds the slugs.
-- Date: 2026-12-22 (architect)
+  - **Trailing slash (M0-11):** `location.pathname` is `/tr/about/` during prerendering but `/tr/about` in the browser. Rendering a value taken from the raw path causes a hydration error (React 418). `normalizePath(pathname)` in `src/lib/path.ts` strips the trailing slash, except for `/`. `languageFromPath`, `switchLanguagePath`, and `pageMeta` call it on their input, so callers can pass `location.pathname` as it is. The switcher's `aria-current` compares languages from `languageFromPath`, not paths. Any other code that compares or renders the path must call `normalizePath` first.
+- Consequences: Pages must render without browser APIs; use those only in effects and event handlers. Route `loader`s run at build time and are allowed only on prerendered routes. A route that later uses a hydrating `clientLoader` needs its own `HydrateFallback`, or the not-found message would flash. `/b1/tips/:slug` (M3) needs `prerender` to become a function that adds the slugs. With React Router 8, `build/server` stays after the build; it is git-ignored and outside `outputDirectory`, so it is not deployed. If a `meta` function needs loader data, it uses `loaderData`, because v8 removed `data`. `frontend-dev` confirmed on v8: the config options, `prefix()` with reused route files, the `__spa-fallback.html` name, the fallback in `404.html`, `meta` receiving `location`, `*` routes being skipped in prerendering, and focus staying on the switcher.
+- Date: 2026-12-22 (architect), revised 2026-12-22 (M0-11)
 
 ## D11: i18n
 
@@ -108,39 +109,43 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: Use `i18next` alone, without `react-i18next` or a language detector.
   - `src/i18n/locales/tr.json` and `en.json`: one namespace, nested keys grouped by page or component.
   - `src/i18n/language.ts`: `type Language = "tr" | "en"`, `languageFromPath(pathname): Language | undefined`, `switchLanguagePath(pathname, to)`, `detectLanguage(saved, browserLanguage)`, and reading and saving the choice. All but the last are pure functions.
-  - `src/i18n/index.ts`: one i18next instance with both files imported directly. `getT(lang)` returns `i18n.getFixedT(lang)`. The hook `useT()` calls it with the language from `useLocation()`, with `en` as the fallback. Never call `changeLanguage`. Keys are typed from `en.json`.
+  - `src/i18n/index.ts`: one i18next instance with both files imported directly. `getT(lang)` returns `i18n.getFixedT(lang)`. The hook `useT()` calls it with the language from `useLocation()`, with `en` as the fallback. Never call `changeLanguage`. Keys are typed from `en.json`. To verify on i18next 27 in M0-03 (revised 2026-12-22, M0-11): `init` with imported resources is ready synchronously, `getFixedT(lang)` works without `changeLanguage`, and typed keys work with TypeScript 6. If one fails, report it before working around it.
   - **URL and saved choice:** The URL alone decides the language of the page shown. The saved choice is read only on `/`, and written only when the user uses the switcher. Opening an `/en` link does not change it.
   - **Storage:** `localStorage` key `deutschpass.uiLanguage`, value `tr` or `en`. Any other value counts as no choice. Reads and writes are wrapped in try/catch.
   - **Switcher:** Two links to the same page in each language, with `lang`, `hreflang`, and `aria-current` on the active one. A click on the other language saves the choice and calls `track()`.
-- Consequences: The first browser render always equals the prerendered HTML, because both depend only on the URL. The fallback shell behind `404.html` is the one exception (D10). Both languages ship in the bundle, which is fine for UI strings. There is no `<Trans>` component; add `react-i18next` only if texts with inline markup need it. The M1 storage layer can leave this key as it is.
+- Consequences: The first browser render always equals the prerendered HTML, because both depend only on the URL after `normalizePath` (D10). The fallback shell behind `404.html` is the one exception (D10). Both languages ship in the bundle, which is fine for UI strings. There is no `<Trans>` component; add `react-i18next` only if texts with inline markup need it. The M1 storage layer can leave this key as it is.
 - Date: 2026-12-22 (architect)
 
 ## D12: Packages
 
-- Context: Keep the list minimal. Local Node is 22.14.0. The architect had no web access, so **every major version below is unverified**.
-- Decision: `frontend-dev` checks each version at install time. Use the current stable major that supports Node 22.14.0 and fits the peer ranges of `@react-router/dev`. If it differs from the table, note it in the M0-02 report. Do not use `--force` or `--legacy-peer-deps`. If React Router is newer than 7, re-check the config and API names in D10. If nothing fits Node 22.14.0, stop and ask.
+- Context: Keep the list minimal. Node is 26.15.1. `frontend-dev` installed and checked the versions below, except the two marked "M0-03".
+- Decision: Use these versions. Do not use `--force` or `--legacy-peer-deps`.
 
-  | Package | Expected major | Reason |
-  |---------|----------------|--------|
-  | `react`, `react-dom` | 19 | UI |
-  | `react-router` | 7 | Routing |
-  | `@react-router/node` | same as `react-router` | Needed by the default build-time renderer |
-  | `isbot` | 5 | Needed by the same default renderer |
-  | `i18next` | 25 | UI strings (D11) |
-  | `@react-router/dev` (dev) | same as `react-router` | Vite plugin, build, prerendering, route types |
-  | `vite` (dev) | 7 or 8 | Build tool |
-  | `tailwindcss`, `@tailwindcss/vite` (dev) | 4 | Styling; follows the system dark mode by default |
-  | `typescript` (dev) | 5 or 6 | Strict type checking |
-  | `@types/react`, `@types/react-dom`, `@types/node` (dev) | 19, 19, 22 | Types |
-  | `eslint`, `@eslint/js`, `typescript-eslint` (dev) | 9 or 10, same, 8 | Linting |
-  | `eslint-plugin-react-hooks` (dev) | 7 | Catches hook mistakes |
-  | `vitest`, `jsdom` (dev) | 4, 27 | Test runner and browser environment |
-  | `@testing-library/react`, `@testing-library/dom`, `@testing-library/user-event` (dev) | 16, 10, 14 | Component and keyboard tests |
+  | Package | Version | Reason |
+  |---------|---------|--------|
+  | `react`, `react-dom` | 19.3.1 | UI |
+  | `react-router` | 8.5.5 | Routing |
+  | `@react-router/node` | 8.5.5 | Selects the Node renderer for the build; imported by the generated server file |
+  | `isbot` | 5.2.6 | Imported by the generated server file |
+  | `i18next` | 27 (M0-03) | UI strings (D11) |
+  | `@react-router/dev` (dev) | 8.5.5 | Vite plugin, build, prerendering, route types |
+  | `vite` (dev) | 8.4.5 | Build tool |
+  | `tailwindcss`, `@tailwindcss/vite` (dev) | 4.3.5 | Styling; follows the system dark mode by default |
+  | `typescript` (dev) | 6.0.3 | Strict type checking; `typescript-eslint` needs a version below 6.1 |
+  | `@types/react`, `@types/react-dom`, `@types/node` (dev) | 19, 19, 26 | Types |
+  | `eslint`, `@eslint/js` (dev) | 10.17.0, 10.0.1 | Linting |
+  | `typescript-eslint` (dev) | 8.77.0 | TypeScript rules for ESLint |
+  | `eslint-plugin-react-hooks` (dev) | 7.1.1 | Catches hook mistakes |
+  | `vitest`, `jsdom` (dev) | 5.1.2, 31.3.0 | Test runner and browser environment |
+  | `@testing-library/react`, `@testing-library/dom` (dev) | 16.3.3, 10.4.2 | Component tests |
+  | `@testing-library/user-event` (dev) | 14 (M0-03) | Keyboard and click tests |
+
+  Keep `@react-router/node` and `isbot` as direct dependencies, although `@react-router/dev` 8 also brings them: the generated server file imports both, this is the setup that was tested, and they add nothing to the browser bundle.
 
   Scripts: `dev` = `react-router dev`; `typecheck` = `react-router typegen && tsc --noEmit`; `lint` = `eslint .`; `test` = `vitest run`; `build` = `npm run typecheck && react-router build && cp build/client/__spa-fallback.html build/client/404.html`.
 
-- Consequences: No major dependency beyond `requirements.md` section 2 and D1. `build` fails on type errors, including in `tests/`. `vitest.config.ts` is separate and does not load the React Router Vite plugin, which is not made for unit tests. `.nvmrc` holds `22.14.0` and CI reads it; `engines.node` is `22.x` for Vercel. Not installed: a Node server package, Zustand (M1 at the earliest), a component library, PostHog, a formatter.
-- Date: 2026-12-22 (architect)
+- Consequences: No major dependency beyond `requirements.md` section 2 and D1. `build` fails on type errors, including in `tests/`. `vitest.config.ts` is separate and does not load the React Router Vite plugin, which is not made for unit tests. `.nvmrc` holds `26.15.1` and CI reads it; `engines.node` is `26.x`, which Vercel supports. Recent Node versions have their own global `localStorage`, so a `typeof localStorage` check does not prove that code runs in a browser, and it may hide the jsdom one in tests; check this in M0-03. Not installed: a Node server package, Zustand (M1 at the earliest), a component library, PostHog, a formatter.
+- Date: 2026-12-22 (architect), revised 2026-12-22 (M0-11)
 
 ## D13: Direction for loading content
 

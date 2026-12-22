@@ -6,7 +6,7 @@ Deutschpass is independent and not affiliated with BAMF, telc, or any government
 
 ## Setup
 
-You need Node 22 (the exact version is in `.nvmrc`).
+You need Node 26 (the exact version is in `.nvmrc`).
 
 ```
 npm ci
