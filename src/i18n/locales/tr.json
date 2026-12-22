@@ -23,7 +23,12 @@
     "home": {
       "title": "Deutschpass: Alman vatandaşlığına hazırlan",
       "description": "Almanya vatandaşlık testi (Einbürgerungstest) ve telc Deutsch B1 için Türkçe destekli ücretsiz alıştırmalar. Üyelik gerekmez.",
-      "heading": "Alman vatandaşlığına hazırlan"
+      "heading": "Alman vatandaşlığına hazırlan",
+      "intro": "Vatandaşlık testine ve B1 sınavına ücretsiz hazırlan. Üyelik gerekmez.",
+      "cards": {
+        "test": "Resmî katalogdaki sorular, Türkçe çeviri ve açıklamalarıyla.",
+        "b1": "telc Deutsch B1 sınavı için kelime kartları ve pratik ipuçları."
+      }
     },
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",

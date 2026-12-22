@@ -3,6 +3,7 @@
 :root {
   color-scheme: light dark;
   --page: #fdfcf9;
+  --card: #ffffff;
   --ink: #211f1c;
   --muted: #5c5750;
   --line: #e5e0d6;
@@ -14,6 +15,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #1b1a18;
+    --card: #262421;
     --ink: #f3f0ea;
     --muted: #bab3a8;
     --line: #3d3a35;
@@ -25,6 +27,7 @@
 
 @theme inline {
   --color-page: var(--page);
+  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);

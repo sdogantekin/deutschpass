@@ -38,7 +38,7 @@ Limits of the measurable metrics:
 ### Navigation and settings
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | planned |
+| `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
 | `state_selected` | User picks or changes the state | `state` | planned |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User changes the content language mode | `mode`: `de`, `de_tr`, `de_en` | planned |

@@ -33,7 +33,7 @@ export function LanguageSwitcher() {
           hrefLang={language}
           aria-current={language === current ? "true" : undefined}
           onClick={() => handleClick(language)}
-          className="flex min-h-11 items-center border-b-3 border-transparent px-2 text-muted hover:text-ink aria-[current]:border-link aria-[current]:font-bold aria-[current]:text-ink"
+          className="flex min-h-11 items-center px-2 pb-0.75 text-muted hover:text-ink aria-[current]:border-b-3 aria-[current]:border-link aria-[current]:pb-0 aria-[current]:font-bold aria-[current]:text-ink"
         >
           {t(`languageSwitcher.${language}`)}
         </Link>

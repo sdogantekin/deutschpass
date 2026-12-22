@@ -23,7 +23,12 @@
     "home": {
       "title": "Deutschpass: prepare for German citizenship",
       "description": "Free practice for the German citizenship test (Einbürgerungstest) and telc Deutsch B1, with support in English. No sign-up.",
-      "heading": "Prepare for German citizenship"
+      "heading": "Prepare for German citizenship",
+      "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
+      "cards": {
+        "test": "Questions from the official catalog, with English translations and explanations.",
+        "b1": "Vocabulary flashcards and practical tips for the telc Deutsch B1 exam."
+      }
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
