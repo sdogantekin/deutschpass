@@ -19,10 +19,9 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
+| `npm run validate:content` | Checks the question catalog in `content/` and lists every problem |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
-
-Content validation (`npm run validate:content`) arrives in milestone M1, together with the first content.
 
 ## Environment variables
 

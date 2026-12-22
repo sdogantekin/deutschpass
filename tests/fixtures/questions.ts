@@ -1,0 +1,40 @@
+import { STATE_CODES, type Question, type StateCode } from "../../src/citizenship/question";
+
+// Invented questions. None of this is official content.
+
+function createQuestion(number: number, state?: StateCode): Question {
+  const id = `${state ?? "gen"}-${String(number).padStart(3, "0")}`;
+  return {
+    id,
+    scope: state ? "state" : "general",
+    ...(state && { state }),
+    number,
+    text: { de: `Erfundene Frage ${id}?` },
+    answers: ["A", "B", "C", "D"].map((letter) => ({ de: `Erfundene Antwort ${letter}` })),
+    correctIndex: number % 4,
+    translationStatus: "none",
+  };
+}
+
+/** A valid catalog with 300 general questions and 10 per state. */
+export function createCatalog(): Question[] {
+  const numbers = (count: number) => Array.from({ length: count }, (_, index) => index + 1);
+  return [
+    ...numbers(300).map((number) => createQuestion(number)),
+    ...STATE_CODES.flatMap((state) => numbers(10).map((number) => createQuestion(number, state))),
+  ];
+}
+
+export function withTranslations(
+  question: Question,
+  translationStatus: "draft" | "reviewed",
+): Question {
+  const translated = { tr: "Uydurma metin", en: "Invented text" };
+  return {
+    ...question,
+    text: { ...question.text, ...translated },
+    answers: question.answers.map((answer) => ({ ...answer, ...translated })),
+    explanation: translated,
+    translationStatus,
+  };
+}

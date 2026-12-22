@@ -1,5 +1,5 @@
 {
-  "include": ["src", "tests", "*.config.ts", ".react-router/types/**/*"],
+  "include": ["src", "scripts", "tests", "*.config.ts", ".react-router/types/**/*"],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
@@ -10,6 +10,8 @@
     "rootDirs": [".", "./.react-router/types"],
     "strict": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "skipLibCheck": true,
     "noEmit": true
   }
