@@ -3,5 +3,10 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "build/client",
-  "trailingSlash": false
+  "trailingSlash": false,
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
 }

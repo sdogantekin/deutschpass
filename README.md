@@ -28,6 +28,17 @@ Content validation (`npm run validate:content`) arrives in milestone M1, togethe
 
 Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which for now only logs events to the browser console. See `.env.example`.
 
+## Preview
+
+Vercel builds a preview for every push to a branch other than `main` and posts the link on the pull request. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
+
+Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
+
+Vercel always treats a project's first deployment as production, so two things in the dashboard are intentional:
+
+- The Build Command override is `exit 1`, which makes that first deployment fail. Keep it until launch. `buildCommand` in `vercel.json` overrides it for branches that have the file.
+- Do not delete the failed first deployment. If no deployments are left, the next one counts as the first and goes to production.
+
 ## More
 
 - [Factory guide](docs/factory-guide.md): how this project is built with a team of agents
