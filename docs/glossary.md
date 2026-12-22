@@ -16,6 +16,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 - **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)". If the meaning in brackets repeats words of the question only for the correct answer, all four answers have no brackets, and the meanings move to the explanation (gen-062, gen-089, gen-128). The same applies if the meaning itself answers the question (gen-146).
 - **"What does X mean" questions:** if the translated term answers the question and the German word does not contain the hint itself, only the German word stands in the question, and the translation moves to the explanation (gen-019). The same applies if the translation of a term in the question repeats a word of the correct answer, but the German does not (gen-080). If the German word contains the hint, as in Volkssouveränität or Trennungsjahr, the translation stays in the question.
 - **Comprehension comes first:** a term stands only in German in the question when the question asks for its meaning (gen-115, gen-123, gen-131, gen-132, gen-140, gen-150) or the translation would clearly give the answer away. In all other questions the translation stays, with the German term in brackets. A shared root is no reason to leave it out: "judge (Richter)" with the answer "judiciary" (gen-143, gen-145).
+- **Answers that can change:** the facts come first, then this ending: "Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak." and "This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test." If the sentence before already says that the answer can change, only the second sentence follows. Never "check the current situation", because the answer in the test counts, even if reality has changed. Used in gen-072, gen-073, gen-075, gen-213, gen-236, and by-004. gen-297 has its own wording with the same meaning.
 - **Pictures:** "Resim 1 (Bild 1)" and "Image 1 (Bild 1)". Descriptions use "Bild 1", like the label in the picture.
 - **Gender:** Turkish and English use one neutral form for "Bürgerinnen und Bürger".
 - **Rights that only citizens have**, such as voting: many readers are not German citizens yet, so explanations use an impersonal form ("16 yaşından itibaren oy kullanılabilir", "the voting age is 16"), never "you can vote".
@@ -111,6 +112,13 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Bürgerliches Gesetzbuch | Medeni Kanun | Civil Code |  |
 | Demonstration | gösteri | demonstration |  |
 | anmelden | bildirmek | register | For a demonstration. No permission is needed |
+| Diskriminierung | ayrımcılık | discrimination |  |
+| Allgemeines Gleichbehandlungsgesetz (AGG) | Genel Eşit Muamele Kanunu | General Equal Treatment Act |  |
+| Briefgeheimnis | mektup gizliliği | privacy of letters |  |
+| Schweigerecht | susma hakkı | right to remain silent |  |
+| Schweigepflicht | sır saklama yükümlülüğü | duty of confidentiality |  |
+| Körperverletzung | yaralama | bodily harm | "criminal offence" in the English explanation of gen-251 |
+| Einspruch, Widerspruch | itiraz | objection | Always with the German word. Einspruch at the tax office, Widerspruch at most other authorities |
 | strafmündig | cezai sorumluluk taşıyan | criminally responsible | From the age of 14 |
 
 ## Elections
@@ -136,6 +144,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Zensuswahlrecht | servete bağlı seçim sistemi | wealth-based voting system | |
 | Ampelkoalition | trafik ışığı koalisyonu | traffic light coalition | SPD, FDP, and Bündnis 90/Die Grünen |
 | Stimmzettel | oy pusulası | ballot paper | |
+| Bundeswahlgesetz | Federal Seçim Kanunu | Federal Elections Act |  |
 | Wahlhelfer | sandık görevlisi | polling station volunteer | |
 | Briefwahl | mektupla oy | postal vote | |
 
@@ -149,10 +158,16 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Landkreis | ilçe | district | Always with "(Landkreis)" in the question. Contains several municipalities |
 | Bezirk | ilçe | district | Always with "(Bezirk)" in the question. Part of a city |
 | Einwohnermeldeamt | nüfus kayıt dairesi | residents' registration office | |
-| Standesamt | evlendirme dairesi | registry office | |
+| Standesamt | evlendirme dairesi | registry office | Only German in the Turkish answers of gen-265, because the translation repeats "evlenmek" from the question |
 | Ordnungsamt | kamu düzeni dairesi | public order office | Not "zabıta", which in Turkey always belongs to the municipality and gives away the answer to gen-056 |
 | Jugendamt | gençlik dairesi | youth welfare office | |
 | Finanzamt | vergi dairesi | tax office | |
+| Gewerbeamt | ticaret dairesi | trade office |  |
+| Schulamt | okul dairesi | schools authority |  |
+| Gesundheitsamt | sağlık dairesi | public health office |  |
+| Bundesagentur für Arbeit | Federal İş Kurumu | Federal Employment Agency |  |
+| Agentur für Arbeit | iş kurumu | employment office | Only German in the Turkish answers of gen-265 |
+| Berufsinformationszentrum (BIZ) | meslek bilgi merkezi | careers information centre |  |
 | Landeszentrale für politische Bildung | eyalet siyasi eğitim merkezi | state agency for civic education | |
 | Landesbeauftragter für politische Bildung | eyalet siyasi eğitim sorumlusu | state commissioner for civic education | Schleswig-Holstein |
 | Verbraucherzentrale | tüketici danışma merkezi | consumer advice centre | |
@@ -171,7 +186,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Schulwesen | okul sistemi | school system | |
 | Schulpflicht | okula gitme zorunluluğu | compulsory schooling | Closer to the German than "zorunlu eğitim" |
 | Religionsunterricht | din dersi | religious education | |
-| Betriebsrat | işyeri çalışan temsilciliği | works council | With "(Betriebsrat)" in the explanation, because "işyeri temsilcisi" is usually a union representative |
+| Betriebsrat | işyeri çalışan temsilciliği | works council | With "(Betriebsrat)" in the explanation, because "işyeri temsilcisi" is usually a union representative. "işyeri konseyi" in the answers of gen-286, because the usual term repeats a word of the question |
 | Gewerkschaft | sendika | trade union | |
 | soziale Marktwirtschaft | sosyal piyasa ekonomisi | social market economy | |
 | Planwirtschaft | planlı ekonomi | planned economy | |
@@ -193,11 +208,52 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Schulabschluss | okul bitirme belgesi | school-leaving qualification |  |
 | Abitur, Diplom, Prokura, Gesellenprüfung | only German in the answers | only German in the answers | gen-244: the meaning of Abitur would answer the question. In the explanation, Gesellenprüfung is "kalfalık sınavı" and "final exam of an apprenticeship in a skilled trade" |
 | Arbeitsamt | iş kurumu | employment office | Old name, today Agentur für Arbeit |
+| Hochschule | yüksekokul | higher education institution | Always with "(Hochschule)". In Turkey, a "yüksekokul" is not a university, but the German word includes universities |
+| Abendgymnasium | akşam lisesi | evening grammar school | With the German name in gen-257 and gen-261 |
+| Hauptschule | temel ortaokul | lower secondary school | Always with the German name. Not an established Turkish term |
+| Volkshochschule (VHS) | stays German | stays German | Explained as similar to a "halk eğitim merkezi" and as an "adult education centre" |
+| Weiterbildung | sürekli eğitim | continuing education |  |
+| Lehrstelle | çıraklık yeri | apprenticeship |  |
+| Anwesenheitspflicht | derslere devam zorunluluğu | duty to attend |  |
+| Erziehungsprobleme | çocuk yetiştirme sorunları | problems with bringing up children |  |
+| Steuerbescheid | vergi kararı | tax assessment |  |
+| Steuererklärung | vergi beyannamesi | tax return |  |
+| Lohnsteuer | ücret vergisi | wage tax |  |
+| Umsatzsteuer | katma değer vergisi | value added tax |  |
+| Kirchensteuer | kilise vergisi | church tax | Not all churches charge it |
+| Nachtruhe | gece sessizliği | night-time quiet period |  |
+| Hausordnung | bina kuralları | house rules | Only the German word in the question of gen-279 |
+| Ehrenamt | ücretsiz iş | unpaid role | In gen-282, because the duty contradicts "gönüllü" |
 | Trennungsjahr | ayrılık yılı | year of separation | |
 | ehrenamtlich | gönüllü | voluntary, as a volunteer | Only the German word in the question of gen-132 |
 | Bürgerinitiative | vatandaş girişimi | citizens' initiative | |
 | Bundesverdienstkreuz | Federal Liyakat Haçı | Federal Cross of Merit | |
 | Gaststättenerlaubnis | restoran işletme izni | restaurant licence | The rules differ by state |
+
+## Festivals and customs
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Rosenmontag | stays German | stays German | A translation would name the carnival and answer gen-264 |
+| Karneval | karnaval | carnival |  |
+| Weihnachten | Noel | Christmas |  |
+| Ostern | Paskalya | Easter |  |
+| Pfingsten | Pantekot | Pentecost | Only the German word in the question of gen-294 |
+| Adventszeit | Advent dönemi | Advent season |  |
+| Buß- und Bettag | Tövbe ve Dua Günü | Day of Repentance and Prayer |  |
+| Erntedankfest | Hasat Şükran Bayramı | harvest festival |  |
+| Allerheiligen | Tüm Azizler Günü | All Saints' Day |  |
+
+## Migration
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Gastarbeiter | misafir işçi | guest worker |  |
+| Vertragsarbeiter | sözleşmeli işçi | contract worker | GDR |
+| Anwerbeabkommen | işçi alımı anlaşması | recruitment agreement |  |
+| Schwarzarbeiter | kaçak işçi | undeclared worker | Someone who works undeclared, not someone without a residence permit. Only as an answer in gen-299 |
+| Zeitarbeiter | geçici işçi | temporary agency worker |  |
+| Schichtarbeiter | vardiyalı işçi | shift worker |  |
 
 ## History
 

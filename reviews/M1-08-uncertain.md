@@ -83,3 +83,18 @@ Items where the wording or a fact is not certain, for the reviewer and the human
 - **gen-244:** that a Meister can go to university without the Abitur is from German Wikipedia only. The reviewer has not checked it.
 - **gen-250:** the claim about unemployment rests on figures for 2019. It says nothing about pay.
 - **From general knowledge, without a source:** which states border Denmark, Luxembourg, and Czechia (gen-227, gen-229, gen-233), the Soviet Union as the most powerful member of the Warsaw Pact (gen-202), and German in Austria and Switzerland (gen-225).
+
+## Batch 6 (gen-251 to gen-300)
+
+### Wording
+
+- **gen-257, gen-261:** "temel ortaokul" for Hauptschule is not an established Turkish term. The German name stands next to it.
+- **gen-286:** "işyeri konseyi" is a literal translation of Betriebsrat. The explanation has our usual term.
+- **gen-290:** reklamieren has no single Turkish word. The answer is "satıcıya şikâyette bulunmak" (complain to the seller).
+
+### Facts
+
+- **gen-297:** the official answer is true only if people born in Germany to two immigrant parents are counted. Among people who immigrated themselves, Poland comes first (see `docs/sources.md`). The explanation says so and names Türkei as the answer in the test.
+- **gen-266:** the hours are from German Wikipedia. Local rules differ, so the explanation says "generally".
+- **gen-283:** in some states, the Widerspruch no longer exists in many areas. The explanation says "usually" and points to the Rechtsbehelfsbelehrung.
+- **From general knowledge, without a source:** the Christian origin of the holidays (gen-295), and that a Hauptschule does not lead to the Abitur (gen-261).

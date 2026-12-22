@@ -2745,8 +2745,8 @@
     ],
     "correctIndex": 3,
     "explanation": {
-      "tr": "Friedrich Merz Mayıs 2025'ten beri federal şansölyedir. Gerhard Schröder ve Angela Merkel eski şansölyelerdir. Bu cevap değişebilir: sınavdan önce güncel ismi kontrol et.",
-      "en": "Friedrich Merz has been Federal Chancellor since May 2025. Gerhard Schröder and Angela Merkel are former Chancellors. This answer can change: check the current name before your test."
+      "tr": "Friedrich Merz Mayıs 2025'ten beri federal şansölyedir. Gerhard Schröder ve Angela Merkel eski şansölyelerdir. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "Friedrich Merz has been Federal Chancellor since May 2025. Gerhard Schröder and Angela Merkel are former Chancellors. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
     },
     "translationStatus": "draft"
   },
@@ -2783,8 +2783,8 @@
     ],
     "correctIndex": 0,
     "explanation": {
-      "tr": "2025'teki Federal Meclis seçiminden en büyük iki grup olarak CDU/CSU ve AfD çıktı. Bu cevap güncel siyasete bağlıdır ve değişebilir. Sınavdan önce güncel durumu kontrol et.",
-      "en": "The CDU/CSU and the AfD became the two largest groups in the 2025 Bundestag election. This answer depends on current politics and can change. Check the current situation before your test."
+      "tr": "2025'teki Federal Meclis seçiminden en büyük iki grup olarak CDU/CSU ve AfD çıktı. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "The CDU/CSU and the AfD became the two largest groups in the 2025 Bundestag election. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
     },
     "translationStatus": "draft"
   },
@@ -2859,8 +2859,8 @@
     ],
     "correctIndex": 0,
     "explanation": {
-      "tr": "Almanya'da devlet başkanı (Staatsoberhaupt) federal şansölye değil, federal cumhurbaşkanıdır (Bundespräsident). Bu cevap değişebilir: Frank-Walter Steinmeier'in görev süresi Mart 2027'de doluyor. Sınavdan önce güncel ismi kontrol et.",
-      "en": "In Germany, the head of state (Staatsoberhaupt) is the Federal President (Bundespräsident), not the Federal Chancellor. This answer can change: Frank-Walter Steinmeier's term of office ends in March 2027. Check the current name before your test."
+      "tr": "Almanya'da devlet başkanı (Staatsoberhaupt) federal şansölye değil, federal cumhurbaşkanıdır (Bundespräsident). Frank-Walter Steinmeier'in görev süresi Mart 2027'de doluyor, bu yüzden bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "In Germany, the head of state (Staatsoberhaupt) is the Federal President (Bundespräsident), not the Federal Chancellor. Frank-Walter Steinmeier's term of office ends in March 2027, so this answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
     },
     "translationStatus": "draft"
   },
@@ -8128,8 +8128,8 @@
     ],
     "correctIndex": 2,
     "explanation": {
-      "tr": "Federal İstatistik Dairesine (Statistisches Bundesamt) göre 30 Eylül 2026'da Almanya'da 83,2 milyon kişi yaşıyordu. Testteki resmî cevap 84 milyondur, dört cevap içinde buna en yakın olan da odur. Bu sayı değişebilir, sınavdan önce güncel durumu kontrol et.",
-      "en": "According to the Federal Statistical Office (Statistisches Bundesamt), 83.2 million people lived in Germany on 30 September 2026. The official answer in the test is 84 million, which is also the closest of the four. This number can change, so check the current situation before your test."
+      "tr": "Federal İstatistik Dairesine (Statistisches Bundesamt) göre 30 Eylül 2026'da Almanya'da 83,2 milyon kişi yaşıyordu. Testteki resmî cevap 84 milyondur, dört cevap içinde buna en yakın olan da odur. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "According to the Federal Statistical Office (Statistisches Bundesamt), 83.2 million people lived in Germany on 30 September 2026. The official answer in the test is 84 million, which is also the closest of the four. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
     },
     "translationStatus": "draft"
   },
@@ -9017,8 +9017,8 @@
     ],
     "correctIndex": 3,
     "explanation": {
-      "tr": "Birleşik Krallık 31 Ocak 2020'de Avrupa Birliğinden (Europäische Union) ayrıldı, o zamandan beri 27 üye vardır. Yeni ülkeler katılırsa bu cevap değişebilir. Sınavdan önce güncel sayıyı kontrol et.",
-      "en": "The United Kingdom left the European Union (Europäische Union) on 31 January 2020, and there have been 27 members since then. This answer can change if new countries join. Check the current number before your test."
+      "tr": "Birleşik Krallık 31 Ocak 2020'de Avrupa Birliğinden (Europäische Union) ayrıldı, o zamandan beri 27 üye vardır. Yeni ülkeler katılırsa bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "The United Kingdom left the European Union (Europäische Union) on 31 January 2020, and there have been 27 members since then. This answer can change if new countries join. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
     },
     "translationStatus": "draft"
   },
@@ -9559,72 +9559,114 @@
     "scope": "general",
     "number": 251,
     "text": {
-      "de": "Wenn man in Deutschland ein Kind schlägt, …"
+      "de": "Wenn man in Deutschland ein Kind schlägt, …",
+      "tr": "Almanya'da bir çocuğa vurulursa …",
+      "en": "In Germany, if someone hits a child, …"
     },
     "answers": [
       {
-        "de": "geht das niemanden etwas an."
+        "de": "geht das niemanden etwas an.",
+        "tr": "bu kimseyi ilgilendirmez.",
+        "en": "this is nobody's business."
       },
       {
-        "de": "geht das nur die Familie etwas an."
+        "de": "geht das nur die Familie etwas an.",
+        "tr": "bu yalnızca aileyi ilgilendirir.",
+        "en": "this is only the family's business."
       },
       {
-        "de": "kann man dafür nicht bestraft werden."
+        "de": "kann man dafür nicht bestraft werden.",
+        "tr": "bunun için ceza verilemez.",
+        "en": "they cannot be punished for it."
       },
       {
-        "de": "kann man dafür bestraft werden."
+        "de": "kann man dafür bestraft werden.",
+        "tr": "bunun için ceza verilebilir.",
+        "en": "they can be punished for it."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bir çocuğa vurmak yaralama suçu (Körperverletzung) sayılabilir, bunu yapan anne baba olsa bile. Medeni Kanun'a (Bürgerliches Gesetzbuch) göre çocukların şiddetsiz yetiştirilme hakkı vardır. Bestrafen \"cezalandırmak\" demektir.",
+      "en": "Hitting a child can be a criminal offence (Körperverletzung), even if a parent does it. Under the Civil Code (Bürgerliches Gesetzbuch), children have the right to be brought up without violence. Bestrafen means \"to punish\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-252",
     "scope": "general",
     "number": 252,
     "text": {
-      "de": "In Deutschland …"
+      "de": "In Deutschland …",
+      "tr": "Almanya'da …",
+      "en": "In Germany, …"
     },
     "answers": [
       {
-        "de": "darf man zur gleichen Zeit nur mit einer Partnerin/einem Partner verheiratet sein."
+        "de": "darf man zur gleichen Zeit nur mit einer Partnerin/einem Partner verheiratet sein.",
+        "tr": "aynı anda yalnızca bir eşle evli olunabilir.",
+        "en": "people may only be married to one partner at the same time."
       },
       {
-        "de": "kann man mehrere Ehepartnerinnen/Ehepartner gleichzeitig haben."
+        "de": "kann man mehrere Ehepartnerinnen/Ehepartner gleichzeitig haben.",
+        "tr": "aynı anda birden fazla eşle evli olunabilir.",
+        "en": "people can have several spouses at the same time."
       },
       {
-        "de": "darf man nicht wieder heiraten, wenn man einmal verheiratet war."
+        "de": "darf man nicht wieder heiraten, wenn man einmal verheiratet war.",
+        "tr": "bir kez evlenmiş olan kişi yeniden evlenemez.",
+        "en": "people may not marry again if they have been married once."
       },
       {
-        "de": "darf eine Frau nicht wieder heiraten, wenn ihr Mann gestorben ist."
+        "de": "darf eine Frau nicht wieder heiraten, wenn ihr Mann gestorben ist.",
+        "tr": "kocası ölen bir kadın yeniden evlenemez.",
+        "en": "a woman may not marry again if her husband has died."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Evli bir kişi, bu evlilik sürerken başka biriyle evlenemez. Boşandıktan veya eşi öldükten sonra ise yeniden evlenebilir. Zur gleichen Zeit \"aynı anda\" demektir.",
+      "en": "A married person may not marry someone else while the marriage exists. After a divorce or the death of the spouse, marrying again is allowed. Zur gleichen Zeit means \"at the same time\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-253",
     "scope": "general",
     "number": 253,
     "text": {
-      "de": "Wo müssen Sie sich anmelden, wenn Sie in Deutschland umziehen?"
+      "de": "Wo müssen Sie sich anmelden, wenn Sie in Deutschland umziehen?",
+      "tr": "Almanya'da taşındığınızda nereye kayıt yaptırmanız gerekir?",
+      "en": "Where must you register when you move house in Germany?"
     },
     "answers": [
       {
-        "de": "beim Einwohnermeldeamt"
+        "de": "beim Einwohnermeldeamt",
+        "tr": "nüfus kayıt dairesine",
+        "en": "at the residents' registration office"
       },
       {
-        "de": "beim Standesamt"
+        "de": "beim Standesamt",
+        "tr": "evlendirme dairesine",
+        "en": "at the registry office"
       },
       {
-        "de": "beim Ordnungsamt"
+        "de": "beim Ordnungsamt",
+        "tr": "kamu düzeni dairesine",
+        "en": "at the public order office"
       },
       {
-        "de": "beim Gewerbeamt"
+        "de": "beim Gewerbeamt",
+        "tr": "ticaret dairesine",
+        "en": "at the trade office"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Yeni evine taşındıktan sonra kayıt için iki haftan var. Einwohnermeldeamt kelimesini parçalara ayır: Einwohner \"bir yerde oturan kişi\", melden \"bildirmek\", Amt \"resmî daire\" demektir.",
+      "en": "You have two weeks to register after you move into your new home. Split the word Einwohnermeldeamt into parts: Einwohner means \"resident\", melden \"to report\", and Amt \"office\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-254",
@@ -9669,24 +9711,38 @@
     "scope": "general",
     "number": 255,
     "text": {
-      "de": "Bei Erziehungsproblemen können Eltern in Deutschland Hilfe erhalten vom …"
+      "de": "Bei Erziehungsproblemen können Eltern in Deutschland Hilfe erhalten vom …",
+      "tr": "Almanya'da anne babalar çocuk yetiştirme sorunlarında (Erziehungsprobleme) nereden yardım alabilir?",
+      "en": "In Germany, parents who have problems with bringing up their children (Erziehungsprobleme) can get help from the …"
     },
     "answers": [
       {
-        "de": "Ordnungsamt."
+        "de": "Ordnungsamt.",
+        "tr": "kamu düzeni dairesinden",
+        "en": "public order office."
       },
       {
-        "de": "Schulamt."
+        "de": "Schulamt.",
+        "tr": "okul dairesinden",
+        "en": "schools authority."
       },
       {
-        "de": "Jugendamt."
+        "de": "Jugendamt.",
+        "tr": "gençlik dairesinden",
+        "en": "youth welfare office."
       },
       {
-        "de": "Gesundheitsamt."
+        "de": "Gesundheitsamt.",
+        "tr": "sağlık dairesinden",
+        "en": "public health office."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Gençlik dairesi (Jugendamt) ailelere danışmanlık ve destek sunar. Jugend \"gençlik\" demektir, ama bu daire küçük çocuklar için de çalışır.",
+      "en": "The youth welfare office (Jugendamt) offers families advice and support. Jugend means \"youth\", but this office is there for small children too."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-256",
@@ -9731,144 +9787,228 @@
     "scope": "general",
     "number": 257,
     "text": {
-      "de": "Eine erwachsene Frau möchte in Deutschland das Abitur nachholen. Das kann sie an …"
+      "de": "Eine erwachsene Frau möchte in Deutschland das Abitur nachholen. Das kann sie an …",
+      "tr": "Yetişkin bir kadın Almanya'da Abitur'u sonradan almak istiyor. Bunu nerede yapabilir?",
+      "en": "An adult woman wants to take her Abitur later in life in Germany. She can do this at …"
     },
     "answers": [
       {
-        "de": "einer Hochschule."
+        "de": "einer Hochschule.",
+        "tr": "bir yüksekokulda (Hochschule)",
+        "en": "a higher education institution (Hochschule)."
       },
       {
-        "de": "einem Abendgymnasium."
+        "de": "einem Abendgymnasium.",
+        "tr": "bir akşam lisesinde (Abendgymnasium)",
+        "en": "an evening grammar school (Abendgymnasium)."
       },
       {
-        "de": "einer Hauptschule."
+        "de": "einer Hauptschule.",
+        "tr": "bir temel ortaokulda (Hauptschule)",
+        "en": "a lower secondary school (Hauptschule)."
       },
       {
-        "de": "einer Privatuniversität."
+        "de": "einer Privatuniversität.",
+        "tr": "bir özel üniversitede (Privatuniversität)",
+        "en": "a private university (Privatuniversität)."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Abitur, üniversiteye girmeyi sağlayan okul bitirme belgesidir. Yetişkinler bunun için Abendgymnasium'a gidebilir: Abend \"akşam\" demektir. Hochschule ve üniversite ise normalde Abitur'dan sonra gelir.",
+      "en": "The Abitur is the school-leaving qualification that opens the way to university. Adults can go to an Abendgymnasium for it: Abend means \"evening\". A Hochschule or a university normally comes after the Abitur."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-258",
     "scope": "general",
     "number": 258,
     "text": {
-      "de": "Was darf das Jugendamt in Deutschland?"
+      "de": "Was darf das Jugendamt in Deutschland?",
+      "tr": "Almanya'da gençlik dairesinin (Jugendamt) neye yetkisi vardır?",
+      "en": "What is the youth welfare office (Jugendamt) in Germany allowed to do?"
     },
     "answers": [
       {
-        "de": "Es entscheidet, welche Schule das Kind besucht."
+        "de": "Es entscheidet, welche Schule das Kind besucht.",
+        "tr": "Çocuğun hangi okula gideceğine karar verir.",
+        "en": "It decides which school the child attends."
       },
       {
-        "de": "Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen."
+        "de": "Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen.",
+        "tr": "Dövülen veya aç kalan bir çocuğu ailesinin yanından alabilir.",
+        "en": "It can take a child who is beaten or has to go hungry out of the family."
       },
       {
-        "de": "Es bezahlt das Kindergeld an die Eltern."
+        "de": "Es bezahlt das Kindergeld an die Eltern.",
+        "tr": "Anne babaya çocuk parasını öder.",
+        "en": "It pays child benefit to the parents."
       },
       {
-        "de": "Es kontrolliert, ob das Kind einen Kindergarten besucht."
+        "de": "Es kontrolliert, ob das Kind einen Kindergarten besucht.",
+        "tr": "Çocuğun anaokuluna gidip gitmediğini kontrol eder.",
+        "en": "It checks whether the child attends a kindergarten."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Gençlik dairesi, acil bir tehlike varsa çocuğu geçici olarak güvenli bir yere yerleştirebilir. Anne baba buna karşı çıkarsa kararı aile mahkemesi (Familiengericht) verir. Çocuk parasını (Kindergeld) ise bu daire değil, Familienkasse öder.",
+      "en": "If there is urgent danger, the youth welfare office can take the child to a safe place for the time being. If the parents object, the family court (Familiengericht) decides. Child benefit (Kindergeld) is paid by the Familienkasse, not by this office."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-259",
     "scope": "general",
     "number": 259,
     "text": {
-      "de": "Das Berufsinformationszentrum BIZ bei der Bundesagentur für Arbeit in Deutschland hilft bei der …"
+      "de": "Das Berufsinformationszentrum BIZ bei der Bundesagentur für Arbeit in Deutschland hilft bei der …",
+      "tr": "Almanya'da Federal İş Kurumunun (Bundesagentur für Arbeit) meslek bilgi merkezi (Berufsinformationszentrum, BIZ) …",
+      "en": "The careers information centre (Berufsinformationszentrum, BIZ) of the Federal Employment Agency (Bundesagentur für Arbeit) in Germany helps with …"
     },
     "answers": [
       {
-        "de": "Rentenberechnung."
+        "de": "Rentenberechnung.",
+        "tr": "emekli maaşı hesaplama konusunda yardım eder.",
+        "en": "calculating pensions."
       },
       {
-        "de": "Lehrstellensuche."
+        "de": "Lehrstellensuche.",
+        "tr": "çıraklık yeri arama konusunda yardım eder.",
+        "en": "finding an apprenticeship."
       },
       {
-        "de": "Steuererklärung."
+        "de": "Steuererklärung.",
+        "tr": "vergi beyannamesi konusunda yardım eder.",
+        "en": "tax returns."
       },
       {
-        "de": "Krankenversicherung."
+        "de": "Krankenversicherung.",
+        "tr": "sağlık sigortası konusunda yardım eder.",
+        "en": "health insurance."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "BIZ'de meslekler, meslek eğitimi ve üniversite bölümleri hakkında bilgi bulabilirsin. Lehrstelle \"çıraklık yeri\", Suche \"arama\" demektir.",
+      "en": "At the BIZ, you can find information about occupations, vocational training, and degree courses. Lehrstelle means \"apprenticeship\" and Suche means \"search\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-260",
     "scope": "general",
     "number": 260,
     "text": {
-      "de": "In Deutschland hat ein Kind in der Schule …"
+      "de": "In Deutschland hat ein Kind in der Schule …",
+      "tr": "Almanya'da bir çocuğun okulda …",
+      "en": "In Germany, a child at school has …"
     },
     "answers": [
       {
-        "de": "Recht auf unbegrenzte Freizeit."
+        "de": "Recht auf unbegrenzte Freizeit.",
+        "tr": "sınırsız boş zaman hakkı vardır.",
+        "en": "the right to unlimited free time."
       },
       {
-        "de": "Wahlfreiheit für alle Fächer."
+        "de": "Wahlfreiheit für alle Fächer.",
+        "tr": "bütün dersleri seçme özgürlüğü vardır.",
+        "en": "a free choice of all subjects."
       },
       {
-        "de": "Anspruch auf Schulgeld."
+        "de": "Anspruch auf Schulgeld.",
+        "tr": "okul ücreti alma hakkı vardır.",
+        "en": "a right to receive school fees."
       },
       {
-        "de": "Anwesenheitspflicht."
+        "de": "Anwesenheitspflicht.",
+        "tr": "derslere devam zorunluluğu vardır.",
+        "en": "a duty to attend."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da okula gitme zorunluluğu (Schulpflicht) vardır, bu yüzden öğrencilerin derslere katılması gerekir. Anwesenheit \"hazır bulunma\", Pflicht \"zorunluluk\" demektir.",
+      "en": "School is compulsory in Germany (Schulpflicht), so pupils have to be present in class. Anwesenheit means \"attendance\" and Pflicht means \"duty\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-261",
     "scope": "general",
     "number": 261,
     "text": {
-      "de": "Ein Mann möchte mit 30 Jahren in Deutschland sein Abitur nachholen. Wo kann er das tun? An …"
+      "de": "Ein Mann möchte mit 30 Jahren in Deutschland sein Abitur nachholen. Wo kann er das tun? An …",
+      "tr": "Bir adam 30 yaşında Almanya'da Abitur'unu sonradan almak istiyor. Bunu nerede yapabilir?",
+      "en": "A man wants to take his Abitur later in life in Germany, at the age of 30. Where can he do this? At …"
     },
     "answers": [
       {
-        "de": "einer Hochschule."
+        "de": "einer Hochschule.",
+        "tr": "bir yüksekokulda (Hochschule)",
+        "en": "a higher education institution (Hochschule)."
       },
       {
-        "de": "einem Abendgymnasium."
+        "de": "einem Abendgymnasium.",
+        "tr": "bir akşam lisesinde (Abendgymnasium)",
+        "en": "an evening grammar school (Abendgymnasium)."
       },
       {
-        "de": "einer Hauptschule."
+        "de": "einer Hauptschule.",
+        "tr": "bir temel ortaokulda (Hauptschule)",
+        "en": "a lower secondary school (Hauptschule)."
       },
       {
-        "de": "einer Privatuniversität."
+        "de": "einer Privatuniversität.",
+        "tr": "bir özel üniversitede (Privatuniversität)",
+        "en": "a private university (Privatuniversität)."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Abendgymnasium, Abitur almak isteyen yetişkinler için bir okuldur ve dersler çoğunlukla akşamları yapılır. Etwas nachholen \"bir şeyi sonradan yapmak\" demektir. Hauptschule ise Abitur vermeyen bir okul türüdür.",
+      "en": "An Abendgymnasium is a school for adults who want to take the Abitur, and lessons are mostly in the evening. Etwas nachholen means \"to do something later that you missed\". A Hauptschule is a type of school that does not lead to the Abitur."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-262",
     "scope": "general",
     "number": 262,
     "text": {
-      "de": "Was bedeutet in Deutschland der Grundsatz der Gleichbehandlung?"
+      "de": "Was bedeutet in Deutschland der Grundsatz der Gleichbehandlung?",
+      "tr": "Almanya'da eşit muamele (Gleichbehandlung) ilkesi ne anlama gelir?",
+      "en": "What does the principle of equal treatment (Gleichbehandlung) mean in Germany?"
     },
     "answers": [
       {
-        "de": "Niemand darf z.B. wegen einer Behinderung benachteiligt werden."
+        "de": "Niemand darf z.B. wegen einer Behinderung benachteiligt werden.",
+        "tr": "Hiç kimse örneğin engeli yüzünden mağdur edilemez.",
+        "en": "Nobody may be disadvantaged because of a disability, for example."
       },
       {
-        "de": "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen."
+        "de": "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen.",
+        "tr": "Yeterli kişisel nedenler varsa başka kişiler mağdur edilebilir.",
+        "en": "People may disadvantage others if there are sufficient personal reasons for doing so."
       },
       {
-        "de": "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden."
+        "de": "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden.",
+        "tr": "Mağdur edilen kişiler başkalarına karşı dava açamaz.",
+        "en": "Nobody may take legal action against others if they have been disadvantaged."
       },
       {
-        "de": "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
+        "de": "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden.",
+        "tr": "Kanuna göre herkes her yıl dezavantajlı gruplara para bağışlamak zorundadır.",
+        "en": "It is the law for everyone to donate money to disadvantaged groups every year."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 3. maddesinde şöyle denir: \"Niemand darf wegen seiner Behinderung benachteiligt werden.\" Yani hiç kimse engeli yüzünden mağdur edilemez. Gleich \"eşit\", Behandlung \"muamele\" demektir.",
+      "en": "Article 3 of the constitution says: \"Niemand darf wegen seiner Behinderung benachteiligt werden.\" This means that nobody may be disadvantaged because of their disability. Gleich means \"equal\" and Behandlung means \"treatment\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-263",
@@ -9913,552 +10053,874 @@
     "scope": "general",
     "number": 264,
     "text": {
-      "de": "Zu welchem Fest tragen Menschen in Deutschland bunte Kostüme und Masken?"
+      "de": "Zu welchem Fest tragen Menschen in Deutschland bunte Kostüme und Masken?",
+      "tr": "Almanya'da insanlar hangi kutlamada renkli kostümler giyer ve maske takar?",
+      "en": "At which festival do people in Germany wear colourful costumes and masks?"
     },
     "answers": [
       {
-        "de": "am Rosenmontag"
+        "de": "am Rosenmontag",
+        "tr": "Rosenmontag'da",
+        "en": "on Rosenmontag"
       },
       {
-        "de": "am Maifeiertag"
+        "de": "am Maifeiertag",
+        "tr": "1 Mayıs tatilinde",
+        "en": "on the May Day holiday"
       },
       {
-        "de": "beim Oktoberfest"
+        "de": "beim Oktoberfest",
+        "tr": "Oktoberfest'te",
+        "en": "at the Oktoberfest"
       },
       {
-        "de": "an Pfingsten"
+        "de": "an Pfingsten",
+        "tr": "Pantekot'ta",
+        "en": "at Pentecost"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rosenmontag, karnavalın (Karneval) en önemli günüdür ve özellikle Rheinland bölgesinde kutlanır. Köln, Düsseldorf ve Mainz'taki geçit törenleri çok bilinir. Pfingsten, yani Pantekot ise dinî bir bayramdır.",
+      "en": "Rosenmontag is the high point of carnival (Karneval) and is celebrated above all in the Rhineland. The parades in Cologne, Düsseldorf, and Mainz are well known. Pentecost (Pfingsten) is a religious festival."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-265",
     "scope": "general",
     "number": 265,
     "text": {
-      "de": "Wohin muss man in Deutschland zuerst gehen, wenn man heiraten möchte?"
+      "de": "Wohin muss man in Deutschland zuerst gehen, wenn man heiraten möchte?",
+      "tr": "Almanya'da evlenmek isteyen biri önce nereye gitmelidir?",
+      "en": "Where must people in Germany go first if they want to get married?"
     },
     "answers": [
       {
-        "de": "zum Einwohnermeldeamt"
+        "de": "zum Einwohnermeldeamt",
+        "tr": "Einwohnermeldeamt'a",
+        "en": "to the residents' registration office"
       },
       {
-        "de": "zum Ordnungsamt"
+        "de": "zum Ordnungsamt",
+        "tr": "Ordnungsamt'a",
+        "en": "to the public order office"
       },
       {
-        "de": "zur Agentur für Arbeit"
+        "de": "zur Agentur für Arbeit",
+        "tr": "Agentur für Arbeit'a",
+        "en": "to the employment office"
       },
       {
-        "de": "zum Standesamt"
+        "de": "zum Standesamt",
+        "tr": "Standesamt'a",
+        "en": "to the registry office"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Standesamt \"evlendirme dairesi\" demektir, evlilik başvurusu orada yapılır. Einwohnermeldeamt nüfus kayıt dairesi, Ordnungsamt kamu düzeni dairesi, Agentur für Arbeit ise iş kurumudur.",
+      "en": "A planned marriage has to be registered at the registry office (Standesamt). The residents' registration office (Einwohnermeldeamt) is where you register your address, and the employment office is called Agentur für Arbeit."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-266",
     "scope": "general",
     "number": 266,
     "text": {
-      "de": "Wann beginnt die gesetzliche Nachtruhe in Deutschland?"
+      "de": "Wann beginnt die gesetzliche Nachtruhe in Deutschland?",
+      "tr": "Almanya'da yasal gece sessizliği (Nachtruhe) ne zaman başlar?",
+      "en": "When does the statutory night-time quiet period (Nachtruhe) begin in Germany?"
     },
     "answers": [
       {
-        "de": "wenn die Sonne untergeht"
+        "de": "wenn die Sonne untergeht",
+        "tr": "güneş battığında",
+        "en": "when the sun sets"
       },
       {
-        "de": "wenn die Nachbarn schlafen gehen"
+        "de": "wenn die Nachbarn schlafen gehen",
+        "tr": "komşular yatmaya gittiğinde",
+        "en": "when the neighbours go to bed"
       },
       {
-        "de": "um 0 Uhr, Mitternacht"
+        "de": "um 0 Uhr, Mitternacht",
+        "tr": "saat 00.00'da, gece yarısı",
+        "en": "at 12 am, midnight"
       },
       {
-        "de": "um 22 Uhr"
+        "de": "um 22 Uhr",
+        "tr": "saat 22.00'de",
+        "en": "at 10 pm"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Gece sessizliği genellikle saat 22.00'den 6.00'ya kadar sürer. Ayrıntılar eyalete ve yere göre değişebilir. Nacht \"gece\", Ruhe \"sessizlik\" demektir.",
+      "en": "The quiet period generally lasts from 10 pm to 6 am. The details can differ depending on the state and the place. Nacht means \"night\" and Ruhe means \"quiet\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-267",
     "scope": "general",
     "number": 267,
     "text": {
-      "de": "Eine junge Frau in Deutschland, 22 Jahre alt, lebt mit ihrem Freund zusammen. Die Eltern der Frau finden das nicht gut, weil ihnen der Freund nicht gefällt. Was können die Eltern tun?"
+      "de": "Eine junge Frau in Deutschland, 22 Jahre alt, lebt mit ihrem Freund zusammen. Die Eltern der Frau finden das nicht gut, weil ihnen der Freund nicht gefällt. Was können die Eltern tun?",
+      "tr": "Almanya'da 22 yaşında genç bir kadın erkek arkadaşıyla birlikte yaşıyor. Kadının anne babası erkek arkadaşından hoşlanmadığı için bunu doğru bulmuyor. Anne baba ne yapabilir?",
+      "en": "A young woman in Germany, 22 years old, lives together with her boyfriend. The woman's parents do not approve because they do not like the boyfriend. What can the parents do?"
     },
     "answers": [
       {
-        "de": "Sie müssen die Entscheidung der volljährigen Tochter respektieren."
+        "de": "Sie müssen die Entscheidung der volljährigen Tochter respektieren.",
+        "tr": "Reşit olan kızlarının kararına saygı göstermeleri gerekir.",
+        "en": "They must respect the decision of their adult daughter."
       },
       {
-        "de": "Sie haben das Recht, die Tochter in die elterliche Wohnung zurückzuholen."
+        "de": "Sie haben das Recht, die Tochter in die elterliche Wohnung zurückzuholen.",
+        "tr": "Kızlarını anne baba evine geri getirme hakları vardır.",
+        "en": "They have the right to bring their daughter back to the parental home."
       },
       {
-        "de": "Sie können zur Polizei gehen und die Tochter anzeigen."
+        "de": "Sie können zur Polizei gehen und die Tochter anzeigen.",
+        "tr": "Polise gidip kızlarını şikâyet edebilirler.",
+        "en": "They can go to the police and report their daughter."
       },
       {
-        "de": "Sie suchen einen anderen Mann für die Tochter."
+        "de": "Sie suchen einen anderen Mann für die Tochter.",
+        "tr": "Kızları için başka bir erkek ararlar.",
+        "en": "They look for another man for their daughter."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da 18 yaşından itibaren reşit (volljährig) olunur. Reşit bir kişi nerede ve kiminle yaşayacağına kendisi karar verir. Respektieren \"saygı göstermek\" demektir.",
+      "en": "In Germany, people come of age (volljährig) at 18. Adults decide for themselves where and with whom they live. Respektieren means \"to respect\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-268",
     "scope": "general",
     "number": 268,
     "text": {
-      "de": "Eine junge Frau will den Führerschein machen. Sie hat Angst vor der Prüfung, weil ihre Muttersprache nicht Deutsch ist. Was ist richtig?"
+      "de": "Eine junge Frau will den Führerschein machen. Sie hat Angst vor der Prüfung, weil ihre Muttersprache nicht Deutsch ist. Was ist richtig?",
+      "tr": "Genç bir kadın ehliyet almak istiyor. Ana dili Almanca olmadığı için sınavdan korkuyor. Hangisi doğrudur?",
+      "en": "A young woman wants to get her driving licence. She is afraid of the test because German is not her native language. What is correct?"
     },
     "answers": [
       {
-        "de": "Sie muss mindestens zehn Jahre in Deutschland leben, bevor sie den Führerschein machen kann."
+        "de": "Sie muss mindestens zehn Jahre in Deutschland leben, bevor sie den Führerschein machen kann.",
+        "tr": "Ehliyet alabilmek için önce en az on yıl Almanya'da yaşaması gerekir.",
+        "en": "She must live in Germany for at least ten years before she can get her driving licence."
       },
       {
-        "de": "Wenn sie kein Deutsch kann, darf sie keinen Führerschein haben."
+        "de": "Wenn sie kein Deutsch kann, darf sie keinen Führerschein haben.",
+        "tr": "Almanca bilmiyorsa ehliyet sahibi olamaz.",
+        "en": "If she does not know German, she is not allowed to have a driving licence."
       },
       {
-        "de": "Sie muss den Führerschein in dem Land machen, in dem man ihre Sprache spricht."
+        "de": "Sie muss den Führerschein in dem Land machen, in dem man ihre Sprache spricht.",
+        "tr": "Ehliyeti, kendi dilinin konuşulduğu ülkede alması gerekir.",
+        "en": "She must get her driving licence in the country where her language is spoken."
       },
       {
-        "de": "Sie kann die Theorie-Prüfung vielleicht in ihrer Muttersprache machen. Es gibt mehr als zehn Sprachen zur Auswahl."
+        "de": "Sie kann die Theorie-Prüfung vielleicht in ihrer Muttersprache machen. Es gibt mehr als zehn Sprachen zur Auswahl.",
+        "tr": "Teori sınavına belki kendi ana dilinde girebilir. Seçilebilecek 10'dan fazla dil vardır.",
+        "en": "She may be able to take the theory test in her native language. There are more than ten languages to choose from."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Teori sınavına Almancanın yanında bazı yabancı dillerde de girilebilir, Türkçe ve İngilizce bunların arasındadır. Her dil sunulmadığı için cevapta vielleicht (belki) kelimesi geçer.",
+      "en": "Besides German, the theory test can be taken in a number of foreign languages, including English and Turkish. Not every language is offered, which is why the answer says vielleicht (perhaps)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-269",
     "scope": "general",
     "number": 269,
     "text": {
-      "de": "In Deutschland haben Kinder ab dem Alter von drei Jahren bis zur Ersteinschulung einen Anspruch auf …"
+      "de": "In Deutschland haben Kinder ab dem Alter von drei Jahren bis zur Ersteinschulung einen Anspruch auf …",
+      "tr": "Almanya'da üç yaşından okula başlayana kadar çocuklar için aşağıdakilerden hangisi yasal bir haktır?",
+      "en": "In Germany, children from the age of three until they start school are entitled to …"
     },
     "answers": [
       {
-        "de": "monatliches Taschengeld."
+        "de": "monatliches Taschengeld.",
+        "tr": "aylık harçlık",
+        "en": "monthly pocket money."
       },
       {
-        "de": "einen Platz in einem Sportverein."
+        "de": "einen Platz in einem Sportverein.",
+        "tr": "bir spor kulübünde yer",
+        "en": "a place in a sports club."
       },
       {
-        "de": "einen Kindergartenplatz."
+        "de": "einen Kindergartenplatz.",
+        "tr": "anaokulunda yer",
+        "en": "a place in a kindergarten."
       },
       {
-        "de": "einen Ferienpass."
+        "de": "einen Ferienpass.",
+        "tr": "tatil etkinlik kartı",
+        "en": "a holiday activity pass."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu hak kanunda yazar. Daha küçük çocukların da bir yaşından itibaren gündüz bakımı için bir yere hakkı vardır. Anspruch \"yasal hak\", Platz \"yer\" demektir.",
+      "en": "This right is laid down by law. Younger children also have a right to a place in day care from the age of one. Anspruch means \"legal entitlement\" and Platz means \"place\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-270",
     "scope": "general",
     "number": 270,
     "text": {
-      "de": "Die Volkshochschule in Deutschland ist eine Einrichtung …"
+      "de": "Die Volkshochschule in Deutschland ist eine Einrichtung …",
+      "tr": "Almanya'da \"Volkshochschule\" …",
+      "en": "In Germany, the \"Volkshochschule\" is an institution …"
     },
     "answers": [
       {
-        "de": "für den Religionsunterricht."
+        "de": "für den Religionsunterricht.",
+        "tr": "din dersi için bir kurumdur.",
+        "en": "for religious education."
       },
       {
-        "de": "nur für Jugendliche."
+        "de": "nur für Jugendliche.",
+        "tr": "yalnızca gençler için bir kurumdur.",
+        "en": "only for young people."
       },
       {
-        "de": "zur Weiterbildung."
+        "de": "zur Weiterbildung.",
+        "tr": "sürekli eğitim için bir kurumdur.",
+        "en": "for continuing education."
       },
       {
-        "de": "nur für Rentnerinnen und Rentner."
+        "de": "nur für Rentnerinnen und Rentner.",
+        "tr": "yalnızca emekliler için bir kurumdur.",
+        "en": "only for pensioners."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Volkshochschule (VHS), Türkiye'deki halk eğitim merkezlerine benzer: herkes orada örneğin dil kursuna gidebilir. Adında Hochschule geçse de üniversite değildir. Weiterbildung kelimesindeki weiter \"daha ileri\" demektir.",
+      "en": "The Volkshochschule (VHS) is an adult education centre, where people can take a language course, for example. It is not a university, although its name contains the word Hochschule. In Weiterbildung, weiter means \"further\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-271",
     "scope": "general",
     "number": 271,
     "text": {
-      "de": "Was ist in Deutschland ein Brauch zu Weihnachten?"
+      "de": "Was ist in Deutschland ein Brauch zu Weihnachten?",
+      "tr": "Aşağıdakilerden hangisi Almanya'da bir Noel geleneğidir?",
+      "en": "What is a Christmas custom in Germany?"
     },
     "answers": [
       {
-        "de": "bunte Eier verstecken"
+        "de": "bunte Eier verstecken",
+        "tr": "renkli yumurtalar saklamak",
+        "en": "hiding coloured eggs"
       },
       {
-        "de": "einen Tannenbaum schmücken"
+        "de": "einen Tannenbaum schmücken",
+        "tr": "bir köknar ağacı süslemek",
+        "en": "decorating a fir tree"
       },
       {
-        "de": "sich mit Masken und Kostümen verkleiden"
+        "de": "sich mit Masken und Kostümen verkleiden",
+        "tr": "maske ve kostümlerle kılık değiştirmek",
+        "en": "dressing up in masks and costumes"
       },
       {
-        "de": "Kürbisse vor die Tür stellen"
+        "de": "Kürbisse vor die Tür stellen",
+        "tr": "kapının önüne balkabağı koymak",
+        "en": "putting pumpkins outside the door"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Diğer gelenekler başka günlere aittir: yumurtalar Paskalya'ya (Ostern), maskeler karnavala (Karneval), balkabakları Halloween'e. Tannenbaum \"köknar ağacı\", schmücken \"süslemek\" demektir.",
+      "en": "The other customs belong to other occasions: eggs to Easter (Ostern), masks to carnival (Karneval), and pumpkins to Halloween. Tannenbaum means \"fir tree\" and schmücken means \"to decorate\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-272",
     "scope": "general",
     "number": 272,
     "text": {
-      "de": "Welche Lebensform ist in Deutschland nicht erlaubt?"
+      "de": "Welche Lebensform ist in Deutschland nicht erlaubt?",
+      "tr": "Almanya'da hangi yaşam biçimine izin verilmez?",
+      "en": "Which way of living is not allowed in Germany?"
     },
     "answers": [
       {
-        "de": "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen."
+        "de": "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen.",
+        "tr": "Bir erkek ve bir kadın boşanmıştır ve yeni partnerleriyle birlikte yaşar.",
+        "en": "A man and a woman are divorced and live with new partners."
       },
       {
-        "de": "Zwei Frauen leben zusammen."
+        "de": "Zwei Frauen leben zusammen.",
+        "tr": "İki kadın birlikte yaşar.",
+        "en": "Two women live together."
       },
       {
-        "de": "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen."
+        "de": "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen.",
+        "tr": "Çocuklarını tek başına yetiştiren bir baba iki çocuğuyla birlikte yaşar.",
+        "en": "A single father lives with his two children."
       },
       {
-        "de": "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
+        "de": "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet.",
+        "tr": "Bir erkek aynı zamanda iki kadınla evlidir.",
+        "en": "A man is married to two women at the same time."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Evli olan biri ikinci bir evlilik yapamaz, kanun bunu suç sayar. Bu kural kadınlar için de erkekler için de geçerlidir. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "Someone who is married may not enter into a second marriage, and doing so is a criminal offence. This rule applies to women and men alike. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-273",
     "scope": "general",
     "number": 273,
     "text": {
-      "de": "Bei Erziehungsproblemen gehen Sie in Deutschland …"
+      "de": "Bei Erziehungsproblemen gehen Sie in Deutschland …",
+      "tr": "Almanya'da çocuk yetiştirme sorunlarında (Erziehungsprobleme) …",
+      "en": "In Germany, if you have problems with bringing up your children (Erziehungsprobleme), you go to the …"
     },
     "answers": [
       {
-        "de": "zur Ärztin/zum Arzt."
+        "de": "zur Ärztin/zum Arzt.",
+        "tr": "doktora gidersiniz.",
+        "en": "doctor."
       },
       {
-        "de": "zum Gesundheitsamt."
+        "de": "zum Gesundheitsamt.",
+        "tr": "sağlık dairesine gidersiniz.",
+        "en": "public health office."
       },
       {
-        "de": "zum Einwohnermeldeamt."
+        "de": "zum Einwohnermeldeamt.",
+        "tr": "nüfus kayıt dairesine gidersiniz.",
+        "en": "residents' registration office."
       },
       {
-        "de": "zum Jugendamt."
+        "de": "zum Jugendamt.",
+        "tr": "gençlik dairesine gidersiniz.",
+        "en": "youth welfare office."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Gençlik dairesi (Jugendamt) anne babalara çocuk yetiştirme konusunda danışmanlık sunar. Erziehung \"yetiştirme, terbiye\" demektir.",
+      "en": "The youth welfare office (Jugendamt) offers parents advice on bringing up children. Erziehung means \"upbringing\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-274",
     "scope": "general",
     "number": 274,
     "text": {
-      "de": "Sie haben in Deutschland absichtlich einen Brief geöffnet, der an eine andere Person adressiert ist. Was haben Sie nicht beachtet?"
+      "de": "Sie haben in Deutschland absichtlich einen Brief geöffnet, der an eine andere Person adressiert ist. Was haben Sie nicht beachtet?",
+      "tr": "Almanya'da başka bir kişiye gönderilmiş bir mektubu bilerek açtınız. Neye uymadınız?",
+      "en": "In Germany, you have deliberately opened a letter that is addressed to another person. What did you fail to respect?"
     },
     "answers": [
       {
-        "de": "das Schweigerecht"
+        "de": "das Schweigerecht",
+        "tr": "susma hakkına",
+        "en": "the right to remain silent"
       },
       {
-        "de": "das Briefgeheimnis"
+        "de": "das Briefgeheimnis",
+        "tr": "mektup gizliliğine",
+        "en": "the privacy of letters"
       },
       {
-        "de": "die Schweigepflicht"
+        "de": "die Schweigepflicht",
+        "tr": "sır saklama yükümlülüğüne",
+        "en": "the duty of confidentiality"
       },
       {
-        "de": "die Meinungsfreiheit"
+        "de": "die Meinungsfreiheit",
+        "tr": "ifade özgürlüğüne",
+        "en": "freedom of expression"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mektup gizliliği (Briefgeheimnis) Anayasa'nın 10. maddesinde yer alır. Başkasına ait kapalı bir mektubu izinsiz açmak suçtur. Brief \"mektup\", Geheimnis \"sır\" demektir.",
+      "en": "The privacy of letters (Briefgeheimnis) is in Article 10 of the constitution. Opening someone else's sealed letter without permission is a criminal offence. Brief means \"letter\" and Geheimnis means \"secret\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-275",
     "scope": "general",
     "number": 275,
     "text": {
-      "de": "Was braucht man in Deutschland für eine Ehescheidung?"
+      "de": "Was braucht man in Deutschland für eine Ehescheidung?",
+      "tr": "Almanya'da boşanmak için ne gerekir?",
+      "en": "What do people need for a divorce in Germany?"
     },
     "answers": [
       {
-        "de": "die Einwilligung der Eltern"
+        "de": "die Einwilligung der Eltern",
+        "tr": "anne babanın onayı",
+        "en": "the consent of the parents"
       },
       {
-        "de": "ein Attest einer Ärztin/eines Arztes"
+        "de": "ein Attest einer Ärztin/eines Arztes",
+        "tr": "bir doktor raporu",
+        "en": "a doctor's certificate"
       },
       {
-        "de": "die Einwilligung der Kinder"
+        "de": "die Einwilligung der Kinder",
+        "tr": "çocukların onayı",
+        "en": "the consent of the children"
       },
       {
-        "de": "die Unterstützung einer Anwältin/eines Anwalts"
+        "de": "die Unterstützung einer Anwältin/eines Anwalts",
+        "tr": "bir avukatın desteği",
+        "en": "the support of a lawyer"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Boşanmaya aile mahkemesi (Familiengericht) karar verir ve boşanma başvurusunu mahkemeye bir avukat sunar. Anwalt \"avukat\", Scheidung \"boşanma\" demektir.",
+      "en": "The family court (Familiengericht) decides on a divorce, and a lawyer has to submit the application to the court. Anwalt means \"lawyer\" and Scheidung means \"divorce\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-276",
     "scope": "general",
     "number": 276,
     "text": {
-      "de": "Was sollten Sie tun, wenn Sie von Ihrer Ansprechpartnerin/Ihrem Ansprechpartner in einer deutschen Behörde schlecht behandelt werden?"
+      "de": "Was sollten Sie tun, wenn Sie von Ihrer Ansprechpartnerin/Ihrem Ansprechpartner in einer deutschen Behörde schlecht behandelt werden?",
+      "tr": "Bir Alman resmî dairesinde sizinle ilgilenen görevli size kötü davranırsa ne yapmalısınız?",
+      "en": "What should you do if your contact person at a German authority treats you badly?"
     },
     "answers": [
       {
-        "de": "Ich kann nichts tun."
+        "de": "Ich kann nichts tun.",
+        "tr": "Hiçbir şey yapamam.",
+        "en": "I cannot do anything."
       },
       {
-        "de": "Ich muss mir diese Behandlung gefallen lassen."
+        "de": "Ich muss mir diese Behandlung gefallen lassen.",
+        "tr": "Bu davranışa katlanmak zorundayım.",
+        "en": "I have to put up with this treatment."
       },
       {
-        "de": "Ich drohe der Person."
+        "de": "Ich drohe der Person.",
+        "tr": "O kişiyi tehdit ederim.",
+        "en": "I threaten the person."
       },
       {
-        "de": "Ich kann mich bei der Behördenleiterin/beim Behördenleiter beschweren."
+        "de": "Ich kann mich bei der Behördenleiterin/beim Behördenleiter beschweren.",
+        "tr": "Dairenin müdürüne şikâyette bulunabilirim.",
+        "en": "I can complain to the head of the authority."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Böyle bir şikâyetin adı Dienstaufsichtsbeschwerde'dir. Bunun için belli bir biçim veya süre yoktur. Sich beschweren \"şikâyet etmek\" demektir.",
+      "en": "This kind of complaint is called a Dienstaufsichtsbeschwerde. It needs no special form and has no deadline. Sich beschweren means \"to complain\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-277",
     "scope": "general",
     "number": 277,
     "text": {
-      "de": "Eine Frau, die ein zweijähriges Kind hat, bewirbt sich in Deutschland um eine Stelle. Was ist ein Beispiel für Diskriminierung? Sie bekommt die Stelle nur deshalb nicht, weil sie …"
+      "de": "Eine Frau, die ein zweijähriges Kind hat, bewirbt sich in Deutschland um eine Stelle. Was ist ein Beispiel für Diskriminierung? Sie bekommt die Stelle nur deshalb nicht, weil sie …",
+      "tr": "İki yaşında çocuğu olan bir kadın Almanya'da bir işe başvuruyor. Hangisi ayrımcılığa (Diskriminierung) örnektir? İşe alınmamasının tek nedeni …",
+      "en": "A woman who has a two-year-old child applies for a job in Germany. What is an example of discrimination (Diskriminierung)? She does not get the job only because she …"
     },
     "answers": [
       {
-        "de": "kein Englisch spricht."
+        "de": "kein Englisch spricht.",
+        "tr": "İngilizce bilmemesidir.",
+        "en": "does not speak English."
       },
       {
-        "de": "zu hohe Gehaltsvorstellungen hat."
+        "de": "zu hohe Gehaltsvorstellungen hat.",
+        "tr": "maaş beklentisinin çok yüksek olmasıdır.",
+        "en": "has salary expectations that are too high."
       },
       {
-        "de": "keine Erfahrungen in diesem Beruf hat."
+        "de": "keine Erfahrungen in diesem Beruf hat.",
+        "tr": "bu meslekte deneyiminin olmamasıdır.",
+        "en": "has no experience in this occupation."
       },
       {
-        "de": "Mutter ist."
+        "de": "Mutter ist.",
+        "tr": "anne olmasıdır.",
+        "en": "is a mother."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Genel Eşit Muamele Kanunu'na (Allgemeines Gleichbehandlungsgesetz, AGG) göre bir kadına iş hayatında anne olduğu için daha kötü davranmak ayrımcılıktır. Dil bilgisi, deneyim ve maaş beklentisi ise işle ilgili nedenlerdir.",
+      "en": "Under the General Equal Treatment Act (Allgemeines Gleichbehandlungsgesetz, AGG), treating a woman less favourably at work because she is a mother is discrimination. Language skills, experience, and salary expectations are reasons that relate to the job."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-278",
     "scope": "general",
     "number": 278,
     "text": {
-      "de": "Ein Mann im Rollstuhl hat sich auf eine Stelle als Buchhalter beworben. Was ist ein Beispiel für Diskriminierung? Er bekommt die Stelle nur deshalb nicht, weil er …"
+      "de": "Ein Mann im Rollstuhl hat sich auf eine Stelle als Buchhalter beworben. Was ist ein Beispiel für Diskriminierung? Er bekommt die Stelle nur deshalb nicht, weil er …",
+      "tr": "Tekerlekli sandalye kullanan bir adam muhasebeci olarak bir işe başvurdu. Hangisi ayrımcılığa (Diskriminierung) örnektir? İşe alınmamasının tek nedeni …",
+      "en": "A man who uses a wheelchair has applied for a job as an accountant. What is an example of discrimination (Diskriminierung)? He does not get the job only because he …"
     },
     "answers": [
       {
-        "de": "im Rollstuhl sitzt."
+        "de": "im Rollstuhl sitzt.",
+        "tr": "tekerlekli sandalye kullanmasıdır.",
+        "en": "uses a wheelchair."
       },
       {
-        "de": "keine Erfahrung hat."
+        "de": "keine Erfahrung hat.",
+        "tr": "deneyiminin olmamasıdır.",
+        "en": "has no experience."
       },
       {
-        "de": "zu hohe Gehaltsvorstellungen hat."
+        "de": "zu hohe Gehaltsvorstellungen hat.",
+        "tr": "maaş beklentisinin çok yüksek olmasıdır.",
+        "en": "has salary expectations that are too high."
       },
       {
-        "de": "kein Englisch spricht."
+        "de": "kein Englisch spricht.",
+        "tr": "İngilizce bilmemesidir.",
+        "en": "does not speak English."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Genel Eşit Muamele Kanunu (Allgemeines Gleichbehandlungsgesetz, AGG) insanları engelleri yüzünden mağdur edilmeye karşı da korur. Bu koruma iş başvurusunda da geçerlidir. Rollstuhl \"tekerlekli sandalye\" demektir.",
+      "en": "The General Equal Treatment Act (Allgemeines Gleichbehandlungsgesetz, AGG) also protects people from being disadvantaged because of a disability. This protection covers job applications too. Rollstuhl means \"wheelchair\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-279",
     "scope": "general",
     "number": 279,
     "text": {
-      "de": "In den meisten Mietshäusern in Deutschland gibt es eine \"Hausordnung\". Was steht in einer solchen \"Hausordnung\"? Sie nennt …"
+      "de": "In den meisten Mietshäusern in Deutschland gibt es eine \"Hausordnung\". Was steht in einer solchen \"Hausordnung\"? Sie nennt …",
+      "tr": "Almanya'da kiralık dairelerin olduğu binaların çoğunda bir \"Hausordnung\" vardır. Böyle bir \"Hausordnung\"da ne yazar?",
+      "en": "Most blocks of rented flats in Germany have a \"Hausordnung\". What does such a \"Hausordnung\" contain? It lists …"
     },
     "answers": [
       {
-        "de": "Regeln für die Benutzung öffentlicher Verkehrsmittel."
+        "de": "Regeln für die Benutzung öffentlicher Verkehrsmittel.",
+        "tr": "toplu taşıma araçlarını kullanma kuralları",
+        "en": "rules for using public transport."
       },
       {
-        "de": "alle Mieterinnen und Mieter im Haus."
+        "de": "alle Mieterinnen und Mieter im Haus.",
+        "tr": "binadaki bütün kiracıların adları",
+        "en": "all the tenants in the building."
       },
       {
-        "de": "Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen."
+        "de": "Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen.",
+        "tr": "binada oturan herkesin uyması gereken kurallar",
+        "en": "rules that all residents must follow."
       },
       {
-        "de": "die Adresse des nächsten Ordnungsamtes."
+        "de": "die Adresse des nächsten Ordnungsamtes.",
+        "tr": "en yakın kamu düzeni dairesinin adresi",
+        "en": "the address of the nearest public order office."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hausordnung \"bina kuralları\" demektir. İçinde örneğin sessizlik saatleri veya merdiven temizliği hakkında kurallar olabilir. Haus \"ev, bina\", Ordnung \"düzen\" demektir.",
+      "en": "Hausordnung means \"house rules\". It can contain rules about quiet hours or cleaning the stairs, for example. Haus means \"house\" or \"building\", and Ordnung means \"order\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-280",
     "scope": "general",
     "number": 280,
     "text": {
-      "de": "Wenn Sie sich in Deutschland gegen einen falschen Steuerbescheid wehren wollen, müssen Sie …"
+      "de": "Wenn Sie sich in Deutschland gegen einen falschen Steuerbescheid wehren wollen, müssen Sie …",
+      "tr": "Almanya'da yanlış bir vergi kararına (Steuerbescheid) karşı kendinizi savunmak istiyorsanız …",
+      "en": "If you want to defend yourself against an incorrect tax assessment (Steuerbescheid) in Germany, you have to …"
     },
     "answers": [
       {
-        "de": "nichts machen."
+        "de": "nichts machen.",
+        "tr": "hiçbir şey yapmanız gerekmez.",
+        "en": "do nothing."
       },
       {
-        "de": "den Bescheid wegwerfen."
+        "de": "den Bescheid wegwerfen.",
+        "tr": "kararı çöpe atmanız gerekir.",
+        "en": "throw the assessment away."
       },
       {
-        "de": "Einspruch einlegen."
+        "de": "Einspruch einlegen.",
+        "tr": "itirazda bulunmanız gerekir.",
+        "en": "lodge an objection."
       },
       {
-        "de": "warten, bis ein anderer Bescheid kommt."
+        "de": "warten, bis ein anderer Bescheid kommt.",
+        "tr": "başka bir karar gelene kadar beklemeniz gerekir.",
+        "en": "wait until another assessment comes."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İtiraz (Einspruch) vergi dairesine (Finanzamt) yapılır. Bunun için normalde bir ay süren vardır, bu yüzden beklemek doğru değildir. Einspruch einlegen \"itirazda bulunmak\" demektir.",
+      "en": "The objection (Einspruch) goes to the tax office (Finanzamt). You normally have one month for this, so waiting is the wrong choice. Einspruch einlegen means \"to lodge an objection\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-281",
     "scope": "general",
     "number": 281,
     "text": {
-      "de": "Zwei Freunde wollen in ein öffentliches Schwimmbad in Deutschland. Beide haben eine dunkle Hautfarbe und werden deshalb nicht hineingelassen. Welches Recht wird in dieser Situation verletzt? Das Recht auf …"
+      "de": "Zwei Freunde wollen in ein öffentliches Schwimmbad in Deutschland. Beide haben eine dunkle Hautfarbe und werden deshalb nicht hineingelassen. Welches Recht wird in dieser Situation verletzt? Das Recht auf …",
+      "tr": "İki arkadaş Almanya'da halka açık bir yüzme havuzuna girmek istiyor. İkisi de koyu tenli ve bu yüzden içeri alınmıyorlar. Bu durumda hangi hak ihlal edilir?",
+      "en": "Two friends want to go to a public swimming pool in Germany. Both have dark skin and are not let in for this reason. Which right is violated in this situation? The right to …"
     },
     "answers": [
       {
-        "de": "Meinungsfreiheit"
+        "de": "Meinungsfreiheit",
+        "tr": "ifade özgürlüğü hakkı",
+        "en": "freedom of expression"
       },
       {
-        "de": "Gleichbehandlung"
+        "de": "Gleichbehandlung",
+        "tr": "eşit muamele hakkı",
+        "en": "equal treatment"
       },
       {
-        "de": "Versammlungsfreiheit"
+        "de": "Versammlungsfreiheit",
+        "tr": "toplanma özgürlüğü hakkı",
+        "en": "freedom of assembly"
       },
       {
-        "de": "Freizügigkeit"
+        "de": "Freizügigkeit",
+        "tr": "yerleşme ve dolaşım özgürlüğü hakkı",
+        "en": "freedom of movement"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 3. maddesine göre herkes kanun önünde eşittir ve hiç kimse örneğin kökeni yüzünden mağdur edilemez. Ten rengi yüzünden birini içeri almamak ırkçı ayrımcılıktır. Gleichbehandlung \"eşit muamele\" demektir.",
+      "en": "Under Article 3 of the constitution, all people are equal before the law, and nobody may be disadvantaged because of their origin, for example. Refusing someone entry because of the colour of their skin is racial discrimination. Gleichbehandlung means \"equal treatment\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-282",
     "scope": "general",
     "number": 282,
     "text": {
-      "de": "Welches Ehrenamt müssen deutsche Staatsbürgerinnen und Staatsbürger übernehmen, wenn sie dazu aufgefordert werden?"
+      "de": "Welches Ehrenamt müssen deutsche Staatsbürgerinnen und Staatsbürger übernehmen, wenn sie dazu aufgefordert werden?",
+      "tr": "Alman vatandaşları, kendilerinden istendiğinde hangi ücretsiz işi (Ehrenamt) üstlenmek zorundadır?",
+      "en": "Which unpaid role (Ehrenamt) must German citizens take on if they are asked to?"
     },
     "answers": [
       {
-        "de": "Vereinstrainerin/Vereinstrainer"
+        "de": "Vereinstrainerin/Vereinstrainer",
+        "tr": "kulüp antrenörlüğü",
+        "en": "club coach"
       },
       {
-        "de": "Wahlhelferin/Wahlhelfer"
+        "de": "Wahlhelferin/Wahlhelfer",
+        "tr": "sandık görevliliği",
+        "en": "polling station volunteer"
       },
       {
-        "de": "Bibliotheksaufsicht"
+        "de": "Bibliotheksaufsicht",
+        "tr": "kütüphane gözetmenliği",
+        "en": "library supervisor"
       },
       {
-        "de": "Lehrerin/Lehrer"
+        "de": "Lehrerin/Lehrer",
+        "tr": "öğretmenlik",
+        "en": "teacher"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu kural Federal Seçim Kanunu'nda (Bundeswahlgesetz) yer alır ve seçme hakkı olan herkes için geçerlidir. Bu iş yalnızca önemli nedenlerle reddedilebilir. Wahl \"seçim\", Helfer \"yardımcı\" demektir.",
+      "en": "This rule is in the Federal Elections Act (Bundeswahlgesetz) and applies to everyone who has the right to vote. The role can only be refused for important reasons. Wahl means \"election\" and Helfer means \"helper\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-283",
     "scope": "general",
     "number": 283,
     "text": {
-      "de": "Was tun Sie, wenn Sie eine falsche Rechnung von einer deutschen Behörde bekommen?"
+      "de": "Was tun Sie, wenn Sie eine falsche Rechnung von einer deutschen Behörde bekommen?",
+      "tr": "Bir Alman resmî makamından yanlış bir fatura alırsanız ne yaparsınız?",
+      "en": "What do you do if you receive an incorrect bill from a German authority?"
     },
     "answers": [
       {
-        "de": "Ich lasse die Rechnung liegen."
+        "de": "Ich lasse die Rechnung liegen.",
+        "tr": "Faturayı bir kenarda bırakırım.",
+        "en": "I leave the bill lying around."
       },
       {
-        "de": "Ich lege Widerspruch bei der Behörde ein."
+        "de": "Ich lege Widerspruch bei der Behörde ein.",
+        "tr": "Makama itirazda bulunurum.",
+        "en": "I lodge an objection with the authority."
       },
       {
-        "de": "Ich schicke die Rechnung an die Behörde zurück."
+        "de": "Ich schicke die Rechnung an die Behörde zurück.",
+        "tr": "Faturayı makama geri gönderirim.",
+        "en": "I send the bill back to the authority."
       },
       {
-        "de": "Ich gehe mit der Rechnung zum Finanzamt."
+        "de": "Ich gehe mit der Rechnung zum Finanzamt.",
+        "tr": "Faturayla vergi dairesine giderim.",
+        "en": "I go to the tax office with the bill."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Widerspruch \"itiraz\" demektir. Süreye dikkat et, çoğunlukla bir aydır. Hangi itiraz yolunun geçerli olduğu genellikle yazının sonunda Rechtsbehelfsbelehrung başlığı altında yazar.",
+      "en": "Widerspruch means \"objection\". Watch the deadline, which is usually one month. The letter normally says at the end, under Rechtsbehelfsbelehrung, how you can object."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-284",
     "scope": "general",
     "number": 284,
     "text": {
-      "de": "Was man für die Arbeit können muss, ändert sich in Zukunft sehr schnell. Was kann man tun?"
+      "de": "Was man für die Arbeit können muss, ändert sich in Zukunft sehr schnell. Was kann man tun?",
+      "tr": "İş için bilinmesi gerekenler gelecekte çok hızlı değişecek. Ne yapılabilir?",
+      "en": "What people need to be able to do for work will change very quickly in the future. What can people do?"
     },
     "answers": [
       {
-        "de": "Es ist egal, was man lernt."
+        "de": "Es ist egal, was man lernt.",
+        "tr": "Ne öğrenildiği fark etmez.",
+        "en": "It does not matter what people learn."
       },
       {
-        "de": "Erwachsene müssen auch nach der Ausbildung immer weiter lernen."
+        "de": "Erwachsene müssen auch nach der Ausbildung immer weiter lernen.",
+        "tr": "Yetişkinler meslek eğitiminden sonra da sürekli öğrenmeye devam etmelidir.",
+        "en": "Adults must keep on learning even after their training."
       },
       {
-        "de": "Kinder lernen in der Schule alles, was im Beruf wichtig ist. Nach der Schule muss man nicht weiter lernen."
+        "de": "Kinder lernen in der Schule alles, was im Beruf wichtig ist. Nach der Schule muss man nicht weiter lernen.",
+        "tr": "Çocuklar meslekte önemli olan her şeyi okulda öğrenir. Okuldan sonra öğrenmeye devam etmek gerekmez.",
+        "en": "Children learn everything that is important for work at school. After school, people do not need to keep on learning."
       },
       {
-        "de": "Alle müssen früher aufhören zu arbeiten, weil sich alles ändert."
+        "de": "Alle müssen früher aufhören zu arbeiten, weil sich alles ändert.",
+        "tr": "Her şey değiştiği için herkes çalışmayı daha erken bırakmalıdır.",
+        "en": "Everyone must stop working earlier because everything is changing."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almancada buna lebenslanges Lernen, yani \"hayat boyu öğrenme\" denir. Örneğin Volkshochschule'de yetişkinler için kurslar vardır. Weiter lernen \"öğrenmeye devam etmek\" demektir.",
+      "en": "In German, this is called lebenslanges Lernen, \"lifelong learning\". The Volkshochschule, for example, offers courses for adults. Weiter lernen means \"to keep on learning\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-285",
     "scope": "general",
     "number": 285,
     "text": {
-      "de": "Frau Frost arbeitet als fest angestellte Mitarbeiterin in einem Büro. Was muss sie nicht von ihrem Gehalt bezahlen?"
+      "de": "Frau Frost arbeitet als fest angestellte Mitarbeiterin in einem Büro. Was muss sie nicht von ihrem Gehalt bezahlen?",
+      "tr": "Bayan Frost bir büroda sürekli kadroda çalışıyor. Aşağıdakilerden hangisini maaşından ödemek zorunda değildir?",
+      "en": "Ms Frost works in an office as a permanent employee. What does she not have to pay from her salary?"
     },
     "answers": [
       {
-        "de": "Lohnsteuer"
+        "de": "Lohnsteuer",
+        "tr": "ücret vergisi",
+        "en": "wage tax"
       },
       {
-        "de": "Beiträge zur Arbeitslosenversicherung"
+        "de": "Beiträge zur Arbeitslosenversicherung",
+        "tr": "işsizlik sigortası primleri",
+        "en": "contributions to unemployment insurance"
       },
       {
-        "de": "Beiträge zur Renten- und Krankenversicherung"
+        "de": "Beiträge zur Renten- und Krankenversicherung",
+        "tr": "emeklilik ve sağlık sigortası primleri",
+        "en": "contributions to pension and health insurance"
       },
       {
-        "de": "Umsatzsteuer"
+        "de": "Umsatzsteuer",
+        "tr": "katma değer vergisi",
+        "en": "value added tax"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Katma değer vergisini (Umsatzsteuer) şirketler vergi dairesine öder. Bu vergi ürünlerin fiyatına dâhildir, maaştan kesilmez. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "Businesses pay value added tax (Umsatzsteuer) to the tax office. It is included in the price of goods and is not deducted from a salary. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-286",
     "scope": "general",
     "number": 286,
     "text": {
-      "de": "Welche Organisation in einer Firma hilft den Arbeitnehmerinnen und Arbeitnehmern bei Problemen mit der Arbeitgeberin/dem Arbeitgeber?"
+      "de": "Welche Organisation in einer Firma hilft den Arbeitnehmerinnen und Arbeitnehmern bei Problemen mit der Arbeitgeberin/dem Arbeitgeber?",
+      "tr": "Bir firmada hangi kuruluş, işverenle sorun yaşayan çalışanlara yardım eder?",
+      "en": "Which organisation in a company helps employees who have problems with their employer?"
     },
     "answers": [
       {
-        "de": "der Betriebsrat"
+        "de": "der Betriebsrat",
+        "tr": "Betriebsrat (işyeri konseyi)",
+        "en": "the Betriebsrat (works council)"
       },
       {
-        "de": "die Betriebsprüferin/der Betriebsprüfer"
+        "de": "die Betriebsprüferin/der Betriebsprüfer",
+        "tr": "Betriebsprüfer (vergi denetçisi)",
+        "en": "the Betriebsprüfer (tax auditor)"
       },
       {
-        "de": "die Betriebsgruppe"
+        "de": "die Betriebsgruppe",
+        "tr": "Betriebsgruppe (işyeri grubu)",
+        "en": "the Betriebsgruppe (workplace group)"
       },
       {
-        "de": "das Betriebsmanagement"
+        "de": "das Betriebsmanagement",
+        "tr": "Betriebsmanagement (işletme yönetimi)",
+        "en": "the Betriebsmanagement (company management)"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Betriebsrat, çalışanların seçtiği işyeri çalışan temsilciliğidir. Çalışanların şikâyetlerini alır ve haklı bulursa işverenle görüşür. Betrieb \"işyeri, işletme\", Rat burada \"kurul\" demektir.",
+      "en": "The Betriebsrat is elected by the employees. It receives their complaints and takes them up with the employer if it finds them justified. Betrieb means \"company\" or \"workplace\", and Rat means \"council\" here."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-287",
@@ -10503,312 +10965,494 @@
     "scope": "general",
     "number": 288,
     "text": {
-      "de": "Woraus begründet sich Deutschlands besondere Verantwortung für Israel?"
+      "de": "Woraus begründet sich Deutschlands besondere Verantwortung für Israel?",
+      "tr": "Almanya'nın İsrail'e karşı özel sorumluluğu nereden kaynaklanır?",
+      "en": "What is the basis of Germany's special responsibility for Israel?"
     },
     "answers": [
       {
-        "de": "aus der Mitgliedschaft in der Europäischen Union (EU)"
+        "de": "aus der Mitgliedschaft in der Europäischen Union (EU)",
+        "tr": "Avrupa Birliği (AB) üyeliğinden",
+        "en": "its membership of the European Union (EU)"
       },
       {
-        "de": "aus den nationalsozialistischen Verbrechen gegen Juden"
+        "de": "aus den nationalsozialistischen Verbrechen gegen Juden",
+        "tr": "Yahudilere karşı işlenen nasyonal sosyalist suçlardan",
+        "en": "the National Socialist crimes against Jews"
       },
       {
-        "de": "aus dem Grundgesetz der Bundesrepublik Deutschland"
+        "de": "aus dem Grundgesetz der Bundesrepublik Deutschland",
+        "tr": "Almanya Federal Cumhuriyeti Anayasası'ndan",
+        "en": "the constitution of the Federal Republic of Germany"
       },
       {
-        "de": "aus der christlichen Tradition"
+        "de": "aus der christlichen Tradition",
+        "tr": "Hristiyan geleneğinden",
+        "en": "the Christian tradition"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Naziler yaklaşık altı milyon Yahudi'yi öldürdü. Bu soykırıma Holokost (Holocaust) veya Şoa (Shoah) denir. Almanya'nın özel sorumluluğu buradan gelir. Verbrechen \"suç\", Verantwortung \"sorumluluk\" demektir.",
+      "en": "The Nazis murdered around six million Jews. This genocide is called the Holocaust or the Shoah. Germany's special responsibility comes from this. Verbrechen means \"crime\" and Verantwortung means \"responsibility\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-289",
     "scope": "general",
     "number": 289,
     "text": {
-      "de": "Ein Mann mit dunkler Hautfarbe bewirbt sich um eine Stelle als Kellner in einem Restaurant in Deutschland. Was ist ein Beispiel für Diskriminierung? Er bekommt die Stelle nur deshalb nicht, weil …"
+      "de": "Ein Mann mit dunkler Hautfarbe bewirbt sich um eine Stelle als Kellner in einem Restaurant in Deutschland. Was ist ein Beispiel für Diskriminierung? Er bekommt die Stelle nur deshalb nicht, weil …",
+      "tr": "Koyu tenli bir adam Almanya'da bir restorana garson olarak başvuruyor. Hangisi ayrımcılığa (Diskriminierung) örnektir? İşe alınmamasının tek nedeni …",
+      "en": "A man with dark skin applies for a job as a waiter in a restaurant in Germany. What is an example of discrimination (Diskriminierung)? He does not get the job only because …"
     },
     "answers": [
       {
-        "de": "seine Deutschkenntnisse zu gering sind."
+        "de": "seine Deutschkenntnisse zu gering sind.",
+        "tr": "Almanca bilgisinin çok az olmasıdır.",
+        "en": "his knowledge of German is too limited."
       },
       {
-        "de": "er zu hohe Gehaltsvorstellungen hat."
+        "de": "er zu hohe Gehaltsvorstellungen hat.",
+        "tr": "maaş beklentisinin çok yüksek olmasıdır.",
+        "en": "his salary expectations are too high."
       },
       {
-        "de": "er eine dunkle Haut hat."
+        "de": "er eine dunkle Haut hat.",
+        "tr": "koyu tenli olmasıdır.",
+        "en": "he has dark skin."
       },
       {
-        "de": "er keine Erfahrungen im Beruf hat."
+        "de": "er keine Erfahrungen im Beruf hat.",
+        "tr": "bu meslekte deneyiminin olmamasıdır.",
+        "en": "he has no experience in the job."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Genel Eşit Muamele Kanunu (Allgemeines Gleichbehandlungsgesetz, AGG) iş başvurusunda ırkçı nedenlerle veya etnik köken yüzünden ayrımcılığı yasaklar. Hautfarbe \"ten rengi\" demektir.",
+      "en": "The General Equal Treatment Act (Allgemeines Gleichbehandlungsgesetz, AGG) forbids discrimination in job applications on racist grounds or because of ethnic origin. Hautfarbe means \"skin colour\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-290",
     "scope": "general",
     "number": 290,
     "text": {
-      "de": "Sie haben in Deutschland einen Fernseher gekauft. Zu Hause packen Sie den Fernseher aus, doch er funktioniert nicht. Der Fernseher ist kaputt. Was können Sie machen?"
+      "de": "Sie haben in Deutschland einen Fernseher gekauft. Zu Hause packen Sie den Fernseher aus, doch er funktioniert nicht. Der Fernseher ist kaputt. Was können Sie machen?",
+      "tr": "Almanya'da bir televizyon satın aldınız. Evde televizyonu paketinden çıkarıyorsunuz, ama çalışmıyor. Televizyon bozuk. Ne yapabilirsiniz?",
+      "en": "You have bought a television in Germany. At home, you unpack the television, but it does not work. The television is broken. What can you do?"
     },
     "answers": [
       {
-        "de": "eine Anzeige schreiben"
+        "de": "eine Anzeige schreiben",
+        "tr": "suç duyurusu yazmak",
+        "en": "write a report to the police"
       },
       {
-        "de": "den Fernseher reklamieren"
+        "de": "den Fernseher reklamieren",
+        "tr": "televizyon için satıcıya şikâyette bulunmak",
+        "en": "complain to the seller about the television"
       },
       {
-        "de": "das Gerät ungefragt austauschen"
+        "de": "das Gerät ungefragt austauschen",
+        "tr": "cihazı sormadan değiştirmek",
+        "en": "exchange the device without asking"
       },
       {
-        "de": "die Garantie verlängern"
+        "de": "die Garantie verlängern",
+        "tr": "garantiyi uzatmak",
+        "en": "extend the guarantee"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Satıcıdan tamir veya yeni bir ürün isteyebilirsin. Bu hak normalde teslimden sonra iki yıl geçerlidir. Dikkat: reklamieren \"reklam yapmak\" değil, \"kusurlu ürünü satıcıya bildirmek\" demektir.",
+      "en": "You can ask the seller for a repair or a replacement. This right normally lasts for two years after delivery. Reklamieren does not mean \"to reclaim\", but \"to complain about faulty goods\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-291",
     "scope": "general",
     "number": 291,
     "text": {
-      "de": "Warum muss man in Deutschland bei der Steuererklärung aufschreiben, ob man zu einer Kirche gehört oder nicht? Weil …"
+      "de": "Warum muss man in Deutschland bei der Steuererklärung aufschreiben, ob man zu einer Kirche gehört oder nicht? Weil …",
+      "tr": "Almanya'da vergi beyannamesine (Steuererklärung) neden bir kiliseye üye olunup olunmadığı yazılmalıdır? Çünkü …",
+      "en": "Why do people in Germany have to state in their tax return (Steuererklärung) whether they belong to a church or not? Because …"
     },
     "answers": [
       {
-        "de": "es eine Kirchensteuer gibt, die an die Einkommen- und Lohnsteuer geknüpft ist."
+        "de": "es eine Kirchensteuer gibt, die an die Einkommen- und Lohnsteuer geknüpft ist.",
+        "tr": "gelir ve ücret vergisine bağlı bir kilise vergisi vardır.",
+        "en": "there is a church tax that is linked to income tax and wage tax."
       },
       {
-        "de": "das für die Statistik in Deutschland wichtig ist."
+        "de": "das für die Statistik in Deutschland wichtig ist.",
+        "tr": "bu, Almanya'daki istatistikler için önemlidir.",
+        "en": "this is important for statistics in Germany."
       },
       {
-        "de": "man mehr Steuern zahlen muss, wenn man nicht zu einer Kirche gehört."
+        "de": "man mehr Steuern zahlen muss, wenn man nicht zu einer Kirche gehört.",
+        "tr": "bir kiliseye üye olmayanlar daha fazla vergi ödemek zorundadır.",
+        "en": "people have to pay more tax if they do not belong to a church."
       },
       {
-        "de": "die Kirche für die Steuererklärung verantwortlich ist."
+        "de": "die Kirche für die Steuererklärung verantwortlich ist.",
+        "tr": "vergi beyannamesinden kilise sorumludur.",
+        "en": "the church is responsible for the tax return."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Kilise vergisini (Kirchensteuer) bu vergiyi alan kiliselerin üyeleri öder, özellikle Katolik ve Protestan kiliselerinin üyeleri. Vergiyi genellikle vergi dairesi (Finanzamt) kiliseler adına toplar. Kirche \"kilise\", Steuer \"vergi\" demektir.",
+      "en": "Church tax (Kirchensteuer) is paid by members of the churches that charge it, above all the Catholic and Protestant churches. The tax office (Finanzamt) usually collects it for them. Kirche means \"church\" and Steuer means \"tax\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-292",
     "scope": "general",
     "number": 292,
     "text": {
-      "de": "Die Menschen in Deutschland leben nach dem Grundsatz der religiösen Toleranz. Was bedeutet das?"
+      "de": "Die Menschen in Deutschland leben nach dem Grundsatz der religiösen Toleranz. Was bedeutet das?",
+      "tr": "Almanya'da insanlar dinî hoşgörü (religiöse Toleranz) ilkesine göre yaşar. Bu ne demektir?",
+      "en": "People in Germany live by the principle of religious tolerance (religiöse Toleranz). What does that mean?"
     },
     "answers": [
       {
-        "de": "Es dürfen keine Moscheen gebaut werden."
+        "de": "Es dürfen keine Moscheen gebaut werden.",
+        "tr": "Cami yapılmasına izin verilmez.",
+        "en": "No mosques may be built."
       },
       {
-        "de": "Alle Menschen glauben an Gott."
+        "de": "Alle Menschen glauben an Gott.",
+        "tr": "Bütün insanlar Tanrı'ya inanır.",
+        "en": "All people believe in God."
       },
       {
-        "de": "Jeder kann glauben, was er möchte."
+        "de": "Jeder kann glauben, was er möchte.",
+        "tr": "Herkes istediği şeye inanabilir.",
+        "en": "Everyone can believe what they want."
       },
       {
-        "de": "Der Staat entscheidet, an welchen Gott die Menschen glauben."
+        "de": "Der Staat entscheidet, an welchen Gott die Menschen glauben.",
+        "tr": "İnsanların hangi tanrıya inanacağına devlet karar verir.",
+        "en": "The state decides which god people believe in."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Din özgürlüğü (Religionsfreiheit) Anayasa'nın 4. maddesinde yer alır ve herkes için geçerlidir. Hiçbir dine inanmamak da bu özgürlüğe dâhildir. Glauben \"inanmak\" demektir.",
+      "en": "Freedom of religion (Religionsfreiheit) is in Article 4 of the constitution and applies to everyone. It also includes the freedom not to believe in any religion. Glauben means \"to believe\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-293",
     "scope": "general",
     "number": 293,
     "text": {
-      "de": "Was ist in Deutschland ein Brauch zu Ostern?"
+      "de": "Was ist in Deutschland ein Brauch zu Ostern?",
+      "tr": "Aşağıdakilerden hangisi Almanya'da bir Paskalya geleneğidir?",
+      "en": "What is an Easter custom in Germany?"
     },
     "answers": [
       {
-        "de": "Kürbisse vor die Tür stellen"
+        "de": "Kürbisse vor die Tür stellen",
+        "tr": "kapının önüne balkabağı koymak",
+        "en": "putting pumpkins outside the door"
       },
       {
-        "de": "einen Tannenbaum schmücken"
+        "de": "einen Tannenbaum schmücken",
+        "tr": "bir köknar ağacı süslemek",
+        "en": "decorating a fir tree"
       },
       {
-        "de": "Eier bemalen"
+        "de": "Eier bemalen",
+        "tr": "yumurta boyamak",
+        "en": "painting eggs"
       },
       {
-        "de": "Raketen in die Luft schießen"
+        "de": "Raketen in die Luft schießen",
+        "tr": "havai fişek atmak",
+        "en": "shooting rockets into the air"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ostern \"Paskalya\", Eier \"yumurtalar\", bemalen \"boyamak\" demektir. Süslenen ağaç Noel'e (Weihnachten), havai fişekler yılbaşı gecesine (Silvester), balkabakları Halloween'e aittir.",
+      "en": "Ostern means \"Easter\", Eier \"eggs\", and bemalen \"to paint\". The decorated tree belongs to Christmas (Weihnachten), fireworks to New Year's Eve (Silvester), and pumpkins to Halloween."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-294",
     "scope": "general",
     "number": 294,
     "text": {
-      "de": "Pfingsten ist ein …"
+      "de": "Pfingsten ist ein …",
+      "tr": "\"Pfingsten\" …",
+      "en": "\"Pfingsten\" is a …"
     },
     "answers": [
       {
-        "de": "christlicher Feiertag."
+        "de": "christlicher Feiertag.",
+        "tr": "bir Hristiyan bayramıdır.",
+        "en": "Christian holiday."
       },
       {
-        "de": "deutscher Gedenktag."
+        "de": "deutscher Gedenktag.",
+        "tr": "bir Alman anma günüdür.",
+        "en": "German day of remembrance."
       },
       {
-        "de": "internationaler Trauertag."
+        "de": "internationaler Trauertag.",
+        "tr": "uluslararası bir yas günüdür.",
+        "en": "international day of mourning."
       },
       {
-        "de": "bayerischer Brauch."
+        "de": "bayerischer Brauch.",
+        "tr": "bir Bayern geleneğidir.",
+        "en": "Bavarian custom."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Pfingsten'in Türkçesi Pantekot'tur. Bu bayram Paskalya'dan yedi hafta sonra kutlanır ve Hristiyanlıkta Kutsal Ruh'un gelişini anlatır. Feiertag \"bayram, tatil günü\" demektir.",
+      "en": "The English name of Pfingsten is Pentecost or Whitsun. It is celebrated seven weeks after Easter and marks the coming of the Holy Spirit in Christianity. Feiertag means \"holiday\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-295",
     "scope": "general",
     "number": 295,
     "text": {
-      "de": "Welche Religion hat die europäische und deutsche Kultur geprägt?"
+      "de": "Welche Religion hat die europäische und deutsche Kultur geprägt?",
+      "tr": "Avrupa ve Alman kültürünü hangi din şekillendirmiştir?",
+      "en": "Which religion has shaped European and German culture?"
     },
     "answers": [
       {
-        "de": "der Hinduismus"
+        "de": "der Hinduismus",
+        "tr": "Hinduizm",
+        "en": "Hinduism"
       },
       {
-        "de": "das Christentum"
+        "de": "das Christentum",
+        "tr": "Hristiyanlık",
+        "en": "Christianity"
       },
       {
-        "de": "der Buddhismus"
+        "de": "der Buddhismus",
+        "tr": "Budizm",
+        "en": "Buddhism"
       },
       {
-        "de": "der Islam"
+        "de": "der Islam",
+        "tr": "İslam",
+        "en": "Islam"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da birçok tatil gününün kökeni Hristiyanlıktır (Christentum), örneğin Noel (Weihnachten) ve Paskalya (Ostern). Bugün Almanya'da farklı dinlerden ve hiçbir dine bağlı olmayan insanlar yaşar. Prägen \"şekillendirmek\" demektir.",
+      "en": "Many holidays in Germany come from Christianity (Christentum), for example Christmas (Weihnachten) and Easter (Ostern). Today, people of different religions and of no religion live in Germany. Prägen means \"to shape\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-296",
     "scope": "general",
     "number": 296,
     "text": {
-      "de": "In Deutschland nennt man die letzten vier Wochen vor Weihnachten …"
+      "de": "In Deutschland nennt man die letzten vier Wochen vor Weihnachten …",
+      "tr": "Almanya'da Noel'den önceki son dört haftaya ne ad verilir?",
+      "en": "In Germany, the last four weeks before Christmas are called …"
     },
     "answers": [
       {
-        "de": "den Buß- und Bettag."
+        "de": "den Buß- und Bettag.",
+        "tr": "Buß- und Bettag (Tövbe ve Dua Günü)",
+        "en": "Buß- und Bettag (Day of Repentance and Prayer)."
       },
       {
-        "de": "das Erntedankfest."
+        "de": "das Erntedankfest.",
+        "tr": "Erntedankfest (Hasat Şükran Bayramı)",
+        "en": "Erntedankfest (harvest festival)."
       },
       {
-        "de": "die Adventszeit."
+        "de": "die Adventszeit.",
+        "tr": "Adventszeit (Advent dönemi)",
+        "en": "Adventszeit (Advent season)."
       },
       {
-        "de": "Allerheiligen."
+        "de": "Allerheiligen.",
+        "tr": "Allerheiligen (Tüm Azizler Günü)",
+        "en": "Allerheiligen (All Saints' Day)."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Advent kelimesi Latinceden gelir ve \"varış\" demektir. Bu dönemde Noel'den önceki dört pazar günü vardır. Allerheiligen ise 1 Kasım'dadır.",
+      "en": "The word Advent comes from Latin and means \"arrival\". The season includes the four Sundays before Christmas. Allerheiligen is on 1 November."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-297",
     "scope": "general",
     "number": 297,
     "text": {
-      "de": "Aus welchem Land sind die meisten Migrantinnen und Migranten nach Deutschland gekommen?"
+      "de": "Aus welchem Land sind die meisten Migrantinnen und Migranten nach Deutschland gekommen?",
+      "tr": "Almanya'ya en çok göçmen hangi ülkeden gelmiştir?",
+      "en": "From which country have the most migrants come to Germany?"
     },
     "answers": [
       {
-        "de": "Italien"
+        "de": "Italien",
+        "tr": "İtalya'dan",
+        "en": "Italy"
       },
       {
-        "de": "Polen"
+        "de": "Polen",
+        "tr": "Polonya'dan",
+        "en": "Poland"
       },
       {
-        "de": "Marokko"
+        "de": "Marokko",
+        "tr": "Fas'tan",
+        "en": "Morocco"
       },
       {
-        "de": "Türkei"
+        "de": "Türkei",
+        "tr": "Türkiye'den",
+        "en": "Turkey"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sınavdaki doğru cevap Türkei, yani Türkiye'dir. Almanya'da doğan ve anne babasının ikisi de göç etmiş olan kişiler de sayılırsa, 2025'te en büyük grup Türkiye kökenlilerdi. Yalnızca kendisi göç etmiş olanlar sayılırsa Polonya ilk sıradaydı. Bu cevap değişebilir, sınavdan önce güncel resmî soru kataloğuna bak.",
+      "en": "The correct answer in the test is Türkei (Turkey). In 2025, people with roots in Turkey were the largest group if people born in Germany to two immigrant parents are counted too. Among people who had immigrated themselves, Poland came first. This answer can change, so check the current official question catalogue before your test."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-298",
     "scope": "general",
     "number": 298,
     "text": {
-      "de": "In der DDR lebten vor allem Migrantinnen und Migranten aus …"
+      "de": "In der DDR lebten vor allem Migrantinnen und Migranten aus …",
+      "tr": "Doğu Almanya'da (DDR) özellikle hangi ülkelerden göçmenler yaşıyordu?",
+      "en": "The migrants who lived in the GDR (DDR) came mainly from …"
     },
     "answers": [
       {
-        "de": "Vietnam, Polen, Mosambik."
+        "de": "Vietnam, Polen, Mosambik.",
+        "tr": "Vietnam, Polonya, Mozambik",
+        "en": "Vietnam, Poland, Mozambique."
       },
       {
-        "de": "Frankreich, Rumänien, Somalia."
+        "de": "Frankreich, Rumänien, Somalia.",
+        "tr": "Fransa, Romanya, Somali",
+        "en": "France, Romania, Somalia."
       },
       {
-        "de": "Chile, Ungarn, Simbabwe."
+        "de": "Chile, Ungarn, Simbabwe.",
+        "tr": "Şili, Macaristan, Zimbabve",
+        "en": "Chile, Hungary, Zimbabwe."
       },
       {
-        "de": "Nordkorea, Mexiko, Ägypten."
+        "de": "Nordkorea, Mexiko, Ägypten.",
+        "tr": "Kuzey Kore, Meksika, Mısır",
+        "en": "North Korea, Mexico, Egypt."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Doğu Almanya bu üç ülkeyle iş gücü anlaşmaları yaptı. Bu anlaşmalarla gelenlere Vertragsarbeiter (sözleşmeli işçi) denirdi. 1989'un sonunda sözleşmeli işçilerin yaklaşık üçte ikisi Vietnamlıydı.",
+      "en": "The GDR signed labour agreements with these three countries. The people who came under them were called Vertragsarbeiter (contract workers). At the end of 1989, about two thirds of the contract workers were Vietnamese."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-299",
     "scope": "general",
     "number": 299,
     "text": {
-      "de": "Ausländische Arbeitnehmerinnen und Arbeitnehmer, die in den 50er und 60er Jahren von der Bundesrepublik Deutschland angeworben wurden, nannte man …"
+      "de": "Ausländische Arbeitnehmerinnen und Arbeitnehmer, die in den 50er und 60er Jahren von der Bundesrepublik Deutschland angeworben wurden, nannte man …",
+      "tr": "50'li ve 60'lı yıllarda Almanya Federal Cumhuriyeti'nin yurt dışından işe aldığı yabancı çalışanlara ne ad verilirdi?",
+      "en": "Foreign workers who were recruited by the Federal Republic of Germany in the 1950s and 1960s were called …"
     },
     "answers": [
       {
-        "de": "Schwarzarbeiterinnen/Schwarzarbeiter."
+        "de": "Schwarzarbeiterinnen/Schwarzarbeiter.",
+        "tr": "Schwarzarbeiter (kaçak işçi)",
+        "en": "Schwarzarbeiter (undeclared workers)."
       },
       {
-        "de": "Gastarbeiterinnen/Gastarbeiter."
+        "de": "Gastarbeiterinnen/Gastarbeiter.",
+        "tr": "Gastarbeiter (misafir işçi)",
+        "en": "Gastarbeiter (guest workers)."
       },
       {
-        "de": "Zeitarbeiterinnen/Zeitarbeiter."
+        "de": "Zeitarbeiterinnen/Zeitarbeiter.",
+        "tr": "Zeitarbeiter (geçici işçi)",
+        "en": "Zeitarbeiter (temporary agency workers)."
       },
       {
-        "de": "Schichtarbeiterinnen/Schichtarbeiter."
+        "de": "Schichtarbeiterinnen/Schichtarbeiter.",
+        "tr": "Schichtarbeiter (vardiyalı işçi)",
+        "en": "Schichtarbeiter (shift workers)."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Gast \"misafir\", Arbeiter \"işçi\" demektir. Başta bu işçilerin yalnızca bir süre kalacağı düşünülüyordu, ama birçoğu Almanya'da kaldı. İşçi alımı 1973'te durduruldu.",
+      "en": "Gast means \"guest\" and Arbeiter means \"worker\". At first, these workers were expected to stay only for a time, but many of them remained in Germany. Recruitment was stopped in 1973."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-300",
     "scope": "general",
     "number": 300,
     "text": {
-      "de": "Aus welchem Land kamen die ersten Gastarbeiterinnen und Gastarbeiter in die Bundesrepublik Deutschland?"
+      "de": "Aus welchem Land kamen die ersten Gastarbeiterinnen und Gastarbeiter in die Bundesrepublik Deutschland?",
+      "tr": "Almanya Federal Cumhuriyeti'ne ilk misafir işçiler (Gastarbeiter) hangi ülkeden geldi?",
+      "en": "From which country did the first guest workers (Gastarbeiter) come to the Federal Republic of Germany?"
     },
     "answers": [
       {
-        "de": "Italien"
+        "de": "Italien",
+        "tr": "İtalya'dan",
+        "en": "Italy"
       },
       {
-        "de": "Spanien"
+        "de": "Spanien",
+        "tr": "İspanya'dan",
+        "en": "Spain"
       },
       {
-        "de": "Portugal"
+        "de": "Portugal",
+        "tr": "Portekiz'den",
+        "en": "Portugal"
       },
       {
-        "de": "Türkei"
+        "de": "Türkei",
+        "tr": "Türkiye'den",
+        "en": "Turkey"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İtalya ile işçi alımı anlaşması (Anwerbeabkommen) 1955'te imzalandı ve bu türden ilk anlaşmaydı. İspanya ile 1960'ta, Türkiye ile 1961'de, Portekiz ile 1964'te anlaşma yapıldı.",
+      "en": "The recruitment agreement (Anwerbeabkommen) with Italy was signed in 1955 and was the first of its kind. Agreements followed with Spain in 1960, Turkey in 1961, and Portugal in 1964."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-001",
@@ -11172,8 +11816,8 @@
     ],
     "correctIndex": 2,
     "explanation": {
-      "tr": "Bayern'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Kural değişebilir, sınavdan önce güncel durumu kontrol et.",
-      "en": "In Bavaria, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. The rule can change, so check the current situation before your test."
+      "tr": "Bayern'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.",
+      "en": "In Bavaria, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test."
     },
     "translationStatus": "draft"
   },

@@ -76,7 +76,7 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 | **correct** | alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören. | iktidar partisine veya partilerine ait olmayan bütün milletvekillerini. | all members of parliament who do not belong to the governing party or parties. |
 
 - **Explanation TR:** Hükümeti kuran partilerin dışında kalan milletvekilleri muhalefeti oluşturur. Muhalefetin önemli bir görevi hükümeti denetlemek ve eleştirmektir.
-- **Explanation EN:** The members of parliament outside the governing parties form the opposition. One of its important tasks is to monitor and criticise the government.
+- **Explanation EN:** The members of parliament outside the governing parties form the opposition. One of its important tasks is to scrutinise and criticise the government.
 
 ## gen-021
 
@@ -143,8 +143,8 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 |  | Bündnis 90/Die Grünen und SPD. | Bündnis 90/Die Grünen ve SPD. | Bündnis 90/Die Grünen and the SPD. |
 |  | Die Linke und CDU/CSU. | Die Linke ve CDU/CSU. | Die Linke and the CDU/CSU. |
 
-- **Explanation TR:** 2025'teki Federal Meclis seçiminden en büyük iki grup olarak CDU/CSU ve AfD çıktı. Bu cevap güncel siyasete bağlıdır ve değişebilir. Sınavdan önce güncel durumu kontrol et.
-- **Explanation EN:** The CDU/CSU and the AfD became the two largest groups in the 2025 Bundestag election. This answer depends on current politics and can change. Check the current situation before your test.
+- **Explanation TR:** 2025'teki Federal Meclis seçiminden en büyük iki grup olarak CDU/CSU ve AfD çıktı. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.
+- **Explanation EN:** The CDU/CSU and the AfD became the two largest groups in the 2025 Bundestag election. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test.
 
 ## gen-075
 
@@ -159,8 +159,8 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 |  | Bodo Ramelow | Bodo Ramelow | Bodo Ramelow |
 |  | Joachim Gauck | Joachim Gauck | Joachim Gauck |
 
-- **Explanation TR:** Almanya'da devlet başkanı (Staatsoberhaupt) federal şansölye değil, federal cumhurbaşkanıdır (Bundespräsident). Bu cevap değişebilir: Frank-Walter Steinmeier'in görev süresi Mart 2027'de doluyor. Sınavdan önce güncel ismi kontrol et.
-- **Explanation EN:** In Germany, the head of state (Staatsoberhaupt) is the Federal President (Bundespräsident), not the Federal Chancellor. This answer can change: Frank-Walter Steinmeier's term of office ends in March 2027. Check the current name before your test.
+- **Explanation TR:** Almanya'da devlet başkanı (Staatsoberhaupt) federal şansölye değil, federal cumhurbaşkanıdır (Bundespräsident). Frank-Walter Steinmeier'in görev süresi Mart 2027'de doluyor, bu yüzden bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.
+- **Explanation EN:** In Germany, the head of state (Staatsoberhaupt) is the Federal President (Bundespräsident), not the Federal Chancellor. Frank-Walter Steinmeier's term of office ends in March 2027, so this answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test.
 
 ## gen-086
 
@@ -175,8 +175,8 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 |  | das Bundesparlament | Federal Parlamento (Bundesparlament) | the Federal Parliament (Bundesparlament) |
 |  | das Bundesverfassungsgericht | Federal Anayasa Mahkemesi (Bundesverfassungsgericht) | the Federal Constitutional Court (Bundesverfassungsgericht) |
 
-- **Explanation TR:** Bundesversammlung yalnızca federal cumhurbaşkanını seçmek için toplanır. Üyelerinin yarısı Federal Meclisin milletvekilleridir, diğer yarısını eyalet parlamentoları seçer. Halk, cumhurbaşkanını doğrudan seçmez.
-- **Explanation EN:** The Bundesversammlung meets only to elect the Federal President. Half of its members are the members of the Bundestag, and the state parliaments elect the other half. The people do not elect the President directly.
+- **Explanation TR:** Federal Kurul (Bundesversammlung) yalnızca federal cumhurbaşkanını seçmek için toplanır. Üyelerinin yarısı Federal Meclisin milletvekilleridir, diğer yarısını eyalet parlamentoları seçer. Halk, cumhurbaşkanını doğrudan seçmez.
+- **Explanation EN:** The Federal Convention (Bundesversammlung) meets only to elect the Federal President. Half of its members are the members of the Bundestag, and the state parliaments elect the other half. The people do not elect the President directly.
 
 ## gen-093
 
@@ -259,8 +259,8 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 |  | Die westlichen Bundesländer sind der DDR beigetreten. | Batı eyaletleri Doğu Almanya'ya katıldı. | The western states joined the GDR. |
 |  | Die DDR hat die Bundesrepublik Deutschland besetzt. | Doğu Almanya, Almanya Federal Cumhuriyeti'ni işgal etti. | The GDR occupied the Federal Republic of Germany. |
 
-- **Explanation TR:** Doğudaki eyaletler 3 Ekim 1990'da Federal Cumhuriyet'e katıldı, işgal olmadı. Bu yüzden 3 Ekim, Alman Birliği Günü (Tag der Deutschen Einheit) olarak kutlanır. Beş eyalet şunlardır: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen.
-- **Explanation EN:** The eastern states joined the Federal Republic on 3 October 1990. There was no occupation. That is why 3 October is celebrated as the Day of German Unity (Tag der Deutschen Einheit). The five states are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia.
+- **Explanation TR:** İşgal olmadı: doğudaki eyaletler 3 Ekim 1990'da Federal Cumhuriyet'e katıldı. Bu yüzden 3 Ekim, Alman Birliği Günü (Tag der Deutschen Einheit) olarak kutlanır. Beş eyalet şunlardır: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt ve Thüringen.
+- **Explanation EN:** There was no occupation: the eastern states joined the Federal Republic on 3 October 1990. That is why 3 October is celebrated as the Day of German Unity (Tag der Deutschen Einheit). The five states are Brandenburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, and Thuringia.
 
 ## gen-220
 
@@ -355,8 +355,8 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 | **correct** | 18 | 18 | 18 |
 |  | 20 | 20 | 20 |
 
-- **Explanation TR:** Bayern'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Kural değişebilir, sınavdan önce güncel durumu kontrol et.
-- **Explanation EN:** In Bavaria, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. The rule can change, so check the current situation before your test.
+- **Explanation TR:** Bayern'de yerel seçimlerde 18 yaşından itibaren oy kullanılabilir. Bu yaş sınırını eyaletler belirler ve bazı eyaletlerde sınır 16'dır. Bu cevap değişebilir. Sınavda resmî soru kataloğundaki cevap geçerlidir, sınavdan önce güncel kataloğa bak.
+- **Explanation EN:** In Bavaria, the voting age for local elections is 18. The states set this age limit, and in some states it is 16. This answer can change. In the test, the answer in the official question catalogue counts, so check the current catalogue before your test.
 
 ## by-010
 
@@ -371,8 +371,8 @@ Still open: some completions with "…" become a question in Turkish ("Aşağıd
 |  | Finanzministerin/Finanzminister | maliye bakanı | minister of finance |
 |  | Innenministerin/Innenminister | içişleri bakanı | minister of the interior |
 
-- **Explanation TR:** Dış politika federal devletin görevidir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Aynı soru başka eyaletler için de sorulur ve mantığı aynıdır.
-- **Explanation EN:** Foreign policy is a task of the federal government. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. The same question exists for other states, and the logic is the same.
+- **Explanation TR:** Dış politika federal düzeyde belirlenir. Bu yüzden dışişleri bakanı (Außenminister) eyaletlerde değil, yalnızca Federal Hükümette bulunur. Aynı soru başka eyaletler için de sorulur ve mantığı aynıdır.
+- **Explanation EN:** Foreign policy is decided at federal level. That is why there is a foreign minister (Außenminister) only in the Federal Government, not in the states. The same question exists for other states, and the logic is the same.
 
 ## be-001
 
