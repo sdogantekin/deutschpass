@@ -1,0 +1,89 @@
+{
+  "appName": "Deutschpass",
+  "comingSoon": "Coming soon",
+  "skipLink": "Skip to main content",
+  "languageSwitcher": {
+    "label": "Language",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "linksLabel": "About and legal pages"
+  },
+  "disclaimers": {
+    "independence": "Deutschpass is an independent preparation platform. It is not affiliated with BAMF, telc, or any government body.",
+    "translations": "Translations and explanations are unofficial and for learning purposes. The official German text is the only binding version."
+  },
+  "legalPlaceholder": {
+    "title": "This page is a placeholder",
+    "text": "The real text is missing. The site owner will add it before launch. The headings below are only a draft and may change.",
+    "section": "[Placeholder: to be completed before launch]"
+  },
+  "pages": {
+    "languageRedirect": {
+      "title": "Deutschpass",
+      "description": "Free practice for the German citizenship test and the telc Deutsch B1 exam, in Turkish and English.",
+      "heading": "Prepare for German citizenship",
+      "text": "Free practice for the citizenship test and telc Deutsch B1.",
+      "link": "Continue in English"
+    },
+    "home": {
+      "title": "Deutschpass: prepare for German citizenship",
+      "description": "Free practice for the German citizenship test (Einbürgerungstest) and telc Deutsch B1, with support in English. No sign-up.",
+      "heading": "Prepare for German citizenship",
+      "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
+      "cards": {
+        "test": "Questions from the official catalog, with English translations and explanations.",
+        "b1": "Vocabulary flashcards and practical tips."
+      }
+    },
+    "test": {
+      "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
+      "description": "Practice for the German citizenship test, the Einbürgerungstest, with support in English. Coming soon.",
+      "heading": "Citizenship test (Einbürgerungstest)"
+    },
+    "b1": {
+      "title": "telc Deutsch B1 | Deutschpass",
+      "description": "Vocabulary flashcards and practical tips for the telc Deutsch B1 exam. Coming soon.",
+      "heading": "telc Deutsch B1"
+    },
+    "about": {
+      "title": "About | Deutschpass",
+      "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
+      "heading": "About",
+      "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
+      "modules": "It will have two modules: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the telc Deutsch B1 exam.",
+      "status": "Both modules are still being built, so you cannot practice yet.",
+      "notesHeading": "Independent and unofficial"
+    },
+    "impressum": {
+      "title": "Legal notice (Impressum) | Deutschpass",
+      "description": "The legal notice (Impressum) of Deutschpass.",
+      "heading": "Legal notice (Impressum)",
+      "sections": {
+        "nameAndAddress": "Name and address",
+        "contact": "Contact",
+        "responsible": "Responsible for the content"
+      }
+    },
+    "datenschutz": {
+      "title": "Privacy (Datenschutz) | Deutschpass",
+      "description": "The privacy page (Datenschutz) of Deutschpass.",
+      "heading": "Privacy (Datenschutz)",
+      "sections": {
+        "controller": "Who is responsible",
+        "hosting": "Hosting",
+        "browserStorage": "Storage in the browser",
+        "analytics": "Analytics",
+        "rights": "Your rights"
+      }
+    },
+    "notFound": {
+      "title": "Page not found | Deutschpass",
+      "description": "This page does not exist on Deutschpass.",
+      "heading": "Page not found",
+      "text": "This page does not exist. The address may be wrong, or the page may have moved.",
+      "link": "Go to the home page"
+    }
+  }
+}

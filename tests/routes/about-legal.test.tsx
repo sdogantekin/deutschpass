@@ -1,0 +1,83 @@
+import { screen, within } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { LANGUAGES } from "../../src/i18n/language";
+import { openApp } from "../app";
+import { DISCLAIMER_PHRASES } from "../disclaimers";
+
+test.each(LANGUAGES)("About shows both disclaimers in %s", (language) => {
+  openApp(`/${language}/about`);
+  const main = within(screen.getByRole("main"));
+
+  for (const phrase of DISCLAIMER_PHRASES[language]) {
+    expect(main.getByText(phrase)).toBeDefined();
+  }
+});
+
+const NOTICE = {
+  tr: [
+    "Bu sayfa henüz hazır değil",
+    "Asıl metin henüz eklenmedi. Site sahibi metni yayından önce ekleyecek. Aşağıdaki başlıklar yalnızca taslaktır ve değişebilir.",
+  ],
+  en: [
+    "This page is a placeholder",
+    "The real text is missing. The site owner will add it before launch. The headings below are only a draft and may change.",
+  ],
+};
+const PLACEHOLDER = {
+  tr: "[Yayından önce doldurulacak]",
+  en: "[Placeholder: to be completed before launch]",
+};
+
+// The texts are written out on purpose: only the site owner may add legal content,
+// so any other text must fail here, even if it is added to the locale files.
+test.each([
+  {
+    language: "tr",
+    page: "impressum",
+    title: "Künye (Impressum)",
+    sections: ["Ad ve adres", "İletişim", "İçerikten sorumlu kişi"],
+  },
+  {
+    language: "en",
+    page: "impressum",
+    title: "Legal notice (Impressum)",
+    sections: ["Name and address", "Contact", "Responsible for the content"],
+  },
+  {
+    language: "tr",
+    page: "datenschutz",
+    title: "Gizlilik (Datenschutz)",
+    sections: [
+      "Sorumlu kişi",
+      "Barındırma (hosting)",
+      "Tarayıcıda saklama",
+      "Kullanım analizi",
+      "Hakların",
+    ],
+  },
+  {
+    language: "en",
+    page: "datenschutz",
+    title: "Privacy (Datenschutz)",
+    sections: [
+      "Who is responsible",
+      "Hosting",
+      "Storage in the browser",
+      "Analytics",
+      "Your rights",
+    ],
+  },
+] as const)(
+  "/$language/$page contains only the notice, headings and placeholders",
+  ({ language, page, title, sections }) => {
+    openApp(`/${language}/${page}`);
+    const main = screen.getByRole("main");
+    const expected = [
+      title,
+      ...NOTICE[language],
+      ...sections.flatMap((section) => [section, PLACEHOLDER[language]]),
+    ];
+
+    expect(main.textContent).toBe(expected.join(""));
+  },
+);

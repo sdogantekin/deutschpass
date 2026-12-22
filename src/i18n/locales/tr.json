@@ -1,0 +1,89 @@
+{
+  "appName": "Deutschpass",
+  "comingSoon": "Yakında",
+  "skipLink": "Ana içeriğe geç",
+  "languageSwitcher": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "linksLabel": "Hakkında ve yasal sayfalar"
+  },
+  "disclaimers": {
+    "independence": "Deutschpass bağımsız bir hazırlık platformudur. BAMF, telc veya herhangi bir devlet kurumuyla bağlantısı yoktur.",
+    "translations": "Çeviriler ve açıklamalar resmî değildir, öğrenme amaçlıdır. Yalnızca resmî Almanca metin bağlayıcıdır."
+  },
+  "legalPlaceholder": {
+    "title": "Bu sayfa henüz hazır değil",
+    "text": "Asıl metin henüz eklenmedi. Site sahibi metni yayından önce ekleyecek. Aşağıdaki başlıklar yalnızca taslaktır ve değişebilir.",
+    "section": "[Yayından önce doldurulacak]"
+  },
+  "pages": {
+    "languageRedirect": {
+      "title": "Deutschpass",
+      "description": "Almanya vatandaşlık testi ve telc Deutsch B1 sınavı için Türkçe ve İngilizce destekli ücretsiz alıştırmalar.",
+      "heading": "Alman vatandaşlığına hazırlan",
+      "text": "Vatandaşlık testi ve telc Deutsch B1 için ücretsiz alıştırmalar.",
+      "link": "Türkçe devam et"
+    },
+    "home": {
+      "title": "Deutschpass: Alman vatandaşlığına hazırlan",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) ve telc Deutsch B1 için Türkçe destekli ücretsiz alıştırmalar. Üyelik gerekmez.",
+      "heading": "Alman vatandaşlığına hazırlan",
+      "intro": "Vatandaşlık testine ve B1 sınavına ücretsiz hazırlan. Üyelik gerekmez.",
+      "cards": {
+        "test": "Resmî katalogdaki sorular, Türkçe çeviri ve açıklamalarıyla.",
+        "b1": "Kelime kartları ve pratik ipuçları."
+      }
+    },
+    "test": {
+      "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) için Türkçe destekli alıştırmalar. Yakında.",
+      "heading": "Vatandaşlık testi (Einbürgerungstest)"
+    },
+    "b1": {
+      "title": "telc Deutsch B1 | Deutschpass",
+      "description": "telc Deutsch B1 sınavı için kelime kartları ve pratik ipuçları. Yakında.",
+      "heading": "telc Deutsch B1"
+    },
+    "about": {
+      "title": "Hakkında | Deutschpass",
+      "description": "Deutschpass nedir? Alman vatandaşlığına hazırlık için ücretsiz ve bağımsız bir platform.",
+      "heading": "Hakkında",
+      "intro": "Deutschpass, Alman vatandaşlığına hazırlanmana yardımcı olan ücretsiz bir web uygulamasıdır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşan kişiler için hazırlanıyor.",
+      "modules": "İki modülü olacak: vatandaşlık testi (Einbürgerungstest) için alıştırmalar ve telc Deutsch B1 sınavı için kelime kartları ile pratik ipuçları.",
+      "status": "İki modül de hâlâ yapım aşamasında, bu yüzden henüz alıştırma yapamazsın.",
+      "notesHeading": "Bağımsız ve resmî olmayan bir platform"
+    },
+    "impressum": {
+      "title": "Künye (Impressum) | Deutschpass",
+      "description": "Deutschpass künye (Impressum) sayfası.",
+      "heading": "Künye (Impressum)",
+      "sections": {
+        "nameAndAddress": "Ad ve adres",
+        "contact": "İletişim",
+        "responsible": "İçerikten sorumlu kişi"
+      }
+    },
+    "datenschutz": {
+      "title": "Gizlilik (Datenschutz) | Deutschpass",
+      "description": "Deutschpass gizlilik (Datenschutz) sayfası.",
+      "heading": "Gizlilik (Datenschutz)",
+      "sections": {
+        "controller": "Sorumlu kişi",
+        "hosting": "Barındırma (hosting)",
+        "browserStorage": "Tarayıcıda saklama",
+        "analytics": "Kullanım analizi",
+        "rights": "Hakların"
+      }
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı | Deutschpass",
+      "description": "Bu sayfa Deutschpass'ta yok.",
+      "heading": "Sayfa bulunamadı",
+      "text": "Böyle bir sayfa yok. Adres yanlış yazılmış veya sayfa taşınmış olabilir.",
+      "link": "Ana sayfaya git"
+    }
+  }
+}

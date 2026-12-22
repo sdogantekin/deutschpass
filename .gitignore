@@ -4,3 +4,5 @@ dist
 build
 .env*
 !.env.example
+.react-router
+.vercel
