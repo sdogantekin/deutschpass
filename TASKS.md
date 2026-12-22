@@ -1,0 +1,51 @@
+# Tasks
+
+Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `CHANGES_REQUESTED`, `DONE`, `BLOCKED`.
+
+## Current milestone: M0 Setup (decisions made, waiting for the go-ahead)
+
+"Gates" means `npm run lint`, `npm run test`, and `npm run build`. `validate:content` joins in M1, when content exists.
+
+### Batch 1: foundation
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M0-01 | Architecture and folder structure | `architect` | TODO | 0 | `docs/decisions.md` records: folder structure with `/content` and `/src` separate; routing and rendering approach (D1); language in URLs (D2); i18n library; package list with a reason for each; how content will be loaded later. No feature code. Other agents can build from it without further questions. | Follows D1 to D3. Reviewed by the human through the decision log. |
+| M0-02 | Project scaffold and quality gates | `frontend-dev` | TODO | 0 | Vite, React, TypeScript (strict), and Tailwind run with `npm run dev`. `lint`, `test`, and `build` scripts exist and pass, with one smoke test. `.gitignore` covers `node_modules`, build output, `.env*`, and `.DS_Store`. No unused starter files. Developer instructions (run, test, build) are documented. | Depends on M0-01. Orchestrator first runs `git init`, commits the existing files as a baseline, and moves the owner's guide to `docs/factory-guide.md` (D8). Reviewer: `code-reviewer`. |
+| M0-03 | Routing, i18n, and app layout | `frontend-dev` | TODO | 0 | Layout has header, main, and footer. The TR/EN switcher works by keyboard, persists after reload, and updates `<html lang>`. Default language follows D3. Every UI string is in the `tr` and `en` files. `/test` and `/b1` show a simple "coming soon" page, and unknown URLs show a not-found page. The footer shows both disclaimers and links to the legal pages. Light and dark mode follow the system. No horizontal scroll at 375px. Gates pass. | Depends on M0-02. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M0-04 | Confirm tracking events for M0 | `product-analyst` | TODO | 0 | `docs/tracking-plan.md` states exactly where `module_selected` and `ui_language_changed` fire and with which properties. Metrics that cookieless tracking cannot measure are flagged, with a proposed replacement. No new events without a decision they support. | Can run beside M0-02. Follows D5. |
+| M0-05 | Typed `track()` wrapper | `frontend-dev` | TODO | 0 | `track(event, properties)` lives in `src/analytics`. An event name or property that is not in the tracking plan fails type checking. It does nothing unless the environment flag is on. It never throws. `ui_language_changed` is wired. No keys in the repo; `.env.example` documents the flag. Gates pass. | Depends on M0-03 and M0-04. Follows D4. Reviewers: `code-reviewer`, `product-analyst`. |
+
+### Batch 2: pages and delivery
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M0-06 | Home page | `frontend-dev` | TODO | 0 | Two large entry cards link to `/test` and `/b1`. TR and EN texts fit at 375px, 768px, and 1280px. Each card is one accessible link with visible focus. `module_selected` fires through `track()`. The design does not look like a government site. No em dashes. Gates pass. | Depends on M0-03 and M0-05. Progress summary moves to M1, because there is no progress data yet. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M0-07 | About page and legal placeholders | `frontend-dev` | TODO | 0 | `/about` shows both disclaimers in TR and EN. `/impressum` and `/datenschutz` exist, are reachable from the footer, and contain only clearly marked placeholders. No invented legal text, names, or addresses. Gates pass. | Depends on M0-03. The human fills in legal text by M4. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M0-08 | Tests for M0 behavior | `qa-tester` | TODO | 0 | Tests cover: language switch, persistence, and default; a corrupted stored language value; matching keys in `tr` and `en`; all M0 routes and not-found; `track()` when off, on, and when the underlying call throws. All tests are deterministic. Bugs are reported, not fixed. Gates pass. | Depends on M0-05 to M0-07. Reviewer: `code-reviewer`. |
+| M0-09 | CI workflow | `frontend-dev` | TODO | 0 | A GitHub Actions workflow runs a clean install and all gates on pushes to `main` and on pull requests. The Node version matches local development. No secrets needed. One green run is confirmed on GitHub. | Depends on M0-02. Repo: public `deutschpass` (D6). Before the first push, check that no secrets or private data are in the files or the git history. Creating the repo and pushing need human approval. Reviewer: `code-reviewer`. |
+| M0-10 | Deployment preview | `frontend-dev` | TODO | 0 | A preview URL serves the app. Opening or reloading a deep link such as `/about` works. The preview is not indexed by search engines. Analytics are off. Setup is documented. | Depends on M0-09. Host: Vercel, preview only (D7). Do not deploy before the human approves. Reviewer: `code-reviewer`. |
+
+### Milestone wrap-up (orchestrator)
+
+Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
+
+## Assumptions
+
+- npm and Node 22 (installed: 22.14.0).
+- Placeholder pages only for `/test` and `/b1`. Their subroutes arrive with their features.
+- PWA, sitemap, and Open Graph tags stay in M4. The progress storage layer starts in M1.
+- Plain Tailwind components in M0. An accessible component library is added only when a feature needs one.
+
+## Human decisions (2026-12-22)
+
+D1 to D8 are answered. See `docs/decisions.md`.
+
+## Blocked items (need the human)
+
+None.
+
+## Human checkpoints
+
+- [ ] M0 plan approved
+- [ ] M0 result approved
