@@ -13,8 +13,9 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 
 - **German term in brackets:** in the question or the explanation, at the first mention, if the learner needs it for the test. Brackets hold the base form, without the feminine form: "federal cumhurbaşkanı (Bundespräsident)".
 - **Answers:** no German term in brackets, so that nothing hints at the correct answer. Exceptions: all four answers get one (gen-086), or the German has brackets itself.
-- **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)". If the meaning in brackets repeats words of the question only for the correct answer, all four answers have no brackets, and the meanings move to the explanation (gen-062, gen-089).
+- **"What is it called" questions** (names of offices and parliaments): the answers start with the German name, and the meaning follows in brackets, for all four: "Regierender Bürgermeister (yöneten belediye başkanı)". If the meaning in brackets repeats words of the question only for the correct answer, all four answers have no brackets, and the meanings move to the explanation (gen-062, gen-089, gen-128). The same applies if the meaning itself answers the question (gen-146).
 - **"What does X mean" questions:** if the translated term answers the question and the German word does not contain the hint itself, only the German word stands in the question, and the translation moves to the explanation (gen-019). The same applies if the translation of a term in the question repeats a word of the correct answer, but the German does not (gen-080). If the German word contains the hint, as in Volkssouveränität or Trennungsjahr, the translation stays in the question.
+- **Comprehension comes first:** a term stands only in German in the question when the question asks for its meaning (gen-115, gen-123, gen-131, gen-132, gen-140, gen-150) or the translation would clearly give the answer away. In all other questions the translation stays, with the German term in brackets. A shared root is no reason to leave it out: "judge (Richter)" with the answer "judiciary" (gen-143, gen-145).
 - **Pictures:** "Resim 1 (Bild 1)" and "Image 1 (Bild 1)". Descriptions use "Bild 1", like the label in the picture.
 - **Gender:** Turkish and English use one neutral form for "Bürgerinnen und Bürger".
 - **Rights that only citizens have**, such as voting: many readers are not German citizens yet, so explanations use an impersonal form ("16 yaşından itibaren oy kullanılabilir", "the voting age is 16"), never "you can vote".
@@ -94,6 +95,15 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Zwangsarbeit | zorla çalıştırma | forced labour | |
 | Gleichbehandlung | eşit muamele | equal treatment | |
 | Schöffe | meslekten olmayan yargıç | lay judge | Not "fahri yargıç", which sounds like an honorary title |
+| Richter | yargıç | judge | "hâkim" in gen-143 to gen-145, because "yargıç" repeats "yargı" in the answer |
+| Rechtsanwalt | avukat | lawyer | |
+| Staatsanwalt | savcı | public prosecutor | |
+| Arbeitsgericht | iş mahkemesi | labour court | |
+| Familiengericht | aile mahkemesi | family court | |
+| Strafgericht | ceza mahkemesi | criminal court | |
+| Amtsgericht | yerel mahkeme | local court | |
+| Prozess | dava, yargılama | trial | No brackets in gen-146 |
+| Pflicht | yükümlülük | duty | Not "ödev", which is also "homework". Compounds can have "zorunluluk", see Schulpflicht |
 | strafmündig | cezai sorumluluk taşıyan | criminally responsible | From the age of 14 |
 
 ## Elections
@@ -108,6 +118,16 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Zweitstimme | ikinci oy | second vote | For a party |
 | 5%-Hürde | yüzde 5 barajı | 5% threshold | |
 | aktives Wahlrecht | seçme hakkı | right to vote | |
+| passives Wahlrecht | seçilme hakkı | right to be elected | |
+| Wahlbenachrichtigung | seçim bildirimi | election notification | |
+| Wahlkampagne | seçim kampanyası | election campaign | |
+| Wahlkampf | seçim kampanyası | election campaign | "seçim mücadelesi" and "election contest" only in gen-116, to keep it apart from Wahlkampagne |
+| Wahlkreis | seçim bölgesi | constituency | |
+| Wahlsystem | seçim sistemi | electoral system | |
+| Mehrheits- und Verhältniswahlrecht | çoğunluk ve nispi temsil sistemi | majority and proportional voting system | |
+| Dreiklassenwahlrecht | üç sınıflı seçim sistemi | three-class voting system | Prussia, until 1918 |
+| Zensuswahlrecht | servete bağlı seçim sistemi | wealth-based voting system | |
+| Ampelkoalition | trafik ışığı koalisyonu | traffic light coalition | SPD, FDP, and Bündnis 90/Die Grünen |
 | Stimmzettel | oy pusulası | ballot paper | |
 | Wahlhelfer | sandık görevlisi | polling station volunteer | |
 | Briefwahl | mektupla oy | postal vote | |
@@ -149,8 +169,16 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | soziale Marktwirtschaft | sosyal piyasa ekonomisi | social market economy | |
 | Planwirtschaft | planlı ekonomi | planned economy | |
 | Arbeitgeber, Arbeitnehmer | işveren, çalışan | employer, employee | |
+| Selbstständige | kendi hesabına çalışanlar | self-employed people | "kendi hesabına iş yapanlar" in the answer of gen-135, so that "çalışan" stands only in the correct answer, like "Arbeitnehmer" in German |
+| Kündigung | işten çıkarma, fesih | dismissal | "sözleşmeyi feshetmek" in gen-136, because "işten çıkarmak" repeats "iş" in "iş mahkemesi" |
+| Kündigungsschutzklage | işten çıkarmaya karşı koruma davası | action for protection against dismissal | |
+| Mahnverfahren | ödeme emri işlemi | payment order procedure | For unpaid money |
+| Mutterschutzgesetz | Annelik Koruma Kanunu | Maternity Protection Act | |
 | Kündigungsfrist | ihbar süresi | notice period | |
 | Trennungsjahr | ayrılık yılı | year of separation | |
+| ehrenamtlich | gönüllü | voluntary, as a volunteer | Only the German word in the question of gen-132 |
+| Bürgerinitiative | vatandaş girişimi | citizens' initiative | |
+| Bundesverdienstkreuz | Federal Liyakat Haçı | Federal Cross of Merit | |
 | Gaststättenerlaubnis | restoran işletme izni | restaurant licence | The rules differ by state |
 
 ## History

@@ -3819,696 +3819,1102 @@
     "scope": "general",
     "number": 101,
     "text": {
-      "de": "Gewerkschaften sind Interessenverbände der …"
+      "de": "Gewerkschaften sind Interessenverbände der …",
+      "tr": "Sendikalar (Gewerkschaft) kimlerin çıkarlarını savunan birliklerdir?",
+      "en": "Trade unions (Gewerkschaften) are associations that represent the interests of …"
     },
     "answers": [
       {
-        "de": "Jugendlichen."
+        "de": "Jugendlichen.",
+        "tr": "gençlerin",
+        "en": "young people."
       },
       {
-        "de": "Arbeitnehmerinnen und Arbeitnehmer."
+        "de": "Arbeitnehmerinnen und Arbeitnehmer.",
+        "tr": "çalışanların",
+        "en": "employees."
       },
       {
-        "de": "Rentnerinnen und Rentner."
+        "de": "Rentnerinnen und Rentner.",
+        "tr": "emeklilerin",
+        "en": "pensioners."
       },
       {
-        "de": "Arbeitgeberinnen und Arbeitgeber."
+        "de": "Arbeitgeberinnen und Arbeitgeber.",
+        "tr": "işverenlerin",
+        "en": "employers."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sendikalar örneğin daha iyi ücretler ve çalışma koşulları için işverenlerle pazarlık yapar. Kelimeleri karıştırma: Arbeitnehmer \"çalışan\", Arbeitgeber \"işveren\" demektir.",
+      "en": "Trade unions negotiate with employers, for example for better pay and working conditions. Do not mix up the words: Arbeitnehmer means \"employee\" and Arbeitgeber means \"employer\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-102",
     "scope": "general",
     "number": 102,
     "text": {
-      "de": "Womit kann man in der Bundesrepublik Deutschland geehrt werden, wenn man auf politischem, wirtschaftlichem, kulturellem, geistigem oder sozialem Gebiet eine besondere Leistung erbracht hat? Mit dem …"
+      "de": "Womit kann man in der Bundesrepublik Deutschland geehrt werden, wenn man auf politischem, wirtschaftlichem, kulturellem, geistigem oder sozialem Gebiet eine besondere Leistung erbracht hat? Mit dem …",
+      "tr": "Almanya Federal Cumhuriyeti'nde siyasi, ekonomik, kültürel, düşünsel veya sosyal alanda özel bir başarı gösteren kişi aşağıdakilerden hangisiyle onurlandırılabilir?",
+      "en": "What can people be honoured with in the Federal Republic of Germany if they have achieved something special in the political, economic, cultural, intellectual, or social field? With the …"
     },
     "answers": [
       {
-        "de": "Bundesverdienstkreuz"
+        "de": "Bundesverdienstkreuz",
+        "tr": "Bundesverdienstkreuz (Federal Liyakat Haçı)",
+        "en": "Bundesverdienstkreuz (Federal Cross of Merit)"
       },
       {
-        "de": "Bundesadler"
+        "de": "Bundesadler",
+        "tr": "Bundesadler (federal kartal)",
+        "en": "Bundesadler (federal eagle)"
       },
       {
-        "de": "Vaterländischen Verdienstorden"
+        "de": "Vaterländischen Verdienstorden",
+        "tr": "Vaterländischer Verdienstorden (Vatan Liyakat Nişanı)",
+        "en": "Vaterländischer Verdienstorden (Patriotic Order of Merit)"
       },
       {
-        "de": "Ehrentitel \"Held der Deutschen Demokratischen Republik\""
+        "de": "Ehrentitel \"Held der Deutschen Demokratischen Republik\"",
+        "tr": "\"Held der Deutschen Demokratischen Republik\" (Alman Demokratik Cumhuriyeti Kahramanı) onur unvanı",
+        "en": "honorary title \"Held der Deutschen Demokratischen Republik\" (Hero of the German Democratic Republic)"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bundesverdienstkreuz 1951'den beri verilir. Vaterländischer Verdienstorden ve \"Held\" unvanı eski Doğu Almanya'nın (DDR) ödülleriydi. Bundesadler ise Almanya armasındaki kartaldır.",
+      "en": "The Bundesverdienstkreuz has been awarded since 1951. The Vaterländischer Verdienstorden and the title \"Held\" were awards of the former GDR (DDR). The Bundesadler is the eagle on Germany's coat of arms."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-103",
     "scope": "general",
     "number": 103,
     "text": {
-      "de": "Was wird in Deutschland als \"Ampelkoalition\" bezeichnet? Die Zusammenarbeit …"
+      "de": "Was wird in Deutschland als \"Ampelkoalition\" bezeichnet? Die Zusammenarbeit …",
+      "tr": "Almanya'da neye \"trafik ışığı koalisyonu\" (Ampelkoalition) denir?",
+      "en": "What is called a \"traffic light coalition\" (Ampelkoalition) in Germany? The cooperation of …"
     },
     "answers": [
       {
-        "de": "der Bundestagsfraktionen von CDU und CSU"
+        "de": "der Bundestagsfraktionen von CDU und CSU",
+        "tr": "CDU ve CSU'nun Federal Meclis gruplarının iş birliğine",
+        "en": "the CDU and CSU parliamentary groups in the Bundestag"
       },
       {
-        "de": "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung"
+        "de": "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung",
+        "tr": "SPD, FDP ve Bündnis 90/Die Grünen'in bir hükümetteki iş birliğine",
+        "en": "the SPD, the FDP, and Bündnis 90/Die Grünen in a government"
       },
       {
-        "de": "von CSU, Die LINKE und Bündnis 90/Die Grünen in einer Regierung"
+        "de": "von CSU, Die LINKE und Bündnis 90/Die Grünen in einer Regierung",
+        "tr": "CSU, Die LINKE ve Bündnis 90/Die Grünen'in bir hükümetteki iş birliğine",
+        "en": "the CSU, Die LINKE, and Bündnis 90/Die Grünen in a government"
       },
       {
-        "de": "der Bundestagsfraktionen von CDU und SPD"
+        "de": "der Bundestagsfraktionen von CDU und SPD",
+        "tr": "CDU ve SPD'nin Federal Meclis gruplarının iş birliğine",
+        "en": "the CDU and SPD parliamentary groups in the Bundestag"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ad, partilerin renklerinden gelir: SPD kırmızı, FDP sarı, Bündnis 90/Die Grünen yeşildir. Ampel \"trafik ışığı\" demektir. Federal düzeyde böyle bir koalisyon 2021'den 2024'e kadar hükümetteydi.",
+      "en": "The name comes from the party colours: red for the SPD, yellow for the FDP, and green for Bündnis 90/Die Grünen. Ampel means \"traffic light\". At federal level, a coalition like this governed from 2021 to 2024."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-104",
     "scope": "general",
     "number": 104,
     "text": {
-      "de": "Eine Frau in Deutschland verliert ihre Arbeit. Was darf nicht der Grund für diese Entlassung sein?"
+      "de": "Eine Frau in Deutschland verliert ihre Arbeit. Was darf nicht der Grund für diese Entlassung sein?",
+      "tr": "Almanya'da bir kadın işini kaybediyor. Aşağıdakilerden hangisi bu işten çıkarmanın nedeni olamaz?",
+      "en": "A woman in Germany loses her job. What must not be the reason for this dismissal?"
     },
     "answers": [
       {
-        "de": "Die Frau ist lange krank und arbeitsunfähig."
+        "de": "Die Frau ist lange krank und arbeitsunfähig.",
+        "tr": "Kadın uzun süredir hastadır ve çalışamayacak durumdadır.",
+        "en": "The woman has been ill for a long time and is unable to work."
       },
       {
-        "de": "Die Frau kam oft zu spät zur Arbeit."
+        "de": "Die Frau kam oft zu spät zur Arbeit.",
+        "tr": "Kadın sık sık işe geç kalmıştır.",
+        "en": "The woman was often late for work."
       },
       {
-        "de": "Die Frau erledigt private Sachen während der Arbeitszeit."
+        "de": "Die Frau erledigt private Sachen während der Arbeitszeit.",
+        "tr": "Kadın çalışma saatlerinde özel işlerini yapmaktadır.",
+        "en": "The woman does private things during working hours."
       },
       {
-        "de": "Die Frau bekommt ein Kind und ihr Chef weiß das."
+        "de": "Die Frau bekommt ein Kind und ihr Chef weiß das.",
+        "tr": "Kadının çocuğu olacaktır ve şefi bunu bilmektedir.",
+        "en": "The woman is having a baby and her boss knows this."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Annelik Koruma Kanunu (Mutterschutzgesetz) hamile kadınları işten çıkarılmaya karşı korur. Bu koruma doğumdan sonra en az dört ay devam eder. Soruda nicht (değil) kelimesine dikkat et.",
+      "en": "The Maternity Protection Act (Mutterschutzgesetz) protects pregnant women from dismissal. This protection continues for at least four months after the birth. Watch out for the word nicht (not) in the question."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-105",
     "scope": "general",
     "number": 105,
     "text": {
-      "de": "Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern in Deutschland?"
+      "de": "Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern in Deutschland?",
+      "tr": "Almanya'da sandık görevlilerinin (Wahlhelfer) görevlerinden biri nedir?",
+      "en": "What is one of the tasks of polling station volunteers (Wahlhelfer) in Germany?"
     },
     "answers": [
       {
-        "de": "Sie helfen alten Menschen bei der Stimmabgabe in der Wahlkabine."
+        "de": "Sie helfen alten Menschen bei der Stimmabgabe in der Wahlkabine.",
+        "tr": "Oy kabininde yaşlı insanlara oy verirken yardım ederler.",
+        "en": "They help old people to vote in the polling booth."
       },
       {
-        "de": "Sie schreiben die Wahlbenachrichtigungen vor der Wahl."
+        "de": "Sie schreiben die Wahlbenachrichtigungen vor der Wahl.",
+        "tr": "Seçimden önce seçim bildirimlerini yazarlar.",
+        "en": "They write the election notifications before the election."
       },
       {
-        "de": "Sie geben Zwischenergebnisse an die Medien weiter."
+        "de": "Sie geben Zwischenergebnisse an die Medien weiter.",
+        "tr": "Ara sonuçları medyaya iletirler.",
+        "en": "They pass on interim results to the media."
       },
       {
-        "de": "Sie zählen die Stimmen nach dem Ende der Wahl."
+        "de": "Sie zählen die Stimmen nach dem Ende der Wahl.",
+        "tr": "Seçim bittikten sonra oyları sayarlar.",
+        "en": "They count the votes after the end of the election."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclis (Bundestag) seçiminde sandıklar saat 18.00'de kapanır, sonra sayım başlar. Seçim bildirimlerini (Wahlbenachrichtigung) ise belediye gönderir. Zählen \"saymak\" demektir.",
+      "en": "In a Bundestag election, the polling stations close at 6 pm, and then the counting starts. The municipality sends the election notifications (Wahlbenachrichtigung). Zählen means \"to count\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-106",
     "scope": "general",
     "number": 106,
     "text": {
-      "de": "In Deutschland helfen ehrenamtliche Wahlhelferinnen und Wahlhelfer bei den Wahlen. Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern?"
+      "de": "In Deutschland helfen ehrenamtliche Wahlhelferinnen und Wahlhelfer bei den Wahlen. Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern?",
+      "tr": "Almanya'da seçimlerde gönüllü sandık görevlileri (Wahlhelfer) yardım eder. Sandık görevlilerinin görevlerinden biri nedir?",
+      "en": "In Germany, volunteers (Wahlhelfer) help at polling stations during elections. What is one of their tasks?"
     },
     "answers": [
       {
-        "de": "Sie helfen Kindern und alten Menschen beim Wählen."
+        "de": "Sie helfen Kindern und alten Menschen beim Wählen.",
+        "tr": "Çocuklara ve yaşlı insanlara oy verirken yardım ederler.",
+        "en": "They help children and old people to vote."
       },
       {
-        "de": "Sie schreiben Karten und Briefe mit der Angabe des Wahllokals."
+        "de": "Sie schreiben Karten und Briefe mit der Angabe des Wahllokals.",
+        "tr": "Oy verilecek yeri bildiren kartlar ve mektuplar yazarlar.",
+        "en": "They write cards and letters that give the location of the polling station."
       },
       {
-        "de": "Sie geben Zwischenergebnisse an Journalisten weiter."
+        "de": "Sie geben Zwischenergebnisse an Journalisten weiter.",
+        "tr": "Ara sonuçları gazetecilere iletirler.",
+        "en": "They pass on interim results to journalists."
       },
       {
-        "de": "Sie zählen die Stimmen nach dem Ende der Wahl."
+        "de": "Sie zählen die Stimmen nach dem Ende der Wahl.",
+        "tr": "Seçim bittikten sonra oyları sayarlar.",
+        "en": "They count the votes after the end of the election."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Oy gizlidir ve herkes kendisi oy verir. Yalnızca okuyamayan veya bir engeli yüzünden tek başına oy veremeyen kişiler yardım alabilir. Sandık görevlileri ise seçimden sonra oyları sayar.",
+      "en": "The vote is secret, and people vote for themselves. Only people who cannot read or who cannot vote alone because of a disability may get help. The volunteers count the votes after the election."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-107",
     "scope": "general",
     "number": 107,
     "text": {
-      "de": "Für wie viele Jahre wird der Bundestag in Deutschland gewählt?"
+      "de": "Für wie viele Jahre wird der Bundestag in Deutschland gewählt?",
+      "tr": "Almanya'da Federal Meclis (Bundestag) kaç yıl için seçilir?",
+      "en": "For how many years is the Bundestag elected in Germany?"
     },
     "answers": [
       {
-        "de": "2 Jahre"
+        "de": "2 Jahre",
+        "tr": "2 yıl",
+        "en": "2 years"
       },
       {
-        "de": "4 Jahre"
+        "de": "4 Jahre",
+        "tr": "4 yıl",
+        "en": "4 years"
       },
       {
-        "de": "6 Jahre"
+        "de": "6 Jahre",
+        "tr": "6 yıl",
+        "en": "6 years"
       },
       {
-        "de": "8 Jahre"
+        "de": "8 Jahre",
+        "tr": "8 yıl",
+        "en": "8 years"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 39. maddesine göre Federal Meclis dört yıl için seçilir. Bunu federal cumhurbaşkanının (Bundespräsident) görev süresiyle karıştırma: o beş yıldır.",
+      "en": "Under Article 39 of the constitution, the Bundestag is elected for four years. Do not mix this up with the term of the Federal President (Bundespräsident), which is five years."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-108",
     "scope": "general",
     "number": 108,
     "text": {
-      "de": "Bei einer Bundestagswahl in Deutschland darf jede/jeder wählen, die/der …"
+      "de": "Bei einer Bundestagswahl in Deutschland darf jede/jeder wählen, die/der …",
+      "tr": "Almanya'da bir Federal Meclis seçiminde (Bundestagswahl) şu kişiler oy kullanabilir: …",
+      "en": "In a Bundestag election in Germany, everyone may vote who …"
     },
     "answers": [
       {
-        "de": "in der Bundesrepublik Deutschland wohnt und wählen möchte."
+        "de": "in der Bundesrepublik Deutschland wohnt und wählen möchte.",
+        "tr": "Almanya Federal Cumhuriyeti'nde oturan ve oy kullanmak isteyen herkes.",
+        "en": "lives in the Federal Republic of Germany and would like to vote."
       },
       {
-        "de": "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist."
+        "de": "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist.",
+        "tr": "Almanya Federal Cumhuriyeti vatandaşı olan ve en az 18 yaşında olan herkes.",
+        "en": "is a citizen of the Federal Republic of Germany and is at least 18 years old."
       },
       {
-        "de": "seit mindestens 3 Jahren in der Bundesrepublik Deutschland lebt."
+        "de": "seit mindestens 3 Jahren in der Bundesrepublik Deutschland lebt.",
+        "tr": "En az 3 yıldır Almanya Federal Cumhuriyeti'nde yaşayan herkes.",
+        "en": "has lived in the Federal Republic of Germany for at least 3 years."
       },
       {
-        "de": "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 21 Jahre alt ist."
+        "de": "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 21 Jahre alt ist.",
+        "tr": "Almanya Federal Cumhuriyeti vatandaşı olan ve en az 21 yaşında olan herkes.",
+        "en": "is a citizen of the Federal Republic of Germany and is at least 21 years old."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu seçimde iki koşul önemlidir: Alman vatandaşlığı ve en az 18 yaş. Uzun süredir Almanya'da yaşamak tek başına yetmez. Oy kullanma yaşı Anayasa'nın 38. maddesinde yazar.",
+      "en": "Two conditions matter in this election: German citizenship and a minimum age of 18. Living in Germany for a long time is not enough on its own. The voting age is in Article 38 of the constitution."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-109",
     "scope": "general",
     "number": 109,
     "text": {
-      "de": "Wie oft gibt es normalerweise Bundestagswahlen in Deutschland?"
+      "de": "Wie oft gibt es normalerweise Bundestagswahlen in Deutschland?",
+      "tr": "Almanya'da Federal Meclis seçimi (Bundestagswahl) normalde ne sıklıkla yapılır?",
+      "en": "How often are there normally Bundestag elections in Germany?"
     },
     "answers": [
       {
-        "de": "alle drei Jahre"
+        "de": "alle drei Jahre",
+        "tr": "üç yılda bir",
+        "en": "every three years"
       },
       {
-        "de": "alle vier Jahre"
+        "de": "alle vier Jahre",
+        "tr": "dört yılda bir",
+        "en": "every four years"
       },
       {
-        "de": "alle fünf Jahre"
+        "de": "alle fünf Jahre",
+        "tr": "beş yılda bir",
+        "en": "every five years"
       },
       {
-        "de": "alle sechs Jahre"
+        "de": "alle sechs Jahre",
+        "tr": "altı yılda bir",
+        "en": "every six years"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclis (Bundestag) dört yıl için seçilir. Bazen seçim erkene alınır, örneğin 2025'te böyle oldu. Bu yüzden soruda normalerweise (normalde) kelimesi geçer.",
+      "en": "The Bundestag is elected for four years. Sometimes an election is held early, as in 2025. That is why the question says normalerweise (normally)."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-110",
     "scope": "general",
     "number": 110,
     "text": {
-      "de": "Für wie viele Jahre wird der Bundestag in Deutschland gewählt?"
+      "de": "Für wie viele Jahre wird der Bundestag in Deutschland gewählt?",
+      "tr": "Almanya'da Federal Meclis (Bundestag) kaç yıl için seçilir?",
+      "en": "For how many years is the Bundestag elected in Germany?"
     },
     "answers": [
       {
-        "de": "2 Jahre"
+        "de": "2 Jahre",
+        "tr": "2 yıl",
+        "en": "2 years"
       },
       {
-        "de": "3 Jahre"
+        "de": "3 Jahre",
+        "tr": "3 yıl",
+        "en": "3 years"
       },
       {
-        "de": "4 Jahre"
+        "de": "4 Jahre",
+        "tr": "4 yıl",
+        "en": "4 years"
       },
       {
-        "de": "5 Jahre"
+        "de": "5 Jahre",
+        "tr": "5 yıl",
+        "en": "5 years"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclisin seçim dönemi dört yıldır. Buna Almancada Wahlperiode veya Legislaturperiode denir. Bu kural Anayasa'nın 39. maddesinde yer alır.",
+      "en": "The electoral term of the Bundestag is four years. In German, it is called Wahlperiode or Legislaturperiode. This rule is in Article 39 of the constitution."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-111",
     "scope": "general",
     "number": 111,
     "text": {
-      "de": "Welche Handlungen mit Bezug auf den Staat Israel sind in Deutschland verboten?"
+      "de": "Welche Handlungen mit Bezug auf den Staat Israel sind in Deutschland verboten?",
+      "tr": "Almanya'da İsrail devletiyle ilgili hangi eylemler yasaktır?",
+      "en": "Which actions relating to the State of Israel are forbidden in Germany?"
     },
     "answers": [
       {
-        "de": "die Politik Israels öffentlich kritisieren"
+        "de": "die Politik Israels öffentlich kritisieren",
+        "tr": "İsrail'in politikasını herkesin önünde eleştirmek",
+        "en": "publicly criticising Israel's policies"
       },
       {
-        "de": "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück"
+        "de": "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück",
+        "tr": "özel arazide İsrail bayrağı asmak",
+        "en": "putting up an Israeli flag on private property"
       },
       {
-        "de": "eine Diskussion über die Politik Israels"
+        "de": "eine Diskussion über die Politik Israels",
+        "tr": "İsrail'in politikası üzerine bir tartışma",
+        "en": "a discussion about Israel's policies"
       },
       {
-        "de": "der öffentliche Aufruf zur Vernichtung Israels"
+        "de": "der öffentliche Aufruf zur Vernichtung Israels",
+        "tr": "herkesin önünde İsrail'in yok edilmesi için çağrı yapmak",
+        "en": "publicly calling for the destruction of Israel"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bir devletin politikasını eleştirmek ve tartışmak ifade özgürlüğüne (Meinungsfreiheit) girer. İsrail'in yok edilmesi için herkesin önünde çağrı yapmak ise yasaktır. Aufruf \"çağrı\", Vernichtung \"yok etme\" demektir.",
+      "en": "Criticising and discussing the policies of a state is covered by freedom of expression (Meinungsfreiheit). Publicly calling for the destruction of Israel is forbidden. Aufruf means \"call\" and Vernichtung means \"destruction\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-112",
     "scope": "general",
     "number": 112,
     "text": {
-      "de": "Die Wahlen in Deutschland sind …"
+      "de": "Die Wahlen in Deutschland sind …",
+      "tr": "Almanya'da seçimler …",
+      "en": "Elections in Germany are …"
     },
     "answers": [
       {
-        "de": "speziell."
+        "de": "speziell.",
+        "tr": "kendine özgüdür.",
+        "en": "special."
       },
       {
-        "de": "geheim."
+        "de": "geheim.",
+        "tr": "gizlidir.",
+        "en": "secret."
       },
       {
-        "de": "berufsbezogen."
+        "de": "berufsbezogen.",
+        "tr": "mesleğe bağlıdır.",
+        "en": "based on occupation."
       },
       {
-        "de": "geschlechtsabhängig."
+        "de": "geschlechtsabhängig.",
+        "tr": "cinsiyete bağlıdır.",
+        "en": "dependent on gender."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Kimin kime oy verdiğini başkası göremez. Bu yüzden oy pusulası oy kabininde tek başına işaretlenir. Geheim \"gizli\" demektir, Geheimnis de \"sır\" demektir.",
+      "en": "Nobody else can see who someone votes for. That is why voters mark the ballot paper alone in the polling booth. Geheim means \"secret\", and Geheimnis is the noun \"a secret\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-113",
     "scope": "general",
     "number": 113,
     "text": {
-      "de": "Wahlen in Deutschland gewinnt die Partei, die …"
+      "de": "Wahlen in Deutschland gewinnt die Partei, die …",
+      "tr": "Almanya'da seçimleri hangi parti kazanır?",
+      "en": "Elections in Germany are won by the party that …"
     },
     "answers": [
       {
-        "de": "die meisten Stimmen bekommt."
+        "de": "die meisten Stimmen bekommt.",
+        "tr": "en çok oyu alan parti",
+        "en": "gets the most votes."
       },
       {
-        "de": "die meisten Männer mehrheitlich gewählt haben."
+        "de": "die meisten Männer mehrheitlich gewählt haben.",
+        "tr": "erkeklerin çoğunluğunun oy verdiği parti",
+        "en": "the majority of men have voted for."
       },
       {
-        "de": "die meisten Stimmen bei den Arbeiterinnen/Arbeitern bekommen hat."
+        "de": "die meisten Stimmen bei den Arbeiterinnen/Arbeitern bekommen hat.",
+        "tr": "işçilerden en çok oyu alan parti",
+        "en": "has received the most votes from workers."
       },
       {
-        "de": "die meisten Erststimmen für ihre Kanzlerkandidatin/ihren Kanzlerkandidaten erhalten hat."
+        "de": "die meisten Erststimmen für ihre Kanzlerkandidatin/ihren Kanzlerkandidaten erhalten hat.",
+        "tr": "şansölye adayı için en çok birinci oyu alan parti",
+        "en": "has received the most first votes for its candidate for Chancellor."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Her oy eşit sayılır, seçmenin cinsiyeti veya mesleği fark etmez. Birinci oy (Erststimme) şansölye adayına değil, seçim bölgesindeki bir adaya verilir.",
+      "en": "Every vote counts the same, whatever the voter's gender or occupation. The first vote (Erststimme) is not for a candidate for Chancellor, but for a candidate in the constituency."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-114",
     "scope": "general",
     "number": 114,
     "text": {
-      "de": "An demokratischen Wahlen in Deutschland teilzunehmen ist …"
+      "de": "An demokratischen Wahlen in Deutschland teilzunehmen ist …",
+      "tr": "Almanya'da demokratik seçimlere katılmak …",
+      "en": "In Germany, taking part in democratic elections is …"
     },
     "answers": [
       {
-        "de": "eine Pflicht."
+        "de": "eine Pflicht.",
+        "tr": "bir yükümlülüktür.",
+        "en": "a duty."
       },
       {
-        "de": "ein Recht."
+        "de": "ein Recht.",
+        "tr": "bir haktır.",
+        "en": "a right."
       },
       {
-        "de": "ein Zwang."
+        "de": "ein Zwang.",
+        "tr": "bir zorlamadır.",
+        "en": "a compulsion."
       },
       {
-        "de": "eine Last."
+        "de": "eine Last.",
+        "tr": "bir yüktür.",
+        "en": "a burden."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Almanya'da kimse oy kullanmaya zorlanamaz ve oy kullanmayana ceza verilmez. Recht burada \"hak\" demektir. Wahlrecht kelimesinde de bu kelime var: seçme hakkı.",
+      "en": "In Germany, nobody can be forced to vote, and there is no penalty for not voting. Recht means \"right\" here. The same word is in Wahlrecht, the right to vote."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-115",
     "scope": "general",
     "number": 115,
     "text": {
-      "de": "Was bedeutet \"aktives Wahlrecht\" in Deutschland?"
+      "de": "Was bedeutet \"aktives Wahlrecht\" in Deutschland?",
+      "tr": "Almanya'da \"aktives Wahlrecht\" ne demektir?",
+      "en": "What does \"aktives Wahlrecht\" mean in Germany?"
     },
     "answers": [
       {
-        "de": "Man kann gewählt werden."
+        "de": "Man kann gewählt werden.",
+        "tr": "Kişi seçilebilir.",
+        "en": "A person can be elected."
       },
       {
-        "de": "Man muss wählen gehen."
+        "de": "Man muss wählen gehen.",
+        "tr": "Kişi oy vermeye gitmek zorundadır.",
+        "en": "A person must go and vote."
       },
       {
-        "de": "Man kann wählen."
+        "de": "Man kann wählen.",
+        "tr": "Kişi oy verebilir.",
+        "en": "A person can vote."
       },
       {
-        "de": "Man muss zur Auszählung der Stimmen gehen."
+        "de": "Man muss zur Auszählung der Stimmen gehen.",
+        "tr": "Kişi oyların sayımına gitmek zorundadır.",
+        "en": "A person must go to the counting of the votes."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Aktives Wahlrecht \"seçme hakkı\", passives Wahlrecht ise \"seçilme hakkı\" demektir. Aklında kalsın: aktif olan oy verir, pasif olan seçilir.",
+      "en": "Aktives Wahlrecht is the right to vote, and passives Wahlrecht is the right to be elected. To remember it: the active person votes, the passive person is elected."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-116",
     "scope": "general",
     "number": 116,
     "text": {
-      "de": "Wenn Sie bei einer Bundestagswahl in Deutschland wählen dürfen, heißt das …"
+      "de": "Wenn Sie bei einer Bundestagswahl in Deutschland wählen dürfen, heißt das …",
+      "tr": "Almanya'da bir Federal Meclis seçiminde (Bundestagswahl) oy kullanabiliyorsanız buna ne denir?",
+      "en": "If you are allowed to vote in a Bundestag election in Germany, this is called …"
     },
     "answers": [
       {
-        "de": "aktive Wahlkampagne."
+        "de": "aktive Wahlkampagne.",
+        "tr": "aktive Wahlkampagne (aktif seçim kampanyası)",
+        "en": "aktive Wahlkampagne (active election campaign)."
       },
       {
-        "de": "aktives Wahlverfahren."
+        "de": "aktives Wahlverfahren.",
+        "tr": "aktives Wahlverfahren (aktif seçim usulü)",
+        "en": "aktives Wahlverfahren (active election procedure)."
       },
       {
-        "de": "aktiver Wahlkampf."
+        "de": "aktiver Wahlkampf.",
+        "tr": "aktiver Wahlkampf (aktif seçim mücadelesi)",
+        "en": "aktiver Wahlkampf (active election contest)."
       },
       {
-        "de": "aktives Wahlrecht."
+        "de": "aktives Wahlrecht.",
+        "tr": "aktives Wahlrecht (aktif seçim hakkı)",
+        "en": "aktives Wahlrecht (active election right)."
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Aktives Wahlrecht \"seçme hakkı\" demektir. Wahlkampagne ve Wahlkampf ise partilerin seçimden önce oy toplamak için yaptığı çalışmalardır. Recht \"hak\", Kampf \"mücadele\" demektir.",
+      "en": "Aktives Wahlrecht is the right to vote. Wahlkampagne and Wahlkampf are what parties do before an election to win votes. Recht means \"right\" and Kampf means \"fight\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-117",
     "scope": "general",
     "number": 117,
     "text": {
-      "de": "Wie viel Prozent der Zweitstimmen müssen Parteien mindestens bekommen, um in den Deutschen Bundestag gewählt zu werden?"
+      "de": "Wie viel Prozent der Zweitstimmen müssen Parteien mindestens bekommen, um in den Deutschen Bundestag gewählt zu werden?",
+      "tr": "Partilerin Alman Federal Meclisine (Bundestag) seçilebilmek için ikinci oyların (Zweitstimme) en az yüzde kaçını alması gerekir?",
+      "en": "What is the minimum percentage of second votes (Zweitstimmen) that parties must get to be elected to the German Bundestag?"
     },
     "answers": [
       {
-        "de": "3%"
+        "de": "3%",
+        "tr": "%3",
+        "en": "3%"
       },
       {
-        "de": "4%"
+        "de": "4%",
+        "tr": "%4",
+        "en": "4%"
       },
       {
-        "de": "5%"
+        "de": "5%",
+        "tr": "%5",
+        "en": "5%"
       },
       {
-        "de": "6%"
+        "de": "6%",
+        "tr": "%6",
+        "en": "6%"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu kuralın adı 5%-Hürde, yani yüzde 5 barajıdır. Bazı istisnalar vardır, örneğin ulusal azınlıkların partileri için. İkinci oy bir partiye verilir.",
+      "en": "This rule is called the 5%-Hürde, the 5% threshold. There are some exceptions, for example for parties of national minorities. The second vote is for a party."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-118",
     "scope": "general",
     "number": 118,
     "text": {
-      "de": "Wer darf bei den rund 40 jüdischen Makkabi-Sportvereinen Mitglied werden?"
+      "de": "Wer darf bei den rund 40 jüdischen Makkabi-Sportvereinen Mitglied werden?",
+      "tr": "Sayıları yaklaşık 40 olan Yahudi Makkabi spor kulüplerine kimler üye olabilir?",
+      "en": "Who may become a member of the approximately 40 Jewish Makkabi sports clubs?"
     },
     "answers": [
       {
-        "de": "nur Deutsche"
+        "de": "nur Deutsche",
+        "tr": "yalnızca Almanlar",
+        "en": "only Germans"
       },
       {
-        "de": "nur Israelis"
+        "de": "nur Israelis",
+        "tr": "yalnızca İsrailliler",
+        "en": "only Israelis"
       },
       {
-        "de": "nur religiöse Menschen"
+        "de": "nur religiöse Menschen",
+        "tr": "yalnızca dindar insanlar",
+        "en": "only religious people"
       },
       {
-        "de": "alle Menschen"
+        "de": "alle Menschen",
+        "tr": "bütün insanlar",
+        "en": "all people"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Makkabi kulüpleri dinine ve kökenine bakmadan herkese açıktır. Üye olmak için Yahudi olmak gerekmez.",
+      "en": "Makkabi clubs are open to everyone, whatever their religion or origin. Members do not have to be Jewish."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-119",
     "scope": "general",
     "number": 119,
     "text": {
-      "de": "Wahlen in Deutschland sind frei. Was bedeutet das?"
+      "de": "Wahlen in Deutschland sind frei. Was bedeutet das?",
+      "tr": "Almanya'da seçimler serbesttir. Bu ne demektir?",
+      "en": "Elections in Germany are free. What does that mean?"
     },
     "answers": [
       {
-        "de": "Alle verurteilten Straftäterinnen/Straftäter dürfen nicht wählen."
+        "de": "Alle verurteilten Straftäterinnen/Straftäter dürfen nicht wählen.",
+        "tr": "Hüküm giymiş hiçbir suçlu oy kullanamaz.",
+        "en": "No convicted criminals are allowed to vote."
       },
       {
-        "de": "Wenn ich wählen gehen möchte, muss meine Arbeitgeberin/mein Arbeitgeber mir frei geben."
+        "de": "Wenn ich wählen gehen möchte, muss meine Arbeitgeberin/mein Arbeitgeber mir frei geben.",
+        "tr": "Oy vermeye gitmek istersem işverenim bana işten izin vermek zorundadır.",
+        "en": "If I want to go and vote, my employer must give me time off."
       },
       {
-        "de": "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte."
+        "de": "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte.",
+        "tr": "Herkes oy kullanmak isteyip istemediğine ve kime oy vereceğine zorlama olmadan karar verebilir.",
+        "en": "Everyone can decide without being forced whether they want to vote and who they want to vote for."
       },
       {
-        "de": "Ich kann frei entscheiden, wo ich wählen gehen möchte."
+        "de": "Ich kann frei entscheiden, wo ich wählen gehen möchte.",
+        "tr": "Nerede oy kullanmak istediğime serbestçe karar verebilirim.",
+        "en": "I can decide freely where I want to go and vote."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Frei burada \"baskı ve zorlama olmadan\" demektir. Jemandem frei geben ise \"birine işten izin vermek\" anlamına gelir ve bu soruyla ilgisi yoktur. Nerede oy kullanılacağı da normalde serbestçe seçilmez, bu yer seçim bildiriminde yazar.",
+      "en": "Frei means \"without pressure or force\" here. Jemandem frei geben means \"to give someone time off\", which has nothing to do with this question. Voters normally cannot choose their polling station freely either: it is stated in the election notification."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-120",
     "scope": "general",
     "number": 120,
     "text": {
-      "de": "Das Wahlsystem in Deutschland ist ein …"
+      "de": "Das Wahlsystem in Deutschland ist ein …",
+      "tr": "Almanya'daki seçim sistemi …",
+      "en": "The electoral system in Germany is a …"
     },
     "answers": [
       {
-        "de": "Zensuswahlrecht."
+        "de": "Zensuswahlrecht.",
+        "tr": "servete bağlı seçim sistemidir.",
+        "en": "wealth-based voting system."
       },
       {
-        "de": "Dreiklassenwahlrecht."
+        "de": "Dreiklassenwahlrecht.",
+        "tr": "üç sınıflı seçim sistemidir.",
+        "en": "three-class voting system."
       },
       {
-        "de": "Mehrheits- und Verhältniswahlrecht."
+        "de": "Mehrheits- und Verhältniswahlrecht.",
+        "tr": "çoğunluk ve nispi temsil sistemidir.",
+        "en": "majority and proportional voting system."
       },
       {
-        "de": "allgemeines Männerwahlrecht."
+        "de": "allgemeines Männerwahlrecht.",
+        "tr": "yalnızca erkeklerin oy kullandığı genel seçim sistemidir.",
+        "en": "system of universal male suffrage."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Federal Meclis (Bundestag) seçiminde birinci oy seçim bölgesindeki bir adaya, ikinci oy bir partiye verilir. Üç sınıflı sistem (Dreiklassenwahlrecht) 1918'e kadar Prusya'da vardı. Orada çok vergi ödeyenlerin oyu daha ağır basıyordu.",
+      "en": "In a Bundestag election, the first vote is for a candidate in the constituency and the second vote is for a party. The three-class system (Dreiklassenwahlrecht) existed in Prussia until 1918. There, the votes of people who paid a lot of tax had more weight."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-121",
     "scope": "general",
     "number": 121,
     "text": {
-      "de": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen haben. Das heißt …"
+      "de": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen haben. Das heißt …",
+      "tr": "Bir parti Alman Federal Meclisine (Bundestag) girmek istiyor. Ama seçmen oylarından belirli bir asgari pay alması gerekiyor. Buna ne ad verilir?",
+      "en": "A party wants to get into the German Bundestag. But it must have a minimum share of the votes. This is called the …"
     },
     "answers": [
       {
-        "de": "5%-Hürde."
+        "de": "5%-Hürde.",
+        "tr": "5%-Hürde (yüzde 5 barajı)",
+        "en": "5%-Hürde (5% threshold)."
       },
       {
-        "de": "Zulassungsgrenze."
+        "de": "Zulassungsgrenze.",
+        "tr": "Zulassungsgrenze (kabul sınırı)",
+        "en": "Zulassungsgrenze (admission limit)."
       },
       {
-        "de": "Basiswert."
+        "de": "Basiswert.",
+        "tr": "Basiswert (temel değer)",
+        "en": "Basiswert (base value)."
       },
       {
-        "de": "Richtlinie."
+        "de": "Richtlinie.",
+        "tr": "Richtlinie (yönerge)",
+        "en": "Richtlinie (guideline)."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hürde \"engel\" demektir. Bir partinin bu engeli aşmak için ikinci oyların en az yüzde 5'ini alması gerekir. Diğer kelimeler Almancada vardır, ama bu seçim kuralının adı değildir.",
+      "en": "Hürde means \"hurdle\". To get over it, a party needs at least 5% of the second votes. The other words exist in German, but they are not the name of this election rule."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-122",
     "scope": "general",
     "number": 122,
     "text": {
-      "de": "Welchem Grundsatz unterliegen Wahlen in Deutschland? Wahlen in Deutschland sind …"
+      "de": "Welchem Grundsatz unterliegen Wahlen in Deutschland? Wahlen in Deutschland sind …",
+      "tr": "Almanya'daki seçimler hangi ilkeye bağlıdır? Almanya'da seçimler …",
+      "en": "Which principle applies to elections in Germany? Elections in Germany are …"
     },
     "answers": [
       {
-        "de": "frei, gleich, geheim."
+        "de": "frei, gleich, geheim.",
+        "tr": "serbest, eşit, gizlidir.",
+        "en": "free, equal, secret."
       },
       {
-        "de": "offen, sicher, frei."
+        "de": "offen, sicher, frei.",
+        "tr": "açık, güvenli, serbesttir.",
+        "en": "open, safe, free."
       },
       {
-        "de": "geschlossen, gleich, sicher."
+        "de": "geschlossen, gleich, sicher.",
+        "tr": "kapalı, eşit, güvenlidir.",
+        "en": "closed, equal, safe."
       },
       {
-        "de": "sicher, offen, freiwillig."
+        "de": "sicher, offen, freiwillig.",
+        "tr": "güvenli, açık, gönüllüdür.",
+        "en": "safe, open, voluntary."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Anayasa'nın 38. maddesi Federal Meclis (Bundestag) seçimi için beş ilke sayar: genel, doğrudan, serbest, eşit ve gizli. Üç kelimeyi birlikte öğren: frei, gleich, geheim.",
+      "en": "Article 38 of the constitution lists five principles for the Bundestag election: general, direct, free, equal, and secret. Learn the three words together: frei, gleich, geheim."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-123",
     "scope": "general",
     "number": 123,
     "text": {
-      "de": "Was ist in Deutschland die \"5%-Hürde\"?"
+      "de": "Was ist in Deutschland die \"5%-Hürde\"?",
+      "tr": "Almanya'da \"5%-Hürde\" nedir?",
+      "en": "What is the \"5%-Hürde\" in Germany?"
     },
     "answers": [
       {
-        "de": "Abstimmungsregelung im Bundestag für kleine Parteien"
+        "de": "Abstimmungsregelung im Bundestag für kleine Parteien",
+        "tr": "Federal Mecliste küçük partiler için oylama kuralı",
+        "en": "a voting rule in the Bundestag for small parties"
       },
       {
-        "de": "Anwesenheitskontrolle im Bundestag für Abstimmungen"
+        "de": "Anwesenheitskontrolle im Bundestag für Abstimmungen",
+        "tr": "Federal Mecliste oylamalar için yoklama",
+        "en": "an attendance check in the Bundestag for votes"
       },
       {
-        "de": "Mindestanteil an Wählerstimmen, um ins Parlament zu kommen"
+        "de": "Mindestanteil an Wählerstimmen, um ins Parlament zu kommen",
+        "tr": "parlamentoya girmek için gereken asgari oy payı",
+        "en": "the minimum share of the votes needed to get into parliament"
       },
       {
-        "de": "Anwesenheitskontrolle im Bundesrat für Abstimmungen"
+        "de": "Anwesenheitskontrolle im Bundesrat für Abstimmungen",
+        "tr": "Federal Konseyde oylamalar için yoklama",
+        "en": "an attendance check in the Bundesrat for votes"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "5%-Hürde \"yüzde 5 barajı\" demektir. Federal Meclis (Bundestag) seçiminde yüzde 5'in altında kalan bir parti normalde milletvekili çıkaramaz. Kural seçimle ilgilidir, meclisteki oylamalarla değil.",
+      "en": "5%-Hürde means \"5% threshold\". In a Bundestag election, a party with less than 5% normally gets no seats. The rule is about elections, not about votes in parliament."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-124",
     "scope": "general",
     "number": 124,
     "text": {
-      "de": "Die Bundestagswahl in Deutschland ist die Wahl …"
+      "de": "Die Bundestagswahl in Deutschland ist die Wahl …",
+      "tr": "Almanya'da \"Bundestagswahl\" neyin veya kimin seçimidir?",
+      "en": "The Bundestag election in Germany is the election of …"
     },
     "answers": [
       {
-        "de": "der Bundeskanzlerin/des Bundeskanzlers."
+        "de": "der Bundeskanzlerin/des Bundeskanzlers.",
+        "tr": "federal şansölyenin",
+        "en": "the Federal Chancellor."
       },
       {
-        "de": "der Parlamente der Länder."
+        "de": "der Parlamente der Länder.",
+        "tr": "eyalet parlamentolarının",
+        "en": "the parliaments of the states."
       },
       {
-        "de": "des Parlaments für Deutschland."
+        "de": "des Parlaments für Deutschland.",
+        "tr": "Almanya'nın parlamentosunun",
+        "en": "the parliament for Germany."
       },
       {
-        "de": "der Bundespräsidentin/des Bundespräsidenten."
+        "de": "der Bundespräsidentin/des Bundespräsidenten.",
+        "tr": "federal cumhurbaşkanının",
+        "en": "the Federal President."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bundestagswahl \"Federal Meclis seçimi\" demektir. Halk milletvekillerini seçer, federal şansölyeyi (Bundeskanzler) ise sonra Federal Meclis (Bundestag) seçer. Eyalet parlamentolarının seçimine Landtagswahl denir.",
+      "en": "In this election, the people elect the members of the Bundestag. The Bundestag then elects the Federal Chancellor (Bundeskanzler). Elections to the state parliaments are called Landtagswahlen."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-125",
     "scope": "general",
     "number": 125,
     "text": {
-      "de": "In einer Demokratie ist eine Funktion von regelmäßigen Wahlen, …"
+      "de": "In einer Demokratie ist eine Funktion von regelmäßigen Wahlen, …",
+      "tr": "Bir demokraside düzenli seçimlerin işlevlerinden biri şudur: …",
+      "en": "In a democracy, one function of regular elections is …"
     },
     "answers": [
       {
-        "de": "die Bürgerinnen und Bürger zu zwingen, ihre Stimme abzugeben."
+        "de": "die Bürgerinnen und Bürger zu zwingen, ihre Stimme abzugeben.",
+        "tr": "vatandaşları oy vermeye zorlamak.",
+        "en": "to force citizens to cast their vote."
       },
       {
-        "de": "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen."
+        "de": "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen.",
+        "tr": "seçmen çoğunluğunun isteğine göre hükümet değişikliğini mümkün kılmak.",
+        "en": "to make a change of government possible according to the will of the majority of voters."
       },
       {
-        "de": "im Land bestehende Gesetze beizubehalten."
+        "de": "im Land bestehende Gesetze beizubehalten.",
+        "tr": "ülkedeki mevcut kanunları korumak.",
+        "en": "to keep the existing laws in the country."
       },
       {
-        "de": "den Armen mehr Macht zu geben."
+        "de": "den Armen mehr Macht zu geben.",
+        "tr": "yoksullara daha fazla güç vermek.",
+        "en": "to give more power to the poor."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Demokraside iktidar belirli bir süre için verilir. Halk hükümetten memnun değilse bir sonraki seçimde başka partilere çoğunluk verebilir. Wechsel \"değişim\" demektir.",
+      "en": "In a democracy, power is given for a limited time. If the people are not satisfied with the government, they can give other parties a majority at the next election. Wechsel means \"change\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-126",
     "scope": "general",
     "number": 126,
     "text": {
-      "de": "Was bekommen wahlberechtigte Bürgerinnen und Bürger in Deutschland vor einer Wahl?"
+      "de": "Was bekommen wahlberechtigte Bürgerinnen und Bürger in Deutschland vor einer Wahl?",
+      "tr": "Almanya'da oy kullanma hakkı olan vatandaşlar bir seçimden önce ne alır?",
+      "en": "What do citizens who are entitled to vote receive before an election in Germany?"
     },
     "answers": [
       {
-        "de": "eine Wahlbenachrichtigung von der Gemeinde"
+        "de": "eine Wahlbenachrichtigung von der Gemeinde",
+        "tr": "belediyeden bir seçim bildirimi",
+        "en": "an election notification from the municipality"
       },
       {
-        "de": "eine Wahlerlaubnis von der Bundespräsidentin/von dem Bundespräsidenten"
+        "de": "eine Wahlerlaubnis von der Bundespräsidentin/von dem Bundespräsidenten",
+        "tr": "federal cumhurbaşkanından bir oy kullanma izni",
+        "en": "permission to vote from the Federal President"
       },
       {
-        "de": "eine Benachrichtigung von der Bundesversammlung"
+        "de": "eine Benachrichtigung von der Bundesversammlung",
+        "tr": "Federal Kuruldan bir bildirim",
+        "en": "a notification from the Federal Convention"
       },
       {
-        "de": "eine Benachrichtigung vom Pfarramt"
+        "de": "eine Benachrichtigung vom Pfarramt",
+        "tr": "kilise bürosundan bir bildirim",
+        "en": "a notification from the parish office"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Seçim bildirimi (Wahlbenachrichtigung) nerede ve hangi saatlerde oy kullanılabileceğini bildirir. Oy kullanmak için kimseden izin almak gerekmez. Benachrichtigung \"bildirim\" demektir.",
+      "en": "The election notification (Wahlbenachrichtigung) says where and at what times people can vote. Nobody needs permission to use their right to vote. Benachrichtigung means \"notification\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-127",
     "scope": "general",
     "number": 127,
     "text": {
-      "de": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …"
+      "de": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …",
+      "tr": "Almanya Federal Cumhuriyeti'nin seçim kanununda neden yüzde 5 barajı (5%-Hürde) vardır? Çünkü …",
+      "en": "Why is there a 5% threshold (5%-Hürde) in the electoral law of the Federal Republic of Germany? It exists because …"
     },
     "answers": [
       {
-        "de": "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben."
+        "de": "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben.",
+        "tr": "birçok küçük partinin programlarında çok sayıda ortak nokta vardır.",
+        "en": "the programmes of many small parties have a lot in common."
       },
       {
-        "de": "die Bürgerinnen und Bürger bei vielen kleinen Parteien die Orientierung verlieren können."
+        "de": "die Bürgerinnen und Bürger bei vielen kleinen Parteien die Orientierung verlieren können.",
+        "tr": "çok sayıda küçük parti olursa vatandaşlar yönünü şaşırabilir.",
+        "en": "citizens can lose their bearings when there are many small parties."
       },
       {
-        "de": "viele kleine Parteien die Regierungsbildung erschweren."
+        "de": "viele kleine Parteien die Regierungsbildung erschweren.",
+        "tr": "çok sayıda küçük parti hükümet kurmayı zorlaştırır.",
+        "en": "many small parties make it more difficult to form a government."
       },
       {
-        "de": "die kleinen Parteien nicht so viel Geld haben, um die Politikerinnen und Politiker zu bezahlen."
+        "de": "die kleinen Parteien nicht so viel Geld haben, um die Politikerinnen und Politiker zu bezahlen.",
+        "tr": "küçük partilerin siyasetçilere ödeyecek kadar çok parası yoktur.",
+        "en": "the small parties do not have enough money to pay the politicians."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hükümet kurmak için normalde parlamentoda çoğunluk gerekir. Mecliste çok sayıda küçük parti varsa anlaşmak zorlaşır. Regierungsbildung \"hükümet kurma\", erschweren \"zorlaştırmak\" demektir.",
+      "en": "To form a government, parties normally need a majority in parliament. With many small parties, it is harder to agree. Regierungsbildung means \"forming a government\" and erschweren means \"to make more difficult\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-128",
     "scope": "general",
     "number": 128,
     "text": {
-      "de": "Parlamentsmitglieder, die von den Bürgerinnen und Bürgern gewählt werden, nennt man …"
+      "de": "Parlamentsmitglieder, die von den Bürgerinnen und Bürgern gewählt werden, nennt man …",
+      "tr": "Vatandaşların seçtiği parlamento üyelerine ne ad verilir?",
+      "en": "Members of parliament who are elected by the citizens are called …"
     },
     "answers": [
       {
-        "de": "Abgeordnete."
+        "de": "Abgeordnete.",
+        "tr": "Abgeordnete",
+        "en": "Abgeordnete."
       },
       {
-        "de": "Kanzlerinnen/Kanzler."
+        "de": "Kanzlerinnen/Kanzler.",
+        "tr": "Kanzler",
+        "en": "Kanzler."
       },
       {
-        "de": "Botschafterinnen/Botschafter."
+        "de": "Botschafterinnen/Botschafter.",
+        "tr": "Botschafter",
+        "en": "Botschafter."
       },
       {
-        "de": "Ministerpräsidentinnen/Ministerpräsidenten."
+        "de": "Ministerpräsidentinnen/Ministerpräsidenten.",
+        "tr": "Ministerpräsidenten",
+        "en": "Ministerpräsidenten."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Abgeordnete \"milletvekilleri\" demektir, örneğin Federal Meclisteki (Bundestag) milletvekilleri. Kanzler \"şansölye\", Botschafter \"büyükelçi\" demektir, Ministerpräsident ise bir eyaletin başbakanıdır.",
+      "en": "Abgeordnete are members of parliament, for example of the Bundestag. Kanzler means \"chancellor\" and Botschafter means \"ambassador\". A Ministerpräsident is the minister-president of a state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-129",
     "scope": "general",
     "number": 129,
     "text": {
-      "de": "Vom Volk gewählt wird in Deutschland …"
+      "de": "Vom Volk gewählt wird in Deutschland …",
+      "tr": "Almanya'da halk aşağıdakilerden hangisini seçer?",
+      "en": "In Germany, the people elect …"
     },
     "answers": [
       {
-        "de": "die Bundeskanzlerin/der Bundeskanzler."
+        "de": "die Bundeskanzlerin/der Bundeskanzler.",
+        "tr": "federal şansölyeyi",
+        "en": "the Federal Chancellor."
       },
       {
-        "de": "die Ministerpräsidentin/der Ministerpräsident eines Bundeslandes."
+        "de": "die Ministerpräsidentin/der Ministerpräsident eines Bundeslandes.",
+        "tr": "bir eyaletin başbakanını",
+        "en": "the minister-president of a state."
       },
       {
-        "de": "der Bundestag."
+        "de": "der Bundestag.",
+        "tr": "Federal Meclisi",
+        "en": "the Bundestag."
       },
       {
-        "de": "die Bundespräsidentin/der Bundespräsident."
+        "de": "die Bundespräsidentin/der Bundespräsident.",
+        "tr": "federal cumhurbaşkanını",
+        "en": "the Federal President."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Halk Federal Meclisi (Bundestag) seçer, Federal Meclis de federal şansölyeyi seçer. Eyalet başbakanını eyalet parlamentosu, federal cumhurbaşkanını ise Federal Kurul (Bundesversammlung) seçer. Volk \"halk\" demektir.",
+      "en": "The people elect the Bundestag, and the Bundestag elects the Federal Chancellor. The state parliament elects the minister-president, and the Federal Convention (Bundesversammlung) elects the Federal President. Volk means \"people\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-130",
@@ -4558,480 +4964,760 @@
     "scope": "general",
     "number": 131,
     "text": {
-      "de": "In Deutschland ist eine Bürgermeisterin/ein Bürgermeister …"
+      "de": "In Deutschland ist eine Bürgermeisterin/ein Bürgermeister …",
+      "tr": "Almanya'da \"Bürgermeister\" kimdir?",
+      "en": "In Germany, a \"Bürgermeister\" is …"
     },
     "answers": [
       {
-        "de": "die Leiterin/der Leiter einer Schule."
+        "de": "die Leiterin/der Leiter einer Schule.",
+        "tr": "bir okulun müdürü",
+        "en": "the head teacher of a school."
       },
       {
-        "de": "die Chefin/der Chef einer Bank."
+        "de": "die Chefin/der Chef einer Bank.",
+        "tr": "bir bankanın şefi",
+        "en": "the boss of a bank."
       },
       {
-        "de": "das Oberhaupt einer Gemeinde."
+        "de": "das Oberhaupt einer Gemeinde.",
+        "tr": "bir belediyenin başı",
+        "en": "the head of a municipality."
       },
       {
-        "de": "die/der Vorsitzende einer Partei."
+        "de": "die/der Vorsitzende einer Partei.",
+        "tr": "bir partinin başkanı",
+        "en": "the chair of a party."
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bürgermeister \"belediye başkanı\" demektir. Büyük şehirlerde bu kişiye çoğunlukla Oberbürgermeister denir. Gemeinde \"belediye\", Oberhaupt \"baş, başkan\" demektir.",
+      "en": "Bürgermeister means \"mayor\". In large cities, the title is usually Oberbürgermeister. Gemeinde means \"municipality\" and Oberhaupt means \"head\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-132",
     "scope": "general",
     "number": 132,
     "text": {
-      "de": "Viele Menschen in Deutschland arbeiten in ihrer Freizeit ehrenamtlich. Was bedeutet das?"
+      "de": "Viele Menschen in Deutschland arbeiten in ihrer Freizeit ehrenamtlich. Was bedeutet das?",
+      "tr": "Almanya'da birçok insan boş zamanında \"ehrenamtlich\" çalışır. Bu ne demektir?",
+      "en": "Many people in Germany work \"ehrenamtlich\" in their free time. What does that mean?"
     },
     "answers": [
       {
-        "de": "Sie arbeiten als Soldatinnen/Soldaten."
+        "de": "Sie arbeiten als Soldatinnen/Soldaten.",
+        "tr": "Asker olarak çalışırlar.",
+        "en": "They work as soldiers."
       },
       {
-        "de": "Sie arbeiten freiwillig und unbezahlt in Vereinen und Verbänden."
+        "de": "Sie arbeiten freiwillig und unbezahlt in Vereinen und Verbänden.",
+        "tr": "Derneklerde ve birliklerde gönüllü ve ücretsiz çalışırlar.",
+        "en": "They work voluntarily and without pay in clubs and associations."
       },
       {
-        "de": "Sie arbeiten in der Bundesregierung."
+        "de": "Sie arbeiten in der Bundesregierung.",
+        "tr": "Federal Hükümette çalışırlar.",
+        "en": "They work in the Federal Government."
       },
       {
-        "de": "Sie arbeiten in einem Krankenhaus und verdienen dabei Geld."
+        "de": "Sie arbeiten in einem Krankenhaus und verdienen dabei Geld.",
+        "tr": "Bir hastanede çalışır ve bundan para kazanırlar.",
+        "en": "They work in a hospital and earn money doing so."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ehrenamtlich \"gönüllü olarak\" demektir. Örneğin spor kulüplerinde veya seçimlerde sandık görevlisi olarak böyle çalışanlar vardır. Kelimeyi ikiye böl: Ehre \"onur\", Amt \"görev\" demektir.",
+      "en": "Ehrenamtlich means \"as a volunteer\". For example, people do this in sports clubs or as polling station volunteers in elections. Split the word in two: Ehre means \"honour\" and Amt means \"office\" or \"post\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-133",
     "scope": "general",
     "number": 133,
     "text": {
-      "de": "Was ist bei Bundestags- und Landtagswahlen in Deutschland erlaubt?"
+      "de": "Was ist bei Bundestags- und Landtagswahlen in Deutschland erlaubt?",
+      "tr": "Almanya'da Federal Meclis (Bundestag) ve eyalet parlamentosu (Landtag) seçimlerinde aşağıdakilerden hangisi serbesttir?",
+      "en": "What is allowed in Bundestag and state elections (Landtagswahlen) in Germany?"
     },
     "answers": [
       {
-        "de": "Der Ehemann wählt für seine Frau mit."
+        "de": "Der Ehemann wählt für seine Frau mit.",
+        "tr": "Koca, karısının yerine de oy kullanır.",
+        "en": "A husband also casts his wife's vote for her."
       },
       {
-        "de": "Man kann durch Briefwahl seine Stimme abgeben."
+        "de": "Man kann durch Briefwahl seine Stimme abgeben.",
+        "tr": "Oy mektupla verilebilir.",
+        "en": "People can cast their vote by post."
       },
       {
-        "de": "Man kann am Wahltag telefonisch seine Stimme abgeben."
+        "de": "Man kann am Wahltag telefonisch seine Stimme abgeben.",
+        "tr": "Seçim günü telefonla oy verilebilir.",
+        "en": "People can cast their vote by telephone on election day."
       },
       {
-        "de": "Kinder ab dem Alter von 14 Jahren dürfen wählen."
+        "de": "Kinder ab dem Alter von 14 Jahren dürfen wählen.",
+        "tr": "14 yaşından itibaren çocuklar oy kullanabilir.",
+        "en": "Children aged 14 and over may vote."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mektupla oya Almancada Briefwahl denir: Brief \"mektup\", Wahl \"seçim\" demektir. Oy hakkı yalnızca kişinin kendisi tarafından kullanılabilir, eşler de birbirinin yerine oy veremez.",
+      "en": "Voting by post is called Briefwahl in German: Brief means \"letter\" and Wahl means \"election\". Voters must use their vote themselves, so husbands and wives cannot vote for each other either."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-134",
     "scope": "general",
     "number": 134,
     "text": {
-      "de": "Man will die Buslinie abschaffen, mit der Sie immer zur Arbeit fahren. Was können Sie machen, um die Buslinie zu erhalten?"
+      "de": "Man will die Buslinie abschaffen, mit der Sie immer zur Arbeit fahren. Was können Sie machen, um die Buslinie zu erhalten?",
+      "tr": "Her zaman işe giderken kullandığınız otobüs hattı kaldırılmak isteniyor. Bu hattın korunması için ne yapabilirsiniz?",
+      "en": "There are plans to get rid of the bus route that you always take to work. What can you do to keep the bus route?"
     },
     "answers": [
       {
-        "de": "Ich beteilige mich an einer Bürgerinitiative für die Erhaltung der Buslinie oder gründe selber eine Initiative."
+        "de": "Ich beteilige mich an einer Bürgerinitiative für die Erhaltung der Buslinie oder gründe selber eine Initiative.",
+        "tr": "Otobüs hattının korunması için kurulan bir vatandaş girişimine katılırım veya kendim bir girişim kurarım.",
+        "en": "I take part in a citizens' initiative to keep the bus route, or I start an initiative myself."
       },
       {
-        "de": "Ich werde Mitglied in einem Sportverein und trainiere Radfahren."
+        "de": "Ich werde Mitglied in einem Sportverein und trainiere Radfahren.",
+        "tr": "Bir spor kulübüne üye olurum ve bisiklet antrenmanı yaparım.",
+        "en": "I join a sports club and train in cycling."
       },
       {
-        "de": "Ich wende mich an das Finanzamt, weil ich als Steuerzahlerin/Steuerzahler ein Recht auf die Buslinie habe."
+        "de": "Ich wende mich an das Finanzamt, weil ich als Steuerzahlerin/Steuerzahler ein Recht auf die Buslinie habe.",
+        "tr": "Vergi dairesine başvururum, çünkü vergi ödeyen biri olarak otobüs hattı üzerinde hakkım vardır.",
+        "en": "I contact the tax office because, as a taxpayer, I have a right to the bus route."
       },
       {
-        "de": "Ich schreibe einen Brief an das Forstamt der Gemeinde."
+        "de": "Ich schreibe einen Brief an das Forstamt der Gemeinde.",
+        "tr": "Belediyenin orman dairesine bir mektup yazarım.",
+        "en": "I write a letter to the municipality's forestry office."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bir vatandaş girişiminde (Bürgerinitiative) insanlar ortak bir amaç için bir araya gelir, örneğin imza toplar. Vergi dairesi (Finanzamt) ve orman dairesi (Forstamt) otobüs hatlarına bakmaz.",
+      "en": "In a citizens' initiative (Bürgerinitiative), people come together for a shared goal and collect signatures, for example. The tax office (Finanzamt) and the forestry office (Forstamt) do not deal with bus routes."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-135",
     "scope": "general",
     "number": 135,
     "text": {
-      "de": "Wen vertreten die Gewerkschaften in Deutschland?"
+      "de": "Wen vertreten die Gewerkschaften in Deutschland?",
+      "tr": "Almanya'da sendikalar (Gewerkschaft) kimi temsil eder?",
+      "en": "Who do trade unions (Gewerkschaften) represent in Germany?"
     },
     "answers": [
       {
-        "de": "große Unternehmen"
+        "de": "große Unternehmen",
+        "tr": "büyük şirketleri",
+        "en": "large companies"
       },
       {
-        "de": "kleine Unternehmen"
+        "de": "kleine Unternehmen",
+        "tr": "küçük şirketleri",
+        "en": "small companies"
       },
       {
-        "de": "Selbstständige"
+        "de": "Selbstständige",
+        "tr": "kendi hesabına iş yapanları",
+        "en": "self-employed people"
       },
       {
-        "de": "Arbeitnehmerinnen und Arbeitnehmer"
+        "de": "Arbeitnehmerinnen und Arbeitnehmer",
+        "tr": "çalışanları",
+        "en": "employees"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Sendikaya üye olmak bir haktır, zorunluluk değildir. Bu hak Anayasa'nın 9. maddesinde yer alır ve herkes için geçerlidir. Arbeitnehmer \"çalışan\", Selbstständige \"kendi hesabına çalışanlar\" demektir.",
+      "en": "Joining a trade union is a right, not a duty. This right is in Article 9 of the constitution and applies to everyone. Arbeitnehmer means \"employee\" and Selbstständige means \"self-employed people\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-136",
     "scope": "general",
     "number": 136,
     "text": {
-      "de": "Sie gehen in Deutschland zum Arbeitsgericht bei …"
+      "de": "Sie gehen in Deutschland zum Arbeitsgericht bei …",
+      "tr": "Almanya'da hangi durumda iş mahkemesine (Arbeitsgericht) gidersiniz?",
+      "en": "In Germany, you go to the labour court (Arbeitsgericht) in the case of …"
     },
     "answers": [
       {
-        "de": "falscher Nebenkostenabrechnung."
+        "de": "falscher Nebenkostenabrechnung.",
+        "tr": "yan giderler hesabı yanlış olduğunda",
+        "en": "an incorrect bill for service charges."
       },
       {
-        "de": "ungerechtfertigter Kündigung durch Ihre Chefin/Ihren Chef."
+        "de": "ungerechtfertigter Kündigung durch Ihre Chefin/Ihren Chef.",
+        "tr": "şefiniz sözleşmenizi haksız yere feshettiğinde",
+        "en": "an unjustified dismissal by your boss."
       },
       {
-        "de": "Problemen mit den Nachbarinnen/Nachbarn."
+        "de": "Problemen mit den Nachbarinnen/Nachbarn.",
+        "tr": "komşularla sorun yaşadığınızda",
+        "en": "problems with the neighbours."
       },
       {
-        "de": "Schwierigkeiten nach einem Verkehrsunfall."
+        "de": "Schwierigkeiten nach einem Verkehrsunfall.",
+        "tr": "bir trafik kazasından sonra zorluk yaşadığınızda",
+        "en": "difficulties after a traffic accident."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "İş mahkemesi, çalışanlar ile işverenler arasındaki anlaşmazlıklara bakar. Haksız işten çıkarma da bunlardan biridir. Kündigung \"fesih, işten çıkarma\", ungerechtfertigt \"haksız\" demektir.",
+      "en": "The labour court deals with disputes between employees and employers. An unjustified dismissal is one of them. Kündigung means \"dismissal\" here and ungerechtfertigt means \"unjustified\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-137",
     "scope": "general",
     "number": 137,
     "text": {
-      "de": "Welches Gericht ist in Deutschland bei Konflikten in der Arbeitswelt zuständig?"
+      "de": "Welches Gericht ist in Deutschland bei Konflikten in der Arbeitswelt zuständig?",
+      "tr": "Almanya'da çalışma hayatındaki anlaşmazlıklara hangi mahkeme bakar?",
+      "en": "Which court is responsible for conflicts in working life in Germany?"
     },
     "answers": [
       {
-        "de": "das Familiengericht"
+        "de": "das Familiengericht",
+        "tr": "Familiengericht (aile mahkemesi)",
+        "en": "Familiengericht (family court)"
       },
       {
-        "de": "das Strafgericht"
+        "de": "das Strafgericht",
+        "tr": "Strafgericht (ceza mahkemesi)",
+        "en": "Strafgericht (criminal court)"
       },
       {
-        "de": "das Arbeitsgericht"
+        "de": "das Arbeitsgericht",
+        "tr": "Arbeitsgericht (iş mahkemesi)",
+        "en": "Arbeitsgericht (labour court)"
       },
       {
-        "de": "das Amtsgericht"
+        "de": "das Amtsgericht",
+        "tr": "Amtsgericht (yerel mahkeme)",
+        "en": "Amtsgericht (local court)"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Arbeit \"iş\", Gericht \"mahkeme\" demektir. İş mahkemesi örneğin ücret veya işten çıkarma konusundaki anlaşmazlıklara bakar. Amtsgericht kelimesi seni yanıltmasın: iş anlaşmazlıkları oraya gitmez.",
+      "en": "Arbeit means \"work\" and Gericht means \"court\". The labour court deals with disputes about pay or dismissal, for example. Do not let the word Amtsgericht mislead you: employment disputes do not go there."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-138",
     "scope": "general",
     "number": 138,
     "text": {
-      "de": "Was kann ich in Deutschland machen, wenn mir meine Arbeitgeberin/mein Arbeitgeber zu Unrecht gekündigt hat?"
+      "de": "Was kann ich in Deutschland machen, wenn mir meine Arbeitgeberin/mein Arbeitgeber zu Unrecht gekündigt hat?",
+      "tr": "İşverenim beni haksız yere işten çıkardıysa Almanya'da ne yapabilirim?",
+      "en": "What can I do in Germany if my employer has wrongly dismissed me?"
     },
     "answers": [
       {
-        "de": "weiterarbeiten und freundlich zur Chefin/zum Chef sein"
+        "de": "weiterarbeiten und freundlich zur Chefin/zum Chef sein",
+        "tr": "çalışmaya devam etmek ve şefe nazik davranmak",
+        "en": "carry on working and be friendly to the boss"
       },
       {
-        "de": "ein Mahnverfahren gegen die Arbeitgeberin/den Arbeitgeber führen"
+        "de": "ein Mahnverfahren gegen die Arbeitgeberin/den Arbeitgeber führen",
+        "tr": "işverene karşı ödeme emri işlemi başlatmak",
+        "en": "start a payment order procedure against the employer"
       },
       {
-        "de": "Kündigungsschutzklage erheben"
+        "de": "Kündigungsschutzklage erheben",
+        "tr": "işten çıkarmaya karşı koruma davası açmak",
+        "en": "bring an action for protection against dismissal"
       },
       {
-        "de": "die Arbeitgeberin/den Arbeitgeber bei der Polizei anzeigen"
+        "de": "die Arbeitgeberin/den Arbeitgeber bei der Polizei anzeigen",
+        "tr": "işvereni polise şikâyet etmek",
+        "en": "report the employer to the police"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bu davanın adı Kündigungsschutzklage'dir ve iş mahkemesinde (Arbeitsgericht) açılır. Süreye dikkat et: yazılı fesih eline ulaştıktan sonra üç haftan var. Mahnverfahren ise ödenmemiş para alacakları içindir.",
+      "en": "This action is called a Kündigungsschutzklage and is brought at the labour court (Arbeitsgericht). Watch the deadline: you have three weeks after you receive the written dismissal. A Mahnverfahren is for claims about unpaid money."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-139",
     "scope": "general",
     "number": 139,
     "text": {
-      "de": "Wann kommt es in Deutschland zu einem Prozess vor Gericht? Wenn jemand …"
+      "de": "Wann kommt es in Deutschland zu einem Prozess vor Gericht? Wenn jemand …",
+      "tr": "Almanya'da ne zaman mahkemede bir yargılama (Prozess) olur? Biri …",
+      "en": "When is there a trial (Prozess) in court in Germany? When someone …"
     },
     "answers": [
       {
-        "de": "zu einer anderen Religion übertritt."
+        "de": "zu einer anderen Religion übertritt.",
+        "tr": "başka bir dine geçtiğinde.",
+        "en": "converts to another religion."
       },
       {
-        "de": "eine Straftat begangen hat und angeklagt wird."
+        "de": "eine Straftat begangen hat und angeklagt wird.",
+        "tr": "bir suç işlediğinde ve bununla suçlandığında.",
+        "en": "has committed a crime and is charged."
       },
       {
-        "de": "eine andere Meinung als die der Regierung vertritt."
+        "de": "eine andere Meinung als die der Regierung vertritt.",
+        "tr": "hükümetinkinden farklı bir görüşü savunduğunda.",
+        "en": "holds a different opinion from the government's."
       },
       {
-        "de": "sein Auto falsch geparkt hat und es abgeschleppt wird."
+        "de": "sein Auto falsch geparkt hat und es abgeschleppt wird.",
+        "tr": "arabasını yanlış park ettiğinde ve araba çekildiğinde.",
+        "en": "has parked their car illegally and it is towed away."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Din değiştirmek ve hükümetten farklı düşünmek Anayasa'nın koruduğu haklardır. Yanlış park etmek ise normalde suç değil, para cezası gerektiren bir kural ihlalidir. Straftat \"suç\" demektir.",
+      "en": "Changing religion and disagreeing with the government are rights that the constitution protects. Illegal parking is normally not a crime, but an offence that leads to a fine. Straftat means \"crime\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-140",
     "scope": "general",
     "number": 140,
     "text": {
-      "de": "Was macht eine Schöffin/ein Schöffe in Deutschland? Sie/Er …"
+      "de": "Was macht eine Schöffin/ein Schöffe in Deutschland? Sie/Er …",
+      "tr": "Almanya'da bir \"Schöffe\" ne yapar? Schöffe …",
+      "en": "What does a \"Schöffe\" do in Germany? A Schöffe …"
     },
     "answers": [
       {
-        "de": "entscheidet mit Richterinnen/Richtern über Schuld und Strafe."
+        "de": "entscheidet mit Richterinnen/Richtern über Schuld und Strafe.",
+        "tr": "yargıçlarla birlikte suçluluk ve ceza hakkında karar verir.",
+        "en": "decides on guilt and punishment together with judges."
       },
       {
-        "de": "gibt Bürgerinnen/Bürgern rechtlichen Rat."
+        "de": "gibt Bürgerinnen/Bürgern rechtlichen Rat.",
+        "tr": "vatandaşlara hukuki tavsiye verir.",
+        "en": "gives citizens legal advice."
       },
       {
-        "de": "stellt Urkunden aus."
+        "de": "stellt Urkunden aus.",
+        "tr": "resmî belgeler düzenler.",
+        "en": "issues official documents."
       },
       {
-        "de": "verteidigt die Angeklagte/den Angeklagten."
+        "de": "verteidigt die Angeklagte/den Angeklagten.",
+        "tr": "sanığı savunur.",
+        "en": "defends the accused."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Schöffe \"meslekten olmayan yargıç\" demektir. Ceza davalarında görev yapar ve oyu meslekten yargıcın oyuyla eşittir. Hukuki tavsiye vermek ve sanığı savunmak avukatın işidir.",
+      "en": "Schöffe means \"lay judge\". Lay judges take part in criminal trials, and their vote counts the same as a professional judge's. Giving legal advice and defending the accused are the work of a lawyer."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-141",
     "scope": "general",
     "number": 141,
     "text": {
-      "de": "Wer berät in Deutschland Personen bei Rechtsfragen und vertritt sie vor Gericht?"
+      "de": "Wer berät in Deutschland Personen bei Rechtsfragen und vertritt sie vor Gericht?",
+      "tr": "Almanya'da hukuki konularda kişilere kim danışmanlık yapar ve onları mahkemede kim temsil eder?",
+      "en": "Who advises people on legal matters in Germany and represents them in court?"
     },
     "answers": [
       {
-        "de": "eine Rechtsanwältin/ein Rechtsanwalt"
+        "de": "eine Rechtsanwältin/ein Rechtsanwalt",
+        "tr": "avukat",
+        "en": "a lawyer"
       },
       {
-        "de": "eine Richterin/ein Richter"
+        "de": "eine Richterin/ein Richter",
+        "tr": "yargıç",
+        "en": "a judge"
       },
       {
-        "de": "eine Schöffin/ein Schöffe"
+        "de": "eine Schöffin/ein Schöffe",
+        "tr": "meslekten olmayan yargıç",
+        "en": "a lay judge"
       },
       {
-        "de": "eine Staatsanwältin/ein Staatsanwalt"
+        "de": "eine Staatsanwältin/ein Staatsanwalt",
+        "tr": "savcı",
+        "en": "a public prosecutor"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rechtsanwalt \"avukat\" demektir. Benzer kelimeye dikkat et: Staatsanwalt \"savcı\" demektir, suçları araştırır ve mahkemede kişiyi değil, devleti temsil eder.",
+      "en": "Rechtsanwalt means \"lawyer\". Watch out for the similar word Staatsanwalt, a public prosecutor, who investigates crimes and represents the state in court, not the individual."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-142",
     "scope": "general",
     "number": 142,
     "text": {
-      "de": "Was ist die Hauptaufgabe einer Richterin/eines Richters in Deutschland? Eine Richterin/ein Richter …"
+      "de": "Was ist die Hauptaufgabe einer Richterin/eines Richters in Deutschland? Eine Richterin/ein Richter …",
+      "tr": "Almanya'da bir yargıcın (Richter) başlıca görevi nedir? Yargıç …",
+      "en": "What is the main task of a judge (Richter) in Germany? A judge …"
     },
     "answers": [
       {
-        "de": "vertritt Bürgerinnen und Bürger vor einem Gericht."
+        "de": "vertritt Bürgerinnen und Bürger vor einem Gericht.",
+        "tr": "vatandaşları bir mahkemede temsil eder.",
+        "en": "represents citizens in court."
       },
       {
-        "de": "arbeitet an einem Gericht und spricht Urteile."
+        "de": "arbeitet an einem Gericht und spricht Urteile.",
+        "tr": "bir mahkemede çalışır ve hüküm verir.",
+        "en": "works at a court and gives judgments."
       },
       {
-        "de": "ändert Gesetze."
+        "de": "ändert Gesetze.",
+        "tr": "kanunları değiştirir.",
+        "en": "changes laws."
       },
       {
-        "de": "betreut Jugendliche vor Gericht."
+        "de": "betreut Jugendliche vor Gericht.",
+        "tr": "mahkemede gençlere destek olur.",
+        "en": "looks after young people in court."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Urteile sprechen \"hüküm vermek\" demektir. Vatandaşları mahkemede avukat temsil eder. Kanunları ise yargıçlar değil, parlamento değiştirir.",
+      "en": "Urteile sprechen means \"to give judgments\". Lawyers represent citizens in court. Parliament changes the laws, not the judges."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-143",
     "scope": "general",
     "number": 143,
     "text": {
-      "de": "Eine Richterin/ein Richter in Deutschland gehört zur …"
+      "de": "Eine Richterin/ein Richter in Deutschland gehört zur …",
+      "tr": "Almanya'da bir hâkim (Richter) hangi güce aittir?",
+      "en": "A judge (Richter) in Germany belongs to the …"
     },
     "answers": [
       {
-        "de": "Judikative."
+        "de": "Judikative.",
+        "tr": "yargıya",
+        "en": "judiciary."
       },
       {
-        "de": "Exekutive."
+        "de": "Exekutive.",
+        "tr": "yürütmeye",
+        "en": "executive."
       },
       {
-        "de": "Operative."
+        "de": "Operative.",
+        "tr": "operatife",
+        "en": "operative."
       },
       {
-        "de": "Legislative."
+        "de": "Legislative.",
+        "tr": "yasamaya",
+        "en": "legislature."
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Richter \"yargıç, hâkim\" demektir. Mahkemeler yargıyı (Judikative) oluşturur. Operative ise bir devlet gücü değildir, yalnızca kulağa benzer gelir.",
+      "en": "Judges work at the courts, and the courts are the judiciary (Judikative). Operative is not a branch of state power, it only sounds similar."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-144",
     "scope": "general",
     "number": 144,
     "text": {
-      "de": "Eine Richterin/ein Richter gehört in Deutschland zur …"
+      "de": "Eine Richterin/ein Richter gehört in Deutschland zur …",
+      "tr": "Almanya'da bir hâkim (Richter) hangi güce aittir?",
+      "en": "A judge (Richter) in Germany belongs to the …"
     },
     "answers": [
       {
-        "de": "vollziehenden Gewalt."
+        "de": "vollziehenden Gewalt.",
+        "tr": "kanunları uygulayan güce",
+        "en": "power that carries out the laws."
       },
       {
-        "de": "rechtsprechenden Gewalt."
+        "de": "rechtsprechenden Gewalt.",
+        "tr": "hüküm veren güce",
+        "en": "power that administers justice."
       },
       {
-        "de": "planenden Gewalt."
+        "de": "planenden Gewalt.",
+        "tr": "plan yapan güce",
+        "en": "power that makes plans."
       },
       {
-        "de": "gesetzgebenden Gewalt."
+        "de": "gesetzgebenden Gewalt.",
+        "tr": "kanun yapan güce",
+        "en": "power that makes the laws."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bunlar üç gücün Almanca adlarıdır: rechtsprechende Gewalt yargı, vollziehende Gewalt yürütme, gesetzgebende Gewalt yasamadır. \"Planende Gewalt\" diye bir devlet gücü yoktur.",
+      "en": "These are the German names of the three branches: rechtsprechende Gewalt is the judiciary, vollziehende Gewalt the executive, and gesetzgebende Gewalt the legislature. There is no \"planende Gewalt\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-145",
     "scope": "general",
     "number": 145,
     "text": {
-      "de": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt arbeitet eine Richterin/ein Richter? Für die …"
+      "de": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt arbeitet eine Richterin/ein Richter? Für die …",
+      "tr": "Almanya'da devlet gücü bölünmüştür. Bir hâkim (Richter) hangi devlet gücü için çalışır?",
+      "en": "In Germany, state authority is divided. Which branch does a judge (Richter) work for? For the …"
     },
     "answers": [
       {
-        "de": "Judikative"
+        "de": "Judikative",
+        "tr": "yargı için",
+        "en": "judiciary"
       },
       {
-        "de": "Exekutive"
+        "de": "Exekutive",
+        "tr": "yürütme için",
+        "en": "executive"
       },
       {
-        "de": "Presse"
+        "de": "Presse",
+        "tr": "basın için",
+        "en": "press"
       },
       {
-        "de": "Legislative"
+        "de": "Legislative",
+        "tr": "yasama için",
+        "en": "legislature"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Richter \"yargıç, hâkim\" demektir ve mahkemede çalışır, yani yargıya (Judikative) aittir. Basın önemlidir, ama bir devlet gücü değildir.",
+      "en": "Judges work at the courts, so they are part of the judiciary (Judikative). The press is important, but it is not a branch of state power."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-146",
     "scope": "general",
     "number": 146,
     "text": {
-      "de": "Wie nennt man in Deutschland ein Verfahren vor einem Gericht?"
+      "de": "Wie nennt man in Deutschland ein Verfahren vor einem Gericht?",
+      "tr": "Almanya'da mahkemede yürütülen bir işleme (Verfahren) ne ad verilir?",
+      "en": "What is a case (Verfahren) before a court called in Germany?"
     },
     "answers": [
       {
-        "de": "Programm"
+        "de": "Programm",
+        "tr": "Programm",
+        "en": "Programm"
       },
       {
-        "de": "Prozedur"
+        "de": "Prozedur",
+        "tr": "Prozedur",
+        "en": "Prozedur"
       },
       {
-        "de": "Protokoll"
+        "de": "Protokoll",
+        "tr": "Protokoll",
+        "en": "Protokoll"
       },
       {
-        "de": "Prozess"
+        "de": "Prozess",
+        "tr": "Prozess",
+        "en": "Prozess"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Prozess kelimesinin iki anlamı vardır: \"süreç\" ve \"dava\". Mahkemede \"dava\" anlamına gelir. Programm \"program\", Prozedur \"prosedür\", Protokoll \"tutanak\" demektir.",
+      "en": "Prozess has two meanings: \"process\" and \"trial\". In court, it means \"trial\". Programm means \"programme\", Prozedur means \"procedure\", and a Protokoll is a written record."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-147",
     "scope": "general",
     "number": 147,
     "text": {
-      "de": "Was ist die Arbeit einer Richterin/eines Richters in Deutschland?"
+      "de": "Was ist die Arbeit einer Richterin/eines Richters in Deutschland?",
+      "tr": "Almanya'da bir yargıcın (Richter) işi nedir?",
+      "en": "What is the work of a judge (Richter) in Germany?"
     },
     "answers": [
       {
-        "de": "Deutschland regieren"
+        "de": "Deutschland regieren",
+        "tr": "Almanya'yı yönetmek",
+        "en": "governing Germany"
       },
       {
-        "de": "Recht sprechen"
+        "de": "Recht sprechen",
+        "tr": "hüküm vermek",
+        "en": "administering justice"
       },
       {
-        "de": "Pläne erstellen"
+        "de": "Pläne erstellen",
+        "tr": "planlar hazırlamak",
+        "en": "drawing up plans"
       },
       {
-        "de": "Gesetze erlassen"
+        "de": "Gesetze erlassen",
+        "tr": "kanun çıkarmak",
+        "en": "passing laws"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Recht sprechen, mahkemede hukuka göre karar vermek demektir. Yargıçlar bağımsızdır ve yalnızca kanuna bağlıdır, bu Anayasa'nın 97. maddesinde yazar.",
+      "en": "Recht sprechen means to decide cases in court according to the law. Judges are independent and bound only by the law, as Article 97 of the constitution says."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-148",
     "scope": "general",
     "number": 148,
     "text": {
-      "de": "Was ist eine Aufgabe der Polizei in Deutschland?"
+      "de": "Was ist eine Aufgabe der Polizei in Deutschland?",
+      "tr": "Almanya'da polisin görevlerinden biri nedir?",
+      "en": "What is one of the tasks of the police in Germany?"
     },
     "answers": [
       {
-        "de": "das Land zu verteidigen"
+        "de": "das Land zu verteidigen",
+        "tr": "ülkeyi savunmak",
+        "en": "to defend the country"
       },
       {
-        "de": "die Bürgerinnen und Bürger abzuhören"
+        "de": "die Bürgerinnen und Bürger abzuhören",
+        "tr": "vatandaşları gizlice dinlemek",
+        "en": "to listen in on citizens"
       },
       {
-        "de": "die Gesetze zu beschließen"
+        "de": "die Gesetze zu beschließen",
+        "tr": "kanunları kabul etmek",
+        "en": "to pass the laws"
       },
       {
-        "de": "die Einhaltung von Gesetzen zu überwachen"
+        "de": "die Einhaltung von Gesetzen zu überwachen",
+        "tr": "kanunlara uyulup uyulmadığını denetlemek",
+        "en": "to monitor whether the laws are obeyed"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ülkeyi ordu (Bundeswehr) savunur, kanunları parlamento kabul eder. Telefon dinlemek polisin genel bir görevi değildir, yalnızca kanunun izin verdiği durumlarda mümkündür. Einhaltung \"uyma\" demektir.",
+      "en": "The army (Bundeswehr) defends the country, and parliament passes the laws. Listening in on phone calls is not a general task of the police and is only possible in cases that the law allows. Einhaltung means \"compliance\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-149",
     "scope": "general",
     "number": 149,
     "text": {
-      "de": "Was ist ein Beispiel für antisemitisches Verhalten?"
+      "de": "Was ist ein Beispiel für antisemitisches Verhalten?",
+      "tr": "Antisemit davranışa bir örnek nedir?",
+      "en": "What is an example of antisemitic behaviour?"
     },
     "answers": [
       {
-        "de": "ein jüdisches Fest besuchen"
+        "de": "ein jüdisches Fest besuchen",
+        "tr": "bir Yahudi bayramına katılmak",
+        "en": "going to a Jewish festival"
       },
       {
-        "de": "die israelische Regierung kritisieren"
+        "de": "die israelische Regierung kritisieren",
+        "tr": "İsrail hükümetini eleştirmek",
+        "en": "criticising the Israeli government"
       },
       {
-        "de": "den Holocaust leugnen"
+        "de": "den Holocaust leugnen",
+        "tr": "Holokost'u inkâr etmek",
+        "en": "denying the Holocaust"
       },
       {
-        "de": "gegen Juden Fußball spielen."
+        "de": "gegen Juden Fußball spielen.",
+        "tr": "Yahudilere karşı futbol oynamak",
+        "en": "playing football against Jews"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Antisemitismus \"Yahudi düşmanlığı\" demektir. Holokost'u herkesin önünde veya bir toplantıda inkâr etmek Almanya'da suçtur. Bir hükümeti eleştirmek ise tek başına antisemit değildir.",
+      "en": "Antisemitismus is hostility towards Jews. Denying the Holocaust in public or at a meeting is a crime in Germany. Criticising a government is not antisemitic in itself."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-150",
     "scope": "general",
     "number": 150,
     "text": {
-      "de": "Eine Gerichtsschöffin/ein Gerichtsschöffe in Deutschland ist …"
+      "de": "Eine Gerichtsschöffin/ein Gerichtsschöffe in Deutschland ist …",
+      "tr": "Almanya'da bir \"Gerichtsschöffe\" kimdir?",
+      "en": "A \"Gerichtsschöffe\" in Germany is …"
     },
     "answers": [
       {
-        "de": "die Stellvertreterin/der Stellvertreter des Stadtoberhaupts."
+        "de": "die Stellvertreterin/der Stellvertreter des Stadtoberhaupts.",
+        "tr": "şehrin başındaki kişinin vekili",
+        "en": "the deputy of the head of the city."
       },
       {
-        "de": "eine ehrenamtliche Richterin/ein ehrenamtlicher Richter."
+        "de": "eine ehrenamtliche Richterin/ein ehrenamtlicher Richter.",
+        "tr": "gönüllü bir yargıç",
+        "en": "a volunteer judge."
       },
       {
-        "de": "ein Mitglied eines Gemeinderats."
+        "de": "ein Mitglied eines Gemeinderats.",
+        "tr": "bir belediye meclisi üyesi",
+        "en": "a member of a municipal council."
       },
       {
-        "de": "eine Person, die Jura studiert hat."
+        "de": "eine Person, die Jura studiert hat.",
+        "tr": "hukuk okumuş bir kişi",
+        "en": "a person who has studied law."
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Schöffe \"meslekten olmayan yargıç\" demektir. Bu görev bir meslek değil, Ehrenamt'tır. Hukuk okumuş olmak gerekmez, ama Alman vatandaşlığı gerekir. Gericht \"mahkeme\" demektir.",
+      "en": "Schöffe means \"lay judge\". The role is not a profession, but a voluntary office (Ehrenamt). A law degree is not needed, but German citizenship is. Gericht means \"court\"."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "gen-151",

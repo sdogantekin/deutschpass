@@ -36,3 +36,20 @@ Items where the wording or a fact is not certain, for the reviewer and the human
 - **gen-096:** § 130 (3) StGB also requires that the denial can disturb the public peace. The explanation leaves this out.
 - **gen-099:** shared contributions were checked for pension insurance only, and the employer's share alone for accident insurance.
 - **From general knowledge, without a source:** the CDU and CSU as sister parties (gen-076, gen-092), Worms and Speyer in the Middle Ages (gen-066), the work of the Ordnungsamt (gen-056), and who receives the benefits in gen-097.
+
+## Batch 3 (gen-101 to gen-150)
+
+### Wording
+
+- **gen-101, gen-135:** "sendika" and "trade union" stay in the question. They point to the answer only through general knowledge.
+- **gen-116:** the brackets are literal in all four answers ("aktif seçim hakkı", "active election right"). The usual terms, "seçme hakkı" and "right to vote", are in the explanation.
+- **gen-138:** Mahnverfahren is "ödeme emri işlemi" and "payment order procedure". There is no exact equivalent.
+- **gen-144:** the names of the three branches are translated by meaning ("hüküm veren güce", "power that administers justice").
+- **gen-150:** ehrenamtlicher Richter is "gönüllü bir yargıç" and "a volunteer judge", because "lay judge" is our term for Schöffe.
+
+### Facts
+
+- **gen-111:** no law was found that names this call. The explanation says "forbidden", as in the official answer, and names no law.
+- **gen-118:** the official question says about 40 clubs, German Wikipedia names 33. The explanation gives no number. That the clubs are open to everyone is from https://makkabi.de/ueber-uns/, which the reviewer has not checked.
+- **gen-120:** the law now names only proportional representation (see `docs/sources.md`). The explanation is right either way.
+- **From general knowledge, without a source:** what trade unions negotiate (gen-101), no penalty for not voting (gen-114), why small parties make it harder to form a government (gen-127), the election of the minister-president by the state parliament (gen-129), the title Oberbürgermeister (gen-131), and what citizens' initiatives do (gen-134).

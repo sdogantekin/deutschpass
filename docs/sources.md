@@ -53,6 +53,7 @@ How the answers are matched (`scripts/merge-answers.ts`):
   - gen-256: the rules for opening a restaurant differ by state, and some only require a notification. The explanation should not say that a permit is needed everywhere.
   - gen-066 (largest Jewish communities): depends on the number of members. German Wikipedia, read on 2026-12-22: Berlin over 10,000, Munich 9,148 (2024). No official figure was found for Berlin.
   - gen-071: the guest house in Meseberg ends in January 2027, and Bellevue is being renovated from summer 2026 to about 2034 (German Wikipedia, read on 2026-12-22). The correct answer stays, but BAMF may change the wrong ones.
+  - gen-120 (electoral system): § 1 (2) BWahlG now names only the "Grundsätze der Verhältniswahl" (https://www.gesetze-im-internet.de/bwahlg/__1.html, read on 2026-12-22). The official answer still names both systems, and BAMF may change it.
 
 ## What the sources contain
 

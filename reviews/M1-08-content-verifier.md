@@ -229,3 +229,118 @@ Open, not blocking:
 2. `.sources/translations/m1-08-batch-1.json` still has the old texts of 13 questions. Do not merge it again without updating it.
 
 The points under "Not verified" in round 1 still apply, except the order of Berlin and Munich in gen-066, which was removed.
+
+## Batch 3, round 1
+
+Verdict: `CHANGES_REQUESTED`
+
+gen-101 to gen-150 without the pilot item gen-130, 49 questions, read from `.sources/translations/m1-08-batch-3.json`. No wrong official answer, no false explanation of the marked answer, and no question that gives away its answer. The changes are small.
+
+### Checked
+
+- All 49 questions were read in full, TR and EN against the German in `questions.json`. The answers are in the same order as the German. Negations (gen-104, 119), numbers (gen-107 to 110, 117, 118), and modal verbs (gen-104, 108, 115, 116, 118, 133) are right. All answers complete their sentence.
+- Own script: 49 items in the right order, four different answers each, full stops used the same way within each question, no em or en dashes, all 49 still `none` in `questions.json`. The German questions have no pictures, so no `imageAlt` is needed. `npm run validate:content` passes, but it does not cover this file. The status `draft` can only be checked after the merge.
+
+### Findings
+
+#### Should be fixed
+
+1. `minor`, **gen-143 and gen-145**, EN: use "judge (Richter)", as gen-144, 142, and 147 do. With only "Richter", an English reader cannot understand the question.
+   - gen-143 question: `A judge (Richter) in Germany belongs to the …`
+   - gen-143 explanation: `Judges work at the courts, and the courts are the judiciary (Judikative). Operative is not a branch of state power, it only sounds similar.`
+   - gen-145 question: `In Germany, state authority is divided. Which branch does a judge (Richter) work for? For the …`
+   - gen-145 explanation: `Judges work at the courts, so they are part of the judiciary (Judikative). The press is important, but it is not a branch of state power.`
+2. `minor`, **gen-114**, answer 1 TR: "ödev" is also "homework" in everyday Turkish, and gen-095 and gen-287 already use "yükümlülük" for Pflicht. Write `bir yükümlülüktür.`
+3. `minor`, **gen-118**, question TR: "Yaklaşık 40 Yahudi …" first reads as "about 40 Jews". Write `Sayıları yaklaşık 40 olan Yahudi Makkabi spor kulüplerine kimler üye olabilir?`
+4. `minor`, **gen-119**, explanation: too absolute. With a voting certificate (Wahlschein), people can vote at any polling station in their constituency or by post (§ 14 (3) BWahlG).
+   - TR, last sentence: `Nerede oy kullanılacağı da normalde serbestçe seçilmez, bu yer seçim bildiriminde yazar.`
+   - EN, last sentence: `Voters normally cannot choose their polling station freely either: it is stated in the election notification.`
+5. `minor`, **gen-150**, explanation: the answer says "gönüllü" and "volunteer", the explanation says "meslekten olmayan" and "lay". Nothing links the two.
+   - TR: `Schöffe "meslekten olmayan yargıç" demektir. Bu görev bir meslek değil, Ehrenamt'tır. Hukuk okumuş olmak gerekmez, ama Alman vatandaşlığı gerekir. Gericht "mahkeme" demektir.`
+   - EN: `Schöffe means "lay judge". The role is not a profession, but a voluntary office (Ehrenamt). A law degree is not needed, but German citizenship is. Gericht means "court".`
+6. `minor`, **gen-134**, question TR: "işe gittiğiniz otobüs hattı" is not natural. Write `Her zaman işe giderken kullandığınız otobüs hattı kaldırılmak isteniyor. Bu hattın korunması için ne yapabilirsiniz?`
+
+#### Suggestions
+
+7. **gen-120**, answer 4: "genel erkek seçim sistemi" and "universal male voting system" are literal. TR: `yalnızca erkeklerin oy kullandığı genel seçim sistemidir.` EN: `system of universal male suffrage.`
+8. **gen-111**, explanation TR: "açıkça" means "clearly" rather than "publicly". Use the words of the answer: `İsrail'in yok edilmesi için herkesin önünde çağrı yapmak ise yasaktır.`
+9. **gen-142**, EN: a "verdict" is mainly the decision of a jury. Answer 2: `works at a court and gives judgments.` Explanation: `Urteile sprechen means "to give judgments".`
+10. **gen-106**, explanation: it explains only the first wrong answer. Add at the end, TR: `Sandık görevlileri ise seçimden sonra oyları sayar.` EN: `The volunteers count the votes after the election.`
+
+### Answers to the points in the brief
+
+- **Only German in the question:** right for gen-115, 123, 124, 131, 132, 140, and 150, which ask what the word means. The other words in each question make it clear what is asked. In gen-124 the English has "Bundestag election", which is fine, because "Bundestag" is our English term. For gen-143 and gen-145 I agree with you, see finding 1. "Judge" and "judiciary" share only a root, and gen-144 already has "judge (Richter)".
+- **"hâkim" in gen-143 to 145:** acceptable, and better than "yargıç", which would repeat "yargı" in the answer. Both words are normal Turkish for a judge, and the explanations of gen-143 and gen-145 name both. In gen-144, "hâkim" and "hüküm" share a root, but so do "Richter" and "rechtsprechend" in German.
+- **Answers without brackets (gen-128, 146):** right. In gen-128 the meaning "milletvekili" or "member of parliament" would repeat the question. In gen-146 "dava" or "trial" would answer it. The explanations give all four meanings.
+- **gen-111:** fine without a law. I found no provision that names this call. Depending on the case, § 111 or § 130 StGB can apply, so naming one would claim too much. The official answer supports the word "forbidden".
+- **gen-117, 121, 123:** no sentence is wrong. gen-117 says "some exceptions, for example", gen-123 says "normally", and gen-121 explains only how to get over the hurdle itself. The rule about three constituencies applies today through the decision of the Constitutional Court of 30 July 2024, in the footnote to § 4 BWahlG. No need to mention it.
+- **gen-104, 107, 109, 138, 139, 148:** correct, see the table.
+- **gen-116:** good. "oy kullanabiliyorsanız" avoids "hak", which would point to the answer. "Seçim" and "election" stand in all four brackets.
+- **gen-138, "ödeme emri işlemi":** good. It says what a Mahnverfahren leads to, and the explanation adds that it is about unpaid money.
+- **gen-120, "servete bağlı seçim sistemi":** good.
+
+### Planned glossary terms
+
+All correct. Notes to add:
+
+| Term | Note |
+|---|---|
+| Richter | Missing in the list: "yargıç", "judge". "hâkim" in gen-143 to 145, because "yargıç" repeats "yargı" |
+| Pflicht | Missing in the list: "yükümlülük", "duty". Not "ödev" |
+| Selbstständige | gen-135 has "kendi hesabına iş yapanlar" in the answer, so that "çalışan" stands only in the correct answer, as "Arbeitnehmer" does in German |
+| Wahlkampf | "seçim mücadelesi" only in gen-116, to keep it apart from Wahlkampagne. Elsewhere "seçim kampanyası" is the natural word |
+| passives Wahlrecht | EN "right to be elected" |
+
+### What the facts were checked against
+
+Laws from www.gesetze-im-internet.de unless another source is named.
+
+| ID | Claim | Source |
+|---|---|---|
+| gen-102 | Bundesverdienstkreuz since 1951, the other two were GDR awards | German Wikipedia |
+| gen-103 | Coalition from 2021 to 2024 at federal level | German Wikipedia (December 2021 to November 2024) |
+| gen-104 | Protection from dismissal, at least four months after the birth | § 17 (1) MuSchG. An authority can allow exceptions, § 17 (2). The short text is still right |
+| gen-105 | Polling stations close at 6 pm, then counting. The municipality sends the notification | §§ 47, 67, and 19 BWO |
+| gen-106, 133 | Vote only in person, help only if someone cannot read or has a disability, free choice of helper | § 14 (4) and (5) BWahlG, § 57 BWO |
+| gen-107, 109, 110 | Four years, President five years | Art. 39 and 54 GG |
+| gen-108, 122 | Voting age, five principles | Art. 38 GG, § 1 BWahlG |
+| gen-113, 117, 120 | First vote for a candidate, second vote for a party | § 1 (2) BWahlG |
+| gen-117, 121, 123 | 5 percent of the second votes, exception for national minorities | § 4 (2) BWahlG with footnote |
+| gen-119 | Polling station | § 14 (2) and (3) BWahlG |
+| gen-120 | Prussia until 1918, weight by tax | German Wikipedia |
+| gen-126 | Place and time in the notification | § 19 BWO |
+| gen-129 | Bundesversammlung elects the President | Art. 54 GG |
+| gen-135 | Right to join a union, for everyone | Art. 9 (3) GG |
+| gen-136, 137 | Disputes between employees and employers | § 2 ArbGG |
+| gen-138 | Three weeks after receiving the written dismissal, labour court. Mahnverfahren only for sums of money | § 4 KSchG, § 688 ZPO |
+| gen-139 | Illegal parking is a regulatory offence | § 24 StVG, § 49 StVO |
+| gen-140, 150 | Same vote as the professional judge, criminal courts, honorary office, only Germans | §§ 30 and 31 GVG, § 45a DRiG |
+| gen-141 | Lawyer advises and represents, public prosecutor investigates | § 3 BRAO, § 160 StPO |
+| gen-147 | Judges independent, bound only by the law | Art. 97 GG |
+| gen-148 | Phone tapping only under conditions set by law | § 100a StPO |
+| gen-149 | Denial in public or at a meeting | § 130 (3) StGB |
+
+Open, not blocking: **gen-120** can go out of date. § 1 (2) BWahlG now speaks only of "Grundsätze der Verhältniswahl". The official answer still names both systems, and our explanation is right either way. Add it to the list in `docs/sources.md`.
+
+### Not verified
+
+- **gen-118:** a statement by Makkabi Deutschland that all its clubs are open to everyone. I found it only for TuS Makkabi Berlin (German Wikipedia). German Wikipedia speaks of over 30 clubs, the official question of about 40. The official answer supports the explanation.
+- **From general knowledge, without a source, no error seen:** the early election of 2025 (gen-109), no penalty for not voting (gen-114, it fits the free election in Art. 38 GG), the election of the minister-president by the state parliament (gen-129), the title Oberbürgermeister (gen-131), and why small parties make it harder to form a government (gen-127).
+- **Tone:** how natural the Turkish sounds is for the human to judge.
+
+## Batch 3, round 2
+
+Verdict: `APPROVE`
+
+- **Findings:** all 10 points of round 1 are applied, and the texts are correct (gen-106, 111, 114, 118, 119, 120, 134, 142, 143, 145, 150).
+- **gen-106:** still good. The sentence about choosing a helper was not needed. The three sentences now explain why answer 1 is wrong and support the marked answer.
+- **gen-118:** confirmed. https://makkabi.de/ueber-uns/ (read on 2026-12-22, entry for March 2024) names this very question and says that all people can become members, whatever their religion or origin. The page also speaks of about 40 clubs. This closes the open point of round 1.
+- **Nothing else changed:** I had not saved my own copy in round 1. I compared with the producer's test copy, written before my review. Its batch file has the same size and time as the one I read in round 1. Only these 11 items differ. I also read the 49 merged items again and saw no other change.
+- **Data (own script):** the merged texts are the same as in `.sources/translations/m1-08-batch-3.json`. Against HEAD, only the 49 questions of the batch changed. German text, `correctIndex`, and image are unchanged in all 460. All 49 are `draft`. In total 167 are `draft`, 293 `none`, none `reviewed`. No em or en dashes in the batch. `npm run validate:content` passes.
+- **Documents:** the new terms and notes, the rule "Comprehension comes first", the longer bracket rule, and the entry for Pflicht in `docs/glossary.md` are right and match the batch. The entry for gen-120 in `docs/sources.md` matches the law text. The section for batch 3 in `reviews/M1-08-uncertain.md` is correct except for the point below.
+
+Open, not blocking:
+
+1. `reviews/M1-08-uncertain.md`, gen-118: "which the reviewer has not checked" is out of date. The source is now checked, and the club's own page also says about 40 clubs.
+
+The other points under "Not verified" in round 1 still apply.
