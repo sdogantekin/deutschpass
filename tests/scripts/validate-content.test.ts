@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { createCatalog } from "../fixtures/questions";
+import { createCatalog, IMAGE_FILES } from "../fixtures/questions";
 
 const SCRIPT = resolve("scripts/validate-content.ts");
 let folder: string;
@@ -37,15 +37,15 @@ test("fails when questions.json is not JSON", () => {
 });
 
 test("looks for images in public/images/questions", () => {
-  const catalog = createCatalog();
-  catalog[0].image = "gen-001.png";
-  write("content/citizenship/questions.json", JSON.stringify(catalog));
+  write("content/citizenship/questions.json", JSON.stringify(createCatalog()));
+  const [first, ...others] = IMAGE_FILES;
+  others.forEach((file) => write(`public/images/questions/${file}`, ""));
 
   const missing = run();
   expect(missing.status).toBe(1);
-  expect(missing.stderr).toContain('gen-001: image file "gen-001.png" does not exist');
+  expect(missing.stderr).toContain('gen-021: image file "gen-021.png" does not exist');
 
-  write("public/images/questions/gen-001.png", "");
+  write(`public/images/questions/${first}`, "");
   const valid = run();
   expect(valid.status).toBe(0);
   expect(valid.stdout).toContain("Content is valid.");

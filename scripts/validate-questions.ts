@@ -1,4 +1,5 @@
 import { STATE_CODES, type Question } from "../src/citizenship/question.ts";
+import { IMAGE_QUESTION_IDS } from "./parse-catalog.ts";
 
 const GENERAL_COUNT = 300;
 const STATE_COUNT = 10;
@@ -105,10 +106,20 @@ function questionProblems(question: Fields, imageFiles: string[]): string[] {
     ...(question.topic === undefined || isText(question.topic)
       ? []
       : ["topic is empty or has spaces around it"]),
-    ...(question.image === undefined || imageFiles.some((file) => file === question.image)
-      ? []
-      : [`image file ${JSON.stringify(question.image)} does not exist`]),
+    ...imageProblems(question, imageFiles),
   ];
+}
+
+/** The known image questions must have a file named after their id. All others have no image. */
+function imageProblems({ id, image }: Fields, imageFiles: string[]): string[] {
+  if (!IMAGE_QUESTION_IDS.some((known) => known === id)) {
+    return image === undefined ? [] : ["has an image, but is not an image question"];
+  }
+  if (image === undefined) return ["image is missing"];
+  if (typeof image !== "string" || image.replace(/\.[^.]*$/, "") !== id) {
+    return [`image ${JSON.stringify(image)} is not named after the id`];
+  }
+  return imageFiles.includes(image) ? [] : [`image file "${image}" does not exist`];
 }
 
 function unknownFieldProblems(question: Fields, answers: Fields[]): string[] {

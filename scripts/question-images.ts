@@ -106,6 +106,14 @@ export function writePpm({ width, height, data }: Bitmap): Buffer {
 }
 
 function copy(from: Bitmap, box: Box, to: Bitmap, left: number, top: number) {
+  if (
+    box.left < 0 ||
+    box.left + box.width > from.width ||
+    box.top < 0 ||
+    box.top + box.height > from.height
+  ) {
+    throw new Error("The box is outside the page");
+  }
   if (left < 0 || left + box.width > to.width || top < 0 || top + box.height > to.height) {
     throw new Error("The picture does not fit");
   }

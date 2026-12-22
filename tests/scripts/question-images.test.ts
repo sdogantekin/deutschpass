@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { IMAGE_QUESTION_IDS } from "../../scripts/parse-catalog";
-import { findPictures, setImages, twoByTwo } from "../../scripts/question-images";
+import { crop, findPictures, setImages, twoByTwo } from "../../scripts/question-images";
 import type { Bitmap, Box } from "../../scripts/question-images";
 import type { Question } from "../../src/citizenship/question";
 
@@ -51,6 +51,20 @@ describe("findPictures", () => {
     expect(() => findPictures(xml, questions)).toThrow('0 pictures above "Bild 4"');
   });
 
+  test("stops if the label line is missing", () => {
+    const xml = pages((id) =>
+      id === "gen-021" ? page(id).replace(/<text top="200".*\n/g, "") : page(id),
+    );
+    expect(() => findPictures(xml, questions)).toThrow("gen-021: two labels belong to the same picture");
+  });
+
+  test("stops if a page with one picture has a second one", () => {
+    const xml = pages((id) =>
+      id === "gen-055" ? page(id).replace("</page>", `${image(300, 100)}</page>`) : page(id),
+    );
+    expect(() => findPictures(xml, questions)).toThrow("gen-055: 2 pictures");
+  });
+
   test("stops if a page has another question", () => {
     const xml = pages((id) => page(id === "gen-055" ? "gen-056" : id));
     expect(() => findPictures(xml, questions)).toThrow("not the question of gen-055");
@@ -87,6 +101,16 @@ test("twoByTwo puts 1 and 2 above 3 and 4, each above its own label", () => {
   };
   expect(colorsIn(0)).toEqual([1, 11, 3, 13]);
   expect(colorsIn(1)).toEqual([2, 12, 4, 14]);
+});
+
+test.each([
+  { left: 5, top: 0, width: 6, height: 5 },
+  { left: 0, top: 5, width: 5, height: 6 },
+  { left: -1, top: 0, width: 5, height: 5 },
+  { left: 0, top: -1, width: 5, height: 5 },
+])("crop stops if the box is outside the page: %j", (box) => {
+  const source: Bitmap = { width: 10, height: 10, data: Buffer.alloc(300) };
+  expect(() => crop(source, box)).toThrow("outside the page");
 });
 
 describe("setImages", () => {

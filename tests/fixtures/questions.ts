@@ -1,6 +1,9 @@
+import { IMAGE_QUESTION_IDS } from "../../scripts/parse-catalog";
 import { STATE_CODES, type Question, type StateCode } from "../../src/citizenship/question";
 
-// Invented questions. None of this is official content.
+// Invented questions. None of this is official content, except which questions have an image.
+
+export const IMAGE_FILES = IMAGE_QUESTION_IDS.map((id) => `${id}.png`);
 
 function createQuestion(number: number, state?: StateCode): Question {
   const id = `${state ?? "gen"}-${String(number).padStart(3, "0")}`;
@@ -12,6 +15,7 @@ function createQuestion(number: number, state?: StateCode): Question {
     text: { de: `Erfundene Frage ${id}?` },
     answers: ["A", "B", "C", "D"].map((letter) => ({ de: `Erfundene Antwort ${letter}` })),
     correctIndex: number % 4,
+    ...(IMAGE_QUESTION_IDS.includes(id) && { image: `${id}.png` }),
     translationStatus: "none",
   };
 }
@@ -35,6 +39,7 @@ export function withTranslations(
     text: { ...question.text, ...translated },
     answers: question.answers.map((answer) => ({ ...answer, ...translated })),
     explanation: translated,
+    ...(question.image && { imageAlt: translated }),
     translationStatus,
   };
 }

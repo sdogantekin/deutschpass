@@ -1,12 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { validateQuestions } from "../../scripts/validate-questions";
-import { createCatalog, withTranslations } from "../fixtures/questions";
+import { createCatalog, IMAGE_FILES, withTranslations } from "../fixtures/questions";
 
 const GENERAL = 0; // index of gen-001
-const STATE = 300; // index of bw-001
+const IMAGE = 20; // index of gen-021, an image question
+const FIRST_STATE = 300; // index of bw-001, an image question
+const STATE = 301; // index of bw-002
 
 /** Problems of a valid catalog in which one question has other fields. */
-function problemsWith(index: number, changes: object, imageFiles: string[] = []): string[] {
+function problemsWith(index: number, changes: object, imageFiles = IMAGE_FILES): string[] {
   const catalog: object[] = createCatalog();
   catalog[index] = { ...catalog[index], ...changes };
   return validateQuestions(catalog, imageFiles);
@@ -17,25 +19,25 @@ const answers = (...texts: unknown[]) => ({ answers: texts.map((de) => ({ de }))
 test("a full catalog is valid", () => {
   const catalog = createCatalog();
   expect(catalog).toHaveLength(460);
-  expect(validateQuestions(catalog, [])).toEqual([]);
+  expect(validateQuestions(catalog, IMAGE_FILES)).toEqual([]);
 });
 
 describe("counts", () => {
   test("a missing general question", () => {
-    expect(validateQuestions(createCatalog().slice(1), [])).toEqual([
+    expect(validateQuestions(createCatalog().slice(1), IMAGE_FILES)).toEqual([
       "Expected 300 general questions, found 299",
     ]);
   });
 
   test("a missing state question", () => {
-    expect(validateQuestions(createCatalog().slice(0, -1), [])).toEqual([
+    expect(validateQuestions(createCatalog().slice(0, -1), IMAGE_FILES)).toEqual([
       'Expected 10 questions for state "th", found 9',
     ]);
   });
 
   test("an additional question with a used id", () => {
     const catalog = createCatalog();
-    expect(validateQuestions([catalog[GENERAL], ...catalog], [])).toEqual([
+    expect(validateQuestions([catalog[GENERAL], ...catalog], IMAGE_FILES)).toEqual([
       "gen-001: id is used twice",
       "Expected 300 general questions, found 301",
     ]);
@@ -46,7 +48,7 @@ describe("id, scope, state, and number", () => {
   test("a duplicate id, with correct counts", () => {
     const catalog = createCatalog();
     catalog[1] = catalog[GENERAL];
-    expect(validateQuestions(catalog, [])).toEqual(["gen-001: id is used twice"]);
+    expect(validateQuestions(catalog, IMAGE_FILES)).toEqual(["gen-001: id is used twice"]);
   });
 
   test("a duplicate number", () => {
@@ -55,7 +57,7 @@ describe("id, scope, state, and number", () => {
 
   test.each([
     [GENERAL, "gen-1", 'gen-1: id must be "gen-001"'],
-    [STATE, "by-001x", 'by-001x: id must be "bw-001"'],
+    [STATE, "by-001x", 'by-001x: id must be "bw-002"'],
     [GENERAL, undefined, 'Question at index 0: id must be "gen-001"'],
     [GENERAL, "", 'Question at index 0: id must be "gen-001"'],
   ])("question %i with the id %j", (index, id, problem) => {
@@ -70,7 +72,7 @@ describe("id, scope, state, and number", () => {
 
   test.each([0, 11])("the state number %j", (number) => {
     expect(problemsWith(STATE, { number })).toEqual([
-      "bw-001: number must be an integer from 1 to 10",
+      "bw-002: number must be an integer from 1 to 10",
     ]);
   });
 
@@ -83,7 +85,7 @@ describe("id, scope, state, and number", () => {
 
   test.each(["xx", "BW", null, undefined])("the state %j", (state) => {
     expect(problemsWith(STATE, { state })).toEqual([
-      "bw-001: state is missing or unknown",
+      "bw-002: state is missing or unknown",
       'Expected 10 questions for state "bw", found 9',
     ]);
   });
@@ -98,23 +100,23 @@ describe("id, scope, state, and number", () => {
 describe("order", () => {
   test("two general questions are swapped", () => {
     const [first, second, ...others] = createCatalog();
-    expect(validateQuestions([second, first, ...others], [])).toEqual([
+    expect(validateQuestions([second, first, ...others], IMAGE_FILES)).toEqual([
       "gen-001: must come before gen-002",
     ]);
   });
 
   test("the state questions come first", () => {
     const catalog = createCatalog();
-    expect(validateQuestions([...catalog.slice(STATE), ...catalog.slice(0, STATE)], [])).toEqual([
+    expect(validateQuestions([...catalog.slice(FIRST_STATE), ...catalog.slice(0, FIRST_STATE)], IMAGE_FILES)).toEqual([
       "gen-001: must come before th-010",
     ]);
   });
 
   test("two states are swapped", () => {
     const catalog = createCatalog();
-    const bw = catalog.splice(STATE, 10);
-    catalog.splice(STATE + 10, 0, ...bw);
-    expect(validateQuestions(catalog, [])).toEqual(["bw-001: must come before by-010"]);
+    const bw = catalog.splice(FIRST_STATE, 10);
+    catalog.splice(FIRST_STATE + 10, 0, ...bw);
+    expect(validateQuestions(catalog, IMAGE_FILES)).toEqual(["bw-001: must come before by-010"]);
   });
 });
 
@@ -132,11 +134,10 @@ describe("unknown fields", () => {
   });
 
   test.each(["explanation", "imageAlt"])("in the %s", (label) => {
-    const translated = withTranslations(createCatalog()[GENERAL], "draft");
-    const changes = { ...translated, image: "a.png", imageAlt: translated.explanation };
-    const broken = { ...changes, [label]: { ...translated.explanation, de: "x" } };
-    expect(problemsWith(GENERAL, broken, ["a.png"])).toEqual([
-      `gen-001: ${label} has the unknown field "de"`,
+    const translated = withTranslations(createCatalog()[IMAGE], "draft");
+    const broken = { ...translated, [label]: { ...translated.explanation, de: "x" } };
+    expect(problemsWith(IMAGE, broken)).toEqual([
+      `gen-021: ${label} has the unknown field "de"`,
     ]);
   });
 });
@@ -188,13 +189,26 @@ describe("German text and answers", () => {
 });
 
 describe("images", () => {
-  test("an existing file is valid", () => {
-    expect(problemsWith(GENERAL, { image: "gen-001.png" }, ["gen-001.png"])).toEqual([]);
+  test("a missing file", () => {
+    expect(problemsWith(IMAGE, {}, IMAGE_FILES.slice(1))).toEqual([
+      'gen-021: image file "gen-021.png" does not exist',
+    ]);
   });
 
-  test.each(["gen-002.png", "GEN-001.png", "", null])("the image %j", (image) => {
-    expect(problemsWith(GENERAL, { image }, ["gen-001.png"])).toEqual([
-      `gen-001: image file ${JSON.stringify(image)} does not exist`,
+  test.each(["gen-055.png", "GEN-021.png", "", null])("the image %j", (image) => {
+    expect(problemsWith(IMAGE, { image })).toEqual([
+      `gen-021: image ${JSON.stringify(image)} is not named after the id`,
+    ]);
+  });
+
+  test("an image question without an image", () => {
+    expect(problemsWith(IMAGE, { image: undefined })).toEqual(["gen-021: image is missing"]);
+  });
+
+  test("an image on another question", () => {
+    const files = [...IMAGE_FILES, "gen-001.png"];
+    expect(problemsWith(GENERAL, { image: "gen-001.png" }, files)).toEqual([
+      "gen-001: has an image, but is not an image question",
     ]);
   });
 });
@@ -233,10 +247,11 @@ describe("translations", () => {
     });
 
     test("an image needs an imageAlt in both languages", () => {
+      const withImage = withTranslations(createCatalog()[IMAGE], status);
       const problemsWithAlt = (imageAlt?: object) =>
-        problemsWith(GENERAL, { ...translated, image: "a.png", imageAlt }, ["a.png"]);
-      const tr = "gen-001: imageAlt (tr) is missing, empty, or has spaces around it";
-      const en = "gen-001: imageAlt (en) is missing, empty, or has spaces around it";
+        problemsWith(IMAGE, { ...withImage, imageAlt });
+      const tr = "gen-021: imageAlt (tr) is missing, empty, or has spaces around it";
+      const en = "gen-021: imageAlt (en) is missing, empty, or has spaces around it";
       expect(problemsWithAlt({ tr: "x", en: "x" })).toEqual([]);
       expect(problemsWithAlt({ tr: "x" })).toEqual([en]);
       expect(problemsWithAlt({ en: "x" })).toEqual([tr]);
@@ -251,18 +266,17 @@ describe("translations", () => {
 
     test.each(["tr", "en"])("an em dash in a %s text", (language) => {
       const dash = { [language]: "a \u2014 b" };
+      const withImage = withTranslations(createCatalog()[IMAGE], status);
       const changes = {
-        ...translated,
-        text: { ...translated.text, ...dash },
-        answers: translated.answers.map((answer) => ({ ...answer, ...dash })),
-        explanation: { ...translated.explanation, ...dash },
-        image: "a.png",
-        imageAlt: { ...translated.explanation, ...dash },
+        text: { ...withImage.text, ...dash },
+        answers: withImage.answers.map((answer) => ({ ...answer, ...dash })),
+        explanation: { ...withImage.explanation, ...dash },
+        imageAlt: { ...withImage.imageAlt, ...dash },
       };
       const labels = ["question text", "answer 1", "answer 2", "answer 3", "answer 4"];
-      expect(problemsWith(GENERAL, changes, ["a.png"])).toEqual(
+      expect(problemsWith(IMAGE, { ...withImage, ...changes })).toEqual(
         [...labels, "explanation", "imageAlt"].map(
-          (label) => `gen-001: ${label} (${language}) contains an em dash`,
+          (label) => `gen-021: ${label} (${language}) contains an em dash`,
         ),
       );
     });
@@ -294,9 +308,8 @@ describe("translations", () => {
   });
 
   test("the status none with an imageAlt", () => {
-    const changes = { image: "a.png", imageAlt: { tr: "x", en: "x" } };
-    expect(problemsWith(GENERAL, changes, ["a.png"])).toEqual([
-      'gen-001: there is an imageAlt, but translationStatus is "none"',
+    expect(problemsWith(IMAGE, { imageAlt: { tr: "x", en: "x" } })).toEqual([
+      'gen-021: there is an imageAlt, but translationStatus is "none"',
     ]);
   });
 
@@ -309,7 +322,7 @@ describe("translations", () => {
 
 describe("malformed input", () => {
   test.each([undefined, null, "text", 1, {}])("%j instead of a list", (input) => {
-    expect(validateQuestions(input, [])).toEqual(["The catalog is not a list of questions"]);
+    expect(validateQuestions(input, IMAGE_FILES)).toEqual(["The catalog is not a list of questions"]);
   });
 
   test.each([undefined, null, "text", 1, [], {}, { answers: [null, 1, "x", []] }])(
@@ -317,7 +330,7 @@ describe("malformed input", () => {
     (entry) => {
       const catalog: unknown[] = createCatalog();
       catalog[GENERAL] = entry;
-      const problems = validateQuestions(catalog, []);
+      const problems = validateQuestions(catalog, IMAGE_FILES);
       expect(problems[0]).toMatch(/^Question at index 0: /);
       expect(problems.at(-1)).toBe("Expected 300 general questions, found 299");
     },
