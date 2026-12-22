@@ -16,27 +16,22 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
-| Activation | Visitors who answer a question or rate a card in their first session, divided by all first-session visitors | `question_answered`, `flashcard_rated` | **No**, see P1 |
+| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` or `flashcard_rated`, divided by visits with `module_selected`, per week | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
 | Exam completion rate | `exam_completed` divided by `exam_started` | `exam_started`, `exam_completed`, `exam_abandoned` | Yes, per attempt |
 | Simulation pass rate | `exam_completed` with `passed = true` divided by all `exam_completed` | `exam_completed` | Yes, per attempt |
-| Weekly flashcard sessions per active visitor | `flashcard_session_completed` per weekly active visitor | `flashcard_session_completed` | **No**, see P2 |
+| Flashcard session completion rate | `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions | `flashcard_session_started`, `flashcard_session_completed` | Yes, per session |
 | Tip read rate | `tip_completed` divided by `tip_opened` | `tip_opened`, `tip_completed` | Yes, per tip opening |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
 
+Replaced on 2026-12-22 (approved by the human): "Activation" and "Weekly flashcard sessions per active visitor", because both needed to recognize people across page loads.
+
 Limits of the measurable metrics:
-- They count attempts or openings, not people. Someone who takes 10 exams counts 10 times.
+- They count visits, attempts, sessions, or openings, not people. Someone who takes 10 exams counts 10 times.
 - Exam completion rate uses event totals from the same time window. Do not join the events by visitor, because a reload during an exam breaks the link. Do not calculate it from `exam_abandoned`, which can be lost when the tab closes.
 - Simulation pass rate covers submitted exams only. It cannot show first-attempt results or improvement per person.
-
-### Proposed replacements (PROPOSAL, needs a human decision)
-
-The original definitions stay in the table above until the human decides.
-
-| ID | Replaces | Why the original fails | Proposed metric |
-|----|----------|------------------------|-----------------|
-| P1 | Activation | "First session" cannot be recognized: returning users and reloads look new. No planned event counts all visits, so the denominator is missing too. | **Home activation rate:** visits with `module_selected` followed by at least one `question_answered` or `flashcard_rated`, divided by visits with `module_selected`, per week. Covers only visits that start a module from home, new and returning users together. |
-| P2 | Weekly flashcard sessions per active visitor | The denominator would count page loads, not people. | **Flashcard session completion rate:** `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions. Does not show how often one person studies. Needs a precise definition of "completed" in M2. |
+- Home activation rate covers only visits that start a module from home, new and returning users together.
+- Flashcard session completion rate does not show how often one person studies. "Completed" needs a precise definition in M2.
 
 ## Events
 
