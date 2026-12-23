@@ -50,9 +50,9 @@ Limits of the measurable metrics:
 ### Einbürgerungstest
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | planned |
-| `question_bookmarked` | User adds a bookmark | `question_id` | planned |
-| `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | planned |
+| `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
+| `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
+| `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented in practice mode, the review page follows in M1-18 |
 | `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | planned |
 | `exam_completed` | An exam is submitted by the user or because the time is over, once per attempt | `score`, `passed`, `duration_sec`, `unanswered` | planned |
 | `exam_abandoned` | User cancels the running exam and confirms | `answered_count`, `elapsed_sec` | planned |
@@ -145,6 +145,7 @@ type M1Events = {
 - **Decision it supports:** whether the default mode is right, and whether the Turkish or the English translations get more work.
 - **Fires:** once when the user picks a mode that differs from the active one. The active mode is the saved choice, or the default for the page language if there is none (D21). `mode` is the new mode.
 - **Must not fire:** when the user confirms the active mode, or when the default changes because the user switched the UI language.
+- **Accepted gap:** the arrow keys select each mode they pass, and each step counts.
 - **Limit:** it counts changes. It does not show how many people use each mode.
 
 ### `question_answered`

@@ -1,5 +1,4 @@
 import { useId, useRef, type SubmitEvent } from "react";
-import { flushSync } from "react-dom";
 import { useLocation } from "react-router";
 import { activeContentLanguage } from "../citizenship/content-language";
 import type { Question } from "../citizenship/question";
@@ -11,13 +10,17 @@ import {
 } from "../citizenship/study-place";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
+import { changeAndFocus } from "../lib/change-and-focus";
 import type { Progress } from "../progress";
+import { BookmarkToggle } from "./bookmark-toggle";
 import { QuestionView } from "./question-view";
+import { RadioGroup } from "./radio-group";
 import { StateChoice } from "./state-choice";
+import { StepButtons } from "./step-buttons";
 
 const SCOPES = ["general", "state"] as const;
 
-/** Browses the questions one at a time. Reading them saves nothing (D23). */
+/** Browses the questions one at a time. Reading saves nothing (D23), only a bookmark does. */
 export function StudyQuestions({
   catalog,
   progress,
@@ -33,7 +36,15 @@ export function StudyQuestions({
 
   return (
     <>
-      <ScopeChoice scope={scope} />
+      <RadioGroup
+        legend={t("pages.study.scope")}
+        options={SCOPES.map((value) => ({
+          value,
+          label: t(`pages.study.scopes.${value}`),
+        }))}
+        value={scope}
+        onChange={chooseStudyScope}
+      />
       {scope === "state" && (
         <div className="mt-6">
           <StateChoice />
@@ -49,35 +60,6 @@ export function StudyQuestions({
         <p className="mt-6">{t("pages.study.noState")}</p>
       )}
     </>
-  );
-}
-
-function ScopeChoice({ scope }: { scope: Question["scope"] }) {
-  const t = useT();
-  const name = useId();
-
-  return (
-    <fieldset>
-      <legend className="text-lg font-bold">{t("pages.study.scope")}</legend>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        {SCOPES.map((option) => (
-          <label
-            key={option}
-            className="flex min-h-12 items-center gap-3 rounded-xl border-2 border-line bg-card px-3 py-2 has-checked:border-link has-checked:font-bold"
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option}
-              checked={option === scope}
-              onChange={() => chooseStudyScope(option)}
-              className="size-5 shrink-0 accent-link"
-            />
-            {t(`pages.study.scopes.${option}`)}
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }
 
@@ -97,19 +79,13 @@ function Browser({
   const question = questions[position];
 
   function show(to: number) {
-    // The new question must be on the page before it gets focus.
-    flushSync(() => goToStudyQuestion(to));
-    heading.current?.focus({ preventScroll: true });
-    heading.current?.scrollIntoView();
+    changeAndFocus(() => goToStudyQuestion(to), heading);
   }
 
   function handleJump(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     show(Number(new FormData(event.currentTarget).get("position")));
   }
-
-  const button =
-    "min-h-12 flex-1 rounded-xl border-2 border-link px-4 py-2 font-bold text-link disabled:border-line disabled:text-muted";
 
   return (
     <>
@@ -124,24 +100,15 @@ function Browser({
           headingRef={heading}
         />
       </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <button
-          type="button"
-          disabled={position === 0}
-          onClick={() => show(position - 1)}
-          className={button}
-        >
-          {t("pages.study.previous")}
-        </button>
-        <button
-          type="button"
-          disabled={position === questions.length - 1}
-          onClick={() => show(position + 1)}
-          className={button}
-        >
-          {t("pages.study.next")}
-        </button>
-      </div>
+      <BookmarkToggle questionId={question.id} />
+      <StepButtons
+        onPrevious={position > 0 ? () => show(position - 1) : undefined}
+        onNext={
+          position < questions.length - 1
+            ? () => show(position + 1)
+            : undefined
+        }
+      />
       {/* The key resets the select when the question changes. */}
       <form
         key={question.id}

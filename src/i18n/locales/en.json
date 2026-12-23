@@ -52,6 +52,17 @@
       "translation": "Unofficial draft translation, not reviewed yet.",
       "explanation": "Unofficial draft explanation, not reviewed yet."
     },
+    "settings": "Change your state or the language of the questions",
+    "languageSettings": "Change the language of the questions",
+    "bookmark": "Bookmark this question to review it later",
+    "yourAnswerCorrect": "Your answer is correct",
+    "yourAnswerWrong": "Your answer is wrong",
+    "feedback": {
+      "correct": "Your answer is correct.",
+      "wrong": "Your answer is wrong."
+    },
+    "previous": "Previous",
+    "next": "Next",
     "image": {
       "name": "Image for question {{number}}",
       "enlarge": "Enlarge image",
@@ -129,7 +140,6 @@
       "title": "Study the citizenship test questions | Deutschpass",
       "description": "Read the questions of the German citizenship test (Einbürgerungstest) with the correct answers, English translations, and explanations.",
       "heading": "Study",
-      "settings": "Change your state or the language of the questions",
       "scope": "Which questions?",
       "scopes": {
         "general": "General questions",
@@ -137,9 +147,49 @@
       },
       "noState": "Choose your state to see its questions.",
       "goTo": "Go to question",
-      "go": "Go",
-      "previous": "Previous",
-      "next": "Next"
+      "go": "Go"
+    },
+    "practice": {
+      "title": "Practice the citizenship test questions | Deutschpass",
+      "description": "Answer questions of the German citizenship test (Einbürgerungstest) and see at once whether you were right, with English translations and explanations.",
+      "heading": "Practice",
+      "choose": "Choose your questions",
+      "scope": "Which questions?",
+      "scopes": {
+        "mixed": "General and state questions",
+        "general": "Only general questions",
+        "state": "Only questions about your state"
+      },
+      "filter": "Which of them?",
+      "filters": {
+        "all": "All",
+        "unseen": "Not answered yet",
+        "wrong": "Answered wrong",
+        "bookmarked": "Bookmarked"
+      },
+      "order": "In which order?",
+      "orders": {
+        "random": "Random",
+        "sequential": "As in the catalog"
+      },
+      "count": "Questions: {{number}}",
+      "onlyGeneral": "Choose your state to add its questions.",
+      "empty": {
+        "noState": "Choose your state to practice its questions.",
+        "unseen": "You have already answered all of these questions.",
+        "wrong": "There are no wrong answers to repeat here.",
+        "bookmarked": "You have no bookmarks here. You can add them while you practice."
+      },
+      "start": "Start",
+      "finish": "Finish",
+      "end": "End practice",
+      "restart": "New practice",
+      "summary": {
+        "heading": "Practice finished",
+        "correct": "Correct answers",
+        "wrong": "Wrong answers",
+        "unanswered": "Not answered"
+      }
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",

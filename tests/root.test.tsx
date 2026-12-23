@@ -13,6 +13,7 @@ const PAGES = [
   ["", "home"],
   ["/test", "test"],
   ["/test/study", "study"],
+  ["/test/practice", "practice"],
   ["/b1", "b1"],
   ["/about", "about"],
   ["/impressum", "impressum"],

@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { expect, test } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { expect, test, vi } from "vitest";
 import type { Question } from "../../src/citizenship/question";
 import { QuestionView } from "../../src/components/question-view";
 import type { ContentLanguage } from "../../src/progress";
@@ -10,11 +11,16 @@ const catalog = createCatalog();
 const plain = catalog.find(({ id }) => id === "gen-002")!; // correct: answer C
 const picture = catalog.find(({ id }) => id === "gen-021")!;
 
-function show(question: Question, mode: ContentLanguage, url = "/en/test") {
+function show(
+  question: Question,
+  mode: ContentLanguage,
+  url = "/en/test",
+  answer: { chosen?: number; onChoose?: (index: number) => void } = {},
+) {
   cleanup();
   render(
     <MemoryRouter initialEntries={[url]}>
-      <QuestionView question={question} label="Label" contentLanguage={mode} />
+      <QuestionView question={question} label="Label" contentLanguage={mode} {...answer} />
     </MemoryRouter>,
   );
 }
@@ -88,4 +94,35 @@ test("the picture is described in the page language, or by its number", () => {
   expect(
     screen.getByRole("img", { name: "Image for question 21" }),
   ).toBeDefined();
+});
+
+test("answers to choose from give nothing away", async () => {
+  const onChoose = vi.fn();
+  show(withTranslations(plain, "draft"), "de_en", "/en/test", { onChoose });
+
+  // The same markup for every answer, except for its own text.
+  const items = screen.getAllByRole("listitem").map((item) =>
+    item.innerHTML.replace(/Antwort [A-D]|answer \d/g, ""),
+  );
+  expect(items).toHaveLength(4);
+  expect(new Set(items).size).toBe(1);
+  expect(document.body.textContent).not.toMatch(/correct|explanation/i);
+  // The invented explanation has the same text as the question.
+  expect(screen.getAllByText("Invented text")).toHaveLength(1);
+
+  await userEvent.click(screen.getByRole("button", { name: /Antwort B/ }));
+  expect(onChoose).toHaveBeenCalledExactlyOnceWith(1);
+});
+
+test("the chosen answer is marked in words, next to the solution", () => {
+  const itemOf = (text: string) => screen.getByText(text).closest("li")!;
+
+  show(plain, "de", "/en/test", { chosen: 0 });
+  expect(itemOf("Your answer is wrong").textContent).toContain("Antwort A");
+  expect(itemOf("Correct answer").textContent).toContain("Antwort C");
+
+  show(plain, "de", "/en/test", { chosen: 2 });
+  expect(itemOf("Your answer is correct").textContent).toContain("Antwort C");
+  expect(screen.queryByText("Correct answer")).toBeNull();
+  expect(screen.queryByText("Your answer is wrong")).toBeNull();
 });

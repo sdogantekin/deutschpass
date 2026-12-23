@@ -26,7 +26,8 @@ export function QuestionImage({ question }: { question: Question }) {
       {/* after: makes the picture part of the button. */}
       <button
         type="button"
-        onClick={() => dialog.current?.showModal()}
+        // Not for the second click of a double click on "Next", as for the answers.
+        onClick={(event) => event.detail < 2 && dialog.current?.showModal()}
         className="mt-2 min-h-11 rounded-xl border-2 border-link px-4 font-bold text-link after:absolute after:inset-0"
       >
         {t("question.image.enlarge")}

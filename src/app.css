@@ -11,6 +11,7 @@
   --red: #c8322f;
   --gold: #e0a100;
   --correct: #1d6b3c;
+  --wrong: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +25,7 @@
     --red: #e5574f;
     --gold: #f3c04b;
     --correct: #7fd19b;
+    --wrong: #ff9a90;
   }
 }
 
@@ -37,6 +39,20 @@
   --color-red: var(--red);
   --color-gold: var(--gold);
   --color-correct: var(--correct);
+  --color-wrong: var(--wrong);
+}
+
+/* A bar at the bottom of the screen, but not on low screens. The page scrolls
+   far enough that it does not cover a focused element. */
+@media (min-height: 30rem) {
+  .sticky-bar {
+    position: sticky;
+    bottom: 0;
+  }
+
+  html:has(.sticky-bar) {
+    scroll-padding-bottom: 8rem;
+  }
 }
 
 @layer base {

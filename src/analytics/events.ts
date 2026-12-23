@@ -7,4 +7,11 @@ export type AnalyticsEvents = {
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
   state_selected: { state: StateCode };
   content_language_mode_changed: { mode: ContentLanguage };
+  question_answered: {
+    scope: "general" | "state";
+    question_id: string;
+    correct: boolean;
+  };
+  question_bookmarked: { question_id: string };
+  review_session_started: { type: "wrong" | "bookmarked"; count: number };
 };

@@ -8,8 +8,9 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { pageMeta } from "../lib/page-meta";
 
-// Each mode becomes a link when its page exists (M1-15 to M1-18).
-const COMING_MODES = ["practice", "exam", "review"] as const;
+// Each mode becomes a link when its page exists (M1-16 to M1-18).
+const MODES = ["study", "practice"] as const;
+const COMING_MODES = ["exam", "review"] as const;
 
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "test");
@@ -40,17 +41,19 @@ export default function Test() {
       <section className="mt-10">
         <h2 className="text-xl font-bold">{t("pages.test.modes.heading")}</h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          <li>
-            <Link
-              to={`/${language}/test/study`}
-              className="block h-full rounded-2xl border-2 border-line bg-card p-5 hover:border-link"
-            >
-              <h3 className="text-lg font-bold text-link underline underline-offset-4">
-                {t("pages.test.modes.study.name")}
-              </h3>
-              <p className="mt-3">{t("pages.test.modes.study.text")}</p>
-            </Link>
-          </li>
+          {MODES.map((mode) => (
+            <li key={mode}>
+              <Link
+                to={`/${language}/test/${mode}`}
+                className="block h-full rounded-2xl border-2 border-line bg-card p-5 hover:border-link"
+              >
+                <h3 className="text-lg font-bold text-link underline underline-offset-4">
+                  {t(`pages.test.modes.${mode}.name`)}
+                </h3>
+                <p className="mt-3">{t(`pages.test.modes.${mode}.text`)}</p>
+              </Link>
+            </li>
+          ))}
           {COMING_MODES.map((mode) => (
             <li
               key={mode}

@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -151,6 +151,53 @@ test("the saved content language is used", async () => {
   expect(document.querySelector('article p[lang="en"]')).toBeNull();
 });
 
+test("a question can be bookmarked, and only adding sends an event", async () => {
+  save({ bookmarks: ["gen-005"] });
+  const user = userEvent.setup();
+  await open("/en/test/study");
+  await shown();
+  const bookmark = () =>
+    screen.getByRole<HTMLInputElement>("checkbox", {
+      name: /^Bookmark this question/,
+    });
+  const saved = () => JSON.parse(localStorage.getItem(KEY)!).bookmarks;
+
+  await user.click(bookmark());
+  expect(bookmark().checked).toBe(true);
+  expect(saved()).toEqual(["gen-005", "gen-001"]);
+  await user.click(button("Next"));
+  expect(bookmark().checked).toBe(false);
+  await user.click(button("Previous"));
+  await user.click(bookmark());
+  expect(bookmark().checked).toBe(false);
+  expect(saved()).toEqual(["gen-005"]);
+  expect(track).toHaveBeenCalledExactlyOnceWith("question_bookmarked", {
+    question_id: "gen-001",
+  });
+});
+
+test("the second click of a double click does not bookmark", async () => {
+  const user = userEvent.setup();
+  await open("/en/test/study");
+  await shown();
+  const box = screen.getByRole<HTMLInputElement>("checkbox");
+
+  // On the box and on its text.
+  fireEvent.click(box, { detail: 2 });
+  fireEvent.click(box.closest("label")!, { detail: 2 });
+  expect(box.checked).toBe(false);
+  expect(localStorage.getItem(KEY)).toBeNull();
+  expect(track).not.toHaveBeenCalled();
+
+  await user.click(box);
+  expect(box.checked).toBe(true);
+  await user.keyboard(" ");
+  expect(box.checked).toBe(false);
+  await user.keyboard(" ");
+  expect(box.checked).toBe(true);
+  expect(track).toHaveBeenCalledTimes(2);
+});
+
 test("reading changes no progress and sends no event", async () => {
   save(fullProgress());
   const before = localStorage.getItem(KEY);
@@ -171,6 +218,10 @@ test("the picture can be enlarged and closed again", async () => {
   await shown();
   expect(screen.queryByRole("button", { name: "Enlarge image" })).toBeNull();
   await jump(user, "130");
+
+  // The second click of a double click on another button.
+  fireEvent.click(button("Enlarge image"), { detail: 2 });
+  expect(screen.queryByRole("dialog")).toBeNull();
 
   await user.click(button("Enlarge image"));
   const dialog = screen.getByRole("dialog", { name: "Image for question 130" });

@@ -153,11 +153,11 @@ test("only the modes with a page are links", async () => {
   expect(
     main.getAllByRole("heading", { level: 3 }).map((h3) => h3.textContent),
   ).toEqual(["Study", "Practice", "Exam simulation", "Review"]);
-  expect(main.getAllByText("Coming soon")).toHaveLength(3);
-  const links = main.getAllByRole("link", { name: /^Study/ });
-  expect(main.getAllByRole("link")).toEqual(links);
+  expect(main.getAllByText("Coming soon")).toHaveLength(2);
+  const links = main.getAllByRole("link");
   expect(links.map((link) => link.getAttribute("href"))).toEqual([
     "/en/test/study",
+    "/en/test/practice",
   ]);
 });
 

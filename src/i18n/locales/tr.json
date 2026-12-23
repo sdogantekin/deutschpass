@@ -52,6 +52,17 @@
       "translation": "Resmî olmayan taslak çeviri, henüz kontrol edilmedi.",
       "explanation": "Resmî olmayan taslak açıklama, henüz kontrol edilmedi."
     },
+    "settings": "Eyaletini veya soruların dilini değiştir",
+    "languageSettings": "Soruların dilini değiştir",
+    "bookmark": "Bu soruyu sonra tekrar etmek için kaydet",
+    "yourAnswerCorrect": "Cevabın doğru",
+    "yourAnswerWrong": "Cevabın yanlış",
+    "feedback": {
+      "correct": "Cevabın doğru.",
+      "wrong": "Cevabın yanlış."
+    },
+    "previous": "Önceki",
+    "next": "Sonraki",
     "image": {
       "name": "{{number}}. sorunun görseli",
       "enlarge": "Görseli büyüt",
@@ -129,7 +140,6 @@
       "title": "Vatandaşlık testi sorularını öğren | Deutschpass",
       "description": "Almanya vatandaşlık testinin (Einbürgerungstest) sorularını doğru cevapları, Türkçe çevirileri ve açıklamalarıyla oku.",
       "heading": "Öğrenme",
-      "settings": "Eyaletini veya soruların dilini değiştir",
       "scope": "Hangi sorular?",
       "scopes": {
         "general": "Genel sorular",
@@ -137,9 +147,49 @@
       },
       "noState": "Eyaletinin sorularını görmek için eyaletini seç.",
       "goTo": "Soruya git",
-      "go": "Git",
-      "previous": "Önceki",
-      "next": "Sonraki"
+      "go": "Git"
+    },
+    "practice": {
+      "title": "Vatandaşlık testi alıştırması | Deutschpass",
+      "description": "Almanya vatandaşlık testinin (Einbürgerungstest) sorularını cevapla ve doğru olup olmadığını hemen gör. Türkçe çeviri ve açıklamalarla.",
+      "heading": "Alıştırma",
+      "choose": "Sorularını seç",
+      "scope": "Hangi sorular?",
+      "scopes": {
+        "mixed": "Genel sorular ve eyalet soruları",
+        "general": "Yalnızca genel sorular",
+        "state": "Yalnızca eyaletinin soruları"
+      },
+      "filter": "Bunlardan hangileri?",
+      "filters": {
+        "all": "Tümü",
+        "unseen": "Henüz cevaplamadıkların",
+        "wrong": "Yanlış cevapladıkların",
+        "bookmarked": "Kaydettiklerin"
+      },
+      "order": "Hangi sırayla?",
+      "orders": {
+        "random": "Rastgele",
+        "sequential": "Katalogdaki sırayla"
+      },
+      "count": "Soru sayısı: {{number}}",
+      "onlyGeneral": "Eyalet sorularını da eklemek için eyaletini seç.",
+      "empty": {
+        "noState": "Eyaletinin sorularını çalışmak için eyaletini seç.",
+        "unseen": "Bu soruların hepsini zaten cevapladın.",
+        "wrong": "Burada tekrar edilecek yanlış cevap yok.",
+        "bookmarked": "Burada kaydettiğin soru yok. Çalışırken soruları kaydedebilirsin."
+      },
+      "start": "Başla",
+      "finish": "Bitir",
+      "end": "Alıştırmayı bitir",
+      "restart": "Yeni alıştırma",
+      "summary": {
+        "heading": "Alıştırma bitti",
+        "correct": "Doğru cevaplar",
+        "wrong": "Yanlış cevaplar",
+        "unanswered": "Cevaplanmayanlar"
+      }
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
