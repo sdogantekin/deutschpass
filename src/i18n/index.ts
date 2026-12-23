@@ -15,6 +15,7 @@ const i18n = i18next.createInstance();
 void i18n.init({
   resources: { tr: { translation: tr }, en: { translation: en } },
   fallbackLng: "en",
+  interpolation: { escapeValue: false }, // React already escapes text (D32)
 });
 
 // The URL decides the language, so never call changeLanguage (D11).

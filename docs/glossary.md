@@ -181,6 +181,8 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Bezirk | ilçe | district | Always with "(Bezirk)" in the question. Part of a city |
 | Stadtteil | semt | part of the city | With "(Stadtteil)" in the question. Not "ilçe", which is Bezirk |
 | Einwohnermeldeamt | nüfus kayıt dairesi | residents' registration office | |
+| Bürgeramt | stays German | citizens' office | "Bürgeramt'ta". It is the word on the sign, and people use it in Turkish too |
+| Ausländerbehörde | yabancılar dairesi | immigration office | |
 | Standesamt | evlendirme dairesi | registry office | Only German in the Turkish answers of gen-265, because the translation repeats "evlenmek" from the question |
 | Ordnungsamt | kamu düzeni dairesi | public order office | Not "zabıta", which in Turkey always belongs to the municipality and gives away the answer to gen-056 |
 | Jugendamt | gençlik dairesi | youth welfare office | |
@@ -253,6 +255,11 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Bundesverdienstkreuz | Federal Liyakat Haçı | Federal Cross of Merit | |
 | Gaststättenerlaubnis | restoran işletme izni | restaurant licence | The rules differ by state |
 | Erstwohnsitz | ana ikamet | main residence | Used in the app texts |
+| Aufenthaltstitel | oturma izni | residence permit | The everyday word, for all kinds of residence title |
+| Einbürgerung | vatandaşlığa geçiş | naturalisation | As a verb "vatandaşlığa geçmek" |
+| Staatsangehörigkeit | vatandaşlık, uyrukluk | citizenship, nationality | |
+| Bescheid | resmî karar, karar yazısı | official decision, notice | Steuerbescheid is "vergi kararı". Not for "Bescheid sagen", which means to let someone know |
+| Vollmacht | yetki belgesi, vekâletname | authorisation, power of attorney | "yetki belgesi" for a simple signed letter. "vekâletname" is often a notarised document in Turkey |
 
 ## Festivals and customs
 

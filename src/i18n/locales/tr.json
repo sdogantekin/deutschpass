@@ -1,10 +1,11 @@
 {
   "appName": "Deutschpass",
-  "comingSoon": "Yakında",
   "skipLink": "Ana içeriğe geç",
   "backLink": {
     "home": "Ana sayfaya dön",
-    "test": "Vatandaşlık testine dön"
+    "test": "Vatandaşlık testine dön",
+    "b1": "Deutsch B1 sayfasına dön",
+    "cards": "Kelime kartlarına dön"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -74,6 +75,13 @@
       "close": "Kapat"
     }
   },
+  "newCardLimit": {
+    "label": "Günlük yeni kart sayısı",
+    "hint": "Bu sınır tüm desteler için ortaktır. Tekrar ettiğin kartlar sayılmaz.",
+    "left": "Bugün kalan yeni kart: {{number}}"
+  },
+  "streak_one": "Üst üste çalıştığın gün sayısı: {{count}}",
+  "streak_other": "Üst üste çalıştığın gün sayısı: {{count}}",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bayern",
@@ -119,12 +127,17 @@
       "intro": "Vatandaşlık testine ve B1 sınavına ücretsiz hazırlan. Üyelik gerekmez.",
       "cards": {
         "test": "Resmî katalogdaki sorular, Türkçe çeviri ve açıklamalarıyla.",
-        "b1": "Kelime kartları ve pratik ipuçları."
+        "b1": "Konulara göre kelime kartları. Pratik ipuçları yakında eklenecek."
       },
       "progress": {
         "heading": "Vatandaşlık testindeki ilerlemen",
         "answered": "Cevapladığın sorular: {{number}}",
         "more": "Vatandaşlık testine devam et"
+      },
+      "b1Progress": {
+        "heading": "Deutsch B1 bölümündeki ilerlemen",
+        "cards": "Çalıştığın kart sayısı: {{number}}",
+        "more": "Kelime kartlarına devam et"
       }
     },
     "test": {
@@ -317,8 +330,85 @@
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
-      "description": "Almanca B1 sınavı için kelime kartları ve pratik ipuçları. Yakında.",
-      "heading": "Deutsch B1"
+      "description": "Almanca B1 sınavı için konulara göre kelime kartları. Pratik ipuçları yakında eklenecek.",
+      "heading": "Deutsch B1",
+      "intro": "Almanca B1 sınavına hazırlan.",
+      "cards": "Kelimeleri konulara göre, örnek cümlelerle öğren. Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
+      "firstTime": "Henüz hiç kart çalışmadın. Başlamak için bir deste seç.",
+      "nothingDue": "Bugün tekrar edilecek kartın yok.",
+      "onlyNew": "Bugün tekrar edilecek kartın yok, ama yeni kartlar öğrenebilirsin.",
+      "keepStreak": "Ara vermemek için bugün de en az bir kart çalış.",
+      "tipsLater": "Sınav için pratik ipuçları yakında eklenecek."
+    },
+    "cards": {
+      "title": "Almanca B1 sınavı için kelime kartları | Deutschpass",
+      "description": "Almanca B1 sınavı için konulara göre hazırlanmış kelime kartlarıyla çalış. Türkçe çeviriler ve örnek cümleler içerir.",
+      "heading": "Kelime kartları",
+      "intro": "B1 sınavı için kelimeleri konu konu öğren.",
+      "draft": "Kartlardaki çeviriler resmî olmayan taslaklardır, henüz kontrol edilmedi.",
+      "choose": "Bir deste seç",
+      "stages": "Yeni kartlarla başlamak için bir deste aç. Çalıştığın kart, onu birkaç kez hatırlayana kadar “Çalışılıyor” olarak görünür. Sonra “Öğrenildi” olur ve daha seyrek karşına çıkar.",
+      "deck": {
+        "cards": "Kart sayısı: {{number}}",
+        "new": "Yeni: {{number}}",
+        "learning": "Çalışılıyor: {{number}}",
+        "known": "Öğrenildi: {{number}}",
+        "due": "Bugün tekrar edilecek: {{number}}"
+      }
+    },
+    "deck": {
+      "title": "{{deck}}: B1 için Almanca kelime kartları | Deutschpass",
+      "description": "Almanca B1 sınavı için kelime kartlarıyla çalış. Konu: {{deck}}. Türkçe çeviriler ve örnek cümleler içerir.",
+      "how": {
+        "heading": "Nasıl çalışır?",
+        "look": "Almanca kelimeye bak ve anlamını hatırlamaya çalış. Sonra cevabı görmek için karta veya düğmeye bas.",
+        "rate": "Ardından anlamını hatırlayıp hatırlamadığını seç. Hatırlamadıysan “Hatırlamadım” düğmesine bas: kart bu çalışmada yeniden karşına çıkar. Ne kadar kolay hatırladıysan, kartı o kadar geç tekrar görürsün."
+      },
+      "session": "Tekrar edilecek: {{due}}. Yeni: {{fresh}}.",
+      "start": "Başla",
+      "done": {
+        "heading": "Bugünlük bu kadar",
+        "limit": "Tüm desteler için günlük {{number}} yeni kart sınırına ulaştın ve bu destede bugün tekrar edilecek kart yok. Yarın yeni kartlarla devam edebilirsin. Sınırı, bütün destelerin olduğu sayfada değiştirebilirsin.",
+        "nothingDue": "Bu destedeki bütün kartlara başladın ve bugün tekrar edilecek kart yok. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
+      },
+      "toDecks": "Bütün desteleri gör",
+      "finished": "Tamamlanan kart: {{number}} / {{total}}.",
+      "repeat": "Bu kartı tekrar ediyorsun.",
+      "flip": "Cevabı göster",
+      "keys": "Klavyeyle: boşluk tuşu cevabı gösterir, 1 ile 4 arasındaki tuşlar kartı değerlendirir.",
+      "pos": {
+        "noun": "İsim",
+        "verb": "Fiil",
+        "adj": "Sıfat",
+        "adv": "Zarf",
+        "phrase": "Kalıp",
+        "other": "Diğer"
+      },
+      "plural": "Çoğul",
+      "only": {
+        "singular": "Çoğulu yok",
+        "plural": "Yalnızca çoğul"
+      },
+      "meaning": "Anlamı",
+      "past": "Geçmiş zaman",
+      "question": "Anlamını hatırladın mı?",
+      "ratings": {
+        "again": "Hatırlamadım",
+        "hard": "Zor hatırladım",
+        "good": "Hatırladım",
+        "easy": "Çok kolaydı"
+      },
+      "back": {
+        "session": "bu çalışmada tekrar",
+        "tomorrow": "yarın tekrar",
+        "days": "{{number}} gün sonra tekrar"
+      },
+      "summary": {
+        "heading": "Çalışma bitti",
+        "cards": "Çalıştığın kart sayısı: {{number}}",
+        "text": "Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
+        "close": "Bu destenin başına dön"
+      }
     },
     "about": {
       "title": "Hakkında | Deutschpass",
@@ -326,7 +416,7 @@
       "heading": "Hakkında",
       "intro": "Deutschpass, Alman vatandaşlığına hazırlanmana yardımcı olan ücretsiz bir web uygulamasıdır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşan kişiler için hazırlanıyor.",
       "modules": "İki bölümü var: vatandaşlık testi (Einbürgerungstest) için alıştırmalar ve Almanca B1 sınavı için kelime kartları ile pratik ipuçları.",
-      "status": "Vatandaşlık testine şimdiden çalışabilirsin. B1 bölümü hâlâ yapım aşamasında.",
+      "status": "Vatandaşlık testine şimdiden çalışabilir, B1 sınavı için kartlarla kelime öğrenebilirsin. Pratik ipuçları yakında eklenecek.",
       "sourceHeading": "Vatandaşlık testi sorularının kaynağı",
       "source": "Almanca sorular ve cevap seçenekleri, Federal Göç ve Mülteciler Dairesinin (BAMF) 7 Mayıs 2025 tarihli resmî soru kataloğundan alınmıştır. Doğru cevaplar, BAMF'ın çevrim içi test merkezinden alınmıştır.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

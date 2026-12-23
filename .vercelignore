@@ -1,0 +1,12 @@
+# The Vercel CLI uploaded git-ignored files (M2-13), so repeat .gitignore here. The last two are in git, but the build does not need them.
+.DS_Store
+node_modules
+dist
+build
+.env*
+!.env.example
+.react-router
+.vercel
+.sources
+.claude
+reviews

@@ -1,4 +1,6 @@
+import { NEW_CARD_LIMITS, type NewCardLimit } from "../b1/card";
 import { STATE_CODES, type StateCode } from "../citizenship/question";
+import { isDay } from "../lib/day";
 
 export type ContentLanguage = "de" | "de_tr" | "de_en";
 
@@ -22,15 +24,35 @@ export type ExamAttempt = {
   durationSec: number; // rounded down (D27)
 };
 
+export type StudyPlace = {
+  scope: "general" | "state";
+  positions: { general: number; state: number }; // index of the question on screen
+};
+
+export type CardProgress = {
+  box: 1 | 2 | 3 | 4 | 5;
+  due: string; // calendar day, "2026-12-23"
+};
+
+export type CardDay = {
+  day: string; // last day with a rated card
+  newCards: number; // new cards introduced on that day
+  streak: number; // days in a row, up to and with that day
+};
+
 // Every change of this shape raises the version and adds a migration step (D21).
 export type Progress = {
-  version: 1;
+  version: 2;
   state: StateCode | null;
   contentLanguage: ContentLanguage | null; // null: not chosen yet
   results: Record<string, QuestionResult>; // by question id
   bookmarks: string[];
   attempts: ExamAttempt[]; // oldest first
   exam: RunningExam | null;
+  study: StudyPlace;
+  cards: Record<string, CardProgress>; // by card id; no entry: new card
+  newCardLimit: NewCardLimit;
+  cardDay: CardDay | null; // null: no card rated yet
 };
 
 type Data = Record<string, unknown>;
@@ -42,8 +64,17 @@ export type ParsedProgress =
   | { status: "ok"; progress: Progress; damaged: boolean }
   | { status: "newer" };
 
-const VERSION = 1;
-const STEPS: MigrationSteps = {};
+const VERSION = 2;
+const STEPS: MigrationSteps = {
+  // Fixed values, so that a later change of the defaults does not change this step.
+  1: (data) => ({
+    ...data,
+    study: { scope: "general", positions: { general: 0, state: 0 } },
+    cards: {},
+    newCardLimit: 10,
+    cardDay: null,
+  }),
+};
 
 const CONTENT_LANGUAGES: readonly unknown[] = [
   "de",
@@ -62,6 +93,10 @@ export function emptyProgress(): Progress {
     bookmarks: [],
     attempts: [],
     exam: null,
+    study: { scope: "general", positions: { general: 0, state: 0 } },
+    cards: {},
+    newCardLimit: 10,
+    cardDay: null,
   };
 }
 
@@ -120,6 +155,15 @@ export function parseProgress(raw: string, steps = STEPS): ParsedProgress {
       (value) => Array.isArray(value) && value.every(isAttempt),
     ),
     exam: field("exam", (value) => value === null || isRunningExam(value)),
+    study: field("study", isStudyPlace),
+    cards: field(
+      "cards",
+      (value) => isObject(value) && Object.values(value).every(isCardProgress),
+    ),
+    newCardLimit: field("newCardLimit", (value) =>
+      (NEW_CARD_LIMITS as readonly unknown[]).includes(value),
+    ),
+    cardDay: field("cardDay", (value) => value === null || isCardDay(value)),
   };
   return { status: "ok", progress, damaged };
 }
@@ -182,5 +226,35 @@ function isAttempt(value: unknown): boolean {
     isExamBase(value) &&
     isCount(value.score) &&
     Number.isFinite(value.durationSec)
+  );
+}
+
+function isStudyPlace(value: unknown): boolean {
+  return (
+    isObject(value) &&
+    (value.scope === "general" || value.scope === "state") &&
+    isObject(value.positions) &&
+    isCount(value.positions.general) &&
+    isCount(value.positions.state)
+  );
+}
+
+function isCardProgress(value: unknown): boolean {
+  return (
+    isObject(value) &&
+    isCount(value.box) &&
+    value.box >= 1 &&
+    value.box <= 5 &&
+    isDay(value.due)
+  );
+}
+
+function isCardDay(value: unknown): boolean {
+  return (
+    isObject(value) &&
+    isDay(value.day) &&
+    isCount(value.newCards) &&
+    isCount(value.streak) &&
+    value.streak >= 1
   );
 }

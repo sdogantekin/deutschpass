@@ -84,8 +84,28 @@ test("the state is saved, and choosing it again changes nothing", async () => {
   await load(fullProgress());
   current();
   actions.chooseState("by");
-  expect(saved()).toEqual({ ...fullProgress(), state: "by" });
+  // Only the position in the state questions starts again.
+  expect(saved()).toEqual({
+    ...fullProgress(),
+    state: "by",
+    study: { scope: "state", positions: { general: 136, state: 0 } },
+  });
+  actions.goToStudyQuestion(7);
   expectNoWrite(() => actions.chooseState("by"));
+});
+
+test("the study place is saved per scope, and changes nothing else", async () => {
+  await load(fullProgress());
+  current();
+  actions.goToStudyQuestion(9);
+  actions.chooseStudyScope("general");
+  actions.goToStudyQuestion(0);
+  expect(saved()).toEqual({
+    ...fullProgress(),
+    study: { scope: "general", positions: { general: 0, state: 9 } },
+  });
+  expectNoWrite(() => actions.chooseStudyScope("general"));
+  expectNoWrite(() => actions.goToStudyQuestion(0));
 });
 
 test("the content language is saved, and choosing it again changes nothing", async () => {

@@ -7,7 +7,7 @@ import { fullProgress } from "../fixtures/progress";
 
 const KEY = "deutschpass.progress";
 const BACKUP_KEY = "deutschpass.progress.backup";
-const NEWER = JSON.stringify({ version: 2, future: "data" });
+const NEWER = JSON.stringify({ version: 3, future: "data" });
 
 let app: typeof import("../../src/progress");
 
@@ -95,6 +95,25 @@ test("saved progress is read, changed, and there after a new page load", async (
   vi.resetModules();
   app = await import("../../src/progress");
   expect(open().current).toEqual({ progress: expected, status: "saved" });
+});
+
+test("progress of version 1 is kept in full and saved with the next update", () => {
+  // Without the fields of version 2.
+  const { study, cards, newCardLimit, cardDay, ...rest } = fullProgress();
+  void [study, cards, newCardLimit, cardDay];
+  const old = { ...rest, version: 1 };
+  localStorage.setItem(KEY, JSON.stringify(old));
+  const migrated = { ...emptyProgress(), ...rest };
+
+  expect(open().current).toEqual({ progress: migrated, status: "saved" });
+  expect(saved()).toEqual(old);
+
+  bookmark("gen-009");
+  expect(saved()).toEqual({
+    ...migrated,
+    bookmarks: ["gen-002", "be-001", "gen-009"],
+  });
+  expect(localStorage.getItem(BACKUP_KEY)).toBeNull();
 });
 
 test("a change runs once, on what storage holds now", () => {
@@ -233,7 +252,7 @@ test("newer data that changes again does not reset the changes in memory", () =>
   localStorage.setItem(KEY, NEWER);
   const page = open();
   bookmark("gen-001");
-  localStorage.setItem(KEY, JSON.stringify({ version: 3 }));
+  localStorage.setItem(KEY, JSON.stringify({ version: 4 }));
   otherTab(KEY);
   expect(page.current?.status).toBe("newer");
   expect(page.current?.progress.bookmarks).toEqual(["gen-001"]);

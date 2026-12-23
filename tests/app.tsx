@@ -70,5 +70,6 @@ export function metaOf(url: string) {
   const match = matchRoutes(routes, url)?.at(-1);
   if (!match) throw new Error(`No route for ${url}`);
   const location = { pathname: url } as MetaArgs["location"];
-  return routeModule(match.route.handle).meta({ location } as MetaArgs);
+  const { params } = match;
+  return routeModule(match.route.handle).meta({ location, params } as MetaArgs);
 }

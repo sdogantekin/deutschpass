@@ -23,7 +23,13 @@ function pages(language: "tr" | "en") {
         id: `${language}-test-review`,
       }),
     ]),
-    route("b1", "routes/b1.tsx", { id: `${language}-b1` }),
+    route("b1", "routes/b1-layout.tsx", { id: `${language}-b1-layout` }, [
+      index("routes/b1.tsx", { id: `${language}-b1` }),
+      route("cards", "routes/b1-cards.tsx", { id: `${language}-b1-cards` }),
+      route("cards/:deckId", "routes/b1-deck.tsx", {
+        id: `${language}-b1-deck`,
+      }),
+    ]),
     route("about", "routes/about.tsx", { id: `${language}-about` }),
     route("impressum", "routes/impressum.tsx", { id: `${language}-impressum` }),
     route("datenschutz", "routes/datenschutz.tsx", {

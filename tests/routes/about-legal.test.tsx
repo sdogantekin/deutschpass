@@ -23,6 +23,17 @@ test.each(LANGUAGES)("About names the source of the questions in %s", (language)
   ).toMatch(/^https:\/\/www\.bamf\.de\/.*gesamtfragenkatalog/);
 });
 
+test.each([
+  ["tr", /B1 sınavı için kartlarla kelime öğrenebilirsin\. Pratik ipuçları yakında eklenecek\.$/],
+  ["en", /with flashcards\. The practical tips are coming soon\.$/],
+])("About says in %s that the cards exist and the tips do not", (language, status) => {
+  openApp(`/${language}/about`);
+  const main = within(screen.getByRole("main"));
+
+  expect(main.getByText(status)).toBeDefined();
+  expect(main.queryByText(/still being built|yapım aşamasında/)).toBeNull();
+});
+
 const NOTICE = {
   tr: [
     "Bu sayfa henüz hazır değil",

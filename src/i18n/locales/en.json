@@ -1,10 +1,11 @@
 {
   "appName": "Deutschpass",
-  "comingSoon": "Coming soon",
   "skipLink": "Skip to main content",
   "backLink": {
     "home": "Back to the home page",
-    "test": "Back to the citizenship test"
+    "test": "Back to the citizenship test",
+    "b1": "Back to Deutsch B1",
+    "cards": "Back to the vocabulary flashcards"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -74,6 +75,13 @@
       "close": "Close"
     }
   },
+  "newCardLimit": {
+    "label": "New cards per day",
+    "hint": "This limit counts for all decks together. Cards you repeat do not count.",
+    "left": "New cards left today: {{number}}"
+  },
+  "streak_one": "Practice streak: {{count}} day",
+  "streak_other": "Practice streak: {{count}} days",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -119,12 +127,17 @@
       "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
       "cards": {
         "test": "Questions from the official catalog, with English translations and explanations.",
-        "b1": "Vocabulary flashcards and practical tips."
+        "b1": "Vocabulary flashcards by topic. Practical tips are coming soon."
       },
       "progress": {
         "heading": "Your progress in the citizenship test",
         "answered": "Questions answered: {{number}}",
         "more": "Continue with the citizenship test"
+      },
+      "b1Progress": {
+        "heading": "Your progress in Deutsch B1",
+        "cards": "Cards practiced: {{number}}",
+        "more": "Continue with the flashcards"
       }
     },
     "test": {
@@ -317,8 +330,85 @@
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
-      "description": "Vocabulary flashcards and practical tips for the German B1 exam. Coming soon.",
-      "heading": "Deutsch B1"
+      "description": "Vocabulary flashcards by topic for the German B1 exam. Practical tips are coming soon.",
+      "heading": "Deutsch B1",
+      "intro": "Prepare for the German B1 exam.",
+      "cards": "Learn words by topic, with example sentences. Each card comes back when it is time to repeat it.",
+      "firstTime": "You have not practiced any cards yet. Choose a deck to start.",
+      "nothingDue": "You have no cards to repeat today.",
+      "onlyNew": "You have no cards to repeat today, but you can learn new ones.",
+      "keepStreak": "Practice at least one card today to keep your streak.",
+      "tipsLater": "Practical tips for the exam are coming soon."
+    },
+    "cards": {
+      "title": "Vocabulary flashcards for the German B1 exam | Deutschpass",
+      "description": "Learn German words for the B1 exam with flashcards, by topic, with English translations and example sentences.",
+      "heading": "Vocabulary flashcards",
+      "intro": "Learn words for the B1 exam, topic by topic.",
+      "draft": "The translations on the cards are unofficial drafts, not reviewed yet.",
+      "choose": "Choose a deck",
+      "stages": "Open a deck to start with new cards. A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
+      "deck": {
+        "cards": "Cards: {{number}}",
+        "new": "New: {{number}}",
+        "learning": "Learning: {{number}}",
+        "known": "Known: {{number}}",
+        "due": "To repeat today: {{number}}"
+      }
+    },
+    "deck": {
+      "title": "{{deck}}: German flashcards for B1 | Deutschpass",
+      "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
+      "how": {
+        "heading": "How it works",
+        "look": "Look at the German word and try to remember its meaning. Then tap the card or the button to see the answer.",
+        "rate": "After that, say whether you remembered it. If you did not, choose “Not remembered”: the card comes back in this session. The easier it was, the later you see it again."
+      },
+      "session": "To repeat: {{due}}. New: {{fresh}}.",
+      "start": "Start",
+      "done": {
+        "heading": "Done for today",
+        "limit": "You have reached your daily limit of {{number}} new cards for all decks, and no card in this deck needs repeating today. There will be more new cards tomorrow. You can change the limit on the page with all decks.",
+        "nothingDue": "You have already started all cards in this deck, and none of them needs repeating today. Each card comes back when it is time to repeat it."
+      },
+      "toDecks": "See all decks",
+      "finished": "Cards finished: {{number}} of {{total}}.",
+      "repeat": "You are repeating this card.",
+      "flip": "Show answer",
+      "keys": "With a keyboard: the space key shows the answer, and the keys 1 to 4 rate the card.",
+      "pos": {
+        "noun": "Noun",
+        "verb": "Verb",
+        "adj": "Adjective",
+        "adv": "Adverb",
+        "phrase": "Phrase",
+        "other": "Other"
+      },
+      "plural": "Plural",
+      "only": {
+        "singular": "No plural",
+        "plural": "Plural only"
+      },
+      "meaning": "Meaning",
+      "past": "Past tense",
+      "question": "Did you remember the meaning?",
+      "ratings": {
+        "again": "Not remembered",
+        "hard": "Hard to remember",
+        "good": "Remembered",
+        "easy": "Very easy"
+      },
+      "back": {
+        "session": "again in this session",
+        "tomorrow": "again tomorrow",
+        "days": "again in {{number}} days"
+      },
+      "summary": {
+        "heading": "Session finished",
+        "cards": "Cards practiced: {{number}}",
+        "text": "Each card comes back when it is time to repeat it.",
+        "close": "Back to the start of this deck"
+      }
     },
     "about": {
       "title": "About | Deutschpass",
@@ -326,7 +416,7 @@
       "heading": "About",
       "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
       "modules": "It has two parts: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the German B1 exam.",
-      "status": "You can already prepare for the citizenship test. The B1 part is still being built.",
+      "status": "You can already prepare for the citizenship test and learn words for the B1 exam with flashcards. The practical tips are coming soon.",
       "sourceHeading": "Where the citizenship test questions come from",
       "source": "The German questions and answer options come from the official question catalog of the Federal Office for Migration and Refugees (BAMF), version of 7 May 2025. The correct answers come from BAMF's online test centre.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

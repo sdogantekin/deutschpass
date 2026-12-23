@@ -1,0 +1,825 @@
+import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import type { Card } from "../../src/b1/card";
+import { emptyProgress, type Progress } from "../../src/progress/progress";
+import { createDeck } from "../fixtures/cards";
+
+const { decks } = vi.hoisted(() => ({
+  decks: [] as import("../../src/b1/card").DeckFile[],
+}));
+
+vi.mock("../../src/analytics");
+vi.mock("../../src/b1/decks", () => ({
+  DECKS: decks,
+  findDeck: (id: string) => decks.find((deck) => deck.id === id),
+}));
+
+const KEY = "deutschpass.progress";
+const TODAY = "2026-03-10";
+const URL = "/en/b1/cards/eins";
+
+let track: typeof import("../../src/analytics").track;
+let user: UserEvent;
+
+beforeEach(() => {
+  localStorage.clear();
+  decks.splice(0, decks.length, createDeck("eins", 1, 3), createDeck("zwei", 2, 2));
+  decks[0].title = { tr: "Ekmek & tereyağı", en: "Bread & butter", de: "Eins" };
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${TODAY}T12:00`) });
+  user = userEvent.setup();
+  Element.prototype.scrollIntoView = vi.fn(); // not in jsdom
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.doUnmock("../../src/b1/selection");
+});
+
+/** Opens the page with a new copy of the app, like a real page load. */
+async function open(url = URL) {
+  cleanup();
+  vi.resetModules();
+  ({ track } = await import("../../src/analytics"));
+  vi.mocked(track).mockClear();
+  const { openApp } = await import("../app");
+  return openApp(url);
+}
+
+const save = (progress: Partial<Progress>) =>
+  localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
+const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
+const heading = () => screen.getByRole("heading", { level: 2 });
+/** What a screen reader says about the card: its text and the progress above it. */
+const cardText = () => {
+  const progress = document.getElementById(
+    heading().getAttribute("aria-describedby")!,
+  )!;
+  return `${progress.textContent} ${heading().textContent}`.replace(/\s+/g, " ");
+};
+const article = () => document.querySelector("article")!;
+const back = () => screen.queryByRole("heading", { level: 3 });
+const button = (name: string | RegExp) => screen.getByRole("button", { name });
+/** Not a double click: the clock moves on. */
+const wait = (ms = 1000) => vi.setSystemTime(Date.now() + ms);
+const press = (name: string | RegExp) => {
+  wait();
+  return user.click(button(name));
+};
+const events = () => vi.mocked(track).mock.calls;
+const otherTabSaves = (progress: Partial<Progress>) =>
+  act(() => {
+    save(progress);
+    window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
+  });
+
+/** Only this card is left to do. */
+function onlyCard(card: Partial<Card>) {
+  decks[0].cards = [{ ...decks[0].cards[0], ...card }];
+}
+
+test("a whole session: events, saved ratings, focus, progress, and summary", async () => {
+  save({
+    cards: { "eins-002": { box: 3, due: TODAY } },
+    newCardLimit: 5,
+  });
+  await open();
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "Bread & butter",
+  );
+  expect(screen.getByText("To repeat: 1. New: 2.")).toBeDefined();
+  expect(screen.getByText(/unofficial drafts/)).toBeDefined();
+  expect(track).not.toHaveBeenCalled();
+
+  await press("Start");
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2 }],
+  ]);
+  // The due card comes first.
+  expect(cardText()).toBe(
+    "Cards finished: 0 of 3. Noun das Wort eins-002 Plural die Wörter eins-002",
+  );
+  expect(article().textContent).not.toContain("Cards finished");
+  expect(document.activeElement).toBe(heading());
+  expect(screen.queryByRole("button", { name: /^Not remembered/ })).toBeNull();
+  expect(document.querySelector("article")!.textContent).not.toMatch(
+    /invented word|erfundenes/,
+  );
+
+  await press("Show answer");
+  expect(document.activeElement).toBe(back());
+  // The page moves only if something is not in view. The meaning comes last.
+  expect(
+    vi.mocked(Element.prototype.scrollIntoView).mock.contexts.slice(-3),
+  ).toEqual([heading(), article(), back()]);
+  expect(vi.mocked(Element.prototype.scrollIntoView).mock.calls.slice(-3)).toEqual(
+    Array(3).fill([{ block: "nearest" }]),
+  );
+  expect(back()!.textContent).toBe("Meaning: invented word");
+  expect(heading().textContent).toContain("das Wort eins-002");
+  expect(screen.getByText("Das ist ein erfundenes Wort.").lang).toBe("de");
+  expect(screen.getByText("This is an invented word.").lang).toBe("en");
+  expect(screen.getByText(/draft translation, not reviewed yet/)).toBeDefined();
+  expect(
+    within(screen.getByRole("group", { name: "Did you remember the meaning?" }))
+      .getAllByRole("button")
+      .map(({ textContent }) => textContent),
+  ).toEqual([
+    "Not remembered again in this session",
+    "Hard to remember again in 7 days",
+    "Remembered again in 14 days",
+    "Very easy again in 30 days",
+  ]);
+
+  await press(/^Remembered/);
+  expect(saved().cards["eins-002"]).toEqual({ box: 4, due: "2026-03-24" });
+  expect(events().at(-1)).toEqual([
+    "flashcard_rated",
+    { deck_id: "eins", rating: "good", is_new: false },
+  ]);
+  expect(document.activeElement).toBe(heading());
+  expect(cardText()).toMatch(/^Cards finished: 1 of 3\. .*eins-001/);
+
+  await press("Show answer");
+  await press(/^Not remembered/);
+  expect(saved().cards["eins-001"]).toEqual({ box: 1, due: "2026-03-11" });
+  expect(events().at(-1)).toEqual([
+    "flashcard_rated",
+    { deck_id: "eins", rating: "again", is_new: true },
+  ]);
+  expect(cardText()).toMatch(/^Cards finished: 1 of 3\. .*eins-003/);
+
+  await press("Show answer");
+  await press(/^Very easy/);
+  expect(events()).toHaveLength(4);
+
+  // The repeat: no event for the rating, and it is saved as Again.
+  expect(cardText()).toMatch(
+    /^Cards finished: 2 of 3\. You are repeating this card\. .*eins-001/,
+  );
+  await press("Show answer");
+  expect(button(/^Very easy/).textContent).toBe("Very easy again tomorrow");
+  await press(/^Not remembered/);
+  expect(events()).toHaveLength(4);
+  expect(cardText()).toMatch(/^Cards finished: 2 of 3\./);
+  await press("Show answer");
+  wait(500);
+  await press(/^Very easy/);
+  expect(saved().cards["eins-001"]).toEqual({ box: 1, due: "2026-03-11" });
+  expect(saved().cardDay).toEqual({ day: TODAY, newCards: 2, streak: 1 });
+  expect(events().slice(4)).toEqual([
+    [
+      "flashcard_session_completed",
+      { deck_id: "eins", cards_reviewed: 3, duration_sec: 10 },
+    ],
+  ]);
+
+  expect(document.activeElement).toBe(heading());
+  expect(heading().textContent).toBe("Session finished");
+  expect(screen.getByText("Cards practiced: 3")).toBeDefined();
+  expect(
+    screen.getByRole("link", { name: "See all decks" }).getAttribute("href"),
+  ).toBe("/en/b1/cards");
+
+  await press("Back to the start of this deck");
+  expect(document.activeElement).toBe(heading());
+  expect(heading().textContent).toBe("Done for today");
+  expect(events()).toHaveLength(5);
+});
+
+test("the last card sends its rating before the completion, also with the clock set back", async () => {
+  onlyCard({});
+  await open();
+  await press("Start");
+  await press("Show answer");
+  vi.setSystemTime(new Date(`${TODAY}T11:00`));
+  await user.keyboard("3");
+  expect(events().slice(1)).toEqual([
+    ["flashcard_rated", { deck_id: "eins", rating: "good", is_new: true }],
+    [
+      "flashcard_session_completed",
+      { deck_id: "eins", cards_reviewed: 1, duration_sec: 0 },
+    ],
+  ]);
+});
+
+test.each<[string, Partial<Card>, string[], string[]]>([
+  [
+    "a noun for a person",
+    { article: "der", de: "Tester", plural: "Tester", feminine: "Testerin" },
+    ["der Tester", "die Testerin", "die Tester"],
+    ["Noun", "Plural"],
+  ],
+  [
+    "a noun without plural",
+    { article: "der", de: "Unfug", plural: undefined, only: "singular" },
+    ["der Unfug"],
+    ["Noun", "No plural"],
+  ],
+  [
+    "a noun without singular",
+    { article: "die", de: "Dinger", plural: undefined, only: "plural" },
+    ["die Dinger"],
+    ["Noun", "Plural only"],
+  ],
+  [
+    "a verb",
+    { pos: "verb", article: undefined, plural: undefined, de: "testen", forms: "testete, hat getestet" },
+    ["testen"],
+    ["Verb"],
+  ],
+  ...(
+    [
+      ["adj", "Adjective"],
+      ["adv", "Adverb"],
+      ["phrase", "Phrase"],
+      ["other", "Other"],
+    ] as const
+  ).map(([pos, label]): [string, Partial<Card>, string[], string[]] => [
+    `a card of the type ${pos}`,
+    { pos, article: undefined, plural: undefined, de: "testweise" },
+    ["testweise"],
+    [label],
+  ]),
+])("the front of %s", async (_, card, german, notes) => {
+  onlyCard(card);
+  await open();
+  await press("Start");
+  expect(
+    [...heading().querySelectorAll('[lang="de"]')].map((e) => e.textContent),
+  ).toEqual(german);
+  for (const note of notes) {
+    expect(within(heading()).getByText(note).closest("[lang=de]")).toBeNull();
+  }
+  expect(screen.queryByText("testete, hat getestet")).toBeNull();
+
+  await press("Show answer");
+  if (card.forms) {
+    const forms = screen.getByText(card.forms);
+    expect(forms.lang).toBe("de");
+    expect(forms.parentElement!.textContent).toBe(`Past tense ${card.forms}`);
+  }
+  expect(heading().textContent).toContain(german[0]);
+});
+
+test("a reviewed card has no draft hint, but says that the translation is unofficial", async () => {
+  onlyCard({ status: "reviewed" });
+  await open();
+  expect(screen.queryByText(/draft/)).toBeNull();
+  await press("Start");
+  await press("Show answer");
+  expect(screen.getByText("Unofficial translation.")).toBeDefined();
+});
+
+test("the keys: space shows the answer, 1 to 4 rate it", async () => {
+  await open();
+  await user.keyboard(" 1");
+  expect(heading().textContent).toBe("How it works");
+  expect(track).not.toHaveBeenCalled();
+
+  await press("Start");
+  await user.keyboard("3");
+  expect(localStorage.getItem(KEY)).toBeNull(); // not flipped yet
+  await user.keyboard(" ");
+  expect(document.activeElement).toBe(back());
+  await user.keyboard(" 05x");
+  expect(back()).not.toBeNull();
+
+  await user.keyboard("4");
+  expect(saved().cards).toEqual({ "eins-001": { box: 3, due: "2026-03-17" } });
+  await user.keyboard(" 1 2 1 4 2");
+  expect(Object.keys(saved().cards)).toHaveLength(3);
+  expect(heading().textContent).toBe("Session finished");
+  const sent = events().length;
+  await user.keyboard(" 1234");
+  expect(heading().textContent).toBe("Session finished");
+  expect(events()).toHaveLength(sent);
+});
+
+test("held keys and keys with a modifier do nothing", async () => {
+  await open();
+  await press("Start");
+  const key = (init: KeyboardEventInit) => fireEvent.keyDown(document.activeElement!, init);
+
+  // False: the page does not scroll.
+  expect(key({ key: " ", repeat: true })).toBe(false);
+  for (const modifier of ["ctrlKey", "metaKey", "altKey", "shiftKey"]) {
+    expect(key({ key: " ", [modifier]: true })).toBe(true);
+  }
+  expect(back()).toBeNull();
+
+  expect(key({ key: " " })).toBe(false);
+  expect(key({ key: " ", repeat: true })).toBe(false);
+  key({ key: "2", repeat: true });
+  for (const modifier of ["ctrlKey", "metaKey", "altKey", "shiftKey"]) {
+    key({ key: "2", [modifier]: true });
+  }
+  expect(back()).not.toBeNull();
+  expect(localStorage.getItem(KEY)).toBeNull();
+});
+
+test("the keys work only while the focus is on the title or the card", async () => {
+  await open();
+  await press("Start");
+  const elsewhere = [
+    document.body,
+    screen.getByRole("main"),
+    screen.getByRole("link", { name: /^Back to/ }),
+    screen.getByRole("link", { name: "Türkçe" }),
+  ];
+  for (const element of elsewhere) {
+    expect(fireEvent.keyDown(element, { key: " " })).toBe(true);
+  }
+  expect(back()).toBeNull();
+
+  await press("Show answer");
+  for (const element of elsewhere) fireEvent.keyDown(element, { key: "3" });
+  expect(localStorage.getItem(KEY)).toBeNull();
+
+  // A click on the text of the card brings the focus back.
+  wait();
+  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  wait();
+  await user.click(screen.getByText("Bu uydurma bir kelime."));
+  await user.keyboard("3");
+  expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
+});
+
+test("a key acts once when a button has the focus", async () => {
+  await open();
+  await press("Start");
+  button("Show answer").focus();
+  await user.keyboard(" ");
+  expect(back()).not.toBeNull();
+
+  // Space on a focused rating button chooses this rating.
+  button(/^Hard to remember/).focus();
+  await user.keyboard(" ");
+  expect(events().at(-1)![1]).toMatchObject({ rating: "hard" });
+  expect(back()).toBeNull();
+  expect(heading().textContent).toContain("eins-002");
+
+  button("Show answer").focus();
+  await user.keyboard("{Enter}");
+  button(/^Hard to remember/).focus();
+  await user.keyboard("1");
+  expect(events()).toHaveLength(3);
+  expect(events().at(-1)![1]).toMatchObject({ rating: "again" });
+});
+
+test("a click on the card shows the answer, but never turns it back or rates it", async () => {
+  await open();
+  await press("Start");
+  // Only an extra: assistive technology and the Tab key use the button.
+  expect(article().getAttribute("role")).toBeNull();
+  expect(article().getAttribute("tabindex")).toBeNull();
+
+  wait();
+  await user.click(screen.getByText("Noun"));
+  expect(document.activeElement).toBe(back());
+  const scroll = vi.mocked(Element.prototype.scrollIntoView).mockClear();
+  const focus = vi.spyOn(HTMLElement.prototype, "focus");
+  for (const element of [article(), heading(), back()!]) {
+    wait();
+    fireEvent.click(element, { detail: 1 }); // no mouse down, which moves the focus
+    expect(back()).not.toBeNull();
+  }
+  expect(scroll).not.toHaveBeenCalled();
+  expect(focus).not.toHaveBeenCalled();
+  expect(localStorage.getItem(KEY)).toBeNull();
+  expect(events()).toHaveLength(1);
+
+  // The next card shows its front, and the click works again.
+  await press(/^Remembered/);
+  expect(back()).toBeNull();
+  wait();
+  await user.click(article());
+  expect(back()).not.toBeNull();
+});
+
+test("selecting text on the card does not show the answer", async () => {
+  await open();
+  await press("Start");
+  wait();
+  window.getSelection()!.selectAllChildren(heading());
+  fireEvent.click(article(), { detail: 1 });
+  expect(back()).toBeNull();
+
+  window.getSelection()!.removeAllRanges();
+  fireEvent.click(article(), { detail: 1 });
+  expect(back()).not.toBeNull();
+});
+
+test.each([
+  ["double click", 2],
+  ["double tap", 1],
+])("a %s never shows an answer or rates by accident on the card", async (_, detail) => {
+  const router = await open();
+  const second = (element: Element) => {
+    wait(150);
+    fireEvent.click(element, { detail });
+  };
+  wait();
+  fireEvent.click(button("Start"), { detail: 1 });
+  second(article());
+  expect(back()).toBeNull();
+
+  wait();
+  fireEvent.click(heading(), { detail: 1 });
+  expect(back()).not.toBeNull();
+  for (const rating of within(screen.getByRole("group")).getAllByRole("button")) {
+    second(rating);
+    wait(-150);
+  }
+  expect(localStorage.getItem(KEY)).toBeNull();
+
+  wait();
+  fireEvent.click(button(/^Remembered/), { detail: 1 });
+  second(article());
+  expect(back()).toBeNull();
+  expect(Object.keys(saved().cards)).toHaveLength(1);
+
+  // The first tap can be on the link that opens the page.
+  await act(() => router.navigate("/en/b1/cards"));
+  wait();
+  fireEvent.click(screen.getByRole("link", { name: "Bread & butter" }), {
+    detail: 1,
+  });
+  await screen.findByRole("button", { name: "Show answer" });
+  second(article());
+  expect(back()).toBeNull();
+});
+
+// Phones can report both taps with detail 1.
+test.each([
+  ["double click", 2],
+  ["double tap", 1],
+])("the second click of a %s does nothing", async (_, detail) => {
+  onlyCard({});
+  await open();
+  const first = (name: string | RegExp) => {
+    wait();
+    fireEvent.click(button(name), { detail: 1 });
+    wait(150);
+  };
+
+  first("Start");
+  fireEvent.click(button("Show answer"), { detail });
+  expect(back()).toBeNull();
+  expect(events()).toHaveLength(1);
+
+  first("Show answer");
+  for (const rating of within(screen.getByRole("group")).getAllByRole("button")) {
+    fireEvent.click(rating, { detail });
+  }
+  expect(localStorage.getItem(KEY)).toBeNull();
+
+  first(/^Not remembered/);
+  fireEvent.click(button("Show answer"), { detail });
+  expect(back()).toBeNull();
+  expect(events()).toHaveLength(2);
+
+  first("Show answer");
+  first(/^Remembered/);
+  fireEvent.click(button(/^Back to the start/), { detail });
+  // Also a link of the footer can be under the finger now.
+  for (const name of ["See all decks", "About"]) {
+    const link = screen.getByRole("link", { name });
+    expect(fireEvent.click(link, { detail })).toBe(false);
+  }
+  expect(heading().textContent).toBe("Session finished");
+  expect(events()).toHaveLength(3);
+});
+
+test("a double click on a rating rates only one card", async () => {
+  await open();
+  await press("Start");
+  await press("Show answer");
+  wait();
+  await user.dblClick(button(/^Remembered/));
+  expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
+  expect(events()).toHaveLength(2);
+  expect(back()).toBeNull();
+});
+
+test.each<[string, Partial<Progress>, RegExp]>([
+  [
+    "limit reached",
+    { cardDay: { day: TODAY, newCards: 10, streak: 1 } },
+    /^You have reached your daily limit of 10 new cards/,
+  ],
+  [
+    "nothing due",
+    {
+      cards: Object.fromEntries(
+        [1, 2, 3].map((n) => [`eins-00${n}`, { box: 2, due: "2026-03-11" }]),
+      ),
+    },
+    /^You have already started all cards/,
+  ],
+])("%s: no start button, but a way back to the decks", async (_, progress, text) => {
+  save(progress);
+  const router = await open();
+  expect(heading().textContent).toBe("Done for today");
+  expect(screen.getByText(text)).toBeDefined();
+  expect(screen.queryByRole("button", { name: "Start" })).toBeNull();
+
+  wait();
+  await user.click(screen.getByRole("link", { name: "See all decks" }));
+  expect(router.state.location.pathname).toBe("/en/b1/cards");
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("with the limit reached, due cards can still be repeated", async () => {
+  save({
+    cards: { "eins-001": { box: 1, due: TODAY } },
+    cardDay: { day: TODAY, newCards: 10, streak: 1 },
+  });
+  await open();
+  expect(screen.getByText("To repeat: 1. New: 0.")).toBeDefined();
+  await press("Start");
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 0 }],
+  ]);
+});
+
+test("no session starts if no cards are left at the click", async () => {
+  vi.doMock("../../src/b1/selection", () => ({
+    selectCards: () => ({ due: [], fresh: [] }),
+  }));
+  await open();
+  await press("Start");
+  expect(heading().textContent).toBe("How it works");
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("a language switch keeps the flipped card, the session, and the focus", async () => {
+  await open();
+  await press("Start");
+  await press("Show answer");
+  await press(/^Remembered/);
+  await press("Show answer");
+  const sent = events().length;
+  wait();
+  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "Ekmek & tereyağı",
+  );
+  expect(cardText()).toMatch(/^Tamamlanan kart: 1 \/ 3\. .*eins-002/);
+  expect(back()!.textContent).toBe("Anlamı: uydurma kelime");
+  expect(screen.getByText("Bu uydurma bir kelime.").lang).toBe("tr");
+  expect(
+    within(screen.getByRole("group", { name: "Anlamını hatırladın mı?" }))
+      .getAllByRole("button")
+      .map(({ textContent }) => textContent),
+  ).toEqual([
+    "Hatırlamadım bu çalışmada tekrar",
+    "Zor hatırladım yarın tekrar",
+    "Hatırladım 3 gün sonra tekrar",
+    "Çok kolaydı 7 gün sonra tekrar",
+  ]);
+  expect(document.activeElement!.textContent).toBe("Türkçe");
+  expect(events().slice(sent).map(([name]) => name)).toEqual([
+    "ui_language_changed",
+  ]);
+
+  // The focus is not on the card.
+  await user.keyboard("3");
+  expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
+  await press(/^Hatırladım/);
+  expect(Object.keys(saved().cards)).toEqual(["eins-001", "eins-002"]);
+});
+
+test("leaving and coming back goes on, another deck has its own start screen", async () => {
+  const router = await open();
+  await press("Start");
+  await press("Show answer");
+  await act(() => router.navigate("/en/b1/cards/zwei"));
+  expect(heading().textContent).toBe("How it works");
+  await user.keyboard("1");
+  expect(localStorage.getItem(KEY)).toBeNull();
+
+  await act(() => router.navigate(URL));
+  expect(back()).not.toBeNull();
+  expect(events()).toHaveLength(1);
+
+  // The title has the focus, and the keys work at once.
+  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
+  await user.keyboard("3");
+  expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
+});
+
+test("a double tap on the link to the deck does not rate its flipped card", async () => {
+  const router = await open();
+  await press("Start");
+  await press("Show answer");
+  await act(() => router.navigate("/en/b1/cards"));
+  wait();
+  fireEvent.click(screen.getByRole("link", { name: "Bread & butter" }), {
+    detail: 1,
+  });
+  const good = await screen.findByRole("button", { name: /^Remembered/ });
+  wait(150);
+  fireEvent.click(good, { detail: 1 });
+  expect(localStorage.getItem(KEY)).toBeNull();
+  expect(back()).not.toBeNull();
+
+  wait(400);
+  fireEvent.click(good, { detail: 1 });
+  expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
+});
+
+test("a double tap on the link to a finished deck does not leave it again", async () => {
+  save({ cardDay: { day: TODAY, newCards: 10, streak: 1 } });
+  const router = await open("/en/b1/cards");
+  wait();
+  fireEvent.click(screen.getByRole("link", { name: "Bread & butter" }), {
+    detail: 1,
+  });
+  const link = await screen.findByRole("link", { name: "See all decks" });
+  wait(150);
+  expect(fireEvent.click(link, { detail: 1 })).toBe(false);
+  expect(router.state.location.pathname).toBe(URL);
+
+  wait(400);
+  fireEvent.click(link, { detail: 1 });
+  expect(router.state.location.pathname).toBe("/en/b1/cards");
+});
+
+test("starting another deck ends the session, with one event for the new start", async () => {
+  const router = await open();
+  await press("Start");
+  await act(() => router.navigate("/en/b1/cards/zwei"));
+  await press("Start");
+  expect(cardText()).toMatch(/^Cards finished: 0 of 2\. .*zwei-001/);
+  await act(() => router.navigate(URL));
+  expect(heading().textContent).toBe("How it works");
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 3 }],
+    ["flashcard_session_started", { deck_id: "zwei", due_count: 0, new_count: 2 }],
+  ]);
+});
+
+test("the same deck can start again after the summary", async () => {
+  save({ cardDay: { day: TODAY, newCards: 9, streak: 1 } });
+  await open();
+  await press("Start");
+  await user.keyboard(" 3");
+  expect(heading().textContent).toBe("Session finished");
+  const sent = events().length;
+
+  vi.setSystemTime(new Date("2026-03-13T12:00")); // the card is due again
+  act(() => {
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await press("Back to the start of this deck");
+  expect(events()).toHaveLength(sent);
+  await press("Start");
+  expect(events().slice(sent)).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2 }],
+  ]);
+  expect(cardText()).toMatch(/^Cards finished: 0 of 3\./);
+});
+
+// An old summary would hide the cards that are due now (M2-12).
+test.each([
+  ["the next day", "2026-03-11T08:00", 10, "To repeat: 1. New: 2."],
+  ["after raising the limit", `${TODAY}T13:00`, 20, "To repeat: 0. New: 2."],
+] as const)("%s, a finished deck opens with its start screen", async (...args) => {
+  const [, now, newCardLimit, counts] = args;
+  save({ cardDay: { day: TODAY, newCards: 9, streak: 1 } });
+  await open();
+  await press("Start");
+  await user.keyboard(" 2"); // due the next day
+  expect(heading().textContent).toBe("Session finished");
+  wait();
+  await user.click(screen.getByRole("link", { name: "See all decks" }));
+
+  vi.setSystemTime(new Date(now));
+  act(() => {
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await user.selectOptions(screen.getByRole("combobox"), `${newCardLimit}`);
+  await user.click(screen.getByRole("link", { name: "Bread & butter" }));
+  expect(heading().textContent).toBe("How it works");
+  expect(screen.getByText(counts)).toBeDefined();
+  expect(button("Start")).toBeDefined();
+});
+
+test("opening decks from the list does not end a running session", async () => {
+  const router = await open();
+  await press("Start");
+  await user.keyboard(" ");
+  // The second card, then the last one.
+  for (const finished of [1, 2]) {
+    await user.keyboard("3 ");
+    for (const deck of ["Invented deck", "Bread & butter"]) {
+      await act(() => router.navigate("/en/b1/cards"));
+      await user.click(screen.getByRole("link", { name: deck }));
+    }
+    expect(cardText()).toMatch(
+      new RegExp(`^Cards finished: ${finished} of 3\\. .*eins-00${finished + 1}`),
+    );
+    expect(back()).not.toBeNull();
+  }
+});
+
+test("a repeat after midnight is saved as Again", async () => {
+  onlyCard({});
+  await open();
+  await press("Start");
+  await user.keyboard(" 1");
+  vi.setSystemTime(new Date("2026-03-11T00:05"));
+  await user.keyboard(" 4");
+  expect(saved().cards["eins-001"]).toEqual({ box: 1, due: "2026-03-12" });
+});
+
+test("a reload ends the session, but the ratings are saved", async () => {
+  await open();
+  await press("Start");
+  await user.keyboard(" 1 3");
+  await open();
+  expect(screen.getByText("To repeat: 0. New: 1.")).toBeDefined();
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("a card that another tab has rated does not move up twice", async () => {
+  await open();
+  await press("Start");
+  otherTabSaves({
+    cards: { "eins-001": { box: 2, due: "2026-03-13" } },
+    cardDay: { day: TODAY, newCards: 1, streak: 1 },
+  });
+  expect(events()).toHaveLength(1);
+  expect(heading().textContent).toContain("eins-001");
+
+  await user.keyboard(" 4");
+  expect(saved().cards["eins-001"]).toEqual({ box: 2, due: "2026-03-13" });
+  expect(saved().cardDay!.newCards).toBe(1);
+  expect(events().at(-1)).toEqual([
+    "flashcard_rated",
+    { deck_id: "eins", rating: "easy", is_new: false },
+  ]);
+});
+
+test("when nothing can be saved, a notice appears and the session goes on", async () => {
+  await open();
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new Error("full");
+  });
+  await press("Start");
+  await user.keyboard(" 3 1 3");
+  expect(screen.getByText(/^Your progress cannot be saved/)).toBeDefined();
+  expect(cardText()).toMatch(/^Cards finished: 2 of 3\. .*eins-002/);
+  expect(
+    events().map(([name]) => name).filter((name) => name === "flashcard_rated"),
+  ).toHaveLength(3);
+});
+
+test.each([
+  ["/tr/b1/cards/eins", "Ekmek & tereyağı"],
+  ["/en/b1/cards/eins", "Bread & butter"],
+])("the title and description of %s have the deck title", async (url, title) => {
+  vi.resetModules();
+  const { metaOf } = await import("../app");
+  const [page, description] = metaOf(url) as [
+    { title: string },
+    { content: string },
+  ];
+  expect(page.title.startsWith(`${title}: `)).toBe(true);
+  expect(description.content).toContain(`: ${title}. `);
+});
+
+test("deck ids are compared exactly", async () => {
+  await open("/en/b1/cards/Eins");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "Page not found",
+  );
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("the prerendered page has the title and the total, but no card and nothing from storage", async () => {
+  save({ cards: { "eins-001": { box: 1, due: TODAY } } });
+  const read = vi.spyOn(Storage.prototype, "getItem");
+  vi.resetModules();
+  const { default: B1Deck } = await import("../../src/routes/b1-deck");
+  const page = document.createElement("div");
+  page.innerHTML = renderToString(
+    <MemoryRouter initialEntries={[`${URL}/`]}>
+      <Routes>
+        <Route path="/en/b1/cards/:deckId" Component={B1Deck} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+  expect(read).not.toHaveBeenCalled();
+  expect(page.querySelector("h1")!.textContent).toBe("Bread & butter");
+  expect(page.textContent).toContain("Cards: 3");
+  expect(page.textContent).toContain("New: …");
+  expect(page.querySelector("button")).toBeNull();
+  expect(page.textContent).not.toMatch(/Wort|invented word/);
+});

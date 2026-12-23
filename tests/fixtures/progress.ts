@@ -3,7 +3,7 @@ import type { Progress } from "../../src/progress/progress";
 /** Progress with a value in every field. The exams are shorter than real ones. */
 export function fullProgress(): Progress {
   return {
-    version: 1,
+    version: 2,
     state: "be",
     contentLanguage: "de_tr",
     results: { "gen-001": { correct: 2, wrong: 1, streak: 1 } },
@@ -26,5 +26,12 @@ export function fullProgress(): Progress {
       flagged: ["gen-003"],
       position: 1,
     },
+    study: { scope: "state", positions: { general: 136, state: 4 } },
+    cards: {
+      "behoerden-001": { box: 1, due: "2026-12-24" },
+      "behoerden-002": { box: 5, due: "2027-01-22" },
+    },
+    newCardLimit: 20,
+    cardDay: { day: "2026-12-23", newCards: 2, streak: 3 },
   };
 }

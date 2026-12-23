@@ -19,7 +19,7 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
-| `npm run validate:content` | Checks the question catalog in `content/` and lists every problem |
+| `npm run validate:content` | Checks the question catalog and the flashcard decks in `content/` and lists every problem |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
@@ -38,6 +38,40 @@ Always run `compare-ordinance.ts` after the parser. The parser checks the struct
 | `node scripts/extract-images.ts` | Cuts the pictures of the 43 image questions out of the PDF, writes them to `public/images/questions/`, and sets `image` in `questions.json`. Keeps translations. Also needs `cwebp` (`brew install webp`) |
 | `node scripts/merge-translations.ts <batch file> [--replace]` | Adds draft translations from a batch file in `.sources/translations/` to `questions.json`. Never changes German text or correct answers, and stops at reviewed questions. Also stops at questions that already have a draft, unless `--replace` is given. Needs no source files |
 
+## Flashcard decks
+
+Each deck is one file, `content/b1/decks/<deck id>.json`. The types in `src/b1/card.ts` describe all fields. To add a deck:
+
+1. Choose a deck id with only `a` to `z` and single hyphens (write ä, ö, ü, ß as ae, oe, ue, ss). The file name is the id plus `.json`.
+2. Add `id`, `title` (`tr`, `en`, `de`), `order` (a positive whole number that no other deck has), and 30 to 50 `cards`. A `description` (`tr`, `en`) is optional. New cards are introduced in file order, so put useful words first.
+3. Give every card the `deckId` and an `id` made of the deck id, a hyphen, and three digits. Set `status` to `draft`. Only the project owner marks cards as `reviewed`.
+4. Run `npm run validate:content`.
+
+```json
+{
+  "id": "behoerden-001",
+  "deckId": "behoerden",
+  "de": "Antrag",
+  "pos": "noun",
+  "article": "der",
+  "plural": "Anträge",
+  "tr": "başvuru",
+  "en": "application",
+  "exampleDe": "Ich muss den Antrag bis Freitag abgeben.",
+  "exampleTr": "Başvuruyu cumaya kadar teslim etmem gerekiyor.",
+  "exampleEn": "I have to hand in the application by Friday.",
+  "status": "draft"
+}
+```
+
+A noun without a plural has `"only": "singular"` instead of `plural`. A noun that exists only in the plural has `"only": "plural"` and the article `die`. A noun for a person with the article `der` also has `feminine`, if a common feminine form exists (not for `Gast`): the singular without article, for example `"feminine": "Kollegin"`. It can be the same as `de` (der/die Angestellte), and the feminine form gets no card of its own. Verbs can have `forms`, for example `"ging, ist gegangen"`.
+
+**Never reuse a card id**, because learners' progress is stored under it in their browser. The validation cannot see this, so check it yourself:
+
+- Corrections (a typo, a translation, an example) keep the id. Another word is a new card with a new id.
+- The ids of removed cards and removed decks are never used again. A new card gets the number after the highest one ever used in its deck. If cards were removed, check the git history.
+- A card that moves to another deck gets a new id and loses its progress.
+
 ## Environment variables
 
 Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which for now only logs events to the browser console. See `.env.example`.
@@ -48,8 +82,11 @@ Previews are made with the Vercel CLI. Link the folder once, then deploy:
 
 ```
 npx vercel link --project deutschpass
+npx vercel deploy --dry --json | jq -r '.files[].path' | sort | comm -23 - <(git ls-files | sort)
 npx vercel deploy
 ```
+
+The second command is a check and uploads nothing. It prints every file that would be uploaded but is not in git, so it must print nothing, not even an error. If it prints something, do not deploy, and fix `.vercelignore` first. The CLI did not follow `.gitignore` (M2-13), so add every new entry of `.gitignore` to `.vercelignore` too.
 
 Anyone with a preview link can open it. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
 
