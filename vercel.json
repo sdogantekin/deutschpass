@@ -5,6 +5,18 @@
   "outputDirectory": "build/client",
   "trailingSlash": false,
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": { "eq": "deutschpass-onizleme.vercel.app" }
+        }
+      ],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": false

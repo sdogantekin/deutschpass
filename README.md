@@ -78,7 +78,7 @@ Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which
 
 ## Preview
 
-Previews are made with the Vercel CLI. Link the folder once, then deploy:
+Previews are made with the Vercel CLI. You need access to the Vercel team and `jq`. Link the folder once (it asks for a login first), then deploy:
 
 ```
 npx vercel link --project deutschpass
@@ -88,7 +88,16 @@ npx vercel deploy
 
 The second command is a check and uploads nothing. It prints every file that would be uploaded but is not in git, so it must print nothing, not even an error. If it prints something, do not deploy, and fix `.vercelignore` first. The CLI did not follow `.gitignore` (M2-13), so add every new entry of `.gitignore` to `.vercelignore` too.
 
-Anyone with a preview link can open it. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
+Every deployment gets its own new URL. After every deploy, point the fixed address, https://deutschpass-onizleme.vercel.app, to the URL that `npx vercel deploy` printed, or it keeps showing the old version. Then check the header:
+
+```
+npx vercel alias set <preview url> deutschpass-onizleme.vercel.app --scope yoshi-f34b
+curl -sI https://deutschpass-onizleme.vercel.app/tr | grep -i x-robots-tag
+```
+
+The last command must print `x-robots-tag: noindex`. If it does not, remove the address with `npx vercel alias rm deutschpass-onizleme.vercel.app --scope yoshi-f34b` until the rule works. Use the fixed address for trying things out: the browser stores progress per address, so there it survives new previews.
+
+Anyone with a preview link can open it. Search engines should not list previews: Vercel sends `X-Robots-Tag: noindex` on the generated URLs, but not on the fixed address, so a rule in `vercel.json` sends it there. The rule is only for this host and does not affect a production domain. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
 
 Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`, in case the GitHub repository is connected later. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
 
