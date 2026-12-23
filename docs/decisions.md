@@ -447,3 +447,15 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Turkish questions use "siz", explanations use "sen".
 - Consequences: `docs/glossary.md` holds these terms and applies to M1-08 and M1-09. All translations stay `draft` until the human reviews them.
 - Date: 2026-12-22 (decided by the human)
+
+## D27: Tracking rules for the citizenship test
+
+- Context: M1-10 had to settle study mode, the end of an exam, and the chosen state.
+- Decision:
+  - `question_answered` fires only in practice and review sessions. Its `mode` property is removed.
+  - An attempt sends `exam_started` once and at most one end event: `exam_completed` (submitted or time over, also after a reload) or `exam_abandoned` (cancelled and confirmed). Leaving the page sends nothing.
+  - `durationSec` is rounded down, so 3600 always means the time ran out.
+  - `discardExam` returns the removed exam or `null`, which changes D23.
+  - The state is sent as a code only and is treated as not personal. The human confirms this before analytics are switched on.
+- Consequences: Study mode is not measured. Exams that are never reopened have a start without an end. Exact rules are in `docs/tracking-plan.md`.
+- Date: 2026-12-23 (product-analyst, checked by the orchestrator)
