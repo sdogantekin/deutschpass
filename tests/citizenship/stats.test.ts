@@ -1,0 +1,42 @@
+import { expect, test } from "vitest";
+import { readiness, statsOf } from "../../src/citizenship/stats";
+import { fullProgress } from "../fixtures/progress";
+import { createCatalog } from "../fixtures/questions";
+
+test("counts seen questions and all answers of the given questions only", () => {
+  const results = {
+    "gen-001": { correct: 3, wrong: 1, streak: 1 },
+    "gen-003": { correct: 0, wrong: 4, streak: 0 },
+    "be-001": { correct: 5, wrong: 5, streak: 0 },
+  };
+  const questions = createCatalog().slice(0, 300);
+  expect(statsOf(questions, results)).toEqual({
+    total: 300,
+    seen: 2,
+    correct: 3,
+    wrong: 5,
+  });
+  expect(statsOf(questions, {})).toEqual({
+    total: 300,
+    seen: 0,
+    correct: 0,
+    wrong: 0,
+  });
+});
+
+test.each([
+  [[20], 20, 1],
+  [[20, 25], 22.5, 2],
+  [[10, 20, 30], 20, 3],
+  [[33, 33, 10, 20, 31], 61 / 3, 3],
+])("readiness of the scores %j", (scores, averageScore, exams) => {
+  const [attempt] = fullProgress().attempts;
+  expect(readiness(scores.map((score) => ({ ...attempt, score })))).toEqual({
+    averageScore,
+    exams,
+  });
+});
+
+test("no readiness without exams", () => {
+  expect(readiness([])).toBeNull();
+});

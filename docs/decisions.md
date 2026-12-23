@@ -454,7 +454,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - `question_answered` fires only in practice and review sessions. Its `mode` property is removed.
   - An attempt sends `exam_started` once and at most one end event: `exam_completed` (submitted or time over, also after a reload) or `exam_abandoned` (cancelled and confirmed). Leaving the page sends nothing.
   - `durationSec` is rounded down, so 3600 always means the time ran out.
-  - `discardExam` returns the removed exam or `null`, which changes D23.
+  - `discardExam(startedAt)` returns the removed exam, or `null` if no exam with that `startedAt` was running, which changes D23.
   - The state is sent as a code only and is treated as not personal. The human confirms this before analytics are switched on.
 - Consequences: Study mode is not measured. Exams that are never reopened have a start without an end. Exact rules are in `docs/tracking-plan.md`.
 - Date: 2026-12-23 (product-analyst, checked by the orchestrator)
