@@ -89,6 +89,8 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Landeshauptstadt | eyalet başkenti | state capital | "başkenti" after the name of the state |
 | Stadtstaat | şehir eyaleti | city state | |
 | Freistaat | özgür devlet | Free State | Part of the name of Bavaria, Saxony, and Thuringia |
+| Freie Hansestadt | Özgür Hansa Şehri | Free Hanseatic City | Part of the name of Bremen |
+| Freie und Hansestadt | Özgür ve Hansa Şehri | Free and Hanseatic City | Part of the name of Hamburg |
 | Staatsgewalt | devlet gücü | state authority | |
 | verfassungswidrig | anayasaya aykırı | unconstitutional | |
 | Legislative, Exekutive, Judikative | yasama, yürütme, yargı | legislature, executive, judiciary | |
@@ -129,6 +131,18 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Einspruch, Widerspruch | itiraz | objection | Always with the German word. Einspruch at the tax office, Widerspruch at most other authorities |
 | strafmündig | cezai sorumluluk taşıyan | criminally responsible | From the age of 14 |
 
+## Coats of arms and flags
+
+| German | Turkish | English | Note |
+|--------|---------|---------|------|
+| Wappen | arma | coat of arms |  |
+| Wappentier | arma hayvanı | heraldic animal |  |
+| Landesflagge | eyalet bayrağı | state flag |  |
+| Rauten | baklava deseni | diamonds |  |
+| Greif | grifon | griffin | Explained in the image description, because the word is rare |
+| Nesselblatt | ısırgan yaprağı | nettle leaf | Only "yaprak" and "leaf" in the image descriptions |
+| Sachsenross | Sakson atı | Saxon horse | The same horse stands for Westfalen in nw-001 |
+
 ## Elections
 
 | German | Turkish | English | Note |
@@ -165,6 +179,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Gemeindeverwaltung | belediye yönetimi | municipal administration | |
 | Landkreis | ilçe | district | Always with "(Landkreis)" in the question. Contains several municipalities |
 | Bezirk | ilçe | district | Always with "(Bezirk)" in the question. Part of a city |
+| Stadtteil | semt | part of the city | With "(Stadtteil)" in the question. Not "ilçe", which is Bezirk |
 | Einwohnermeldeamt | nüfus kayıt dairesi | residents' registration office | |
 | Standesamt | evlendirme dairesi | registry office | Only German in the Turkish answers of gen-265, because the translation repeats "evlenmek" from the question |
 | Ordnungsamt | kamu düzeni dairesi | public order office | Not "zabıta", which in Turkey always belongs to the municipality and gives away the answer to gen-056 |
@@ -336,4 +351,5 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 - **States in English:** the English name if there is one: Bavaria, Hesse, Lower Saxony, North Rhine-Westphalia, Rhineland-Palatinate, Saxony, Saxony-Anhalt, Thuringia. The others stay German. Add the German name in brackets if the question shows a map or a coat of arms.
 - **Cities:** German cities stay German in Turkish. English uses Cologne, Munich, and Nuremberg. Cities in other countries have their usual Turkish and English names: Strazburg, Strasbourg.
 - **Countries:** the usual names. Tschechien is "Çekya" and "Czechia".
+- **Seas and regions:** Nordsee is "Kuzey Denizi" and "North Sea", Ostsee is "Baltık Denizi" and "Baltic Sea". Lothringen is "Loren" and "Lorraine", with the German name in brackets.
 - **Parties and people:** as in German. Names from other alphabets have the usual Turkish and English spelling: "Mihail Gorbaçov", "Mikhail Gorbachev" (gen-211). Party names are translated only if the question asks what the abbreviation means.

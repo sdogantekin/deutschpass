@@ -11460,25 +11460,43 @@
     "state": "bw",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Baden-Württemberg?"
+      "de": "Welches Wappen gehört zum Bundesland Baden-Württemberg?",
+      "tr": "Baden-Württemberg eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Baden-Württemberg'in armasında altın sarısı zemin üzerinde üç siyah aslan vardır. Aklında kalsın: siyah ve altın sarısı, eyalet bayrağının da renkleridir. Diğer armalar Thüringen (yıldızlar arasında aslan), Sachsen-Anhalt (duvar üzerinde ayı) ve Hamburg (kale) eyaletlerine aittir.",
+      "en": "The coat of arms of Baden-Württemberg has three black lions on a golden background. To remember it: black and gold are also the colours of the state flag. The other coats of arms belong to Thuringia (lion among stars), Saxony-Anhalt (bear on a wall), and Hamburg (castle)."
+    },
     "image": "bw-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: altın sarısı zemin üzerinde alt alta üç siyah aslan, üstte altın sarısı bir taç. Bild 2: açık mavi zemin üzerinde başında altın sarısı taç olan kırmızı beyaz çizgili bir aslan, çevresinde sekiz beyaz yıldız. Bild 3: iki parçalı bir kalkan, üstte siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit ve sağ köşede küçük siyah bir kartal, altta kırmızı bir duvarın üzerinde yürüyen siyah bir ayı. Bild 4: kırmızı zemin üzerinde üç kuleli, kapısı kapalı beyaz bir kale.",
+      "en": "Four coats of arms. Bild 1: three black lions, one above the other, on a golden background, with a golden crown on top. Bild 2: a lion with red and white stripes and a golden crown on its head on a light blue background, surrounded by eight white stars. Bild 3: a shield in two parts, at the top a diagonal green band on black and yellow horizontal stripes with a small black eagle in the right corner, at the bottom a black bear walking on a red wall. Bild 4: a white castle with three towers and a closed gate on a red background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-002",
@@ -11486,24 +11504,38 @@
     "state": "bw",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Baden-Württemberg?"
+      "de": "Welches ist ein Landkreis in Baden-Württemberg?",
+      "tr": "Aşağıdakilerden hangisi Baden-Württemberg'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "Mecklenburgische Seenplatte"
+        "de": "Mecklenburgische Seenplatte",
+        "tr": "Mecklenburgische Seenplatte",
+        "en": "Mecklenburgische Seenplatte"
       },
       {
-        "de": "Neckar-Odenwald-Kreis"
+        "de": "Neckar-Odenwald-Kreis",
+        "tr": "Neckar-Odenwald-Kreis",
+        "en": "Neckar-Odenwald-Kreis"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Neckar-Odenwald-Kreis eyaletin kuzeyindedir, adını Neckar Nehri ile Odenwald dağlarından alır. Aklında kalsın: eyalet başkenti Stuttgart da Neckar kıyısındadır. Diğer ilçeler başka eyaletlerdedir: Mecklenburgische Seenplatte Mecklenburg-Vorpommern'de, Nordfriesland Schleswig-Holstein'da, Altötting Bayern'dedir.",
+      "en": "The Neckar-Odenwald-Kreis is in the north of the state and is named after the river Neckar and the Odenwald hills. To remember it: Stuttgart, the state capital, is on the Neckar too. The other districts are in other states: Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Nordfriesland in Schleswig-Holstein, and Altötting in Bavaria."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-003",
@@ -11589,24 +11621,38 @@
     "state": "bw",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Baden-Württemberg?"
+      "de": "Welche Farben hat die Landesflagge von Baden-Württemberg?",
+      "tr": "Baden-Württemberg'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "schwarz-gold"
+        "de": "schwarz-gold",
+        "tr": "siyah, altın sarısı",
+        "en": "black, gold"
       },
       {
-        "de": "weiß-blau"
+        "de": "weiß-blau",
+        "tr": "beyaz, mavi",
+        "en": "white, blue"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üstteki şerit siyah, alttaki altın sarısıdır. Aklında kalsın: eyaletin armasında da altın sarısı zemin üzerinde siyah aslanlar vardır.",
+      "en": "The top stripe is black, the bottom one is gold. To remember it: the state's coat of arms also has black lions on a golden background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-006",
@@ -11692,25 +11738,43 @@
     "state": "bw",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Baden-Württemberg?"
+      "de": "Welches Bundesland ist Baden-Württemberg?",
+      "tr": "Baden-Württemberg hangi eyalettir?",
+      "en": "Which state is Baden-Württemberg?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Baden-Württemberg Almanya'nın güneybatısındadır, Fransa ve İsviçre'ye komşudur. Haritadaki diğer numaralar: 1 Rheinland-Pfalz, 3 Hessen, 4 Bayern.",
+      "en": "Baden-Württemberg is in the southwest of Germany, next to France and Switzerland. The other numbers on the map: 1 is Rhineland-Palatinate, 3 is Hesse, 4 is Bavaria."
+    },
     "image": "bw-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: batı sınırında, 3'ün güneybatısında. 2: güneybatı köşesinde, 4'ün batısında. 3: ülkenin ortasında, 2'nin kuzeyinde. 4: güneydoğuda büyük bir eyalet, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: on the western border, southwest of 3. 2: in the southwestern corner, west of 4. 3: in the middle of the country, north of 2. 4: a large state in the southeast, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bw-009",
@@ -11796,25 +11860,43 @@
     "state": "by",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Freistaat Bayern?"
+      "de": "Welches Wappen gehört zum Freistaat Bayern?",
+      "tr": "Bayern Özgür Devleti'nin (Freistaat Bayern) arması hangisidir?",
+      "en": "Which coat of arms belongs to the Free State of Bavaria (Freistaat Bayern)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Bayern'in armasında beyaz ve mavi baklava deseni vardır. Aklında kalsın: beyaz ve mavi, eyalet bayrağının da renkleridir. Diğer armalar Baden-Württemberg (üç siyah aslan), Sachsen-Anhalt (duvar üzerinde ayı) ve Mecklenburg-Vorpommern (boğa başı ve grifon) eyaletlerine aittir.",
+      "en": "The coat of arms of Bavaria has a pattern of white and blue diamonds. To remember it: white and blue are also the colours of the state flag. The other coats of arms belong to Baden-Württemberg (three black lions), Saxony-Anhalt (bear on a wall), and Mecklenburg-Vorpommern (bull's head and griffin)."
+    },
     "image": "by-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: altın sarısı zemin üzerinde alt alta üç siyah aslan, üstte altın sarısı bir taç. Bild 2: mavi ve beyaz baklava deseni, üstte altın sarısı bir taç. Bild 3: iki parçalı bir kalkan, üstte siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit ve sağ köşede küçük siyah bir kartal, altta kırmızı bir duvarın üzerinde yürüyen siyah bir ayı. Bild 4: iki parçalı bir kalkan, solda sarı zemin üzerinde altın sarısı taçlı siyah bir boğa başı, sağda beyaz zemin üzerinde kırmızı bir grifon (kartal başlı ve kanatlı bir masal hayvanı).",
+      "en": "Four coats of arms. Bild 1: three black lions, one above the other, on a golden background, with a golden crown on top. Bild 2: a pattern of blue and white diamonds, with a golden crown on top. Bild 3: a shield in two parts, at the top a diagonal green band on black and yellow horizontal stripes with a small black eagle in the right corner, at the bottom a black bear walking on a red wall. Bild 4: a shield in two parts, on the left a black bull's head with a golden crown on a yellow background, on the right a red griffin (a mythical animal with the head and wings of an eagle) on a white background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-002",
@@ -11822,24 +11904,38 @@
     "state": "by",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Bayern?"
+      "de": "Welches ist ein Landkreis in Bayern?",
+      "tr": "Aşağıdakilerden hangisi Bayern'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Bavaria?"
     },
     "answers": [
       {
-        "de": "Prignitz"
+        "de": "Prignitz",
+        "tr": "Prignitz",
+        "en": "Prignitz"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Altötting, Bayern'in güneydoğusunda, Avusturya sınırındadır. Altötting şehri çok ziyaret edilen bir hac yeridir. Diğer ilçeler başka eyaletlerdedir: Prignitz Brandenburg'da, Rhein-Sieg-Kreis Nordrhein-Westfalen'de, Nordfriesland Schleswig-Holstein'dadır.",
+      "en": "Altötting is in the southeast of Bavaria, on the border with Austria. The town of Altötting is a popular place of pilgrimage. The other districts are in other states: Prignitz in Brandenburg, the Rhein-Sieg-Kreis in North Rhine-Westphalia, and Nordfriesland in Schleswig-Holstein."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-003",
@@ -11925,24 +12021,38 @@
     "state": "by",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Bayern?"
+      "de": "Welche Farben hat die Landesflagge von Bayern?",
+      "tr": "Bayern'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Bavaria?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "weiß-blau"
+        "de": "weiß-blau",
+        "tr": "beyaz, mavi",
+        "en": "white, blue"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Çizgili bayrakta üstteki şerit beyaz, alttaki mavidir. Bayern'in beyaz ve mavi baklava desenli bir bayrağı da vardır. Aklında kalsın: aynı desen eyaletin armasında da bulunur.",
+      "en": "On the striped flag, the top stripe is white and the bottom one is blue. Bavaria also has a flag with white and blue diamonds. To remember it: the state's coat of arms has the same pattern."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-006",
@@ -12028,25 +12138,43 @@
     "state": "by",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Bayern?"
+      "de": "Welches Bundesland ist Bayern?",
+      "tr": "Bayern hangi eyalettir?",
+      "en": "Which state is Bavaria (Bayern)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Bayern Almanya'nın güneydoğusundadır, Avusturya ve Çekya'ya komşudur. Yüzölçümü en büyük eyalettir. Haritadaki diğer numaralar: 1 Hessen, 2 Baden-Württemberg, 3 Thüringen.",
+      "en": "Bavaria is in the southeast of Germany, next to Austria and Czechia. It is the largest state by area. The other numbers on the map: 1 is Hesse, 2 is Baden-Württemberg, 3 is Thuringia."
+    },
     "image": "by-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: ülkenin ortasında, 2'nin kuzeyinde. 2: güneybatı köşesinde, 4'ün batısında. 3: ülkenin ortasında, 1'in doğusunda, 4'ün kuzeyinde. 4: güneydoğuda büyük bir eyalet, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: in the middle of the country, north of 2. 2: in the southwestern corner, west of 4. 3: in the middle of the country, east of 1 and north of 4. 4: a large state in the southeast, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "by-009",
@@ -12176,24 +12304,38 @@
     "state": "be",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Bezirk von Berlin?"
+      "de": "Welches ist ein Bezirk von Berlin?",
+      "tr": "Aşağıdakilerden hangisi Berlin'in bir ilçesidir (Bezirk)?",
+      "en": "Which of these is a district (Bezirk) of Berlin?"
     },
     "answers": [
       {
-        "de": "Altona"
+        "de": "Altona",
+        "tr": "Altona",
+        "en": "Altona"
       },
       {
-        "de": "Prignitz"
+        "de": "Prignitz",
+        "tr": "Prignitz",
+        "en": "Prignitz"
       },
       {
-        "de": "Pankow"
+        "de": "Pankow",
+        "tr": "Pankow",
+        "en": "Pankow"
       },
       {
-        "de": "Mecklenburgische Seenplatte"
+        "de": "Mecklenburgische Seenplatte",
+        "tr": "Mecklenburgische Seenplatte",
+        "en": "Mecklenburgische Seenplatte"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Pankow, Berlin'in kuzeydoğusundadır ve şehrin on iki ilçesinden biridir. Diğerleri Berlin'de değildir: Altona Hamburg'un bir ilçesidir, Prignitz Brandenburg'da, Mecklenburgische Seenplatte ise Mecklenburg-Vorpommern'dedir.",
+      "en": "Pankow is in the northeast of Berlin and is one of the city's twelve districts. The others are not in Berlin: Altona is a district of Hamburg, Prignitz is in Brandenburg, and Mecklenburgische Seenplatte is in Mecklenburg-Vorpommern."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-003",
@@ -12279,24 +12421,38 @@
     "state": "be",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Berlin?"
+      "de": "Welche Farben hat die Landesflagge von Berlin?",
+      "tr": "Berlin'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Berlin?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "weiß-rot"
+        "de": "weiß-rot",
+        "tr": "beyaz, kırmızı",
+        "en": "white, red"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gold"
+        "de": "schwarz-gold",
+        "tr": "siyah, altın sarısı",
+        "en": "black, gold"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Berlin'in anayasasına göre bayrağın renkleri beyaz ve kırmızıdır, üzerinde de bir ayı vardır. Ortada geniş beyaz bir şerit, üstte ve altta dar kırmızı şeritler bulunur. Ayı, beyaz şeridin üzerindedir.",
+      "en": "According to Berlin's constitution, the colours of the flag are white and red, and it shows a bear. There is a wide white stripe in the middle and a narrow red stripe above and below it. The bear is on the white stripe."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-006",
@@ -12382,25 +12538,43 @@
     "state": "be",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Berlin?"
+      "de": "Welches Bundesland ist Berlin?",
+      "tr": "Berlin hangi eyalettir?",
+      "en": "Which state is Berlin?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Berlin Almanya'nın doğusundadır ve her yandan Brandenburg eyaletiyle çevrilidir. Haritadaki diğer numaralar: 1 Bremen, 2 Saarland, 3 Hamburg.",
+      "en": "Berlin is in the east of Germany and is completely surrounded by the state of Brandenburg. The other numbers on the map: 1 is Bremen, 2 is Saarland, 3 is Hamburg."
+    },
     "image": "be-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda çok küçük bir eyalet, büyük bir eyaletin içinde. 2: güneybatı sınırında küçük bir eyalet. 3: kuzeyde küçük bir eyalet, 1'in kuzeydoğusunda, iki büyük eyaletin arasında. 4: doğuda küçük bir eyalet, büyük bir eyaletin içinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a very small state in the northwest, inside a large state. 2: a small state on the southwestern border. 3: a small state in the north, northeast of 1, between two large states. 4: a small state in the east, inside a large state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "be-009",
@@ -12486,25 +12660,43 @@
     "state": "bb",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Brandenburg?"
+      "de": "Welches Wappen gehört zum Bundesland Brandenburg?",
+      "tr": "Brandenburg eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Brandenburg?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Brandenburg'un arma hayvanı kırmızı kartaldır. Aklında kalsın: Brandenburg'un kartalı kırmızı, Almanya'nın kartalı siyahtır. Diğer armalar Rheinland-Pfalz (haç, tekerlek ve aslan), Saarland (dört parçalı kalkan) ve Baden-Württemberg (üç siyah aslan) eyaletlerine aittir.",
+      "en": "Brandenburg's heraldic animal is the red eagle. To remember it: Brandenburg's eagle is red, Germany's eagle is black. The other coats of arms belong to Rhineland-Palatinate (cross, wheel, and lion), Saarland (shield in four parts), and Baden-Württemberg (three black lions)."
+    },
     "image": "bb-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: beyaz zemin üzerinde kanatlarını açmış kırmızı bir kartal. Bild 2: üç parçalı bir kalkan, solda beyaz zemin üzerinde kırmızı bir haç, sağda kırmızı zemin üzerinde beyaz bir tekerlek, altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan, kalkanın üstünde altın sarısı bir taç. Bild 3: dört parçalı bir kalkan, sol üstte mavi zemin üzerinde altın sarısı taçlı beyaz bir aslan, sağ üstte beyaz zemin üzerinde kırmızı bir haç, sol altta altın sarısı zemin üzerinde üç beyaz kartallı çapraz kırmızı bir şerit, sağ altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan. Bild 4: altın sarısı zemin üzerinde alt alta üç siyah aslan, üstte altın sarısı bir taç.",
+      "en": "Four coats of arms. Bild 1: a red eagle with spread wings on a white background. Bild 2: a shield in three parts, on the left a red cross on a white background, on the right a white wheel on a red background, at the bottom a golden lion with a red crown on a black background, with a golden crown on top of the shield. Bild 3: a shield in four parts, at the top left a white lion with a golden crown on a blue background, at the top right a red cross on a white background, at the bottom left a diagonal red band with three white eagles on a golden background, at the bottom right a golden lion with a red crown on a black background. Bild 4: three black lions, one above the other, on a golden background, with a golden crown on top."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-002",
@@ -12512,24 +12704,38 @@
     "state": "bb",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Brandenburg?"
+      "de": "Welches ist ein Landkreis in Brandenburg?",
+      "tr": "Aşağıdakilerden hangisi Brandenburg'da bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Brandenburg?"
     },
     "answers": [
       {
-        "de": "Prignitz"
+        "de": "Prignitz",
+        "tr": "Prignitz",
+        "en": "Prignitz"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       },
       {
-        "de": "Vogtlandkreis"
+        "de": "Vogtlandkreis",
+        "tr": "Vogtlandkreis",
+        "en": "Vogtlandkreis"
       },
       {
-        "de": "Amberg-Sulzbach"
+        "de": "Amberg-Sulzbach",
+        "tr": "Amberg-Sulzbach",
+        "en": "Amberg-Sulzbach"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Prignitz, Brandenburg'un kuzeybatı ucundadır ve üç başka eyalete komşudur. Diğer ilçeler başka eyaletlerdedir: Rhein-Sieg-Kreis Nordrhein-Westfalen'de, Vogtlandkreis Sachsen'de, Amberg-Sulzbach Bayern'dedir.",
+      "en": "Prignitz is in the far northwest of Brandenburg and borders three other states. The other districts are in other states: the Rhein-Sieg-Kreis in North Rhine-Westphalia, the Vogtlandkreis in Saxony, and Amberg-Sulzbach in Bavaria."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-003",
@@ -12615,24 +12821,38 @@
     "state": "bb",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Brandenburg?"
+      "de": "Welche Farben hat die Landesflagge von Brandenburg?",
+      "tr": "Brandenburg'un eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Brandenburg?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "rot-weiß"
+        "de": "rot-weiß",
+        "tr": "kırmızı, beyaz",
+        "en": "red, white"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üstteki şerit kırmızı, alttaki beyazdır. Ortada eyaletin arması durur. Aklında kalsın: armada da beyaz zemin üzerinde kırmızı bir kartal vardır.",
+      "en": "The top stripe is red, the bottom one is white. The state's coat of arms is in the middle. To remember it: the coat of arms has a red eagle on a white background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-006",
@@ -12718,25 +12938,43 @@
     "state": "bb",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Brandenburg?"
+      "de": "Welches Bundesland ist Brandenburg?",
+      "tr": "Brandenburg hangi eyalettir?",
+      "en": "Which state is Brandenburg?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Brandenburg Almanya'nın doğusundadır ve Polonya'ya komşudur. Aklında kalsın: Brandenburg'un ortasındaki küçük mavi eyalet Berlin'dir. Haritadaki diğer numaralar: 1 Niedersachsen, 2 Sachsen-Anhalt, 3 Mecklenburg-Vorpommern.",
+      "en": "Brandenburg is in the east of Germany, next to Poland. To remember it: the small blue state in the middle of Brandenburg is Berlin. The other numbers on the map: 1 is Lower Saxony, 2 is Saxony-Anhalt, 3 is Mecklenburg-Vorpommern."
+    },
     "image": "bb-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda, denize kıyısı olan büyük bir eyalet. 2: 1 ile 4'ün arasında. 3: kuzeydoğuda, denize kıyısı olan bir eyalet, 4'ün kuzeyinde. 4: doğu sınırında, 3'ün güneyinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a large state in the northwest with a coast. 2: between 1 and 4. 3: a state in the northeast with a coast, north of 4. 4: on the eastern border, south of 3."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "bb-009",
@@ -12822,25 +13060,43 @@
     "state": "hb",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zur Freien Hansestadt Bremen?"
+      "de": "Welches Wappen gehört zur Freien Hansestadt Bremen?",
+      "tr": "Özgür Hansa Şehri Bremen'in (Freie Hansestadt Bremen) arması hangisidir?",
+      "en": "Which coat of arms belongs to the Free Hanseatic City of Bremen (Freie Hansestadt Bremen)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Bremen'in armasındaki anahtar, Bremen Katedrali'nin koruyucu azizi Petrus'un anahtarıdır. Aklında kalsın: Hamburg'un armasında kapı, Bremen'in armasında anahtar var. Diğer armalar Schleswig-Holstein (iki mavi aslan ve yaprak), Baden-Württemberg (üç siyah aslan) ve Bayern (mavi beyaz baklava deseni) eyaletlerine aittir.",
+      "en": "The key in the coat of arms of Bremen is the key of Saint Peter, the patron saint of Bremen Cathedral. To remember it: Hamburg's coat of arms has a gate, Bremen's has the key. The other coats of arms belong to Schleswig-Holstein (two blue lions and a leaf), Baden-Württemberg (three black lions), and Bavaria (blue and white diamonds)."
+    },
     "image": "hb-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: iki parçalı bir kalkan, solda sarı zemin üzerinde alt alta iki mavi aslan, sağda kırmızı zemin üzerinde kenarları sivri dişli beyaz bir yaprak. Bild 2: altın sarısı zemin üzerinde alt alta üç siyah aslan, üstte altın sarısı bir taç. Bild 3: kırmızı zemin üzerinde gümüş renkli bir anahtar, üstte altın sarısı bir taç. Bild 4: mavi ve beyaz baklava deseni, üstte altın sarısı bir taç.",
+      "en": "Four coats of arms. Bild 1: a shield in two parts, on the left two blue lions, one above the other, on a yellow background, on the right a white leaf with a jagged edge on a red background. Bild 2: three black lions, one above the other, on a golden background, with a golden crown on top. Bild 3: a silver key on a red background, with a golden crown on top. Bild 4: a pattern of blue and white diamonds, with a golden crown on top."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-002",
@@ -12848,24 +13104,38 @@
     "state": "hb",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Stadtteil von Bremen?"
+      "de": "Welches ist ein Stadtteil von Bremen?",
+      "tr": "Aşağıdakilerden hangisi Bremen'in bir semtidir (Stadtteil)?",
+      "en": "Which of these is a part of the city of Bremen (Stadtteil)?"
     },
     "answers": [
       {
-        "de": "Altona"
+        "de": "Altona",
+        "tr": "Altona",
+        "en": "Altona"
       },
       {
-        "de": "Hemelingen"
+        "de": "Hemelingen",
+        "tr": "Hemelingen",
+        "en": "Hemelingen"
       },
       {
-        "de": "Pankow"
+        "de": "Pankow",
+        "tr": "Pankow",
+        "en": "Pankow"
       },
       {
-        "de": "Babelsberg"
+        "de": "Babelsberg",
+        "tr": "Babelsberg",
+        "en": "Babelsberg"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hemelingen, Bremen şehir merkezinin doğusunda, Weser Nehri'nin kıyısındadır. Diğerleri Bremen'de değildir: Altona Hamburg'un, Pankow Berlin'in bir ilçesidir, Babelsberg ise Brandenburg'un başkenti Potsdam'dadır.",
+      "en": "Hemelingen is east of the city centre of Bremen, on the river Weser. The others are not in Bremen: Altona is a district of Hamburg, Pankow is a district of Berlin, and Babelsberg is in Potsdam, the capital of Brandenburg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-003",
@@ -12951,24 +13221,38 @@
     "state": "hb",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Bremen?"
+      "de": "Welche Farben hat die Landesflagge von Bremen?",
+      "tr": "Bremen'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Bremen?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "rot-weiß"
+        "de": "rot-weiß",
+        "tr": "kırmızı, beyaz",
+        "en": "red, white"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gold"
+        "de": "schwarz-gold",
+        "tr": "siyah, altın sarısı",
+        "en": "black, gold"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bremen'in bayrağında en az sekiz şerit vardır, kırmızı ve beyaz şeritler sırayla gelir. Aklında kalsın: eyaletin armasında da kırmızı zemin üzerinde gümüş renkli bir anahtar vardır. Armalarda gümüş, beyaz yerine geçer.",
+      "en": "Bremen's flag has at least eight stripes, red and white in turn. To remember it: the state's coat of arms has a silver key on a red background. In coats of arms, silver stands for white."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-006",
@@ -13054,25 +13338,43 @@
     "state": "hb",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Bremen?"
+      "de": "Welches Bundesland ist Bremen?",
+      "tr": "Bremen hangi eyalettir?",
+      "en": "Which state is Bremen?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Bremen Almanya'nın kuzeybatısındadır ve Niedersachsen eyaletiyle çevrilidir. Bremerhaven şehri de bu eyalete aittir, ama bu haritada görünmez. Haritadaki diğer numaralar: 2 Saarland, 3 Hamburg, 4 Berlin.",
+      "en": "Bremen is in the northwest of Germany and is surrounded by the state of Lower Saxony. The city of Bremerhaven belongs to this state too, but this map does not show it. The other numbers on the map: 2 is Saarland, 3 is Hamburg, 4 is Berlin."
+    },
     "image": "hb-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda çok küçük bir eyalet, büyük bir eyaletin içinde. 2: güneybatı sınırında küçük bir eyalet. 3: kuzeyde küçük bir eyalet, 1'in kuzeydoğusunda, iki büyük eyaletin arasında. 4: doğuda küçük bir eyalet, büyük bir eyaletin içinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a very small state in the northwest, inside a large state. 2: a small state on the southwestern border. 3: a small state in the north, northeast of 1, between two large states. 4: a small state in the east, inside a large state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hb-009",
@@ -13158,25 +13460,43 @@
     "state": "hh",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zur Freien und Hansestadt Hamburg?"
+      "de": "Welches Wappen gehört zur Freien und Hansestadt Hamburg?",
+      "tr": "Özgür ve Hansa Şehri Hamburg'un (Freie und Hansestadt Hamburg) arması hangisidir?",
+      "en": "Which coat of arms belongs to the Free and Hanseatic City of Hamburg (Freie und Hansestadt Hamburg)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Hamburg'un armasında üç kuleli beyaz bir kale vardır. Aklında kalsın: Hamburg adının sonundaki Burg \"kale\" demektir. Diğer armalar Niedersachsen (beyaz at), Nordrhein-Westfalen (dalgalı şerit, at ve gül) ve Sachsen-Anhalt (duvar üzerinde ayı) eyaletlerine aittir.",
+      "en": "The coat of arms of Hamburg has a white castle with three towers. To remember it: Burg, at the end of the name Hamburg, means \"castle\". The other coats of arms belong to Lower Saxony (white horse), North Rhine-Westphalia (wavy band, horse, and rose), and Saxony-Anhalt (bear on a wall)."
+    },
     "image": "hh-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: kırmızı zemin üzerinde sıçrayan beyaz bir at. Bild 2: kırmızı zemin üzerinde üç kuleli, kapısı kapalı beyaz bir kale. Bild 3: üç parçalı bir kalkan, solda yeşil zemin üzerinde dalgalı beyaz bir şerit, sağda kırmızı zemin üzerinde şaha kalkmış beyaz bir at, altta beyaz zemin üzerinde kırmızı bir gül. Bild 4: iki parçalı bir kalkan, üstte siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit ve sağ köşede küçük siyah bir kartal, altta kırmızı bir duvarın üzerinde yürüyen siyah bir ayı.",
+      "en": "Four coats of arms. Bild 1: a leaping white horse on a red background. Bild 2: a white castle with three towers and a closed gate on a red background. Bild 3: a shield in three parts, on the left a wavy white band on a green background, on the right a rearing white horse on a red background, at the bottom a red rose on a white background. Bild 4: a shield in two parts, at the top a diagonal green band on black and yellow horizontal stripes with a small black eagle in the right corner, at the bottom a black bear walking on a red wall."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-002",
@@ -13184,24 +13504,38 @@
     "state": "hh",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Bezirk von Hamburg?"
+      "de": "Welches ist ein Bezirk von Hamburg?",
+      "tr": "Aşağıdakilerden hangisi Hamburg'un bir ilçesidir (Bezirk)?",
+      "en": "Which of these is a district (Bezirk) of Hamburg?"
     },
     "answers": [
       {
-        "de": "Altona"
+        "de": "Altona",
+        "tr": "Altona",
+        "en": "Altona"
       },
       {
-        "de": "Hemelingen"
+        "de": "Hemelingen",
+        "tr": "Hemelingen",
+        "en": "Hemelingen"
       },
       {
-        "de": "Pankow"
+        "de": "Pankow",
+        "tr": "Pankow",
+        "en": "Pankow"
       },
       {
-        "de": "Mecklenburgische Seenplatte"
+        "de": "Mecklenburgische Seenplatte",
+        "tr": "Mecklenburgische Seenplatte",
+        "en": "Mecklenburgische Seenplatte"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Altona, Hamburg'un batısındadır ve şehrin yedi ilçesinden biridir. Diğerleri Hamburg'da değildir: Hemelingen Bremen'in bir semtidir, Pankow Berlin'in bir ilçesidir, Mecklenburgische Seenplatte ise Mecklenburg-Vorpommern'dedir.",
+      "en": "Altona is in the west of Hamburg and is one of the city's seven districts. The others are not in Hamburg: Hemelingen is a part of Bremen, Pankow is a district of Berlin, and Mecklenburgische Seenplatte is in Mecklenburg-Vorpommern."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-003",
@@ -13287,24 +13621,38 @@
     "state": "hh",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Hamburg?"
+      "de": "Welche Farben hat die Landesflagge von Hamburg?",
+      "tr": "Hamburg'un eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Hamburg?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "weiß-rot"
+        "de": "weiß-rot",
+        "tr": "beyaz, kırmızı",
+        "en": "white, red"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Hamburg'un bayrağında kırmızı zemin üzerinde beyaz bir kale vardır. Hamburg'un anayasasında eyaletin renkleri weiß-rot (beyaz, kırmızı) olarak geçer. Aklında kalsın: önce kale, sonra zemin.",
+      "en": "Hamburg's flag has a white castle on a red background. Hamburg's constitution names the state colours as weiß-rot (white, red). To remember it: first the castle, then the background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-006",
@@ -13390,25 +13738,43 @@
     "state": "hh",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Hamburg?"
+      "de": "Welches Bundesland ist Hamburg?",
+      "tr": "Hamburg hangi eyalettir?",
+      "en": "Which state is Hamburg?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Hamburg Almanya'nın kuzeyindedir, Schleswig-Holstein ile Niedersachsen arasındadır. Şehrin içinden Elbe Nehri geçer. Haritadaki diğer numaralar: 1 Bremen, 2 Saarland, 4 Berlin.",
+      "en": "Hamburg is in the north of Germany, between Schleswig-Holstein and Lower Saxony. The river Elbe flows through the city. The other numbers on the map: 1 is Bremen, 2 is Saarland, 4 is Berlin."
+    },
     "image": "hh-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda çok küçük bir eyalet, büyük bir eyaletin içinde. 2: güneybatı sınırında küçük bir eyalet. 3: kuzeyde küçük bir eyalet, 1'in kuzeydoğusunda, iki büyük eyaletin arasında. 4: doğuda küçük bir eyalet, büyük bir eyaletin içinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a very small state in the northwest, inside a large state. 2: a small state on the southwestern border. 3: a small state in the north, northeast of 1, between two large states. 4: a small state in the east, inside a large state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "hh-009",
@@ -13494,25 +13860,43 @@
     "state": "he",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Hessen?"
+      "de": "Welches Wappen gehört zum Bundesland Hessen?",
+      "tr": "Hessen eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Hesse (Hessen)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Hessen'in armasında mavi zemin üzerinde kırmızı beyaz çizgili bir aslan vardır. Bunu Thüringen'in armasıyla karıştırma: oradaki çizgili aslanın çevresinde yıldızlar vardır. Diğer armalar Berlin (ayı), Schleswig-Holstein (iki mavi aslan ve yaprak) ve Sachsen (çizgiler üzerinde yeşil şerit) eyaletlerine aittir.",
+      "en": "The coat of arms of Hesse has a lion with red and white stripes on a blue background. Do not mix it up with the coat of arms of Thuringia, where the striped lion has stars around it. The other coats of arms belong to Berlin (bear), Schleswig-Holstein (two blue lions and a leaf), and Saxony (green band on stripes)."
+    },
     "image": "he-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: mavi zemin üzerinde kırmızı beyaz çizgili bir aslan, üstte altın sarısı bir taç. Bild 2: beyaz zemin üzerinde ayakta duran siyah bir ayı, üstte altın sarısı bir taç. Bild 3: iki parçalı bir kalkan, solda sarı zemin üzerinde alt alta iki mavi aslan, sağda kırmızı zemin üzerinde kenarları sivri dişli beyaz bir yaprak. Bild 4: siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit.",
+      "en": "Four coats of arms. Bild 1: a lion with red and white stripes on a blue background, with a golden crown on top. Bild 2: a black bear standing upright on a white background, with a golden crown on top. Bild 3: a shield in two parts, on the left two blue lions, one above the other, on a yellow background, on the right a white leaf with a jagged edge on a red background. Bild 4: a diagonal green band on black and yellow horizontal stripes."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-002",
@@ -13520,24 +13904,38 @@
     "state": "he",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Hessen?"
+      "de": "Welches ist ein Landkreis in Hessen?",
+      "tr": "Aşağıdakilerden hangisi Hessen'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Hesse?"
     },
     "answers": [
       {
-        "de": "Ammerland"
+        "de": "Ammerland",
+        "tr": "Ammerland",
+        "en": "Ammerland"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       },
       {
-        "de": "Prignitz"
+        "de": "Prignitz",
+        "tr": "Prignitz",
+        "en": "Prignitz"
       },
       {
-        "de": "Main-Taunus-Kreis"
+        "de": "Main-Taunus-Kreis",
+        "tr": "Main-Taunus-Kreis",
+        "en": "Main-Taunus-Kreis"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Main-Taunus-Kreis, Frankfurt ile Wiesbaden arasındadır ve adını Main Nehri ile Taunus dağlarından alır. Aklında kalsın: Hessen'in en büyük şehri Frankfurt am Main'ın adında da Main geçer. Diğer ilçeler başka eyaletlerdedir: Ammerland Niedersachsen'de, Altötting Bayern'de, Prignitz Brandenburg'dadır.",
+      "en": "The Main-Taunus-Kreis is between Frankfurt and Wiesbaden and is named after the river Main and the Taunus hills. To remember it: Frankfurt am Main, the largest city in Hesse, also has Main in its name. The other districts are in other states: Ammerland in Lower Saxony, Altötting in Bavaria, and Prignitz in Brandenburg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-003",
@@ -13623,24 +14021,38 @@
     "state": "he",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Hessen?"
+      "de": "Welche Farben hat die Landesflagge von Hessen?",
+      "tr": "Hessen'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Hesse?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "rot-weiß"
+        "de": "rot-weiß",
+        "tr": "kırmızı, beyaz",
+        "en": "red, white"
       },
       {
-        "de": "schwarz-gold"
+        "de": "schwarz-gold",
+        "tr": "siyah, altın sarısı",
+        "en": "black, gold"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üstteki şerit kırmızı, alttaki beyazdır. Aklında kalsın: Hessen'in armasındaki aslan da kırmızı beyaz çizgilidir. Thüringen'in bayrağında sıra terstir: üstte beyaz, altta kırmızı.",
+      "en": "The top stripe is red, the bottom one is white. To remember it: the lion in Hesse's coat of arms has red and white stripes too. In the flag of Thuringia, the order is the other way round: white at the top, red at the bottom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-006",
@@ -13726,25 +14138,43 @@
     "state": "he",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Hessen?"
+      "de": "Welches Bundesland ist Hessen?",
+      "tr": "Hessen hangi eyalettir?",
+      "en": "Which state is Hesse (Hessen)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Hessen Almanya'nın ortasındadır. Başka bir ülkeye sınırı ve denize kıyısı yoktur. Haritadaki diğer numaralar: 1 Nordrhein-Westfalen, 2 Rheinland-Pfalz, 4 Thüringen.",
+      "en": "Hesse is in the middle of Germany. It has no border with another country and no coast. The other numbers on the map: 1 is North Rhine-Westphalia, 2 is Rhineland-Palatinate, 4 is Thuringia."
+    },
     "image": "he-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: batı sınırında, 2'nin kuzeyinde. 2: batı sınırında, 1'in güneyinde. 3: ülkenin ortasında, 2'nin kuzeydoğusunda. 4: ülkenin ortasında, 3'ün doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: on the western border, north of 2. 2: on the western border, south of 1. 3: in the middle of the country, northeast of 2. 4: in the middle of the country, east of 3."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "he-009",
@@ -13830,25 +14260,43 @@
     "state": "mv",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Mecklenburg-Vorpommern?"
+      "de": "Welches Wappen gehört zum Bundesland Mecklenburg-Vorpommern?",
+      "tr": "Mecklenburg-Vorpommern eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Mecklenburg-Vorpommern'in arması, adı gibi iki parçalıdır. Boğa başı Mecklenburg'u, grifon Vorpommern'i simgeler. Diğer armalar Thüringen (yıldızlar arasında aslan), Brandenburg (kırmızı kartal) ve Niedersachsen (beyaz at) eyaletlerine aittir.",
+      "en": "The coat of arms of Mecklenburg-Vorpommern has two parts, just like its name. The bull's head stands for Mecklenburg, the griffin for Vorpommern. The other coats of arms belong to Thuringia (lion among stars), Brandenburg (red eagle), and Lower Saxony (white horse)."
+    },
     "image": "mv-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: açık mavi zemin üzerinde başında altın sarısı taç olan kırmızı beyaz çizgili bir aslan, çevresinde sekiz beyaz yıldız. Bild 2: beyaz zemin üzerinde kanatlarını açmış kırmızı bir kartal. Bild 3: iki parçalı bir kalkan, solda sarı zemin üzerinde altın sarısı taçlı siyah bir boğa başı, sağda beyaz zemin üzerinde kırmızı bir grifon (kartal başlı ve kanatlı bir masal hayvanı). Bild 4: kırmızı zemin üzerinde sıçrayan beyaz bir at.",
+      "en": "Four coats of arms. Bild 1: a lion with red and white stripes and a golden crown on its head on a light blue background, surrounded by eight white stars. Bild 2: a red eagle with spread wings on a white background. Bild 3: a shield in two parts, on the left a black bull's head with a golden crown on a yellow background, on the right a red griffin (a mythical animal with the head and wings of an eagle) on a white background. Bild 4: a leaping white horse on a red background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-002",
@@ -13856,24 +14304,38 @@
     "state": "mv",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Mecklenburg-Vorpommern?"
+      "de": "Welches ist ein Landkreis in Mecklenburg-Vorpommern?",
+      "tr": "Aşağıdakilerden hangisi Mecklenburg-Vorpommern'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "Prignitz"
+        "de": "Prignitz",
+        "tr": "Prignitz",
+        "en": "Prignitz"
       },
       {
-        "de": "Mecklenburgische Seenplatte"
+        "de": "Mecklenburgische Seenplatte",
+        "tr": "Mecklenburgische Seenplatte",
+        "en": "Mecklenburgische Seenplatte"
       },
       {
-        "de": "Vogtlandkreis"
+        "de": "Vogtlandkreis",
+        "tr": "Vogtlandkreis",
+        "en": "Vogtlandkreis"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Mecklenburgische Seenplatte, Almanya'nın yüzölçümü en büyük ilçesidir. Aklında kalsın: ilçenin adında da eyaletin adında da Mecklenburg geçer. Diğer ilçeler başka eyaletlerdedir: Prignitz Brandenburg'da, Vogtlandkreis Sachsen'de, Rhein-Sieg-Kreis Nordrhein-Westfalen'dedir.",
+      "en": "Mecklenburgische Seenplatte is the largest district in Germany by area. To remember it: the names of the district and the state both contain Mecklenburg. The other districts are in other states: Prignitz in Brandenburg, the Vogtlandkreis in Saxony, and the Rhein-Sieg-Kreis in North Rhine-Westphalia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-003",
@@ -13959,24 +14421,38 @@
     "state": "mv",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Mecklenburg-Vorpommern?"
+      "de": "Welche Farben hat die Landesflagge von Mecklenburg-Vorpommern?",
+      "tr": "Mecklenburg-Vorpommern'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "schwarz-rot-gold"
+        "de": "schwarz-rot-gold",
+        "tr": "siyah, kırmızı, altın sarısı",
+        "en": "black, red, gold"
       },
       {
-        "de": "blau-weiß-gelb-rot"
+        "de": "blau-weiß-gelb-rot",
+        "tr": "mavi, beyaz, sarı, kırmızı",
+        "en": "blue, white, yellow, red"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Bayrakta yukarıdan aşağıya beş şerit vardır: mavi, beyaz, ince bir sarı, beyaz ve kırmızı. Aklında kalsın: mavi denizi ve gökyüzünü, sarı tarlaları, kırmızı ise tuğla binaları simgeler.",
+      "en": "The flag has five stripes, from top to bottom: blue, white, a thin yellow one, white, and red. To remember it: blue stands for the sea and the sky, yellow for the fields, and red for the brick buildings."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-006",
@@ -14062,25 +14538,43 @@
     "state": "mv",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Mecklenburg-Vorpommern?"
+      "de": "Welches Bundesland ist Mecklenburg-Vorpommern?",
+      "tr": "Mecklenburg-Vorpommern hangi eyalettir?",
+      "en": "Which state is Mecklenburg-Vorpommern?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Mecklenburg-Vorpommern Almanya'nın kuzeydoğusundadır, Baltık Denizi (Ostsee) kıyısındadır ve Polonya'ya komşudur. Haritadaki diğer numaralar: 1 Schleswig-Holstein, 2 Sachsen-Anhalt, 4 Brandenburg.",
+      "en": "Mecklenburg-Vorpommern is in the northeast of Germany, on the Baltic Sea (Ostsee) and next to Poland. The other numbers on the map: 1 is Schleswig-Holstein, 2 is Saxony-Anhalt, 4 is Brandenburg."
+    },
     "image": "mv-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: ülkenin en kuzeyinde, doğusunda ve batısında deniz var. 2: 4'ün batısında, denize kıyısı yok. 3: kuzeydoğuda, denize kıyısı olan bir eyalet, 1'in doğusunda. 4: doğu sınırında, 3'ün güneyinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: in the far north, with the sea to the east and west. 2: west of 4, without a coast. 3: a state in the northeast with a coast, east of 1. 4: on the eastern border, south of 3."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "mv-009",
@@ -14166,25 +14660,43 @@
     "state": "ni",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Niedersachsen?"
+      "de": "Welches Wappen gehört zum Bundesland Niedersachsen?",
+      "tr": "Niedersachsen eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Lower Saxony (Niedersachsen)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Niedersachsen'in arma hayvanı beyaz attır, bu ata Sachsenross (Sakson atı) denir. Aklında kalsın: Niedersachsen'in adında da \"sachsen\" geçer. Diğer armalar Bayern (mavi beyaz baklava deseni), Schleswig-Holstein (iki mavi aslan ve yaprak) ve Sachsen (çizgiler üzerinde yeşil şerit) eyaletlerine aittir.",
+      "en": "Lower Saxony's heraldic animal is the white horse, called the Sachsenross (Saxon horse). To remember it: the German name Niedersachsen also contains \"sachsen\". The other coats of arms belong to Bavaria (blue and white diamonds), Schleswig-Holstein (two blue lions and a leaf), and Saxony (green band on stripes)."
+    },
     "image": "ni-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: mavi ve beyaz baklava deseni, üstte altın sarısı bir taç. Bild 2: iki parçalı bir kalkan, solda sarı zemin üzerinde alt alta iki mavi aslan, sağda kırmızı zemin üzerinde kenarları sivri dişli beyaz bir yaprak. Bild 3: kırmızı zemin üzerinde sıçrayan beyaz bir at. Bild 4: siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit.",
+      "en": "Four coats of arms. Bild 1: a pattern of blue and white diamonds, with a golden crown on top. Bild 2: a shield in two parts, on the left two blue lions, one above the other, on a yellow background, on the right a white leaf with a jagged edge on a red background. Bild 3: a leaping white horse on a red background. Bild 4: a diagonal green band on black and yellow horizontal stripes."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-002",
@@ -14192,24 +14704,38 @@
     "state": "ni",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Niedersachsen?"
+      "de": "Welches ist ein Landkreis in Niedersachsen?",
+      "tr": "Aşağıdakilerden hangisi Niedersachsen'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Lower Saxony?"
     },
     "answers": [
       {
-        "de": "Ammerland"
+        "de": "Ammerland",
+        "tr": "Ammerland",
+        "en": "Ammerland"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       },
       {
-        "de": "Vogtlandkreis"
+        "de": "Vogtlandkreis",
+        "tr": "Vogtlandkreis",
+        "en": "Vogtlandkreis"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Ammerland, Niedersachsen'in kuzeybatısındadır. Tatil yeri Bad Zwischenahn bu ilçededir. Diğer ilçeler başka eyaletlerdedir: Rhein-Sieg-Kreis Nordrhein-Westfalen'de, Nordfriesland Schleswig-Holstein'da, Vogtlandkreis Sachsen'dedir.",
+      "en": "Ammerland is in the northwest of Lower Saxony. The holiday resort of Bad Zwischenahn is in this district. The other districts are in other states: the Rhein-Sieg-Kreis in North Rhine-Westphalia, Nordfriesland in Schleswig-Holstein, and the Vogtlandkreis in Saxony."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-003",
@@ -14295,24 +14821,38 @@
     "state": "ni",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Niedersachsen?"
+      "de": "Welche Farben hat die Landesflagge von Niedersachsen?",
+      "tr": "Niedersachsen'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Lower Saxony?"
     },
     "answers": [
       {
-        "de": "weiß-blau"
+        "de": "weiß-blau",
+        "tr": "beyaz, mavi",
+        "en": "white, blue"
       },
       {
-        "de": "schwarz-rot-gold"
+        "de": "schwarz-rot-gold",
+        "tr": "siyah, kırmızı, altın sarısı",
+        "en": "black, red, gold"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       },
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Niedersachsen'in bayrağı Almanya'nın bayrağıyla aynı renklerdedir. Üzerinde ayrıca eyaletin arması, yani beyaz at bulunur. Aklında kalsın: siyah, kırmızı ve altın sarısı üç eyaletin bayrağında vardır: Niedersachsen, Rheinland-Pfalz ve Saarland.",
+      "en": "The flag of Lower Saxony has the same colours as the German flag. It also shows the state's coat of arms with the white horse. To remember it: three states have black, red, and gold in their flag: Lower Saxony, Rhineland-Palatinate, and Saarland."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-006",
@@ -14398,25 +14938,43 @@
     "state": "ni",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Niedersachsen?"
+      "de": "Welches Bundesland ist Niedersachsen?",
+      "tr": "Niedersachsen hangi eyalettir?",
+      "en": "Which state is Lower Saxony (Niedersachsen)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Niedersachsen Almanya'nın kuzeybatısındadır, Kuzey Denizi (Nordsee) kıyısındadır ve Hollanda'ya komşudur. Haritadaki diğer numaralar: 2 Thüringen, 3 Sachsen-Anhalt, 4 Sachsen.",
+      "en": "Lower Saxony is in the northwest of Germany, on the North Sea (Nordsee) and next to the Netherlands. The other numbers on the map: 2 is Thuringia, 3 is Saxony-Anhalt, 4 is Saxony."
+    },
     "image": "ni-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda, denize kıyısı olan büyük bir eyalet. 2: ülkenin ortasında, 3'ün güneyinde. 3: 1'in doğusunda, 2'nin kuzeyinde. 4: doğu sınırında, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a large state in the northwest with a coast. 2: in the middle of the country, south of 3. 3: east of 1, north of 2. 4: on the eastern border, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "ni-009",
@@ -14502,25 +15060,43 @@
     "state": "nw",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Nordrhein-Westfalen?"
+      "de": "Welches Wappen gehört zum Bundesland Nordrhein-Westfalen?",
+      "tr": "Nordrhein-Westfalen eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of North Rhine-Westphalia (Nordrhein-Westfalen)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Nordrhein-Westfalen'in arması eyaletin üç bölgesini gösterir: dalgalı şerit Ren Nehri'ni (Rhein) ve Rheinland'ı, at Westfalen'i, gül ise Lippe'yi simgeler. Diğer armalar Bremen (anahtar), Sachsen-Anhalt (duvar üzerinde ayı) ve Baden-Württemberg (üç siyah aslan) eyaletlerine aittir.",
+      "en": "The coat of arms of North Rhine-Westphalia shows the three regions of the state: the wavy band stands for the Rhine (Rhein) and the Rhineland, the horse for Westphalia, and the rose for Lippe. The other coats of arms belong to Bremen (key), Saxony-Anhalt (bear on a wall), and Baden-Württemberg (three black lions)."
+    },
     "image": "nw-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: kırmızı zemin üzerinde gümüş renkli bir anahtar, üstte altın sarısı bir taç. Bild 2: üç parçalı bir kalkan, solda yeşil zemin üzerinde dalgalı beyaz bir şerit, sağda kırmızı zemin üzerinde şaha kalkmış beyaz bir at, altta beyaz zemin üzerinde kırmızı bir gül. Bild 3: iki parçalı bir kalkan, üstte siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit ve sağ köşede küçük siyah bir kartal, altta kırmızı bir duvarın üzerinde yürüyen siyah bir ayı. Bild 4: altın sarısı zemin üzerinde alt alta üç siyah aslan, üstte altın sarısı bir taç.",
+      "en": "Four coats of arms. Bild 1: a silver key on a red background, with a golden crown on top. Bild 2: a shield in three parts, on the left a wavy white band on a green background, on the right a rearing white horse on a red background, at the bottom a red rose on a white background. Bild 3: a shield in two parts, at the top a diagonal green band on black and yellow horizontal stripes with a small black eagle in the right corner, at the bottom a black bear walking on a red wall. Bild 4: three black lions, one above the other, on a golden background, with a golden crown on top."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-002",
@@ -14645,24 +15221,38 @@
     "state": "nw",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Nordrhein-Westfalen?"
+      "de": "Welche Farben hat die Landesflagge von Nordrhein-Westfalen?",
+      "tr": "Nordrhein-Westfalen'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of North Rhine-Westphalia?"
     },
     "answers": [
       {
-        "de": "rot-weiß"
+        "de": "rot-weiß",
+        "tr": "kırmızı, beyaz",
+        "en": "red, white"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gold"
+        "de": "schwarz-gold",
+        "tr": "siyah, altın sarısı",
+        "en": "black, gold"
       },
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Yukarıdan aşağıya üç şerit vardır: yeşil, beyaz ve kırmızı. Renkler eyaletin iki bölgesinden gelir: yeşil ve beyaz Rheinland'dan, beyaz ve kırmızı Westfalen'den.",
+      "en": "There are three stripes, from top to bottom: green, white, and red. The colours come from two regions of the state: green and white from the Rhineland, white and red from Westphalia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "nw-006",
@@ -14870,25 +15460,43 @@
     "state": "rp",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Rheinland-Pfalz?"
+      "de": "Welches Wappen gehört zum Bundesland Rheinland-Pfalz?",
+      "tr": "Rheinland-Pfalz eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Rhineland-Palatinate (Rheinland-Pfalz)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Rheinland-Pfalz'ın armasında üç eski devletin simgeleri vardır: haç Trier'i, tekerlek Mainz'ı, aslan Pfalz'ı simgeler. Aklında kalsın: tekerlek, eyalet başkenti Mainz'ın simgesidir. Diğer armalar Hamburg (kale), Thüringen (yıldızlar arasında aslan) ve Schleswig-Holstein (iki mavi aslan ve yaprak) eyaletlerine aittir.",
+      "en": "The coat of arms of Rhineland-Palatinate has the symbols of three former states: the cross stands for Trier, the wheel for Mainz, and the lion for the Palatinate (Pfalz). To remember it: the wheel is the symbol of Mainz, the state capital. The other coats of arms belong to Hamburg (castle), Thuringia (lion among stars), and Schleswig-Holstein (two blue lions and a leaf)."
+    },
     "image": "rp-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: üç parçalı bir kalkan, solda beyaz zemin üzerinde kırmızı bir haç, sağda kırmızı zemin üzerinde beyaz bir tekerlek, altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan, kalkanın üstünde altın sarısı bir taç. Bild 2: kırmızı zemin üzerinde üç kuleli, kapısı kapalı beyaz bir kale. Bild 3: açık mavi zemin üzerinde başında altın sarısı taç olan kırmızı beyaz çizgili bir aslan, çevresinde sekiz beyaz yıldız. Bild 4: iki parçalı bir kalkan, solda sarı zemin üzerinde alt alta iki mavi aslan, sağda kırmızı zemin üzerinde kenarları sivri dişli beyaz bir yaprak.",
+      "en": "Four coats of arms. Bild 1: a shield in three parts, on the left a red cross on a white background, on the right a white wheel on a red background, at the bottom a golden lion with a red crown on a black background, with a golden crown on top of the shield. Bild 2: a white castle with three towers and a closed gate on a red background. Bild 3: a lion with red and white stripes and a golden crown on its head on a light blue background, surrounded by eight white stars. Bild 4: a shield in two parts, on the left two blue lions, one above the other, on a yellow background, on the right a white leaf with a jagged edge on a red background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-002",
@@ -14896,24 +15504,38 @@
     "state": "rp",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Rheinland-Pfalz?"
+      "de": "Welches ist ein Landkreis in Rheinland-Pfalz?",
+      "tr": "Aşağıdakilerden hangisi Rheinland-Pfalz'ta bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Rhineland-Palatinate?"
     },
     "answers": [
       {
-        "de": "Westerwaldkreis"
+        "de": "Westerwaldkreis",
+        "tr": "Westerwaldkreis",
+        "en": "Westerwaldkreis"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       },
       {
-        "de": "Emsland"
+        "de": "Emsland",
+        "tr": "Emsland",
+        "en": "Emsland"
       },
       {
-        "de": "Prignitz"
+        "de": "Prignitz",
+        "tr": "Prignitz",
+        "en": "Prignitz"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Westerwaldkreis, Rheinland-Pfalz'ın kuzeyinde, Koblenz'in kuzeydoğusundadır. Adını Westerwald dağlarından alır. Diğer ilçeler başka eyaletlerdedir: Altötting Bayern'de, Emsland Niedersachsen'de, Prignitz Brandenburg'dadır.",
+      "en": "The Westerwaldkreis is in the north of Rhineland-Palatinate, northeast of Koblenz. It is named after the Westerwald hills. The other districts are in other states: Altötting in Bavaria, Emsland in Lower Saxony, and Prignitz in Brandenburg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-003",
@@ -14999,24 +15621,38 @@
     "state": "rp",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Rheinland-Pfalz?"
+      "de": "Welche Farben hat die Landesflagge von Rheinland-Pfalz?",
+      "tr": "Rheinland-Pfalz'ın eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Rhineland-Palatinate?"
     },
     "answers": [
       {
-        "de": "weiß-rot"
+        "de": "weiß-rot",
+        "tr": "beyaz, kırmızı",
+        "en": "white, red"
       },
       {
-        "de": "schwarz-rot-gold"
+        "de": "schwarz-rot-gold",
+        "tr": "siyah, kırmızı, altın sarısı",
+        "en": "black, red, gold"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Rheinland-Pfalz'ın bayrağı Almanya'nın bayrağıyla aynı renklerdedir. Sol üst köşesinde ayrıca eyaletin arması bulunur. Aklında kalsın: siyah, kırmızı ve altın sarısı üç eyaletin bayrağında vardır: Niedersachsen, Rheinland-Pfalz ve Saarland.",
+      "en": "The flag of Rhineland-Palatinate has the same colours as the German flag. It also has the state's coat of arms in the top left corner. To remember it: three states have black, red, and gold in their flag: Lower Saxony, Rhineland-Palatinate, and Saarland."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-006",
@@ -15102,25 +15738,43 @@
     "state": "rp",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Rheinland-Pfalz?"
+      "de": "Welches Bundesland ist Rheinland-Pfalz?",
+      "tr": "Rheinland-Pfalz hangi eyalettir?",
+      "en": "Which state is Rhineland-Palatinate (Rheinland-Pfalz)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Rheinland-Pfalz Almanya'nın güneybatısındadır, Fransa, Lüksemburg ve Belçika'ya komşudur. Haritadaki diğer numaralar: 2 Baden-Württemberg, 3 Hessen, 4 Bayern.",
+      "en": "Rhineland-Palatinate is in the southwest of Germany, next to France, Luxembourg, and Belgium. The other numbers on the map: 2 is Baden-Württemberg, 3 is Hesse, 4 is Bavaria."
+    },
     "image": "rp-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: batı sınırında, 3'ün güneybatısında. 2: güneybatı köşesinde, 4'ün batısında. 3: ülkenin ortasında, 2'nin kuzeyinde. 4: güneydoğuda büyük bir eyalet, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: on the western border, southwest of 3. 2: in the southwestern corner, west of 4. 3: in the middle of the country, north of 2. 4: a large state in the southeast, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "rp-009",
@@ -15206,25 +15860,43 @@
     "state": "sl",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Saarland?"
+      "de": "Welches Wappen gehört zum Bundesland Saarland?",
+      "tr": "Saarland eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Saarland?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Saarland'ın arması dört parçalıdır. Her parça, eskiden bu bölgede toprakları olan bir devleti simgeler: Saarbrücken, Trier, Loren (Lothringen) ve Pfalz-Zweibrücken. Diğer armalar Rheinland-Pfalz (haç, tekerlek ve aslan), Hessen (çizgili aslan) ve Mecklenburg-Vorpommern (boğa başı ve grifon) eyaletlerine aittir.",
+      "en": "The coat of arms of Saarland has four parts. Each part stands for a former state that had land in this region: Saarbrücken, Trier, Lorraine (Lothringen), and Palatinate-Zweibrücken (Pfalz-Zweibrücken). The other coats of arms belong to Rhineland-Palatinate (cross, wheel, and lion), Hesse (striped lion), and Mecklenburg-Vorpommern (bull's head and griffin)."
+    },
     "image": "sl-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: üç parçalı bir kalkan, solda beyaz zemin üzerinde kırmızı bir haç, sağda kırmızı zemin üzerinde beyaz bir tekerlek, altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan, kalkanın üstünde altın sarısı bir taç. Bild 2: mavi zemin üzerinde kırmızı beyaz çizgili bir aslan, üstte altın sarısı bir taç. Bild 3: iki parçalı bir kalkan, solda sarı zemin üzerinde altın sarısı taçlı siyah bir boğa başı, sağda beyaz zemin üzerinde kırmızı bir grifon (kartal başlı ve kanatlı bir masal hayvanı). Bild 4: dört parçalı bir kalkan, sol üstte mavi zemin üzerinde altın sarısı taçlı beyaz bir aslan, sağ üstte beyaz zemin üzerinde kırmızı bir haç, sol altta altın sarısı zemin üzerinde üç beyaz kartallı çapraz kırmızı bir şerit, sağ altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan.",
+      "en": "Four coats of arms. Bild 1: a shield in three parts, on the left a red cross on a white background, on the right a white wheel on a red background, at the bottom a golden lion with a red crown on a black background, with a golden crown on top of the shield. Bild 2: a lion with red and white stripes on a blue background, with a golden crown on top. Bild 3: a shield in two parts, on the left a black bull's head with a golden crown on a yellow background, on the right a red griffin (a mythical animal with the head and wings of an eagle) on a white background. Bild 4: a shield in four parts, at the top left a white lion with a golden crown on a blue background, at the top right a red cross on a white background, at the bottom left a diagonal red band with three white eagles on a golden background, at the bottom right a golden lion with a red crown on a black background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-002",
@@ -15232,24 +15904,38 @@
     "state": "sl",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis im Saarland?"
+      "de": "Welches ist ein Landkreis im Saarland?",
+      "tr": "Aşağıdakilerden hangisi Saarland'da bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Saarland?"
     },
     "answers": [
       {
-        "de": "Mecklenburgische Seenplatte"
+        "de": "Mecklenburgische Seenplatte",
+        "tr": "Mecklenburgische Seenplatte",
+        "en": "Mecklenburgische Seenplatte"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       },
       {
-        "de": "Neunkirchen"
+        "de": "Neunkirchen",
+        "tr": "Neunkirchen",
+        "en": "Neunkirchen"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Neunkirchen ilçesi, adını Saarland'daki Neunkirchen şehrinden alır. Almanya'nın yüzölçümü en küçük ikinci ilçesidir. Diğer ilçeler başka eyaletlerdedir: Mecklenburgische Seenplatte Mecklenburg-Vorpommern'de, Altötting Bayern'de, Rhein-Sieg-Kreis Nordrhein-Westfalen'dedir.",
+      "en": "The district of Neunkirchen is named after the town of Neunkirchen in Saarland. It is the second smallest district in Germany by area. The other districts are in other states: Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Altötting in Bavaria, and the Rhein-Sieg-Kreis in North Rhine-Westphalia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-003",
@@ -15335,24 +16021,38 @@
     "state": "sl",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge des Saarlandes?"
+      "de": "Welche Farben hat die Landesflagge des Saarlandes?",
+      "tr": "Saarland'ın eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Saarland?"
     },
     "answers": [
       {
-        "de": "weiß-blau"
+        "de": "weiß-blau",
+        "tr": "beyaz, mavi",
+        "en": "white, blue"
       },
       {
-        "de": "schwarz-rot-gold"
+        "de": "schwarz-rot-gold",
+        "tr": "siyah, kırmızı, altın sarısı",
+        "en": "black, red, gold"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Saarland'ın bayrağı Almanya'nın bayrağıyla aynı renklerdedir. Ortasında ayrıca eyaletin arması bulunur. Aklında kalsın: siyah, kırmızı ve altın sarısı üç eyaletin bayrağında vardır: Niedersachsen, Rheinland-Pfalz ve Saarland.",
+      "en": "The flag of Saarland has the same colours as the German flag. It also has the state's coat of arms in the middle. To remember it: three states have black, red, and gold in their flag: Lower Saxony, Rhineland-Palatinate, and Saarland."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-006",
@@ -15438,25 +16138,43 @@
     "state": "sl",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist das Saarland?"
+      "de": "Welches Bundesland ist das Saarland?",
+      "tr": "Saarland hangi eyalettir?",
+      "en": "Which state is Saarland?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Saarland Almanya'nın güneybatısındadır, Fransa ve Lüksemburg'a komşudur. Aklında kalsın: haritadaki diğer üç eyalet şehir eyaletidir, Saarland değildir. Haritadaki diğer numaralar: 1 Bremen, 3 Hamburg, 4 Berlin.",
+      "en": "Saarland is in the southwest of Germany, next to France and Luxembourg. To remember it: the other three states on the map are city states, but Saarland is not. The other numbers on the map: 1 is Bremen, 3 is Hamburg, 4 is Berlin."
+    },
     "image": "sl-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda çok küçük bir eyalet, büyük bir eyaletin içinde. 2: güneybatı sınırında küçük bir eyalet. 3: kuzeyde küçük bir eyalet, 1'in kuzeydoğusunda, iki büyük eyaletin arasında. 4: doğuda küçük bir eyalet, büyük bir eyaletin içinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a very small state in the northwest, inside a large state. 2: a small state on the southwestern border. 3: a small state in the north, northeast of 1, between two large states. 4: a small state in the east, inside a large state."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sl-009",
@@ -15542,25 +16260,43 @@
     "state": "sn",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Freistaat Sachsen?"
+      "de": "Welches Wappen gehört zum Freistaat Sachsen?",
+      "tr": "Sachsen Özgür Devleti'nin (Freistaat Sachsen) arması hangisidir?",
+      "en": "Which coat of arms belongs to the Free State of Saxony (Freistaat Sachsen)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Sachsen'in armasında siyah ve sarı çizgiler üzerinde çapraz yeşil bir şerit vardır. Aklında kalsın: yeşil, eyalet bayrağında da vardır. Diğer armalar Bayern (mavi beyaz baklava deseni), Berlin (ayı) ve Niedersachsen (beyaz at) eyaletlerine aittir.",
+      "en": "The coat of arms of Saxony has a diagonal green band on black and yellow stripes. To remember it: green is in the state flag too. The other coats of arms belong to Bavaria (blue and white diamonds), Berlin (bear), and Lower Saxony (white horse)."
+    },
     "image": "sn-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: mavi ve beyaz baklava deseni, üstte altın sarısı bir taç. Bild 2: beyaz zemin üzerinde ayakta duran siyah bir ayı, üstte altın sarısı bir taç. Bild 3: kırmızı zemin üzerinde sıçrayan beyaz bir at. Bild 4: siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit.",
+      "en": "Four coats of arms. Bild 1: a pattern of blue and white diamonds, with a golden crown on top. Bild 2: a black bear standing upright on a white background, with a golden crown on top. Bild 3: a leaping white horse on a red background. Bild 4: a diagonal green band on black and yellow horizontal stripes."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-002",
@@ -15568,24 +16304,38 @@
     "state": "sn",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Sachsen?"
+      "de": "Welches ist ein Landkreis in Sachsen?",
+      "tr": "Aşağıdakilerden hangisi Sachsen'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Saxony?"
     },
     "answers": [
       {
-        "de": "Vogtlandkreis"
+        "de": "Vogtlandkreis",
+        "tr": "Vogtlandkreis",
+        "en": "Vogtlandkreis"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       },
       {
-        "de": "Uckermark"
+        "de": "Uckermark",
+        "tr": "Uckermark",
+        "en": "Uckermark"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       }
     ],
     "correctIndex": 0,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Vogtlandkreis, Sachsen'in güneybatısındadır ve ilçe merkezi Plauen'dir. Diğer ilçeler başka eyaletlerdedir: Altötting Bayern'de, Uckermark Brandenburg'da, Nordfriesland Schleswig-Holstein'dadır.",
+      "en": "The Vogtlandkreis is in the southwest of Saxony, and its administrative centre is Plauen. The other districts are in other states: Altötting in Bavaria, Uckermark in Brandenburg, and Nordfriesland in Schleswig-Holstein."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-003",
@@ -15671,24 +16421,38 @@
     "state": "sn",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Sachsen?"
+      "de": "Welche Farben hat die Landesflagge von Sachsen?",
+      "tr": "Sachsen'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Saxony?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "weiß-grün"
+        "de": "weiß-grün",
+        "tr": "beyaz, yeşil",
+        "en": "white, green"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gelb"
+        "de": "schwarz-gelb",
+        "tr": "siyah, sarı",
+        "en": "black, yellow"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üstteki şerit beyaz, alttaki yeşildir. Aklında kalsın: eyaletin armasında da çapraz yeşil bir şerit vardır.",
+      "en": "The top stripe is white, the bottom one is green. To remember it: the state's coat of arms also has a diagonal green band."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-006",
@@ -15774,25 +16538,43 @@
     "state": "sn",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Sachsen?"
+      "de": "Welches Bundesland ist Sachsen?",
+      "tr": "Sachsen hangi eyalettir?",
+      "en": "Which state is Saxony (Sachsen)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Sachsen Almanya'nın doğusundadır, Polonya ve Çekya'ya komşudur. Haritadaki diğer numaralar: 1 Niedersachsen, 2 Thüringen, 3 Sachsen-Anhalt.",
+      "en": "Saxony is in the east of Germany, next to Poland and Czechia. The other numbers on the map: 1 is Lower Saxony, 2 is Thuringia, 3 is Saxony-Anhalt."
+    },
     "image": "sn-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda, denize kıyısı olan büyük bir eyalet. 2: ülkenin ortasında, 3'ün güneyinde. 3: 1'in doğusunda, 2'nin kuzeyinde. 4: doğu sınırında, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a large state in the northwest with a coast. 2: in the middle of the country, south of 3. 3: east of 1, north of 2. 4: on the eastern border, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sn-009",
@@ -15878,25 +16660,43 @@
     "state": "st",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Sachsen-Anhalt?"
+      "de": "Welches Wappen gehört zum Bundesland Sachsen-Anhalt?",
+      "tr": "Sachsen-Anhalt eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Saxony-Anhalt (Sachsen-Anhalt)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Sachsen-Anhalt'ın arması, adı gibi iki parçalıdır. Üstteki çizgiler ve yeşil şerit Sachsen'in armasından gelir, alttaki ayı ise Anhalt'ı simgeler. Diğer armalar Bayern (mavi beyaz baklava deseni), Hamburg (kale) ve Rheinland-Pfalz (haç, tekerlek ve aslan) eyaletlerine aittir.",
+      "en": "The coat of arms of Saxony-Anhalt has two parts, just like its name. The stripes and the green band at the top come from the coat of arms of Saxony, and the bear at the bottom stands for Anhalt. The other coats of arms belong to Bavaria (blue and white diamonds), Hamburg (castle), and Rhineland-Palatinate (cross, wheel, and lion)."
+    },
     "image": "st-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: mavi ve beyaz baklava deseni, üstte altın sarısı bir taç. Bild 2: kırmızı zemin üzerinde üç kuleli, kapısı kapalı beyaz bir kale. Bild 3: üç parçalı bir kalkan, solda beyaz zemin üzerinde kırmızı bir haç, sağda kırmızı zemin üzerinde beyaz bir tekerlek, altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan, kalkanın üstünde altın sarısı bir taç. Bild 4: iki parçalı bir kalkan, üstte siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit ve sağ köşede küçük siyah bir kartal, altta kırmızı bir duvarın üzerinde yürüyen siyah bir ayı.",
+      "en": "Four coats of arms. Bild 1: a pattern of blue and white diamonds, with a golden crown on top. Bild 2: a white castle with three towers and a closed gate on a red background. Bild 3: a shield in three parts, on the left a red cross on a white background, on the right a white wheel on a red background, at the bottom a golden lion with a red crown on a black background, with a golden crown on top of the shield. Bild 4: a shield in two parts, at the top a diagonal green band on black and yellow horizontal stripes with a small black eagle in the right corner, at the bottom a black bear walking on a red wall."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-002",
@@ -15904,24 +16704,38 @@
     "state": "st",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Sachsen-Anhalt?"
+      "de": "Welches ist ein Landkreis in Sachsen-Anhalt?",
+      "tr": "Aşağıdakilerden hangisi Sachsen-Anhalt'ta bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Saxony-Anhalt?"
     },
     "answers": [
       {
-        "de": "Ammerland"
+        "de": "Ammerland",
+        "tr": "Ammerland",
+        "en": "Ammerland"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       },
       {
-        "de": "Uckermark"
+        "de": "Uckermark",
+        "tr": "Uckermark",
+        "en": "Uckermark"
       },
       {
-        "de": "Börde"
+        "de": "Börde",
+        "tr": "Börde",
+        "en": "Börde"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Börde ilçesi, Sachsen-Anhalt'ın batısındadır ve adını verimli Magdeburger Börde ovasından alır. Aklında kalsın: Magdeburg, eyaletin başkentidir. Diğer ilçeler başka eyaletlerdedir: Ammerland Niedersachsen'de, Altötting Bayern'de, Uckermark Brandenburg'dadır.",
+      "en": "The district of Börde is in the west of Saxony-Anhalt and is named after the Magdeburger Börde, a fertile plain. To remember it: Magdeburg is the state capital. The other districts are in other states: Ammerland in Lower Saxony, Altötting in Bavaria, and Uckermark in Brandenburg."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-003",
@@ -16007,24 +16821,38 @@
     "state": "st",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Sachsen-Anhalt?"
+      "de": "Welche Farben hat die Landesflagge von Sachsen-Anhalt?",
+      "tr": "Sachsen-Anhalt'ın eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Saxony-Anhalt?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "gelb-schwarz"
+        "de": "gelb-schwarz",
+        "tr": "sarı, siyah",
+        "en": "yellow, black"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "weiß-rot"
+        "de": "weiß-rot",
+        "tr": "beyaz, kırmızı",
+        "en": "white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üstteki şerit sarı, alttaki siyahtır. Ortada eyaletin arması bulunur. Baden-Württemberg'in bayrağında sıra terstir: üstte siyah, altta altın sarısı.",
+      "en": "The top stripe is yellow, the bottom one is black. The state's coat of arms is in the middle. In the flag of Baden-Württemberg, the order is the other way round: black at the top, gold at the bottom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-006",
@@ -16110,25 +16938,43 @@
     "state": "st",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Sachsen-Anhalt?"
+      "de": "Welches Bundesland ist Sachsen-Anhalt?",
+      "tr": "Sachsen-Anhalt hangi eyalettir?",
+      "en": "Which state is Saxony-Anhalt (Sachsen-Anhalt)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Sachsen-Anhalt Niedersachsen ile Brandenburg arasındadır. Başka bir ülkeye sınırı ve denize kıyısı yoktur. Haritadaki diğer numaralar: 1 Niedersachsen, 2 Thüringen, 4 Sachsen.",
+      "en": "Saxony-Anhalt is between Lower Saxony and Brandenburg. It has no border with another country and no coast. The other numbers on the map: 1 is Lower Saxony, 2 is Thuringia, 4 is Saxony."
+    },
     "image": "st-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda, denize kıyısı olan büyük bir eyalet. 2: ülkenin ortasında, 3'ün güneyinde. 3: 1'in doğusunda, 2'nin kuzeyinde. 4: doğu sınırında, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a large state in the northwest with a coast. 2: in the middle of the country, south of 3. 3: east of 1, north of 2. 4: on the eastern border, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "st-009",
@@ -16214,25 +17060,43 @@
     "state": "sh",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Bundesland Schleswig-Holstein?"
+      "de": "Welches Wappen gehört zum Bundesland Schleswig-Holstein?",
+      "tr": "Schleswig-Holstein eyaletinin arması hangisidir?",
+      "en": "Which coat of arms belongs to the state of Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 2,
+    "explanation": {
+      "tr": "Schleswig-Holstein'ın arması, adı gibi iki parçalıdır. İki mavi aslan Schleswig'i, beyaz ısırgan yaprağı (Nesselblatt) Holstein'ı simgeler. Diğer armalar Saarland (dört parçalı kalkan), Berlin (ayı) ve Thüringen (yıldızlar arasında aslan) eyaletlerine aittir.",
+      "en": "The coat of arms of Schleswig-Holstein has two parts, just like its name. The two blue lions stand for Schleswig, and the white nettle leaf (Nesselblatt) stands for Holstein. The other coats of arms belong to Saarland (shield in four parts), Berlin (bear), and Thuringia (lion among stars)."
+    },
     "image": "sh-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: dört parçalı bir kalkan, sol üstte mavi zemin üzerinde altın sarısı taçlı beyaz bir aslan, sağ üstte beyaz zemin üzerinde kırmızı bir haç, sol altta altın sarısı zemin üzerinde üç beyaz kartallı çapraz kırmızı bir şerit, sağ altta siyah zemin üzerinde kırmızı taçlı altın sarısı bir aslan. Bild 2: beyaz zemin üzerinde ayakta duran siyah bir ayı, üstte altın sarısı bir taç. Bild 3: iki parçalı bir kalkan, solda sarı zemin üzerinde alt alta iki mavi aslan, sağda kırmızı zemin üzerinde kenarları sivri dişli beyaz bir yaprak. Bild 4: açık mavi zemin üzerinde başında altın sarısı taç olan kırmızı beyaz çizgili bir aslan, çevresinde sekiz beyaz yıldız.",
+      "en": "Four coats of arms. Bild 1: a shield in four parts, at the top left a white lion with a golden crown on a blue background, at the top right a red cross on a white background, at the bottom left a diagonal red band with three white eagles on a golden background, at the bottom right a golden lion with a red crown on a black background. Bild 2: a black bear standing upright on a white background, with a golden crown on top. Bild 3: a shield in two parts, on the left two blue lions, one above the other, on a yellow background, on the right a white leaf with a jagged edge on a red background. Bild 4: a lion with red and white stripes and a golden crown on its head on a light blue background, surrounded by eight white stars."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-002",
@@ -16240,24 +17104,38 @@
     "state": "sh",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Schleswig-Holstein?"
+      "de": "Welches ist ein Landkreis in Schleswig-Holstein?",
+      "tr": "Aşağıdakilerden hangisi Schleswig-Holstein'da bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "Ammerland"
+        "de": "Ammerland",
+        "tr": "Ammerland",
+        "en": "Ammerland"
       },
       {
-        "de": "Mecklenburgische Seenplatte"
+        "de": "Mecklenburgische Seenplatte",
+        "tr": "Mecklenburgische Seenplatte",
+        "en": "Mecklenburgische Seenplatte"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       },
       {
-        "de": "Rhein-Sieg-Kreis"
+        "de": "Rhein-Sieg-Kreis",
+        "tr": "Rhein-Sieg-Kreis",
+        "en": "Rhein-Sieg-Kreis"
       }
     ],
     "correctIndex": 2,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Nordfriesland, Kuzey Denizi kıyısındadır ve Sylt adası da bu ilçeye aittir. Aklında kalsın: Nord \"kuzey\" demektir ve burası Almanya'nın en kuzeydeki ilçesidir. Diğer ilçeler başka eyaletlerdedir: Ammerland Niedersachsen'de, Mecklenburgische Seenplatte Mecklenburg-Vorpommern'de, Rhein-Sieg-Kreis Nordrhein-Westfalen'dedir.",
+      "en": "Nordfriesland is on the North Sea coast, and the island of Sylt belongs to it. To remember it: Nord means \"north\", and this is the northernmost district in Germany. The other districts are in other states: Ammerland in Lower Saxony, Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, and the Rhein-Sieg-Kreis in North Rhine-Westphalia."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-003",
@@ -16343,24 +17221,38 @@
     "state": "sh",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Schleswig-Holstein?"
+      "de": "Welche Farben hat die Landesflagge von Schleswig-Holstein?",
+      "tr": "Schleswig-Holstein'ın eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "weiß-blau"
+        "de": "weiß-blau",
+        "tr": "beyaz, mavi",
+        "en": "white, blue"
       },
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "weiß-rot"
+        "de": "weiß-rot",
+        "tr": "beyaz, kırmızı",
+        "en": "white, red"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Yukarıdan aşağıya üç şerit vardır: mavi, beyaz ve kırmızı. Renkler armadan gelir: mavi Schleswig'in aslanlarından, beyaz ve kırmızı Holstein'ın yaprağından ve zemininden.",
+      "en": "There are three stripes, from top to bottom: blue, white, and red. The colours come from the coat of arms: blue from the lions of Schleswig, white and red from the leaf of Holstein and its background."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-006",
@@ -16446,25 +17338,43 @@
     "state": "sh",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Schleswig-Holstein?"
+      "de": "Welches Bundesland ist Schleswig-Holstein?",
+      "tr": "Schleswig-Holstein hangi eyalettir?",
+      "en": "Which state is Schleswig-Holstein?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 0,
+    "explanation": {
+      "tr": "Schleswig-Holstein Almanya'nın en kuzeydeki eyaletidir ve Danimarka'ya komşudur. İki denize kıyısı vardır: Kuzey Denizi (Nordsee) ve Baltık Denizi (Ostsee). Haritadaki diğer numaralar: 2 Niedersachsen, 3 Mecklenburg-Vorpommern, 4 Brandenburg.",
+      "en": "Schleswig-Holstein is the northernmost state in Germany, next to Denmark. It has coasts on two seas: the North Sea (Nordsee) and the Baltic Sea (Ostsee). The other numbers on the map: 2 is Lower Saxony, 3 is Mecklenburg-Vorpommern, 4 is Brandenburg."
+    },
     "image": "sh-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: ülkenin en kuzeyinde, doğusunda ve batısında deniz var. 2: kuzeybatıda, denize kıyısı olan büyük bir eyalet, 1'in güneyinde. 3: kuzeydoğuda, denize kıyısı olan bir eyalet, 1'in doğusunda. 4: doğu sınırında, 3'ün güneyinde.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: in the far north, with the sea to the east and west. 2: a large state in the northwest with a coast, south of 1. 3: a state in the northeast with a coast, east of 1. 4: on the eastern border, south of 3."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "sh-009",
@@ -16550,25 +17460,43 @@
     "state": "th",
     "number": 1,
     "text": {
-      "de": "Welches Wappen gehört zum Freistaat Thüringen?"
+      "de": "Welches Wappen gehört zum Freistaat Thüringen?",
+      "tr": "Thüringen Özgür Devleti'nin (Freistaat Thüringen) arması hangisidir?",
+      "en": "Which coat of arms belongs to the Free State of Thuringia (Freistaat Thüringen)?"
     },
     "answers": [
       {
-        "de": "Bild 1"
+        "de": "Bild 1",
+        "tr": "Resim 1 (Bild 1)",
+        "en": "Image 1 (Bild 1)"
       },
       {
-        "de": "Bild 2"
+        "de": "Bild 2",
+        "tr": "Resim 2 (Bild 2)",
+        "en": "Image 2 (Bild 2)"
       },
       {
-        "de": "Bild 3"
+        "de": "Bild 3",
+        "tr": "Resim 3 (Bild 3)",
+        "en": "Image 3 (Bild 3)"
       },
       {
-        "de": "Bild 4"
+        "de": "Bild 4",
+        "tr": "Resim 4 (Bild 4)",
+        "en": "Image 4 (Bild 4)"
       }
     ],
     "correctIndex": 3,
+    "explanation": {
+      "tr": "Thüringen'in armasında kırmızı beyaz çizgili bir aslan ve sekiz yıldız vardır. Bunu Hessen'in armasıyla karıştırma: oradaki aslan da çizgilidir, ama çevresinde yıldız yoktur. Diğer armalar Baden-Württemberg (üç siyah aslan), Mecklenburg-Vorpommern (boğa başı ve grifon) ve Sachsen (çizgiler üzerinde yeşil şerit) eyaletlerine aittir.",
+      "en": "The coat of arms of Thuringia has a lion with red and white stripes and eight stars. Do not mix it up with the coat of arms of Hesse: that lion has stripes too, but no stars around it. The other coats of arms belong to Baden-Württemberg (three black lions), Mecklenburg-Vorpommern (bull's head and griffin), and Saxony (green band on stripes)."
+    },
     "image": "th-001.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Dört arma. Bild 1: altın sarısı zemin üzerinde alt alta üç siyah aslan, üstte altın sarısı bir taç. Bild 2: iki parçalı bir kalkan, solda sarı zemin üzerinde altın sarısı taçlı siyah bir boğa başı, sağda beyaz zemin üzerinde kırmızı bir grifon (kartal başlı ve kanatlı bir masal hayvanı). Bild 3: siyah ve sarı yatay çizgiler üzerinde çapraz yeşil bir şerit. Bild 4: açık mavi zemin üzerinde başında altın sarısı taç olan kırmızı beyaz çizgili bir aslan, çevresinde sekiz beyaz yıldız.",
+      "en": "Four coats of arms. Bild 1: three black lions, one above the other, on a golden background, with a golden crown on top. Bild 2: a shield in two parts, on the left a black bull's head with a golden crown on a yellow background, on the right a red griffin (a mythical animal with the head and wings of an eagle) on a white background. Bild 3: a diagonal green band on black and yellow horizontal stripes. Bild 4: a lion with red and white stripes and a golden crown on its head on a light blue background, surrounded by eight white stars."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-002",
@@ -16576,24 +17504,38 @@
     "state": "th",
     "number": 2,
     "text": {
-      "de": "Welches ist ein Landkreis in Thüringen?"
+      "de": "Welches ist ein Landkreis in Thüringen?",
+      "tr": "Aşağıdakilerden hangisi Thüringen'de bir ilçedir (Landkreis)?",
+      "en": "Which of these is a district (Landkreis) in Thuringia?"
     },
     "answers": [
       {
-        "de": "Ammerland"
+        "de": "Ammerland",
+        "tr": "Ammerland",
+        "en": "Ammerland"
       },
       {
-        "de": "Altötting"
+        "de": "Altötting",
+        "tr": "Altötting",
+        "en": "Altötting"
       },
       {
-        "de": "Nordfriesland"
+        "de": "Nordfriesland",
+        "tr": "Nordfriesland",
+        "en": "Nordfriesland"
       },
       {
-        "de": "Wartburgkreis"
+        "de": "Wartburgkreis",
+        "tr": "Wartburgkreis",
+        "en": "Wartburgkreis"
       }
     ],
     "correctIndex": 3,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Wartburgkreis, Thüringen'in batısındadır ve adını Eisenach'taki Wartburg Kalesi'nden alır. Aklında kalsın: Martin Luther, Yeni Ahit'i bu kalede Almancaya çevirdi. Diğer ilçeler başka eyaletlerdedir: Ammerland Niedersachsen'de, Altötting Bayern'de, Nordfriesland Schleswig-Holstein'dadır.",
+      "en": "The Wartburgkreis is in the west of Thuringia and is named after Wartburg Castle in Eisenach. To remember it: Martin Luther translated the New Testament into German in this castle. The other districts are in other states: Ammerland in Lower Saxony, Altötting in Bavaria, and Nordfriesland in Schleswig-Holstein."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-003",
@@ -16679,24 +17621,38 @@
     "state": "th",
     "number": 5,
     "text": {
-      "de": "Welche Farben hat die Landesflagge von Thüringen?"
+      "de": "Welche Farben hat die Landesflagge von Thüringen?",
+      "tr": "Thüringen'in eyalet bayrağının (Landesflagge) renkleri nelerdir?",
+      "en": "What are the colours of the state flag (Landesflagge) of Thuringia?"
     },
     "answers": [
       {
-        "de": "blau-weiß-rot"
+        "de": "blau-weiß-rot",
+        "tr": "mavi, beyaz, kırmızı",
+        "en": "blue, white, red"
       },
       {
-        "de": "weiß-rot"
+        "de": "weiß-rot",
+        "tr": "beyaz, kırmızı",
+        "en": "white, red"
       },
       {
-        "de": "grün-weiß-rot"
+        "de": "grün-weiß-rot",
+        "tr": "yeşil, beyaz, kırmızı",
+        "en": "green, white, red"
       },
       {
-        "de": "schwarz-gold"
+        "de": "schwarz-gold",
+        "tr": "siyah, altın sarısı",
+        "en": "black, gold"
       }
     ],
     "correctIndex": 1,
-    "translationStatus": "none"
+    "explanation": {
+      "tr": "Üstteki şerit beyaz, alttaki kırmızıdır. Aklında kalsın: Thüringen'in armasındaki aslan da kırmızı beyaz çizgilidir. Hessen'in bayrağında sıra terstir: üstte kırmızı, altta beyaz.",
+      "en": "The top stripe is white, the bottom one is red. To remember it: the lion in Thuringia's coat of arms has red and white stripes too. In the flag of Hesse, the order is the other way round: red at the top, white at the bottom."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-006",
@@ -16782,25 +17738,43 @@
     "state": "th",
     "number": 8,
     "text": {
-      "de": "Welches Bundesland ist Thüringen?"
+      "de": "Welches Bundesland ist Thüringen?",
+      "tr": "Thüringen hangi eyalettir?",
+      "en": "Which state is Thuringia (Thüringen)?"
     },
     "answers": [
       {
-        "de": "1"
+        "de": "1",
+        "tr": "1",
+        "en": "1"
       },
       {
-        "de": "2"
+        "de": "2",
+        "tr": "2",
+        "en": "2"
       },
       {
-        "de": "3"
+        "de": "3",
+        "tr": "3",
+        "en": "3"
       },
       {
-        "de": "4"
+        "de": "4",
+        "tr": "4",
+        "en": "4"
       }
     ],
     "correctIndex": 1,
+    "explanation": {
+      "tr": "Thüringen Almanya'nın ortasındadır, Hessen ile Sachsen arasındadır. Başka bir ülkeye sınırı ve denize kıyısı yoktur. Haritadaki diğer numaralar: 1 Niedersachsen, 3 Sachsen-Anhalt, 4 Sachsen.",
+      "en": "Thuringia is in the middle of Germany, between Hesse and Saxony. It has no border with another country and no coast. The other numbers on the map: 1 is Lower Saxony, 3 is Saxony-Anhalt, 4 is Saxony."
+    },
     "image": "th-008.webp",
-    "translationStatus": "none"
+    "imageAlt": {
+      "tr": "Eyalet sınırlarını gösteren bir Almanya haritası. Dört eyalet kırmızı ve numaralı, diğerleri mavi. 1: kuzeybatıda, denize kıyısı olan büyük bir eyalet. 2: ülkenin ortasında, 3'ün güneyinde. 3: 1'in doğusunda, 2'nin kuzeyinde. 4: doğu sınırında, 2'nin doğusunda.",
+      "en": "A map of Germany with the borders of the states. Four states are red and have numbers, the others are blue. 1: a large state in the northwest with a coast. 2: in the middle of the country, south of 3. 3: east of 1, north of 2. 4: on the eastern border, east of 2."
+    },
+    "translationStatus": "draft"
   },
   {
     "id": "th-009",
