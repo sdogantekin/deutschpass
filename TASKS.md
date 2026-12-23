@@ -2,7 +2,7 @@
 
 Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `CHANGES_REQUESTED`, `DONE`, `BLOCKED`.
 
-## Current milestone: M1 Citizenship test MVP (in progress)
+## Current milestone: M1 Citizenship test MVP (done and approved)
 
 Two checkpoints: **data first**, then **UI and exam mode**. No UI task starts before the human approves the data.
 
@@ -157,4 +157,4 @@ None.
 - [x] M0 result approved (2026-12-22)
 - [x] M1 plan and P1 to P5 approved (2026-12-22)
 - [x] M1 checkpoint 1: data approved (2026-12-23)
-- [ ] M1 checkpoint 2: result approved
+- [x] M1 checkpoint 2: result approved (2026-12-23)
