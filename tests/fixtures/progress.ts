@@ -1,0 +1,30 @@
+import type { Progress } from "../../src/progress/progress";
+
+/** Progress with a value in every field. The exams are shorter than real ones. */
+export function fullProgress(): Progress {
+  return {
+    version: 1,
+    state: "be",
+    contentLanguage: "de_tr",
+    results: { "gen-001": { correct: 2, wrong: 1, streak: 1 } },
+    bookmarks: ["gen-002", "be-001"],
+    attempts: [
+      {
+        startedAt: 1_700_000_000_000,
+        state: "by",
+        questionIds: ["gen-001", "by-001"],
+        answers: [0, null],
+        score: 1,
+        durationSec: 61,
+      },
+    ],
+    exam: {
+      startedAt: 1_800_000_000_000,
+      state: "be",
+      questionIds: ["gen-003", "be-002"],
+      answers: [null, 3],
+      flagged: ["gen-003"],
+      position: 1,
+    },
+  };
+}

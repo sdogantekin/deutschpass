@@ -312,16 +312,15 @@ Format for each entry: Context, Decision, Consequences, Date.
     type Snapshot = { progress: Progress; status: "saved" | "unsaved" | "newer" };
     function useProgress(): Snapshot | null;   // null while prerendering and hydrating
     function updateProgress(change: (progress: Progress) => Progress): void;
-    function reloadProgress(): void;           // reads storage again; also for tests
     ```
 
-  - **Updates:** `updateProgress` reads storage again, calls `change` exactly once, and writes. If `change` returns the same object, nothing is written. If the last write failed (`unsaved`), it starts from memory instead, so nothing is lost.
+  - **Updates:** `updateProgress` reads storage again, calls `change` exactly once, and writes. If `change` returns the same object, nothing is written. If the last write failed (`unsaved`), it starts from memory instead, but only while storage still holds exactly the text this tab last read or wrote (at the start: nothing). Otherwise storage wins and the unsaved changes of this tab are dropped, also when a `storage` event arrives (amended 2026-12-23, M1-11).
   - **Migration:** `migrate(data, steps, targetVersion)` runs `steps[n]` to go from version n to n + 1. It runs on reading, and the result is saved with the next update. Version 1 has no steps, so tests pass their own. Every change of the shape raises the version; M2 adds its field as version 2.
   - **Damaged data:** Each top-level field is checked. An invalid field falls back to its default and the others are kept. If the JSON or the version is unreadable, everything falls back. Before the first write over damaged data, the raw text is copied to `deutschpass.progress.backup`.
   - **Blocked or full storage:** The app goes on in memory with status `unsaved`, and each update tries to write again.
   - **Data from a newer version:** Status `newer`. The app starts empty, keeps changes in memory, and never writes, so the newer data stays intact.
   - **Notice:** For `unsaved` and `newer`, the test layout shows a short message. For `newer` it asks the user to reload.
-  - **Two tabs:** A `storage` event for the key, or for a cleared storage, calls `reloadProgress()`, except while `unsaved`. There are no locks. If both tabs write at the same moment, one change can be lost, which is accepted.
+  - **Two tabs:** A `storage` event for the key, or for a cleared storage, makes the tab read storage again, with the rule above. There are no locks. If both tabs write at the same moment, one change can be lost, which is accepted.
 - Consequences: `deutschpass.uiLanguage` stays as it is (D11). About 460 results and hundreds of attempts fit easily, so old attempts are not deleted. Export and import (M4) can use this object and `migrate`.
 - Date: 2026-12-22 (architect)
 
