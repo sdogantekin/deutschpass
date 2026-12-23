@@ -39,9 +39,9 @@ Limits of the measurable metrics:
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
 - Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
-- **Home activation rate from M2c on:** the bars and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with.
+- **Home activation rate from M2c on:** the bars and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing.
 - **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. How many new users saw the question without answering is unknown, because nothing is sent on page load.
-- **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated` or a `question_answered` with `source = "practice"`.
+- **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, or an `exam_completed`. Report it per `module`: the button shows an exam, cards, or questions, depending on the case (D47).
 - **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
 - Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "Again". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
 - The rate is a lower bound for finished study. A reload ends a session without an event, and a user who finishes the rest in a new session sends two starts and one completion. Sessions that were left or replaced also have a start without an end.
@@ -121,10 +121,10 @@ type M0Events = {
   | `source` | Element on the home page |
   |----------|--------------------------|
   | `section` | the card or the bar of a section, for new and returning users |
-  | `continue` | the main button "Continue" / "Devam et" |
-  | `first_question` | a button or link to go on, shown after the first question is answered |
+  | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards, and `citizenship_test` for a running exam or practice questions (D47) |
+  | `first_question` | "Continue practicing" after the first question is answered. `module` is `citizenship_test` |
 
-  If the main button starts a session at once, `module_selected` comes first and `flashcard_session_started` follows as usual. **Questions:** does the main button get used, and does the first question lead into a section? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (BAMF, the note about the requirements, header, footer) still send nothing.
+  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. **Questions:** does the main button get used, and does the first question lead into a section? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (BAMF, the note about the requirements, header, footer) still send nothing.
 - **No property for "new or returning".** It would describe the saved history of the user.
 - **Accepted gap:** opening a card with a middle click or the context menu is not counted.
 
@@ -188,7 +188,7 @@ type M1Events = {
 - **Must not fire:** when the user confirms the active mode, or when the default changes because the user switched the UI language.
 - **Accepted gap:** the arrow keys select each mode they pass, and each step counts.
 - **Limit:** it counts changes. It does not show how many people use each mode.
-- **Retired with M2c-02 (planned):** the choice of a mode is gone, so nothing can send it. Remove it from `events.ts` together with the choice. The property `translation` of `question_answered` answers its questions better: it shows what people really use, also if they chose it long ago.
+- **Retired with M2c-02 (planned):** the choice of a mode is gone, so nothing can send it. Remove it from `events.ts` together with the choice. The new button still calls `chooseContentLanguage`, but sends no event. The property `translation` of `question_answered` answers its questions better: it shows what people really use, also if they chose it long ago.
 - **No event for "Hide translation" / "Çeviriyi gizle".** Clicks would count people who try it out, and miss everyone whose choice is saved, including a saved "German only".
 
 ### `question_answered`
@@ -198,10 +198,10 @@ type M1Events = {
   - in study mode. It shows the correct answer from the start, so there is no answer to record, and D23 does not count reading as seen. An event per viewed question would be noisy and would distort `correct`.
   - in an exam. Answers can change until the exam is submitted, and `exam_completed` reports the result.
   - when a question is shown, skipped, or left, or when the user goes back to an answered question.
-- **`source` (M2c-03, planned):** `practice` for a session on `/test/practice`, `home` for the question on the home page. The home question fires once per page load, at the first answer. It must not fire when the question is shown, or when the user changes the answer afterwards. It belongs to no session. **Question:** does the first question lead people to practice?
-- **Use only `source = "practice"`** to judge questions by `correct`. New users answer the home question before they have learned anything, and few questions get most of these answers.
+- **`source` (M2c-03, planned):** `practice` for a session on `/test/practice`, however it was started, `home` for the question on the home page. The home question fires once, at the first answer, which is final. It must not fire when the question is shown, on a language switch, or on a reload. The answer is saved like a practice answer (D47), so the same person sees the question again only if progress cannot be saved or was deleted. **Question:** does the first question lead people to practice?
+- **Use only `source = "practice"`** to judge questions by `correct`. The home question is always `gen-006`, and new users answer it before they have learned anything. After that, practice does not show it as new, so `gen-006` gets few practice answers.
 - **`translation` (M2c-02, planned):** what the user could see at the moment of the answer: `tr` or `en` (the page language), or `hidden`. A click on the button after the answer changes nothing. **Questions:** is the translation hidden often enough to keep the button at every question, and which translations get more work first?
-- M2c-02 comes before M2c-03, so `translation` is added first and `source` later.
+- The order is M2c-02, M2c-04, M2c-03 (D50), so `translation` is added first and `source` last.
 - **Change to the plan:** the property `mode` is removed, because only one value was left.
 
 ### `question_bookmarked`
@@ -211,7 +211,8 @@ type M1Events = {
 
 ### `review_session_started`
 - **Decision it supports:** whether reviewing mistakes and bookmarks is used enough to invest in it.
-- **Fires:** once when a session with only wrong or only bookmarked questions is created. This covers both ways in: the review page, and practice mode with the filter `wrong` or `bookmarked`. `count` is the number of questions in the session.
+- **Fires:** once when a session with only wrong or only bookmarked questions is created because the user chose it. This covers both ways in: the review page, and practice mode with the filter `wrong` or `bookmarked`. `count` is the number of questions in the session.
+- **M2c (planned, M2c-02):** a practice session that starts at once from another page (`requestStart("practice")`, D46) sends nothing, also if `nextPractice` picks only wrong questions. The app chose them, not the user. The answers in it are normal `question_answered`.
 - **Must not fire:** when `/test/review` is opened, when there are no matching questions, for the filters `all` and `unseen`, or when the user returns to a session that is already open.
 
 ### Exam events: one start, at most one end
@@ -251,7 +252,7 @@ If two tabs act at the same moment, an event can be sent twice (accepted in D21)
 
 ## M2 event details
 
-All properties are required, and no others are allowed. Numbers are whole numbers. `Rating` is the type in `src/b1/card.ts`. The session is defined in D35, the rating rules in D34 and D36. For M2b: the goal in D39, the mixed session in D40, the report and the practice round in D41.
+All properties are required, and no others are allowed. Numbers are whole numbers. `Rating` is the type in `src/b1/card.ts`. The session is defined in D35, the rating rules in D34 and D36. For M2b: the goal in D39, the mixed session in D40, the report and the practice round in D41. For M2c: D43, D46, D47, and D49.
 
 ```ts
 type M2Events = {
@@ -280,6 +281,7 @@ type M2Events = {
 
 ### Rules for all M2 events
 - Nothing fires during prerendering, on page load, on reload, on a UI language switch, or when saved progress is read. There is no exception.
+- **M2c (planned, M2c-03):** after a tap on the main button of the home page, `flashcard_session_started` is sent from an effect on `/b1/mixed`, as soon as the cards and the progress are ready (D46). This is the only event that is not sent in a handler. It still needs a tap in this visit, and `takeStartRequest` allows it once per tap. After a reload the request is gone.
 - Fire in the click or key handlers, or in a function that only they call (M2b: `startSession`, D40), never when a page, a card, or the summary is shown. The keys 1 to 4 and the buttons count the same.
 - A change that arrives from another tab sends nothing in this tab.
 - Events fire also when progress cannot be saved (D21). After a reload the unsaved ratings are gone, so the same cards can be started and rated again, and count again.
@@ -294,6 +296,8 @@ type M2Events = {
 | User clicks start and the session has at least one card | `flashcard_session_started` |
 | Nothing is due and there are no new cards to offer (until M2b also: the limit is reached), so there is no start button | none |
 | M2b: user starts a mixed session | one `flashcard_session_started` with `deck_id = "mixed"`, not one per deck. The same from the box, the start screen, and the report |
+| M2c: user taps the main button on the home page for today's cards | `module_selected`, then one `flashcard_session_started` with `mixed` when the page is ready |
+| M2c: the same, but a mixed session is already running, or no card is left when the page is ready | only `module_selected` |
 | M2b: user opens `/b1/mixed` directly, or the box only leads back to a running mixed session | none |
 | M2b: user takes 10 more new cards after the goal, on a start screen or in the box | a normal `flashcard_session_started` with `beyond_goal = true`, each time |
 | User clicks start, but another tab has just rated the last available cards, so the selection is empty | none, no session starts |
@@ -317,15 +321,15 @@ type M2Events = {
 | Midnight during a session | no extra event. Each event counts for the moment it is sent |
 | The daily limit (M2b: goal) changes during a session | none, the counts of the running session stay |
 
-**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` become one page. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is then the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page send nothing, and opening the page, the week, or the streak sends nothing either. `beyond_goal` still compares only new cards with the goal, also if the page shows new cards and repeats as one number.
+**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` become one page. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is then the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page (D49) send nothing, and opening the page, the week, or the streak sends nothing either. The goal still means new cards only, so `beyond_goal` does not change, although the bar shows new cards and repeats together (D43).
 
 There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and starts minus completions already gives the number of unfinished sessions.
 
 ### `flashcard_session_started`
 - **Decision it supports:** which topics get more cards or new decks, and whether the default of 10 new cards fits. It is the denominator of the flashcard session completion rate.
-- **Fires:** once in the click handler of the start button, after `selectCards` returned at least one card and the session was created. `due_count` is the length of `due` and `new_count` the length of `fresh` in that result. They are not the totals of the deck.
+- **Fires:** once in the click handler of the start button (M2c: or for a start request from the home page, see the rules above), after `selectCards` returned at least one card and the session was created. `due_count` is the length of `due` and `new_count` the length of `fresh` in that result. They are not the totals of the deck.
 - **`beyond_goal` (M2b):** `true` if `new_count` is above the number of new cards that were left of today's goal just before the start (`newCardsLeft`), otherwise `false`. So it is `false` for a session with only due cards, also after the goal is reached. **Question:** do people go beyond the goal? If many do, a higher default is worth testing. If almost nobody does, "10 more" can take less space.
-- **Mixed session (M2b):** `deck_id` is `mixed`. `due_count` and `new_count` are the sums over all decks. **Question:** do people choose the mixed session or a single deck? This decides which of the two comes first on the page. Count only the first start of each visit for this: the step `more_cards` always starts a mixed session, also after a deck session, so all starts together would make the mixed session look too popular.
+- **Mixed session (M2b):** `deck_id` is `mixed`. `due_count` and `new_count` are the sums over all decks. **Question:** do people choose the mixed session or a single deck? This decides which of the two comes first on the page. Count only the first start of each visit for this: the step `more_cards` always starts a mixed session, also after a deck session, so all starts together would make the mixed session look too popular. From M2c on, also leave out visits in which `module_selected` with `source = "continue"` and `module = "b1"` comes before the first start, because this button always starts a mixed session.
 - **After M2b,** starts per deck cover only the sessions with one deck. To compare the use of decks, count `flashcard_rated` by `deck_id`.
 - **Must not fire:** when the deck page is opened, when an open session is shown again, or when a session for this deck is still running.
 

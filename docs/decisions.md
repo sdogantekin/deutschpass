@@ -1066,7 +1066,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     takeStartRequest(what): boolean                   // true once, then it is empty
     ```
 
-    - `Practice` and `Flashcards` (only for `MIXED`) take it in a layout effect, as soon as they have the content and the progress. If a session is already running, it goes on. A finished session or a practice round of cards is replaced. A reload or a direct visit has no request, so nothing starts by itself (D35).
+    - `Practice` and `Flashcards` (only for `MIXED`) take it in a layout effect, as soon as they have the content and the progress. If a session is already running, it goes on. A finished session or a practice round of cards is replaced. A reload or a direct visit has no request, so nothing starts by itself (D35). A request is only valid for the navigation it was made for: if the user goes somewhere else before the page is ready, it is dropped.
     - Practice starts with `nextPractice(all, progress, random): string[]` in `practice.ts`: the questions not answered yet, else the wrong ones, else all, always mixed and in random order. Cards start as with the button in the box "Mixed deck".
     - `flashcard_session_started` is then sent from this effect, exactly once per request.
 - Consequences: Extends D36: the home page may show due cards now. A few KB of content are part of the code of `/` and `/test`. The options on the start screen of practice stay reachable: "End practice", then "New practice".
