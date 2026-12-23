@@ -80,6 +80,8 @@
     "hint": "This limit counts for all decks together. Cards you repeat do not count.",
     "left": "New cards left today: {{number}}"
   },
+  "streak_one": "Practice streak: {{count}} day",
+  "streak_other": "Practice streak: {{count}} days",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -131,6 +133,11 @@
         "heading": "Your progress in the citizenship test",
         "answered": "Questions answered: {{number}}",
         "more": "Continue with the citizenship test"
+      },
+      "b1Progress": {
+        "heading": "Your progress in Deutsch B1",
+        "cards": "Cards practiced: {{number}}",
+        "more": "Continue with the flashcards"
       }
     },
     "test": {
@@ -327,6 +334,10 @@
       "heading": "Deutsch B1",
       "intro": "Prepare for the German B1 exam.",
       "cards": "Learn words by topic, with example sentences. Each card comes back when it is time to repeat it.",
+      "firstTime": "You have not practiced any cards yet. Choose a deck to start.",
+      "nothingDue": "You have no cards to repeat today.",
+      "onlyNew": "You have no cards to repeat today, but you can learn new ones.",
+      "keepStreak": "Practice at least one card today to keep your streak.",
       "tipsLater": "Practical tips for the exam are coming soon."
     },
     "cards": {
@@ -397,7 +408,7 @@
       "heading": "About",
       "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
       "modules": "It has two parts: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the German B1 exam.",
-      "status": "You can already prepare for the citizenship test. The B1 part is still being built.",
+      "status": "You can already prepare for the citizenship test and learn words for the B1 exam with flashcards. The practical tips are coming soon.",
       "sourceHeading": "Where the citizenship test questions come from",
       "source": "The German questions and answer options come from the official question catalog of the Federal Office for Migration and Refugees (BAMF), version of 7 May 2025. The correct answers come from BAMF's online test centre.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

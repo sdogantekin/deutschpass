@@ -80,6 +80,8 @@
     "hint": "Bu sınır tüm desteler için ortaktır. Tekrar ettiğin kartlar sayılmaz.",
     "left": "Bugün kalan yeni kart: {{number}}"
   },
+  "streak_one": "Üst üste çalıştığın gün sayısı: {{count}}",
+  "streak_other": "Üst üste çalıştığın gün sayısı: {{count}}",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bayern",
@@ -131,6 +133,11 @@
         "heading": "Vatandaşlık testindeki ilerlemen",
         "answered": "Cevapladığın sorular: {{number}}",
         "more": "Vatandaşlık testine devam et"
+      },
+      "b1Progress": {
+        "heading": "Deutsch B1 bölümündeki ilerlemen",
+        "cards": "Çalıştığın kart sayısı: {{number}}",
+        "more": "Kelime kartlarına devam et"
       }
     },
     "test": {
@@ -327,6 +334,10 @@
       "heading": "Deutsch B1",
       "intro": "Almanca B1 sınavına hazırlan.",
       "cards": "Kelimeleri konulara göre, örnek cümlelerle öğren. Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
+      "firstTime": "Henüz hiç kart çalışmadın. Başlamak için bir deste seç.",
+      "nothingDue": "Bugün tekrar edilecek kartın yok.",
+      "onlyNew": "Bugün tekrar edilecek kartın yok, ama yeni kartlar öğrenebilirsin.",
+      "keepStreak": "Ara vermemek için bugün de en az bir kart çalış.",
       "tipsLater": "Sınav için pratik ipuçları yakında eklenecek."
     },
     "cards": {
@@ -397,7 +408,7 @@
       "heading": "Hakkında",
       "intro": "Deutschpass, Alman vatandaşlığına hazırlanmana yardımcı olan ücretsiz bir web uygulamasıdır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşan kişiler için hazırlanıyor.",
       "modules": "İki bölümü var: vatandaşlık testi (Einbürgerungstest) için alıştırmalar ve Almanca B1 sınavı için kelime kartları ile pratik ipuçları.",
-      "status": "Vatandaşlık testine şimdiden çalışabilirsin. B1 bölümü hâlâ yapım aşamasında.",
+      "status": "Vatandaşlık testine şimdiden çalışabilir, B1 sınavı için kartlarla kelime öğrenebilirsin. Pratik ipuçları yakında eklenecek.",
       "sourceHeading": "Vatandaşlık testi sorularının kaynağı",
       "source": "Almanca sorular ve cevap seçenekleri, Federal Göç ve Mülteciler Dairesinin (BAMF) 7 Mayıs 2025 tarihli resmî soru kataloğundan alınmıştır. Doğru cevaplar, BAMF'ın çevrim içi test merkezinden alınmıştır.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

@@ -19,7 +19,7 @@ export function HomeProgress() {
   if (answered === 0 && progress.attempts.length === 0) return null;
 
   return (
-    <section className="mt-10 space-y-2 wrap-break-word">
+    <section className="mt-10 min-w-0 flex-1 space-y-2 wrap-break-word">
       <h2 className="text-xl font-bold">{t("pages.home.progress.heading")}</h2>
       <p>{t("pages.home.progress.answered", { number: answered })}</p>
       <ExamAverage attempts={progress.attempts} />

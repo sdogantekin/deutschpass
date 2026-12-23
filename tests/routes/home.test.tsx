@@ -2,7 +2,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { track } from "../../src/analytics";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import { useCatalog } from "../../src/citizenship/catalog";
@@ -25,6 +25,10 @@ const KEY = "deutschpass.progress";
 beforeEach(() => {
   save(null);
   vi.mocked(track).mockClear();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 test.each([
@@ -127,4 +131,73 @@ test("an exam without answers is progress, and the average has the page's number
 test("the prerendered page has no summary", () => {
   save(fullProgress());
   expect(renderToString(home("/en"))).not.toContain("Your progress");
+});
+
+/** Two cards, last practiced on 23 December, for the third day in a row. */
+const CARDS_ONLY = (({ cards, cardDay }) => ({ cards, cardDay }))(fullProgress());
+
+const setDay = (day: string) =>
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${day}T12:00`) });
+
+const textsOf = (heading: string) =>
+  [
+    ...screen
+      .getByRole("heading", { name: heading })
+      .closest("section")!
+      .querySelectorAll("p"),
+  ].map((p) => p.textContent);
+
+test.each([
+  ["/tr", "2026-12-23", ["Üst üste çalıştığın gün sayısı: 3", "Çalıştığın kart sayısı: 2"]],
+  ["/en", "2026-12-23", ["Practice streak: 3 days", "Cards practiced: 2"]],
+  ["/en", "2026-12-24", ["Practice streak: 3 days", "Cards practiced: 2"]],
+  ["/en", "2026-12-25", ["Cards practiced: 2"]],
+])("on %s the B1 summary on %s has the texts %j", (url, day, texts) => {
+  setDay(day);
+  save(CARDS_ONLY);
+  render(home(url));
+  expect(
+    textsOf(url === "/tr" ? "Deutsch B1 bölümündeki ilerlemen" : "Your progress in Deutsch B1"),
+  ).toEqual(texts);
+  expect(
+    screen.getByRole("heading", { name: /ilerlemen|progress/ }).querySelector("[lang=de]")
+      ?.textContent,
+  ).toBe("Deutsch");
+  // No summary for the test, which was not used.
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
+});
+
+test("a streak of one day is singular", () => {
+  setDay("2026-12-23");
+  save({ ...CARDS_ONLY, cardDay: { day: "2026-12-23", newCards: 2, streak: 1 } });
+  render(home("/en"));
+  expect(screen.getByText("Practice streak: 1 day")).toBeDefined();
+});
+
+test("the B1 summary leads to the cards and is not tracked", async () => {
+  save(CARDS_ONLY);
+  render(home("/tr"));
+  const link = screen.getByRole("link", { name: "Kelime kartlarına devam et" });
+  expect(link.getAttribute("href")).toBe("/tr/b1/cards");
+  await userEvent.click(link);
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("with both modules, both summaries are shown", () => {
+  save(fullProgress());
+  render(home("/en"));
+  const names = screen
+    .getAllByRole("heading", { level: 2 })
+    .map((heading) => heading.textContent);
+  expect(names.slice(2)).toEqual([
+    "Your progress in the citizenship test",
+    "Your progress in Deutsch B1",
+  ]);
+});
+
+test("without cards there is no B1 summary", () => {
+  save({ ...fullProgress(), cards: {} });
+  render(home("/en"));
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
+  expect(screen.queryByText(/Practice streak/)).toBeNull();
 });

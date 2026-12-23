@@ -1,5 +1,6 @@
 import { Link, useLocation, type MetaArgs } from "react-router";
 import { track } from "../analytics";
+import { HomeB1Progress } from "../components/home-b1-progress";
 import { HomeProgress } from "../components/home-progress";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
@@ -41,7 +42,10 @@ export default function Home() {
         ))}
       </ul>
       {/* Below the cards, so that they do not move when it appears. */}
-      <HomeProgress />
+      <div className="gap-x-4 sm:flex">
+        <HomeProgress />
+        <HomeB1Progress />
+      </div>
     </>
   );
 }
