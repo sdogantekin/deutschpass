@@ -4,7 +4,8 @@
   "backLink": {
     "home": "Ana sayfaya dön",
     "test": "Vatandaşlık testine dön",
-    "b1": "Deutsch B1 sayfasına dön"
+    "b1": "Deutsch B1 sayfasına dön",
+    "cards": "Kelime kartlarına dön"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -342,6 +343,52 @@
         "learning": "Çalışılıyor: {{number}}",
         "known": "Öğrenildi: {{number}}",
         "due": "Bugün tekrar edilecek: {{number}}"
+      }
+    },
+    "deck": {
+      "title": "{{deck}}: B1 için Almanca kelime kartları | Deutschpass",
+      "description": "Almanca B1 sınavı için kelime kartlarıyla çalış. Konu: {{deck}}. Türkçe çeviriler ve örnek cümleler içerir.",
+      "how": {
+        "heading": "Nasıl çalışır?",
+        "look": "Almanca kelimeye bak ve anlamını hatırlamaya çalış. Sonra cevabı göster.",
+        "rate": "Ardından ne kadar kolay hatırladığını seç. Hatırlayamadıysan “Tekrar” düğmesine bas: kart bu çalışmada yeniden karşına çıkar. Ne kadar kolay hatırladıysan, kartı o kadar geç tekrar görürsün."
+      },
+      "session": "Tekrar edilecek: {{due}}. Yeni: {{fresh}}.",
+      "start": "Başla",
+      "done": {
+        "heading": "Bugünlük bu kadar",
+        "limit": "Tüm desteler için günlük {{number}} yeni kart sınırına ulaştın ve bu destede bugün tekrar edilecek kart yok. Yarın yeni kartlarla devam edebilirsin. Sınırı, bütün destelerin olduğu sayfada değiştirebilirsin.",
+        "nothingDue": "Bu destedeki bütün kartlara başladın ve bugün tekrar edilecek kart yok. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
+      },
+      "toDecks": "Bütün desteleri gör",
+      "finished": "Tamamlanan kart: {{number}} / {{total}}.",
+      "repeat": "Bu kartı tekrar ediyorsun.",
+      "flip": "Cevabı göster",
+      "keys": "Klavyeyle: boşluk tuşu cevabı gösterir, 1 ile 4 arasındaki tuşlar kartı değerlendirir.",
+      "only": {
+        "singular": "(çoğulu yok)",
+        "plural": "(yalnızca çoğul)"
+      },
+      "feminine": "Kadın için",
+      "meaning": "Anlamı",
+      "forms": "Präteritum ve Perfekt",
+      "question": "Ne kadar kolay hatırladın?",
+      "ratings": {
+        "again": "Tekrar",
+        "hard": "Zor",
+        "good": "İyi",
+        "easy": "Kolay"
+      },
+      "back": {
+        "session": "bu çalışmada",
+        "tomorrow": "yarın",
+        "days": "{{number}} gün sonra"
+      },
+      "summary": {
+        "heading": "Çalışma bitti",
+        "cards": "Çalıştığın kart sayısı: {{number}}",
+        "text": "Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
+        "close": "Bu destenin başına dön"
       }
     },
     "about": {

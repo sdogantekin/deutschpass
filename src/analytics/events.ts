@@ -1,3 +1,4 @@
+import type { Rating } from "../b1/card";
 import type { StateCode } from "../citizenship/question";
 import type { ContentLanguage } from "../progress";
 
@@ -22,4 +23,15 @@ export type AnalyticsEvents = {
     unanswered: number;
   };
   exam_abandoned: { answered_count: number; elapsed_sec: number };
+  flashcard_session_started: {
+    deck_id: string;
+    due_count: number;
+    new_count: number;
+  };
+  flashcard_rated: { deck_id: string; rating: Rating; is_new: boolean };
+  flashcard_session_completed: {
+    deck_id: string;
+    cards_reviewed: number;
+    duration_sec: number;
+  };
 };

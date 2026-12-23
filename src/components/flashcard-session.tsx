@@ -1,0 +1,134 @@
+import { useEffect, useEffectEvent, useRef, type RefObject } from "react";
+import { track } from "../analytics";
+import { rateCard } from "../b1/actions";
+import { RATINGS, type Card, type Rating } from "../b1/card";
+import {
+  flipCard,
+  isRepeat,
+  nextCard,
+  type CardSession,
+} from "../b1/card-session";
+import { daysUntilBack, sessionProgress } from "../b1/session-view";
+import { useT } from "../i18n";
+import { changeAndFocus } from "../lib/change-and-focus";
+import type { CardProgress } from "../progress";
+import { FlashcardView } from "./flashcard-view";
+import { RatingButtons } from "./rating-buttons";
+
+/** The running session, up to the last rating. */
+export function FlashcardSession({
+  session,
+  card,
+  saved,
+  today,
+  heading,
+  keyArea,
+}: {
+  session: CardSession;
+  card: Card; // the one at session.position
+  saved: CardProgress | undefined; // of this card
+  today: string;
+  heading: RefObject<HTMLHeadingElement | null>;
+  // The keys work only while the focus is in here, so that nobody rates a card
+  // by accident (WCAG 2.1.4).
+  keyArea: RefObject<HTMLElement | null>;
+}) {
+  const t = useT();
+  const back = useRef<HTMLHeadingElement>(null);
+  const repeat = isRepeat(session);
+  const progress = sessionProgress(session);
+
+  function handleFlip() {
+    // Focus on the back makes screen readers read it. The card starts at the top
+    // of the screen, so that the buttons cover as little of it as possible. With
+    // large text, it moves up until the meaning is in view.
+    changeAndFocus(flipCard, back, "nearest");
+    heading.current?.scrollIntoView();
+    back.current?.scrollIntoView({ block: "nearest" });
+  }
+
+  function handleRate(rating: Rating) {
+    if (!session.flipped) return; // rateCard does not know the session (D35)
+    const isEnd =
+      rating !== "again" && session.position === session.cardIds.length - 1;
+    changeAndFocus(() => {
+      rateCard(card.id, repeat ? "again" : rating);
+      nextCard(rating);
+    }, heading);
+    if (!repeat) {
+      track("flashcard_rated", {
+        deck_id: session.deckId,
+        rating,
+        is_new: saved === undefined, // before this rating
+      });
+    }
+    if (isEnd) {
+      const seconds = Math.floor((Date.now() - session.startedAt) / 1000);
+      track("flashcard_session_completed", {
+        deck_id: session.deckId,
+        cards_reviewed: progress.total,
+        duration_sec: Math.max(seconds, 0),
+      });
+    }
+  }
+
+  const handleKey = useEffectEvent((event: KeyboardEvent) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.key === " ") {
+      // A focused button or link gets the space itself.
+      if ((event.target as Element).closest("a, button")) return;
+      event.preventDefault(); // no scrolling, also while the key is held
+      if (!event.repeat && !session.flipped) handleFlip();
+      return;
+    }
+    const rating = RATINGS.find((_, index) => event.key === `${index + 1}`);
+    if (rating && !event.repeat) handleRate(rating);
+  });
+
+  useEffect(() => {
+    const area = keyArea.current;
+    const listener = (event: KeyboardEvent) => handleKey(event);
+    area?.addEventListener("keydown", listener);
+    return () => area?.removeEventListener("keydown", listener);
+  }, [keyArea]);
+
+  return (
+    <>
+      <FlashcardView
+        card={card}
+        label={
+          t("pages.deck.finished", {
+            number: progress.finished,
+            total: progress.total,
+          }) + (repeat ? ` ${t("pages.deck.repeat")}` : "")
+        }
+        flipped={session.flipped}
+        headingRef={heading}
+        backRef={back}
+      />
+      {/* Always in view on a phone. See "sticky-bar" in app.css. */}
+      <div className="sticky-bar mt-6 border-t border-line bg-page py-3">
+        {session.flipped ? (
+          <RatingButtons
+            daysUntilBack={(rating) =>
+              daysUntilBack(saved, rating, repeat, today)
+            }
+            onRate={handleRate}
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={handleFlip}
+            className="min-h-12 w-full rounded-xl border-2 border-link px-6 py-2 font-bold text-link"
+          >
+            {t("pages.deck.flip")}
+          </button>
+        )}
+      </div>
+      {/* Only with a mouse or touchpad, so probably with a keyboard. */}
+      <p className="hidden text-sm text-muted pointer-fine:block">
+        {t("pages.deck.keys")}
+      </p>
+    </>
+  );
+}

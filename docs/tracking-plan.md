@@ -64,9 +64,9 @@ Exact rules and allowed values are in "M1 event details".
 ### B1 flashcards
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `flashcard_session_started` | User starts a session with at least one card, using the start button | `deck_id`, `due_count`, `new_count` | planned |
-| `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | planned |
-| `flashcard_session_completed` | The last card of a session is rated and does not come back | `deck_id`, `cards_reviewed`, `duration_sec` | planned |
+| `flashcard_session_started` | User starts a session with at least one card, using the start button | `deck_id`, `due_count`, `new_count` | implemented |
+| `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | implemented |
+| `flashcard_session_completed` | The last card of a session is rated and does not come back | `deck_id`, `cards_reviewed`, `duration_sec` | implemented |
 
 Exact rules and allowed values are in "M2 event details".
 

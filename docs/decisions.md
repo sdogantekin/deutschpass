@@ -751,7 +751,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     closeCardSession(): void
     ```
 
-  - **Rating a card:** The click or key handler calls `rateCard(cardId, isRepeat(session) ? "again" : rating)`, then `nextCard(rating)`. A card can be rated only when it is flipped: `nextCard` does nothing before that, but `rateCard` does not know the session, so the handler checks `flipped` first.
+  - **Rating a card:** The click or key handler calls `rateCard(cardId, isRepeat(session) ? "again" : rating)`, then `nextCard(rating)`. A card can be rated only when it is flipped: `nextCard` does nothing before that, but `rateCard` does not know the session, so the handler checks `flipped` first. The keys work only while the focus is on the deck title, the card, or the buttons, because WCAG 2.1.4 does not allow single-key shortcuts everywhere on a page (M2-08).
   - **The end:** After the last card, the page shows a summary. The number of cards is the number of different ids in `cardIds`, not `cardIds.length`. It stays until the user closes it or starts again.
 
     | What happens | Result |
@@ -805,7 +805,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 
 - Context: The pilot deck showed people only in the masculine form (der Sachbearbeiter), and it has six words above B1.
 - Decision:
-  - Cards for people also show the feminine form (decided by the human). `Card` gets the optional field `feminine?: string`: the singular without article, for example "Sachbearbeiterin". The card shows "der Sachbearbeiter, die Sachbearbeiter" and below it "die Sachbearbeiterin". Its plural is not shown, because it nearly always ends in "-innen". Words without a common feminine form (Mensch, Gast) leave the field out.
+  - Cards for people also show the feminine form (decided by the human). `Card` gets the optional field `feminine?: string`: the singular without article, for example "Sachbearbeiterin". The card shows "der Sachbearbeiter, die Sachbearbeiter" and below it, after a small label, "die Sachbearbeiterin". The label is needed because plural and feminine form can look alike (die Auszubildenden, die Auszubildende). Its plural is not shown, because it nearly always ends in "-innen". Words without a common feminine form (Mensch, Gast) leave the field out.
   - Only nouns with the article "der" can have it. For words like "der/die Angestellte" it is the same as `de`. One card covers both forms, so "Kollege" and "Kollegin" are not two cards.
   - `tr` and `en` stay the same for both forms, unless the language has two words.
   - Words above B1 may stay in a deck if people really meet them in daily life (decided by the human).

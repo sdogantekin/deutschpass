@@ -4,7 +4,8 @@
   "backLink": {
     "home": "Back to the home page",
     "test": "Back to the citizenship test",
-    "b1": "Back to Deutsch B1"
+    "b1": "Back to Deutsch B1",
+    "cards": "Back to the vocabulary flashcards"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -342,6 +343,52 @@
         "learning": "Learning: {{number}}",
         "known": "Known: {{number}}",
         "due": "To repeat today: {{number}}"
+      }
+    },
+    "deck": {
+      "title": "{{deck}}: German flashcards for B1 | Deutschpass",
+      "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
+      "how": {
+        "heading": "How it works",
+        "look": "Look at the German word and try to remember its meaning. Then show the answer.",
+        "rate": "After that, say how easily you remembered it. If you did not remember it, choose “Again”: the card comes back in this session. The easier it was, the later you see it again."
+      },
+      "session": "To repeat: {{due}}. New: {{fresh}}.",
+      "start": "Start",
+      "done": {
+        "heading": "Done for today",
+        "limit": "You have reached your daily limit of {{number}} new cards for all decks, and no card in this deck needs repeating today. There will be more new cards tomorrow. You can change the limit on the page with all decks.",
+        "nothingDue": "You have already started all cards in this deck, and none of them needs repeating today. Each card comes back when it is time to repeat it."
+      },
+      "toDecks": "See all decks",
+      "finished": "Cards finished: {{number}} of {{total}}.",
+      "repeat": "You are repeating this card.",
+      "flip": "Show answer",
+      "keys": "With a keyboard: the space key shows the answer, and the keys 1 to 4 rate the card.",
+      "only": {
+        "singular": "(no plural)",
+        "plural": "(plural only)"
+      },
+      "feminine": "Feminine",
+      "meaning": "Meaning",
+      "forms": "Präteritum and Perfekt",
+      "question": "How easily did you remember it?",
+      "ratings": {
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "back": {
+        "session": "in this session",
+        "tomorrow": "tomorrow",
+        "days": "in {{number}} days"
+      },
+      "summary": {
+        "heading": "Session finished",
+        "cards": "Cards practiced: {{number}}",
+        "text": "Each card comes back when it is time to repeat it.",
+        "close": "Back to the start of this deck"
       }
     },
     "about": {

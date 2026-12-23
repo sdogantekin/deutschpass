@@ -26,6 +26,7 @@ const PAGES = [
   ["/about/no-such-page", "notFound"],
   ["/test/no-such-page", "notFound"],
   ["/b1/no-such-page", "notFound"],
+  ["/b1/cards/no-such-deck", "notFound"],
 ] as const;
 
 const heading = () => screen.getByRole("heading", { level: 1 });
