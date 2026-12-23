@@ -1,10 +1,10 @@
 {
   "appName": "Deutschpass",
-  "comingSoon": "Yakında",
   "skipLink": "Ana içeriğe geç",
   "backLink": {
     "home": "Ana sayfaya dön",
-    "test": "Vatandaşlık testine dön"
+    "test": "Vatandaşlık testine dön",
+    "b1": "Deutsch B1 sayfasına dön"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -74,6 +74,11 @@
       "close": "Kapat"
     }
   },
+  "newCardLimit": {
+    "label": "Günlük yeni kart sayısı",
+    "hint": "Bu sınır tüm desteler için ortaktır. Tekrar ettiğin kartlar sayılmaz.",
+    "left": "Bugün kalan yeni kart: {{number}}"
+  },
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bayern",
@@ -119,7 +124,7 @@
       "intro": "Vatandaşlık testine ve B1 sınavına ücretsiz hazırlan. Üyelik gerekmez.",
       "cards": {
         "test": "Resmî katalogdaki sorular, Türkçe çeviri ve açıklamalarıyla.",
-        "b1": "Kelime kartları ve pratik ipuçları."
+        "b1": "Konulara göre kelime kartları. Pratik ipuçları yakında eklenecek."
       },
       "progress": {
         "heading": "Vatandaşlık testindeki ilerlemen",
@@ -317,8 +322,27 @@
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
-      "description": "Almanca B1 sınavı için kelime kartları ve pratik ipuçları. Yakında.",
-      "heading": "Deutsch B1"
+      "description": "Almanca B1 sınavı için konulara göre kelime kartları. Pratik ipuçları yakında eklenecek.",
+      "heading": "Deutsch B1",
+      "intro": "Almanca B1 sınavına hazırlan.",
+      "cards": "Kelimeleri konulara göre, örnek cümlelerle öğren. Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
+      "tipsLater": "Sınav için pratik ipuçları yakında eklenecek."
+    },
+    "cards": {
+      "title": "Almanca B1 sınavı için kelime kartları | Deutschpass",
+      "description": "Almanca B1 sınavı için konulara göre hazırlanmış kelime kartlarıyla çalış. Türkçe çeviriler ve örnek cümleler içerir.",
+      "heading": "Kelime kartları",
+      "intro": "B1 sınavı için kelimeleri konu konu öğren.",
+      "draft": "Kartlardaki çeviriler resmî olmayan taslaklardır, henüz kontrol edilmedi.",
+      "choose": "Bir deste seç",
+      "stages": "Yeni kartlarla başlamak için bir deste aç. Çalıştığın kart, onu birkaç kez hatırlayana kadar “Çalışılıyor” olarak görünür. Sonra “Öğrenildi” olur ve daha seyrek karşına çıkar.",
+      "deck": {
+        "cards": "Kart sayısı: {{number}}",
+        "new": "Yeni: {{number}}",
+        "learning": "Çalışılıyor: {{number}}",
+        "known": "Öğrenildi: {{number}}",
+        "due": "Bugün tekrar edilecek: {{number}}"
+      }
     },
     "about": {
       "title": "Hakkında | Deutschpass",

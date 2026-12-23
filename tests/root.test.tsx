@@ -18,12 +18,14 @@ const PAGES = [
   ["/test/results", "results"],
   ["/test/review", "review"],
   ["/b1", "b1"],
+  ["/b1/cards", "cards"],
   ["/about", "about"],
   ["/impressum", "impressum"],
   ["/datenschutz", "datenschutz"],
   ["/no-such-page", "notFound"],
   ["/about/no-such-page", "notFound"],
   ["/test/no-such-page", "notFound"],
+  ["/b1/no-such-page", "notFound"],
 ] as const;
 
 const heading = () => screen.getByRole("heading", { level: 1 });
@@ -265,6 +267,11 @@ test.each(
       to: `/${language}/test`,
       name: { tr: "Vatandaşlık testine dön", en: "Back to the citizenship test" }[language],
     })),
+    {
+      url: `/${language}/b1/cards`,
+      to: `/${language}/b1`,
+      name: { tr: "Deutsch B1 sayfasına dön", en: "Back to Deutsch B1" }[language],
+    },
     ...["test", "b1"].map((page) => ({
       url: `/${language}/${page}`,
       to: `/${language}`,

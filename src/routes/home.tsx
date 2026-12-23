@@ -35,11 +35,6 @@ export default function Home() {
               <h2 className="text-xl font-bold wrap-anywhere text-link underline underline-offset-4">
                 <MarkGerman>{t(`pages.${page}.heading`)}</MarkGerman>
               </h2>
-              {page === "b1" && (
-                <p className="mt-3 rounded-full border border-muted px-3 py-1 text-sm text-muted">
-                  {t("comingSoon")}
-                </p>
-              )}
               <p className="mt-3">{t(`pages.home.cards.${page}`)}</p>
             </Link>
           </li>

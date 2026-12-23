@@ -15,6 +15,11 @@ vi.mock("../../src/citizenship/catalog", () => ({
   useCatalog: vi.fn(() => ({ status: "loading" })),
 }));
 
+// The home page must not load the decks either (D32).
+vi.mock("../../src/b1/decks", () => {
+  throw new Error("The home page imports the decks");
+});
+
 const KEY = "deutschpass.progress";
 
 beforeEach(() => {
@@ -67,10 +72,14 @@ const home = (url: string) => (
   </MemoryRouter>
 );
 
-test("only B1 is coming soon", () => {
-  render(home("/en"));
-  const badge = screen.getByText("Coming soon");
-  expect(badge.closest("a")!.getAttribute("href")).toBe("/en/b1");
+test.each([
+  ["/tr", "Konulara göre kelime kartları. Pratik ipuçları yakında eklenecek."],
+  ["/en", "Vocabulary flashcards by topic. Practical tips are coming soon."],
+])("on %s only the tips are coming soon", (url, text) => {
+  render(home(url));
+  expect(screen.getAllByText(/coming soon|yakında/i)).toEqual([
+    screen.getByText(text),
+  ]);
 });
 
 test("a first visit has no progress summary", () => {

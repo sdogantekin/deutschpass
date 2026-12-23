@@ -1,10 +1,10 @@
 {
   "appName": "Deutschpass",
-  "comingSoon": "Coming soon",
   "skipLink": "Skip to main content",
   "backLink": {
     "home": "Back to the home page",
-    "test": "Back to the citizenship test"
+    "test": "Back to the citizenship test",
+    "b1": "Back to Deutsch B1"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -74,6 +74,11 @@
       "close": "Close"
     }
   },
+  "newCardLimit": {
+    "label": "New cards per day",
+    "hint": "This limit counts for all decks together. Cards you repeat do not count.",
+    "left": "New cards left today: {{number}}"
+  },
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -119,7 +124,7 @@
       "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
       "cards": {
         "test": "Questions from the official catalog, with English translations and explanations.",
-        "b1": "Vocabulary flashcards and practical tips."
+        "b1": "Vocabulary flashcards by topic. Practical tips are coming soon."
       },
       "progress": {
         "heading": "Your progress in the citizenship test",
@@ -317,8 +322,27 @@
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
-      "description": "Vocabulary flashcards and practical tips for the German B1 exam. Coming soon.",
-      "heading": "Deutsch B1"
+      "description": "Vocabulary flashcards by topic for the German B1 exam. Practical tips are coming soon.",
+      "heading": "Deutsch B1",
+      "intro": "Prepare for the German B1 exam.",
+      "cards": "Learn words by topic, with example sentences. Each card comes back when it is time to repeat it.",
+      "tipsLater": "Practical tips for the exam are coming soon."
+    },
+    "cards": {
+      "title": "Vocabulary flashcards for the German B1 exam | Deutschpass",
+      "description": "Learn German words for the B1 exam with flashcards, by topic, with English translations and example sentences.",
+      "heading": "Vocabulary flashcards",
+      "intro": "Learn words for the B1 exam, topic by topic.",
+      "draft": "The translations on the cards are unofficial drafts, not reviewed yet.",
+      "choose": "Choose a deck",
+      "stages": "Open a deck to start with new cards. A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
+      "deck": {
+        "cards": "Cards: {{number}}",
+        "new": "New: {{number}}",
+        "learning": "Learning: {{number}}",
+        "known": "Known: {{number}}",
+        "due": "To repeat today: {{number}}"
+      }
     },
     "about": {
       "title": "About | Deutschpass",
