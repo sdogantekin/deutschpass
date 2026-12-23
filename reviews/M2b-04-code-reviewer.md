@@ -38,3 +38,15 @@ No blocking findings. A practice round cannot change the saved progress, and the
 - **New files:** `offer-text.ts` and `progress-bar.tsx` are justified. Each is small, and two components use it.
 - **Leftovers:** nothing of the old summary is left in code or locale files. TR and EN have the same keys, none unused, and no em dashes.
 - **Deliberate breaks:** 20 in my copy, 16 noticed. Two of the others are suggestions 2 and 3. The third removes the prefetching, which only affects speed. The fourth does not change the behavior.
+
+## After the review
+
+Verdict: `APPROVE`
+
+Reviewed: the uncommitted change in `src` on top of 6d2d154, with its two route test files. `tests/journeys/` was left out.
+
+- **Behavior:** the single line "Come back tomorrow for new cards." appears only with the step `tomorrow`, no cards due tomorrow, and new cards left. This also holds after a practice round. With all cards started, the old two lines stay. With the step `practice`, "No cards to repeat tomorrow." stays.
+- **First visit of `/b1`:** the new text fits, because the box leads to the page with today's cards.
+- **Gates:** lint, 1134 tests (without `tests/journeys/`), `validate:content`, and build pass in my copy.
+- **Deliberate breaks:** 4 of 4 noticed.
+- **suggestion**, `docs/decisions.md:935`: D41 says that the line about tomorrow is left out only with `more_cards`. Fix: add this second case.

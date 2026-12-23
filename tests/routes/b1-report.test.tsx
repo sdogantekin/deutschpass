@@ -182,18 +182,36 @@ test("without hard words, other cards of today come next, from all decks", async
   expect(heading().textContent).toContain("zwei-001");
 });
 
-test("with the goal reached and nothing due, the report says come back tomorrow", async () => {
+test("with the goal reached and nothing due tomorrow, one line asks to come back for new cards", async () => {
   save({ cardDay: { ...GOAL_REACHED, newCards: 6 } });
   await open();
   await finish("3333");
   expect(report()[0]).toBe("You have reached today's goal!");
   expect(report().slice(-3)).toEqual([
-    "No cards to repeat tomorrow.",
-    "Come back tomorrow.",
+    "Cards practiced in this deck: 4 / 4",
+    "Come back tomorrow for new cards.",
     "See all decks",
   ]);
   expect(buttons()).toEqual([]);
   expect(nextStepSent()).toEqual(["tomorrow"]);
+});
+
+test("the same line after a round, but not next to the practice button", async () => {
+  save({
+    cards: { ...later("eins-002", "eins-003", "eins-004"), "eins-001": { box: 3, due: TODAY } },
+    cardDay: GOAL_REACHED,
+  });
+  await open();
+  await finish("2"); // hard, but back only in 7 days
+  expect(report()).toContain("No cards to repeat tomorrow.");
+  expect(report()).not.toContain("Come back tomorrow for new cards.");
+  await press("Practice the hard word again");
+  await user.keyboard(" 2");
+  expect(report().slice(-3)).toEqual([
+    "This was only practice. Your cards come back on the same days as before.",
+    "Come back tomorrow for new cards.",
+    "See all decks",
+  ]);
 });
 
 test.each([

@@ -19,6 +19,30 @@ const CARDS = DECKS.flatMap(({ cards }) => cards);
 export const firstCards = (deckId: string, count: number) =>
   DECKS.find(({ id }) => id === deckId)!.cards.slice(0, count).map(({ id }) => id);
 
+export type Language = "en" | "tr";
+
+// How the numbers are labelled on the pages.
+const LABELS = {
+  en: {
+    streak: "Practice streak",
+    practiced: "Cards practiced",
+    due: "To repeat today",
+    started: "Cards practiced",
+    stages: ["New", "Learning", "Known", "To repeat today", "Cards"],
+    keepStreak: "to keep your streak",
+    goal: /Today's goal: (\d+ \/ \d+) new cards/,
+  },
+  tr: {
+    streak: "Üst üste çalıştığın gün sayısı",
+    practiced: "Çalıştığın kart sayısı",
+    due: "Bugün tekrar edilecek",
+    started: "Çalıştığın kart",
+    stages: ["Yeni", "Çalışılıyor", "Öğrenildi", "Bugün tekrar edilecek", "Kart sayısı"],
+    keepStreak: "Ara vermemek için",
+    goal: /Bugünkü hedef: (\d+ \/ \d+) yeni kart/,
+  },
+};
+
 export const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 
 /** The German texts on the front, in their order, by the rules of D38. */
@@ -35,9 +59,9 @@ export const tellOtherTabs = () =>
   });
 
 /**
- * Sets the clock and tells open tabs that they are visible again. That they
- * notice a new day by this is tested in use-today.test.tsx, not here: a journey
- * that goes to another page would also see the new day without it.
+ * Sets the clock and tells open tabs that they are visible again, so they notice
+ * a new day. Only a test that then stays on the page proves this. After going to
+ * another page, a tab would see the new day anyway.
  */
 export function setTime(time: string) {
   vi.setSystemTime(new Date(time));
@@ -110,28 +134,50 @@ export async function openTab(url: string) {
     });
   }
 
-  /** Every number about the cards on the pages in English. */
-  async function numbers() {
+  /** The texts and the button in the box "Today's cards", on the page with all decks. */
+  function box() {
+    const box = main().querySelector("section")!;
+    return {
+      status: box.querySelector("h2 + p")!.textContent,
+      button: box.querySelector("button")?.textContent,
+      hasMaxDue: /up to 40 cards|en fazla 40 kart/.test(box.textContent!),
+    };
+  }
+
+  /** The report on screen: every text below its heading, in order. */
+  const report = () =>
+    [...main().querySelectorAll("h2 ~ :is(p, dl, ul, div, a)")].flatMap((element) =>
+      element.matches("dl, ul, div:has(button)")
+        ? [...element.querySelectorAll("dl > div, li, button")].map((part) => {
+            const [label, number] = ["dt", "dd"].map((name) => part.querySelector(name));
+            return label ? `${label.textContent}: ${number!.textContent}` : part.textContent!;
+          })
+        : (element.textContent ?? "") || [],
+    );
+
+  /** Every number about the cards on the pages. */
+  async function numbers(language: Language = "en") {
+    const labels = LABELS[language];
     const numberAfter = (label: string, element: Element = main()) => {
       const lines = [...element.querySelectorAll("p")].map((p) => p.textContent!);
       const line = lines.find((line) => line.startsWith(`${label}: `));
       return line ? parseInt(line.slice(label.length + 2)) : 0;
     };
-    await goTo("/en");
-    const streak = numberAfter("Practice streak");
-    const practiced = numberAfter("Cards practiced");
+    await goTo(`/${language}`);
+    const streak = numberAfter(labels.streak);
+    const practiced = numberAfter(labels.practiced);
 
-    await goTo("/en/b1");
-    expect(numberAfter("Practice streak")).toBe(streak);
-    const due = numberAfter("To repeat today");
-    const keepStreak = text().includes("to keep your streak");
+    await goTo(`/${language}/b1`);
+    expect(numberAfter(labels.streak)).toBe(streak);
+    const due = numberAfter(labels.due);
+    const keepStreak = text().includes(labels.keepStreak);
 
-    await goTo("/en/b1/cards");
-    const goal = /Today's goal: (\d+ \/ \d+) new cards/.exec(text())?.[1];
+    await goTo(`/${language}/b1/cards`);
+    const goal = labels.goal.exec(text())?.[1];
     const items = [...main().querySelectorAll("li")].map((item) => ({
       title: item.querySelector("a")!.textContent!,
-      started: numberAfter("Cards practiced", item),
-      due: numberAfter("To repeat today", item),
+      started: numberAfter(labels.started, item),
+      due: numberAfter(labels.due, item),
     }));
     expect(items.reduce((sum, item) => sum + item.due, 0)).toBe(due);
 
@@ -147,18 +193,18 @@ export async function openTab(url: string) {
       if (main().querySelector("article")) {
         decks[id] = [item.started, item.due];
       } else {
-        const [fresh, learning, known, dueInDeck, all] = [
-          "New", "Learning", "Known", "To repeat today", "Cards",
-        ].map((label) => numberAfter(label));
+        const [fresh, learning, known, dueInDeck, all] = labels.stages.map((label) =>
+          numberAfter(label),
+        );
         expect(learning + known).toBe(item.started);
         expect(fresh + learning + known).toBe(all);
         expect(dueInDeck).toBe(item.due);
         decks[id] = [learning, known, dueInDeck];
       }
-      await goTo("/en/b1/cards");
+      await goTo(`/${language}/b1/cards`);
     }
     return { streak, keepStreak, practiced, due, goal, decks };
   }
 
-  return { router, root, main, text, goTo, click, press, showAnswer, cardId, rate, ratingButtons, numbers };
+  return { router, root, main, text, goTo, click, press, showAnswer, cardId, rate, ratingButtons, box, report, numbers };
 }

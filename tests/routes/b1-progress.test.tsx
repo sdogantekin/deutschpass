@@ -61,8 +61,8 @@ const ALL_LATER = {
 };
 
 test.each([
-  ["/tr/b1", ["Henüz hiç kart çalışmadın. Başlamak için bir deste seç."]],
-  ["/en/b1", ["You have not practiced any cards yet. Choose a deck to start."]],
+  ["/tr/b1", ["Henüz hiç kart çalışmadın. Bugünün kartlarıyla başla."]],
+  ["/en/b1", ["You have not practiced any cards yet. Start with today's cards."]],
 ])("%s has a text for the first visit", async (url, expected) => {
   await open(url);
   expect(texts()).toEqual(expected);

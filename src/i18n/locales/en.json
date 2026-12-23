@@ -335,7 +335,7 @@
       "heading": "Deutsch B1",
       "intro": "Prepare for the German B1 exam.",
       "cards": "Learn words by topic, with example sentences. Each card comes back when it is time to repeat it.",
-      "firstTime": "You have not practiced any cards yet. Choose a deck to start.",
+      "firstTime": "You have not practiced any cards yet. Start with today's cards.",
       "nothingDue": "You have no cards to repeat today.",
       "onlyNew": "You have no cards to repeat today, but you can learn new ones.",
       "keepStreak": "Practice at least one card today to keep your streak.",
@@ -432,7 +432,8 @@
         "tomorrow_one": "{{count}} card to repeat tomorrow.",
         "tomorrow_other": "{{count}} cards to repeat tomorrow.",
         "moreCards": "Cards left for today: {{cards}}.",
-        "comeBack": "Come back tomorrow."
+        "comeBack": "Come back tomorrow.",
+        "onlyNewTomorrow": "Come back tomorrow for new cards."
       },
       "practice": {
         "start_one": "Practice the hard word again",

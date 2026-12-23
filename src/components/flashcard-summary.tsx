@@ -45,6 +45,8 @@ export function FlashcardSummary({
   const isGoalReached =
     newCardsLeft(progress.cardDay, progress.newCardLimit, today) === 0;
   const dueTomorrow = deckStats(ALL_CARDS, progress.cards, addDays(today, 1)).due;
+  const isOnlyNewTomorrow =
+    step === "tomorrow" && dueTomorrow === 0 && offer.unseen > 0;
 
   return (
     <div className="@container wrap-break-word">
@@ -77,18 +79,20 @@ export function FlashcardSummary({
         />
       )}
       {/* With cards left for today, the number would be true only without them. */}
-      {step !== "more_cards" && (
+      {step !== "more_cards" && !isOnlyNewTomorrow && (
         <p className="mt-4">
           {t("pages.deck.report.tomorrow", { count: dueTomorrow })}
         </p>
       )}
       {step === "tomorrow" && (
-        <p className="mt-2 font-bold">
-          {t(
-            offer.unseen > 0
-              ? "pages.deck.report.comeBack"
-              : "dailyGoal.allStarted",
-          )}
+        <p className={`font-bold ${isOnlyNewTomorrow ? "mt-4" : "mt-2"}`}>
+          {isOnlyNewTomorrow
+            ? t("pages.deck.report.onlyNewTomorrow")
+            : t(
+                offer.unseen > 0
+                  ? "pages.deck.report.comeBack"
+                  : "dailyGoal.allStarted",
+              )}
         </p>
       )}
       {step === "more_cards" && (

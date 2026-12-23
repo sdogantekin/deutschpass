@@ -101,7 +101,7 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     expect(tab.main().querySelector("h1")!.textContent).toBe(deck.title[language]);
     tab.click(tab.main().querySelector(".sticky-bar button")!);
     const left = deck.cards.length - shown.length;
-    const count = isNew ? Math.min(goal, left) : left;
+    const count = Math.min(isNew ? goal : 40, left); // at most 40 due cards (D40)
     for (let index = 0; index < count; index++) {
       const { id } = checkCard(tab, language);
       // Not Again, which brings the card back, and Hard only for due cards: a

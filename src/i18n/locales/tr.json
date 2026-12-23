@@ -335,7 +335,7 @@
       "heading": "Deutsch B1",
       "intro": "Almanca B1 sınavına hazırlan.",
       "cards": "Kelimeleri konulara göre, örnek cümlelerle öğren. Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
-      "firstTime": "Henüz hiç kart çalışmadın. Başlamak için bir deste seç.",
+      "firstTime": "Henüz hiç kart çalışmadın. Bugünün kartlarıyla başla.",
       "nothingDue": "Bugün tekrar edilecek kartın yok.",
       "onlyNew": "Bugün tekrar edilecek kartın yok, ama yeni kartlar öğrenebilirsin.",
       "keepStreak": "Ara vermemek için bugün de en az bir kart çalış.",
@@ -432,7 +432,8 @@
         "tomorrow_one": "Yarın {{count}} kart tekrar edilecek.",
         "tomorrow_other": "Yarın {{count}} kart tekrar edilecek.",
         "moreCards": "Bugün çalışabileceğin kartlar: {{cards}}.",
-        "comeBack": "Yarın yine gel."
+        "comeBack": "Yarın yine gel.",
+        "onlyNewTomorrow": "Yarın yeni kartlarla devam edebilirsin."
       },
       "practice": {
         "start_one": "Zorlandığın kelimeyi tekrar et",
