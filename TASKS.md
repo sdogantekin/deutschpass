@@ -217,6 +217,22 @@ D1 to D8 are answered. See `docs/decisions.md`.
 
 None.
 
+## M2b: Daily goal, mixed session, and report
+
+From the human's try of M2 (2026-12-23): "New cards left today: 0" was not clear, a finished deck blocked the other decks, there was no mixed deck, and nothing showed the result of a session or what to do next. Not in `requirements.md`, so this extends the scope. The plan and the mockups are approved by the human (2026-12-23), and so is the new version on the fixed preview address.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2b-01 | Design and events | `architect`, `product-analyst` | IN_PROGRESS | 0 | Decisions cover: the goal instead of a limit, the mixed session, the practice round, the report. The tracking plan says how existing events count a mixed session, extra cards, and a practice round. | No change of the saved data. If one is needed, stop and ask. |
+| M2b-02 | Daily goal and more cards | `frontend-dev` | TODO | 0 | The pages show "Today's goal: 10 / 10". After the goal, every deck still offers 10 more new cards. The choice of 5, 10, 20, or 30 stays, as a goal. | Depends on M2b-01. |
+| M2b-03 | Mixed session | `frontend-dev` | TODO | 0 | One button starts a session with the due cards of all decks, then new cards from several decks up to the goal. Each card shows its deck. | Depends on M2b-02. |
+| M2b-04 | Report after a session | `frontend-dev` | TODO | 0 | The report shows the results of the first ratings, the words that were hard, the progress of the deck, the cards due tomorrow, and one next step. A practice round with the hard words changes no due dates. | Depends on M2b-03. |
+| M2b-05 | Tests and browser check | `qa-tester`, `ui-a11y-reviewer` | TODO | 0 | Several days with goal, extra cards, mixed sessions, and practice rounds work in TR and EN. Existing progress is kept. 375 x 629px fits. | Then a new version on the fixed preview address. |
+
+Reviewers: `code-reviewer` for all code, `ui-a11y-reviewer` for M2b-02 to M2b-04, `product-analyst` for the events.
+
+After M3: a page "My progress" with the history by week. It needs saved daily history, a change of the data model that the human must approve.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
