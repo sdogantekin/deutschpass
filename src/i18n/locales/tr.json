@@ -361,8 +361,8 @@
       "description": "Almanca B1 sınavı için kelime kartlarıyla çalış. Konu: {{deck}}. Türkçe çeviriler ve örnek cümleler içerir.",
       "how": {
         "heading": "Nasıl çalışır?",
-        "look": "Almanca kelimeye bak ve anlamını hatırlamaya çalış. Sonra cevabı göster.",
-        "rate": "Ardından ne kadar kolay hatırladığını seç. Hatırlayamadıysan “Tekrar” düğmesine bas: kart bu çalışmada yeniden karşına çıkar. Ne kadar kolay hatırladıysan, kartı o kadar geç tekrar görürsün."
+        "look": "Almanca kelimeye bak ve anlamını hatırlamaya çalış. Sonra cevabı görmek için karta veya düğmeye bas.",
+        "rate": "Ardından anlamını hatırlayıp hatırlamadığını seç. Hatırlamadıysan “Hatırlamadım” düğmesine bas: kart bu çalışmada yeniden karşına çıkar. Ne kadar kolay hatırladıysan, kartı o kadar geç tekrar görürsün."
       },
       "session": "Tekrar edilecek: {{due}}. Yeni: {{fresh}}.",
       "start": "Başla",
@@ -376,24 +376,32 @@
       "repeat": "Bu kartı tekrar ediyorsun.",
       "flip": "Cevabı göster",
       "keys": "Klavyeyle: boşluk tuşu cevabı gösterir, 1 ile 4 arasındaki tuşlar kartı değerlendirir.",
-      "only": {
-        "singular": "(çoğulu yok)",
-        "plural": "(yalnızca çoğul)"
+      "pos": {
+        "noun": "İsim",
+        "verb": "Fiil",
+        "adj": "Sıfat",
+        "adv": "Zarf",
+        "phrase": "Kalıp",
+        "other": "Diğer"
       },
-      "feminine": "Kadın için",
+      "plural": "Çoğul",
+      "only": {
+        "singular": "Çoğulu yok",
+        "plural": "Yalnızca çoğul"
+      },
       "meaning": "Anlamı",
-      "forms": "Präteritum ve Perfekt",
-      "question": "Ne kadar kolay hatırladın?",
+      "past": "Geçmiş zaman",
+      "question": "Anlamını hatırladın mı?",
       "ratings": {
-        "again": "Tekrar",
-        "hard": "Zor",
-        "good": "İyi",
-        "easy": "Kolay"
+        "again": "Hatırlamadım",
+        "hard": "Zor hatırladım",
+        "good": "Hatırladım",
+        "easy": "Çok kolaydı"
       },
       "back": {
-        "session": "bu çalışmada",
-        "tomorrow": "yarın",
-        "days": "{{number}} gün sonra"
+        "session": "bu çalışmada tekrar",
+        "tomorrow": "yarın tekrar",
+        "days": "{{number}} gün sonra tekrar"
       },
       "summary": {
         "heading": "Çalışma bitti",

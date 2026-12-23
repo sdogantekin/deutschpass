@@ -361,8 +361,8 @@
       "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
       "how": {
         "heading": "How it works",
-        "look": "Look at the German word and try to remember its meaning. Then show the answer.",
-        "rate": "After that, say how easily you remembered it. If you did not remember it, choose “Again”: the card comes back in this session. The easier it was, the later you see it again."
+        "look": "Look at the German word and try to remember its meaning. Then tap the card or the button to see the answer.",
+        "rate": "After that, say whether you remembered it. If you did not, choose “Not remembered”: the card comes back in this session. The easier it was, the later you see it again."
       },
       "session": "To repeat: {{due}}. New: {{fresh}}.",
       "start": "Start",
@@ -376,24 +376,32 @@
       "repeat": "You are repeating this card.",
       "flip": "Show answer",
       "keys": "With a keyboard: the space key shows the answer, and the keys 1 to 4 rate the card.",
-      "only": {
-        "singular": "(no plural)",
-        "plural": "(plural only)"
+      "pos": {
+        "noun": "Noun",
+        "verb": "Verb",
+        "adj": "Adjective",
+        "adv": "Adverb",
+        "phrase": "Phrase",
+        "other": "Other"
       },
-      "feminine": "Feminine",
+      "plural": "Plural",
+      "only": {
+        "singular": "No plural",
+        "plural": "Plural only"
+      },
       "meaning": "Meaning",
-      "forms": "Präteritum and Perfekt",
-      "question": "How easily did you remember it?",
+      "past": "Past tense",
+      "question": "Did you remember the meaning?",
       "ratings": {
-        "again": "Again",
-        "hard": "Hard",
-        "good": "Good",
-        "easy": "Easy"
+        "again": "Not remembered",
+        "hard": "Hard to remember",
+        "good": "Remembered",
+        "easy": "Very easy"
       },
       "back": {
-        "session": "in this session",
-        "tomorrow": "tomorrow",
-        "days": "in {{number}} days"
+        "session": "again in this session",
+        "tomorrow": "again tomorrow",
+        "days": "again in {{number}} days"
       },
       "summary": {
         "heading": "Session finished",

@@ -96,7 +96,7 @@ test("five weeks: limit over all decks, due cards, streak, a gap, midnight, and 
   await startDeck(tab, "arbeit", 3, 5);
   const [saturday] = tab.rate("good", "good");
   setTime("2026-03-29T00:00:30");
-  expect(h2(tab)).toContain("Cards finished: 2 of 8.");
+  expect(tab.text()).toContain("Cards finished: 2 of 8.");
   const [sunday] = tab.rate("good");
   expect(saved().cards[saturday].due).toBe("2026-04-04");
   expect(saved().cards[sunday].due).toBe("2026-04-05");
@@ -146,16 +146,16 @@ test("a card comes back on the day its button promised, from new to known", asyn
   const [id] = firstCards("reisen", 1);
   // Over the end of summer time on 25 October and into the next year.
   const visits: [day: string, dayBefore: string | null, promise: string][] = [
-    ["2026-10-15", null, "Good in 3 days"],
-    ["2026-10-18", "2026-10-17", "Good in 7 days"],
-    ["2026-10-25", "2026-10-24", "Good in 14 days"],
-    ["2026-11-08", "2026-11-07", "Good in 30 days"],
-    ["2026-12-08", "2026-12-07", "Easy in 30 days"],
-    ["2027-01-07", "2027-01-06", "Hard in 30 days"],
-    ["2027-02-06", "2027-02-05", "Again in this session"],
-    ["2027-02-07", "2027-02-06", "Hard tomorrow"],
-    ["2027-02-08", "2027-02-07", "Easy in 7 days"],
-    ["2027-02-15", "2027-02-14", "Good in 14 days"],
+    ["2026-10-15", null, "Remembered again in 3 days"],
+    ["2026-10-18", "2026-10-17", "Remembered again in 7 days"],
+    ["2026-10-25", "2026-10-24", "Remembered again in 14 days"],
+    ["2026-11-08", "2026-11-07", "Remembered again in 30 days"],
+    ["2026-12-08", "2026-12-07", "Very easy again in 30 days"],
+    ["2027-01-07", "2027-01-06", "Hard to remember again in 30 days"],
+    ["2027-02-06", "2027-02-05", "Not remembered again in this session"],
+    ["2027-02-07", "2027-02-06", "Hard to remember again tomorrow"],
+    ["2027-02-08", "2027-02-07", "Very easy again in 7 days"],
+    ["2027-02-15", "2027-02-14", "Remembered again in 14 days"],
   ];
   for (const [day, dayBefore, promise] of visits) {
     if (dayBefore) {
@@ -313,7 +313,7 @@ test("two decks and study mode in three tabs lose nothing", async () => {
   });
 
   // A session that is open goes on, but no new one starts.
-  expect(h2(home)).toContain("Cards finished: 6 of 10.");
+  expect(home.text()).toContain("Cards finished: 6 of 10.");
   await study.goTo("/en/b1/cards/reisen");
   expect(h2(study)).toBe("Done for today");
 });

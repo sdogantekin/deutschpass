@@ -1,23 +1,24 @@
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { useLocation } from "react-router";
 import type { Card } from "../b1/card";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
-import { MarkGerman } from "./mark-german";
 
 const EXAMPLES = { tr: "exampleTr", en: "exampleEn" } as const;
 
-/** One card. The back also shows the German side, which stays in place. */
+/** One card (D38). The back also shows the German side. */
 export function FlashcardView({
   card,
-  label,
+  progressId,
   flipped,
+  onClick,
   headingRef,
   backRef,
 }: {
   card: Card;
-  label: string; // how far the session is
+  progressId: string; // of the text that says how far the session is
   flipped: boolean;
+  onClick: () => void; // only an extra: the button below does the same
   headingRef: Ref<HTMLHeadingElement>; // to move focus to a new card (D35)
   backRef: Ref<HTMLHeadingElement>; // to move focus to the back
 }) {
@@ -26,40 +27,46 @@ export function FlashcardView({
 
   return (
     // The height of most backs, so that the buttons stay in place on a phone.
-    // Only where they are always in view. See "sticky-bar" in app.css.
-    <article className="wrap-break-word [@media(min-height:30rem)]:min-h-72">
+    // Only where they are always in view, as in flashcard-session.tsx.
+    <article
+      onClick={onClick}
+      className={`flex scroll-mt-11 scroll-mb-16 flex-col rounded-2xl border-2 border-line bg-card p-4 wrap-break-word [@media(min-height:30rem)]:@min-[15.5rem]:min-h-80 ${flipped ? "" : "cursor-pointer"}`}
+    >
+      {/* Starts at the top of the card, so that scrolling to it also shows the
+          progress above the card. */}
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-4 outline-none"
+        aria-describedby={progressId}
+        className={`flex scroll-mt-16 flex-col outline-none ${flipped ? "" : "flex-1"}`}
       >
-        <span className="mb-2 block text-muted">{label}</span>{" "}
+        <span className="self-start rounded-full border border-muted px-2 text-sm text-muted">
+          {t(`pages.deck.pos.${card.pos}`)}
+        </span>{" "}
         <GermanSide card={card} />
       </h2>
       {flipped && (
-        <div className="mt-4 border-t border-line pt-4">
+        <div className="mt-3 border-t border-line pt-3">
           <h3
             ref={backRef}
             tabIndex={-1}
             className="scroll-mb-24 text-xl font-bold outline-none"
           >
-            <span className="block text-base font-normal text-muted">
-              {t("pages.deck.meaning")}
-            </span>{" "}
+            <span className="sr-only">{t("pages.deck.meaning")}:</span>{" "}
             <span lang={language}>{card[language]}</span>
           </h3>
           {card.forms && (
-            <p className="mt-3">
-              <MarkGerman>{t("pages.deck.forms")}</MarkGerman>: <span lang="de">{card.forms}</span>
+            <p className="mt-1">
+              <WordForm label={t("pages.deck.past")}>{card.forms}</WordForm>
             </p>
           )}
           <p lang="de" className="mt-3">
             {card.exampleDe}
           </p>
-          <p lang={language} className="mt-1 text-muted">
+          <p lang={language} className="mt-1 text-sm text-muted">
             {card[EXAMPLES[language]]}
           </p>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-xs text-muted">
             {card.status === "draft"
               ? t("question.draft.translation")
               : t("question.unofficial.translation")}
@@ -76,35 +83,43 @@ function GermanSide({ card }: { card: Card }) {
   const { article, de, plural, only, feminine } = card;
 
   return (
-    <>
-      <span lang="de" className="block text-2xl font-bold hyphens-auto">
+    <span className="flex flex-1 flex-col justify-center pt-2">
+      <span
+        lang="de"
+        className="text-2xl font-bold hyphens-auto sm:text-3xl"
+      >
         {article ? `${article} ${de}` : de}
-        {plural && (
-          <>
-            , {/* The article moves to the next line together with its noun. */}
-            <span className="inline-block">die {plural}</span>
-          </>
-        )}
-      </span>
-      {only && (
-        <>
-          {" "}
-          <span className="block text-muted">{t(`pages.deck.only.${only}`)}</span>
-        </>
-      )}
+      </span>{" "}
       {feminine && (
-        <>
-          {" "}
-          <span className="mt-1 block text-xl">
-            <span className="text-base text-muted">
-              {t("pages.deck.feminine")}:
-            </span>{" "}
-            <span lang="de" className="hyphens-auto">
-              die {feminine}
-            </span>
-          </span>
-        </>
+        <span
+          lang="de"
+          className="text-2xl font-bold hyphens-auto sm:text-3xl"
+        >
+          die {feminine}
+        </span>
+      )}{" "}
+      {plural && (
+        <span className="mt-1">
+          <WordForm label={t("pages.deck.plural")}>{`die ${plural}`}</WordForm>
+        </span>
       )}
+      {only && (
+        <span className="mt-1 text-sm text-muted">
+          {t(`pages.deck.only.${only}`)}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Another German form of the word, after a small label. */
+function WordForm({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <>
+      <span className="mr-1 text-sm text-muted">{label}</span>{" "}
+      <span lang="de" className="hyphens-auto">
+        {children}
+      </span>
     </>
   );
 }

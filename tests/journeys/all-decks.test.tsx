@@ -24,9 +24,15 @@ afterEach(() => {
 });
 
 const NOTES = {
-  en: { singular: "(no plural)", plural: "(plural only)" },
-  tr: { singular: "(çoğulu yok)", plural: "(yalnızca çoğul)" },
+  en: { singular: "No plural", plural: "Plural only" },
+  tr: { singular: "Çoğulu yok", plural: "Yalnızca çoğul" },
 };
+const PARTS_OF_SPEECH = {
+  en: { noun: "Noun", verb: "Verb", adj: "Adjective", adv: "Adverb", phrase: "Phrase", other: "Other" },
+  tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "Diğer" },
+};
+/** Before the plural and before the past forms of a verb. */
+const LABELS = { en: ["Plural", "Past tense"], tr: ["Çoğul", "Geçmiş zaman"] };
 
 const textsIn = (element: Element, language: string) =>
   [...element.querySelectorAll(`[lang=${language}]`)].map((part) => part.textContent);
@@ -47,17 +53,22 @@ function checkCard(tab: Tab, language: "tr" | "en"): Card {
   tab.showAnswer();
   const id = tab.cardId();
   const card = DECKS.flatMap(({ cards }) => cards).find((card) => card.id === id)!;
-  const front = [frontOf(card), ...(card.feminine ? [`die ${card.feminine}`] : [])];
+  const front = frontOf(card);
   expect(frontOnScreen).toEqual(front);
   const around = textAroundContent(article);
   for (const only of ["singular", "plural"] as const) {
     expect(around.includes(NOTES[language][only])).toBe(card.only === only);
   }
-  const german = textsIn(article, "de");
-  // The label for the forms of a verb has German words too.
-  expect(german.slice(0, front.length)).toEqual(front);
-  expect(german.at(-1)).toBe(card.exampleDe);
-  expect(german.includes(card.forms ?? "Präteritum")).toBe(card.forms !== undefined);
+  expect(around.startsWith(PARTS_OF_SPEECH[language][card.pos])).toBe(true);
+  const [plural, past] = LABELS[language];
+  const labels = [...article.querySelectorAll("span")].map((span) => span.textContent);
+  expect(labels.includes(plural)).toBe(card.plural !== undefined);
+  expect(labels.includes(past)).toBe(card.forms !== undefined);
+  expect(textsIn(article, "de")).toEqual([
+    ...front,
+    ...(card.forms ? [card.forms] : []),
+    card.exampleDe,
+  ]);
   expect(textsIn(article, language)).toEqual(
     language === "tr" ? [card.tr, card.exampleTr] : [card.en, card.exampleEn],
   );

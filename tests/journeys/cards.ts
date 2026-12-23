@@ -21,9 +21,12 @@ export const firstCards = (deckId: string, count: number) =>
 
 export const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 
-/** The German text on the front, by the rules of D31. */
-export const frontOf = ({ article, de, plural }: Card) =>
-  (article ? `${article} ${de}` : de) + (plural ? `, die ${plural}` : "");
+/** The German texts on the front, in their order, by the rules of D38. */
+export const frontOf = ({ article, de, feminine, plural }: Card) => [
+  article ? `${article} ${de}` : de,
+  ...(feminine ? [`die ${feminine}`] : []),
+  ...(plural ? [`die ${plural}`] : []),
+];
 
 /** Browsers tell only the other tabs. The tab that wrote ignores it. */
 export const tellOtherTabs = () =>
@@ -85,10 +88,12 @@ export async function openTab(url: string) {
    * example as well.
    */
   function cardId(): string {
-    const front = main().querySelector("article h2 [lang=de]")!.textContent;
+    const front = [...main().querySelectorAll("article h2 [lang=de]")]
+      .map((part) => part.textContent)
+      .join(", ");
     const example = main().querySelector("article p[lang=de]")!.textContent;
     const cards = CARDS.filter(
-      (card) => frontOf(card) === front && card.exampleDe === example,
+      (card) => frontOf(card).join(", ") === front && card.exampleDe === example,
     );
     expect(cards, `cards with "${front}" and "${example}"`).toHaveLength(1);
     return cards[0].id;

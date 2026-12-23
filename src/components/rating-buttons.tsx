@@ -21,10 +21,11 @@ export function RatingButtons({
 
   return (
     <div role="group" aria-labelledby={id}>
-      <p id={id} className="text-sm">
+      <p id={id} className="font-bold">
         {t("pages.deck.question")}
       </p>
-      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {/* One below the other if the longest name would not fit beside another. */}
+      <div className="mt-2 grid gap-2 @min-[15.5rem]:grid-cols-2 @min-[36rem]:grid-cols-4">
         {RATINGS.map((rating, index) => (
           <button
             key={rating}

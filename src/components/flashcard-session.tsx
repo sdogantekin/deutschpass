@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, type RefObject } from "react";
+import { useEffect, useEffectEvent, useId, useRef, type RefObject } from "react";
 import { track } from "../analytics";
 import { rateCard } from "../b1/actions";
 import { RATINGS, type Card, type Rating } from "../b1/card";
@@ -35,16 +35,24 @@ export function FlashcardSession({
 }) {
   const t = useT();
   const back = useRef<HTMLHeadingElement>(null);
+  const progressId = useId();
   const repeat = isRepeat(session);
   const progress = sessionProgress(session);
 
   function handleFlip() {
-    // Focus on the back makes screen readers read it. The card starts at the top
-    // of the screen, so that the buttons cover as little of it as possible. With
-    // large text, it moves up until the meaning is in view.
+    // Focus on the back makes screen readers read it. The page scrolls only if
+    // the card does not fit above the buttons. The meaning counts most, so it
+    // comes last.
     changeAndFocus(flipCard, back, "nearest");
-    heading.current?.scrollIntoView();
+    heading.current?.scrollIntoView({ block: "nearest" });
+    heading.current?.closest("article")?.scrollIntoView({ block: "nearest" });
     back.current?.scrollIntoView({ block: "nearest" });
+  }
+
+  function handleCardClick() {
+    // The click at the end of selecting text does not count.
+    if (session.flipped || window.getSelection()?.isCollapsed === false) return;
+    handleFlip();
   }
 
   function handleRate(rating: Rating) {
@@ -93,21 +101,27 @@ export function FlashcardSession({
   }, [keyArea]);
 
   return (
-    <>
+    <div className="@container">
+      <p id={progressId} className="mb-2 text-sm text-muted">
+        {t("pages.deck.finished", {
+          number: progress.finished,
+          total: progress.total,
+        })}
+        {repeat && ` ${t("pages.deck.repeat")}`}
+      </p>
       <FlashcardView
         card={card}
-        label={
-          t("pages.deck.finished", {
-            number: progress.finished,
-            total: progress.total,
-          }) + (repeat ? ` ${t("pages.deck.repeat")}` : "")
-        }
+        progressId={progressId}
         flipped={session.flipped}
+        onClick={handleCardClick}
         headingRef={heading}
         backRef={back}
       />
-      {/* Always in view on a phone. See "sticky-bar" in app.css. */}
-      <div className="sticky-bar mt-6 border-t border-line bg-page py-3">
+      {/* Always in view on a phone, but with large text, the four rating buttons
+          would cover the card. See "sticky-bar" in app.css. */}
+      <div
+        className={`sticky-bar mt-4 border-t border-line bg-page py-3 ${session.flipped ? "@max-[15.5rem]:static!" : ""}`}
+      >
         {session.flipped ? (
           <RatingButtons
             daysUntilBack={(rating) =>
@@ -129,6 +143,6 @@ export function FlashcardSession({
       <p className="hidden text-sm text-muted pointer-fine:block">
         {t("pages.deck.keys")}
       </p>
-    </>
+    </div>
   );
 }

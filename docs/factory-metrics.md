@@ -82,8 +82,8 @@ Filled in at checkpoint 2, before the human tried the result.
 - Approach: agent factory
 - Start and end time: 2026-12-23, plan committed 13:14, M2-12 closed in the evening of the same day (see the commits)
 - Wall-clock duration: one afternoon and evening, including checkpoint 1 and at least one usage limit pause. Not measured without the pauses.
-- Number of tasks: 14 (13 planned, plus M2-14 for the feminine forms).
-- Tasks done without any rework: 9. In 4 tasks a reviewer asked for changes (M2-05, M2-08, M2-10, M2-12).
+- Number of tasks: 15 (13 planned, plus M2-14 for the feminine forms and M2-15 for the card design after the human tried the preview).
+- Tasks done without any rework: 11. In 4 tasks a reviewer asked for changes (M2-05, M2-08, M2-10, M2-12).
 - Review rounds in total: at most 2 per task or content batch
 - Blocking findings by `code-reviewer`: 1 (M2-08, a double tap could rate a card)
 - Blocking findings by `ui-a11y-reviewer`: 2 (M2-08, keys rated a card from anywhere on the page; M2-12, an old summary hid due cards)

@@ -239,6 +239,8 @@ type M2Events = {
 - Never send the word, the translation, the due date, the streak, or `startedAt`.
 
 ### One session: one start, at most one completion
+"Again", "Hard", "Good", and "Easy" stand for the values of `rating`. The names on the buttons are in D38.
+
 | Situation | Event |
 |-----------|-------|
 | User clicks start and the session has at least one card | `flashcard_session_started` |

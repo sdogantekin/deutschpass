@@ -811,3 +811,23 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Words above B1 may stay in a deck if people really meet them in daily life (decided by the human).
 - Consequences: Extends D31. The script cannot know which nouns are people, so writers and `content-verifier` check that no feminine form is missing.
 - Date: 2026-12-23 (human, details by the orchestrator)
+
+## D38: The look of a card and the names of the ratings
+
+- Context: The human tried the M2 preview. The card did not say whether a word is a noun or a verb, or which form is the plural. "How easily did you remember it?" with "Good" was unclear, and nothing said what to press if the word was not remembered. The page did not look like a card, and the font sizes did not show what matters.
+- Decision (approved by the human with a mockup):
+  - The card has a border and round corners. A click or tap on it shows the answer, in addition to the button.
+  - Order and size: a small label for the part of speech; the German word, largest; its other forms, smaller, each after a label; the meaning, second largest; the example; its translation, small and muted.
+  - Nouns: the word with its article stands alone. For people, the feminine form stands below it in the same size. The plural follows on its own line after "Plural". This replaces "der Antrag, die Anträge" in D31 and the label for the feminine form in D37. The front still shows article and plural (requirements 5.1).
+  - Verbs: the past forms stay on the back, after "Past tense" / "Geçmiş zaman". The time under each rating ends in "tekrar" or starts with "again", so that name and time do not read as one sentence.
+  - The question is "Did you remember the meaning?" / "Anlamını hatırladın mı?".
+
+    | Rating | EN | TR |
+    |---|---|---|
+    | `again` | Not remembered | Hatırlamadım |
+    | `hard` | Hard to remember | Zor hatırladım |
+    | `good` | Remembered | Hatırladım |
+    | `easy` | Very easy | Çok kolaydı |
+
+- Consequences: Only the display changes. The rating values, the intervals (D34), the saved progress, the content files, and the analytics events stay the same.
+- Date: 2026-12-23 (human, details by the orchestrator)

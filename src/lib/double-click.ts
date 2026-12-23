@@ -4,7 +4,7 @@ import type { MouseEvent } from "react";
 // appeared under the pointer. Keyboard clicks have `detail` 0.
 
 /** For buttons: false for the second click. */
-export function isFirstClick(event: MouseEvent): boolean {
+export function isFirstClick(event: Pick<MouseEvent, "detail">): boolean {
   return event.detail < 2;
 }
 
