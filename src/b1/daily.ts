@@ -1,13 +1,16 @@
 import { addDays } from "../lib/day";
 import type { CardDay } from "../progress/progress";
-import type { NewCardLimit } from "./card";
+import type { NewCardGoal } from "./card";
+
+/** New cards that the user can add at once after the goal. */
+export const EXTRA_NEW_CARDS = 10;
 
 export function afterRating(
   last: CardDay | null,
   isNew: boolean,
   today: string,
 ): CardDay {
-  const newCards = last?.day === today ? last.newCards : 0;
+  const newCards = newCardsOn(last, today);
   return {
     day: today,
     newCards: isNew ? newCards + 1 : newCards,
@@ -16,13 +19,18 @@ export function afterRating(
   };
 }
 
-/** For all decks together. */
+/** For all decks together, also beyond the goal. */
+export function newCardsOn(last: CardDay | null, today: string): number {
+  return last?.day === today ? last.newCards : 0;
+}
+
+/** Up to the goal, which blocks nothing (D39). */
 export function newCardsLeft(
   last: CardDay | null,
-  limit: NewCardLimit,
+  goal: NewCardGoal,
   today: string,
 ): number {
-  return last?.day === today ? Math.max(limit - last.newCards, 0) : limit;
+  return Math.max(goal - newCardsOn(last, today), 0);
 }
 
 /** Still shown on the day after the last rating, until that day is over. */

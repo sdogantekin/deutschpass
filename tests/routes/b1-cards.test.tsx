@@ -35,7 +35,7 @@ async function open(url: string) {
 const save = (progress: Partial<Progress>) =>
   localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
 const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
-const limitSelect = () => screen.getByRole<HTMLSelectElement>("combobox");
+const goalSelect = () => screen.getByRole<HTMLSelectElement>("combobox");
 
 /** The texts of each deck, in the order of the page. */
 const deckTexts = () =>
@@ -59,28 +59,28 @@ test.each([
   [
     "/tr/b1/cards",
     [
-      ["Birinci deste", "Kart sayısı: 5", "Yeni: 2", "Çalışılıyor: 2", "Öğrenildi: 1", "Bugün tekrar edilecek: 2"],
-      ["Uydurma deste", "Kart sayısı: 3", "Yeni: 3", "Çalışılıyor: 0", "Öğrenildi: 0", "Bugün tekrar edilecek: 0"],
+      ["Birinci deste", "Çalıştığın kart: 3 / 5", "Bugün tekrar edilecek: 2"],
+      ["Uydurma deste", "Çalıştığın kart: 0 / 3", "Bugün tekrar edilecek: 0"],
     ],
-    "Bugün kalan yeni kart: 7",
+    "Bugünkü hedef: 3 / 10 yeni kart",
     /çeviriler resmî olmayan taslaklardır/,
   ],
   [
     "/en/b1/cards",
     [
-      ["Bread & butter", "Cards: 5", "New: 2", "Learning: 2", "Known: 1", "To repeat today: 2"],
-      ["Invented deck", "Cards: 3", "New: 3", "Learning: 0", "Known: 0", "To repeat today: 0"],
+      ["Bread & butter", "Cards practiced: 3 / 5", "To repeat today: 2"],
+      ["Invented deck", "Cards practiced: 0 / 3", "To repeat today: 0"],
     ],
-    "New cards left today: 7",
+    "Today's goal: 3 / 10 new cards",
     /translations on the cards are unofficial drafts/,
   ],
 ])("%s lists the decks in order with their progress", async (...args) => {
-  const [url, decks, left, draft] = args;
+  const [url, decks, goal, draft] = args;
   save(STUDIED);
   await open(url);
 
   expect(deckTexts()).toEqual(decks);
-  expect(screen.getByText(left)).toBeDefined();
+  expect(screen.getByText(goal)).toBeDefined();
   expect(screen.getByText(draft)).toBeDefined();
 });
 
@@ -110,12 +110,12 @@ test("each deck is one link, named by its title", async () => {
   );
 });
 
-test("the limit of new cards applies at once and survives a reload", async () => {
+test("a changed goal applies at once and survives a reload", async () => {
   save(STUDIED);
   await open("/en/b1/cards");
   const select = screen.getByRole<HTMLSelectElement>("combobox", {
-    name: "New cards per day",
-    description: /^This limit counts for all decks together\./,
+    name: "Change the goal",
+    description: /^This goal is for all decks together.* after you reach it\.$/,
   });
   expect(select.value).toBe("10");
   expect([...select.options].map(({ text }) => text)).toEqual([
@@ -127,41 +127,75 @@ test("the limit of new cards applies at once and survives a reload", async () =>
 
   await userEvent.selectOptions(select, "20");
   expect(
-    screen.getByText("New cards left today: 17").getAttribute("role"),
+    screen.getByText("Today's goal: 3 / 20 new cards").getAttribute("role"),
   ).toBe("status");
   expect(saved()).toEqual({ ...emptyProgress(), ...STUDIED, newCardLimit: 20 });
 
   await open("/tr/b1/cards");
-  expect(limitSelect().value).toBe("20");
-  expect(screen.getByText("Bugün kalan yeni kart: 17")).toBeDefined();
+  expect(goalSelect().value).toBe("20");
+  expect(screen.getByText("Bugünkü hedef: 3 / 20 yeni kart")).toBeDefined();
 });
 
-test("on the next day the limit is full again and more cards are due", async () => {
+const bar = () =>
+  document.querySelector<HTMLElement>("main [aria-hidden] > [style]")!;
+
+test.each([
+  [0, "0%"],
+  [3, "30%"],
+  [10, "100%"],
+  [23, "100%"],
+])("with %i new cards, the text has the real number and the bar is %s full", async (newCards, width) => {
+  save({ ...STUDIED, cardDay: { day: TODAY, newCards, streak: 1 } });
+  await open("/en/b1/cards");
+  expect(screen.getByText(`Today's goal: ${newCards} / 10 new cards`)).toBeDefined();
+  expect(bar().style.width).toBe(width);
+});
+
+test.each([
+  ["/tr/b1/cards", /^Bütün kartlara başladın\./],
+  ["/en/b1/cards", /^You have started all cards\./],
+])("%s has no goal when no deck has a new card", async (url, text) => {
+  const ids = DECKS.flatMap(({ cards }) => cards.map(({ id }) => id));
+  const started = (some: string[]) =>
+    Object.fromEntries(some.map((id) => [id, { box: 2 as const, due: "2026-03-13" }]));
+  save({ cards: started(ids.slice(1)) });
+  await open(url);
+  expect(goalSelect()).toBeDefined();
+  expect(screen.queryByText(text)).toBeNull();
+
+  save({ cards: started(ids) });
+  await open(url);
+  expect(screen.getByText(text)).toBeDefined();
+  expect(screen.queryByRole("combobox")).toBeNull();
+  expect(screen.queryByText(/goal|hedef/i)).toBeNull();
+});
+
+test("on the next day the goal starts again and more cards are due", async () => {
   save(STUDIED);
   vi.setSystemTime(new Date("2026-03-11T00:00"));
   await open("/en/b1/cards");
-  expect(screen.getByText("New cards left today: 10")).toBeDefined();
+  expect(screen.getByText("Today's goal: 0 / 10 new cards")).toBeDefined();
   expect(deckTexts()[0]).toContain("To repeat today: 3");
 });
 
 test("progress from another tab shows up", async () => {
   await open("/en/b1/cards");
-  expect(deckTexts()[0]).toContain("New: 5");
+  expect(deckTexts()[0]).toContain("Cards practiced: 0 / 5");
   save(STUDIED);
   act(() => {
     window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
   });
-  expect(deckTexts()[0]).toContain("New: 2");
+  expect(deckTexts()[0]).toContain("Cards practiced: 3 / 5");
 });
 
-test("a notice appears when the limit cannot be saved", async () => {
+test("a notice appears when the goal cannot be saved", async () => {
   await open("/en/b1/cards");
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("full");
   });
-  await userEvent.selectOptions(limitSelect(), "5");
+  await userEvent.selectOptions(goalSelect(), "5");
   expect(screen.getByText(/^Your progress cannot be saved/)).toBeDefined();
-  expect(limitSelect().value).toBe("5");
+  expect(goalSelect().value).toBe("5");
 });
 
 test("the prerendered page has titles and totals, but nothing from storage", async () => {
@@ -179,17 +213,14 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   expect(read).not.toHaveBeenCalled();
   expect(page.querySelector("select")!.disabled).toBe(true);
   expect(page.querySelector("select")!.selectedOptions[0].text).toBe("…");
-  expect(page.textContent).toContain("New cards left today: …");
+  expect(page.textContent).toContain("Today's goal: … / … new cards");
   expect(
     [...page.querySelector("li")!.querySelectorAll("h3, p")].map(
       (element) => element.textContent,
     ),
   ).toEqual([
     "Bread & butter",
-    "Cards: 5",
-    "New: …",
-    "Learning: …",
-    "Known: …",
+    "Cards practiced: … / 5",
     "To repeat today: …",
   ]);
   expect(page.textContent).not.toContain("invented word");

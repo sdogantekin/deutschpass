@@ -6,6 +6,7 @@ import {
   startCardSession,
   useCardSession,
 } from "../b1/card-session";
+import { newCardsLeft } from "../b1/daily";
 import { selectCards } from "../b1/selection";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { useToday } from "../lib/use-today";
@@ -27,15 +28,23 @@ export function Flashcards({
   const today = useToday();
   const heading = useRef<HTMLHeadingElement>(null); // of what is on screen
 
-  function handleStart() {
+  function handleStart(newCount: number) {
     if (!progress || !today) return;
-    const { due, fresh } = selectCards(deck.cards, progress, today, Math.random);
+    const { due, fresh } = selectCards(
+      deck.cards,
+      progress.cards,
+      newCount,
+      today,
+      Math.random,
+    );
     if (due.length + fresh.length === 0) return;
     changeAndFocus(() => startCardSession(deck.id, [...due, ...fresh]), heading);
     track("flashcard_session_started", {
       deck_id: deck.id,
       due_count: due.length,
       new_count: fresh.length,
+      beyond_goal:
+        fresh.length > newCardsLeft(progress.cardDay, progress.newCardLimit, today),
     });
   }
 

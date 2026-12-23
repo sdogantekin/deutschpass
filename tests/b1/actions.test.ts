@@ -1,6 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Card, Rating } from "../../src/b1/card";
+import { EXTRA_NEW_CARDS, newCardsLeft } from "../../src/b1/daily";
 import { selectCards } from "../../src/b1/selection";
 import { localDay } from "../../src/lib/day";
 import {
@@ -70,14 +71,17 @@ function expectNoWrite(action: () => void): void {
   write.mockRestore();
 }
 
-function select(cards: Card[]) {
+/** With new cards up to the goal, if no other number is asked for. */
+function select(cards: Card[], newCount?: number) {
   const today = localDay(Date.now());
-  return selectCards(cards, snapshot().progress, today, seededRandom(1));
+  const { cards: saved, cardDay, newCardLimit } = snapshot().progress;
+  const count = newCount ?? newCardsLeft(cardDay, newCardLimit, today);
+  return selectCards(cards, saved, count, today, seededRandom(1));
 }
 
 /** Studies like the session page will (D35). Returns the number of new cards. */
-function study(cards: Card[], ratings: Rating[] = []): number {
-  const { due, fresh } = select(cards);
+function study(cards: Card[], ratings: Rating[] = [], newCount?: number): number {
+  const { due, fresh } = select(cards, newCount);
   const { deckId } = cards[0];
   session.startCardSession(deckId, [...due, ...fresh]);
   for (let turn = 0; ; turn++) {
@@ -160,21 +164,35 @@ test("a repeat after Again stays due tomorrow, whatever its rating", () => {
   expect(saved().cardDay?.newCards).toBe(2);
 });
 
-test("the daily limit holds over several sessions, decks, and a reload", async () => {
+test("the daily goal counts over several sessions, decks, and a reload", async () => {
   expect(study(alltag.slice(0, 4))).toBe(4);
   expect(study(wohnen.slice(0, 3))).toBe(3);
   await load(saved());
   expect(study(alltag)).toBe(3);
   expect(select(wohnen)).toEqual({ due: [], fresh: [] });
 
-  actions.chooseNewCardLimit(20);
+  actions.chooseNewCardGoal(20);
   expect(study(wohnen)).toBe(10);
-  actions.chooseNewCardLimit(5);
+  actions.chooseNewCardGoal(5);
   expect(select(wohnen).fresh).toEqual([]);
 
   setTime("2026-12-24T00:00");
   expect(study(wohnen)).toBe(5);
   expect(study(alltag)).toBe(0);
+});
+
+test("extra cards after the goal count for the day, and the next day starts again", () => {
+  expect(study(alltag)).toBe(10);
+  expect(study(wohnen, [], EXTRA_NEW_CARDS)).toBe(10);
+  expect(study(alltag, [], EXTRA_NEW_CARDS)).toBe(10);
+  expect(study(alltag, [], EXTRA_NEW_CARDS)).toBe(10);
+  expect(study(alltag, [], EXTRA_NEW_CARDS)).toBe(0); // all 30 are started
+  expect(saved().cardDay).toEqual({ day: "2026-12-23", newCards: 40, streak: 1 });
+  expect(select(wohnen).fresh).toEqual([]);
+
+  setTime("2026-12-24T00:00");
+  expect(study(wohnen)).toBe(10);
+  expect(saved().cardDay).toEqual({ day: "2026-12-24", newCards: 10, streak: 2 });
 });
 
 test("at midnight, a rating counts for the new day", () => {
@@ -247,14 +265,14 @@ test("the streak starts again after a day without cards", () => {
   expect(saved().cardDay?.streak).toBe(1);
 });
 
-test("the limit is saved, and choosing it again changes nothing", async () => {
+test("the goal is saved, and choosing it again changes nothing", async () => {
   await load(fullProgress());
-  actions.chooseNewCardLimit(30);
+  actions.chooseNewCardGoal(30);
   expect(saved()).toEqual({ ...fullProgress(), newCardLimit: 30 });
-  expectNoWrite(() => actions.chooseNewCardLimit(30));
+  expectNoWrite(() => actions.chooseNewCardGoal(30));
 });
 
-test("with full storage, ratings and the limit still count in memory", () => {
+test("with full storage, ratings and the goal still count in memory", () => {
   snapshot();
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new DOMException("full", "QuotaExceededError");

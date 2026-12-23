@@ -1,4 +1,4 @@
-import { newCardsLeft, streakOn } from "../b1/daily";
+import { streakOn } from "../b1/daily";
 import { DECKS } from "../b1/decks";
 import { deckStats } from "../b1/stats";
 import { useT } from "../i18n";
@@ -19,7 +19,7 @@ export function CardsToday() {
     );
   }
 
-  const { cards, cardDay, newCardLimit } = progress;
+  const { cards, cardDay } = progress;
   if (Object.keys(cards).length === 0) {
     return <p>{t("pages.b1.firstTime")}</p>;
   }
@@ -30,8 +30,6 @@ export function CardsToday() {
     today,
   );
   const streak = streakOn(cardDay, today);
-  const canLearnNew =
-    stats.new > 0 && newCardsLeft(cardDay, newCardLimit, today) > 0;
   // Do not ask for a card today if there is none to practice.
   const hasCards = stats.due > 0 || stats.new > 0;
   const isAtRisk = cardDay !== null && cardDay.day < today && streak > 0;
@@ -43,7 +41,7 @@ export function CardsToday() {
           {t("pages.cards.deck.due", { number: stats.due })}
         </p>
       ) : (
-        <p>{t(canLearnNew ? "pages.b1.onlyNew" : "pages.b1.nothingDue")}</p>
+        <p>{t(stats.new > 0 ? "pages.b1.onlyNew" : "pages.b1.nothingDue")}</p>
       )}
       {streak > 0 && <p>{t("streak", { count: streak })}</p>}
       {isAtRisk && hasCards && <p>{t("pages.b1.keepStreak")}</p>}

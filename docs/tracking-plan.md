@@ -21,7 +21,7 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Simulation pass rate | `exam_completed` with `passed = true` divided by all `exam_completed` | `exam_completed` | Yes, per attempt |
 | Flashcard session completion rate | `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions | `flashcard_session_started`, `flashcard_session_completed` | Yes, per session |
 | Studied-before share (planned, M2b) | Visits with at least one `flashcard_session_started` with `due_count` above 0, divided by visits with at least one `flashcard_session_started`, per week | `flashcard_session_started` | Yes, per visit, but only as a sign that people come back |
-| Beyond-goal share (planned, M2b) | Visits with at least one `flashcard_session_started` with `beyond_goal = true`, divided by visits with at least one `flashcard_session_started` with `new_count` above 0, per week | `flashcard_session_started` | Yes, per visit |
+| Beyond-goal share (M2b) | Visits with at least one `flashcard_session_started` with `beyond_goal = true`, divided by visits with at least one `flashcard_session_started` with `new_count` above 0, per week | `flashcard_session_started` | Yes, per visit |
 | Practice follow rate (planned, M2b) | `flashcard_session_completed` with `next_step = "practice"` that is followed in the same visit by `flashcard_practice_started`, before the next `flashcard_session_started`, divided by all `flashcard_session_completed` with `next_step = "practice"`, per week | `flashcard_session_completed`, `flashcard_practice_started`, `flashcard_session_started` | Yes, per completed session |
 | Tip read rate | `tip_completed` divided by `tip_opened` | `tip_opened`, `tip_completed` | Yes, per tip opening |
 
@@ -72,7 +72,7 @@ Exact rules and allowed values are in "M1 event details".
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `flashcard_session_started` | User starts a session with at least one card, for one deck or mixed, not a practice round | `deck_id`, `due_count`, `new_count` | implemented |
-| | Planned changes (M2b) | `deck_id` can be `mixed`; new property `beyond_goal` | planned |
+| | Planned changes (M2b) | `deck_id` can be `mixed` (planned); new property `beyond_goal` (implemented) | partly implemented |
 | `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" and not in a practice round | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | implemented |
 | | Planned change (M2b) | in a mixed session, `deck_id` is the deck of the card | planned |
 | `flashcard_session_completed` | The last card of a session is rated and does not come back | `deck_id`, `cards_reviewed`, `duration_sec` | implemented |
@@ -244,7 +244,7 @@ type M2Events = {
 };
 ```
 
-**Planned (M2b):** everything marked M2b is not in the code yet. Each part is added with its feature: `beyond_goal` in M2b-02, `"mixed"` and the maximum of 40 due cards in M2b-03, `next_step` and `flashcard_practice_started` in M2b-04. A mixed session has at most 70 cards: 40 due and 30 new (D40).
+**Planned (M2b):** the parts marked M2b are added with their feature: `beyond_goal` in M2b-02 (implemented), `"mixed"` and the maximum of 40 due cards in M2b-03, `next_step` and `flashcard_practice_started` in M2b-04. A mixed session has at most 70 cards: 40 due and 30 new (D40).
 
 ### Rules for all M2 events
 - Nothing fires during prerendering, on page load, on reload, on a UI language switch, or when saved progress is read. There is no exception.

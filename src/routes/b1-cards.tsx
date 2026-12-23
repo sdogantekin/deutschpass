@@ -1,9 +1,8 @@
 import type { MetaArgs } from "react-router";
 import { DECKS } from "../b1/decks";
 import { BackLink } from "../components/back-link";
+import { DailyGoal } from "../components/daily-goal";
 import { DeckLink } from "../components/deck-link";
-import { NewCardLimitChoice } from "../components/new-card-limit-choice";
-import { NewCardsLeft } from "../components/new-cards-left";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
@@ -27,22 +26,17 @@ export default function B1Cards() {
       {HAS_DRAFTS && (
         <p className="mt-2 text-sm text-muted">{t("pages.cards.draft")}</p>
       )}
+      <div className="mt-6 wrap-break-word">
+        <DailyGoal />
+      </div>
       <section className="mt-8 wrap-break-word">
         <h2 className="text-xl font-bold">{t("pages.cards.choose")}</h2>
-        <p className="mt-2 text-muted">{t("pages.cards.stages")}</p>
-        <div className="mt-2">
-          <NewCardsLeft />
-        </div>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
           {DECKS.map((deck) => (
             <DeckLink key={deck.id} deck={deck} />
           ))}
         </ul>
       </section>
-      {/* Below the decks, because it is rarely changed. */}
-      <div className="mt-10">
-        <NewCardLimitChoice />
-      </div>
     </>
   );
 }

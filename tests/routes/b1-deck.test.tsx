@@ -96,7 +96,7 @@ test("a whole session: events, saved ratings, focus, progress, and summary", asy
 
   await press("Start");
   expect(events()).toEqual([
-    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2 }],
+    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2, beyond_goal: false }],
   ]);
   // The due card comes first.
   expect(cardText()).toBe(
@@ -505,27 +505,17 @@ test("a double click on a rating rates only one card", async () => {
   expect(back()).toBeNull();
 });
 
-test.each<[string, Partial<Progress>, RegExp]>([
-  [
-    "limit reached",
-    { cardDay: { day: TODAY, newCards: 10, streak: 1 } },
-    /^You have reached your daily limit of 10 new cards/,
-  ],
-  [
-    "nothing due",
-    {
-      cards: Object.fromEntries(
-        [1, 2, 3].map((n) => [`eins-00${n}`, { box: 2, due: "2026-03-11" }]),
-      ),
-    },
-    /^You have already started all cards/,
-  ],
-])("%s: no start button, but a way back to the decks", async (_, progress, text) => {
-  save(progress);
+const laterOn = (...ids: string[]): Progress["cards"] =>
+  Object.fromEntries(ids.map((id) => [id, { box: 2, due: "2026-03-13" }]));
+const GOAL_REACHED = { day: TODAY, newCards: 10, streak: 1 };
+
+test("all cards started and nothing due: no button, but a way back to the decks", async () => {
+  save({ cards: laterOn("eins-001", "eins-002", "eins-003"), cardDay: GOAL_REACHED });
   const router = await open();
   expect(heading().textContent).toBe("Done for today");
-  expect(screen.getByText(text)).toBeDefined();
-  expect(screen.queryByRole("button", { name: "Start" })).toBeNull();
+  expect(screen.getByText(/^You have already started all cards/)).toBeDefined();
+  expect(screen.queryByText(/goal/)).toBeNull();
+  expect(within(screen.getByRole("main")).queryByRole("button")).toBeNull();
 
   wait();
   await user.click(screen.getByRole("link", { name: "See all decks" }));
@@ -533,7 +523,125 @@ test.each<[string, Partial<Progress>, RegExp]>([
   expect(track).not.toHaveBeenCalled();
 });
 
-test("with the limit reached, due cards can still be repeated", async () => {
+test.each([
+  [
+    "/tr/b1/cards/eins",
+    "Bugünkü hedefin tamam!",
+    "Bugünkü hedef: 10 / 10 yeni kart",
+    "İstersen devam edebilirsin. Ne kadar çok yeni kart çalışırsan, sonraki günlerde o kadar çok kart tekrar edersin.",
+    "3 yeni kart daha çalış",
+    "Bütün desteleri gör",
+  ],
+  [
+    "/en/b1/cards/eins",
+    "You have reached today's goal!",
+    "Today's goal: 10 / 10 new cards",
+    "You can keep going. The more new cards you practice, the more cards you will repeat on later days.",
+    "Practice 3 more new cards",
+    "See all decks",
+  ],
+])("%s: with the goal reached, more new cards are offered", async (...args) => {
+  const [url, title, goal, text, more, link] = args;
+  save({ cardDay: GOAL_REACHED });
+  await open(url);
+  expect(heading().textContent).toBe(title);
+  expect(screen.getByText(goal)).toBeDefined();
+  expect(screen.getByText(text)).toBeDefined();
+  expect(screen.getByRole("link", { name: link })).toBeDefined();
+  expect(track).not.toHaveBeenCalled();
+
+  await press(more);
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 3, beyond_goal: true }],
+  ]);
+  expect(document.activeElement).toBe(heading());
+  expect(heading().textContent).toContain("eins-001");
+});
+
+test("10 more new cards, again and again, until the deck has none left", async () => {
+  decks[0] = createDeck("eins", 1, 21);
+  save({ cardDay: GOAL_REACHED });
+  await open();
+  for (const [name, count] of [
+    ["Practice 10 more new cards", 10],
+    ["Practice 10 more new cards", 10],
+    ["Practice 1 more new card", 1],
+  ] as const) {
+    const sent = events().length;
+    await press(name);
+    expect(events().slice(sent)).toEqual([
+      ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: count, beyond_goal: true }],
+    ]);
+    await user.keyboard(" 3".repeat(count));
+    expect(heading().textContent).toBe("Session finished");
+    await press("Back to the start of this deck");
+  }
+  expect(heading().textContent).toBe("Done for today");
+  expect(Object.keys(saved().cards)).toHaveLength(21);
+  expect(saved().cardDay).toEqual({ day: TODAY, newCards: 31, streak: 1 });
+  expect(saved().newCardLimit).toBe(10);
+});
+
+test("after a reload in the middle of extra cards, a full 10 is offered again", async () => {
+  decks[0] = createDeck("eins", 1, 20);
+  save({ cardDay: GOAL_REACHED });
+  await open();
+  await press("Practice 10 more new cards");
+  await user.keyboard(" 3 3");
+  await open();
+  expect(screen.getByText("Today's goal: 12 / 10 new cards")).toBeDefined();
+  expect(button("Practice 10 more new cards")).toBeDefined();
+});
+
+test("a first session with the whole goal is not beyond it", async () => {
+  decks[0] = createDeck("eins", 1, 12);
+  await open();
+  await press("Start");
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 10, beyond_goal: false }],
+  ]);
+});
+
+test("a session up to the goal takes only what is left of it", async () => {
+  save({ cardDay: { ...GOAL_REACHED, newCards: 8 } });
+  await open();
+  expect(screen.getByText("To repeat: 0. New: 2.")).toBeDefined();
+  await press("Start");
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 2, beyond_goal: false }],
+  ]);
+});
+
+test("the next day and a higher goal offer a normal start again", async () => {
+  save({ cardDay: GOAL_REACHED });
+  await open();
+  expect(button(/^Practice 3 more/)).toBeDefined();
+  otherTabSaves({ cardDay: GOAL_REACHED, newCardLimit: 20 });
+  expect(screen.getByText("To repeat: 0. New: 3.")).toBeDefined();
+  otherTabSaves({ cardDay: GOAL_REACHED, newCardLimit: 5 });
+  expect(screen.getByText("Today's goal: 10 / 5 new cards")).toBeDefined();
+
+  vi.setSystemTime(new Date("2026-03-11T00:00"));
+  act(() => {
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  expect(screen.queryByRole("button", { name: /more/ })).toBeNull();
+  await press("Start");
+  expect(events()).toEqual([
+    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 3, beyond_goal: false }],
+  ]);
+});
+
+test("the deck page explains the counts", async () => {
+  save({ cards: { ...laterOn("eins-001"), "eins-002": { box: 4, due: "2026-04-01" } } });
+  await open();
+  for (const text of ["Cards: 3", "New: 1", "Learning: 1", "Known: 1", "To repeat today: 0"]) {
+    expect(screen.getByText(text)).toBeDefined();
+  }
+  expect(screen.getByText(/^A card you have practiced shows as “Learning”/)).toBeDefined();
+});
+
+test("with the goal reached, due cards come first", async () => {
   save({
     cards: { "eins-001": { box: 1, due: TODAY } },
     cardDay: { day: TODAY, newCards: 10, streak: 1 },
@@ -542,12 +650,13 @@ test("with the limit reached, due cards can still be repeated", async () => {
   expect(screen.getByText("To repeat: 1. New: 0.")).toBeDefined();
   await press("Start");
   expect(events()).toEqual([
-    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 0 }],
+    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 0, beyond_goal: false }],
   ]);
 });
 
 test("no session starts if no cards are left at the click", async () => {
-  vi.doMock("../../src/b1/selection", () => ({
+  vi.doMock("../../src/b1/selection", async (original) => ({
+    ...(await original<object>()),
     selectCards: () => ({ due: [], fresh: [] }),
   }));
   await open();
@@ -659,8 +768,8 @@ test("starting another deck ends the session, with one event for the new start",
   await act(() => router.navigate(URL));
   expect(heading().textContent).toBe("How it works");
   expect(events()).toEqual([
-    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 3 }],
-    ["flashcard_session_started", { deck_id: "zwei", due_count: 0, new_count: 2 }],
+    ["flashcard_session_started", { deck_id: "eins", due_count: 0, new_count: 3, beyond_goal: false }],
+    ["flashcard_session_started", { deck_id: "zwei", due_count: 0, new_count: 2, beyond_goal: false }],
   ]);
 });
 
@@ -680,7 +789,7 @@ test("the same deck can start again after the summary", async () => {
   expect(events()).toHaveLength(sent);
   await press("Start");
   expect(events().slice(sent)).toEqual([
-    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2 }],
+    ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2, beyond_goal: false }],
   ]);
   expect(cardText()).toMatch(/^Cards finished: 0 of 3\./);
 });
@@ -688,7 +797,7 @@ test("the same deck can start again after the summary", async () => {
 // An old summary would hide the cards that are due now (M2-12).
 test.each([
   ["the next day", "2026-03-11T08:00", 10, "To repeat: 1. New: 2."],
-  ["after raising the limit", `${TODAY}T13:00`, 20, "To repeat: 0. New: 2."],
+  ["after raising the goal", `${TODAY}T13:00`, 20, "To repeat: 0. New: 2."],
 ] as const)("%s, a finished deck opens with its start screen", async (...args) => {
   const [, now, newCardLimit, counts] = args;
   save({ cardDay: { day: TODAY, newCards: 9, streak: 1 } });

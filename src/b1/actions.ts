@@ -3,7 +3,7 @@
 
 import { localDay } from "../lib/day";
 import { updateProgress } from "../progress";
-import type { NewCardLimit, Rating } from "./card";
+import type { NewCardGoal, Rating } from "./card";
 import { afterRating } from "./daily";
 import { isDue, rate } from "./srs";
 
@@ -24,10 +24,10 @@ export function rateCard(cardId: string, rating: Rating): void {
   });
 }
 
-export function chooseNewCardLimit(limit: NewCardLimit): void {
+export function chooseNewCardGoal(goal: NewCardGoal): void {
   updateProgress((progress) =>
-    progress.newCardLimit === limit
+    progress.newCardLimit === goal
       ? progress
-      : { ...progress, newCardLimit: limit },
+      : { ...progress, newCardLimit: goal },
   );
 }

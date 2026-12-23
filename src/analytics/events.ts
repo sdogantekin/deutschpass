@@ -27,6 +27,7 @@ export type AnalyticsEvents = {
     deck_id: string;
     due_count: number;
     new_count: number;
+    beyond_goal: boolean;
   };
   flashcard_rated: { deck_id: string; rating: Rating; is_new: boolean };
   flashcard_session_completed: {

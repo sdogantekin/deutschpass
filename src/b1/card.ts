@@ -4,10 +4,10 @@ export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv", "phrase", "other"]
 export const ARTICLES = ["der", "die", "das"] as const;
 export const CARD_STATUSES = ["draft", "reviewed"] as const;
 export const RATINGS = ["again", "hard", "good", "easy"] as const;
-export const NEW_CARD_LIMITS = [5, 10, 20, 30] as const;
+export const NEW_CARD_GOALS = [5, 10, 20, 30] as const;
 
 export type Rating = (typeof RATINGS)[number];
-export type NewCardLimit = (typeof NEW_CARD_LIMITS)[number];
+export type NewCardGoal = (typeof NEW_CARD_GOALS)[number];
 
 export type Card = {
   id: string; // "behoerden-001", never reused (D31)

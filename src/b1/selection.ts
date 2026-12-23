@@ -3,15 +3,27 @@ import type { Progress } from "../progress/progress";
 import type { Card } from "./card";
 import { newCardsLeft } from "./daily";
 import { isDue } from "./srs";
+import { deckStats } from "./stats";
+
+/** What a start screen offers: due cards, new cards up to the goal, and all new cards. */
+export function cardsForToday(
+  cards: Card[],
+  progress: Pick<Progress, "cards" | "cardDay" | "newCardLimit">,
+  today: string,
+): { due: number; fresh: number; unseen: number } {
+  const { due, new: unseen } = deckStats(cards, progress.cards, today);
+  const left = newCardsLeft(progress.cardDay, progress.newCardLimit, today);
+  return { due, fresh: Math.min(unseen, left), unseen };
+}
 
 /** Returns card ids of one deck. A session is `due` followed by `fresh`. */
 export function selectCards(
   cards: Card[],
-  progress: Pick<Progress, "cards" | "cardDay" | "newCardLimit">,
+  saved: Progress["cards"],
+  newCount: number,
   today: string,
   random: () => number,
 ): { due: string[]; fresh: string[] } {
-  const saved = progress.cards;
   const ids = cards.map(({ id }) => id);
   const due = ids.filter((id) => isDue(saved[id], today));
   const fresh = ids.filter((id) => saved[id] === undefined);
@@ -20,10 +32,7 @@ export function selectCards(
     due: shuffle(due, random).sort((a, b) =>
       compareDays(saved[a].due, saved[b].due),
     ),
-    fresh: fresh.slice(
-      0,
-      newCardsLeft(progress.cardDay, progress.newCardLimit, today),
-    ),
+    fresh: fresh.slice(0, newCount),
   };
 }
 

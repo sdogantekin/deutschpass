@@ -75,10 +75,11 @@
       "close": "Close"
     }
   },
-  "newCardLimit": {
-    "label": "New cards per day",
-    "hint": "This limit counts for all decks together. Cards you repeat do not count.",
-    "left": "New cards left today: {{number}}"
+  "dailyGoal": {
+    "today": "Today's goal: {{number}} / {{goal}} new cards",
+    "hint": "This goal is for all decks together, and cards you repeat do not count. You can still practice more new cards after you reach it.",
+    "change": "Change the goal",
+    "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
   },
   "streak_one": "Practice streak: {{count}} day",
   "streak_other": "Practice streak: {{count}} days",
@@ -347,8 +348,8 @@
       "intro": "Learn words for the B1 exam, topic by topic.",
       "draft": "The translations on the cards are unofficial drafts, not reviewed yet.",
       "choose": "Choose a deck",
-      "stages": "Open a deck to start with new cards. A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
       "deck": {
+        "started": "Cards practiced: {{number}} / {{total}}",
         "cards": "Cards: {{number}}",
         "new": "New: {{number}}",
         "learning": "Learning: {{number}}",
@@ -364,11 +365,15 @@
         "look": "Look at the German word and try to remember its meaning. Then tap the card or the button to see the answer.",
         "rate": "After that, say whether you remembered it. If you did not, choose “Not remembered”: the card comes back in this session. The easier it was, the later you see it again."
       },
+      "stages": "A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
       "session": "To repeat: {{due}}. New: {{fresh}}.",
       "start": "Start",
       "done": {
         "heading": "Done for today",
-        "limit": "You have reached your daily limit of {{number}} new cards for all decks, and no card in this deck needs repeating today. There will be more new cards tomorrow. You can change the limit on the page with all decks.",
+        "goalHeading": "You have reached today's goal!",
+        "goal": "You can keep going. The more new cards you practice, the more cards you will repeat on later days.",
+        "more_one": "Practice {{count}} more new card",
+        "more_other": "Practice {{count}} more new cards",
         "nothingDue": "You have already started all cards in this deck, and none of them needs repeating today. Each card comes back when it is time to repeat it."
       },
       "toDecks": "See all decks",

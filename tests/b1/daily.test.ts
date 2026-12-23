@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { afterRating, newCardsLeft, streakOn } from "../../src/b1/daily";
+import { afterRating, newCardsLeft, newCardsOn, streakOn } from "../../src/b1/daily";
 
 const TODAY = "2026-12-23";
 const on = (day: string) => ({ day, newCards: 4, streak: 6 });
@@ -37,7 +37,15 @@ test.each([
   });
 });
 
-test("the limit of new cards counts for one day", () => {
+test("the new cards of a day are counted beyond the goal, and only for that day", () => {
+  expect(newCardsOn(null, TODAY)).toBe(0);
+  expect(newCardsOn(on(TODAY), TODAY)).toBe(4);
+  expect(newCardsOn({ ...on(TODAY), newCards: 45 }, TODAY)).toBe(45);
+  expect(newCardsOn(on("2026-12-22"), TODAY)).toBe(0);
+  expect(newCardsOn(on("2026-12-24"), TODAY)).toBe(0); // the clock was set back
+});
+
+test("the goal of new cards counts for one day", () => {
   expect(newCardsLeft(null, 10, TODAY)).toBe(10);
   expect(newCardsLeft(on(TODAY), 10, TODAY)).toBe(6);
   expect(newCardsLeft(on("2026-12-22"), 10, TODAY)).toBe(10);
@@ -45,11 +53,12 @@ test("the limit of new cards counts for one day", () => {
   expect(newCardsLeft(on("2026-12-24"), 10, TODAY)).toBe(10);
 });
 
-test("a changed limit applies on the same day and never goes below 0", () => {
+test("a changed goal applies on the same day and never goes below 0", () => {
   const last = { day: TODAY, newCards: 10, streak: 1 };
   expect(newCardsLeft(last, 10, TODAY)).toBe(0);
   expect(newCardsLeft(last, 20, TODAY)).toBe(10);
   expect(newCardsLeft(last, 5, TODAY)).toBe(0);
+  expect(newCardsLeft({ ...last, newCards: 25 }, 20, TODAY)).toBe(0);
 });
 
 test("the streak is shown until a whole day is missed", () => {

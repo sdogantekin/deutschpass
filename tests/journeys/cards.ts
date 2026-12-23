@@ -127,25 +127,37 @@ export async function openTab(url: string) {
     const keepStreak = text().includes("to keep your streak");
 
     await goTo("/en/b1/cards");
-    const left = numberAfter("New cards left today");
-    const items = [...main().querySelectorAll("li")];
-    const counts = items.map((item) =>
-      ["New", "Learning", "Known", "To repeat today"].map((label) =>
-        numberAfter(label, item),
-      ),
-    );
-    expect(counts.reduce((sum, [, , , ofDeck]) => sum + ofDeck, 0)).toBe(due);
+    const goal = /Today's goal: (\d+ \/ \d+) new cards/.exec(text())?.[1];
+    const items = [...main().querySelectorAll("li")].map((item) => ({
+      title: item.querySelector("a")!.textContent!,
+      started: numberAfter("Cards practiced", item),
+      due: numberAfter("To repeat today", item),
+    }));
+    expect(items.reduce((sum, item) => sum + item.due, 0)).toBe(due);
 
-    // Learning, known, and due cards of each deck that was started. The number of
-    // new cards depends on the size of the deck, so it is only checked in the sum.
+    // Learning, known, and due cards of each deck that was started. The page of a
+    // running session has no counts, so then only the started and due cards.
     const decks: Record<string, number[]> = {};
-    items.forEach((item, index) => {
-      const url = item.querySelector("a")!.getAttribute("href")!;
-      const [fresh, learning, known, dueInDeck] = counts[index];
-      expect(fresh + learning + known).toBe(numberAfter("Cards", item));
-      if (learning + known > 0) decks[url.split("/").at(-1)!] = [learning, known, dueInDeck];
-    });
-    return { streak, keepStreak, practiced, due, left, decks };
+    for (const item of items.filter(({ started }) => started > 0)) {
+      const link = within(main()).getByRole("link", { name: item.title });
+      await act(async () => {
+        fireEvent.click(link); // by keyboard, so the clock can stand still
+      });
+      const id = router.state.location.pathname.split("/").at(-1)!;
+      if (main().querySelector("article")) {
+        decks[id] = [item.started, item.due];
+      } else {
+        const [fresh, learning, known, dueInDeck, all] = [
+          "New", "Learning", "Known", "To repeat today", "Cards",
+        ].map((label) => numberAfter(label));
+        expect(learning + known).toBe(item.started);
+        expect(fresh + learning + known).toBe(all);
+        expect(dueInDeck).toBe(item.due);
+        decks[id] = [learning, known, dueInDeck];
+      }
+      await goTo("/en/b1/cards");
+    }
+    return { streak, keepStreak, practiced, due, goal, decks };
   }
 
   return { router, root, main, text, goTo, click, press, showAnswer, cardId, rate, ratingButtons, numbers };

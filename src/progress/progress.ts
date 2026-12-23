@@ -1,4 +1,4 @@
-import { NEW_CARD_LIMITS, type NewCardLimit } from "../b1/card";
+import { NEW_CARD_GOALS, type NewCardGoal } from "../b1/card";
 import { STATE_CODES, type StateCode } from "../citizenship/question";
 import { isDay } from "../lib/day";
 
@@ -36,7 +36,7 @@ export type CardProgress = {
 
 export type CardDay = {
   day: string; // last day with a rated card
-  newCards: number; // new cards introduced on that day
+  newCards: number; // new cards introduced on that day, also beyond the goal
   streak: number; // days in a row, up to and with that day
 };
 
@@ -51,7 +51,8 @@ export type Progress = {
   exam: RunningExam | null;
   study: StudyPlace;
   cards: Record<string, CardProgress>; // by card id; no entry: new card
-  newCardLimit: NewCardLimit;
+  // The daily goal. Named after the limit it was at first, so that saved data stays valid (D39).
+  newCardLimit: NewCardGoal;
   cardDay: CardDay | null; // null: no card rated yet
 };
 
@@ -161,7 +162,7 @@ export function parseProgress(raw: string, steps = STEPS): ParsedProgress {
       (value) => isObject(value) && Object.values(value).every(isCardProgress),
     ),
     newCardLimit: field("newCardLimit", (value) =>
-      (NEW_CARD_LIMITS as readonly unknown[]).includes(value),
+      (NEW_CARD_GOALS as readonly unknown[]).includes(value),
     ),
     cardDay: field("cardDay", (value) => value === null || isCardDay(value)),
   };

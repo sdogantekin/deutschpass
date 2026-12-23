@@ -122,9 +122,9 @@ test.each([
 });
 
 test.each([
-  ["/tr/b1", "Bugün tekrar edilecek kartın yok."],
-  ["/en/b1", "You have no cards to repeat today."],
-])("%s does not offer new cards after the daily limit", async (url, text) => {
+  ["/tr/b1", "Bugün tekrar edilecek kartın yok, ama yeni kartlar öğrenebilirsin."],
+  ["/en/b1", "You have no cards to repeat today, but you can learn new ones."],
+])("%s still offers new cards after the daily goal", async (url, text) => {
   save({
     cards: ONE_LATER,
     newCardLimit: 5,

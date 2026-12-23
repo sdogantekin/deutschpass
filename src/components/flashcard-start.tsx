@@ -1,13 +1,13 @@
 import type { Ref } from "react";
 import type { DeckFile } from "../b1/card";
-import { newCardsLeft } from "../b1/daily";
-import { deckStats } from "../b1/stats";
+import { EXTRA_NEW_CARDS, newCardsOn } from "../b1/daily";
+import { cardsForToday } from "../b1/selection";
 import { useT } from "../i18n";
 import type { Progress } from "../progress";
 import { ButtonLink } from "./button-link";
 import { DeckCounts } from "./deck-counts";
 
-/** The counts of the deck, and the start button if there is something to do. */
+/** The counts of the deck, and a start button as long as it has due or new cards. */
 export function FlashcardStart({
   deck,
   progress,
@@ -19,21 +19,15 @@ export function FlashcardStart({
   progress: Progress | undefined; // undefined while prerendering and hydrating
   today: string | null; // null as well
   headingRef: Ref<HTMLHeadingElement>;
-  onStart: () => void;
+  onStart: (newCount: number) => void;
 }) {
   const t = useT();
   const hasDrafts = deck.cards.some(({ status }) => status === "draft");
   // Not with selectCards, which needs a random number (D35).
-  const stats =
-    progress && today ? deckStats(deck.cards, progress.cards, today) : null;
-  const fresh =
-    stats && progress && today
-      ? Math.min(
-          stats.new,
-          newCardsLeft(progress.cardDay, progress.newCardLimit, today),
-        )
-      : 0;
-  const isDone = stats !== null && stats.due + fresh === 0;
+  const offer =
+    progress && today ? cardsForToday(deck.cards, progress, today) : null;
+  const isDone = offer !== null && offer.due + offer.fresh === 0;
+  const extra = isDone ? Math.min(EXTRA_NEW_CARDS, offer.unseen) : 0;
 
   return (
     <>
@@ -46,16 +40,28 @@ export function FlashcardStart({
         tabIndex={-1}
         className="mt-6 scroll-mt-4 text-xl font-bold outline-none"
       >
-        {t(isDone ? "pages.deck.done.heading" : "pages.deck.how.heading")}
+        {!isDone && t("pages.deck.how.heading")}
+        {isDone &&
+          t(extra > 0 ? "pages.deck.done.goalHeading" : "pages.deck.done.heading")}
       </h2>
       {isDone ? (
         <>
-          <p className="mt-2">
-            {stats.new > 0
-              ? t("pages.deck.done.limit", { number: progress?.newCardLimit })
-              : t("pages.deck.done.nothingDue")}
-          </p>
-          <ButtonLink page="cards">{t("pages.deck.toDecks")}</ButtonLink>
+          {extra > 0 && progress && today ? (
+            <>
+              <p className="mt-2 font-bold">
+                {t("dailyGoal.today", {
+                  number: newCardsOn(progress.cardDay, today),
+                  goal: progress.newCardLimit,
+                })}
+              </p>
+              <p className="mt-2">{t("pages.deck.done.goal")}</p>
+            </>
+          ) : (
+            <p className="mt-2">{t("pages.deck.done.nothingDue")}</p>
+          )}
+          <ButtonLink page="cards" quiet={extra > 0}>
+            {t("pages.deck.toDecks")}
+          </ButtonLink>
         </>
       ) : (
         <>
@@ -63,18 +69,23 @@ export function FlashcardStart({
           <p className="mt-2">{t("pages.deck.how.rate")}</p>
         </>
       )}
-      {stats && !isDone && (
+      <p className="mt-4 text-muted">{t("pages.deck.stages")}</p>
+      {offer && (!isDone || extra > 0) && (
         // Always in view on a phone. See "sticky-bar" in app.css.
         <div className="sticky-bar mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page py-3">
-          <p className="flex-1">
-            {t("pages.deck.session", { due: stats.due, fresh })}
-          </p>
+          {!isDone && (
+            <p className="flex-1">
+              {t("pages.deck.session", { due: offer.due, fresh: offer.fresh })}
+            </p>
+          )}
           <button
             type="button"
-            onClick={onStart}
-            className="min-h-12 rounded-xl border-2 border-link px-6 font-bold text-link"
+            onClick={() => onStart(isDone ? EXTRA_NEW_CARDS : offer.fresh)}
+            className="min-h-12 rounded-xl border-2 border-link px-6 py-2 font-bold text-link"
           >
-            {t("pages.deck.start")}
+            {isDone
+              ? t("pages.deck.done.more", { count: extra })
+              : t("pages.deck.start")}
           </button>
         </div>
       )}

@@ -75,10 +75,11 @@
       "close": "Kapat"
     }
   },
-  "newCardLimit": {
-    "label": "Günlük yeni kart sayısı",
-    "hint": "Bu sınır tüm desteler için ortaktır. Tekrar ettiğin kartlar sayılmaz.",
-    "left": "Bugün kalan yeni kart: {{number}}"
+  "dailyGoal": {
+    "today": "Bugünkü hedef: {{number}} / {{goal}} yeni kart",
+    "hint": "Bu hedef bütün desteler için ortaktır, tekrar ettiğin kartlar sayılmaz. Hedefine ulaştıktan sonra da yeni kart çalışabilirsin.",
+    "change": "Hedefi değiştir",
+    "allStarted": "Bütün kartlara başladın. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
   },
   "streak_one": "Üst üste çalıştığın gün sayısı: {{count}}",
   "streak_other": "Üst üste çalıştığın gün sayısı: {{count}}",
@@ -347,8 +348,8 @@
       "intro": "B1 sınavı için kelimeleri konu konu öğren.",
       "draft": "Kartlardaki çeviriler resmî olmayan taslaklardır, henüz kontrol edilmedi.",
       "choose": "Bir deste seç",
-      "stages": "Yeni kartlarla başlamak için bir deste aç. Çalıştığın kart, onu birkaç kez hatırlayana kadar “Çalışılıyor” olarak görünür. Sonra “Öğrenildi” olur ve daha seyrek karşına çıkar.",
       "deck": {
+        "started": "Çalıştığın kart: {{number}} / {{total}}",
         "cards": "Kart sayısı: {{number}}",
         "new": "Yeni: {{number}}",
         "learning": "Çalışılıyor: {{number}}",
@@ -364,11 +365,15 @@
         "look": "Almanca kelimeye bak ve anlamını hatırlamaya çalış. Sonra cevabı görmek için karta veya düğmeye bas.",
         "rate": "Ardından anlamını hatırlayıp hatırlamadığını seç. Hatırlamadıysan “Hatırlamadım” düğmesine bas: kart bu çalışmada yeniden karşına çıkar. Ne kadar kolay hatırladıysan, kartı o kadar geç tekrar görürsün."
       },
+      "stages": "Çalıştığın kart, onu birkaç kez hatırlayana kadar “Çalışılıyor” olarak görünür. Sonra “Öğrenildi” olur ve daha seyrek karşına çıkar.",
       "session": "Tekrar edilecek: {{due}}. Yeni: {{fresh}}.",
       "start": "Başla",
       "done": {
         "heading": "Bugünlük bu kadar",
-        "limit": "Tüm desteler için günlük {{number}} yeni kart sınırına ulaştın ve bu destede bugün tekrar edilecek kart yok. Yarın yeni kartlarla devam edebilirsin. Sınırı, bütün destelerin olduğu sayfada değiştirebilirsin.",
+        "goalHeading": "Bugünkü hedefin tamam!",
+        "goal": "İstersen devam edebilirsin. Ne kadar çok yeni kart çalışırsan, sonraki günlerde o kadar çok kart tekrar edersin.",
+        "more_one": "{{count}} yeni kart daha çalış",
+        "more_other": "{{count}} yeni kart daha çalış",
         "nothingDue": "Bu destedeki bütün kartlara başladın ve bugün tekrar edilecek kart yok. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
       },
       "toDecks": "Bütün desteleri gör",
