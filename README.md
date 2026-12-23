@@ -82,8 +82,11 @@ Previews are made with the Vercel CLI. Link the folder once, then deploy:
 
 ```
 npx vercel link --project deutschpass
+npx vercel deploy --dry --json | jq -r '.files[].path' | sort | comm -23 - <(git ls-files | sort)
 npx vercel deploy
 ```
+
+The second command is a check and uploads nothing. It prints every file that would be uploaded but is not in git, so it must print nothing, not even an error. If it prints something, do not deploy, and fix `.vercelignore` first. The CLI did not follow `.gitignore` (M2-13), so add every new entry of `.gitignore` to `.vercelignore` too.
 
 Anyone with a preview link can open it. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
 
