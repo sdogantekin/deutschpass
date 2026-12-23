@@ -52,7 +52,7 @@ Fill in one block at the end of each milestone. The goal is to compare approache
 
 ### Milestone: M1 Citizenship test MVP
 
-Filled in at checkpoint 2, before the human tried the preview.
+Filled in at checkpoint 2, before the human tried the preview. The numbers do not include M1-23, which came from that try. The human's comment was added afterwards.
 
 - Approach: agent factory
 - Start and end time: 2026-12-22 15:47 (plan committed) to 2026-12-23 07:55 (M1-21 done)
@@ -68,7 +68,7 @@ Filled in at checkpoint 2, before the human tried the preview.
 - Human interventions (count and why): 9. Planned: plan, checkpoint 1. Choices: topics, `imageAlt`, and PDF marking; terms and tone. Corrections: too much focus on image rights; "telc B1" was too narrow. Three times "go on".
 - Gate failures (lint, test, validate:content, build): 0 in the orchestrator's runs before commits. One exam test failed by chance in about 1 of 60 runs, found by `code-reviewer` and fixed.
 - Rough cost or token usage, if known: at least 2.5 million tokens in the 11 agents of checkpoint 2 whose totals are known. The content agents of checkpoint 1 and the main session are not included.
-- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- Quality of the result (human rating 1 to 5) and short comment: no number given. Human, 2026-12-23: no problem with how things are going. On an iPhone 12 mini the content was fine, but reaching "Next" needed scrolling (fixed in M1-23).
 - What worked: (for the human) Orchestrator's note: a fresh reviewer for the whole app found a problem that the reviews of single screens had missed. Reviewers who broke the code on purpose found weak tests.
 - What did not: (for the human) Orchestrator's note: too much time went into image rights at the start. No agent could test Safari, a phone, or a screen reader.
 - Changes to make before the next milestone: (for the human) Orchestrator's note: check focus after Back and 200% text already in the first screen task.

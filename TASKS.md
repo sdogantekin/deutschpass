@@ -125,6 +125,7 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M1: set `lang="de"` on whole elements for German question text, instead of `MarkGerman`.
 - M1: the task that creates `validate:content` also adds it as a step in the CI workflow.
 - M1: check focus after going back to a long, scrolled page, because the focused `h1` is then outside the visible area.
+- M2, first task: the study place (scope and question) survives a reload (D28).
 - M2: define exactly when `flashcard_session_completed` fires, for example when a session is left early.
 - M3: `tip_completed` fires at most once per tip opening.
 - M4: reconsider the title of `404.html` without JavaScript, and disclaimers and legal links on the bilingual pages (`/` and not-found).
@@ -159,3 +160,4 @@ None.
 - [x] M1 plan and P1 to P5 approved (2026-12-22)
 - [x] M1 checkpoint 1: data approved (2026-12-23)
 - [x] M1 checkpoint 2: result approved (2026-12-23)
+- [x] M1 merged to `main`, way of working confirmed for M2 (2026-12-23)

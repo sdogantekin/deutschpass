@@ -461,3 +461,10 @@ Format for each entry: Context, Decision, Consequences, Date.
   - The state is sent as a code only and is treated as not personal. The human confirms this before analytics are switched on.
 - Consequences: Study mode is not measured. Exams that are never reopened have a start without an end. If the browser storage is full, an exam whose time is over cannot be removed, so `exam_completed` is sent again on each page load. This is accepted as rare (amended 2026-12-23, M1-20). Exact rules are in `docs/tracking-plan.md`.
 - Date: 2026-12-23 (product-analyst, checked by the orchestrator)
+
+## D28: The study place survives a reload
+
+- Context: D17 keeps the study place in memory only, so a reload starts study mode at question 1 again. With 300 general questions that is a long way back.
+- Decision: The study place (scope and position in each scope) is saved in the browser and restored after a reload. Built as the first task of M2. The `architect` decides the storage format before that, following D21 (versioning and migration), and what happens to the position in the state questions when the state changes.
+- Consequences: The stored data changes, so existing progress must be kept. Until the task is done, D17 describes the real behavior. Reading a question still does not count as seen (D23).
+- Date: 2026-12-23 (human)
