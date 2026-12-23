@@ -19,6 +19,45 @@
     "text": "Asıl metin henüz eklenmedi. Site sahibi metni yayından önce ekleyecek. Aşağıdaki başlıklar yalnızca taslaktır ve değişebilir.",
     "section": "[Yayından önce doldurulacak]"
   },
+  "storageNotice": {
+    "unsaved": "İlerlemen bu tarayıcıda kaydedilemiyor. Devam edebilirsin, ama sayfayı kapatınca veya yenileyince son değişikliklerin kaybolur.",
+    "newer": "İlerlemen Deutschpass'ın daha yeni bir sürümüyle kaydedilmiş. Onu görmek için sayfayı yenile. Şu an yaptığın değişiklikler kaydedilmiyor."
+  },
+  "catalog": {
+    "loading": "Sorular yükleniyor…",
+    "error": "Sorular yüklenemedi. İnternet bağlantını kontrol et ve sayfayı yenile.",
+    "reload": "Sayfayı yenile"
+  },
+  "stateChoice": {
+    "label": "Eyaletin",
+    "hint": "33 sorudan 3'ü, ana ikametinin (Erstwohnsitz) kayıtlı olduğu eyaletle ilgilidir.",
+    "none": "Eyaletini seç",
+    "loading": "Yükleniyor…"
+  },
+  "contentLanguage": {
+    "label": "Soruların dili",
+    "de": "Yalnızca Almanca",
+    "de_tr": "Almanca ve Türkçe",
+    "de_en": "Almanca ve İngilizce"
+  },
+  "states": {
+    "bw": "Baden-Württemberg",
+    "by": "Bayern",
+    "be": "Berlin",
+    "bb": "Brandenburg",
+    "hb": "Bremen",
+    "hh": "Hamburg",
+    "he": "Hessen",
+    "mv": "Mecklenburg-Vorpommern",
+    "ni": "Niedersachsen",
+    "nw": "Nordrhein-Westfalen",
+    "rp": "Rheinland-Pfalz",
+    "sl": "Saarland",
+    "sn": "Sachsen",
+    "st": "Sachsen-Anhalt",
+    "sh": "Schleswig-Holstein",
+    "th": "Thüringen"
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -40,7 +79,32 @@
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
       "description": "Almanya vatandaşlık testi (Einbürgerungstest) için Türkçe destekli alıştırmalar. Yakında.",
-      "heading": "Vatandaşlık testi (Einbürgerungstest)"
+      "heading": "Vatandaşlık testi (Einbürgerungstest)",
+      "intro": "Önce eyaletini ve soruların dilini seç. İkisini de istediğin zaman değiştirebilirsin.",
+      "questions": {
+        "heading": "Çalışacağın sorular",
+        "general": "Genel sorular",
+        "noState": "Eyalet soruları için eyaletini seç."
+      },
+      "modes": {
+        "heading": "Nasıl çalışabilirsin?",
+        "study": {
+          "name": "Öğrenme",
+          "text": "Soruları doğru cevapları ve açıklamalarıyla birlikte oku."
+        },
+        "practice": {
+          "name": "Alıştırma",
+          "text": "Soruları cevapla ve doğru olup olmadığını hemen gör."
+        },
+        "exam": {
+          "name": "Sınav simülasyonu",
+          "text": "60 dakikada 33 soru. Geçmek için en az 17 doğru cevap gerekir."
+        },
+        "review": {
+          "name": "Tekrar",
+          "text": "Yanlış cevapladığın veya kaydettiğin sorulara geri dön."
+        }
+      }
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",

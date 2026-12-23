@@ -18,6 +18,7 @@ const PAGES = [
   ["/datenschutz", "datenschutz"],
   ["/no-such-page", "notFound"],
   ["/about/no-such-page", "notFound"],
+  ["/test/no-such-page", "notFound"],
 ] as const;
 
 const heading = () => screen.getByRole("heading", { level: 1 });

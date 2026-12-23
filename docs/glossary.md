@@ -252,6 +252,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Bürgerinitiative | vatandaş girişimi | citizens' initiative | |
 | Bundesverdienstkreuz | Federal Liyakat Haçı | Federal Cross of Merit | |
 | Gaststättenerlaubnis | restoran işletme izni | restaurant licence | The rules differ by state |
+| Erstwohnsitz | ana ikamet | main residence | Used in the app texts |
 
 ## Festivals and customs
 

@@ -19,6 +19,45 @@
     "text": "The real text is missing. The site owner will add it before launch. The headings below are only a draft and may change.",
     "section": "[Placeholder: to be completed before launch]"
   },
+  "storageNotice": {
+    "unsaved": "Your progress cannot be saved in this browser. You can go on, but your latest changes will be lost when you close or reload the page.",
+    "newer": "Your progress was saved by a newer version of Deutschpass. Reload the page to see it. Changes you make now are not saved."
+  },
+  "catalog": {
+    "loading": "Loading questions…",
+    "error": "The questions could not be loaded. Check your internet connection and reload the page.",
+    "reload": "Reload the page"
+  },
+  "stateChoice": {
+    "label": "Your state",
+    "hint": "3 of the 33 questions are about the state where your main residence (Erstwohnsitz) is registered.",
+    "none": "Choose your state",
+    "loading": "Loading…"
+  },
+  "contentLanguage": {
+    "label": "Language of the questions",
+    "de": "German only",
+    "de_tr": "German and Turkish",
+    "de_en": "German and English"
+  },
+  "states": {
+    "bw": "Baden-Württemberg",
+    "by": "Bavaria",
+    "be": "Berlin",
+    "bb": "Brandenburg",
+    "hb": "Bremen",
+    "hh": "Hamburg",
+    "he": "Hesse",
+    "mv": "Mecklenburg-Vorpommern",
+    "ni": "Lower Saxony",
+    "nw": "North Rhine-Westphalia",
+    "rp": "Rhineland-Palatinate",
+    "sl": "Saarland",
+    "sn": "Saxony",
+    "st": "Saxony-Anhalt",
+    "sh": "Schleswig-Holstein",
+    "th": "Thuringia"
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -40,7 +79,32 @@
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
       "description": "Practice for the German citizenship test, the Einbürgerungstest, with support in English. Coming soon.",
-      "heading": "Citizenship test (Einbürgerungstest)"
+      "heading": "Citizenship test (Einbürgerungstest)",
+      "intro": "First choose your state and the language of the questions. You can change both at any time.",
+      "questions": {
+        "heading": "Your questions",
+        "general": "General questions",
+        "noState": "Choose your state to add its questions."
+      },
+      "modes": {
+        "heading": "Ways to prepare",
+        "study": {
+          "name": "Study",
+          "text": "Read the questions together with the correct answers and explanations."
+        },
+        "practice": {
+          "name": "Practice",
+          "text": "Answer questions and see at once whether you were right."
+        },
+        "exam": {
+          "name": "Exam simulation",
+          "text": "33 questions in 60 minutes. You need at least 17 correct answers to pass."
+        },
+        "review": {
+          "name": "Review",
+          "text": "Go back to the questions you got wrong or bookmarked."
+        }
+      }
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",

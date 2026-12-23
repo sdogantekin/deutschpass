@@ -1,5 +1,6 @@
 // \b keeps the brand name "Deutschpass" out.
-const GERMAN_WORDS = /\b(Einbürgerungstest|Impressum|Datenschutz|Deutsch)\b/;
+const GERMAN_WORDS =
+  /\b(Einbürgerungstest|Erstwohnsitz|Impressum|Datenschutz|Deutsch)\b/;
 
 /** Marks German words in Turkish or English text, so screen readers pronounce them in German. */
 export function MarkGerman({ children }: { children: string }) {

@@ -58,6 +58,12 @@ How the answers are matched (`scripts/merge-answers.ts`):
   - gen-071: the guest house in Meseberg ends in January 2027, and Bellevue is being renovated from summer 2026 to about 2034 (German Wikipedia, read on 2026-12-22). The correct answer stays, but BAMF may change the wrong ones.
   - gen-120 (electoral system): § 1 (2) BWahlG now names only the "Grundsätze der Verhältniswahl" (https://www.gesetze-im-internet.de/bwahlg/__1.html, read on 2026-12-22). The official answer still names both systems, and BAMF may change it.
 
+## Which state counts in the test (BAMF)
+
+- URL: https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html (dated 22.12.2026)
+- Read on: 2026-12-23
+- Used for: the hint at the state choice. Three questions of the test are about the state where the person's main residence (Erstwohnsitz) is registered.
+
 ## What the sources contain
 
 - **Count:** both have 300 general questions and 10 for each of the 16 states, 460 in total, with 4 answers each.

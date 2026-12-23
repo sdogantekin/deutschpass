@@ -1,3 +1,4 @@
+import type { RouteConfigEntry } from "@react-router/dev/routes";
 import { render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import {
@@ -21,14 +22,21 @@ function routeModule(file: string) {
   return module;
 }
 
+type Route = { path?: string; handle: string; children?: Route[] };
+
 // Cast: the config types allow "index" to be any boolean, the router's do not.
-const routes = routeConfig.map(({ id, path, index, file }) => ({
-  id,
-  path,
-  index,
-  Component: routeModule(file).default,
-  handle: file,
-})) as { path?: string; handle: string }[];
+function toRoutes(config: RouteConfigEntry[]): Route[] {
+  return config.map(({ id, path, index, file, children }) => ({
+    id,
+    path,
+    index,
+    Component: routeModule(file).default,
+    handle: file,
+    children: children && toRoutes(children),
+  })) as Route[];
+}
+
+const routes = toRoutes(routeConfig);
 
 /** Opens a URL in the real app: the real Root with every route from src/routes.ts. */
 export function openApp(path: string) {

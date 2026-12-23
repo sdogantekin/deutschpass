@@ -40,9 +40,9 @@ Limits of the measurable metrics:
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
-| `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | planned |
+| `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
-| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | planned |
+| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | implemented |
 | `progress_exported` | User exports progress | none | planned |
 | `progress_imported` | User imports progress | none | planned |
 | `pwa_installed` | App is installed to the home screen | none | planned |
