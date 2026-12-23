@@ -219,7 +219,7 @@ None.
 
 ## M2b: Daily goal, mixed session, and report
 
-From the human's try of M2 (2026-12-23): "New cards left today: 0" was not clear, a finished deck blocked the other decks, there was no mixed deck, and nothing showed the result of a session or what to do next. Not in `requirements.md`, so this extends the scope. The plan and the mockups are approved by the human (2026-12-23), and so is the new version on the fixed preview address.
+From the human's try of M2 (2026-12-23): "New cards left today: 0" was not clear, a finished deck blocked the other decks, there was no mixed deck, and nothing showed the result of a session or what to do next. Not in `requirements.md`, so this extends the scope. The plan and the mockups are approved by the human (2026-12-23), and so is the new version on the fixed preview address. It is there since 2026-12-24 (commit 411f2ee). The human tries it next; M2b is not merged to `main` yet.
 
 | ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|-------|-------|--------|--------|---------------------|-------|
