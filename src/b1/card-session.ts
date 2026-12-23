@@ -59,3 +59,9 @@ export function isRepeat({ cardIds, position }: CardSession): boolean {
 export function closeCardSession(): void {
   store.set(null);
 }
+
+/** Leaves a running session alone, for every deck. */
+export function closeFinishedSession(): void {
+  const session = store.get();
+  if (session && session.position === session.cardIds.length) store.set(null);
+}

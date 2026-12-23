@@ -74,3 +74,28 @@ Filled in at checkpoint 2, before the human tried the preview. The numbers do no
 - Changes to make before the next milestone: (for the human) Orchestrator's note: check focus after Back and 200% text already in the first screen task.
 
 ---
+
+### Milestone: M2 B1 flashcards
+
+Filled in at checkpoint 2, before the preview (M2-13) and before the human tried the result.
+
+- Approach: agent factory
+- Start and end time: 2026-12-23, plan committed 13:14, M2-12 closed in the evening of the same day (see the commits)
+- Wall-clock duration: one afternoon and evening, including checkpoint 1 and at least one usage limit pause. Not measured without the pauses.
+- Number of tasks: 14 (13 planned, plus M2-14 for the feminine forms). M2-13 waits for the human.
+- Tasks done without any rework: 9. In 4 tasks a reviewer asked for changes (M2-05, M2-08, M2-10, M2-12).
+- Review rounds in total: at most 2 per task or content batch
+- Blocking findings by `code-reviewer`: 1 (M2-08, a double tap could rate a card)
+- Blocking findings by `ui-a11y-reviewer`: 2 (M2-08, keys rated a card from anywhere on the page; M2-12, an old summary hid due cards)
+- Blocking findings by `content-verifier`: 5 cards of 360 (two in the pilot deck, three in the other decks)
+- Bugs found by `qa-tester`: 1 low, accepted (wrong day on a button after another tab has rated the card). It also saw the old summary, but took it as intended by D35.
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): 5. Planned: plan, checkpoint 1. Choices: own word list as a source, noun field `only`, feminine forms.
+- Gate failures (lint, test, validate:content, build): 0 in the orchestrator's runs before commits
+- Rough cost or token usage, if known: about 1.5 million tokens in the agents of M2-08 to M2-12, added up from their last reported totals. Earlier agents and the main session are not included.
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: a check of the whole module over several days found the old summary, which reviews of single screens had missed.
+- What did not: (for the human) Orchestrator's note: the orchestrator had accepted the old summary twice as harmless. Three new tests would have failed on valid content edits until a reviewer tried such edits. Safari, a phone, and a screen reader are still untested.
+- Changes to make before the next milestone: (for the human) Orchestrator's note: ask for a "next day, tab still open" check in the first task that keeps state in memory.
+
+---

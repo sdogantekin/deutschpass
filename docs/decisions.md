@@ -752,7 +752,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     ```
 
   - **Rating a card:** The click or key handler calls `rateCard(cardId, isRepeat(session) ? "again" : rating)`, then `nextCard(rating)`. A card can be rated only when it is flipped: `nextCard` does nothing before that, but `rateCard` does not know the session, so the handler checks `flipped` first. The keys work only while the focus is on the deck title, the card, or the buttons, because WCAG 2.1.4 does not allow single-key shortcuts everywhere on a page (M2-08).
-  - **The end:** After the last card, the page shows a summary. The number of cards is the number of different ids in `cardIds`, not `cardIds.length`. It stays until the user closes it or starts again.
+  - **The end:** After the last card, the page shows a summary. The number of cards is the number of different ids in `cardIds`, not `cardIds.length`. It stays until the user closes it or starts again. Opening a deck from the deck list also closes a finished session, so that an old summary never hides cards that are due (revised 2026-12-23, M2-12).
 
     | What happens | Result |
     |--------------|--------|

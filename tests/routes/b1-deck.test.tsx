@@ -238,6 +238,9 @@ test.each<[string, Partial<Card>, string[], string[]]>([
     expect(forms.parentElement!.textContent).toBe(
       `Präteritum and Perfekt: ${card.forms}`,
     );
+    expect(
+      [...forms.parentElement!.querySelectorAll('[lang="de"]')].map((e) => e.textContent),
+    ).toEqual(["Präteritum", "Perfekt", card.forms]);
   }
   expect(heading().textContent).toContain(german[0]);
 });
@@ -512,6 +515,23 @@ test("a double tap on the link to the deck does not rate its flipped card", asyn
   expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
 });
 
+test("a double tap on the link to a finished deck does not leave it again", async () => {
+  save({ cardDay: { day: TODAY, newCards: 10, streak: 1 } });
+  const router = await open("/en/b1/cards");
+  wait();
+  fireEvent.click(screen.getByRole("link", { name: "Bread & butter" }), {
+    detail: 1,
+  });
+  const link = await screen.findByRole("link", { name: "See all decks" });
+  wait(150);
+  expect(fireEvent.click(link, { detail: 1 })).toBe(false);
+  expect(router.state.location.pathname).toBe(URL);
+
+  wait(400);
+  fireEvent.click(link, { detail: 1 });
+  expect(router.state.location.pathname).toBe("/en/b1/cards");
+});
+
 test("starting another deck ends the session, with one event for the new start", async () => {
   const router = await open();
   await press("Start");
@@ -545,6 +565,49 @@ test("the same deck can start again after the summary", async () => {
     ["flashcard_session_started", { deck_id: "eins", due_count: 1, new_count: 2 }],
   ]);
   expect(heading().textContent).toMatch(/^Cards finished: 0 of 3\./);
+});
+
+// An old summary would hide the cards that are due now (M2-12).
+test.each([
+  ["the next day", "2026-03-11T08:00", 10, "To repeat: 1. New: 2."],
+  ["after raising the limit", `${TODAY}T13:00`, 20, "To repeat: 0. New: 2."],
+] as const)("%s, a finished deck opens with its start screen", async (...args) => {
+  const [, now, newCardLimit, counts] = args;
+  save({ cardDay: { day: TODAY, newCards: 9, streak: 1 } });
+  await open();
+  await press("Start");
+  await user.keyboard(" 2"); // due the next day
+  expect(heading().textContent).toBe("Session finished");
+  wait();
+  await user.click(screen.getByRole("link", { name: "See all decks" }));
+
+  vi.setSystemTime(new Date(now));
+  act(() => {
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await user.selectOptions(screen.getByRole("combobox"), `${newCardLimit}`);
+  await user.click(screen.getByRole("link", { name: "Bread & butter" }));
+  expect(heading().textContent).toBe("How it works");
+  expect(screen.getByText(counts)).toBeDefined();
+  expect(button("Start")).toBeDefined();
+});
+
+test("opening decks from the list does not end a running session", async () => {
+  const router = await open();
+  await press("Start");
+  await user.keyboard(" ");
+  // The second card, then the last one.
+  for (const finished of [1, 2]) {
+    await user.keyboard("3 ");
+    for (const deck of ["Invented deck", "Bread & butter"]) {
+      await act(() => router.navigate("/en/b1/cards"));
+      await user.click(screen.getByRole("link", { name: deck }));
+    }
+    expect(heading().textContent).toMatch(
+      new RegExp(`^Cards finished: ${finished} of 3\\. .*eins-00${finished + 1}`),
+    );
+    expect(back()).not.toBeNull();
+  }
 });
 
 test("a repeat after midnight is saved as Again", async () => {
