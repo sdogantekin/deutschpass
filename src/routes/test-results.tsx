@@ -1,4 +1,5 @@
 import type { MetaArgs } from "react-router";
+import { BackLink } from "../components/back-link";
 import { Results } from "../components/results";
 import { PageHeading } from "../components/page-heading";
 import { WithQuestions } from "../components/with-questions";
@@ -14,6 +15,7 @@ export default function TestResults() {
 
   return (
     <>
+      <BackLink to="test" />
       <PageHeading>{t("pages.results.heading")}</PageHeading>
       <div className="mt-4">
         <WithQuestions>

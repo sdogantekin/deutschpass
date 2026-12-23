@@ -15,6 +15,7 @@ import type { Progress } from "../progress";
 import { BookmarkToggle } from "./bookmark-toggle";
 import { QuestionView } from "./question-view";
 import { RadioGroup } from "./radio-group";
+import { Select } from "./select";
 import { StateChoice } from "./state-choice";
 import { StepButtons } from "./step-buttons";
 
@@ -118,18 +119,17 @@ function Browser({
         <label htmlFor={id} className="font-bold">
           {t("pages.study.goTo")}
         </label>
-        <select
+        <Select
           id={id}
           name="position"
           defaultValue={position}
-          className="min-h-12 min-w-24 rounded-xl border-2 border-muted bg-card px-3 text-base text-ink"
         >
           {questions.map(({ id, number }, index) => (
             <option key={id} value={index}>
               {number}
             </option>
           ))}
-        </select>
+        </Select>
         <button
           type="submit"
           className="min-h-12 rounded-xl border-2 border-link px-4 font-bold text-link"

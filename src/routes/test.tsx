@@ -1,4 +1,5 @@
 import { Link, useLocation, type MetaArgs } from "react-router";
+import { BackLink } from "../components/back-link";
 import { ContentLanguageChoice } from "../components/content-language-choice";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
@@ -21,6 +22,7 @@ export default function Test() {
 
   return (
     <>
+      <BackLink to="home" />
       <PageHeading>
         <MarkGerman>{t("pages.test.heading")}</MarkGerman>
       </PageHeading>

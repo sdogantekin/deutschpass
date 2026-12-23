@@ -1,4 +1,5 @@
 import type { MetaArgs } from "react-router";
+import { BackLink } from "../components/back-link";
 import { PageHeading } from "../components/page-heading";
 import { SettingsLink } from "../components/settings-link";
 import { StudyQuestions } from "../components/study-questions";
@@ -15,6 +16,7 @@ export default function TestStudy() {
 
   return (
     <>
+      <BackLink to="test" />
       <PageHeading>{t("pages.study.heading")}</PageHeading>
       <div className="mt-1 mb-6">
         <SettingsLink />

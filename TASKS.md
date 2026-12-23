@@ -70,8 +70,8 @@ Rights and reuse questions are handled by the human (2026-12-22). Agents do not 
 | ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
 |----|-------|-------------|--------|--------------|---------------------|-------|
 | M1-20 | Tests for M1 behavior | `qa-tester` | DONE | 1 | Covers the M1 list in `PROJECT.md`, except SRS and export and import. Runs many random exams for every state. Covers reload during an exam, expired time, broken storage, and migration. Deliberate breaking changes make tests fail. Bugs are reported, not fixed. | Depends on batch 4. Reviewer: `code-reviewer`. Approved in round 1, suggestions applied. Two low bugs found: one fixed, one accepted in D27. |
-| M1-21 | Full browser check | `ui-a11y-reviewer` | IN_PROGRESS | 0 | Every mode works in TR and EN, light and dark, at 375px, 768px, and 1280px, and by keyboard only. Focus is right after going back to a long, scrolled page. Load time of the question data is measured. | Depends on M1-20. Findings go to `frontend-dev`. |
-| M1-22 | Preview for the human | `frontend-dev` | TODO | 0 | A preview built from the final commit passes the M0-10 checks, and one full exam works on it. | Depends on M1-21. Needs human approval to deploy. Reviewer: `code-reviewer`. For the human to try on an iPhone: a double tap on "Next" must not answer the next question; the Start bar of practice with the Safari toolbar; the feedback once with VoiceOver. |
+| M1-21 | Full browser check | `ui-a11y-reviewer` | DONE | 2 | Every mode works in TR and EN, light and dark, at 375px, 768px, and 1280px, and by keyboard only. Focus is right after going back to a long, scrolled page. Load time of the question data is measured. | Depends on M1-20. Findings go to `frontend-dev`. One blocking finding (focus after Back), fixed by `frontend-dev` and approved in round 2. `code-reviewer` approved the fixes. |
+| M1-22 | Preview for the human | `frontend-dev` | TODO | 0 | A preview built from the final commit passes the M0-10 checks, and one full exam works on it. | Depends on M1-21. Needs human approval to deploy. Reviewer: `code-reviewer`. For the human to try on an iPhone: a double tap on "Next" must not answer the next question; the Start bar of practice with the Safari toolbar; the feedback once with VoiceOver. Also: the state select, and one exam finished in airplane mode (M1-21). |
 
 **Checkpoint 2, stop for the human.** Run all gates, check requirements 4.4 point by point, fill in `docs/factory-metrics.md`, and report.
 
@@ -132,6 +132,7 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M4: the legal page tests hold the exact placeholder text, so update them together with the real legal text.
 - M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size.
 - M4, before import is built: `isAttempt` in `src/progress/progress.ts` must reject impossible values, such as a score of 99 or a negative duration (M1-20).
+- M4: when the service worker exists, remove `PrefetchPageLinks` from `src/routes/test-exam.tsx` (D22). Then check that an exam can be finished offline and that the results page opens. Consider preloading the question file: on slow 4G the first question appears after 2.5 s (M1-21).
 - M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
 
 ## Assumptions

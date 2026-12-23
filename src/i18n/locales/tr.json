@@ -2,6 +2,10 @@
   "appName": "Deutschpass",
   "comingSoon": "Yakında",
   "skipLink": "Ana içeriğe geç",
+  "backLink": {
+    "home": "Ana sayfaya dön",
+    "test": "Vatandaşlık testine dön"
+  },
   "languageSwitcher": {
     "label": "Dil",
     "tr": "Türkçe",

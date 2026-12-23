@@ -7,6 +7,7 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { useProgress } from "../progress";
 import { MarkGerman } from "./mark-german";
+import { Select } from "./select";
 
 export function StateChoice() {
   const t = useT();
@@ -33,28 +34,29 @@ export function StateChoice() {
       <p id={`${id}-hint`} className="mt-1 text-muted">
         <MarkGerman>{t("stateChoice.hint")}</MarkGerman>
       </p>
-      <select
-        id={id}
-        aria-describedby={`${id}-hint`}
-        disabled={!progress}
-        value={progress?.state ?? ""}
-        onChange={(event) => handleChange(event.target.value as StateCode)}
-        className="mt-3 min-h-12 w-full rounded-xl border-2 border-muted bg-card px-3 text-base text-ink"
-      >
-        <option value="" disabled>
-          {t(progress ? "stateChoice.none" : "stateChoice.loading")}
-        </option>
-        {states.map(({ code, name }) => (
-          // The Turkish texts use the German names.
-          <option
-            key={code}
-            value={code}
-            lang={language === "tr" ? "de" : undefined}
-          >
-            {name}
+      <div className="mt-3">
+        <Select
+          id={id}
+          aria-describedby={`${id}-hint`}
+          disabled={!progress}
+          value={progress?.state ?? ""}
+          onChange={(event) => handleChange(event.target.value as StateCode)}
+        >
+          <option value="" disabled>
+            {t(progress ? "stateChoice.none" : "stateChoice.loading")}
           </option>
-        ))}
-      </select>
+          {states.map(({ code, name }) => (
+            // The Turkish texts use the German names.
+            <option
+              key={code}
+              value={code}
+              lang={language === "tr" ? "de" : undefined}
+            >
+              {name}
+            </option>
+          ))}
+        </Select>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -164,6 +164,127 @@ test("going back focuses the heading of the earlier page", async () => {
 
   expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
   expect(document.activeElement).toBe(heading());
+});
+
+/** jsdom has no layout: only the elements that match are in view, wherever they are. */
+function showOnly(selector: string) {
+  const all = () => [...document.querySelectorAll("*")];
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+    function (this: Element) {
+      return new DOMRect(0, all().indexOf(this), 0, 0);
+    },
+  );
+  vi.spyOn(document, "elementFromPoint").mockImplementation((_, y) => {
+    const element = all()[y];
+    return element.matches(selector) ? element : null;
+  });
+}
+
+test("going back to a scrolled page focuses the link used there, without scrolling", async () => {
+  const user = userEvent.setup();
+  const router = openApp("/en");
+  const footerLink = () => screen.getByRole("link", { name: "About" });
+  await user.click(footerLink());
+  await user.click(screen.getByRole("link", { name: /Impressum/ }));
+  showOnly("a");
+  const focus = vi.spyOn(HTMLElement.prototype, "focus");
+
+  await act(() => router.navigate(-1));
+  expect(document.activeElement).toBe(
+    screen.getByRole("link", { name: /Impressum/ }),
+  );
+
+  await act(() => router.navigate(-1));
+  expect(router.state.location.pathname).toBe("/en");
+  expect(document.activeElement).toBe(footerLink());
+
+  // Forward too: each history entry has its own link.
+  await act(() => router.navigate(1));
+  expect(document.activeElement).toBe(
+    screen.getByRole("link", { name: /Impressum/ }),
+  );
+  expect(focus.mock.calls).toEqual(Array(3).fill([{ preventScroll: true }]));
+});
+
+test("of several links to the same page, the used one gets the focus", async () => {
+  const user = userEvent.setup();
+  const router = openApp("/en/test/study"); // two links to the test home
+  const settings = () =>
+    screen.getByRole("link", { name: "Change your state or the language of the questions" });
+  await user.click(settings());
+  showOnly("a");
+
+  await act(() => router.navigate(-1));
+
+  expect(document.activeElement).toBe(settings());
+});
+
+test("if the used link is out of view, the first link or heading in view gets the focus", async () => {
+  const user = userEvent.setup();
+  const router = openApp("/en/about");
+  await user.click(screen.getByRole("link", { name: /Impressum/ }));
+  showOnly("h2, footer a[href$=about]");
+
+  await act(() => router.navigate(-1));
+
+  expect(document.activeElement).toBe(
+    screen.getAllByRole("heading", { level: 2 })[0],
+  );
+});
+
+test("a normal navigation focuses the heading, even if only other things are in view", async () => {
+  const user = userEvent.setup();
+  openApp("/en/about");
+  showOnly("a, h2");
+
+  await user.click(screen.getByRole("link", { name: /Impressum/ }));
+
+  expect(heading().textContent).toContain("Impressum");
+  expect(document.activeElement).toBe(heading());
+});
+
+test.each([
+  ["nothing", "none"],
+  ["only another footer link", "footer a[href$=about]"],
+])("going back focuses the heading if %s is in view", async (_, selector) => {
+  const user = userEvent.setup();
+  const router = openApp("/en/about");
+  await user.click(screen.getByRole("link", { name: /Impressum/ }));
+  showOnly(selector);
+
+  await act(() => router.navigate(-1));
+
+  expect(heading().textContent).toBe("About");
+  expect(document.activeElement).toBe(heading());
+});
+
+test.each(
+  LANGUAGES.flatMap((language) => [
+    ...["study", "practice", "exam", "results", "review"].map((page) => ({
+      url: `/${language}/test/${page}`,
+      to: `/${language}/test`,
+      name: { tr: "Vatandaşlık testine dön", en: "Back to the citizenship test" }[language],
+    })),
+    ...["test", "b1"].map((page) => ({
+      url: `/${language}/${page}`,
+      to: `/${language}`,
+      name: { tr: "Ana sayfaya dön", en: "Back to the home page" }[language],
+    })),
+  ]),
+)("$url has a link back above its heading", async ({ url, to, name }) => {
+  const router = openApp(url);
+  const link = screen.getByRole("link", { name });
+  expect(
+    link.compareDocumentPosition(heading()) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+
+  // The second click of a double click on the link that led here.
+  fireEvent.click(link, { detail: 2 });
+  await act(async () => {});
+  expect(router.state.location.pathname).toBe(url);
+
+  await userEvent.click(link);
+  expect(router.state.location.pathname).toBe(to);
 });
 
 test("leaving a page without a language focuses the new heading", async () => {

@@ -161,6 +161,7 @@ test("all modes are links", async () => {
   expect(main.queryByText("Coming soon")).toBeNull();
   const links = main.getAllByRole("link");
   expect(links.map((link) => link.getAttribute("href"))).toEqual([
+    "/en",
     "/en/test/study",
     "/en/test/practice",
     "/en/test/exam",

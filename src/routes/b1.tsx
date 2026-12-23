@@ -1,4 +1,5 @@
 import type { MetaArgs } from "react-router";
+import { BackLink } from "../components/back-link";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
@@ -13,6 +14,7 @@ export default function B1() {
 
   return (
     <>
+      <BackLink to="home" />
       <PageHeading>
         <MarkGerman>{t("pages.b1.heading")}</MarkGerman>
       </PageHeading>

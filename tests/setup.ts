@@ -6,6 +6,9 @@ import { afterEach, vi } from "vitest";
 vi.setConfig({ testTimeout: 30_000 });
 configure({ asyncUtilTimeout: 10_000 });
 
+// jsdom has no layout. Here, pages are never scrolled, so the h1 is in view.
+document.elementFromPoint = () => document.querySelector("h1");
+
 afterEach(() => {
   cleanup();
 });

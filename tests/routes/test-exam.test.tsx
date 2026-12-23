@@ -171,6 +171,33 @@ test("a reload and a language switch resume the exam with the right time, withou
   expect(examEvents()).toEqual([]);
 });
 
+test("the link back leaves a running exam as it is, without an event", async () => {
+  save({ state: "be", exam: runningExam() });
+  const router = await open();
+  const before = saved().exam;
+
+  await user.click(
+    screen.getByRole("link", { name: "Back to the citizenship test" }),
+  );
+
+  expect(path(router)).toBe("/en/test");
+  expect(saved().exam).toEqual(before);
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("the code of the results page is loaded early, to finish without internet", async () => {
+  save({ state: "be" });
+  const router = await open();
+  const preloaded = () =>
+    [...document.querySelectorAll("link[rel=modulepreload]")].map((link) =>
+      link.getAttribute("href"),
+    );
+  expect(preloaded()).toEqual(["/en-test-results.js"]);
+
+  await act(() => router.navigate("/tr/test/exam"));
+  expect(preloaded()).toContain("/tr-test-results.js");
+});
+
 test("the timer counts down, and is announced only at 10, 5, and 1 minutes", async () => {
   save({ state: "be", exam: runningExam(0) });
   await open();
