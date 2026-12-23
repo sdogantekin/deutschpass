@@ -11,6 +11,7 @@ export function FlashcardView({
   card,
   deckTitle,
   progressId,
+  practice,
   flipped,
   onClick,
   headingRef,
@@ -18,7 +19,8 @@ export function FlashcardView({
 }: {
   card: Card;
   deckTitle: string | undefined; // only in a mixed session
-  progressId: string; // of the text that says how far the session is
+  progressId: string; // of the text above the card
+  practice: boolean; // then there is more text above the card
   flipped: boolean;
   onClick: () => void; // only an extra: the button below does the same
   headingRef: Ref<HTMLHeadingElement>; // to move focus to a new card (D35)
@@ -32,7 +34,7 @@ export function FlashcardView({
     // Only where they are always in view, as in flashcard-session.tsx.
     <article
       onClick={onClick}
-      className={`flex scroll-mt-11 scroll-mb-16 flex-col rounded-2xl border-2 border-line bg-card p-4 wrap-break-word [@media(min-height:30rem)]:@min-[15.5rem]:min-h-80 ${flipped ? "" : "cursor-pointer"}`}
+      className={`flex ${practice ? "scroll-mt-24" : "scroll-mt-11"} scroll-mb-16 flex-col rounded-2xl border-2 border-line bg-card p-4 wrap-break-word [@media(min-height:30rem)]:@min-[15.5rem]:min-h-80 ${flipped ? "" : "cursor-pointer"}`}
     >
       {/* Starts at the top of the card, so that scrolling to it also shows the
           progress above the card. */}
@@ -40,7 +42,7 @@ export function FlashcardView({
         ref={headingRef}
         tabIndex={-1}
         aria-describedby={progressId}
-        className={`flex scroll-mt-16 flex-col outline-none ${flipped ? "" : "flex-1"}`}
+        className={`flex ${practice ? "scroll-mt-29" : "scroll-mt-16"} flex-col outline-none ${flipped ? "" : "flex-1"}`}
       >
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           <span className="rounded-full border border-muted px-2">

@@ -932,7 +932,8 @@ Format for each entry: Context, Decision, Consequences, Date.
     ```
 
   - **The report** (`flashcard-summary.tsx`) shows, in this order: the number of cards; remembered, hard, not remembered; the hard words with article and meaning, if there are any; the cards started, "10 / 40" for a deck and the sum of all decks ("57 / 360") for a mixed session; the cards due tomorrow; the next step; the quiet link "See all decks". The button of the next step is in the sticky bar, so a long list of words does not hide it.
-  - **Due tomorrow** counts all decks, also after a deck session: `deckStats(ALL_CARDS, cards, addDays(today, 1)).due`. Cards still due today are included, so it is the number the box will show tomorrow if the user stops now.
+  - **Due tomorrow** counts all decks, also after a deck session: `deckStats(ALL_CARDS, cards, addDays(today, 1)).due`. Cards still due today are included, so it is the number the box will show tomorrow if the user stops now. With the step `more_cards` this line is left out, because it would count the cards that are still due today a second time.
+  - **Goal reached:** if today's goal is reached, every report says so below the heading, also with hard words. The step `tomorrow` then only says to come back.
   - **Exactly one next step,** the first that fits, from `cardsForToday(ALL_CARDS, ...)`:
 
     | Step | When | What it does |

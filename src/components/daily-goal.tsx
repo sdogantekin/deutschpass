@@ -7,6 +7,7 @@ import { cardsForToday } from "../b1/selection";
 import { useT } from "../i18n";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
+import { ProgressBar } from "./progress-bar";
 import { Select } from "./select";
 
 /** The new cards of today for all decks together, and the choice of the goal. */
@@ -22,7 +23,6 @@ export function DailyGoal() {
 
   const goal = progress?.newCardLimit;
   const done = progress && today ? newCardsOn(progress.cardDay, today) : null;
-  const percent = goal && done ? Math.min((done / goal) * 100, 100) : 0;
 
   return (
     <>
@@ -30,12 +30,7 @@ export function DailyGoal() {
       <p role="status" className="text-lg font-bold">
         {t("dailyGoal.today", { number: done ?? "…", goal: goal ?? "…" })}
       </p>
-      <div
-        aria-hidden="true"
-        className="mt-2 h-4 overflow-hidden rounded-full border-2 border-muted bg-card"
-      >
-        <div className="h-full bg-correct forced-colors:bg-[Highlight]" style={{ width: `${percent}%` }} />
-      </div>
+      <ProgressBar value={done ?? 0} max={goal ?? 1} />
       <p id={`${id}-hint`} className="mt-2 text-muted">
         {t("dailyGoal.hint")}
       </p>

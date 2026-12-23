@@ -418,11 +418,33 @@
         "tomorrow": "again tomorrow",
         "days": "again in {{number}} days"
       },
-      "summary": {
+      "report": {
         "heading": "Session finished",
-        "cards": "Cards practiced: {{number}}",
-        "text": "Each card comes back when it is time to repeat it.",
-        "close": "Back to the start of this deck"
+        "cards_one": "{{deck}}: {{count}} card",
+        "cards_other": "{{deck}}: {{count}} cards",
+        "remembered": "Remembered",
+        "hard": "Hard to remember",
+        "again": "Not remembered",
+        "hardWords": "Words that were hard for you",
+        "startedInDeck": "Cards practiced in this deck: {{number}} / {{total}}",
+        "startedInAll": "Cards practiced in all decks: {{number}} / {{total}}",
+        "tomorrow_zero": "No cards to repeat tomorrow.",
+        "tomorrow_one": "{{count}} card to repeat tomorrow.",
+        "tomorrow_other": "{{count}} cards to repeat tomorrow.",
+        "moreCards": "Cards left for today: {{cards}}.",
+        "comeBack": "Come back tomorrow."
+      },
+      "practice": {
+        "start_one": "Practice the hard word again",
+        "start_other": "Practice the {{count}} hard words again",
+        "note": "This is only practice. It does not change when your cards come back.",
+        "again": "again in this round",
+        "good": "done for this round",
+        "keys": "With a keyboard: the space key shows the answer, and the keys 1 and 2 rate the card.",
+        "done": "Practice finished",
+        "words_one": "You practiced the hard word again.",
+        "words_other": "You practiced the {{count}} hard words again.",
+        "unchanged": "This was only practice. Your cards come back on the same days as before."
       }
     },
     "mixed": {

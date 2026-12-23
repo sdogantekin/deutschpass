@@ -1,7 +1,13 @@
 import { useRef, type RefObject } from "react";
-import type { Card } from "../b1/card";
-import { closeCardSession, useCardSession } from "../b1/card-session";
+import { useLocation, useNavigate, useNavigation } from "react-router";
+import { track } from "../analytics";
+import { MIXED, type Card } from "../b1/card";
+import { startCardSession, useCardSession } from "../b1/card-session";
+import { DECKS, findDeck } from "../b1/decks";
+import { mixDecks } from "../b1/selection";
 import { startSession } from "../b1/start-session";
+import { useT } from "../i18n";
+import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
@@ -9,7 +15,7 @@ import { FlashcardSession } from "./flashcard-session";
 import { FlashcardStart } from "./flashcard-start";
 import { FlashcardSummary } from "./flashcard-summary";
 
-/** The start screen of a deck or of the mixed session, the running session, or its summary. */
+/** The start screen of a deck or of the mixed session, the running session, or its report. */
 export function Flashcards({
   deckId,
   cards,
@@ -21,7 +27,12 @@ export function Flashcards({
   deckTitle?: (card: Card) => string | undefined; // only in a mixed session
   keyArea: RefObject<HTMLElement | null>;
 }) {
+  const t = useT();
+  const language = languageFromPath(useLocation().pathname) ?? "en";
+  const navigate = useNavigate();
   const session = useCardSession(deckId);
+  const mixedSession = useCardSession(MIXED);
+  const nextPath = useNavigation().location?.pathname;
   const progress = useProgress()?.progress;
   const today = useToday();
   const heading = useRef<HTMLHeadingElement>(null); // of what is on screen
@@ -32,6 +43,29 @@ export function Flashcards({
       () => startSession(deckId, cards, progress, today, newCount),
       heading,
     );
+  }
+
+  function handlePractice(cardIds: string[]) {
+    changeAndFocus(() => startCardSession(deckId, cardIds, true), heading);
+    track("flashcard_practice_started", { deck_id: deckId });
+  }
+
+  function handleMoreCards(newCount: number) {
+    if (deckId === MIXED) {
+      handleStart(newCount);
+      return;
+    }
+    if (!progress || !today) return;
+    const mixed = mixDecks(DECKS, progress.cards);
+    if (startSession(MIXED, mixed, progress, today, newCount)) {
+      void navigate(`/${language}/b1/mixed`);
+    }
+  }
+
+  // The report has started a mixed session, but its page is still loading. The
+  // start screen of the deck could replace that session.
+  if (!session && mixedSession && nextPath === `/${language}/b1/mixed`) {
+    return null;
   }
 
   if (!session || !progress || !today) {
@@ -51,8 +85,13 @@ export function Flashcards({
     return (
       <FlashcardSummary
         session={session}
+        title={findDeck(deckId)?.title[language] ?? t("pages.mixed.heading")}
+        cards={cards}
+        progress={progress}
+        today={today}
         headingRef={heading}
-        onClose={() => changeAndFocus(closeCardSession, heading)}
+        onPractice={handlePractice}
+        onMoreCards={handleMoreCards}
       />
     );
   }

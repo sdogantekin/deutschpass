@@ -10,6 +10,7 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
+import { offerText } from "./offer-text";
 
 /** The cards of today from all decks, with one button to practice them (D40). */
 export function MixedCards() {
@@ -22,8 +23,11 @@ export function MixedCards() {
 
   const offer =
     progress && today ? cardsForToday(ALL_CARDS, progress, today) : null;
+  // The button ends a practice round, so that it never hides due cards (D41).
   const isRunning =
-    session !== null && session.position < session.cardIds.length;
+    session !== null &&
+    !session.practice &&
+    session.position < session.cardIds.length;
   const isDone = offer !== null && offer.due + offer.fresh === 0;
   const extra = isDone ? Math.min(EXTRA_NEW_CARDS, offer.unseen) : 0;
 
@@ -50,10 +54,7 @@ export function MixedCards() {
     if (isDone) {
       return t(extra > 0 ? "pages.deck.done.goalHeading" : "pages.b1.nothingDue");
     }
-    return [
-      ...(offer.due > 0 ? [t("pages.cards.mixed.due", { number: offer.due })] : []),
-      ...(offer.fresh > 0 ? [t("pages.cards.mixed.new", { count: offer.fresh })] : []),
-    ].join(", ");
+    return offerText(t, offer);
   }
 
   function buttonText(): string {

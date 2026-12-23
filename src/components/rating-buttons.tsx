@@ -1,19 +1,30 @@
 import { useId } from "react";
-import { RATINGS, type Rating } from "../b1/card";
+import { PRACTICE_RATINGS, RATINGS, type Rating } from "../b1/card";
 import { useT } from "../i18n";
 
-/** Each button says when the card comes back. 0 days: later in this session. */
+/**
+ * Each button says when the card comes back. 0 days: later in this session. In a
+ * practice round there are only two, because they change no dates.
+ */
 export function RatingButtons({
+  practice,
   daysUntilBack,
   onRate,
 }: {
+  practice: boolean;
   daysUntilBack: (rating: Rating) => number;
   onRate: (rating: Rating) => void;
 }) {
   const t = useT();
   const id = useId();
 
-  function backText(days: number): string {
+  function backText(rating: Rating): string {
+    if (practice) {
+      return t(
+        rating === "again" ? "pages.deck.practice.again" : "pages.deck.practice.good",
+      );
+    }
+    const days = daysUntilBack(rating);
     if (days === 0) return t("pages.deck.back.session");
     if (days === 1) return t("pages.deck.back.tomorrow");
     return t("pages.deck.back.days", { number: days });
@@ -25,8 +36,10 @@ export function RatingButtons({
         {t("pages.deck.question")}
       </p>
       {/* One below the other if the longest name would not fit beside another. */}
-      <div className="mt-2 grid gap-2 @min-[15.5rem]:grid-cols-2 @min-[36rem]:grid-cols-4">
-        {RATINGS.map((rating, index) => (
+      <div
+        className={`mt-2 grid gap-2 @min-[15.5rem]:grid-cols-2 ${practice ? "" : "@min-[36rem]:grid-cols-4"}`}
+      >
+        {(practice ? PRACTICE_RATINGS : RATINGS).map((rating, index) => (
           <button
             key={rating}
             type="button"
@@ -38,7 +51,7 @@ export function RatingButtons({
               {t(`pages.deck.ratings.${rating}`)}
             </span>{" "}
             <span className="block text-sm">
-              {backText(daysUntilBack(rating))}
+              {backText(rating)}
             </span>
           </button>
         ))}

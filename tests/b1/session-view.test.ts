@@ -1,9 +1,24 @@
 import { expect, test } from "vitest";
+import type { CardSession } from "../../src/b1/card-session";
 import { RATINGS } from "../../src/b1/card";
-import { daysUntilBack, sessionProgress } from "../../src/b1/session-view";
+import {
+  daysUntilBack,
+  nextStep,
+  sessionProgress,
+  sessionReport,
+} from "../../src/b1/session-view";
 import type { CardProgress } from "../../src/progress/progress";
 
 const TODAY = "2026-03-10";
+const SESSION: CardSession = {
+  deckId: "x",
+  startedAt: 0,
+  cardIds: [],
+  position: 0,
+  flipped: false,
+  ratings: {},
+  practice: false,
+};
 
 test.each([
   [["a", "b"], 0, 0, 2],
@@ -14,8 +29,34 @@ test.each([
   [["a", "b", "a", "a"], 3, 1, 2],
   [["a", "b", "a", "a"], 4, 2, 2],
 ])("%j at position %i: %i of %i finished", (cardIds, position, finished, total) => {
-  const session = { deckId: "x", startedAt: 0, cardIds, position, flipped: false };
-  expect(sessionProgress(session)).toEqual({ finished, total });
+  expect(sessionProgress({ ...SESSION, cardIds, position })).toEqual({ finished, total });
+});
+
+test("the report counts each card once, and very easy as remembered", () => {
+  const session: CardSession = {
+    ...SESSION,
+    cardIds: ["a", "b", "c", "d", "e", "b", "b"],
+    position: 7,
+    ratings: { a: "good", b: "again", c: "easy", d: "hard", e: "again" },
+  };
+  expect(sessionReport(session)).toEqual({
+    cards: 5,
+    remembered: 2,
+    hard: 1,
+    again: 2,
+    hardIds: ["b", "d", "e"],
+  });
+});
+
+test.each([
+  [1, 5, 5, "practice"],
+  [1, 0, 0, "practice"],
+  [0, 5, 5, "more_cards"],
+  [0, 1, 0, "more_cards"],
+  [0, 0, 1, "more_cards"],
+  [0, 0, 0, "tomorrow"],
+])("%i hard words, %i due, %i new: %s", (hard, due, fresh, step) => {
+  expect(nextStep(hard, { due, fresh })).toBe(step);
 });
 
 const box = (value: CardProgress["box"]) => ({ box: value, due: TODAY });

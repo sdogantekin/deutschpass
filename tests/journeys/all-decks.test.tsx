@@ -111,7 +111,8 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
       shown.push(id);
     }
     expect(tab.main().querySelector("article")).toBeNull();
-    expect(tab.main().querySelector("h2 ~ p")!.textContent).toMatch(new RegExp(`: ${count}$`));
+    const texts = [...tab.main().querySelectorAll("h2 ~ p")].map((p) => p.textContent);
+    expect(texts).toContainEqual(expect.stringMatching(new RegExp(`: ${count} (kart|cards?)$`)));
     vi.setSystemTime(Date.now() + 24 * 3_600_000);
   }
 

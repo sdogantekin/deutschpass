@@ -114,6 +114,11 @@ test("a rating saves the card and the day in one write, and nothing else", async
   });
 });
 
+test("a rating returns the progress after it, also if it changed nothing", () => {
+  expect(actions.rateCard("alltag-001", "good")).toEqual(saved());
+  expect(actions.rateCard("alltag-001", "easy")).toEqual(saved());
+});
+
 test("a due card moves on from its box and is not a new card", async () => {
   await load({
     ...emptyProgress(),

@@ -2,26 +2,31 @@
 // events: the components that call these functions do.
 
 import { localDay } from "../lib/day";
-import { updateProgress } from "../progress";
+import { updateProgress, type Progress } from "../progress";
 import type { NewCardGoal, Rating } from "./card";
 import { afterRating } from "./daily";
 import { isDue, rate } from "./srs";
 
 /**
  * Changes nothing if the card was already rated and is not due, for example in
- * a second tab. Only Again always counts, because repeats need it.
+ * a second tab. Only Again always counts, because repeats need it. Returns the
+ * progress after the rating.
  */
-export function rateCard(cardId: string, rating: Rating): void {
+export function rateCard(cardId: string, rating: Rating): Progress {
   const today = localDay(Date.now());
+  let after!: Progress;
   updateProgress((progress) => {
+    after = progress;
     const card = progress.cards[cardId];
     if (card && !isDue(card, today) && rating !== "again") return progress;
-    return {
+    after = {
       ...progress,
       cards: { ...progress.cards, [cardId]: rate(card, rating, today) },
       cardDay: afterRating(progress.cardDay, card === undefined, today),
     };
+    return after;
   });
+  return after;
 }
 
 export function chooseNewCardGoal(goal: NewCardGoal): void {

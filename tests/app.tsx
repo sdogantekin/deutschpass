@@ -6,6 +6,7 @@ import {
   matchRoutes,
   RouterProvider,
   UNSAFE_FrameworkContext as FrameworkContext,
+  type LoaderFunction,
   type MetaArgs,
   type MetaDescriptor,
 } from "react-router";
@@ -23,7 +24,13 @@ function routeModule(file: string) {
   return module;
 }
 
-type Route = { id: string; path?: string; handle: string; children?: Route[] };
+type Route = {
+  id: string;
+  path?: string;
+  handle: string;
+  loader?: LoaderFunction;
+  children?: Route[];
+};
 
 // Cast: the config types allow "index" to be any boolean, the router's do not.
 function toRoutes(config: RouteConfigEntry[]): Route[] {
@@ -51,10 +58,22 @@ const framework = {
   routeModules: Object.fromEntries(ids.map((id) => [id, {}])),
 } as unknown as ContextType<typeof FrameworkContext>;
 
-/** Opens a URL in the real app: the real Root with every route from src/routes.ts. */
-export function openApp(path: string) {
+/**
+ * Opens a URL in the real app: the real Root with every route from src/routes.ts.
+ * `slow` delays a page, like a slow connection: it opens when the promise ends.
+ */
+export function openApp(
+  path: string,
+  slow?: { file: string; until: Promise<null> },
+) {
+  const children = routes.map((route) => ({
+    ...route,
+    children: route.children?.map((child) =>
+      child.handle === slow?.file ? { ...child, loader: () => slow.until } : child,
+    ),
+  }));
   const router = createMemoryRouter(
-    [{ Component: Root, children: routes }],
+    [{ Component: Root, children }],
     { initialEntries: [path] },
   );
   render(

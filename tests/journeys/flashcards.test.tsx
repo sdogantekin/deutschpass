@@ -60,7 +60,7 @@ test("five weeks: goal over all decks, due cards, streak, a gap, midnight, and s
   );
   await startDeck(tab, "wohnen", 0, 4);
   expect(tab.rate(...times(4, "good"))).toEqual(firstCards("wohnen", 4));
-  expect(tab.text()).toContain("Cards practiced: 4");
+  expect(tab.text()).toMatch(/: 4 cards/);
   await tab.goTo("/en/b1/cards/arbeit");
   expect(tab.text()).toContain("You have reached today's goal!");
   expect(await tab.numbers()).toEqual({
@@ -101,7 +101,7 @@ test("five weeks: goal over all decks, due cards, streak, a gap, midnight, and s
   expect(saved().cards[saturday].due).toBe("2026-04-04");
   expect(saved().cards[sunday].due).toBe("2026-04-05");
   expect(tab.rate(...times(5, "good"))).toEqual(firstCards("arbeit", 11).slice(6));
-  expect(tab.text()).toContain("Cards practiced: 8");
+  expect(tab.text()).toMatch(/: 8 cards/);
   // The new cards count for Sunday, and two more cards are due.
   expect(await tab.numbers()).toEqual({
     streak: 5, keepStreak: false, practiced: 20, due: 6, goal: "5 / 5",
@@ -151,7 +151,7 @@ test("after the goal: extra cards from several decks, the next day, and another 
   await startDeck(tab, "arbeit", 0, 10);
   tab.rate(...times(10, "good"));
   for (const [deckId, already] of [["arbeit", 10], ["reisen", 0], ["reisen", 10]] as const) {
-    await tab.numbers(); // closes the summary, by the link in the list
+    await tab.numbers(); // closes the report, by the link in the list
     await tab.goTo(`/en/b1/cards/${deckId}`);
     expect(h2(tab)).toBe("You have reached today's goal!");
     tab.press("Practice 10 more new cards");
@@ -209,7 +209,7 @@ test("the mixed session: every deck gets its turn, and due cards come first", as
   tab = await start("2026-12-24T18:00");
   expect(tab.rate(...times(5, "good")).sort()).toEqual([...first].sort());
   const second = tab.rate(...times(5, "good"));
-  expect(tab.text()).toContain("Cards practiced: 10");
+  expect(tab.text()).toContain("Mixed practice: 10 cards");
   // The other decks first, then one deck for the second time.
   expect(decksOf([...first, ...second]).size).toBe(DECKS.length);
   expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 5" });

@@ -1,17 +1,29 @@
 import { useEffect, useEffectEvent, useId, useRef, type RefObject } from "react";
 import { track } from "../analytics";
 import { rateCard } from "../b1/actions";
-import { RATINGS, type Card, type Rating } from "../b1/card";
+import {
+  PRACTICE_RATINGS,
+  RATINGS,
+  type Card,
+  type Rating,
+} from "../b1/card";
 import {
   flipCard,
   isRepeat,
   nextCard,
   type CardSession,
 } from "../b1/card-session";
-import { daysUntilBack, sessionProgress } from "../b1/session-view";
+import { ALL_CARDS } from "../b1/decks";
+import { cardsForToday } from "../b1/selection";
+import {
+  daysUntilBack,
+  nextStep,
+  sessionProgress,
+  sessionReport,
+} from "../b1/session-view";
 import { useT } from "../i18n";
 import { changeAndFocus } from "../lib/change-and-focus";
-import type { CardProgress } from "../progress";
+import type { CardProgress, Progress } from "../progress";
 import { FlashcardView } from "./flashcard-view";
 import { RatingButtons } from "./rating-buttons";
 
@@ -37,7 +49,10 @@ export function FlashcardSession({
 }) {
   const t = useT();
   const back = useRef<HTMLHeadingElement>(null);
-  const progressId = useId();
+  const id = useId();
+  const progressId = `${id}-progress`;
+  const practiceId = `${id}-practice`;
+  const { practice } = session;
   const repeat = isRepeat(session);
   const progress = sessionProgress(session);
 
@@ -59,10 +74,15 @@ export function FlashcardSession({
 
   function handleRate(rating: Rating) {
     if (!session.flipped) return; // rateCard does not know the session (D35)
+    if (practice) {
+      changeAndFocus(() => nextCard(rating), heading); // saves and sends nothing
+      return;
+    }
     const isEnd =
       rating !== "again" && session.position === session.cardIds.length - 1;
+    let after!: Progress;
     changeAndFocus(() => {
-      rateCard(card.id, repeat ? "again" : rating);
+      after = rateCard(card.id, repeat ? "again" : rating);
       nextCard(rating);
     }, heading);
     if (!repeat) {
@@ -73,11 +93,18 @@ export function FlashcardSession({
       });
     }
     if (isEnd) {
+      const ratings = repeat
+        ? session.ratings
+        : { ...session.ratings, [card.id]: rating };
       const seconds = Math.floor((Date.now() - session.startedAt) / 1000);
       track("flashcard_session_completed", {
         deck_id: session.deckId,
         cards_reviewed: progress.total,
         duration_sec: Math.max(seconds, 0),
+        next_step: nextStep(
+          sessionReport({ ...session, ratings }).hardIds.length,
+          cardsForToday(ALL_CARDS, after, today),
+        ),
       });
     }
   }
@@ -91,7 +118,8 @@ export function FlashcardSession({
       if (!event.repeat && !session.flipped) handleFlip();
       return;
     }
-    const rating = RATINGS.find((_, index) => event.key === `${index + 1}`);
+    const ratings = practice ? PRACTICE_RATINGS : RATINGS;
+    const rating = ratings.find((_, index) => event.key === `${index + 1}`);
     if (rating && !event.repeat) handleRate(rating);
   });
 
@@ -104,6 +132,11 @@ export function FlashcardSession({
 
   return (
     <div className="@container">
+      {practice && (
+        <p id={practiceId} className="mb-1 text-sm">
+          {t("pages.deck.practice.note")}
+        </p>
+      )}
       <p id={progressId} className="mb-2 text-sm text-muted">
         {t("pages.deck.finished", {
           number: progress.finished,
@@ -114,7 +147,13 @@ export function FlashcardSession({
       <FlashcardView
         card={card}
         deckTitle={deckTitle}
-        progressId={progressId}
+        // The note is read out only once.
+        progressId={
+          practice && session.position === 0
+            ? `${practiceId} ${progressId}`
+            : progressId
+        }
+        practice={practice}
         flipped={session.flipped}
         onClick={handleCardClick}
         headingRef={heading}
@@ -127,6 +166,7 @@ export function FlashcardSession({
       >
         {session.flipped ? (
           <RatingButtons
+            practice={practice}
             daysUntilBack={(rating) =>
               daysUntilBack(saved, rating, repeat, today)
             }
@@ -144,7 +184,7 @@ export function FlashcardSession({
       </div>
       {/* Only with a mouse or touchpad, so probably with a keyboard. */}
       <p className="hidden text-sm text-muted pointer-fine:block">
-        {t("pages.deck.keys")}
+        {t(practice ? "pages.deck.practice.keys" : "pages.deck.keys")}
       </p>
     </div>
   );

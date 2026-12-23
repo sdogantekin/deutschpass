@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import type { DeckFile } from "../b1/card";
-import { closeFinishedSession } from "../b1/card-session";
+import { closeOldSession } from "../b1/card-session";
 import { cardsForToday } from "../b1/selection";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
@@ -23,8 +23,8 @@ export function DeckLink({ deck }: { deck: DeckFile }) {
         {/* The link covers the whole box, but its name is only the title. */}
         <Link
           to={`/${language}/b1/cards/${deck.id}`}
-          // An old summary would hide the cards that are due now (D35).
-          onClick={closeFinishedSession}
+          // An old report would hide the cards that are due now (D41).
+          onClick={closeOldSession}
           className="text-link underline underline-offset-4 after:absolute after:inset-0"
         >
           {deck.title[language]}

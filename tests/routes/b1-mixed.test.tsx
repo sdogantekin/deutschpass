@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter } from "react-router";
+import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { DeckFile } from "../../src/b1/card";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
@@ -166,13 +166,14 @@ test("one press starts the session, and the events name the deck of each card", 
   }
   expect(events().at(-1)).toEqual([
     "flashcard_session_completed",
-    { deck_id: "mixed", cards_reviewed: 5, duration_sec: expect.any(Number) },
+    { deck_id: "mixed", cards_reviewed: 5, duration_sec: expect.any(Number), next_step: "tomorrow" },
   ]);
   expect(Object.keys(saved().cards).sort()).toEqual([...ALL].sort());
   expect(saved().cardDay!.newCards).toBe(4);
 
   expect(heading().textContent).toBe("Session finished");
-  expect(screen.queryByRole("button", { name: /this deck/ })).toBeNull();
+  expect(screen.getByText("Mixed practice: 5 cards")).toBeDefined();
+  expect(screen.getByText("Cards practiced in all decks: 5 / 5")).toBeDefined();
   wait();
   await user.click(screen.getByRole("link", { name: "See all decks" }));
   expect(router.state.location.pathname).toBe(LIST);
@@ -395,11 +396,13 @@ test.each([
   };
   const page = document.createElement("div");
   page.innerHTML = renderToString(
-    <MemoryRouter initialEntries={[url]}>
-      <Page />
-    </MemoryRouter>,
+    <RouterProvider
+      router={createMemoryRouter([{ path: url, Component: Page }], {
+        initialEntries: [url],
+      })}
+    />,
   );
-  expect(read).not.toHaveBeenCalled();
+  expect(read).not.toHaveBeenCalledWith(KEY); // the router reads its own key
   for (const text of texts) expect(page.textContent).toContain(text);
   expect([...page.querySelectorAll("button")].every((one) => one.disabled)).toBe(true);
   expect(page.textContent).not.toMatch(/1 to repeat|invented word/);

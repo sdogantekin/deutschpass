@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter, Route, Routes } from "react-router";
+import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Card } from "../../src/b1/card";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
@@ -56,12 +56,13 @@ const save = (progress: Partial<Progress>) =>
   localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
 const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 const heading = () => screen.getByRole("heading", { level: 2 });
-/** What a screen reader says about the card: its text and the progress above it. */
+/** What a screen reader says about the card: its text and the texts above it. */
 const cardText = () => {
-  const progress = document.getElementById(
-    heading().getAttribute("aria-describedby")!,
-  )!;
-  return `${progress.textContent} ${heading().textContent}`.replace(/\s+/g, " ");
+  const above = heading()
+    .getAttribute("aria-describedby")!
+    .split(" ")
+    .map((id) => document.getElementById(id)!.textContent);
+  return `${above.join(" ")} ${heading().textContent}`.replace(/\s+/g, " ");
 };
 const article = () => document.querySelector("article")!;
 const back = () => screen.queryByRole("heading", { level: 3 });
@@ -72,6 +73,13 @@ const press = (name: string | RegExp) => {
   wait();
   return user.click(button(name));
 };
+/** Opens the first deck from the list, like a user who leaves the report. */
+async function reopenDeck() {
+  wait();
+  await user.click(screen.getByRole("link", { name: "See all decks" }));
+  wait();
+  await user.click(document.querySelector("a[href='/en/b1/cards/eins']")!);
+}
 const events = () => vi.mocked(track).mock.calls;
 const otherTabSaves = (progress: Partial<Progress>) =>
   act(() => {
@@ -84,7 +92,7 @@ function onlyCard(card: Partial<Card>) {
   decks[0].cards = [{ ...decks[0].cards[0], ...card }];
 }
 
-test("a whole session: events, saved ratings, focus, progress, and summary", async () => {
+test("a whole session: events, saved ratings, focus, progress, and report", async () => {
   save({
     cards: { "eins-002": { box: 3, due: TODAY } },
     newCardLimit: 5,
@@ -176,19 +184,18 @@ test("a whole session: events, saved ratings, focus, progress, and summary", asy
   expect(events().slice(4)).toEqual([
     [
       "flashcard_session_completed",
-      { deck_id: "eins", cards_reviewed: 3, duration_sec: 10 },
+      { deck_id: "eins", cards_reviewed: 3, duration_sec: 10, next_step: "practice" },
     ],
   ]);
 
   expect(document.activeElement).toBe(heading());
   expect(heading().textContent).toBe("Session finished");
-  expect(screen.getByText("Cards practiced: 3")).toBeDefined();
+  expect(screen.getByText("Bread & butter: 3 cards")).toBeDefined();
   expect(
     screen.getByRole("link", { name: "See all decks" }).getAttribute("href"),
   ).toBe("/en/b1/cards");
 
-  await press("Back to the start of this deck");
-  expect(document.activeElement).toBe(heading());
+  await reopenDeck();
   expect(heading().textContent).toBe("Done for today");
   expect(events()).toHaveLength(5);
 });
@@ -204,7 +211,7 @@ test("the last card sends its rating before the completion, also with the clock 
     ["flashcard_rated", { deck_id: "eins", rating: "good", is_new: true }],
     [
       "flashcard_session_completed",
-      { deck_id: "eins", cards_reviewed: 1, duration_sec: 0 },
+      { deck_id: "eins", cards_reviewed: 1, duration_sec: 0, next_step: "more_cards" },
     ],
   ]);
 });
@@ -487,7 +494,7 @@ test.each([
 
   first("Show answer");
   first(/^Remembered/);
-  fireEvent.click(button(/^Back to the start/), { detail });
+  fireEvent.click(button("Practice the hard word again"), { detail });
   // Also a link of the footer can be under the finger now.
   for (const name of ["See all decks", "About"]) {
     const link = screen.getByRole("link", { name });
@@ -577,7 +584,7 @@ test("10 more new cards, again and again, until the deck has none left", async (
     ]);
     await user.keyboard(" 3".repeat(count));
     expect(heading().textContent).toBe("Session finished");
-    await press("Back to the start of this deck");
+    await reopenDeck();
   }
   expect(heading().textContent).toBe("Done for today");
   expect(Object.keys(saved().cards)).toHaveLength(21);
@@ -776,7 +783,7 @@ test("starting another deck ends the session, with one event for the new start",
   ]);
 });
 
-test("the same deck can start again after the summary", async () => {
+test("the same deck can start again after the report", async () => {
   save({ cardDay: { day: TODAY, newCards: 9, streak: 1 } });
   await open();
   await press("Start");
@@ -788,7 +795,7 @@ test("the same deck can start again after the summary", async () => {
   act(() => {
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await press("Back to the start of this deck");
+  await reopenDeck();
   expect(events()).toHaveLength(sent);
   await press("Start");
   expect(events().slice(sent)).toEqual([
@@ -797,7 +804,7 @@ test("the same deck can start again after the summary", async () => {
   expect(cardText()).toMatch(/^Cards finished: 0 of 3\./);
 });
 
-// An old summary would hide the cards that are due now (M2-12).
+// An old report would hide the cards that are due now (M2-12).
 test.each([
   ["the next day", "2026-03-11T08:00", 10, "To repeat: 1. New: 2."],
   ["after raising the goal", `${TODAY}T13:00`, 20, "To repeat: 0. New: 2."],
@@ -921,14 +928,15 @@ test("the prerendered page has the title and the total, but no card and nothing 
   const { default: B1Deck } = await import("../../src/routes/b1-deck");
   const page = document.createElement("div");
   page.innerHTML = renderToString(
-    <MemoryRouter initialEntries={[`${URL}/`]}>
-      <Routes>
-        <Route path="/en/b1/cards/:deckId" Component={B1Deck} />
-      </Routes>
-    </MemoryRouter>,
+    <RouterProvider
+      router={createMemoryRouter(
+        [{ path: "/en/b1/cards/:deckId", Component: B1Deck }],
+        { initialEntries: [`${URL}/`] },
+      )}
+    />,
   );
 
-  expect(read).not.toHaveBeenCalled();
+  expect(read).not.toHaveBeenCalledWith(KEY); // the router reads its own key
   expect(page.querySelector("h1")!.textContent).toBe("Bread & butter");
   expect(page.textContent).toContain("Cards: 3");
   expect(page.textContent).toContain("New: …");

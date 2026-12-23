@@ -34,5 +34,7 @@ export type AnalyticsEvents = {
     deck_id: string;
     cards_reviewed: number;
     duration_sec: number;
+    next_step: "practice" | "more_cards" | "tomorrow";
   };
+  flashcard_practice_started: { deck_id: string };
 };
