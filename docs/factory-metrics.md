@@ -52,12 +52,12 @@ Fill in one block at the end of each milestone. The goal is to compare approache
 
 ### Milestone: M1 Citizenship test MVP
 
-Filled in at checkpoint 2, before the preview (M1-22).
+Filled in at checkpoint 2, before the human tried the preview.
 
 - Approach: agent factory
 - Start and end time: 2026-12-22 15:47 (plan committed) to 2026-12-23 07:55 (M1-21 done)
 - Wall-clock duration: about 16 h, including the night, waiting for the human, and three usage limit pauses. Not measured without the pauses.
-- Number of tasks: 22, of which 21 are done
+- Number of tasks: 22, all done
 - Tasks done without any rework: 12. In 8 tasks a reviewer asked for changes (M1-05, M1-07, M1-08, M1-09, M1-15, M1-16 with M1-17, M1-21). M1-11 was changed after its approval.
 - Review rounds in total: at most 2 per task or content batch, 35 review reports
 - Blocking findings by `code-reviewer`: 3 (one in M1-05, two in M1-15)

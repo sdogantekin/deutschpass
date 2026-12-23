@@ -4,7 +4,7 @@ Written by the orchestrator, 2026-12-23. For the human to approve.
 
 ## Result
 
-All five modes work in Turkish and English: study, practice, review, exam simulation, and results with progress. 21 of 22 tasks are done, none is blocked. M1-22 (preview) waits for approval to deploy.
+All five modes work in Turkish and English: study, practice, review, exam simulation, and results with progress. All 22 tasks are done, none is blocked. Preview: https://deutschpass-j5uv1ij30-yoshi-f34b.vercel.app
 
 Gates: `lint`, `test` (654 tests), `validate:content`, and `build` pass.
 
