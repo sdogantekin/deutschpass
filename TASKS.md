@@ -2,7 +2,71 @@
 
 Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `CHANGES_REQUESTED`, `DONE`, `BLOCKED`.
 
-## Current milestone: M1 Citizenship test MVP (done and approved)
+## Current milestone: M2 B1 flashcards
+
+Two checkpoints: **pilot deck**, then **the finished module**. The app code is built with the pilot deck while the human reads it. The other decks are written only after the human approves the pilot.
+
+"Gates" means `npm run lint`, `npm run test`, `npm run validate:content`, and `npm run build`. Reviewers named in a task must all return `APPROVE`.
+
+### Decisions P6 to P11 (approved by the human on 2026-12-23, see D29)
+
+| ID | Question | Decision |
+|----|----------|----------------|
+| P6 | Leitner or SM-2 (requirements 5.1 and 12)? | Leitner with 5 boxes and intervals of 1, 3, 7, 14, and 30 days. Again: back to box 1, and the card comes back in the same session. Hard: stays in its box. Good: one box up. Easy: two boxes up. Easy to explain and to test, and it stays in one module, so it can be changed later. |
+| P7 | The `Card` model has no status, but machine-written content must be marked `draft`. Add a field? | Yes, a data model change: `status: "draft" \| "reviewed"` on each card, so that decks can be reviewed bit by bit. Also make `exampleTr` and `exampleEn` required. |
+| P8 | How many decks and cards? | 9 decks, one for each topic in requirements 5.1, with 40 cards each (360 cards). |
+| P9 | Does the daily limit of new cards (default 10) count per deck or for all decks together? | All decks together. With a limit per deck, 9 decks could add 90 new cards a day, and all of them come back for review. The user can choose 5, 10, 20, or 30. |
+| P10 | Save the study place and the flashcard progress in one storage change? | Yes: one step from version 1 to 2, designed in M2-01. Existing progress is kept. |
+| P11 | Show the past forms of verbs? | Yes, an optional field `forms` for verbs, for example "ging, ist gegangen". It is part of the same data model change as P7. |
+
+### Checkpoint 1: foundation and pilot deck
+
+#### Batch 1
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M2-01 | Architecture for M2 | `architect` | IN_PROGRESS | 0 | `docs/decisions.md` covers: `Progress` version 2 with its migration (study place, card progress, daily new cards, limit, streak); what happens to the study position when the state changes (D28); card ids that never change; loading decks so that a new file needs no code change; prerendering `/b1/cards/:deckId`, and what an unknown deck shows; the session in memory; the SRS module interface; what "new", "learning", and "known" mean; when a day starts. No feature code. | Needs P6, P7, P9, P10, P11. Follows D13, D18, D21, D23, D24. Reviewed by the human through the decision log. |
+| M2-02 | Storage version 2 and study place | `frontend-dev` | TODO | 0 | After a reload, study mode opens at the same scope and question. Progress saved with version 1 is kept in full, proven by a test. Damaged new fields fall back to their defaults without touching the others. Reading a question still does not count as seen. D17 is updated. | Depends on M2-01. First code task of M2 (D28). Reviewer: `code-reviewer`. |
+| M2-03 | Tracking events for M2 | `product-analyst` | TODO | 0 | `docs/tracking-plan.md` says exactly when `flashcard_session_started`, `flashcard_rated`, and `flashcard_session_completed` fire and when they must not, also for a session that is left early, reloaded, or empty, and for a card that comes back after "Again". | Can run beside M2-02. Checked by the orchestrator. |
+| M2-04 | Deck types and validation | `content-engineer` | TODO | 0 | `validate:content` also checks the decks and fails on: a duplicate card or deck id, a `deckId` that does not fit the file, a noun without article, an article on another word type, an empty required field, an unknown `pos` or `status`, `forms` on a word that is not a verb, the same word twice, fewer than 30 or more than 50 cards, and an em dash. Tests with invented cards prove each rule. The README says how to add a deck. | Depends on M2-01. Nouns without a plural must be possible, but only on purpose. Creates the shared type file in `src/b1/`, as M1-03 did (exception to "do not edit `/src`"). Reviewer: `code-reviewer`. |
+| M2-05 | Pilot deck | `content-engineer` | TODO | 0 | One deck (Behörden) with 40 original cards, all `draft`, with articles, plurals, TR and EN meanings, and examples at B1 level. `docs/sources.md` says that the decks are original, how they were written, and that the human's own word list was used. A short report lists uncertain cards. | Depends on M2-04. Uses the human's word list where it fits (see the assumptions), but it has few words for this topic. No official word list is used as a source. Terms follow `docs/glossary.md`. Reviewer: `content-verifier`, all 40 cards. |
+
+**Checkpoint 1, stop for the human.** The human reads the pilot deck: choice of words, level, tone, and examples. Batch 2 goes on meanwhile, batch 3 waits.
+
+### Checkpoint 2: the finished module
+
+#### Batch 2: app
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M2-06 | SRS and session logic | `frontend-dev` | TODO | 0 | Pure, tested functions in `src/b1/`: rating a card sets its next due date by P6; due cards come first, then new cards up to the daily limit; the limit also holds over several sessions and decks; deck progress; streak. Time comes in as a parameter. Tests cover midnight and the change to summer time. | Depends on M2-02 and M2-04. Reviewer: `code-reviewer`. |
+| M2-07 | B1 home and deck list | `frontend-dev` | TODO | 0 | `/b1` leads to the cards and says that tips come later. `/b1/cards` lists all decks in order with new, learning, known, and due cards. A new deck file appears without code changes. The limit of new cards can be set and persists. "Coming soon" is gone for the cards, also on the home page. Focus after Back and 200% text size are checked here already (lesson from M1). | Depends on M2-06. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M2-08 | Flashcard session | `frontend-dev` | TODO | 0 | `/b1/cards/:deckId` shows German first, then translation and example. Nouns always show article and plural. Four rating buttons, also with the keys 1 to 4, and space flips the card. The keys do not break buttons, links, or screen readers. Each rating is saved at once and survives a reload. A double tap never rates a card by accident. Clear texts for "nothing due" and "limit reached", and a summary at the end. The draft hint is visible. Opening the link directly works, and an unknown deck shows the not-found page. Events as in M2-03. | Depends on M2-03 and M2-07. The buttons stay in view on an iPhone 12 mini (M1-23). Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+| M2-09 | Streak and progress on the home page | `frontend-dev` | TODO | 0 | `/b1` shows the streak and the cards due today. The home page shows a short B1 summary next to the one for the test, without loading the decks. | Depends on M2-08. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+
+#### Batch 3: content and check of the whole
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M2-10 | The other 8 decks | `content-engineer` | TODO | 0 | Arbeit, Wohnen, Gesundheit, Alltag, Reisen, Bildung, Freizeit, and Einkaufen, with 40 cards each, all `draft`, one commit per deck. No word appears in two decks with the same meaning. A report lists uncertain cards. | Depends on the approval of M2-05. Can run beside batch 2, because it changes only `content/b1/`. Starts from the human's word list (see the assumptions). Reviewer: `content-verifier`: article, plural, and meaning of every card, and at least 15 examples per deck. |
+| M2-11 | Tests for M2 behavior | `qa-tester` | TODO | 0 | Covers SRS due dates and daily limits (`PROJECT.md`), migration from version 1 with real M1 data, several days in a row with a fake clock, two tabs, broken and full storage, and both acceptance criteria of requirements 5.1. Deliberate breaking changes make tests fail. Bugs are reported, not fixed. | Depends on batch 2. Reviewer: `code-reviewer`. |
+| M2-12 | Full browser check | `ui-a11y-reviewer` | TODO | 0 | The B1 module works in TR and EN, light and dark, at 375px, 768px, and 1280px, and by keyboard only. The longest cards fit. The citizenship test still works, including the study place after a reload. | Depends on M2-10 and M2-11. Findings go to `frontend-dev`. |
+| M2-13 | Preview for the human | `frontend-dev` | TODO | 0 | A preview built from the final commit passes the M0-10 checks. One session works on it, and a deck link opened directly returns status 200. | Depends on M2-12. Needs human approval to deploy. |
+
+**Checkpoint 2, stop for the human.** Run all gates, check requirements 5.1 point by point, fill in `docs/factory-metrics.md`, and report.
+
+### M2 assumptions
+
+- M2 is built with the agent factory, as confirmed after M1. The comparison with a single agent (requirements 13.5) is then not made in M2.
+- The human compiled a word list for an earlier app (https://github.com/sdogantekin/german-learning-cards, `data/*.csv`: 200 nouns, 300 verbs, 50 adjectives) and confirmed on 2026-12-23 that it is their own, although its files are named after telc. It is raw material, not finished decks: words that fit a topic and B1 level are taken, very basic ones are left out, and the rest is newly written. Nothing is taken unchecked: the human says the quality may be uneven. The Turkish translations of its example sentences are missing.
+- The back of a card shows Turkish on Turkish pages and English on English pages. The content language of the test does not apply, because "German only" makes no sense for cards.
+- The streak counts days with at least one rated card, in the time zone of the device. The citizenship test does not count.
+- One session covers one deck, as in requirements section 3. There is no session over all decks.
+- No audio, no search, no own cards, and no new package.
+- All cards stay `draft`. Only the human marks them `reviewed`.
+- Progress export and import stay in M4.
+
+## Milestone M1 Citizenship test MVP (done and approved)
 
 Two checkpoints: **data first**, then **UI and exam mode**. No UI task starts before the human approves the data.
 
@@ -125,8 +189,6 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M1: set `lang="de"` on whole elements for German question text, instead of `MarkGerman`.
 - M1: the task that creates `validate:content` also adds it as a step in the CI workflow.
 - M1: check focus after going back to a long, scrolled page, because the focused `h1` is then outside the visible area.
-- M2, first task: the study place (scope and question) survives a reload (D28).
-- M2: define exactly when `flashcard_session_completed` fires, for example when a session is left early.
 - M3: `tip_completed` fires at most once per tip opening.
 - M4: reconsider the title of `404.html` without JavaScript, and disclaimers and legal links on the bilingual pages (`/` and not-found).
 - M4, at launch: remove `git.deploymentEnabled` from `vercel.json`, the `exit 1` override in Vercel, and the "Production is off" text in the README.
@@ -161,3 +223,4 @@ None.
 - [x] M1 checkpoint 1: data approved (2026-12-23)
 - [x] M1 checkpoint 2: result approved (2026-12-23)
 - [x] M1 merged to `main`, way of working confirmed for M2 (2026-12-23)
+- [x] M2 plan and P6 to P11 approved (2026-12-23)

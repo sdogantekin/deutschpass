@@ -468,3 +468,16 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: The study place (scope and position in each scope) is saved in the browser and restored after a reload. Built as the first task of M2. The `architect` decides the storage format before that, following D21 (versioning and migration), and what happens to the position in the state questions when the state changes.
 - Consequences: The stored data changes, so existing progress must be kept. Until the task is done, D17 describes the real behavior. Reading a question still does not count as seen (D23).
 - Date: 2026-12-23 (human)
+
+## D29: Rules for the B1 flashcards
+
+- Context: M2 needs an algorithm (open in requirements 12), a way to mark draft cards, and limits.
+- Decision:
+  - Leitner with 5 boxes and intervals of 1, 3, 7, 14, and 30 days. Again: box 1, and the card comes back in the same session. Hard: same box. Good: one box up. Easy: two boxes up.
+  - `Card` gets `status: "draft" | "reviewed"` and, for verbs only, an optional `forms` (for example "ging, ist gegangen"). `exampleTr` and `exampleEn` are required.
+  - 9 decks with 40 cards each, one for each topic in requirements 5.1.
+  - The daily limit of new cards counts for all decks together: 10 by default, or 5, 20, or 30.
+  - The study place (D28) and the flashcard progress come in one storage change, from version 1 to 2.
+  - The word list that the human compiled for an earlier app may be used as raw material.
+- Consequences: The data model in requirements 5.1 is extended. The `architect` works out the details in M2-01.
+- Date: 2026-12-23 (decided by the human)
