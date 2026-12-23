@@ -153,5 +153,5 @@ None.
 - [x] M0 plan approved (2026-12-22)
 - [x] M0 result approved (2026-12-22)
 - [x] M1 plan and P1 to P5 approved (2026-12-22)
-- [ ] M1 checkpoint 1: data approved
+- [x] M1 checkpoint 1: data approved (2026-12-23)
 - [ ] M1 checkpoint 2: result approved
