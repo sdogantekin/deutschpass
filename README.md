@@ -19,7 +19,7 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
-| `npm run validate:content` | Checks the question catalog in `content/` and lists every problem |
+| `npm run validate:content` | Checks the question catalog and the flashcard decks in `content/` and lists every problem |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
@@ -37,6 +37,40 @@ Always run `compare-ordinance.ts` after the parser. The parser checks the struct
 | `node scripts/merge-answers.ts` | Adds the correct answers to the parsed questions and writes `content/citizenship/questions.json`. Stops if the file already has images or translations |
 | `node scripts/extract-images.ts` | Cuts the pictures of the 43 image questions out of the PDF, writes them to `public/images/questions/`, and sets `image` in `questions.json`. Keeps translations. Also needs `cwebp` (`brew install webp`) |
 | `node scripts/merge-translations.ts <batch file> [--replace]` | Adds draft translations from a batch file in `.sources/translations/` to `questions.json`. Never changes German text or correct answers, and stops at reviewed questions. Also stops at questions that already have a draft, unless `--replace` is given. Needs no source files |
+
+## Flashcard decks
+
+Each deck is one file, `content/b1/decks/<deck id>.json`. The types in `src/b1/card.ts` describe all fields. To add a deck:
+
+1. Choose a deck id with only `a` to `z` and single hyphens (write ä, ö, ü, ß as ae, oe, ue, ss). The file name is the id plus `.json`.
+2. Add `id`, `title` (`tr`, `en`, `de`), `order` (a positive whole number that no other deck has), and 30 to 50 `cards`. A `description` (`tr`, `en`) is optional. New cards are introduced in file order, so put useful words first.
+3. Give every card the `deckId` and an `id` made of the deck id, a hyphen, and three digits. Set `status` to `draft`. Only the project owner marks cards as `reviewed`.
+4. Run `npm run validate:content`.
+
+```json
+{
+  "id": "behoerden-001",
+  "deckId": "behoerden",
+  "de": "Antrag",
+  "pos": "noun",
+  "article": "der",
+  "plural": "Anträge",
+  "tr": "başvuru",
+  "en": "application",
+  "exampleDe": "Ich muss den Antrag bis Freitag abgeben.",
+  "exampleTr": "Başvuruyu cumaya kadar teslim etmem gerekiyor.",
+  "exampleEn": "I have to hand in the application by Friday.",
+  "status": "draft"
+}
+```
+
+A noun without a plural has `"only": "singular"` instead of `plural`. A noun that exists only in the plural has `"only": "plural"` and the article `die`. Verbs can have `forms`, for example `"ging, ist gegangen"`.
+
+**Never reuse a card id**, because learners' progress is stored under it in their browser. The validation cannot see this, so check it yourself:
+
+- Corrections (a typo, a translation, an example) keep the id. Another word is a new card with a new id.
+- The ids of removed cards and removed decks are never used again. A new card gets the number after the highest one ever used in its deck. If cards were removed, check the git history.
+- A card that moves to another deck gets a new id and loses its progress.
 
 ## Environment variables
 

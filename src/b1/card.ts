@@ -1,0 +1,37 @@
+// Scripts load this file directly in Node, so it must not import anything (D18).
+
+export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv", "phrase", "other"] as const;
+export const ARTICLES = ["der", "die", "das"] as const;
+export const CARD_STATUSES = ["draft", "reviewed"] as const;
+export const RATINGS = ["again", "hard", "good", "easy"] as const;
+export const NEW_CARD_LIMITS = [5, 10, 20, 30] as const;
+
+export type Rating = (typeof RATINGS)[number];
+export type NewCardLimit = (typeof NEW_CARD_LIMITS)[number];
+
+export type Card = {
+  id: string; // "behoerden-001", never reused (D31)
+  deckId: string;
+  de: string; // without article: "Antrag", "sich anmelden"
+  pos: (typeof PARTS_OF_SPEECH)[number];
+  article?: (typeof ARTICLES)[number]; // every noun, and only nouns
+  plural?: string; // nouns: full form without article, "Anträge"
+  only?: "singular" | "plural"; // nouns: exists only in this number
+  forms?: string; // verbs: "ging, ist gegangen"
+  tr: string;
+  en: string;
+  exampleDe: string;
+  exampleTr: string;
+  exampleEn: string;
+  tags?: string[];
+  status: (typeof CARD_STATUSES)[number];
+};
+
+export type Deck = {
+  id: string;
+  title: { tr: string; en: string; de: string };
+  description?: { tr: string; en: string };
+  order: number;
+};
+
+export type DeckFile = Deck & { cards: Card[] };

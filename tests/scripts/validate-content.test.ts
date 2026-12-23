@@ -2,7 +2,8 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { createDeck } from "../fixtures/cards";
 import { createCatalog, IMAGE_FILES } from "../fixtures/questions";
 
 const SCRIPT = resolve("scripts/validate-content.ts");
@@ -49,4 +50,36 @@ test("looks for images in public/images/questions", () => {
   const valid = run();
   expect(valid.status).toBe(0);
   expect(valid.stdout).toContain("Content is valid.");
+});
+
+describe("decks", () => {
+  beforeEach(() => {
+    write("content/citizenship/questions.json", JSON.stringify(createCatalog()));
+    IMAGE_FILES.forEach((file) => write(`public/images/questions/${file}`, ""));
+  });
+
+  test("a valid deck passes, and other files in the folder are ignored", () => {
+    write("content/b1/decks/eins.json", JSON.stringify(createDeck("eins", 1)));
+    write("content/b1/decks/.DS_Store", "x");
+    const { status, stdout } = run();
+    expect(status).toBe(0);
+    expect(stdout).toContain("Content is valid.");
+  });
+
+  test("an empty folder passes", () => {
+    mkdirSync(join(folder, "content/b1/decks"), { recursive: true });
+    expect(run().status).toBe(0);
+  });
+
+  test("all problems are listed at once", () => {
+    write("content/citizenship/questions.json", "[");
+    write("content/b1/decks/eins.json", "{");
+    write("content/b1/decks/zwei.json", JSON.stringify({ ...createDeck("zwei", 2), order: 0 }));
+    const { status, stderr } = run();
+    expect(status).toBe(1);
+    expect(stderr).toContain("content/citizenship/questions.json cannot be read");
+    expect(stderr).toContain("content/b1/decks/eins.json cannot be read");
+    expect(stderr).toContain("zwei.json: order must be a positive whole number");
+    expect(stderr).toContain("Problems: 3");
+  });
 });
