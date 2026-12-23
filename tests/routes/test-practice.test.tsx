@@ -137,6 +137,21 @@ test("a double click on Start does not skip the first question", async () => {
   expect(heading().textContent).toContain("Question 3 of 300");
 });
 
+test("a double click on Next does not finish the session", async () => {
+  save({ bookmarks: ["gen-001", "gen-002"] });
+  await open();
+  await pick("Bookmarked");
+  await press("Start");
+  const button = (name: string) => screen.getByRole("button", { name });
+  fireEvent.click(button("Next"), { detail: 1 });
+  fireEvent.click(button("Finish"), { detail: 2 });
+  expect(heading().textContent).toContain("Question 2 of 2");
+
+  button("Finish").focus();
+  await user.keyboard("{Enter}");
+  expect(heading().textContent).not.toContain("Question");
+});
+
 test("random order is not the catalog order", async () => {
   await open();
   vi.spyOn(Math, "random").mockReturnValue(0);

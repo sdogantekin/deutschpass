@@ -43,11 +43,13 @@
 }
 
 /* A bar at the bottom of the screen, but not on low screens. The page scrolls
-   far enough that it does not cover a focused element. */
+   far enough that it does not cover a focused element. In front of the bar at
+   the top, which would hide the buttons where both meet (large text). */
 @media (min-height: 30rem) {
   .sticky-bar {
     position: sticky;
     bottom: 0;
+    z-index: 11;
   }
 
   html:has(.sticky-bar) {

@@ -20,6 +20,7 @@ import type { Question } from "../citizenship/question";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
+import { isFirstClick } from "../lib/double-click";
 import type { Progress } from "../progress";
 import { BookmarkToggle } from "./bookmark-toggle";
 import { PracticeStart } from "./practice-start";
@@ -169,9 +170,12 @@ function Session({
                 changeAndFocus(() => goToPracticeQuestion(position - 1), heading)
             : undefined
         }
-        onNext={() =>
-          changeAndFocus(() => goToPracticeQuestion(position + 1), heading)
-        }
+        onNext={(event) => {
+          // "Finish" is the same button as "Next". A double click on "Next"
+          // must not end the session before the last question is seen.
+          if (isLast && !isFirstClick(event)) return;
+          changeAndFocus(() => goToPracticeQuestion(position + 1), heading);
+        }}
         nextLabel={isLast ? t("pages.practice.finish") : undefined}
       />
       <div className="mt-4 flex flex-wrap items-center gap-x-6">
