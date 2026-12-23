@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useLocation } from "react-router";
 import { mistakesOf } from "../citizenship/attempt";
 import { activeContentLanguage } from "../citizenship/content-language";
+import { selectPractice } from "../citizenship/practice";
 import type { Question } from "../citizenship/question";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
@@ -35,6 +36,14 @@ export function Results({
     );
   }
   const { wrong, unanswered } = mistakesOf(newest, catalog);
+  // As on the review page. Since this exam, its mistakes may have left the list.
+  const canReview =
+    selectPractice(
+      catalog,
+      progress,
+      { scope: "mixed", filter: "wrong", order: "sequential" },
+      Math.random,
+    ).length > 0;
   const contentLanguage = activeContentLanguage(
     progress.contentLanguage,
     language,
@@ -46,7 +55,7 @@ export function Results({
       <section>
         <h2 className="text-xl font-bold">{t("pages.results.next")}</h2>
         <div className="flex flex-wrap gap-x-6">
-          {wrong.length > 0 && (
+          {canReview && (
             <ButtonLink page="review">{t("pages.results.review")}</ButtonLink>
           )}
           <ButtonLink page="practice">

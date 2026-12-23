@@ -32,11 +32,12 @@ export function PracticeSummary({
       >
         {t("pages.practice.summary.heading")}
       </h2>
-      <dl className="mt-4 grid max-w-md grid-cols-[1fr_auto] gap-x-4 gap-y-2">
+      {/* As in attempt-summary.tsx: with large text, a value moves below its label. */}
+      <dl className="mt-4 max-w-md space-y-2">
         {ROWS.map((row) => (
-          <div key={row} className="contents">
+          <div key={row} className="flex flex-wrap justify-between gap-x-4">
             <dt>{t(`pages.practice.summary.${row}`)}</dt>
-            <dd className="text-right font-bold">{summary[row]}</dd>
+            <dd className="min-w-0 font-bold">{summary[row]}</dd>
           </div>
         ))}
       </dl>

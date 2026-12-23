@@ -29,9 +29,10 @@ async function open(
   attempts: ExamAttempt[],
   url = "/en/test/results",
   contentLanguage: Progress["contentLanguage"] = null,
+  results: Progress["results"] = {},
 ) {
   cleanup();
-  const progress: Progress = { ...emptyProgress(), state: "be", contentLanguage, attempts };
+  const progress: Progress = { ...emptyProgress(), state: "be", contentLanguage, attempts, results };
   localStorage.setItem(KEY, JSON.stringify(progress));
   vi.resetModules();
   ({ track } = await import("../../src/analytics"));
@@ -113,10 +114,14 @@ test("a button leads to the history", async () => {
   expect(document.activeElement!.textContent).toBe("Exam history");
 });
 
-test("wrong answers have a link to the review page", async () => {
-  await open([attempt(30, 1)]);
-  const link = screen.getByRole("link", { name: "Repeat your wrong answers" });
-  expect(link.getAttribute("href")).toBe("/en/test/review");
+test.each([
+  ["a wrong answer", { "gen-031": { correct: 0, wrong: 1, streak: 0 } }, true],
+  ["only repeated ones", { "gen-031": { correct: 2, wrong: 1, streak: 2 } }, false],
+  ["only another state's", { "by-001": { correct: 0, wrong: 1, streak: 0 } }, false],
+])("the link to the review page depends on the list now: %s", async (_, results, shown) => {
+  await open([attempt(30, 1)], undefined, null, results);
+  const link = screen.queryByRole("link", { name: "Repeat your wrong answers" });
+  expect(link?.getAttribute("href")).toBe(shown ? "/en/test/review" : undefined);
 });
 
 test("a perfect exam has no lists", async () => {

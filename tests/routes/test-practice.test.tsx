@@ -222,7 +222,7 @@ test("wrong answers: the list stays when a question leaves the wrong list", asyn
 
   expect(
     screen
-      .getByRole("link", { name: "Go to your wrong answers and bookmarks" })
+      .getByRole("link", { name: "Go to the review page" })
       .getAttribute("href"),
   ).toBe("/en/test/review");
 

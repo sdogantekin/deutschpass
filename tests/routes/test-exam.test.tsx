@@ -290,6 +290,17 @@ test.each(["/en/test", "/en/test/practice", "/en/test/results", "/en/test/exam"]
   },
 );
 
+test("an exam that ended while the app was closed is submitted without a delay", async () => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] }); // stands still
+  save({ state: "be", exam: runningExam(61) });
+  vi.resetModules();
+  const { openApp } = await import("../app");
+  openApp("/en/test");
+  await act(() => vi.dynamicImportSettled()); // the questions
+  expect(saved().exam).toBeNull();
+  expect(saved().attempts).toHaveLength(1);
+});
+
 test("an exam that ends on another test page does not move the user", async () => {
   save({ state: "be", exam: runningExam(59) });
   const router = await open("/en/test/study");

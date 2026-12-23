@@ -35,6 +35,15 @@ describe("counts", () => {
     ]);
   });
 
+  test("an additional state question", () => {
+    const catalog = createCatalog();
+    const eleventh = { ...catalog.at(-1)!, id: "th-011", number: 11 };
+    expect(validateQuestions([...catalog, eleventh], IMAGE_FILES)).toEqual([
+      "th-011: number must be an integer from 1 to 10",
+      'Expected 10 questions for state "th", found 11',
+    ]);
+  });
+
   test("an additional question with a used id", () => {
     const catalog = createCatalog();
     expect(validateQuestions([catalog[GENERAL], ...catalog], IMAGE_FILES)).toEqual([
@@ -49,6 +58,16 @@ describe("id, scope, state, and number", () => {
     const catalog = createCatalog();
     catalog[1] = catalog[GENERAL];
     expect(validateQuestions(catalog, IMAGE_FILES)).toEqual(["gen-001: id is used twice"]);
+  });
+
+  test("two questions without an id are not duplicates of each other", () => {
+    const catalog: object[] = createCatalog();
+    catalog[0] = { ...catalog[0], id: undefined };
+    catalog[1] = { ...catalog[1], id: undefined };
+    expect(validateQuestions(catalog, IMAGE_FILES)).toEqual([
+      'Question at index 0: id must be "gen-001"',
+      'Question at index 1: id must be "gen-002"',
+    ]);
   });
 
   test("a duplicate number", () => {

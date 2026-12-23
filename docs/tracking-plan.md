@@ -181,6 +181,8 @@ type M1Events = {
 | User never comes back | none, the attempt has a start without an end |
 | Exam cannot continue because a question no longer exists (D22), whether discarded or expired | none |
 
+Exception: if the browser storage is full, an exam whose time is over cannot be removed, so `exam_completed` is sent again on each page load (D27).
+
 If two tabs act at the same moment, an event can be sent twice (accepted in D21).
 
 ### `exam_started`

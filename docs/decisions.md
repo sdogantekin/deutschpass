@@ -458,5 +458,5 @@ Format for each entry: Context, Decision, Consequences, Date.
   - `durationSec` is rounded down, so 3600 always means the time ran out.
   - `discardExam(startedAt)` returns the removed exam, or `null` if no exam with that `startedAt` was running, which changes D23.
   - The state is sent as a code only and is treated as not personal. The human confirms this before analytics are switched on.
-- Consequences: Study mode is not measured. Exams that are never reopened have a start without an end. Exact rules are in `docs/tracking-plan.md`.
+- Consequences: Study mode is not measured. Exams that are never reopened have a start without an end. If the browser storage is full, an exam whose time is over cannot be removed, so `exam_completed` is sent again on each page load. This is accepted as rare (amended 2026-12-23, M1-20). Exact rules are in `docs/tracking-plan.md`.
 - Date: 2026-12-23 (product-analyst, checked by the orchestrator)
