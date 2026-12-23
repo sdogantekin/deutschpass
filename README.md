@@ -64,7 +64,7 @@ Each deck is one file, `content/b1/decks/<deck id>.json`. The types in `src/b1/c
 }
 ```
 
-A noun without a plural has `"only": "singular"` instead of `plural`. A noun that exists only in the plural has `"only": "plural"` and the article `die`. Verbs can have `forms`, for example `"ging, ist gegangen"`.
+A noun without a plural has `"only": "singular"` instead of `plural`. A noun that exists only in the plural has `"only": "plural"` and the article `die`. A noun for a person with the article `der` also has `feminine`, if a common feminine form exists (not for `Gast`): the singular without article, for example `"feminine": "Kollegin"`. It can be the same as `de` (der/die Angestellte), and the feminine form gets no card of its own. Verbs can have `forms`, for example `"ging, ist gegangen"`.
 
 **Never reuse a card id**, because learners' progress is stored under it in their browser. The validation cannot see this, so check it yourself:
 

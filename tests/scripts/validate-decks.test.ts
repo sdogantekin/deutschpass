@@ -43,6 +43,11 @@ describe("valid decks", () => {
   test.each([
     ["a noun without a plural", { plural: undefined, only: "singular" }],
     ["a noun without a singular", { article: "die", plural: undefined, only: "plural" }],
+    ["a noun with a feminine form", { article: "der", feminine: "Kollegin" }],
+    [
+      "a noun with the same feminine form",
+      { article: "der", de: "Angestellte", plural: "Angestellten", feminine: "Angestellte" },
+    ],
     ["a verb without forms", verb],
     ["a verb with forms", { ...verb, forms: "ging, ist gegangen" }],
     ["a phrase that starts with an article", { ...verb, pos: "phrase", de: "die Frist verpassen" }],
@@ -266,6 +271,7 @@ describe("nouns and verbs", () => {
       ["article", "das"],
       ["plural", "x"],
       ["only", "singular"],
+      ["feminine", "x"],
     ]) {
       expect(cardProblems({ ...verb, pos, [field]: value })).toEqual([
         `eins.json: eins-001: only nouns can have the field "${field}"`,
@@ -282,6 +288,53 @@ describe("nouns and verbs", () => {
   test("forms on a noun", () => {
     expect(cardProblems({ forms: "x" })).toEqual([
       "eins.json: eins-001: only verbs can have forms",
+    ]);
+  });
+});
+
+describe("feminine forms", () => {
+  test.each([null, 1, "", " ", " x", "x "])("the text %j", (feminine) => {
+    expect(cardProblems({ article: "der", feminine })).toEqual([
+      `eins.json: eins-001: feminine ${missing}`,
+    ]);
+  });
+
+  test.each([
+    ["a \u2014 b", "contains an em dash"],
+    ["A\u0308rztin", "is not in the Unicode form NFC"],
+    ["die Kollegin", "must not start with the article"],
+  ])("the text %j %s", (feminine, problem) => {
+    expect(cardProblems({ article: "der", feminine })).toEqual([
+      `eins.json: eins-001: feminine ${problem}`,
+    ]);
+  });
+
+  test.each(["die", "das"])("on a noun with the article %s", (article) => {
+    expect(cardProblems({ article, feminine: "Kollegin" })).toEqual([
+      'eins.json: eins-001: only nouns with the article "der" can have the field "feminine"',
+    ]);
+  });
+
+  test("with a card of its own, in one deck", () => {
+    const [first, second, ...others] = createDeck("eins", 1).cards;
+    const cards = [
+      { ...first, article: "die", de: "Kollegin" },
+      { ...second, article: "der", feminine: "Kollegin" },
+      ...others,
+    ];
+    const problem = "is the feminine form of";
+    expect(deckProblems({ cards })).toEqual([
+      `eins.json: eins-001: ${problem} eins.json: eins-002`,
+    ]);
+    expect(deckProblems({ cards: [...cards].reverse() })).toEqual([
+      `eins.json: eins-001: ${problem} eins.json: eins-002`,
+    ]);
+  });
+
+  test("with a card of its own, in another deck", () => {
+    const { de } = createDeck("eins", 1).cards[1];
+    expect(secondDeckProblems({ article: "der", feminine: de })).toEqual([
+      "eins.json: eins-002: is the feminine form of zwei.json: zwei-001",
     ]);
   });
 });

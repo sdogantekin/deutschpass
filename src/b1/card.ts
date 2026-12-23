@@ -17,6 +17,7 @@ export type Card = {
   article?: (typeof ARTICLES)[number]; // every noun, and only nouns
   plural?: string; // nouns: full form without article, "Anträge"
   only?: "singular" | "plural"; // nouns: exists only in this number
+  feminine?: string; // nouns for people, with "der": singular without article, "Kollegin" (D37)
   forms?: string; // verbs: "ging, ist gegangen"
   tr: string;
   en: string;

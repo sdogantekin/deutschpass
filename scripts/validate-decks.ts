@@ -26,6 +26,7 @@ const CARD_FIELDS: string[] = [
   "article",
   "plural",
   "only",
+  "feminine",
   "forms",
   "tr",
   "en",
@@ -67,6 +68,7 @@ export function validateDecks(files: { name: string; data: unknown }[]): string[
   const orders = new Map<unknown, string>();
   const cardIds = new Map<unknown, string>();
   const words = new Map<unknown, string>();
+  const allCards: { place: string; card: Fields }[] = [];
 
   /** Remembers where a value was first used, and reports every later use. */
   function checkUnique(seen: Map<unknown, string>, value: unknown, place: string, problem: string) {
@@ -89,6 +91,7 @@ export function validateDecks(files: { name: string; data: unknown }[]): string[
     const deckId = [name.replace(/\.json$/, ""), deck.id].find(isDeckId);
     deck.cards.map(fieldsOf).forEach((card, index) => {
       const place = `${name}: ${isText(card.id) ? card.id : `card at index ${index}`}`;
+      allCards.push({ place, card });
       problems.push(...cardProblems(card, deckId).map((problem) => `${place}: ${problem}`));
       if (isText(card.id)) checkUnique(cardIds, card.id, place, "id is already used in");
       if (isText(card.de)) {
@@ -96,6 +99,12 @@ export function validateDecks(files: { name: string; data: unknown }[]): string[
         checkUnique(words, word, place, "is the same word as");
       }
     });
+  }
+
+  // One card covers both forms (D37), so the feminine form must not have a card of its own.
+  for (const { place, card } of allCards) {
+    const other = allCards.find((entry) => entry.card !== card && entry.card.feminine === card.de);
+    if (other && isText(card.de)) problems.push(`${place}: is the feminine form of ${other.place}`);
   }
   return problems;
 }
@@ -163,9 +172,10 @@ function cardProblems(card: Fields, deckId: string | undefined): string[] {
 }
 
 /** Checks the fields that depend on the part of speech. */
-function wordProblems({ de, pos, article, plural, only, forms }: Fields): string[] {
+function wordProblems({ de, pos, article, plural, only, feminine, forms }: Fields): string[] {
   const problems: string[] = [];
   if (plural !== undefined) problems.push(...textProblems("plural", plural));
+  if (feminine !== undefined) problems.push(...textProblems("feminine", feminine));
   if (forms !== undefined) problems.push(...textProblems("forms", forms));
   if (only !== undefined && !isOneOf(only, ["singular", "plural"])) {
     problems.push('only must be "singular" or "plural"');
@@ -181,7 +191,7 @@ function wordProblems({ de, pos, article, plural, only, forms }: Fields): string
 
   if (forms !== undefined && pos !== "verb") problems.push("only verbs can have forms");
   if (pos !== "noun") {
-    for (const [field, value] of Object.entries({ article, plural, only })) {
+    for (const [field, value] of Object.entries({ article, plural, only, feminine })) {
       if (value !== undefined) problems.push(`only nouns can have the field "${field}"`);
     }
     return problems;
@@ -194,7 +204,10 @@ function wordProblems({ de, pos, article, plural, only, forms }: Fields): string
   if (only === "plural" && isOneOf(article, ["der", "das"])) {
     problems.push('the article must be "die" when only is "plural"');
   }
-  for (const [field, value] of Object.entries({ de, plural })) {
+  if (feminine !== undefined && isOneOf(article, ["die", "das"])) {
+    problems.push('only nouns with the article "der" can have the field "feminine"');
+  }
+  for (const [field, value] of Object.entries({ de, plural, feminine })) {
     if (typeof value === "string" && /^(der|die|das)\s/i.test(value)) {
       problems.push(`${field} must not start with the article`);
     }
