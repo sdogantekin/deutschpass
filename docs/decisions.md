@@ -152,7 +152,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 
 - Context: Question and deck data must load lazily and later work offline. Nothing is built in M0.
 - Decision: From M1, a small module in `src/` is the only code that imports from `/content`. It uses Vite dynamic imports: `import()` for `questions.json`, and `import.meta.glob` for decks, so that new files need no code change. Tips are read and rendered at build time during prerendering (M3).
-- Consequences: Content becomes separate hashed files, which the M4 service worker can cache. No content API and no runtime fetch URLs. Details are decided in each milestone.
+- Consequences: Content becomes separate hashed files, which the M4 service worker can cache. No content API and no runtime fetch URLs. Details are decided in each milestone. For decks, see D32: they are loaded together with the B1 pages.
 - Date: 2026-12-22 (architect)
 
 ## D14: `track()` wrapper
@@ -210,7 +210,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Routes:** In `pages()`, `test` becomes `route("test", "routes/test-layout.tsx", { id }, [...])` with the children index (`test.tsx`), `study`, `practice`, `exam`, `results`, and `review`. Every id has the language prefix, as before. Route files stay flat in `src/routes/`.
   - **Layout:** `test-layout.tsx` renders the storage notice (D21) and an `<Outlet />`, and handles exam expiry (D22). It has no `h1` and no `meta`.
   - **Results get their own page, `/test/results`.** It shows the newest attempt in detail, then the history as a list of date, score, and duration. Older attempts have no detail page. With no attempts, it shows an empty state with a link to the exam.
-  - **URL and state:** The URL holds only the language and the page: no search parameters, no `:id` routes. A dynamic path could not be prerendered, and the language switcher keeps only the path. The exam is in storage, and the practice session is in memory. The study place (scope and position) is in memory too, so it survives navigation and a language switch, but not a reload (amended 2026-12-23, M1-14).
+  - **URL and state:** The URL holds only the language and the page: no search parameters, no `:id` routes. A dynamic path could not be prerendered, and the language switcher keeps only the path. The exam is in storage, and the practice session is in memory. The study place (scope and position) is in memory too, so it survives navigation and a language switch, but not a reload (amended 2026-12-23, M1-14; replaced by D33 with M2-02).
   - **Prerendering:** All test pages are static, so `prerender: true` covers them (23 pages in total). The HTML contains the heading, intro, and a loading placeholder. It contains no question and nothing from storage.
   - **Focus:** Each page renders `PageHeading` at once, never behind a loading state, because `usePageFocus` looks for the `h1` right after navigation. When the question changes on the same page, focus moves to the question's `h2` (`tabIndex={-1}`), but not on first mount. So a language switch leaves focus on the switcher.
 - Consequences: `/test/results` is not in `requirements.md` section 3, so the human should confirm it. `tests/app.tsx` maps a flat route list; M1-13 makes `openApp` and `metaOf` handle children. New pages need title and description in both locale files.
@@ -315,7 +315,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     ```
 
   - **Updates:** `updateProgress` reads storage again, calls `change` exactly once, and writes. If `change` returns the same object, nothing is written. If the last write failed (`unsaved`), it starts from memory instead, but only while storage still holds exactly the text this tab last read or wrote (at the start: nothing). Otherwise storage wins and the unsaved changes of this tab are dropped, also when a `storage` event arrives (amended 2026-12-23, M1-11).
-  - **Migration:** `migrate(data, steps, targetVersion)` runs `steps[n]` to go from version n to n + 1. It runs on reading, and the result is saved with the next update. Version 1 has no steps, so tests pass their own. Every change of the shape raises the version; M2 adds its field as version 2.
+  - **Migration:** `migrate(data, steps, targetVersion)` runs `steps[n]` to go from version n to n + 1. It runs on reading, and the result is saved with the next update. Version 1 has no steps, so tests pass their own. Every change of the shape raises the version; M2 adds its fields as version 2 (D33).
   - **Damaged data:** Each top-level field is checked. An invalid field falls back to its default and the others are kept. If the JSON or the version is unreadable, everything falls back. Before the first write over damaged data, the raw text is copied to `deutschpass.progress.backup`.
   - **Blocked or full storage:** The app goes on in memory with status `unsaved`, and each update tries to write again.
   - **Data from a newer version:** Status `newer`. The app starts empty, keeps changes in memory, and never writes, so the newer data stays intact.
@@ -481,3 +481,322 @@ Format for each entry: Context, Decision, Consequences, Date.
   - The word list that the human compiled for an earlier app may be used as raw material.
 - Consequences: The data model in requirements 5.1 is extended. The `architect` works out the details in M2-01.
 - Date: 2026-12-23 (decided by the human)
+
+## D30: Folders and routes for M2
+
+- Context: Extends D9, D10, and D17 for the flashcards.
+- Decision:
+
+  ```
+  content/b1/decks/<deck id>.json      one file per deck (D31)
+  scripts/validate-decks.ts            the pure check, called by validate-content.ts
+  src/
+    b1/
+      card.ts                          types and constants, no imports (D31)
+      decks.ts                         the only module that imports from content/b1/decks (D32)
+      srs.ts                           the algorithm (D34), pure
+      daily.ts                         daily limit and streak (D34), pure
+      selection.ts                     the cards of a session (D35), pure
+      stats.ts                         counts per deck (D36), pure
+      card-session.ts                  the running session, in memory (D35)
+      actions.ts                       all writes to progress by this module (D36)
+    lib/day.ts  lib/use-today.ts       calendar days (D34)
+    components/not-found-message.tsx   the body of not-found.tsx, now used twice (D32)
+    routes/                            b1-layout, b1 (exists), b1-cards, b1-deck
+  ```
+
+  - **Routes:** In `pages()`, `b1` becomes `route("b1", "routes/b1-layout.tsx", { id }, [...])` with the children index (`b1.tsx`), `cards` (`b1-cards.tsx`), and `cards/:deckId` (`b1-deck.tsx`). Ids: `<lang>-b1-layout`, `<lang>-b1`, `<lang>-b1-cards`, `<lang>-b1-deck`.
+  - **Layout:** `b1-layout.tsx` renders only `<StorageNotice />` and `<Outlet />`. It has no `h1` and no `meta`. M3 adds the tips under it.
+  - **URL and state:** As in D17, the URL holds only the language, the page, and the deck id. Deck ids are the same in both languages, so the language switcher works unchanged.
+  - **Focus:** As in D17: `PageHeading` is there at once, and when the card changes, focus moves to the card's `h2`, but not on first mount.
+- Consequences: `validateDecks(files: { name: string; data: unknown }[]): string[]` returns all problems, like `validateQuestions`. `validate-content.ts` reads the folder and passes the file names and the parsed data. No deck files at all is not a problem, so that M2-04 can pass before M2-05. `tests/app.tsx` must also pass `params` to `meta`, because the deck page needs them (M2-08).
+- Date: 2026-12-23 (architect)
+
+## D31: Cards, decks, and their ids
+
+- Context: Implements D29. Card ids are stored in the user's browser. Some nouns have no plural (Verkehr) or no singular (Eltern), and that must not look like a forgotten field.
+- Decision: M2-04 creates `src/b1/card.ts`. Like `question.ts`, it imports nothing, so that Node can load it.
+
+  ```ts
+  export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv", "phrase", "other"] as const;
+  export const ARTICLES = ["der", "die", "das"] as const;
+  export const CARD_STATUSES = ["draft", "reviewed"] as const;
+  export const RATINGS = ["again", "hard", "good", "easy"] as const;
+  export const NEW_CARD_LIMITS = [5, 10, 20, 30] as const;
+  export type Rating = (typeof RATINGS)[number];
+  export type NewCardLimit = (typeof NEW_CARD_LIMITS)[number];
+
+  export type Card = {
+    id: string;                                  // "behoerden-001"
+    deckId: string;
+    de: string;                                  // without article: "Antrag", "sich anmelden"
+    pos: (typeof PARTS_OF_SPEECH)[number];
+    article?: (typeof ARTICLES)[number];         // every noun, and only nouns
+    plural?: string;                             // nouns: full form without article, "Anträge"
+    only?: "singular" | "plural";                // nouns: exists only in this number
+    forms?: string;                              // verbs: "ging, ist gegangen"
+    tr: string;
+    en: string;
+    exampleDe: string;
+    exampleTr: string;
+    exampleEn: string;
+    tags?: string[];                             // not used in M2, leave it out
+    status: (typeof CARD_STATUSES)[number];
+  };
+  export type Deck = {
+    id: string;
+    title: { tr: string; en: string; de: string };
+    description?: { tr: string; en: string };
+    order: number;
+  };
+  export type DeckFile = Deck & { cards: Card[] };
+  ```
+
+  - **Nouns:** Every noun has an `article` and exactly one of `plural` and `only`. A noun with neither is an error, so a missing plural is always on purpose.
+
+    | Case | Fields | The card shows |
+    |------|--------|----------------|
+    | Normal | `de: "Antrag", article: "der", plural: "Anträge"` | der Antrag, die Anträge |
+    | No plural | `de: "Verkehr", article: "der", only: "singular"` | der Verkehr (no plural) |
+    | Plural only | `de: "Eltern", article: "die", only: "plural"` | die Eltern (plural only) |
+
+    The two notes are UI strings. With `only: "plural"` the article is always `die`.
+  - **`only` is a new field that D29 does not name.** It needs the human's approval.
+  - **Deck file:** One JSON object of type `DeckFile`. The file name is the deck id plus `.json`. Deck ids use only `a` to `z` and single hyphens, with ä, ö, ü, ß written as ae, oe, ue, ss: `arbeit`, `wohnen`, `gesundheit`, `behoerden`, `alltag`, `reisen`, `bildung`, `freizeit`, `einkaufen`. `order` is a positive whole number, unique among the decks. New cards are introduced in file order, so useful words come first.
+  - **Card ids:** The deck id, a hyphen, and three digits. Gaps and any order are allowed. The id belongs to the word:
+    - Corrections of a translation, an example, or a typo keep the id.
+    - Another word is a new card with a new id.
+    - A removed id is never used again, and neither is the id of a removed deck. New cards get the number after the highest one ever used in that deck; check the git history if cards were removed.
+    - A card that moves to another deck gets a new id and loses its progress.
+  - **Validation, in addition to the list in M2-04:** file name, deck id, and card id fit together; `order` is unique; the noun rules above; `plural` and `only` appear only on nouns; unknown fields are errors, which catches typos in optional fields. "The same word twice" means the same `de`, `pos`, `article`, and `plural`, over all decks. This also blocks one word with two meanings, because the front of the two cards would be the same.
+- Consequences: The script cannot see that a removed id is used again. This stays a rule for people and agents, and belongs in the README.
+- Date: 2026-12-23 (architect)
+
+## D32: Loading decks, prerendering, and unknown decks
+
+- Context: A new deck file must appear without code changes. The deck list needs titles and counts, and a deck page needs its title while prerendering. 360 cards are roughly 130 KB of JSON, about 35 KB compressed (estimate).
+- Decision:
+  - **Loading:** `decks.ts` imports all deck files with an eager glob. There is no loading or error state.
+
+    ```ts
+    const files = import.meta.glob<DeckFile>("../../content/b1/decks/*.json", {
+      eager: true,
+      import: "default",
+    });
+    export const DECKS: DeckFile[];                  // sorted by order
+    export function findDeck(id: string | undefined): DeckFile | undefined;
+    ```
+
+  - **Still lazy:** The build puts the decks in a file of their own or in the files of the pages that import them. Only `b1.tsx`, `b1-cards.tsx`, `b1-deck.tsx`, and components used only there may import `decks.ts`. The home page, the test pages, `root.tsx`, and all other files in `src/b1/` must not; the pure functions get cards as parameters. M2-07 checks in the build that opening `/tr` and `/tr/test` loads no deck.
+  - **Why not one file per deck on demand:** The list needs the totals of all decks, so it would load them all anyway, or need a second file with titles and counts that must be kept in step. A route `loader` would add data files that fail for unknown decks.
+  - **Prerendering:** `prerender` becomes a function. `getStaticPaths()` returns what `prerender: true` gave until now, and leaves out paths with parameters and `*` (checked in the code of `@react-router/dev` 8.5.5).
+
+    ```ts
+    async prerender({ getStaticPaths }) {
+      const decks = readdirSync("content/b1/decks")
+        .filter((name) => name.endsWith(".json"))
+        .map((name) => name.slice(0, -".json".length));
+      return [
+        ...getStaticPaths(),
+        ...decks.flatMap((id) => [`/tr/b1/cards/${id}`, `/en/b1/cards/${id}`]),
+      ];
+    }
+    ```
+
+    With 9 decks this gives 43 pages: the 23 from M1, 2 deck lists, and 18 deck pages. M2-08 changes the config together with the deck route, because a path without a route fails the build.
+  - **HTML:** The pages contain titles, descriptions, and the number of cards, but no cards and nothing from storage.
+  - **Titles:** The `h1` of a deck page is the deck title in the UI language, and `meta` uses it too: `pageMeta(pathname, page, values?)` gets an optional third parameter that it passes to `t()`. i18next escapes inserted values by default, which would show `&amp;` in a title. Set `interpolation: { escapeValue: false }` in `src/i18n/index.ts`; React already escapes text.
+  - **Unknown deck:** `b1-deck.tsx` calls `findDeck(params.deckId)`. Without a deck it renders `NotFoundMessage`, and `meta` returns `pageMeta(pathname, "notFound")`. Do not throw and do not redirect.
+    - Direct load: there is no such file, so Vercel serves `404.html` with status 404. After hydration the deck route shows the not-found message in the language of the URL.
+    - In-app navigation: the same message, without an HTTP status, because there is no request.
+    - Ids are compared exactly, so `/b1/cards/Behoerden` is unknown.
+- Consequences: Replaces the direction in D13 for decks. A fix in one card changes the hashed file for all decks, which is fine at this size. If the decks grow to several times this size, look at this again. A new deck needs a restart of the dev server only for its prerendered HTML.
+- Date: 2026-12-23 (architect)
+
+## D33: Progress version 2 and the study place
+
+- Context: D28 and D29 need new stored data. D21 sets the rules for versions, migration, and damaged data.
+- Decision: The key stays `deutschpass.progress`. All fields of version 1 stay as they are.
+
+  ```ts
+  // src/progress/progress.ts, additions
+  type StudyPlace = {
+    scope: "general" | "state";
+    positions: { general: number; state: number };  // index of the question on screen
+  };
+  type CardProgress = {
+    box: 1 | 2 | 3 | 4 | 5;
+    due: string;                                    // calendar day, "2026-12-23"
+  };
+  type CardDay = {
+    day: string;                                    // last day with a rated card
+    newCards: number;                               // new cards introduced on that day
+    streak: number;                                 // days in a row, up to and with that day
+  };
+  type Progress = {
+    version: 2;
+    // ... all fields of version 1 ...
+    study: StudyPlace;
+    cards: Record<string, CardProgress>;            // by card id; no entry: new card
+    newCardLimit: NewCardLimit;
+    cardDay: CardDay | null;                        // null: no card rated yet
+  };
+  ```
+
+  - **Defaults:** `study` is `general` with both positions 0, `cards` is `{}`, `newCardLimit` is 10, `cardDay` is `null`.
+  - **Migration:** `steps[1]` returns the data with these four defaults added, and touches nothing else. As in D21, it runs on reading and is saved with the next update.
+  - **Validation:** Per top-level field, as in D21, so a damaged new field never affects another field.
+
+    | Field | Valid if |
+    |-------|----------|
+    | `study` | `scope` is one of the two values, both positions are whole numbers from 0 |
+    | `cards` | an object in which every entry has a whole `box` from 1 to 5 and a valid `due` day |
+    | `newCardLimit` | one of `NEW_CARD_LIMITS` |
+    | `cardDay` | `null`, or a valid `day`, `newCards` a whole number from 0, and `streak` a whole number from 1 |
+
+    One damaged entry resets all of `cards`, as with `results`. The raw text goes to the backup first (D21).
+  - **An older tab:** A tab that still runs the M1 code sees version 2 as `newer`. It writes nothing and asks for a reload.
+  - **Study place:** `study-place.ts` is removed. `StudyQuestions` reads `progress.study`. `chooseStudyScope(scope)` and `goToStudyQuestion(position)` move to `src/citizenship/actions.ts` with the same signatures, and return the same object if nothing changes.
+  - **When the state changes:** `chooseState` also sets `positions.state` to 0 in the same update. The general position and the scope stay. Choosing the state that is already chosen changes nothing.
+  - **Position out of range:** The reader uses `Math.min(position, questions.length - 1)`. This does not count as damaged, and nothing is written until the user moves on.
+- Consequences: Two tabs in study mode now share one place: a step in one moves the other. This is accepted, as for the exam. Reading a question still changes no `results`. Every step in study mode writes the whole object, which is small enough. M2-02 builds the types and the migration, so it also creates `src/lib/day.ts` (D34). If M2-04 has not created `card.ts` yet, M2-02 creates it with `NEW_CARD_LIMITS` only, and M2-04 completes it.
+- Date: 2026-12-23 (architect)
+
+## D34: SRS rules and calendar days
+
+- Context: D29 sets boxes, intervals, and ratings. Open were the first rating of a new card, repeats, and when a day starts.
+- Decision:
+  - **Days, not timestamps:** A due date is a calendar day in the time zone of the device. A day starts at local midnight. So a card rated "Good" in the evening is due in the morning three days later, not only in the evening.
+
+    ```ts
+    // src/lib/day.ts, days are strings like "2026-12-23" and compare with <
+    localDay(now: number): string               // the only function that uses the time zone
+    addDays(day: string, days: number): string  // calculates in UTC, so summer time has no effect
+    isDay(value: unknown): value is string      // format check, and Date.parse is not NaN
+
+    // src/lib/use-today.ts
+    useToday(): string | null                   // null while prerendering and hydrating
+    ```
+
+    `useToday` uses `useSyncExternalStore`. It checks again once a minute and when the tab becomes visible. Components take the day only from there. `actions.ts` calls `localDay(Date.now())` when something is rated.
+  - **The algorithm:** `srs.ts` is the only file that knows boxes and intervals.
+
+    ```ts
+    // INTERVALS = [1, 3, 7, 14, 30], days for box 1 to 5
+    rate(card: CardProgress | undefined, rating: Rating, today: string): CardProgress
+    isDue(card: CardProgress | undefined, today: string): boolean    // due <= today; new: false
+    stageOf(card: CardProgress | undefined): "new" | "learning" | "known"
+    ```
+
+  - **Rating:** The new box is 1 for Again, the same for Hard, one up for Good, and two up for Easy, at most 5. `due` is today plus the interval of the new box, counted from today, not from the old due date.
+  - **New cards** are treated as if they were in box 1:
+
+    | First rating | Box | Due in |
+    |--------------|-----|--------|
+    | Again | 1 | 1 day, and again in this session |
+    | Hard | 1 | 1 day |
+    | Good | 2 | 3 days |
+    | Easy | 3 | 7 days |
+
+  - **Repeats:** A card that comes back after Again stays in box 1 and is due tomorrow, whatever the next rating is. The next rating only decides whether it comes back once more: Again brings it back, the other three finish it. The session page therefore saves every repeat as `again` (D35). Someone who forgot a word sees it again tomorrow, not in three days.
+  - **Daily limit and streak:** `daily.ts` works on `cardDay`.
+
+    ```ts
+    afterRating(last: CardDay | null, isNew: boolean, today: string): CardDay
+    newCardsLeft(last: CardDay | null, limit: NewCardLimit, today: string): number  // never below 0
+    streakOn(last: CardDay | null, today: string): number
+    ```
+
+    - **A new card counts** when it is rated for the first time, with any rating. A card that was only shown or flipped does not count, and a repeat does not count again.
+    - **`newCardsLeft`** is the limit minus `newCards` if `last.day` is today, otherwise the whole limit. A changed limit applies at once to the same day.
+    - **`afterRating`:** `newCards` goes on if `last.day` is today, otherwise it starts at 0; then 1 is added for a new card. `streak` stays the same if `last.day` is today or later, goes up by 1 if it was yesterday, and is 1 otherwise. `day` becomes today.
+    - **`streakOn`** is `last.streak` if `last.day` is yesterday or later, otherwise 0. So the streak is still shown in the morning before the first card.
+  - **Time zones and the clock:** No special handling beyond these rules. After a flight to the west, or if the clock is set back, the day can be earlier than `last.day`: the streak stays and the user gets a new daily allowance. Cards keep their due day. If the clock was wrong and far in the future, cards rated in that time stay away until that day comes. This is accepted as rare.
+- Consequences: All functions here except `localDay` give the same result in every time zone. Tests of `localDay` set the time zone and cover midnight, both changes of summer time, and the end of a year. From new to known takes three times Good (after 0, 3, and 10 days). Another algorithm would replace `srs.ts` and need a migration of `cards`.
+- Date: 2026-12-23 (architect)
+
+## D35: The flashcard session
+
+- Context: One session covers one deck. Ratings must survive a reload, and the daily limit holds for all decks together.
+- Decision:
+  - **Selecting cards:**
+
+    ```ts
+    // selection.ts
+    selectCards(
+      cards: Card[],                                                  // one deck
+      progress: Pick<Progress, "cards" | "cardDay" | "newCardLimit">,
+      today: string,
+      random: () => number,
+    ): { due: string[]; fresh: string[] }                             // card ids
+    ```
+
+    `due` has all due cards of the deck, the longest overdue first, shuffled within the same day. `fresh` has the first new cards in file order, at most `newCardsLeft`. A session is `due` followed by `fresh`. Due cards have no limit.
+  - **Start:** The deck page first shows the counts and a start button, and the click starts the session. It never starts by itself, also not after a reload. To show the counts, use `deckStats` and `newCardsLeft` (D36), not `selectCards`, which needs a random number. With no due cards and no new cards allowed, there is no start button: the text says either that the limit for today is reached, or that nothing is due.
+  - **The session in memory:** `card-session.ts` uses `createStore`, like the practice session (D24). There is at most one.
+
+    ```ts
+    type CardSession = {
+      deckId: string;
+      startedAt: number;     // ms, only for the duration in events
+      cardIds: string[];     // grows by one with every Again
+      position: number;      // cardIds.length: the session is over
+      flipped: boolean;
+    };
+    useCardSession(deckId: string): CardSession | null   // null for another deck
+    startCardSession(deckId: string, cardIds: string[]): void
+    flipCard(): void
+    nextCard(rating: Rating): void    // again: adds the card at the end. Then position + 1, unflipped
+    isRepeat(session: CardSession): boolean   // the card on screen appears earlier in cardIds
+    closeCardSession(): void
+    ```
+
+  - **Rating a card:** The click or key handler calls `rateCard(cardId, isRepeat(session) ? "again" : rating)`, then `nextCard(rating)`. A card can be rated only when it is flipped.
+  - **The end:** After the last card, the page shows a summary. The number of cards is the number of different ids in `cardIds`, not `cardIds.length`. It stays until the user closes it or starts again.
+
+    | What happens | Result |
+    |--------------|--------|
+    | Language switch | The session goes on with the same card, also if it is flipped |
+    | Leave and come back to the same deck | The session goes on. There is no "end session" button |
+    | Start a session in another deck | It replaces the old session. Its ratings are already saved |
+    | Reload | The session is gone, the ratings are saved. The start screen shows what is left. Cards rated Again come back tomorrow, not in the next session today |
+    | Midnight during a session | The cards stay. Each rating counts for the day on which it is made |
+    | The limit is changed during a session | It applies from the next start |
+
+  - **Two tabs:** Both have their own session. A card that was already rated in the other tab and is no longer due is not changed by a second rating (D36). Two sessions started at the same time can go over the limit of new cards, because the limit is checked at the start. This is accepted.
+- Consequences: Undo is not planned. For M2-03: a session starts with the start button, and it is completed when the last card is rated without coming back. Leaving has no clear moment, so it cannot send an event.
+- Date: 2026-12-23 (architect)
+
+## D36: Counts, actions, and what the home page reads
+
+- Context: The deck list, `/b1`, and the home page show progress. The home page must not load the decks.
+- Decision:
+  - **Stages:** Every card has exactly one stage.
+
+    | Stage | Meaning |
+    |-------|---------|
+    | New | never rated, no entry in `cards` |
+    | Learning | box 1 to 3 |
+    | Known | box 4 or 5, so the next interval was 14 days or more |
+
+    **Due** is not a stage. It means rated before and due today or earlier, so a known card can also be due. New cards are never due.
+  - **Streak:** Days in a row with at least one rated card, for all decks together (D34). The citizenship test does not count.
+  - **Counts:** `stats.ts` has one function. New, learning, and known add up to the number of cards in the deck.
+
+    ```ts
+    deckStats(cards: Card[], saved: Progress["cards"], today: string):
+      { new: number; learning: number; known: number; due: number }
+    ```
+
+  - **`/b1` and `/b1/cards`** use `DECKS`, so entries of removed cards never count. The due cards on `/b1` are the sum over all decks.
+  - **Home page:** It reads only `useProgress` and `useToday`: the streak, and the number of cards studied so far, which is the number of entries in `cards`. It shows no due count: a card that was removed from its deck would stay due there forever. Without any entry in `cards`, the B1 summary is not shown.
+  - **`src/b1/actions.ts`** is the only file in this module that calls `updateProgress`. It sends no events (D23).
+
+    ```ts
+    rateCard(cardId: string, rating: Rating): void
+    chooseNewCardLimit(limit: NewCardLimit): void
+    ```
+
+    `rateCard` sets `cards[cardId]` and `cardDay` in one update. If the card has an entry, is not due today, and the rating is not Again, it changes nothing. So a second tab or a doubled click cannot move a card up twice. Again always counts, which repeats need.
+- Consequences: The limits of the stages are ours and can change without a migration. While `useProgress()` or `useToday()` is `null`, show a neutral placeholder (D24).
+- Date: 2026-12-23 (architect)
