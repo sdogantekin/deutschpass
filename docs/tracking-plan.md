@@ -17,6 +17,10 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
 | Home activation rate | Visits with `module_selected` followed by at least one `question_answered` or `flashcard_rated`, divided by visits with `module_selected`, per week | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
+| Home activation rate (change planned, M2c) | As above, but only `question_answered` with `source = "practice"` counts. The question on the home page does not | the same | Yes, per visit |
+| First question follow rate (planned, M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, or `flashcard_session_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started` | Yes, per visit |
+| Main button share (planned, M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
+| Hidden translation share (planned, M2c) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
 | Exam completion rate | `exam_completed` divided by `exam_started` | `exam_started`, `exam_completed`, `exam_abandoned` | Yes, per attempt |
 | Simulation pass rate | `exam_completed` with `passed = true` divided by all `exam_completed` | `exam_completed` | Yes, per attempt |
 | Flashcard session completion rate | `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions | `flashcard_session_started`, `flashcard_session_completed` | Yes, per session |
@@ -35,6 +39,10 @@ Limits of the measurable metrics:
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
 - Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
+- **Home activation rate from M2c on:** the bars and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with.
+- **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. How many new users saw the question without answering is unknown, because nothing is sent on page load.
+- **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated` or a `question_answered` with `source = "practice"`.
+- **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
 - Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "Again". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
 - The rate is a lower bound for finished study. A reload ends a session without an event, and a user who finishes the rest in a new session sends two starts and one completion. Sessions that were left or replaced also have a start without an end.
 - Sessions differ in size (1 to 50 cards, mixed sessions up to 70), and long ones are easier to leave. Always report mixed sessions (`deck_id = "mixed"`) separately. Compare decks or weeks only together with the average of `due_count` + `new_count`. The rate does not show how often one person studies.
@@ -49,9 +57,10 @@ Limits of the measurable metrics:
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
+| | Changes (M2c) | user goes from the home page to a section; new property `source`: `section`, `continue`, `first_question` | planned |
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
-| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | implemented |
+| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | implemented, will be `retired` with M2c-02 |
 | `progress_exported` | User exports progress | none | planned |
 | `progress_imported` | User imports progress | none | planned |
 | `pwa_installed` | App is installed to the home screen | none | planned |
@@ -60,6 +69,7 @@ Limits of the measurable metrics:
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
+| | Changes (M2c) | also the question on the home page; new properties `source`: `home` or `practice`, `translation`: `tr`, `en`, `hidden` | planned |
 | `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
 | `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented |
 | `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | implemented |
@@ -94,7 +104,10 @@ All properties are required, and no others are allowed.
 
 ```ts
 type M0Events = {
-  module_selected: { module: "citizenship_test" | "b1" };
+  module_selected: {
+    module: "citizenship_test" | "b1";
+    source: "section" | "continue" | "first_question"; // M2c, planned
+  };
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
 };
 ```
@@ -103,6 +116,16 @@ type M0Events = {
 - **Decision it supports:** which module gets the next investment, and which card comes first on the home page.
 - **Fires:** once per activation of a home page card, by click, tap, or Enter, in the link's click handler. The card to `/{lang}/test` sends `citizenship_test`. The card to `/{lang}/b1` sends `b1`.
 - **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside the two cards (header, footer, not-found page); when a card is only shown, hovered, or focused.
+- **M2c (planned, M2c-03):** the event means "the user goes from the home page to a section". It fires once per activation of one of these, and `module` is the section that it opens:
+
+  | `source` | Element on the home page |
+  |----------|--------------------------|
+  | `section` | the card or the bar of a section, for new and returning users |
+  | `continue` | the main button "Continue" / "Devam et" |
+  | `first_question` | a button or link to go on, shown after the first question is answered |
+
+  If the main button starts a session at once, `module_selected` comes first and `flashcard_session_started` follows as usual. **Questions:** does the main button get used, and does the first question lead into a section? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (BAMF, the note about the requirements, header, footer) still send nothing.
+- **No property for "new or returning".** It would describe the saved history of the user.
 - **Accepted gap:** opening a card with a middle click or the context menu is not counted.
 
 ### `ui_language_changed`
@@ -111,6 +134,7 @@ type M0Events = {
 - **Must not fire:** on the automatic language choice at `/` (browser language or saved choice); on opening a `/tr/...` or `/en/...` URL directly; on browser back and forward between languages; on initial i18n setup or reload; when the user picks the language that is already active. Do not attach it to a general "language changed" listener or to route changes.
 - **New tab or window:** a Cmd, Ctrl, or Shift click on the other language counts once, although the current page keeps its language. The user chose that language and the choice is saved. A middle click or the context menu is not counted (accepted gap, as for `module_selected`).
 - **Not the same as** `content_language_mode_changed`, which is about question content.
+- **From M2c-02 on,** the page language also decides the language of the translations. A switch can then mean "I want the other translation", not only "the page is in the wrong language". Keep this in mind when judging D3.
 
 Both events lead to a new URL. Use client-side navigation: a full page load would start a new visit and could lose the event. Nothing may fire during prerendering.
 
@@ -121,11 +145,13 @@ All properties are required, and no others are allowed. Numbers are whole number
 ```ts
 type M1Events = {
   state_selected: { state: StateCode };
-  content_language_mode_changed: { mode: "de" | "de_tr" | "de_en" };
+  content_language_mode_changed: { mode: "de" | "de_tr" | "de_en" }; // removed with M2c-02
   question_answered: {
     scope: "general" | "state";
     question_id: string; // catalog id, "gen-001" or "bw-001"
     correct: boolean;
+    source: "home" | "practice"; // M2c, planned
+    translation: "tr" | "en" | "hidden"; // M2c, planned: at the moment of the answer
   };
   question_bookmarked: { question_id: string };
   review_session_started: { type: "wrong" | "bookmarked"; count: number }; // count: 1 to 310
@@ -162,6 +188,8 @@ type M1Events = {
 - **Must not fire:** when the user confirms the active mode, or when the default changes because the user switched the UI language.
 - **Accepted gap:** the arrow keys select each mode they pass, and each step counts.
 - **Limit:** it counts changes. It does not show how many people use each mode.
+- **Retired with M2c-02 (planned):** the choice of a mode is gone, so nothing can send it. Remove it from `events.ts` together with the choice. The property `translation` of `question_answered` answers its questions better: it shows what people really use, also if they chose it long ago.
+- **No event for "Hide translation" / "Çeviriyi gizle".** Clicks would count people who try it out, and miss everyone whose choice is saved, including a saved "German only".
 
 ### `question_answered`
 - **Decision it supports:** which questions need a better explanation or translation (low share of `correct`), and it feeds the home activation rate.
@@ -170,6 +198,10 @@ type M1Events = {
   - in study mode. It shows the correct answer from the start, so there is no answer to record, and D23 does not count reading as seen. An event per viewed question would be noisy and would distort `correct`.
   - in an exam. Answers can change until the exam is submitted, and `exam_completed` reports the result.
   - when a question is shown, skipped, or left, or when the user goes back to an answered question.
+- **`source` (M2c-03, planned):** `practice` for a session on `/test/practice`, `home` for the question on the home page. The home question fires once per page load, at the first answer. It must not fire when the question is shown, or when the user changes the answer afterwards. It belongs to no session. **Question:** does the first question lead people to practice?
+- **Use only `source = "practice"`** to judge questions by `correct`. New users answer the home question before they have learned anything, and few questions get most of these answers.
+- **`translation` (M2c-02, planned):** what the user could see at the moment of the answer: `tr` or `en` (the page language), or `hidden`. A click on the button after the answer changes nothing. **Questions:** is the translation hidden often enough to keep the button at every question, and which translations get more work first?
+- M2c-02 comes before M2c-03, so `translation` is added first and `source` later.
 - **Change to the plan:** the property `mode` is removed, because only one value was left.
 
 ### `question_bookmarked`
@@ -252,7 +284,7 @@ type M2Events = {
 - A change that arrives from another tab sends nothing in this tab.
 - Events fire also when progress cannot be saved (D21). After a reload the unsaved ratings are gone, so the same cards can be started and rated again, and count again.
 - `deck_id` comes from the deck file, never from the URL text. An unknown deck sends nothing. The one other value is the fixed text `mixed` for a mixed session (M2b), so no deck may have the id `mixed`.
-- Never send the word, the translation, the due date, the streak, the chosen goal, or `startedAt`.
+- Never send the word, the translation, the due date, the streak, the chosen goal, the cards per day or the week (M2c), or `startedAt`.
 
 ### One session: one start, at most one completion
 "Again", "Hard", "Good", and "Easy" stand for the values of `rating`. The names on the buttons are in D38.
@@ -284,6 +316,8 @@ type M2Events = {
 | Double click on a rating | one `flashcard_rated`. The next card is not flipped yet, so the second click rates nothing |
 | Midnight during a session | no extra event. Each event counts for the moment it is sent |
 | The daily limit (M2b: goal) changes during a session | none, the counts of the running session stay |
+
+**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` become one page. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is then the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page send nothing, and opening the page, the week, or the streak sends nothing either. `beyond_goal` still compares only new cards with the goal, also if the page shows new cards and repeats as one number.
 
 There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and starts minus completions already gives the number of unfinished sessions.
 

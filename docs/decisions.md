@@ -970,3 +970,170 @@ Format for each entry: Context, Decision, Consequences, Date.
   - `flashcard_rated` always sends `card.deckId`. The other events send the `deckId` of the session.
 - Consequences: Each task can be released alone. After M2b-02, extra cards work in every deck. After M2b-03, the mixed session ends with the old summary.
 - Date: 2026-12-23 (architect)
+
+## D43: Progress version 3, the week, and the bar of today
+
+- Context: The B1 page shows the days of this week and one bar for today. Version 2 knows only the last day, its new cards, and the streak. Data change A is approved by the human.
+- Decision: One new field. All other fields stay, also `cardDay`.
+
+  ```ts
+  // progress.ts
+  version: 3;
+  cardsByDay: Record<string, number>;   // "2026-12-24": different cards rated on that day. No entry: none, or not known
+  ```
+
+  - **What counts:** `rateCard` adds 1 for today if the card is new or due just before the rating. After any rating a card is due tomorrow at the earliest, so a repeat in the same session or a second tab never counts twice. A practice round does not call `rateCard`, so it does not count. After midnight, a card that comes back after Again is due again and counts for the new day.
+  - **Default and migration:** The default is `{}`, and `steps[2]` adds `cardsByDay: {}`. Version 1 runs through both steps. No number is made up for earlier days: which days were practiced is still known from `cardDay` (below). On the day of the update, cards rated before it are missing in the bar.
+  - **Validation:** an object in which every key is a valid day and every value a whole number from 1. As in D21, a damaged field falls back alone.
+  - **No limit on the history.** One day is about 20 bytes, so ten years are about 75 KB. The page "My progress" after M3 can use it.
+  - **An older open tab** sees version 3 as `newer`: it writes nothing and asks for a reload (D21). The same happens if an older version of the app is deployed again: the progress looks empty there, but is not lost.
+  - **Pure functions:**
+
+    ```ts
+    // lib/day.ts
+    weekOf(day: string): string[]          // the 7 days from Monday to Sunday
+    // daily.ts
+    isPracticed(progress: Pick<Progress, "cardsByDay" | "cardDay">, day: string): boolean
+      // has an entry, or is one of the last `cardDay.streak` days up to `cardDay.day`
+    todayBar(cards: Pick<Card, "id">[], progress, today: string): { done: number; total: number }
+      // done = cardsByDay[today] ?? 0, total = done + due + fresh, from cardsForToday
+    ```
+
+  - **The bar never jumps back.** Rating a due card or a new card within the goal moves 1 from the rest to `done`, and `total` stays. A new card beyond the goal adds 1 to both. Only a new day or a higher goal lowers the bar, and the user chooses the goal.
+  - **The streak still counts only cards** (D36), and the text says so: "3 days in a row with word cards". The goal, the week, and the bar are also about cards, and the days of earlier test answers are not known. Counting both would silently change the meaning of saved numbers.
+- Consequences: Replaces the shape in D33. `todayBar` lives in `selection.ts` if `daily.ts` would otherwise import in a circle. A longer day in another time zone can count a card on two days, which is accepted.
+- Date: 2026-12-24 (field: human, details: architect)
+
+## D44: The word marked in the example
+
+- Context: Data change B is approved. The word can be inflected ("Gäste") or separated ("tut ... weh"). A list of word parts would be ambiguous: "Der Schriftsteller liest heute **aus** seinem neuen Buch **vor**" shows that small words can occur in other roles.
+- Decision:
+  - **Field:** `exampleMarked: string`, required. It is a copy of `exampleDe` with square brackets around the word:
+
+    ```json
+    "exampleDe": "Wenn ich lange am Computer sitze, tut mir der Nacken weh.",
+    "exampleMarked": "Wenn ich lange am Computer sitze, [tut] mir der Nacken [weh]."
+    ```
+
+    A person sees the mark in its sentence, and no rule about positions is needed. `exampleDe` stays unchanged.
+  - **What is marked:** the word itself in its form in the sentence. Verbs: the verb and its separated prefix, or the participle, but not "haben", "sein", "werden", or "sich". Nouns: without the article. Phrases: all their words that are fixed.
+  - **Validation (errors):**
+    - without the brackets, the text is exactly `exampleDe`;
+    - at least one mark, brackets in pairs, not empty, not nested, without spaces at the edges;
+    - only whole words: no letter directly outside a bracket;
+    - if `de` (without "sich "), `plural`, `feminine`, or a part of `forms` stands as whole words in the sentence, at least one mark covers one of them.
+  - **Limit:** for inflected forms that no field contains, the script cannot know whether the right word is marked. `content-verifier` reads those, about 60 cards.
+  - **Filling it:** `content-engineer` fills the literal matches with a script that is not kept, and the rest by hand.
+  - **Display:** `FlashcardView` splits `exampleMarked` at the brackets and shows the marks in `<b>`: bold, in the normal text color, without underline, because underlined words look like links. Screen readers read the sentence as before. The front stays without the example.
+- Consequences: Extends the model in D31 and requirements 5.1. A change of `exampleDe` without `exampleMarked` fails the validation. The decks grow by about 25 KB before compression.
+- Date: 2026-12-24 (field: human, shape: architect)
+
+## D45: The translation follows the page language
+
+- Context: The user had to choose the language of the questions, although the page language already says it.
+- Decision:
+  - **The saved shape stays.** `contentLanguage: "de"` now means "translation hidden". `null`, `de_tr`, and `de_en` all mean "shown in the page language". So an old "German only" stays hidden, and `de_tr` on an English page now shows English. `activeContentLanguage(saved, language)` is the only place with this rule.
+  - **Button:** `QuestionView` shows "Hide translation" or "Show translation" at the place of the question's translation, with the short note "Draft translation, not official" while it is shown. It is one button whose text changes, so the focus stays on it. It calls `chooseContentLanguage("de")`, or the mode of the page language to show it again. It applies to all questions at once.
+  - **Where:** everywhere a question is shown: practice, study, review, results, the running exam, and the home page. One place in the code, and no page without a way back.
+  - **Exam simulation:** It follows the same setting, as before. The start screen says in one line that the real test is only in German, and has the same button. Hiding by default would change the exam for users without asking them.
+  - **Explanations** stay in the page language, also when the translation is hidden.
+  - `ContentLanguageChoice` is removed. `SettingsLink` stays only on the review page, for the state. The other pages have the state choice themselves or do not need it.
+- Consequences: Replaces the content language part of D21. Users can no longer read English pages with Turkish translations; they switch the page language. `requirements.md` 4.3 no. 6 needs a new text. Proposal for the orchestrator: "**Translation of the content**: in the page language. The user can hide it at every question. Persist the choice."
+- Date: 2026-12-24 (rule: human, details: architect)
+
+## D46: Facts about the content, and starting from another page
+
+- Context: The home page needs one question, the totals, and today's cards, but must not load the catalog or the decks (D23, D32). "Continue" must start at once, but the session needs the content of the next page.
+- Decision:
+  - **Content facts:** `scripts/content-facts.ts` reads the content files while Vite starts. `vite.config.ts` and `vitest.config.ts` pass the result through `define`, and `src/content-facts.ts` exports it with types. Nothing is copied by hand, so nothing can get out of date. The dev server needs a restart after a content change.
+
+    ```ts
+    export const FACTS: {
+      firstQuestion: Question;    // gen-006. The build fails if it is missing
+      generalCount: number;       // 300
+      stateCount: number;         // 10, the same for every state (validated)
+      cardIds: string[];          // of all decks
+    }
+    questionTotal(state: StateCode | null): number      // 300 without a state, otherwise 310
+    ```
+
+    - `cardIds` is about 5 KB before compression. With it, the home page calls the same `cardsForToday` as the B1 page, and the numbers are always equal. Counting only saved entries would keep removed cards due forever (D36). `cardsForToday` and `deckStats` therefore take `Pick<Card, "id">[]`.
+    - A generated file in the repository was the alternative, but it needs a command that people can forget. A route `loader` would add a data request to every visit from another page.
+  - **Start requests:** `src/lib/start-request.ts` keeps one value in memory:
+
+    ```ts
+    requestStart(what: "practice" | "cards"): void    // in the click handler, then navigate
+    takeStartRequest(what): boolean                   // true once, then it is empty
+    ```
+
+    - `Practice` and `Flashcards` (only for `MIXED`) take it in a layout effect, as soon as they have the content and the progress. If a session is already running, it goes on. A finished session or a practice round of cards is replaced. A reload or a direct visit has no request, so nothing starts by itself (D35).
+    - Practice starts with `nextPractice(all, progress, random): string[]` in `practice.ts`: the questions not answered yet, else the wrong ones, else all, always mixed and in random order. Cards start as with the button in the box "Mixed deck".
+    - `flashcard_session_started` is then sent from this effect, exactly once per request.
+- Consequences: Extends D36: the home page may show due cards now. A few KB of content are part of the code of `/` and `/test`. The options on the start screen of practice stay reachable: "End practice", then "New practice".
+- Date: 2026-12-24 (architect)
+
+## D47: The home page
+
+- Context: Mockups for new and returning users are approved. The page is prerendered and cannot know who visits.
+- Decision:
+  - **Returning** means: at least one entry in `results`, `cards`, or `attempts`, or a running exam (`isReturning(progress)` in `src/progress/progress.ts`). Only a chosen state, a bookmark, or a study place does not count.
+  - **New user:** the parts in the order of the mockup. The note about both requirements says "usually", mentions exemptions, and links to the BAMF page that is recorded in `docs/sources.md`.
+  - **The question** uses `QuestionView` with `FACTS.firstQuestion`.
+    - The first answer is final. The page then shows whether it was right, the explanation, and the button "Continue practicing" (`requestStart("practice")`).
+    - **It counts** through `recordPracticeAnswer`, like every practice answer. It is a real question, and practice does not show it again as new.
+    - The user is now "returning", but the view stays until the page is left. After a reload or a language switch, the view for returning users appears.
+  - **Returning user:** one box with one main button. The first case that fits:
+
+    | Case | Box | Button |
+    |------|-----|--------|
+    | an exam is running | "Your exam is running" | to `/test/exam`, which also handles an exam whose time is over (D22) |
+    | cards started, and `due + fresh > 0` | "14 cards are waiting", "10 new words, 4 to repeat" | `requestStart("cards")`, to `/b1/mixed` |
+    | cards started, nothing left today | "Today's cards are done" | "Practice questions": `requestStart("practice")`, to `/test/practice` |
+    | no cards started | "120 / 310 questions" | `requestStart("practice")`, to `/test/practice` |
+
+    Below it are two bars, each a link to its section: answered questions (`countAnswered`) of `questionTotal(state)`, and started cards of all cards. A section that was not started shows 0. The streak appears only if it is above 0.
+  - **No jump on load:** The HTML contains the view for new users, which is right for first visits and search engines. A script of one line in the `<head>` sets `data-returning` on `<html>` if saved progress exists. While `useProgress()` is `null`, CSS hides the content below the header with `visibility: hidden` if this attribute is set. So a returning user never sees the wrong view. The text of the script is a constant in `storage.ts`, the only file that touches this storage key (D21).
+  - The `h1` is one `PageHeading` in both views: "Alman vatandaşlığına hazırlan" or "Bugün".
+- Consequences: Replaces `HomeProgress` and `HomeB1Progress`, and the two large cards in requirements 3 and 6. If the JavaScript of the app fails to load, returning users see an empty page between header and footer. A strict Content Security Policy in M4 must allow this script by its hash.
+- Date: 2026-12-24 (views: human, details: architect)
+
+## D48: The citizenship test page
+
+- Context: The page had 73 words for a new user, a language question, and four equal boxes.
+- Decision:
+  - **State:** with a state, one line "State: Berlin" with the button "Change", which shows the select and moves the focus to it. Without a state, the select is there at once. The hint is one short sentence.
+  - **Box:** `countAnswered` of `questionTotal(state)`, a bar, and the main button "Start practicing" or, after the first answer, "Continue practicing" (`requestStart("practice")`).
+  - **Three links:** exam simulation (33 questions, 60 minutes, and the note if one is running), read with answers, wrong and saved questions with their number. The number is `countToReview(progress)` in `stats.ts`: different ids on the wrong list or bookmarked, for general questions and the chosen state, found by the ids like `countAnswered`. So the page needs no catalog.
+  - **What the mockup leaves out:** accuracy and the exam average (requirements 4.3 no. 7) have no place on the page. `TestProgress` moves to `/test/results`, and the box gets a quiet link "Detailed results" once something is answered. On the results page it also appears without an attempt.
+- Consequences: Extends D17: `/test/results` is no longer only about exams, so its title and texts change.
+- Date: 2026-12-24 (page: human, details: architect)
+
+## D49: One Deutsch B1 page
+
+- Context: `/b1` and `/b1/cards` become one page.
+- Decision:
+  - **Address:** The page is `/b1`. `/b1/cards/:deckId` and `/b1/mixed` stay, so links to decks and the prerendering of the decks do not change. The route `cards` and `b1-cards.tsx` are removed: 43 prerendered pages instead of 45.
+  - **Old address:** a temporary redirect in `vercel.json` from `/tr/b1/cards` and `/en/b1/cards` to `/b1` of the same language. It is not permanent, so the address can be used again. The dev server and a local preview have no redirect and show the not-found page. All links in the app change to `/b1`: `back-link.tsx`, `button-link.tsx`, and the back links of the deck and mixed pages. Their text is "Back to Deutsch B1".
+  - **Titles:** `pages.b1` gets a title and description that name the flashcards. `pages.cards.title` and `description` are removed.
+  - **Order:** `h1`; the streak and the week; the box "Mixed deck"; the decks; the goal; one short line that the translations are drafts.
+  - **Week:** a list of 7 days with `weekOf(today)`. Each day is done (`isPracticed`), today, or open, with a sign and a text for screen readers, not only a color. A missed day looks open, without blame. The names come from `Intl.DateTimeFormat`. Before the day is known, 7 empty places keep the height.
+  - **Box:** "Today: 14 cards", and after the first card "Today: 5 / 14 cards" with `todayBar`; below it what is left, "10 new words, 4 to repeat"; the button "Start". A running session, nothing left with 10 more new cards, and nothing at all behave as in D40.
+  - **Decks:** each with its bar, "10 / 40", and the cards to repeat if there are any.
+  - **Goal:** a closed `<details>` below the decks, "New words per day: 10", with the select inside. The separate goal line and bar (D39) are gone. New cards and repeats now share one bar.
+- Consequences: Replaces the two pages in requirements 3, D30, D36, and D40, and the goal on the page in D39. `CardsToday` is removed. The line that tips are coming soon leaves this page and stays on the About page. M3 adds the tips here. The redirect must be tested on a preview.
+- Date: 2026-12-24 (page: human, details: architect)
+
+## D50: How M2c is split
+
+- Context: M2c-02 to M2c-04 share the locale files and `events.ts`.
+- Decision: The order is M2c-02, M2c-04, M2c-03. M2c-03 comes last, because it uses the facts and start requests of M2c-02 and links to the page of M2c-04. **M2c-05 shares no file with the others and can run at the same time as any of them,** in its own worktree. Each task also changes the tests that it breaks. M2c-02 to M2c-04 also change `tr.json`, `en.json`, and `events.ts`.
+
+  | Task | New files | Changed files |
+  |------|-----------|---------------|
+  | M2c-02 (D45, D46, D48) | `scripts/content-facts.ts`, `src/content-facts.ts`, `lib/start-request.ts`, `components/translation-toggle.tsx`, `components/state-line.tsx` | `vite.config.ts`, `vitest.config.ts`. `citizenship/`: `content-language.ts`, `practice.ts`, `stats.ts`. `components/`: `question-view.tsx`, `practice.tsx`, `practice-start.tsx`, `exam-start.tsx`, `review.tsx`, `results.tsx`, `settings-link.tsx`, `state-choice.tsx`, `test-progress.tsx`. `routes/`: `test.tsx`, `test-study.tsx`, `test-results.tsx`. Removed: `content-language-choice.tsx` |
+  | M2c-04 (D43, D49) | `components/week.tsx` | `progress/progress.ts`, `lib/day.ts`, `routes.ts`, `vercel.json`. `b1/`: `daily.ts`, `selection.ts`, `stats.ts`, `actions.ts`. `components/`: `mixed-cards.tsx`, `daily-goal.tsx`, `deck-link.tsx`, `back-link.tsx`, `button-link.tsx`, `flashcard-start.tsx`, `flashcard-summary.tsx`. `routes/`: `b1.tsx`, `b1-deck.tsx`, `b1-mixed.tsx`. Removed: `b1-cards.tsx`, `cards-today.tsx` |
+  | M2c-03 (D46, D47) | `components/first-question.tsx`, `components/home-today.tsx` | `routes/home.tsx`, `root.tsx`, `app.css`, `progress/progress.ts`, `progress/storage.ts`, `components/flashcards.tsx` (takes the start request), `docs/sources.md`. Removed: `home-progress.tsx`, `home-b1-progress.tsx` |
+  | M2c-05 (D44) | none | `content-engineer`: `content/b1/decks/*.json`, `b1/card.ts`, `scripts/validate-decks.ts`. Then `frontend-dev`: `components/flashcard-view.tsx`, `tests/fixtures/cards.ts` |
+
+- Consequences: The saved data changes only in M2c-04, so version 3 appears in one release. `requirements.md` 3, 4.3 no. 6, 5.1, and 6 need small updates by the orchestrator.
+- Date: 2026-12-24 (architect)

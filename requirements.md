@@ -48,14 +48,14 @@ The product owner has personally passed both the telc B1 exam and the citizenshi
 
 Routes:
 
-- `/` Home: two big entry cards (Einbürgerungstest, Deutsch B1), progress summary, language switcher
+- `/` Home: one real exam question to try (new users) or today's next step (returning users), both sections with progress, language switcher
 - `/test` Citizenship test home: state selector, mode selection, stats
 - `/test/study` Study mode (browse and learn)
 - `/test/practice` Practice mode (instant feedback)
 - `/test/exam` Exam simulation
 - `/test/review` Review mistakes and bookmarks
-- `/b1` B1 home
-- `/b1/cards` Deck list
+- `/b1` B1 home: streak and week, mixed deck, deck list
+- `/b1/mixed` Mixed session
 - `/b1/cards/:deckId` Flashcard session
 - `/b1/tips` Tips list
 - `/b1/tips/:slug` Single tip page
@@ -112,8 +112,8 @@ type Question = {
 5. **Review**
    - Wrong answers list (a question leaves the list after it was answered correctly a set number of times in a row, default 2).
    - Bookmarks.
-6. **Language toggle for content**
-   - German only, German plus Turkish, or German plus English. Persist the choice.
+6. **Translation of the content**
+   - In the page language. The user can hide it at every question. Persist the choice.
 7. **Progress**
    - Per-topic accuracy, number of questions seen, exam history, readiness indicator (for example, average of the last 3 exams).
 
@@ -145,6 +145,7 @@ type Card = {
   exampleDe: string;
   exampleTr?: string;
   exampleEn?: string;
+  exampleMarked: string; // exampleDe with [brackets] around the word
   tags?: string[];
 };
 type Deck = { id: string; title: { tr: string; en: string; de: string }; description?: {...}; order: number };
@@ -203,7 +204,7 @@ Note: Tips are for the B1 exam in general. Exam formats and timings differ betwe
 ## 6. UX and design requirements
 
 - Mobile-first, clean, calm, and friendly. Large tap targets. Most users will study on their phone.
-- Two clear entry points on the home page. No clutter.
+- One main action on every page. Both sections are easy to reach from the home page. No clutter, few words.
 - Clear visual feedback for correct and wrong answers, not relying on color alone (icons and text as well).
 - Accessible: keyboard navigation, visible focus, proper labels, sufficient contrast, support for screen readers.
 - Light and dark mode (follow system setting).
