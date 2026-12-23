@@ -3,6 +3,7 @@ import { DECKS } from "../b1/decks";
 import { BackLink } from "../components/back-link";
 import { DailyGoal } from "../components/daily-goal";
 import { DeckLink } from "../components/deck-link";
+import { MixedCards } from "../components/mixed-cards";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
@@ -26,6 +27,9 @@ export default function B1Cards() {
       {HAS_DRAFTS && (
         <p className="mt-2 text-sm text-muted">{t("pages.cards.draft")}</p>
       )}
+      <div className="mt-5">
+        <MixedCards />
+      </div>
       <div className="mt-6 wrap-break-word">
         <DailyGoal />
       </div>

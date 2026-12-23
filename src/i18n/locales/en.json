@@ -347,7 +347,16 @@
       "heading": "Vocabulary flashcards",
       "intro": "Learn words for the B1 exam, topic by topic.",
       "draft": "The translations on the cards are unofficial drafts, not reviewed yet.",
-      "choose": "Choose a deck",
+      "choose": "Or choose a deck",
+      "mixed": {
+        "heading": "Today's cards",
+        "due": "{{number}} to repeat",
+        "new_one": "{{count}} new card",
+        "new_other": "{{count}} new cards",
+        "text": "Mixed from all decks",
+        "start": "Start mixed practice",
+        "continue": "Continue where you left off"
+      },
       "deck": {
         "started": "Cards practiced: {{number}} / {{total}}",
         "cards": "Cards: {{number}}",
@@ -366,6 +375,7 @@
         "rate": "After that, say whether you remembered it. If you did not, choose “Not remembered”: the card comes back in this session. The easier it was, the later you see it again."
       },
       "stages": "A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
+      "maxDue": "One session has up to {{number}} cards to repeat.",
       "session": "To repeat: {{due}}. New: {{fresh}}.",
       "start": "Start",
       "done": {
@@ -414,6 +424,12 @@
         "text": "Each card comes back when it is time to repeat it.",
         "close": "Back to the start of this deck"
       }
+    },
+    "mixed": {
+      "title": "Mixed practice: German flashcards for B1 | Deutschpass",
+      "description": "Learn German words for the B1 exam with flashcards from all topics, mixed. With English translations and example sentences.",
+      "heading": "Mixed practice",
+      "intro": "The cards come from all decks: first the ones to repeat, then new ones."
     },
     "about": {
       "title": "About | Deutschpass",

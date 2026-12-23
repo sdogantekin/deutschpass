@@ -1,5 +1,5 @@
 import { streakOn } from "../b1/daily";
-import { DECKS } from "../b1/decks";
+import { ALL_CARDS } from "../b1/decks";
 import { deckStats } from "../b1/stats";
 import { useT } from "../i18n";
 import { useToday } from "../lib/use-today";
@@ -24,11 +24,7 @@ export function CardsToday() {
     return <p>{t("pages.b1.firstTime")}</p>;
   }
 
-  const stats = deckStats(
-    DECKS.flatMap((deck) => deck.cards),
-    cards,
-    today,
-  );
+  const stats = deckStats(ALL_CARDS, cards, today);
   const streak = streakOn(cardDay, today);
   // Do not ask for a card today if there is none to practice.
   const hasCards = stats.due > 0 || stats.new > 0;

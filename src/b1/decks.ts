@@ -12,6 +12,8 @@ export const DECKS: DeckFile[] = Object.values(files).sort(
   (a, b) => a.order - b.order,
 );
 
+export const ALL_CARDS = DECKS.flatMap(({ cards }) => cards);
+
 export function findDeck(id: string | undefined): DeckFile | undefined {
   return DECKS.find((deck) => deck.id === id);
 }

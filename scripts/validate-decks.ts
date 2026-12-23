@@ -1,6 +1,7 @@
 import {
   ARTICLES,
   CARD_STATUSES,
+  MIXED,
   PARTS_OF_SPEECH,
   type Card,
   type DeckFile,
@@ -128,6 +129,7 @@ function deckProblems(name: string, deck: Fields): string[] {
   } else if (id !== expectedId) {
     problems.push(`id must be "${expectedId}", like the file name`);
   }
+  if (id === MIXED) problems.push(`id must not be "${MIXED}", the name of the mixed session`);
   if (!isOrder(order)) problems.push("order must be a positive whole number");
 
   problems.push(...unknownFieldProblems(deck, DECK_FIELDS));

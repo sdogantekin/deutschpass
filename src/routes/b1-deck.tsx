@@ -33,7 +33,7 @@ export default function B1Deck() {
         <div className="mt-4">
           {/* Phones do not always report the second tap of a double tap as one. */}
           <DoubleClickGuard minGapMs={400}>
-            <Flashcards deck={deck} keyArea={keyArea} />
+            <Flashcards deckId={deck.id} cards={deck.cards} keyArea={keyArea} />
           </DoubleClickGuard>
         </div>
       </div>

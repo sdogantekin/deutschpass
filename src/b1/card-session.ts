@@ -3,7 +3,7 @@ import { createStore } from "../lib/store";
 import type { Rating } from "./card";
 
 export type CardSession = {
-  deckId: string;
+  deckId: string; // or MIXED
   startedAt: number; // ms, only for the duration in events
   cardIds: string[]; // grows by one with every Again
   position: number; // cardIds.length: the session is over

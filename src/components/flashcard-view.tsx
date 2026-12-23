@@ -9,6 +9,7 @@ const EXAMPLES = { tr: "exampleTr", en: "exampleEn" } as const;
 /** One card (D38). The back also shows the German side. */
 export function FlashcardView({
   card,
+  deckTitle,
   progressId,
   flipped,
   onClick,
@@ -16,6 +17,7 @@ export function FlashcardView({
   backRef,
 }: {
   card: Card;
+  deckTitle: string | undefined; // only in a mixed session
   progressId: string; // of the text that says how far the session is
   flipped: boolean;
   onClick: () => void; // only an extra: the button below does the same
@@ -40,8 +42,16 @@ export function FlashcardView({
         aria-describedby={progressId}
         className={`flex scroll-mt-16 flex-col outline-none ${flipped ? "" : "flex-1"}`}
       >
-        <span className="self-start rounded-full border border-muted px-2 text-sm text-muted">
-          {t(`pages.deck.pos.${card.pos}`)}
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+          <span className="rounded-full border border-muted px-2">
+            {t(`pages.deck.pos.${card.pos}`)}
+          </span>
+          {deckTitle && (
+            <>
+              {" "}
+              <span className="min-w-0">{deckTitle}</span>
+            </>
+          )}
         </span>{" "}
         <GermanSide card={card} />
       </h2>

@@ -373,6 +373,13 @@ describe("the same word twice", () => {
   });
 });
 
+test("no deck may have the id of the mixed session", () => {
+  const data = createDeck("mixed", 1);
+  expect(validateDecks([{ name: "mixed.json", data }])).toEqual([
+    'mixed.json: id must not be "mixed", the name of the mixed session',
+  ]);
+});
+
 describe("malformed data", () => {
   test.each([undefined, null, "text", 1, []])("%j instead of a deck", (data) => {
     expect(validateDecks([{ name: "eins.json", data }])).toEqual([

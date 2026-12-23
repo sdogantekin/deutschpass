@@ -19,6 +19,7 @@ import { RatingButtons } from "./rating-buttons";
 export function FlashcardSession({
   session,
   card,
+  deckTitle,
   saved,
   today,
   heading,
@@ -26,6 +27,7 @@ export function FlashcardSession({
 }: {
   session: CardSession;
   card: Card; // the one at session.position
+  deckTitle: string | undefined; // only in a mixed session
   saved: CardProgress | undefined; // of this card
   today: string;
   heading: RefObject<HTMLHeadingElement | null>;
@@ -65,7 +67,7 @@ export function FlashcardSession({
     }, heading);
     if (!repeat) {
       track("flashcard_rated", {
-        deck_id: session.deckId,
+        deck_id: card.deckId, // also in a mixed session
         rating,
         is_new: saved === undefined, // before this rating
       });
@@ -111,6 +113,7 @@ export function FlashcardSession({
       </p>
       <FlashcardView
         card={card}
+        deckTitle={deckTitle}
         progressId={progressId}
         flipped={session.flipped}
         onClick={handleCardClick}

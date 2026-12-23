@@ -29,6 +29,7 @@ function pages(language: "tr" | "en") {
       route("cards/:deckId", "routes/b1-deck.tsx", {
         id: `${language}-b1-deck`,
       }),
+      route("mixed", "routes/b1-mixed.tsx", { id: `${language}-b1-mixed` }),
     ]),
     route("about", "routes/about.tsx", { id: `${language}-about` }),
     route("impressum", "routes/impressum.tsx", { id: `${language}-impressum` }),

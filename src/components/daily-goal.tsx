@@ -2,14 +2,12 @@ import { useId } from "react";
 import { chooseNewCardGoal } from "../b1/actions";
 import { NEW_CARD_GOALS, type NewCardGoal } from "../b1/card";
 import { newCardsOn } from "../b1/daily";
-import { DECKS } from "../b1/decks";
+import { ALL_CARDS } from "../b1/decks";
 import { cardsForToday } from "../b1/selection";
 import { useT } from "../i18n";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
 import { Select } from "./select";
-
-const ALL_CARDS = DECKS.flatMap(({ cards }) => cards);
 
 /** The new cards of today for all decks together, and the choice of the goal. */
 export function DailyGoal() {

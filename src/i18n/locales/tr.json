@@ -347,7 +347,16 @@
       "heading": "Kelime kartları",
       "intro": "B1 sınavı için kelimeleri konu konu öğren.",
       "draft": "Kartlardaki çeviriler resmî olmayan taslaklardır, henüz kontrol edilmedi.",
-      "choose": "Bir deste seç",
+      "choose": "Ya da bir deste seç",
+      "mixed": {
+        "heading": "Bugünün kartları",
+        "due": "{{number}} tekrar",
+        "new_one": "{{count}} yeni kart",
+        "new_other": "{{count}} yeni kart",
+        "text": "Bütün destelerden karışık",
+        "start": "Karışık çalış",
+        "continue": "Kaldığın yerden devam et"
+      },
       "deck": {
         "started": "Çalıştığın kart: {{number}} / {{total}}",
         "cards": "Kart sayısı: {{number}}",
@@ -366,6 +375,7 @@
         "rate": "Ardından anlamını hatırlayıp hatırlamadığını seç. Hatırlamadıysan “Hatırlamadım” düğmesine bas: kart bu çalışmada yeniden karşına çıkar. Ne kadar kolay hatırladıysan, kartı o kadar geç tekrar görürsün."
       },
       "stages": "Çalıştığın kart, onu birkaç kez hatırlayana kadar “Çalışılıyor” olarak görünür. Sonra “Öğrenildi” olur ve daha seyrek karşına çıkar.",
+      "maxDue": "Bir çalışmada en fazla {{number}} kart tekrar edilir.",
       "session": "Tekrar edilecek: {{due}}. Yeni: {{fresh}}.",
       "start": "Başla",
       "done": {
@@ -414,6 +424,12 @@
         "text": "Her kart, tekrar zamanı gelince yeniden karşına çıkar.",
         "close": "Bu destenin başına dön"
       }
+    },
+    "mixed": {
+      "title": "Karışık çalışma: B1 için Almanca kelime kartları | Deutschpass",
+      "description": "Almanca B1 sınavı için bütün konulardan karışık kelime kartlarıyla çalış. Türkçe çeviriler ve örnek cümleler içerir.",
+      "heading": "Karışık çalışma",
+      "intro": "Kartlar bütün destelerden gelir: önce tekrar edilecekler, sonra yeni kartlar."
     },
     "about": {
       "title": "Hakkında | Deutschpass",

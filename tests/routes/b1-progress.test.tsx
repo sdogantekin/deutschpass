@@ -8,9 +8,10 @@ import { createDeck } from "../fixtures/cards";
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock("../../src/analytics", () => ({ track }));
-vi.mock("../../src/b1/decks", () => ({
-  DECKS: [createDeck("eins", 1, 2), createDeck("zwei", 2, 2)],
-}));
+vi.mock("../../src/b1/decks", () => {
+  const DECKS = [createDeck("eins", 1, 2), createDeck("zwei", 2, 2)];
+  return { DECKS, ALL_CARDS: DECKS.flatMap(({ cards }) => cards) };
+});
 
 const TODAY = "2026-03-10";
 const YESTERDAY = "2026-03-09";

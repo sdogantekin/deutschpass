@@ -5,7 +5,7 @@ import type { Rating } from "../../src/b1/card";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import progressV1 from "../fixtures/progress-v1.json";
 import { seededRandom } from "../fixtures/random";
-import { firstCards, KEY, openTab, reload, saved, setTime, tellOtherTabs, type Tab } from "./cards";
+import { DECKS, firstCards, KEY, openTab, reload, saved, setTime, tellOtherTabs, type Tab } from "./cards";
 
 // Whole visits over several days, through the real pages with the real decks.
 
@@ -188,6 +188,31 @@ test("after the goal: extra cards from several decks, the next day, and another 
   tab.rate(...times(20, "good"), ...times(5, "good"));
   await tab.goTo("/en/b1/cards/reisen");
   expect(tab.text()).toContain("To repeat: 20. New: 0.");
+});
+
+test("the mixed session: every deck gets its turn, and due cards come first", async () => {
+  save({ newCardLimit: 5 });
+  const start = async (time: string) => {
+    const { tab } = await visit(time);
+    tab.press("Start mixed practice");
+    await vi.waitFor(() => expect(tab.router.state.location.pathname).toBe("/en/b1/mixed"));
+    return tab;
+  };
+  const decksOf = (ids: string[]) =>
+    new Set(ids.map((id) => DECKS.find(({ cards }) => cards.some((card) => card.id === id))!.id));
+
+  let tab = await start("2026-12-23T18:00");
+  const first = tab.rate(...times(5, "hard")); // due tomorrow
+  expect(decksOf(first).size).toBe(5);
+  expect(await tab.numbers()).toMatchObject({ streak: 1, practiced: 5, due: 0, goal: "5 / 5" });
+
+  tab = await start("2026-12-24T18:00");
+  expect(tab.rate(...times(5, "good")).sort()).toEqual([...first].sort());
+  const second = tab.rate(...times(5, "good"));
+  expect(tab.text()).toContain("Cards practiced: 10");
+  // The other decks first, then one deck for the second time.
+  expect(decksOf([...first, ...second]).size).toBe(DECKS.length);
+  expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 5" });
 });
 
 test("a card comes back on the day its button promised, from new to known", async () => {

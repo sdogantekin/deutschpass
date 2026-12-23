@@ -1,37 +1,41 @@
 import type { Ref } from "react";
-import type { DeckFile } from "../b1/card";
+import { MIXED, type Card } from "../b1/card";
 import { EXTRA_NEW_CARDS, newCardsOn } from "../b1/daily";
-import { cardsForToday } from "../b1/selection";
+import { cardsForToday, MAX_DUE } from "../b1/selection";
 import { useT } from "../i18n";
 import type { Progress } from "../progress";
 import { ButtonLink } from "./button-link";
 import { DeckCounts } from "./deck-counts";
 
-/** The counts of the deck, and a start button as long as it has due or new cards. */
+/** The counts of a deck or of all decks, and a start button if a card is due or new. */
 export function FlashcardStart({
-  deck,
+  deckId,
+  cards,
   progress,
   today,
   headingRef,
   onStart,
 }: {
-  deck: DeckFile;
+  deckId: string; // or MIXED
+  cards: Card[];
   progress: Progress | undefined; // undefined while prerendering and hydrating
   today: string | null; // null as well
   headingRef: Ref<HTMLHeadingElement>;
   onStart: (newCount: number) => void;
 }) {
   const t = useT();
-  const hasDrafts = deck.cards.some(({ status }) => status === "draft");
+  const isMixed = deckId === MIXED;
+  const hasDrafts = cards.some(({ status }) => status === "draft");
   // Not with selectCards, which needs a random number (D35).
   const offer =
-    progress && today ? cardsForToday(deck.cards, progress, today) : null;
+    progress && today ? cardsForToday(cards, progress, today) : null;
   const isDone = offer !== null && offer.due + offer.fresh === 0;
   const extra = isDone ? Math.min(EXTRA_NEW_CARDS, offer.unseen) : 0;
 
   return (
     <>
-      <DeckCounts deck={deck} />
+      {isMixed && <p>{t("pages.mixed.intro")}</p>}
+      <DeckCounts cards={cards} />
       {hasDrafts && (
         <p className="mt-3 text-sm text-muted">{t("pages.cards.draft")}</p>
       )}
@@ -57,7 +61,7 @@ export function FlashcardStart({
               <p className="mt-2">{t("pages.deck.done.goal")}</p>
             </>
           ) : (
-            <p className="mt-2">{t("pages.deck.done.nothingDue")}</p>
+            <p className="mt-2">{t(isMixed ? "dailyGoal.allStarted" : "pages.deck.done.nothingDue")}</p>
           )}
           <ButtonLink page="cards" quiet={extra > 0}>
             {t("pages.deck.toDecks")}
@@ -65,6 +69,9 @@ export function FlashcardStart({
         </>
       ) : (
         <>
+          {offer && offer.due > MAX_DUE && (
+            <p className="mt-2">{t("pages.deck.maxDue", { number: MAX_DUE })}</p>
+          )}
           <p className="mt-2">{t("pages.deck.how.look")}</p>
           <p className="mt-2">{t("pages.deck.how.rate")}</p>
         </>

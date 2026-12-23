@@ -6,6 +6,9 @@ export const CARD_STATUSES = ["draft", "reviewed"] as const;
 export const RATINGS = ["again", "hard", "good", "easy"] as const;
 export const NEW_CARD_GOALS = [5, 10, 20, 30] as const;
 
+/** Instead of a deck id, for a session with cards of all decks (D40). */
+export const MIXED = "mixed";
+
 export type Rating = (typeof RATINGS)[number];
 export type NewCardGoal = (typeof NEW_CARD_GOALS)[number];
 

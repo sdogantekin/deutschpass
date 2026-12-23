@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cardsForToday, selectCards } from "../../src/b1/selection";
+import { cardsForToday, MAX_DUE, mixDecks, selectCards } from "../../src/b1/selection";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import { createDeck } from "../fixtures/cards";
 import { seededRandom } from "../fixtures/random";
@@ -93,5 +93,79 @@ test("today counts the due cards, and never more new cards than there are", () =
     due: 1,
     fresh: 0,
     unseen: 0,
+  });
+});
+
+test("a session has at most 40 due cards, the ones that waited longest", () => {
+  const { cards: many } = createDeck("viele", 1, 50);
+  const saved: Progress["cards"] = Object.fromEntries(
+    many.map((card, index) => [
+      card.id,
+      { box: 1, due: index < 25 ? TODAY : index < 45 ? "2026-12-01" : "2026-11-30" },
+    ]),
+  );
+  const { due } = selectCards(many, saved, 10, TODAY, seededRandom(1));
+  expect(MAX_DUE).toBe(40);
+  expect(new Set(due).size).toBe(40);
+  const idsOf = (from: number, to: number) => many.slice(from, to).map((card) => card.id);
+  expect(due.slice(0, 5).sort()).toEqual(idsOf(45, 50));
+  expect(due.slice(5, 25).sort()).toEqual(idsOf(25, 45));
+  // Which of the others come today is by chance.
+  expect(due.slice(25).sort()).not.toEqual(idsOf(0, 15));
+  // The page shows how many there really are.
+  expect(cardsForToday(many, { ...emptyProgress(), cards: saved }, TODAY).due).toBe(50);
+});
+
+const DECKS = [createDeck("eins", 1, 4), createDeck("zwei", 2, 2), createDeck("drei", 3, 3)];
+const mixed = (saved: Progress["cards"], decks = DECKS) =>
+  mixDecks(decks, saved).map((card) => card.id);
+const started = (...cardIds: string[]): Progress["cards"] =>
+  Object.fromEntries(cardIds.map((cardId) => [cardId, { box: 2, due: TODAY }]));
+
+test("the decks take turns with their new cards, in file order", () => {
+  const all = [
+    "eins-001", "zwei-001", "drei-001",
+    "eins-002", "zwei-002", "drei-002",
+    "eins-003", "drei-003",
+    "eins-004",
+  ];
+  expect(mixed({})).toEqual(all);
+  // By the order of the decks, not of the list.
+  expect(mixed({}, [...DECKS].reverse())).toEqual(all);
+});
+
+test("the deck with the fewest started cards comes first, started cards last", () => {
+  expect(mixed(started("eins-002", "eins-001", "zwei-001"))).toEqual([
+    "drei-001", "zwei-002", "eins-003",
+    "drei-002", "eins-004",
+    "drei-003",
+    "eins-001", "eins-002", "zwei-001",
+  ]);
+});
+
+test("with a small number of new cards, every deck gets its turn in the end", () => {
+  let saved: Progress["cards"] = {};
+  const days = [1, 2, 3].map(() => {
+    const { fresh } = selectCards(mixDecks(DECKS, saved), saved, 2, TODAY, seededRandom(1));
+    saved = { ...saved, ...started(...fresh) };
+    return fresh;
+  });
+  expect(days).toEqual([
+    ["eins-001", "zwei-001"],
+    ["drei-001", "eins-002"],
+    ["zwei-002", "drei-002"],
+  ]);
+});
+
+test("the due cards of all decks are sorted together", () => {
+  const saved: Progress["cards"] = {
+    "eins-001": { box: 1, due: TODAY },
+    "zwei-002": { box: 1, due: "2026-12-01" },
+    "drei-001": { box: 1, due: "2026-12-20" },
+    "drei-002": { box: 1, due: "2026-12-24" },
+  };
+  expect(selectCards(mixDecks(DECKS, saved), saved, 0, TODAY, seededRandom(1))).toEqual({
+    due: ["zwei-002", "drei-001", "eins-001"],
+    fresh: [],
   });
 });

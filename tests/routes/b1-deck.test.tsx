@@ -14,6 +14,9 @@ const { decks } = vi.hoisted(() => ({
 vi.mock("../../src/analytics");
 vi.mock("../../src/b1/decks", () => ({
   DECKS: decks,
+  get ALL_CARDS() {
+    return decks.flatMap(({ cards }) => cards);
+  },
   findDeck: (id: string) => decks.find((deck) => deck.id === id),
 }));
 

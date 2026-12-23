@@ -9,7 +9,10 @@ import { createDeck } from "../fixtures/cards";
 const DECKS = [createDeck("eins", 1, 5), createDeck("zwei", 2, 3)];
 DECKS[0].title = { tr: "Birinci deste", en: "Bread & butter", de: "Eins" };
 
-vi.mock("../../src/b1/decks", () => ({ DECKS }));
+vi.mock("../../src/b1/decks", () => ({
+  DECKS,
+  ALL_CARDS: DECKS.flatMap(({ cards }) => cards),
+}));
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";

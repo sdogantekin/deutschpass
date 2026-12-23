@@ -72,11 +72,11 @@ Exact rules and allowed values are in "M1 event details".
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `flashcard_session_started` | User starts a session with at least one card, for one deck or mixed, not a practice round | `deck_id`, `due_count`, `new_count` | implemented |
-| | Planned changes (M2b) | `deck_id` can be `mixed` (planned); new property `beyond_goal` (implemented) | partly implemented |
+| | Changes (M2b) | `deck_id` can be `mixed`; new property `beyond_goal` | implemented |
 | `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" and not in a practice round | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | implemented |
-| | Planned change (M2b) | in a mixed session, `deck_id` is the deck of the card | planned |
+| | Change (M2b) | in a mixed session, `deck_id` is the deck of the card | implemented |
 | `flashcard_session_completed` | The last card of a session is rated and does not come back | `deck_id`, `cards_reviewed`, `duration_sec` | implemented |
-| | Planned changes (M2b) | `deck_id` can be `mixed`; new property `next_step`: `practice`, `more_cards`, `tomorrow` | planned |
+| | Planned changes (M2b) | `deck_id` can be `mixed` (implemented); new property `next_step`: `practice`, `more_cards`, `tomorrow` (planned) | partly implemented |
 | `flashcard_practice_started` | User starts a practice round with the hard words of a session | `deck_id` | planned |
 
 Exact rules and allowed values are in "M2 event details".
@@ -244,7 +244,7 @@ type M2Events = {
 };
 ```
 
-**Planned (M2b):** the parts marked M2b are added with their feature: `beyond_goal` in M2b-02 (implemented), `"mixed"` and the maximum of 40 due cards in M2b-03, `next_step` and `flashcard_practice_started` in M2b-04. A mixed session has at most 70 cards: 40 due and 30 new (D40).
+**Planned (M2b):** the parts marked M2b are added with their feature: `beyond_goal` in M2b-02 (implemented), `"mixed"` and the maximum of 40 due cards in M2b-03 (implemented), `next_step` and `flashcard_practice_started` in M2b-04. A mixed session has at most 70 cards: 40 due and 30 new (D40).
 
 ### Rules for all M2 events
 - Nothing fires during prerendering, on page load, on reload, on a UI language switch, or when saved progress is read. There is no exception.

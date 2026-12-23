@@ -19,6 +19,7 @@ const PAGES = [
   ["/test/review", "review"],
   ["/b1", "b1"],
   ["/b1/cards", "cards"],
+  ["/b1/mixed", "mixed"],
   ["/about", "about"],
   ["/impressum", "impressum"],
   ["/datenschutz", "datenschutz"],

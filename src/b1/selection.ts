@@ -1,9 +1,12 @@
 import { shuffle } from "../lib/shuffle";
 import type { Progress } from "../progress/progress";
-import type { Card } from "./card";
+import type { Card, DeckFile } from "./card";
 import { newCardsLeft } from "./daily";
 import { isDue } from "./srs";
 import { deckStats } from "./stats";
+
+/** Due cards in one session, so that it has an end after a long break (D40). */
+export const MAX_DUE = 40;
 
 /** What a start screen offers: due cards, new cards up to the goal, and all new cards. */
 export function cardsForToday(
@@ -16,7 +19,28 @@ export function cardsForToday(
   return { due, fresh: Math.min(unseen, left), unseen };
 }
 
-/** Returns card ids of one deck. A session is `due` followed by `fresh`. */
+/**
+ * All cards of all decks. The new ones take turns, one of each deck, and the deck
+ * with the fewest started cards comes first. So every deck gets its turn (D40).
+ */
+export function mixDecks(decks: DeckFile[], saved: Progress["cards"]): Card[] {
+  const isNew = ({ id }: Card) => saved[id] === undefined;
+  const started = decks
+    .flatMap(({ cards }) => cards)
+    .filter((card) => !isNew(card));
+  const fresh = decks
+    .map(({ cards, order }) => {
+      const unseen = cards.filter(isNew);
+      return { unseen, order, started: cards.length - unseen.length };
+    })
+    .sort((a, b) => a.started - b.started || a.order - b.order)
+    .flatMap(({ unseen }) => unseen.map((card, turn) => ({ card, turn })))
+    .sort((a, b) => a.turn - b.turn) // keeps the order of the decks in a turn
+    .map(({ card }) => card);
+  return [...fresh, ...started];
+}
+
+/** Returns card ids. A session is `due` followed by `fresh`. */
 export function selectCards(
   cards: Card[],
   saved: Progress["cards"],
@@ -29,9 +53,9 @@ export function selectCards(
   const fresh = ids.filter((id) => saved[id] === undefined);
   return {
     // Sorting keeps the shuffled order within the same day.
-    due: shuffle(due, random).sort((a, b) =>
-      compareDays(saved[a].due, saved[b].due),
-    ),
+    due: shuffle(due, random)
+      .sort((a, b) => compareDays(saved[a].due, saved[b].due))
+      .slice(0, MAX_DUE),
     fresh: fresh.slice(0, newCount),
   };
 }
