@@ -909,7 +909,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   | A deck session is started while a mixed one is open, or the other way round | The new one replaces the old one, as in D35 |
   | No new cards left anywhere | The session has only due cards. Without due cards there is no button |
 
-- Consequences: Replaces "one session covers one deck" and "due cards have no limit" in D35, and extends the files in D32 that may import `decks.ts` by `b1-mixed.tsx` and `mixed-cards.tsx`. A session has at most 70 cards (40 due, 30 new), not 500 as the tracking plan assumes for now.
+- Consequences: Replaces "one session covers one deck" and "due cards have no limit" in D35, and extends the files in D32 that may import `decks.ts` by `b1-mixed.tsx` and `mixed-cards.tsx`. A session has at most 70 cards (40 due, 30 new).
 - Date: 2026-12-23 (mixed session: human, details: architect)
 
 ## D41: The report and the practice round
