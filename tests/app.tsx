@@ -1,9 +1,11 @@
+import type { RouteConfigEntry } from "@react-router/dev/routes";
 import { render } from "@testing-library/react";
-import type { ComponentType } from "react";
+import type { ComponentType, ContextType } from "react";
 import {
   createMemoryRouter,
   matchRoutes,
   RouterProvider,
+  UNSAFE_FrameworkContext as FrameworkContext,
   type MetaArgs,
   type MetaDescriptor,
 } from "react-router";
@@ -21,14 +23,33 @@ function routeModule(file: string) {
   return module;
 }
 
+type Route = { id: string; path?: string; handle: string; children?: Route[] };
+
 // Cast: the config types allow "index" to be any boolean, the router's do not.
-const routes = routeConfig.map(({ id, path, index, file }) => ({
+function toRoutes(config: RouteConfigEntry[]): Route[] {
+  return config.map(({ id, path, index, file, children }) => ({
+    id,
+    path,
+    index,
+    Component: routeModule(file).default,
+    handle: file,
+    children: children && toRoutes(children),
+  })) as Route[];
+}
+
+const routes = toRoutes(routeConfig);
+
+// What PrefetchPageLinks needs: the built file of each route. They count as loaded.
+const ids = routes.flatMap(({ id, children = [] }) => [
   id,
-  path,
-  index,
-  Component: routeModule(file).default,
-  handle: file,
-})) as { path?: string; handle: string }[];
+  ...children.map((child) => child.id),
+]);
+const framework = {
+  manifest: {
+    routes: Object.fromEntries(ids.map((id) => [id, { id, module: `/${id}.js` }])),
+  },
+  routeModules: Object.fromEntries(ids.map((id) => [id, {}])),
+} as unknown as ContextType<typeof FrameworkContext>;
 
 /** Opens a URL in the real app: the real Root with every route from src/routes.ts. */
 export function openApp(path: string) {
@@ -36,7 +57,11 @@ export function openApp(path: string) {
     [{ Component: Root, children: routes }],
     { initialEntries: [path] },
   );
-  render(<RouterProvider router={router} />);
+  render(
+    <FrameworkContext value={framework}>
+      <RouterProvider router={router} />
+    </FrameworkContext>,
+  );
   return router;
 }
 

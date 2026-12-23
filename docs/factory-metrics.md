@@ -49,3 +49,28 @@ Fill in one block at the end of each milestone. The goal is to compare approache
 - Changes to make before the next milestone: (for the human) Orchestrator's note: check the available tools before handing steps to the human, and give each agent its own temporary folder.
 
 ---
+
+### Milestone: M1 Citizenship test MVP
+
+Filled in at checkpoint 2, before the human tried the preview.
+
+- Approach: agent factory
+- Start and end time: 2026-12-22 15:47 (plan committed) to 2026-12-23 07:55 (M1-21 done)
+- Wall-clock duration: about 16 h, including the night, waiting for the human, and three usage limit pauses. Not measured without the pauses.
+- Number of tasks: 22, all done
+- Tasks done without any rework: 12. In 8 tasks a reviewer asked for changes (M1-05, M1-07, M1-08, M1-09, M1-15, M1-16 with M1-17, M1-21). M1-11 was changed after its approval.
+- Review rounds in total: at most 2 per task or content batch, 35 review reports
+- Blocking findings by `code-reviewer`: 3 (one in M1-05, two in M1-15)
+- Blocking findings by `ui-a11y-reviewer`: 2 (large text on the results page, focus after Back)
+- Blocking findings by `content-verifier`: not counted one by one. It asked for changes in 7 of its 10 reports, mostly about translations.
+- Bugs found by `qa-tester`: 2 low (one fixed, one accepted in D27) and one note for M4
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): 9. Planned: plan, checkpoint 1. Choices: topics, `imageAlt`, and PDF marking; terms and tone. Corrections: too much focus on image rights; "telc B1" was too narrow. Three times "go on".
+- Gate failures (lint, test, validate:content, build): 0 in the orchestrator's runs before commits. One exam test failed by chance in about 1 of 60 runs, found by `code-reviewer` and fixed.
+- Rough cost or token usage, if known: at least 2.5 million tokens in the 11 agents of checkpoint 2 whose totals are known. The content agents of checkpoint 1 and the main session are not included.
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: a fresh reviewer for the whole app found a problem that the reviews of single screens had missed. Reviewers who broke the code on purpose found weak tests.
+- What did not: (for the human) Orchestrator's note: too much time went into image rights at the start. No agent could test Safari, a phone, or a screen reader.
+- Changes to make before the next milestone: (for the human) Orchestrator's note: check focus after Back and 200% text already in the first screen task.
+
+---

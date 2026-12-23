@@ -2,6 +2,10 @@
   "appName": "Deutschpass",
   "comingSoon": "Coming soon",
   "skipLink": "Skip to main content",
+  "backLink": {
+    "home": "Back to the home page",
+    "test": "Back to the citizenship test"
+  },
   "languageSwitcher": {
     "label": "Language",
     "tr": "Türkçe",
@@ -11,7 +15,7 @@
     "linksLabel": "About and legal pages"
   },
   "disclaimers": {
-    "independence": "Deutschpass is an independent preparation platform. It is not affiliated with BAMF, telc, or any government body.",
+    "independence": "Deutschpass is an independent preparation platform. It is not affiliated with BAMF, any exam provider, or any government body.",
     "translations": "Translations and explanations are unofficial and for learning purposes. The official German text is the only binding version."
   },
   "legalPlaceholder": {
@@ -19,41 +23,313 @@
     "text": "The real text is missing. The site owner will add it before launch. The headings below are only a draft and may change.",
     "section": "[Placeholder: to be completed before launch]"
   },
+  "storageNotice": {
+    "unsaved": "Your progress cannot be saved in this browser. You can go on, but your latest changes will be lost when you close or reload the page.",
+    "newer": "Your progress was saved by a newer version of Deutschpass. Reload the page to see it. Changes you make now are not saved."
+  },
+  "catalog": {
+    "loading": "Loading questions…",
+    "error": "The questions could not be loaded. Check your internet connection and reload the page.",
+    "reload": "Reload the page"
+  },
+  "stateChoice": {
+    "label": "Your state",
+    "hint": "3 of the 33 questions are about the state where your main residence (Erstwohnsitz) is registered.",
+    "none": "Choose your state",
+    "loading": "Loading…"
+  },
+  "contentLanguage": {
+    "label": "Language of the questions",
+    "de": "German only",
+    "de_tr": "German and Turkish",
+    "de_en": "German and English"
+  },
+  "question": {
+    "position": "Question {{number}} of {{total}}",
+    "correctAnswer": "Correct answer",
+    "explanation": "Explanation",
+    "unofficial": {
+      "translation": "Unofficial translation.",
+      "explanation": "Unofficial explanation."
+    },
+    "draft": {
+      "translation": "Unofficial draft translation, not reviewed yet.",
+      "explanation": "Unofficial draft explanation, not reviewed yet."
+    },
+    "settings": "Change your state or the language of the questions",
+    "languageSettings": "Change the language of the questions",
+    "bookmark": "Bookmark this question to review it later",
+    "yourAnswerCorrect": "Your answer is correct",
+    "yourAnswerWrong": "Your answer is wrong",
+    "feedback": {
+      "correct": "Your answer is correct.",
+      "wrong": "Your answer is wrong."
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "image": {
+      "name": "Image for question {{number}}",
+      "enlarge": "Enlarge image",
+      "enlarged": "Enlarged image",
+      "close": "Close"
+    }
+  },
+  "states": {
+    "bw": "Baden-Württemberg",
+    "by": "Bavaria",
+    "be": "Berlin",
+    "bb": "Brandenburg",
+    "hb": "Bremen",
+    "hh": "Hamburg",
+    "he": "Hesse",
+    "mv": "Mecklenburg-Vorpommern",
+    "ni": "Lower Saxony",
+    "nw": "North Rhine-Westphalia",
+    "rp": "Rhineland-Palatinate",
+    "sl": "Saarland",
+    "sn": "Saxony",
+    "st": "Saxony-Anhalt",
+    "sh": "Schleswig-Holstein",
+    "th": "Thuringia"
+  },
+  "progress": {
+    "heading": "Your progress",
+    "empty": "You will see your progress here once you start practicing.",
+    "counted": "This counts your answers in practice and in exams you have finished.",
+    "answered": "Questions answered: {{number}} of {{total}}",
+    "accuracy": "Correct answers (including repeats): {{correct}} of {{total}} ({{percent}}%)",
+    "exams": "Exam simulations",
+    "noExams": "You have not finished an exam yet. After your first exam, you will see your average here.",
+    "examAverage_one": "{{count}} exam simulation so far: {{average}} of {{total}} correct.",
+    "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct.",
+    "toResults": "Exam results and history"
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
-      "description": "Free practice for the German citizenship test and the telc Deutsch B1 exam, in Turkish and English.",
+      "description": "Free practice for the German citizenship test and the German B1 exam, in Turkish and English.",
       "heading": "Prepare for German citizenship",
-      "text": "Free practice for the citizenship test and telc Deutsch B1.",
+      "text": "Free practice for the citizenship test and the German B1 exam.",
       "link": "Continue in English"
     },
     "home": {
       "title": "Deutschpass: prepare for German citizenship",
-      "description": "Free practice for the German citizenship test (Einbürgerungstest) and telc Deutsch B1, with support in English. No sign-up.",
+      "description": "Free practice for the German citizenship test (Einbürgerungstest) and the German B1 exam, with support in English. No sign-up.",
       "heading": "Prepare for German citizenship",
       "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
       "cards": {
         "test": "Questions from the official catalog, with English translations and explanations.",
         "b1": "Vocabulary flashcards and practical tips."
+      },
+      "progress": {
+        "heading": "Your progress in the citizenship test",
+        "answered": "Questions answered: {{number}}",
+        "more": "Continue with the citizenship test"
       }
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
-      "description": "Practice for the German citizenship test, the Einbürgerungstest, with support in English. Coming soon.",
-      "heading": "Citizenship test (Einbürgerungstest)"
+      "description": "Questions, practice, and exam simulations for the German citizenship test, the Einbürgerungstest, with English translations.",
+      "heading": "Citizenship test (Einbürgerungstest)",
+      "intro": "First choose your state and the language of the questions. You can change both at any time. Without a state, you only see the general questions.",
+      "modes": {
+        "heading": "Ways to prepare",
+        "study": {
+          "name": "Study",
+          "text": "Read the questions together with the correct answers and explanations."
+        },
+        "practice": {
+          "name": "Practice",
+          "text": "Answer questions and see at once whether you were right."
+        },
+        "exam": {
+          "name": "Exam simulation",
+          "text": "33 questions in 60 minutes. You need at least 17 correct answers to pass.",
+          "running": "You have an exam in progress."
+        },
+        "review": {
+          "name": "Review",
+          "text": "Go back to the questions you got wrong or bookmarked."
+        }
+      }
+    },
+    "study": {
+      "title": "Study the citizenship test questions | Deutschpass",
+      "description": "Read the questions of the German citizenship test (Einbürgerungstest) with the correct answers, English translations, and explanations.",
+      "heading": "Study",
+      "scope": "Which questions?",
+      "scopes": {
+        "general": "General questions",
+        "state": "Questions about your state"
+      },
+      "noState": "Choose your state to see its questions.",
+      "goTo": "Go to question",
+      "go": "Go"
+    },
+    "practice": {
+      "title": "Practice the citizenship test questions | Deutschpass",
+      "description": "Answer questions of the German citizenship test (Einbürgerungstest) and see at once whether you were right, with English translations and explanations.",
+      "heading": "Practice",
+      "choose": "Choose your questions",
+      "scope": "Which questions?",
+      "scopes": {
+        "mixed": "General and state questions",
+        "general": "Only general questions",
+        "state": "Only questions about your state"
+      },
+      "filter": "Which of them?",
+      "filters": {
+        "all": "All",
+        "unseen": "Not answered yet",
+        "wrong": "Answered wrong",
+        "bookmarked": "Bookmarked"
+      },
+      "order": "In which order?",
+      "orders": {
+        "random": "Random",
+        "sequential": "As in the catalog"
+      },
+      "count": "Questions: {{number}}",
+      "onlyGeneral": "Choose your state to add its questions.",
+      "empty": {
+        "noState": "Choose your state to practice its questions.",
+        "unseen": "You have already answered all of these questions.",
+        "wrong": "There are no wrong answers to repeat here.",
+        "bookmarked": "You have no bookmarks here. You can add them while you practice."
+      },
+      "start": "Start",
+      "finish": "Finish",
+      "end": "End practice",
+      "restart": "New practice",
+      "toReview": "Go to the review page",
+      "summary": {
+        "heading": "Practice finished",
+        "correct": "Correct answers",
+        "wrong": "Wrong answers",
+        "unanswered": "Not answered"
+      }
+    },
+    "exam": {
+      "title": "Exam simulation for the citizenship test | Deutschpass",
+      "description": "Take a practice exam for the German citizenship test (Einbürgerungstest): 33 questions in 60 minutes, with a result at the end.",
+      "heading": "Exam simulation",
+      "expect": "What to expect",
+      "facts": {
+        "questions": "33 questions: 30 general ones and 3 about your state.",
+        "time": "60 minutes. The time keeps running if you leave or close the page.",
+        "pass": "At least 17 correct answers to pass.",
+        "result": "You see the result only at the end. Until then you can change your answers."
+      },
+      "language": {
+        "de": "The questions are in German only, as in the real test.",
+        "de_tr": "The questions are in German and Turkish here. The real test is in German only.",
+        "de_en": "The questions are in German and English here. The real test is in German only."
+      },
+      "history": "See your earlier results",
+      "noState": "Choose your state to start.",
+      "ready": "The time starts when you start the exam.",
+      "start": "Start exam",
+      "state": "State",
+      "timeLeft": "Time left",
+      "minutesLeft": "Minutes left: {{number}}",
+      "overview": "All questions",
+      "answeredCount": "Answered: {{number}} of {{total}}",
+      "question": "Question {{number}}",
+      "marks": {
+        "current": "Current question",
+        "answered": "Answered",
+        "flagged": "Flagged"
+      },
+      "flag": "Flag this question to come back to it",
+      "back": "Continue exam",
+      "finish": {
+        "button": "Finish exam",
+        "heading": "Finish the exam?",
+        "unanswered": "Not answered: {{number}}. These questions count as wrong.",
+        "flagged": "Flagged questions: {{number}}.",
+        "allAnswered": "You have answered all questions.",
+        "final": "You cannot change your answers after that.",
+        "confirm": "Finish and see the result"
+      },
+      "cancel": {
+        "button": "Cancel exam",
+        "heading": "Cancel the exam?",
+        "text": "Your answers in this exam will be deleted, and there will be no result.",
+        "confirm": "Cancel and delete"
+      },
+      "broken": {
+        "text": "This exam cannot continue, because the question catalog has changed since you started it. You can delete it and start a new one.",
+        "button": "Delete this exam"
+      }
+    },
+    "results": {
+      "title": "Exam results | Deutschpass",
+      "description": "The results of your practice exams for the German citizenship test (Einbürgerungstest), with the correct answers and explanations.",
+      "heading": "Exam results",
+      "empty": "You have not finished an exam yet.",
+      "toExam": "Go to the exam simulation",
+      "passed": "Passed",
+      "failed": "Not passed this time",
+      "failedShort": "Not passed",
+      "score": "{{score}} of {{total}} correct",
+      "rule": "You pass this simulation with at least {{pass}} of {{total}} correct answers. It is only practice and does not predict the result of the real test.",
+      "timeOver": "The time ran out, so the exam was submitted automatically.",
+      "date": "Date",
+      "state": "State",
+      "duration": "Time used (minutes)",
+      "wrong": "Wrong answers",
+      "unanswered": "Not answered",
+      "next": "What you can do next",
+      "review": "Repeat your wrong answers",
+      "practice": "Go to practice",
+      "newExam": "New exam",
+      "toHistory": "Go to exam history",
+      "allCorrect": "All your answers were correct.",
+      "history": "Exam history"
+    },
+    "review": {
+      "title": "Review your citizenship test mistakes | Deutschpass",
+      "description": "Go back to the questions of the German citizenship test (Einbürgerungstest) that you got wrong or bookmarked, and repeat them.",
+      "heading": "Review",
+      "intro": "Here you can repeat the questions you answered wrong or bookmarked.",
+      "scope": "This page shows only general questions and those of your chosen state.",
+      "noState": "This page shows only general questions. Choose your state to see its questions too.",
+      "choose": "Which questions?",
+      "lists": {
+        "wrong": "Answered wrong",
+        "bookmarked": "Bookmarked"
+      },
+      "rule": "A question leaves this list when you answer it correctly {{times}} times in a row.",
+      "empty": {
+        "wrong": "You have no wrong answers to repeat. Questions you answer wrong will appear here.",
+        "bookmarked": "You have no bookmarks. You can add them while you study or practice."
+      },
+      "toPractice": "Go to practice",
+      "start": {
+        "wrong": "Repeat your wrong answers",
+        "bookmarked": "Repeat your bookmarks"
+      },
+      "question": {
+        "general": "General question {{number}}",
+        "state": "State question {{number}}"
+      },
+      "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "telc Deutsch B1 | Deutschpass",
-      "description": "Vocabulary flashcards and practical tips for the telc Deutsch B1 exam. Coming soon.",
-      "heading": "telc Deutsch B1"
+      "title": "Deutsch B1 | Deutschpass",
+      "description": "Vocabulary flashcards and practical tips for the German B1 exam. Coming soon.",
+      "heading": "Deutsch B1"
     },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
       "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
-      "modules": "It will have two modules: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the telc Deutsch B1 exam.",
-      "status": "Both modules are still being built, so you cannot practice yet.",
+      "modules": "It has two parts: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the German B1 exam.",
+      "status": "You can already prepare for the citizenship test. The B1 part is still being built.",
+      "sourceHeading": "Where the citizenship test questions come from",
+      "source": "The German questions and answer options come from the official question catalog of the Federal Office for Migration and Refugees (BAMF), version of 7 May 2025. The correct answers come from BAMF's online test centre.",
+      "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",
       "notesHeading": "Independent and unofficial"
     },
     "impressum": {

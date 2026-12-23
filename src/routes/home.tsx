@@ -1,5 +1,6 @@
 import { Link, useLocation, type MetaArgs } from "react-router";
 import { track } from "../analytics";
+import { HomeProgress } from "../components/home-progress";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
@@ -31,17 +32,21 @@ export default function Home() {
               onClick={() => track("module_selected", { module })}
               className="flex h-full sm:min-h-44 flex-col items-start rounded-2xl border-2 border-line bg-card p-5 hover:border-link"
             >
-              <h2 className="text-xl font-bold text-link underline underline-offset-4">
+              <h2 className="text-xl font-bold wrap-anywhere text-link underline underline-offset-4">
                 <MarkGerman>{t(`pages.${page}.heading`)}</MarkGerman>
               </h2>
-              <p className="mt-3 rounded-full border border-muted px-3 py-1 text-sm text-muted">
-                {t("comingSoon")}
-              </p>
+              {page === "b1" && (
+                <p className="mt-3 rounded-full border border-muted px-3 py-1 text-sm text-muted">
+                  {t("comingSoon")}
+                </p>
+              )}
               <p className="mt-3">{t(`pages.home.cards.${page}`)}</p>
             </Link>
           </li>
         ))}
       </ul>
+      {/* Below the cards, so that they do not move when it appears. */}
+      <HomeProgress />
     </>
   );
 }

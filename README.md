@@ -1,8 +1,8 @@
 # Deutschpass
 
-A free web app for German citizenship prep: the Einbürgerungstest and telc Deutsch B1. It is a static site with no backend.
+A free web app for German citizenship prep: the Einbürgerungstest and the German B1 exam. It is a static site with no backend.
 
-Deutschpass is independent and not affiliated with BAMF, telc, or any government body.
+Deutschpass is independent and not affiliated with BAMF, any exam provider, or any government body.
 
 ## Setup
 
@@ -19,10 +19,24 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
+| `npm run validate:content` | Checks the question catalog in `content/` and lists every problem |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
-Content validation (`npm run validate:content`) arrives in milestone M1, together with the first content.
+## Question catalog
+
+These scripts need the source files, which are not in the repository. `docs/sources.md` has the URLs. Save them as `.sources/raw/bamf/katalog.pdf` and `.sources/raw/gii/anlage_1.html`. The scripts stop if a checksum is different. The parser also needs `pdftotext` (`brew install poppler`).
+
+Always run `compare-ordinance.ts` after the parser. The parser checks the structure, but only the comparison notices a changed or missing word.
+
+| Command | What it does |
+|---------|--------------|
+| `node scripts/parse-bamf-pdf.ts` | Writes the 460 German questions from the PDF to `.sources/questions-without-answers.json` |
+| `node scripts/compare-ordinance.ts` | Compares them with the ordinance and fails on any unexplained difference. Takes another questions file as an argument. `--list` prints the explained differences |
+| `node scripts/fetch-test-centre.ts` | Saves the 460 pages of the BAMF online test centre to `.sources/`, slowly (about 40 minutes). Continues where it stopped |
+| `node scripts/merge-answers.ts` | Adds the correct answers to the parsed questions and writes `content/citizenship/questions.json`. Stops if the file already has images or translations |
+| `node scripts/extract-images.ts` | Cuts the pictures of the 43 image questions out of the PDF, writes them to `public/images/questions/`, and sets `image` in `questions.json`. Keeps translations. Also needs `cwebp` (`brew install webp`) |
+| `node scripts/merge-translations.ts <batch file> [--replace]` | Adds draft translations from a batch file in `.sources/translations/` to `questions.json`. Never changes German text or correct answers, and stops at reviewed questions. Also stops at questions that already have a draft, unless `--replace` is given. Needs no source files |
 
 ## Environment variables
 

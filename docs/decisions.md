@@ -100,7 +100,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **`<html lang>`:** The root `Layout` sets it from the URL path, with `en` when there is none. Because `404.html` is built once for all URLs, `<html>` also has `suppressHydrationWarning`, and an effect sets `document.documentElement.lang`.
   - **Title and description:** Every page exports `meta` and calls one helper, `pageMeta(location.pathname, page)`, which reads both texts from the locale files. The root `meta` is only the app name, used by the fallback. Canonical, hreflang, sitemap, and Open Graph tags wait for M4, because they need the final domain.
   - **Trailing slash (M0-11):** `location.pathname` is `/tr/about/` during prerendering but `/tr/about` in the browser. Rendering a value taken from the raw path causes a hydration error (React 418). `normalizePath(pathname)` in `src/lib/path.ts` strips the trailing slash, except for `/`. `languageFromPath`, `switchLanguagePath`, and `pageMeta` call it on their input, so callers can pass `location.pathname` as it is. The switcher's `aria-current` compares languages from `languageFromPath`, not paths. Any other code that compares or renders the path must call `normalizePath` first.
-  - **Focus after navigation (M0-06):** `usePageFocus()` in `root.tsx` moves focus to the `h1` when the page changes, but not on first load, on the redirect from `/`, or on a language switch. Every page must use `PageHeading` for its `h1`, because a plain `<h1>` cannot receive focus.
+  - **Focus after navigation (M0-06):** `usePageFocus()` in `root.tsx` moves focus to the `h1` when the page changes, but not on first load, on the redirect from `/`, or on a language switch. Every page must use `PageHeading` for its `h1`, because a plain `<h1>` cannot receive focus. After Back or Forward to a scrolled page, the `h1` can be out of view, and the next Tab would jump to the top. Then the focus goes, without scrolling, to the link the user left through. If that link is gone or not in view, it goes to the first link, button, list item that opens (`summary`), or heading in view inside `<main>`, otherwise to the `h1`. The hook remembers the last clicked link per history entry (its `href`, and its place among the links with the same `href`), in memory only. So after a reload it is forgotten. If the questions are still loading then, usually only the `h1` is left (amended 2026-12-23, M1-21).
 - Consequences: Pages must render without browser APIs; use those only in effects and event handlers. Route `loader`s run at build time and are allowed only on prerendered routes. A route that later uses a hydrating `clientLoader` needs its own `HydrateFallback`, or the not-found message would flash. `/b1/tips/:slug` (M3) needs `prerender` to become a function that adds the slugs. With React Router 8, `build/server` stays after the build; it is git-ignored and outside `outputDirectory`, so it is not deployed. If a `meta` function needs loader data, it uses `loaderData`, because v8 removed `data`. `frontend-dev` confirmed on v8: the config options, `prefix()` with reused route files, the `__spa-fallback.html` name, the fallback in `404.html`, `meta` receiving `location`, `*` routes being skipped in prerendering, and focus staying on the switcher.
 - Date: 2026-12-22 (architect), revised 2026-12-22 (M0-11)
 
@@ -172,3 +172,292 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: The app launches first at `deutschpass.serkandogantekin.com`.
 - Consequences: Canonical links, hreflang, the sitemap, and Open Graph tags use this domain in M4. Connect it to Vercel only at launch, because production stays off until the legal pages are filled in.
 - Date: 2026-12-22 (decided by the human)
+
+## D16: Official data in M1
+
+- Context: The repo and the previews are public (D6, M0-10). M1 needs fixed rules for how official data is sourced.
+- Decision:
+  - The current BAMF PDF is binding for the German text. The ordinance (EinbTestV, Anlage 1) is used for comparison.
+  - Raw source files are downloaded into a git-ignored folder.
+  - A script reads the correct answers from the BAMF online test centre, once and slowly, and stores only which answer is correct.
+  - Offline use stays in M4, although requirements 4.4 names it.
+- Consequences: Rights and reuse questions are handled by the human (revised 2026-12-22).
+- Date: 2026-12-22 (decided by the human)
+
+## D17: Folders and routes for M1
+
+- Context: Extends D9 and D10 for the citizenship test.
+- Decision:
+
+  ```
+  content/citizenship/questions.json   all 460 questions
+  public/images/questions/             question images
+  scripts/                             validate-content.ts, validate-questions.ts, parsers
+  src/
+    citizenship/
+      question.ts                      types and state codes, no imports (D18)
+      catalog.ts                       the only module that imports from content/ (D18)
+      questions.ts exam.ts practice.ts results.ts stats.ts    pure logic (D23)
+      actions.ts                       all writes to progress by this module (D23)
+      practice-session.ts              the practice session, in memory (D24)
+    progress/                          progress.ts, storage.ts, index.ts (D21)
+    lib/store.ts  lib/shuffle.ts
+    routes/                            test-layout, test, test-study, test-practice,
+                                       test-exam, test-results, test-review
+  tests/fixtures/                      invented questions
+  ```
+
+  - **Routes:** In `pages()`, `test` becomes `route("test", "routes/test-layout.tsx", { id }, [...])` with the children index (`test.tsx`), `study`, `practice`, `exam`, `results`, and `review`. Every id has the language prefix, as before. Route files stay flat in `src/routes/`.
+  - **Layout:** `test-layout.tsx` renders the storage notice (D21) and an `<Outlet />`, and handles exam expiry (D22). It has no `h1` and no `meta`.
+  - **Results get their own page, `/test/results`.** It shows the newest attempt in detail, then the history as a list of date, score, and duration. Older attempts have no detail page. With no attempts, it shows an empty state with a link to the exam.
+  - **URL and state:** The URL holds only the language and the page: no search parameters, no `:id` routes. A dynamic path could not be prerendered, and the language switcher keeps only the path. The exam is in storage, and the practice session is in memory. The study place (scope and position) is in memory too, so it survives navigation and a language switch, but not a reload (amended 2026-12-23, M1-14).
+  - **Prerendering:** All test pages are static, so `prerender: true` covers them (23 pages in total). The HTML contains the heading, intro, and a loading placeholder. It contains no question and nothing from storage.
+  - **Focus:** Each page renders `PageHeading` at once, never behind a loading state, because `usePageFocus` looks for the `h1` right after navigation. When the question changes on the same page, focus moves to the question's `h2` (`tabIndex={-1}`), but not on first mount. So a language switch leaves focus on the switcher.
+- Consequences: `/test/results` is not in `requirements.md` section 3, so the human should confirm it. `tests/app.tsx` maps a flat route list; M1-13 makes `openApp` and `metaOf` handle children. New pages need title and description in both locale files.
+- Date: 2026-12-22 (architect)
+
+## D18: Content loading, shared types, and scripts
+
+- Context: Implements D13. The app and the scripts need the same question types.
+- Decision:
+  - **Types:** `src/citizenship/question.ts` holds `STATE_CODES`, `StateCode`, and `Question` (exactly as in requirements 4.2). It imports nothing, so Node can load it. M1-03 creates it.
+  - **Loader:** `catalog.ts` loads `questions.json` with `import()` and casts it to `Question[]`, because `validate:content` guarantees the shape. It exports one hook:
+
+    ```ts
+    type CatalogState =
+      | { status: "loading" }
+      | { status: "error" }
+      | { status: "ready"; questions: Question[] };
+    function useCatalog(): CatalogState; // starts loading in an effect, once per page load
+    ```
+
+  - **States:** Prerendering and the first browser render always give `loading`. `error` shows a message and a button that reloads the page. Do not retry `import()`: some browsers may remember the failure, and after a new deploy the old file name is gone. Exam and progress survive the reload.
+  - **Scripts:** TypeScript files run directly with `node scripts/<name>.ts`, without a new runner. Relative imports in `scripts/` need the `.ts` ending, types need `import type`, and enums, namespaces, and parameter properties are not allowed. A script may import from `src/` only files without imports of their own. Scripts read JSON with `fs`, not with `import`.
+  - **Config (M1-03):** In `tsconfig.json`, add `scripts` to `include`, and set `allowImportingTsExtensions` and `erasableSyntaxOnly` to `true`. ESLint already covers `scripts/`. Add the npm script `validate:content` = `node scripts/validate-content.ts` and a CI step.
+  - **Validation:** `scripts/validate-questions.ts` holds the pure check. It returns all problems, and an empty list means valid. `scripts/validate-content.ts` reads the files, prints the problems, and exits with 1 if there are any or `questions.json` is missing. Tests go in `tests/scripts/`.
+
+    ```ts
+    function validateQuestions(
+      questions: unknown,
+      imageFiles: string[], // file names in public/images/questions
+    ): string[];
+    ```
+
+  - **Translation status:** `draft` and `reviewed` need TR and EN for the question, all 4 answers, and the explanation. `none` must have no translations, so that no unmarked draft is shown.
+- Consequences: Types are code and stay in `src/`; `content/` holds only JSON. Questions become a separate hashed file that loads only on pages that call `useCatalog`. From M1-03 until M1-04 `validate:content` fails, because there is no content yet. That is expected; do not open a pull request in that time. If a parser needs a PDF package, `content-engineer` names it to the orchestrator before installing it.
+- Date: 2026-12-22 (architect)
+
+## D19: Question ids, state codes, and topics
+
+- Context: Ids are stored in the user's browser, so they must stay stable.
+- Decision:
+  - **State codes:** `bw`, `by`, `be`, `bb`, `hb`, `hh`, `he`, `mv`, `ni`, `nw`, `rp`, `sl`, `sn`, `st`, `sh`, `th`. `STATE_CODES` keeps this order. State names are UI strings in the locale files.
+  - **Ids:** `gen-001` to `gen-300`, and `<state>-001` to `<state>-010`. The id is always the prefix plus `number` with three digits, and the validation checks this.
+  - **`number`:** 1 to 300 for general questions and 1 to 10 within each state. It is unique within its scope and state, not across the file. If the PDF numbers state questions differently, stop and report it.
+  - **Order in the file:** general questions by number, then the states in the order above.
+  - **Topics:** `topic` is filled only from an official source that assigns a topic to each question, with the official German wording. If M1-01 finds none, the field is left out everywhere, M1 builds no topic filter, and accuracy is shown per scope (general, state). Nobody groups questions by their own judgment.
+- Consequences: Without official topics, "browse by topic" and "per-topic accuracy" in requirements 4.3 are not met in M1. The human accepted that on 2026-12-22. If a later catalog replaces a question under the same number, old results stay attached to it; decide that when it happens.
+- Date: 2026-12-22 (architect)
+
+## D20: Question images
+
+- Context: Some questions include an image. The model in requirements 4.2 has no field for alt text, but M1-06 asks for it.
+- Decision:
+  - Image questions are ordinary questions in study, practice, and exams.
+  - `image` holds the file name only, for example `gen-021.webp`. The file is in `public/images/questions/`, and the app adds `/images/questions/`. `validate:content` fails if the file is missing.
+  - **Approved by the human on 2026-12-22:** add `imageAlt?: { tr: string; en: string }` to `Question`, required when `image` is set, covered by `translationStatus`, and shown in the UI language. While the status is `none`, the app uses a general UI string such as "Image for question 21".
+- Consequences: Screen reader users can answer questions that depend on the image. The PDF underlines some words for emphasis; this is not kept, so the model needs no field for it (decided by the human on 2026-12-22).
+- Date: 2026-12-22 (architect)
+
+## D21: Progress storage
+
+- Context: Requirements 7 asks for versioned progress. M2 adds flashcards. An exam must be saved exactly once.
+- Decision: One `localStorage` key, `deutschpass.progress`, with one JSON object. One object makes "remove the exam and add the attempt" a single write.
+
+  ```ts
+  // src/progress/progress.ts
+  type ContentLanguage = "de" | "de_tr" | "de_en";
+  type QuestionResult = { correct: number; wrong: number; streak: number };
+  type RunningExam = {
+    startedAt: number;              // ms since epoch, also the identity of the exam
+    state: StateCode;
+    questionIds: string[];          // 33
+    answers: (number | null)[];     // same order, index into Question.answers
+    flagged: string[];              // question ids
+    position: number;               // question on screen, 0..32
+  };
+  type ExamAttempt = {
+    startedAt: number;
+    state: StateCode;
+    questionIds: string[];
+    answers: (number | null)[];
+    score: number;
+    durationSec: number;
+  };
+  type Progress = {
+    version: 1;
+    state: StateCode | null;
+    contentLanguage: ContentLanguage | null;   // null: not chosen yet
+    results: Record<string, QuestionResult>;   // by question id
+    bookmarks: string[];
+    attempts: ExamAttempt[];                   // oldest first
+    exam: RunningExam | null;
+  };
+  ```
+
+  - **Content language not chosen:** `de_tr` on Turkish pages and `de_en` on English pages.
+  - **Interface:** `storage.ts` is the only file that touches `localStorage` for progress, and a backend would replace it. `index.ts` is what the app uses:
+
+    ```ts
+    type Snapshot = { progress: Progress; status: "saved" | "unsaved" | "newer" };
+    function useProgress(): Snapshot | null;   // null while prerendering and hydrating
+    function updateProgress(change: (progress: Progress) => Progress): void;
+    ```
+
+  - **Updates:** `updateProgress` reads storage again, calls `change` exactly once, and writes. If `change` returns the same object, nothing is written. If the last write failed (`unsaved`), it starts from memory instead, but only while storage still holds exactly the text this tab last read or wrote (at the start: nothing). Otherwise storage wins and the unsaved changes of this tab are dropped, also when a `storage` event arrives (amended 2026-12-23, M1-11).
+  - **Migration:** `migrate(data, steps, targetVersion)` runs `steps[n]` to go from version n to n + 1. It runs on reading, and the result is saved with the next update. Version 1 has no steps, so tests pass their own. Every change of the shape raises the version; M2 adds its field as version 2.
+  - **Damaged data:** Each top-level field is checked. An invalid field falls back to its default and the others are kept. If the JSON or the version is unreadable, everything falls back. Before the first write over damaged data, the raw text is copied to `deutschpass.progress.backup`.
+  - **Blocked or full storage:** The app goes on in memory with status `unsaved`, and each update tries to write again.
+  - **Data from a newer version:** Status `newer`. The app starts empty, keeps changes in memory, and never writes, so the newer data stays intact.
+  - **Notice:** For `unsaved` and `newer`, the test layout shows a short message. For `newer` it asks the user to reload.
+  - **Two tabs:** A `storage` event for the key, or for a cleared storage, makes the tab read storage again, with the rule above. There are no locks. If both tabs write at the same moment, one change can be lost, which is accepted.
+- Consequences: `deutschpass.uiLanguage` stays as it is (D11). About 460 results and hundreds of attempts fit easily, so old attempts are not deleted. Export and import (M4) can use this object and `migrate`.
+- Date: 2026-12-22 (architect)
+
+## D22: The running exam
+
+- Context: An exam must survive a reload, end on time, and be counted once.
+- Decision:
+  - **Time:** Remaining time is `startedAt` + 60 minutes - now, limited to 0 to 60 minutes. Ticks only refresh the display. A device clock that is changed during an exam is not handled.
+  - **Start:** `startExam` creates the exam only if none is running, and returns whether it did. The click handler calls `track("exam_started")` only on `true`. A reload never calls `startExam`. If an exam is running, the start screen is replaced by that exam.
+  - **Submit:** `submitExam` does everything in one `updateProgress`: it scores the exam, adds the attempt, records the answered questions in `results`, and sets `exam` to `null`. It returns the attempt, or `null` if no exam with that `startedAt` was running. Only a caller that gets an attempt may send `exam_completed`. So a second click, a second tab, or a reload saves and sends nothing.
+  - **Expiry:** Only `test-layout.tsx` handles it: a timeout until the deadline, plus a check on mount and when the tab becomes visible. While an exam is running, the check also runs at least once a second, because one long timeout stands still while the device sleeps (amended 2026-12-23, M1-16). If the time is over, it waits for the catalog and calls `submitExam`. If the tab was closed, this happens on the next visit to any test page. The duration is then 60 minutes. Answers after the deadline are ignored.
+  - **To the results:** When the running exam disappears and the newest attempt has the same `startedAt`, the exam page navigates to `/test/results` with `replace`. This covers both submit and expiry. The other test pages stay where they are.
+  - **Cancel:** `discardExam` removes the exam without an attempt, after a confirmation. Leaving the page does not end an exam, so this is the only clear moment for `exam_abandoned`. M1-10 makes the final call on that event.
+  - **State change:** The exam keeps the state it started with and shows its name. The new state applies to the next exam.
+  - **Content change:** Questions are looked up by id and scored with the current catalog. No content version is stored. If a question no longer exists, the exam page says that the exam cannot continue and offers to discard it. No attempt is saved; if such an exam expires, `submitExam` removes it and returns `null`. Old attempts keep their stored score, and the results page skips questions that no longer exist.
+  - **Finishing offline (added 2026-12-23, M1-21):** The exam page loads the code of the results page in advance with `PrefetchPageLinks`, because otherwise finishing without internet ends on the browser's error page. The price: if this loading fails, React Router reloads the page. A practice session in memory is then lost, a page without internet can end on the error page (the exam is saved), and a file that always fails causes repeated reloads. All of this is rare. Remove the prefetch when the service worker of M4 stores the pages.
+- Consequences: The exam shows general questions first, then the state questions. This is our choice, not an official rule. Unanswered questions count as wrong in the score, but do not change `results`.
+- Date: 2026-12-22 (architect)
+
+## D23: Pure logic, actions, and rules
+
+- Context: The rules must be testable without React, storage, or a real clock.
+- Decision: The logic files in `src/citizenship/` are pure. Time comes in as `now: number` and randomness as `random: () => number`. Only `actions.ts` passes the real clock and `Math.random` to them for changes. The timer display and the expiry check read the clock in effects.
+
+  ```ts
+  // questions.ts
+  questionsFor(all: Question[], state: StateCode | null): Question[]  // general + that state
+
+  // exam.ts: GENERAL_COUNT = 30, STATE_COUNT = 3, PASS_SCORE = 17, DURATION_MS = 3_600_000
+  createExam(all: Question[], state: StateCode, now: number, random: () => number): RunningExam
+  remainingMs(exam: RunningExam, now: number): number
+  isIntact(exam: RunningExam, all: Question[]): boolean               // all questions exist
+  finishExam(exam: RunningExam, all: Question[], now: number): ExamAttempt
+  isPassed(score: number): boolean
+
+  // practice.ts
+  type PracticeOptions = {
+    order: "random" | "sequential";
+    scope: "general" | "state" | "mixed";
+    filter: "all" | "unseen" | "wrong" | "bookmarked";
+  };
+  selectPractice(
+    all: Question[],
+    progress: Pick<Progress, "state" | "results" | "bookmarks">,
+    options: PracticeOptions,
+    random: () => number,
+  ): string[]                                                        // question ids
+
+  // results.ts: STREAK_TO_LEAVE = 2
+  recordAnswer(result: QuestionResult | undefined, correct: boolean): QuestionResult
+  isOnWrongList(result: QuestionResult | undefined): boolean
+
+  // stats.ts
+  statsOf(questions: Question[], results: Progress["results"]):
+    { total: number; seen: number; correct: number; wrong: number }
+  readiness(attempts: ExamAttempt[]): { averageScore: number; exams: number } | null
+
+  // src/lib/shuffle.ts
+  shuffle<T>(items: readonly T[], random: () => number): T[]
+  ```
+
+  - **Wrong list:** A correct answer adds 1 to `streak`, and a wrong one sets it to 0. A question is on the list if `wrong > 0` and `streak < 2`.
+  - **Seen** means answered at least once in practice or in a submitted exam. Reading a question in study mode does not count and writes nothing.
+  - **Accuracy** is all correct answers divided by all answers.
+  - **Readiness** is the average score of the last 3 attempts, or of 1 or 2 if there are no more, always shown with the number of exams. It is `null` without attempts.
+  - **State:** Practice, review, and progress use general questions plus the chosen state. Results of other states are kept and come back if the user switches back. Readiness covers exams of all states.
+  - **Answer order** stays as in the catalog.
+  - **`actions.ts`** is the only file in this module that calls `updateProgress`:
+
+    ```ts
+    chooseState(state: StateCode): void
+    chooseContentLanguage(mode: ContentLanguage): void
+    toggleBookmark(questionId: string): void
+    recordPracticeAnswer(questionId: string, correct: boolean): void
+    startExam(all: Question[], state: StateCode): boolean
+    answerExam(startedAt: number, position: number, answerIndex: number): void
+    toggleExamFlag(startedAt: number, questionId: string): void
+    goToExamQuestion(startedAt: number, position: number): void
+    submitExam(all: Question[], startedAt: number): ExamAttempt | null
+    discardExam(): void
+    ```
+
+    The three functions that change a running exam take its `startedAt`, and do nothing if another exam is running (amended 2026-12-23, M1-16).
+
+  - **Events** are sent by the components that call these functions, not by the functions.
+- Consequences: M1-11 builds `src/progress/` with its types, and M1-12 builds the logic files and `actions.ts`. The summary on the home page uses only `useProgress`, so that the home page does not load the questions: it counts results whose id starts with `gen-` or the chosen state's code. It therefore also counts answers to questions that were removed from the catalog, which `/test` does not (amended 2026-12-23, M1-19).
+- Date: 2026-12-22 (architect)
+
+## D24: No store package
+
+- Context: Requirements 2 suggests Zustand or similar. Pages are prerendered, and the pages of the two languages are separate routes, so a language switch can discard component state.
+- Decision:
+  - No Zustand. `src/lib/store.ts` has `createStore<T>(initial): { get(): T; set(value: T): void; subscribe(listener: () => void): () => void }`. Three modules use it: progress, catalog, and practice session. M1-11 creates it. A fourth, `src/citizenship/study-place.ts`, uses it for the study place (amended 2026-12-23, M1-14).
+  - Components read the stores through `useSyncExternalStore`. Its third argument returns the prerendered value: `null` for progress and for the practice session, `loading` for the catalog. React uses it for the first browser render and then switches to the real value, so there is no hydration mismatch.
+  - While `useProgress()` is `null`, show a neutral placeholder, not "no state chosen".
+  - **Practice session:** `practice-session.ts` keeps it in memory, outside React:
+
+    ```ts
+    type PracticeSession = {
+      questionIds: string[];         // fixed at the start
+      answers: (number | null)[];
+      position: number;
+      state: StateCode | null;       // chosen state at the start
+    };
+    ```
+
+    It survives a language switch and in-app navigation, but not a reload. The answers are already saved by then. If its `state` differs from the chosen state, the session counts as ended and the start screen is shown.
+  - The review page starts a session by setting this store and navigating to `/test/practice`.
+- Consequences: No new dependency in M1. D12 left Zustand open for M1; this closes it. Never read the clock or a random number while rendering, and read storage only through `useProgress`.
+- Date: 2026-12-22 (architect)
+
+## D25: The B1 module is not tied to telc
+
+- Context: The app and the project files named the module "telc Deutsch B1". The cards and tips are meant to help with any German B1 exam.
+- Decision: The module is called "Deutsch B1". User-facing text does not present it as telc preparation. The independence disclaimer says "any exam provider" instead of telc.
+- Consequences: Tips (M3) are general. Where formats differ between providers, a tip names the exam it is about. The rule against copying telc or Goethe material stays.
+- Date: 2026-12-22 (decided by the human)
+
+## D26: Terms and tone of the translations
+
+- Context: The pilot (M1-07) needed choices that shape all 460 translations.
+- Decision:
+  - Bundeskanzler is "federal şansölye" in Turkish, not "başbakan".
+  - The states keep their German names in Turkish.
+  - Institutions are translated, with the German name at the first mention: "Federal Meclis (Bundestag)", "Federal Konsey (Bundesrat)", "Federal Kurul (Bundesversammlung)".
+  - Turkish questions use "siz", explanations use "sen".
+- Consequences: `docs/glossary.md` holds these terms and applies to M1-08 and M1-09. All translations stay `draft` until the human reviews them.
+- Date: 2026-12-22 (decided by the human)
+
+## D27: Tracking rules for the citizenship test
+
+- Context: M1-10 had to settle study mode, the end of an exam, and the chosen state.
+- Decision:
+  - `question_answered` fires only in practice and review sessions. Its `mode` property is removed.
+  - An attempt sends `exam_started` once and at most one end event: `exam_completed` (submitted or time over, also after a reload) or `exam_abandoned` (cancelled and confirmed). Leaving the page sends nothing.
+  - `durationSec` is rounded down, so 3600 always means the time ran out.
+  - `discardExam(startedAt)` returns the removed exam, or `null` if no exam with that `startedAt` was running, which changes D23.
+  - The state is sent as a code only and is treated as not personal. The human confirms this before analytics are switched on.
+- Consequences: Study mode is not measured. Exams that are never reopened have a start without an end. If the browser storage is full, an exam whose time is over cannot be removed, so `exam_completed` is sent again on each page load. This is accepted as rare (amended 2026-12-23, M1-20). Exact rules are in `docs/tracking-plan.md`.
+- Date: 2026-12-23 (product-analyst, checked by the orchestrator)

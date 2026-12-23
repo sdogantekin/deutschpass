@@ -4,7 +4,7 @@ Project-specific rules. The scope, data models, and milestones are in `requireme
 
 ## Summary
 
-Deutschpass is a free web app for German citizenship prep: the Einbürgerungstest (fixed official question catalog) and telc Deutsch B1 (flashcards and tips). Static site, no backend in v1. UI languages: Turkish and English.
+Deutschpass is a free web app for German citizenship prep: the Einbürgerungstest (fixed official question catalog) and the German B1 exam in general, not one provider (flashcards and tips). Static site, no backend in v1. UI languages: Turkish and English.
 
 ## Commands and quality gates
 

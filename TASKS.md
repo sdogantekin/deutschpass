@@ -2,7 +2,92 @@
 
 Maintained by the orchestrator. Status values: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `CHANGES_REQUESTED`, `DONE`, `BLOCKED`.
 
-## Current milestone: M0 Setup (all tasks done, waiting for human approval)
+## Current milestone: M1 Citizenship test MVP (done and approved)
+
+Two checkpoints: **data first**, then **UI and exam mode**. No UI task starts before the human approves the data.
+
+"Gates" means `npm run lint`, `npm run test`, `npm run validate:content` (from M1-04, when content exists), and `npm run build`. Reviewers named in a task must all return `APPROVE`.
+
+Rights and reuse questions are handled by the human (2026-12-22). Agents do not research them, and they do not block any task.
+
+### Decisions P1 to P5 (approved by the human on 2026-12-22, see D16)
+
+| ID | Question | Decision |
+|----|----------|----------------|
+| P1 | Which source is binding for the German text? | The current BAMF PDF. The ordinance is used for comparison. |
+| P2 | May `content-engineer` download the PDF (9 MB, from bamf.de) and the ordinance text (from gesetze-im-internet.de)? | Yes, into the git-ignored folder. |
+| P3 | May a script read the correct answers from the test centre? | Yes: one slow run over the 460 questions, storing only which answer is correct. |
+| P4 | What happens with image questions? | They are ordinary questions: images are extracted and used everywhere (revised by the human on 2026-12-22). |
+| P5 | Requirements 4.4 asks for offline use, but the PWA is in M4. | Keep offline in M4. M1 then meets 4.4 except for that point. |
+
+### Checkpoint 1: data
+
+#### Batch 1: official data
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-01 | Sources and comparison | `content-engineer` | DONE | 1 | `docs/sources.md` records for each source: URL, retrieval date, version, and checksum. It answers: Does the PDF contain marked answers or official topics? Which questions differ between PDF and ordinance? Which question numbers have images, and what kind? The raw folder is git-ignored. | Needs P1 and P2. Reviewer: `content-verifier`. Approved in round 1. |
+| M1-02 | Architecture for M1 | `architect` | DONE | 0 | `docs/decisions.md` covers: content loading (follows D13), question types, versioned progress storage with migration, exam state that survives a reload, store or no store, and subroutes of `/test`. Any data model change is listed for the human. No feature code. | Can run beside M1-01. Result: D17 to D24. Reviewed by the human through the decision log. |
+| M1-03 | `validate:content` script | `content-engineer` | DONE | 1 | Fails on: a count other than 300 general and 10 per state, not exactly 4 answers, an invalid `correctIndex`, duplicate ids or numbers, a missing or unknown state, empty German text, a missing image file, an unknown status, and `draft` without both translations and explanations. Tests with invented fixtures prove each rule. CI runs it. | Depends on M1-02 (D18, D19). Also creates `src/citizenship/question.ts` and updates `tsconfig.json`. CI fails until M1-04 adds the content, so open no pull request before that. Reviewer: `code-reviewer`. Approved in round 1. Two small missing tests go to M1-20: 11 questions in one state, and two questions without an id. |
+| M1-04 | Parse the German catalog | `content-engineer` | DONE | 1 | A script creates the 460 questions with 4 answers each from the PDF, with no hand-typed text. A second run gives the same file. A second script compares every question with the ordinance, and each difference is explained. Umlauts, quotes, and hyphenation are correct. | Depends on M1-01 and M1-03. The question number repeated inside the text of gen-184 and gen-206 is removed as a listed exception. The spelling mistake in gen-201 stays, because the text must match the source. Parser and data are committed together with M1-05, because `correctIndex` is required. Reviewers: `content-verifier`, `code-reviewer`. Approved by both in round 1. Small follow-ups (gen-044 group, five tests) are done with M1-05. |
+| M1-05 | Correct answers from the test centre | `content-engineer` | DONE | 2 | All 460 questions have a `correctIndex` from the test centre, matched by answer text and never by position. Missing or unclear matches stop the script and are reported. No answer comes from an agent's own knowledge. `content-verifier` checks all 460 against the stored source with its own script, and at least 30 by hand on the live site. Gates pass. | Depends on M1-04 and P3. The test centre shows the question text as an image, so match by section and question number, then check the answer texts (20 questions share their question text with another one). The answer order may differ from the PDF. gen-072 and gen-073 depend on current politics: check them with extra care. Reviewers: `content-verifier`, `code-reviewer`. Both approved in round 2: the scripts now detect a page of the wrong state, and 34 answers were checked on the live site. |
+
+#### Batch 2: images and translations
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-06 | Question images | `content-engineer` | DONE | 1 | Every image question has its image from the BAMF PDF in `public/images/questions`, sharp enough on a phone and small in file size. Questions with four pictures get one image with the labels "Bild 1" to "Bild 4". | Depends on M1-05. Reviewers: `content-verifier`, `code-reviewer` (script). Approved by both in round 1. Follow-up before M1-08: `validate:content` checks that the image name fits the question id. |
+| M1-07 | Translation pilot | `content-engineer` | DONE | 2 | 30 questions (20 general, 10 state) have TR and EN text, answers, and short explanations, all `draft`. A glossary fixes recurring legal and political terms. The German text and `correctIndex` are unchanged, checked by script. Image questions (here and in M1-08 and M1-09) also get a draft `imageAlt` in TR and EN that does not give away the answer. | Depends on M1-05 and M1-06. Include at least 3 image questions. Reviewer: `content-verifier`. The human checks tone and terms before M1-08. |
+| M1-08 | Draft translations: general questions | `content-engineer` | DONE | 2 | All 300 general questions are `draft`, in batches of about 50, each with its own commit. The glossary is used. German is unchanged, checked by script. gen-287 has a lower-case "ihr" in the PDF: translate it as "your". A report lists uncertain items. No em dashes. | Depends on M1-07. Reviewer: `content-verifier`, with a sample of at least 10 per batch, plus all questions with a negation or a number. |
+| M1-09 | Draft translations: state questions | `content-engineer` | DONE | 2 | Same as M1-08 for the 160 state questions. Names of places, parties, and offices are consistent. | Depends on M1-07, after M1-08. Reviewer: `content-verifier`, with at least 2 per state. |
+
+**Checkpoint 1, stop for the human.** Report: counts, comparison with the official sources, uncertain translations, and a short list of questions to spot-check. Push only after approval.
+
+### Checkpoint 2: UI and exam mode
+
+#### Batch 3: logic and foundation
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-10 | Tracking events for M1 | `product-analyst` | DONE | 1 | `docs/tracking-plan.md` defines when each citizenship test event fires and when it must not. Decides whether study mode fires `question_answered`. `exam_started` fires once per attempt, also after a reload. | Can run beside M1-11. Result: D27, checked by the orchestrator. For checkpoint 2, ask the human: may the state code be sent; is study mode without an event fine; should `exam_started` count for home activation. Before M4: how PostHog handles IP addresses. |
+| M1-11 | Progress storage | `frontend-dev` | DONE | 2 | One storage module holds state, content language, answers, bookmarks, exam attempts, and the running exam, with a version and migration. Corrupted, blocked, or full storage never breaks the app. Nothing reads storage during prerendering. Tests included. | Depends on M1-02. Reviewer: `code-reviewer`. Approved in round 2. Rule for unsaved changes: see D21 (amended). If newer data appears while the app is open, that tab starts empty and never overwrites it. |
+| M1-12 | Exam, practice, and review logic | `frontend-dev` | DONE | 1 | Pure, tested functions: 33 questions as 30 general plus 3 of the chosen state, no duplicates; pass from 17; unanswered counts as wrong; time from start time, not from ticks; practice filters; a question leaves the wrong list after 2 correct answers in a row; readiness is the average of the last 3 exams. | Depends on M1-02. After M1-11. Reviewer: `code-reviewer`. Approved in round 1; both suggestions applied. |
+| M1-13 | Test home, state, and content language | `frontend-dev` | DONE | 1 | `/test` has the state choice (16 states), the content language choice (German, plus Turkish, plus English), and links to the modes. Both choices persist and can be changed at any time. A state change changes the state questions at once. Questions load lazily. Events as in M1-10. | Depends on M1-10 and M1-11. Updates `tests/app.tsx` for nested routes (D17). Set `escapeValue: false` in i18next here if a string uses an inserted value. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. Approved in round 1 by all three; suggestions applied. "Bookmark" is "kaydetmek" in Turkish UI texts. The mode cards become links in M1-14 to M1-18. |
+| M1-14 | Question view and study mode | `frontend-dev` | DONE | 1 | One shared question component shows German with `lang="de"`, the chosen translation, the "unofficial translation" hint, the draft status, and the image. Study mode filters by scope, and shows the correct answer and explanation. Correct and wrong are never shown by color alone. | Depends on M1-13. Consider a way to enlarge images: the small print of gen-130 is not readable on a phone. No topics in M1 (D19), so study mode filters by scope only. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. Approved in round 1 by both; suggestions applied. Open for the human: should the study place survive a reload (new field in `Progress`)? |
+
+#### Batch 4: modes
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-15 | Practice mode and bookmarks | `frontend-dev` | DONE | 2 | Random or in order; general, state, or mixed; all, unseen, wrong, or bookmarked. Instant feedback that screen readers announce. Clear empty states. Bookmarks work in study and practice mode. Events as in M1-10. | Depends on M1-12 and M1-14. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. Approved in round 2 by all. Controls that appear under "Next" or "Start" ignore the second click of a double click. |
+| M1-16 | Exam simulation | `frontend-dev` | DONE | 2 | 33 questions, 60 minute timer, navigator, flags, a confirmation before submitting, and a way to cancel the exam. No feedback on answers during the exam. A reload resumes the same exam with the correct remaining time. At 0:00 the exam is submitted. The timer does not flood screen readers. | Depends on M1-12 and M1-14. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. From M1-12: before discarding, check `isIntact` (a broken exam sends no `exam_abandoned`) and `remainingMs` (at 0 the exam is submitted, not discarded). Call `submitExam` and `isIntact` only when the catalog is `ready`: an empty list would remove a good exam. `discardExam` takes the `startedAt` of the shown exam. Built and reviewed together with M1-17, approved in round 2. |
+| M1-17 | Results and exam history | `frontend-dev` | DONE | 2 | Shows score, pass or fail, and wrong and unanswered questions with the correct answer and explanation. Each attempt is saved once with date, score, and duration, also after a reload. | Depends on M1-16. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. Built and reviewed together with M1-16, approved in round 2. |
+| M1-18 | Review page | `frontend-dev` | DONE | 1 | `/test/review` lists wrong answers and bookmarks, and starts a session with either. The rule of 2 correct answers in a row works. Events as in M1-10. | Depends on M1-15. Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. The page starts a session with `startPracticeSession` and sends `review_session_started` itself, once per start. It explains the rule of 2 correct answers in a row. Built and reviewed together with M1-19, approved in round 1, suggestions applied. |
+| M1-19 | Progress and leftover texts | `frontend-dev` | DONE | 1 | Shows questions seen, accuracy per scope (general, state), exam history, and readiness. The home page has a progress summary. "Coming soon" for the test and "you cannot practice yet" on About are gone. The source is named on About. | Depends on M1-17 and M1-18. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. Built and reviewed together with M1-18, approved in round 1, suggestions applied. |
+
+#### Batch 5: check the whole
+
+| ID | Title | Owner agent | Status | Review round | Acceptance criteria | Notes |
+|----|-------|-------------|--------|--------------|---------------------|-------|
+| M1-20 | Tests for M1 behavior | `qa-tester` | DONE | 1 | Covers the M1 list in `PROJECT.md`, except SRS and export and import. Runs many random exams for every state. Covers reload during an exam, expired time, broken storage, and migration. Deliberate breaking changes make tests fail. Bugs are reported, not fixed. | Depends on batch 4. Reviewer: `code-reviewer`. Approved in round 1, suggestions applied. Two low bugs found: one fixed, one accepted in D27. |
+| M1-21 | Full browser check | `ui-a11y-reviewer` | DONE | 2 | Every mode works in TR and EN, light and dark, at 375px, 768px, and 1280px, and by keyboard only. Focus is right after going back to a long, scrolled page. Load time of the question data is measured. | Depends on M1-20. Findings go to `frontend-dev`. One blocking finding (focus after Back), fixed by `frontend-dev` and approved in round 2. `code-reviewer` approved the fixes. |
+| M1-22 | Preview for the human | `frontend-dev` | DONE | 0 | A preview built from the final commit passes the M0-10 checks, and one full exam works on it. | Depends on M1-21. Needs human approval to deploy. Reviewer: `code-reviewer`. For the human to try on an iPhone: a double tap on "Next" must not answer the next question; the Start bar of practice with the Safari toolbar; the feedback once with VoiceOver. Also: the state select, and one exam finished in airplane mode (M1-21). 2026-12-23: deployed from `aef3eaa` with human approval: https://deutschpass-j5uv1ij30-yoshi-f34b.vercel.app. Status codes, redirects, 404, noindex, and one full exam with a reload in the middle checked by the orchestrator. No code changed, so there was nothing for `code-reviewer`. The iPhone checks are with the human. |
+| M1-23 | Step buttons always in view | `frontend-dev` | DONE | 1 | On a small phone (iPhone 12 mini, about 375 x 629px visible in Safari), "Previous" and "Next" are in view without scrolling in exam, practice, and study mode. They cover no focused element and no feedback. Fast repeated taps on "Next" keep working as before, and a double tap still never answers a question. | From the human's iPhone test on 2026-12-23: the content is fine, but "Next" needed scrolling. Uses the existing `sticky-bar`. Reviewers: `code-reviewer`, `ui-a11y-reviewer`. Both approved in round 1, suggestions applied. "Finish" in practice now ignores the second click of a double click. In WebKit with simulated touch, both taps have `detail` 1, so the double-tap protection did not work there. 2026-12-23: the human tried a double tap on "Start" on the iPhone 12 mini (preview https://deutschpass-n1hu4ohfy-yoshi-f34b.vercel.app, built from `fdaa1e5`) and it did not answer the first question, so nothing was changed. If it ever happens on a phone, compare `event.timeStamp` instead. |
+
+**Checkpoint 2, stop for the human.** Run all gates, check requirements 4.4 point by point, fill in `docs/factory-metrics.md`, and report.
+
+### M1 assumptions
+
+- Work happens on a branch `m1-citizenship-test`. It is pushed after checkpoint 1.
+- Progress export and import (requirements 7) move to M4. They are not in the M1 list of milestones. The storage version and migration are in M1.
+- All translations and explanations stay `draft` in M1. Only the human marks them `reviewed`.
+- Explanations are written for this project, not taken from the test centre.
+- Exams, state practice, and mixed practice need a chosen state. General practice and study do not.
+- Each agent gets its own temporary folder (lesson from M0).
+- Exam results get their own page, `/test/results` (D17), which is not in requirements section 3.
+- Defaults from D21 to D23: content language starts as German plus the UI language; exam answers also feed the wrong list; unanswered exam questions stay unseen.
+
+## Milestone M0 Setup (done and approved)
 
 "Gates" means `npm run lint`, `npm run test`, and `npm run build`. `validate:content` joins in M1, when content exists.
 
@@ -47,6 +132,9 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M4, at launch: connect `deutschpass.serkandogantekin.com` (D15). Another product called "DeutschPass" (telc Deutsch B2 and C1) exists, so the human may want to check the name before launch.
 - M4: the legal page tests hold the exact placeholder text, so update them together with the real legal text.
 - M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size.
+- M4, before import is built: `isAttempt` in `src/progress/progress.ts` must reject impossible values, such as a score of 99 or a negative duration (M1-20).
+- M4: when the service worker exists, remove `PrefetchPageLinks` from `src/routes/test-exam.tsx` (D22). Then check that an exam can be finished offline and that the results page opens. Consider preloading the question file: on slow 4G the first question appears after 2.5 s (M1-21).
+- M4: Vercel sends `max-age=0` for the files in `assets/`, so each visit asks for them again. Their names change with their content, so they can be cached for long (`headers` in `vercel.json`).
 - M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
 
 ## Assumptions
@@ -67,4 +155,7 @@ None.
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
-- [ ] M0 result approved
+- [x] M0 result approved (2026-12-22)
+- [x] M1 plan and P1 to P5 approved (2026-12-22)
+- [x] M1 checkpoint 1: data approved (2026-12-23)
+- [x] M1 checkpoint 2: result approved (2026-12-23)
