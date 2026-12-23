@@ -745,13 +745,13 @@ Format for each entry: Context, Decision, Consequences, Date.
     };
     useCardSession(deckId: string): CardSession | null   // null for another deck
     startCardSession(deckId: string, cardIds: string[]): void
-    flipCard(): void
+    flipCard(): void                  // one way: a flipped card stays flipped
     nextCard(rating: Rating): void    // again: adds the card at the end. Then position + 1, unflipped
     isRepeat(session: CardSession): boolean   // the card on screen appears earlier in cardIds
     closeCardSession(): void
     ```
 
-  - **Rating a card:** The click or key handler calls `rateCard(cardId, isRepeat(session) ? "again" : rating)`, then `nextCard(rating)`. A card can be rated only when it is flipped.
+  - **Rating a card:** The click or key handler calls `rateCard(cardId, isRepeat(session) ? "again" : rating)`, then `nextCard(rating)`. A card can be rated only when it is flipped: `nextCard` does nothing before that, but `rateCard` does not know the session, so the handler checks `flipped` first.
   - **The end:** After the last card, the page shows a summary. The number of cards is the number of different ids in `cardIds`, not `cardIds.length`. It stays until the user closes it or starts again.
 
     | What happens | Result |
