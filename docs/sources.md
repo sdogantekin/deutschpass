@@ -167,6 +167,13 @@ gen-072 and gen-073 depend on current politics, so the correct answer may differ
 | th-001 | 187 | Coats of arms, 4 images |
 | th-008 | 190 | Map of Germany, 1 image |
 
+## B1 flashcard decks (original content)
+
+- The decks in `content/b1/decks/` are original content, written for this project as drafts by an agent. Only the project owner marks cards as `reviewed`.
+- Raw material: the project owner's own word list, 200 nouns, 300 verbs, and 50 adjectives, from https://github.com/sdogantekin/german-learning-cards (`data/*.csv`). The owner compiled it and confirmed this on 2026-12-23. Its files are named after telc, but only by name.
+- Words were chosen from the list where they fit the topic, and checked. The other words, the translations, and all example sentences were newly written.
+- No official telc or Goethe word list, exam text, or task was used.
+
 ## Notes
 
 - Do not use telc or Goethe exam texts, tasks, or official word lists. All B1 content is original.
