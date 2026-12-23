@@ -800,3 +800,14 @@ Format for each entry: Context, Decision, Consequences, Date.
     `rateCard` sets `cards[cardId]` and `cardDay` in one update. If the card has an entry, is not due today, and the rating is not Again, it changes nothing. So a second tab or a doubled click cannot move a card up twice. Again always counts, which repeats need.
 - Consequences: The limits of the stages are ours and can change without a migration. While `useProgress()` or `useToday()` is `null`, show a neutral placeholder (D24).
 - Date: 2026-12-23 (architect)
+
+## D37: Feminine forms and the level of the cards
+
+- Context: The pilot deck showed people only in the masculine form (der Sachbearbeiter), and it has six words above B1.
+- Decision:
+  - Cards for people also show the feminine form (decided by the human). `Card` gets the optional field `feminine?: string`: the singular without article, for example "Sachbearbeiterin". The card shows "der Sachbearbeiter, die Sachbearbeiter" and below it "die Sachbearbeiterin". Its plural is not shown, because it always ends in "-innen".
+  - Only nouns with the article "der" can have it. For words like "der/die Angestellte" it is the same as `de`. One card covers both forms, so "Kollege" and "Kollegin" are not two cards.
+  - `tr` and `en` stay the same for both forms, unless the language has two words.
+  - Words above B1 may stay in a deck if people really meet them in daily life (decided by the human).
+- Consequences: Extends D31. The script cannot know which nouns are people, so writers and `content-verifier` check that no feminine form is missing.
+- Date: 2026-12-23 (human, details by the orchestrator)
