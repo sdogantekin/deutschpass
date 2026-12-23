@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { readiness, statsOf } from "../../src/citizenship/stats";
+import {
+  accuracyPercent,
+  countAnswered,
+  readiness,
+  statsOf,
+} from "../../src/citizenship/stats";
 import { fullProgress } from "../fixtures/progress";
 import { createCatalog } from "../fixtures/questions";
 
@@ -39,4 +44,22 @@ test.each([
 
 test("no readiness without exams", () => {
   expect(readiness([])).toBeNull();
+});
+
+test("counts answered questions by id, without those of other states", () => {
+  const result = { correct: 1, wrong: 0, streak: 1 };
+  const results = { "gen-001": result, "gen-300": result, "be-001": result };
+  expect(countAnswered({ state: "be", results })).toBe(3);
+  expect(countAnswered({ state: "by", results })).toBe(2);
+  expect(countAnswered({ state: null, results })).toBe(2);
+});
+
+test.each([
+  [0, 0, null],
+  [0, 5, 0],
+  [2, 1, 66],
+  [299, 1, 99], // not 100
+  [5, 0, 100],
+])("accuracy of %i correct and %i wrong answers", (correct, wrong, percent) => {
+  expect(accuracyPercent(correct, wrong)).toBe(percent);
 });

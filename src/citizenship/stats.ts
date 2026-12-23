@@ -19,6 +19,26 @@ export function statsOf(
   return stats;
 }
 
+/**
+ * How many general questions and questions of the chosen state have an answer.
+ * Goes by the ids, so the home page does not need the catalog (D23).
+ */
+export function countAnswered({
+  state,
+  results,
+}: Pick<Progress, "state" | "results">): number {
+  return Object.keys(results).filter(
+    (id) =>
+      id.startsWith("gen-") || (state !== null && id.startsWith(`${state}-`)),
+  ).length;
+}
+
+/** Rounded down, so that 100 means no wrong answer. Null without answers. */
+export function accuracyPercent(correct: number, wrong: number): number | null {
+  const answers = correct + wrong;
+  return answers === 0 ? null : Math.floor((100 * correct) / answers);
+}
+
 /** The average is not rounded. Null without attempts. */
 export function readiness(
   attempts: ExamAttempt[],

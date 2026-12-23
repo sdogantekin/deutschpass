@@ -405,7 +405,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     The three functions that change a running exam take its `startedAt`, and do nothing if another exam is running (amended 2026-12-23, M1-16).
 
   - **Events** are sent by the components that call these functions, not by the functions.
-- Consequences: M1-11 builds `src/progress/` with its types, and M1-12 builds the logic files and `actions.ts`. The summary on the home page uses only `useProgress`, so that the home page does not load the questions: it counts results whose id starts with `gen-` or the chosen state's code.
+- Consequences: M1-11 builds `src/progress/` with its types, and M1-12 builds the logic files and `actions.ts`. The summary on the home page uses only `useProgress`, so that the home page does not load the questions: it counts results whose id starts with `gen-` or the chosen state's code. It therefore also counts answers to questions that were removed from the catalog, which `/test` does not (amended 2026-12-23, M1-19).
 - Date: 2026-12-22 (architect)
 
 ## D24: No store package

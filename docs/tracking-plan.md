@@ -31,7 +31,7 @@ Limits of the measurable metrics:
 - Exam completion rate uses event totals from the same time window. Do not join the events by visitor, because a reload during an exam breaks the link. Do not calculate it from `exam_abandoned`, which misses everyone who leaves without cancelling. An exam that expires while the app is closed is counted when the user comes back, possibly in a later week, or never.
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
-- Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`.
+- Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The progress link on the home page sends no event and appears only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of the citizenship test, so do not compare the two modules by this event alone.
 - Flashcard session completion rate does not show how often one person studies. "Completed" needs a precise definition in M2.
 
 ## Events
@@ -52,7 +52,7 @@ Limits of the measurable metrics:
 |-------|------------|------------|--------|
 | `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
 | `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
-| `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented in practice mode, the review page follows in M1-18 |
+| `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented |
 | `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | implemented |
 | `exam_completed` | An exam is submitted by the user or because the time is over, once per attempt | `score`, `passed`, `duration_sec`, `unanswered` | implemented |
 | `exam_abandoned` | User cancels the running exam and confirms | `answered_count`, `elapsed_sec` | implemented |

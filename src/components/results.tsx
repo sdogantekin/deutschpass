@@ -9,9 +9,9 @@ import { changeAndFocus } from "../lib/change-and-focus";
 import { isFirstClick } from "../lib/double-click";
 import type { Progress } from "../progress";
 import { AttemptSummary } from "./attempt-summary";
+import { ButtonLink } from "./button-link";
 import { ExamHistory } from "./exam-history";
 import { MistakeList } from "./mistake-list";
-import { ResultsLink } from "./results-link";
 
 /** The newest attempt in detail, then all attempts (D17). */
 export function Results({
@@ -30,7 +30,7 @@ export function Results({
     return (
       <>
         <p>{t("pages.results.empty")}</p>
-        <ResultsLink page="exam">{t("pages.results.toExam")}</ResultsLink>
+        <ButtonLink page="exam">{t("pages.results.toExam")}</ButtonLink>
       </>
     );
   }
@@ -45,18 +45,14 @@ export function Results({
       <AttemptSummary attempt={newest} />
       <section>
         <h2 className="text-xl font-bold">{t("pages.results.next")}</h2>
-        {wrong.length > 0 && (
-          <p className="mt-2">
-            {t("pages.results.practiceHint", {
-              filter: t("pages.practice.filters.wrong"),
-            })}
-          </p>
-        )}
         <div className="flex flex-wrap gap-x-6">
-          <ResultsLink page="practice">
+          {wrong.length > 0 && (
+            <ButtonLink page="review">{t("pages.results.review")}</ButtonLink>
+          )}
+          <ButtonLink page="practice">
             {t("pages.results.practice")}
-          </ResultsLink>
-          <ResultsLink page="exam">{t("pages.results.newExam")}</ResultsLink>
+          </ButtonLink>
+          <ButtonLink page="exam">{t("pages.results.newExam")}</ButtonLink>
         </div>
         <button
           type="button"

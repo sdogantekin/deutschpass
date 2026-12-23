@@ -16,6 +16,12 @@ vi.mock("../../src/analytics");
 const KEY = "deutschpass.progress";
 const CATALOG = "../../content/citizenship/questions.json";
 const MINUTE = 60_000;
+const SOLUTION_LABELS = [
+  "Correct answer",
+  "Your answer is correct",
+  "Your answer is wrong",
+  "Explanation",
+];
 
 let track: typeof import("../../src/analytics").track;
 let user: UserEvent;
@@ -110,7 +116,10 @@ test("a full exam: start, answer, change, flag, jump, finish", async () => {
   expect(saved().results).toEqual({});
   const main = screen.getByRole("main");
   expect(main.innerHTML).not.toContain(explanation.en);
-  expect(main.textContent).not.toMatch(/correct|wrong answer|explanation/i);
+  // Whole labels, because some questions contain a word like "incorrect".
+  for (const label of SOLUTION_LABELS) {
+    expect(within(main).queryByText(label)).toBeNull();
+  }
 
   await user.click(screen.getByRole("checkbox"));
   expect(screen.getByRole<HTMLInputElement>("checkbox").checked).toBe(true);

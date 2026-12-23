@@ -5,6 +5,7 @@ import {
 } from "../citizenship/practice-session";
 import type { Question } from "../citizenship/question";
 import { useT } from "../i18n";
+import { ButtonLink } from "./button-link";
 
 const ROWS = ["correct", "wrong", "unanswered"] as const;
 
@@ -46,6 +47,9 @@ export function PracticeSummary({
       >
         {t("pages.practice.restart")}
       </button>
+      <div className="flex flex-col sm:items-start">
+        <ButtonLink page="review">{t("pages.practice.toReview")}</ButtonLink>
+      </div>
     </>
   );
 }

@@ -9,7 +9,7 @@ The BAMF PDF is the binding source for the German text (D16).
 - Page: https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.html (dated 26.05.2025)
 - File: https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile&v=23
 - Retrieved on: 2026-12-22. The page still linked `v=23` on that day.
-- Version: "Stand: 07.05.2025" on the title page. The file was last modified on 2025-09-03. Its bookmarks still show an older date (24.06.2024).
+- Version: "Stand: 07.05.2025" on the title page. The file was last modified on 2025-09-03. Its bookmarks still show an older date (24.06.2024). The About texts in `src/i18n/locales/tr.json` and `en.json` also contain the date 7 May 2025, so update them together with the catalog.
 - Size: 191 pages, 8,970,190 bytes
 - SHA-256: `edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9`
 - Reuse terms: handled by the project owner

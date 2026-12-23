@@ -88,6 +88,18 @@
     "sh": "Schleswig-Holstein",
     "th": "Thüringen"
   },
+  "progress": {
+    "heading": "İlerlemen",
+    "empty": "Alıştırma yaptıkça ilerlemeni burada görürsün.",
+    "counted": "Alıştırmalarda ve bitirdiğin sınavlarda verdiğin cevaplar sayılır.",
+    "answered": "Cevapladığın sorular: {{number}} / {{total}}",
+    "accuracy": "Doğru cevaplar (tekrarlar dahil): {{correct}} / {{total}} (%{{percent}})",
+    "exams": "Sınav simülasyonları",
+    "noExams": "Henüz bir sınavı tamamlamadın. İlk sınavından sonra burada ortalamanı görürsün.",
+    "examAverage_one": "Şimdiye kadar {{count}} sınav simülasyonu: {{total}} sorudan {{average}} doğru.",
+    "examAverage_other": "Son {{count}} sınav simülasyonunun ortalaması: {{total}} sorudan {{average}} doğru.",
+    "toResults": "Sınav sonuçları ve geçmişi"
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -104,18 +116,18 @@
       "cards": {
         "test": "Resmî katalogdaki sorular, Türkçe çeviri ve açıklamalarıyla.",
         "b1": "Kelime kartları ve pratik ipuçları."
+      },
+      "progress": {
+        "heading": "Vatandaşlık testindeki ilerlemen",
+        "answered": "Cevapladığın sorular: {{number}}",
+        "more": "Vatandaşlık testine devam et"
       }
     },
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
-      "description": "Almanya vatandaşlık testi (Einbürgerungstest) için Türkçe destekli alıştırmalar. Yakında.",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) için Türkçe çevirileriyle sorular, alıştırmalar ve sınav simülasyonu.",
       "heading": "Vatandaşlık testi (Einbürgerungstest)",
-      "intro": "Önce eyaletini ve soruların dilini seç. İkisini de istediğin zaman değiştirebilirsin.",
-      "questions": {
-        "heading": "Çalışacağın sorular",
-        "general": "Genel sorular",
-        "noState": "Eyalet soruları için eyaletini seç."
-      },
+      "intro": "Önce eyaletini ve soruların dilini seç. İkisini de istediğin zaman değiştirebilirsin. Eyalet seçmezsen yalnızca genel soruları görürsün.",
       "modes": {
         "heading": "Nasıl çalışabilirsin?",
         "study": {
@@ -185,6 +197,7 @@
       "finish": "Bitir",
       "end": "Alıştırmayı bitir",
       "restart": "Yeni alıştırma",
+      "toReview": "Yanlışlarına ve kaydettiklerine git",
       "summary": {
         "heading": "Alıştırma bitti",
         "correct": "Doğru cevaplar",
@@ -263,12 +276,40 @@
       "wrong": "Yanlış cevaplar",
       "unanswered": "Cevaplanmayanlar",
       "next": "Şimdi ne yapabilirsin?",
-      "practiceHint": "Yanlışlarını tekrar etmek için alıştırmada \"{{filter}}\" seçeneğini seç.",
+      "review": "Yanlışlarını tekrar et",
       "practice": "Alıştırmaya git",
       "newExam": "Yeni sınav",
       "toHistory": "Sınav geçmişine git",
       "allCorrect": "Bütün cevapların doğruydu.",
       "history": "Sınav geçmişi"
+    },
+    "review": {
+      "title": "Vatandaşlık testi yanlışlarını tekrar et | Deutschpass",
+      "description": "Almanya vatandaşlık testinin (Einbürgerungstest) yanlış cevapladığın ve kaydettiğin sorularına geri dön ve onları tekrar et.",
+      "heading": "Tekrar",
+      "intro": "Yanlış cevapladığın ve kaydettiğin soruları burada tekrar edebilirsin.",
+      "scope": "Burada yalnızca genel sorular ve seçtiğin eyaletin soruları gösterilir.",
+      "noState": "Burada yalnızca genel sorular gösterilir. Eyalet sorularını da görmek için eyaletini seç.",
+      "choose": "Hangi sorular?",
+      "lists": {
+        "wrong": "Yanlış cevapladıkların",
+        "bookmarked": "Kaydettiklerin"
+      },
+      "rule": "Bir soruyu üst üste {{times}} kez doğru cevaplayınca soru bu listeden çıkar.",
+      "empty": {
+        "wrong": "Tekrar edilecek yanlış cevabın yok. Yanlış cevapladığın sorular burada görünür.",
+        "bookmarked": "Kaydettiğin soru yok. Çalışırken soruları kaydedebilirsin."
+      },
+      "toPractice": "Alıştırmaya git",
+      "start": {
+        "wrong": "Yanlışlarını tekrar et",
+        "bookmarked": "Kaydettiklerini tekrar et"
+      },
+      "question": {
+        "general": "Genel soru {{number}}",
+        "state": "Eyalet sorusu {{number}}"
+      },
+      "remove": "Kaydettiklerinden çıkar"
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
@@ -280,8 +321,11 @@
       "description": "Deutschpass nedir? Alman vatandaşlığına hazırlık için ücretsiz ve bağımsız bir platform.",
       "heading": "Hakkında",
       "intro": "Deutschpass, Alman vatandaşlığına hazırlanmana yardımcı olan ücretsiz bir web uygulamasıdır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşan kişiler için hazırlanıyor.",
-      "modules": "İki modülü olacak: vatandaşlık testi (Einbürgerungstest) için alıştırmalar ve Almanca B1 sınavı için kelime kartları ile pratik ipuçları.",
-      "status": "İki modül de hâlâ yapım aşamasında, bu yüzden henüz alıştırma yapamazsın.",
+      "modules": "İki bölümü var: vatandaşlık testi (Einbürgerungstest) için alıştırmalar ve Almanca B1 sınavı için kelime kartları ile pratik ipuçları.",
+      "status": "Vatandaşlık testine şimdiden çalışabilirsin. B1 bölümü hâlâ yapım aşamasında.",
+      "sourceHeading": "Vatandaşlık testi sorularının kaynağı",
+      "source": "Almanca sorular ve cevap seçenekleri, Federal Göç ve Mülteciler Dairesinin (BAMF) 7 Mayıs 2025 tarihli resmî soru kataloğundan alınmıştır. Doğru cevaplar, BAMF'ın çevrim içi test merkezinden alınmıştır.",
+      "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",
       "notesHeading": "Bağımsız ve resmî olmayan bir platform"
     },
     "impressum": {

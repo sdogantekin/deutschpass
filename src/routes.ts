@@ -19,6 +19,9 @@ function pages(language: "tr" | "en") {
       route("results", "routes/test-results.tsx", {
         id: `${language}-test-results`,
       }),
+      route("review", "routes/test-review.tsx", {
+        id: `${language}-test-review`,
+      }),
     ]),
     route("b1", "routes/b1.tsx", { id: `${language}-b1` }),
     route("about", "routes/about.tsx", { id: `${language}-about` }),

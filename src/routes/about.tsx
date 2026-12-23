@@ -4,6 +4,10 @@ import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
 
+// See docs/sources.md.
+const CATALOG_URL =
+  "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.html";
+
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "about");
 }
@@ -21,6 +25,19 @@ export default function About() {
         </p>
         <p className="font-bold">{t("pages.about.status")}</p>
       </div>
+      <section className="mt-8 space-y-4">
+        <h2 className="text-xl font-bold">{t("pages.about.sourceHeading")}</h2>
+        <p>{t("pages.about.source")}</p>
+        <p>
+          <a
+            href={CATALOG_URL}
+            lang="de"
+            className="inline-block min-h-11 py-2 wrap-anywhere text-link underline underline-offset-4"
+          >
+            {t("pages.about.sourceTitle")}
+          </a>
+        </p>
+      </section>
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-bold">{t("pages.about.notesHeading")}</h2>
         <p>{t("disclaimers.independence")}</p>

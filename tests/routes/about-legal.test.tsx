@@ -13,6 +13,16 @@ test.each(LANGUAGES)("About shows both disclaimers in %s", (language) => {
   }
 });
 
+test.each(LANGUAGES)("About names the source of the questions in %s", (language) => {
+  openApp(`/${language}/about`);
+  const main = within(screen.getByRole("main"));
+
+  expect(main.getByText(/BAMF.*2025/)).toBeDefined();
+  expect(
+    main.getByRole("link", { name: /^Gesamtfragenkatalog/ }).getAttribute("href"),
+  ).toMatch(/^https:\/\/www\.bamf\.de\/.*gesamtfragenkatalog/);
+});
+
 const NOTICE = {
   tr: [
     "Bu sayfa henüz hazır değil",

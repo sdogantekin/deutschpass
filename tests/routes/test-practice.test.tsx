@@ -220,6 +220,12 @@ test("wrong answers: the list stays when a question leaves the wrong list", asyn
     [...document.querySelectorAll("dl dd")].map((dd) => dd.textContent),
   ).toEqual(["1", "1", "0"]);
 
+  expect(
+    screen
+      .getByRole("link", { name: "Go to your wrong answers and bookmarks" })
+      .getAttribute("href"),
+  ).toBe("/en/test/review");
+
   // The options stay.
   await press("New practice");
   expect(document.activeElement).toBe(heading());

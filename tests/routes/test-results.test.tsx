@@ -113,11 +113,19 @@ test("a button leads to the history", async () => {
   expect(document.activeElement!.textContent).toBe("Exam history");
 });
 
+test("wrong answers have a link to the review page", async () => {
+  await open([attempt(30, 1)]);
+  const link = screen.getByRole("link", { name: "Repeat your wrong answers" });
+  expect(link.getAttribute("href")).toBe("/en/test/review");
+});
+
 test("a perfect exam has no lists", async () => {
   await open([attempt(33, 0)]);
   expect(screen.getByText("All your answers were correct.")).toBeDefined();
   expect(document.querySelector("details")).toBeNull();
-  expect(main().textContent).not.toContain("Answered wrong");
+  expect(
+    screen.queryByRole("link", { name: "Repeat your wrong answers" }),
+  ).toBeNull();
 });
 
 test("the newest attempt is shown in detail and comes first in the history", async () => {
