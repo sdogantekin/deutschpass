@@ -12,6 +12,7 @@ import { DISCLAIMER_PHRASES } from "./disclaimers";
 const PAGES = [
   ["", "home"],
   ["/test", "test"],
+  ["/test/study", "study"],
   ["/b1", "b1"],
   ["/about", "about"],
   ["/impressum", "impressum"],

@@ -147,14 +147,18 @@ test("a choice in another tab shows up without an event", async () => {
   expect(track).not.toHaveBeenCalled();
 });
 
-test("modes without a page are not links", async () => {
+test("only the modes with a page are links", async () => {
   await open("/en/test");
   const main = within(screen.getByRole("main"));
   expect(
     main.getAllByRole("heading", { level: 3 }).map((h3) => h3.textContent),
   ).toEqual(["Study", "Practice", "Exam simulation", "Review"]);
-  expect(main.getAllByText("Coming soon")).toHaveLength(4);
-  expect(main.queryAllByRole("link")).toEqual([]);
+  expect(main.getAllByText("Coming soon")).toHaveLength(3);
+  const links = main.getAllByRole("link", { name: /^Study/ });
+  expect(main.getAllByRole("link")).toEqual(links);
+  expect(links.map((link) => link.getAttribute("href"))).toEqual([
+    "/en/test/study",
+  ]);
 });
 
 test("the prerendered page has nothing from storage and no questions", async () => {

@@ -40,6 +40,25 @@
     "de_tr": "German and Turkish",
     "de_en": "German and English"
   },
+  "question": {
+    "position": "Question {{number}} of {{total}}",
+    "correctAnswer": "Correct answer",
+    "explanation": "Explanation",
+    "unofficial": {
+      "translation": "Unofficial translation.",
+      "explanation": "Unofficial explanation."
+    },
+    "draft": {
+      "translation": "Unofficial draft translation, not reviewed yet.",
+      "explanation": "Unofficial draft explanation, not reviewed yet."
+    },
+    "image": {
+      "name": "Image for question {{number}}",
+      "enlarge": "Enlarge image",
+      "enlarged": "Enlarged image",
+      "close": "Close"
+    }
+  },
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -105,6 +124,22 @@
           "text": "Go back to the questions you got wrong or bookmarked."
         }
       }
+    },
+    "study": {
+      "title": "Study the citizenship test questions | Deutschpass",
+      "description": "Read the questions of the German citizenship test (Einbürgerungstest) with the correct answers, English translations, and explanations.",
+      "heading": "Study",
+      "settings": "Change your state or the language of the questions",
+      "scope": "Which questions?",
+      "scopes": {
+        "general": "General questions",
+        "state": "Questions about your state"
+      },
+      "noState": "Choose your state to see its questions.",
+      "goTo": "Go to question",
+      "go": "Go",
+      "previous": "Previous",
+      "next": "Next"
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",

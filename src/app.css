@@ -10,6 +10,7 @@
   --link: #a3262a;
   --red: #c8322f;
   --gold: #e0a100;
+  --correct: #1d6b3c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +23,7 @@
     --link: #f3c04b;
     --red: #e5574f;
     --gold: #f3c04b;
+    --correct: #7fd19b;
   }
 }
 
@@ -34,9 +36,15 @@
   --color-link: var(--link);
   --color-red: var(--red);
   --color-gold: var(--gold);
+  --color-correct: var(--correct);
 }
 
 @layer base {
+  /* The page behind an open dialog does not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   :focus-visible {
     outline: 3px solid var(--link);
     outline-offset: 2px;

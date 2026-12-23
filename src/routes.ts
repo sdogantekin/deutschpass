@@ -11,6 +11,7 @@ function pages(language: "tr" | "en") {
     index("routes/home.tsx", { id: `${language}-home` }),
     route("test", "routes/test-layout.tsx", { id: `${language}-test-layout` }, [
       index("routes/test.tsx", { id: `${language}-test` }),
+      route("study", "routes/test-study.tsx", { id: `${language}-test-study` }),
     ]),
     route("b1", "routes/b1.tsx", { id: `${language}-b1` }),
     route("about", "routes/about.tsx", { id: `${language}-about` }),

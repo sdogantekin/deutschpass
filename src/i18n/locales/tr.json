@@ -40,6 +40,25 @@
     "de_tr": "Almanca ve Türkçe",
     "de_en": "Almanca ve İngilizce"
   },
+  "question": {
+    "position": "Soru {{number}} / {{total}}",
+    "correctAnswer": "Doğru cevap",
+    "explanation": "Açıklama",
+    "unofficial": {
+      "translation": "Resmî olmayan çeviri.",
+      "explanation": "Resmî olmayan açıklama."
+    },
+    "draft": {
+      "translation": "Resmî olmayan taslak çeviri, henüz kontrol edilmedi.",
+      "explanation": "Resmî olmayan taslak açıklama, henüz kontrol edilmedi."
+    },
+    "image": {
+      "name": "{{number}}. sorunun görseli",
+      "enlarge": "Görseli büyüt",
+      "enlarged": "Büyütülmüş görsel",
+      "close": "Kapat"
+    }
+  },
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bayern",
@@ -105,6 +124,22 @@
           "text": "Yanlış cevapladığın veya kaydettiğin sorulara geri dön."
         }
       }
+    },
+    "study": {
+      "title": "Vatandaşlık testi sorularını öğren | Deutschpass",
+      "description": "Almanya vatandaşlık testinin (Einbürgerungstest) sorularını doğru cevapları, Türkçe çevirileri ve açıklamalarıyla oku.",
+      "heading": "Öğrenme",
+      "settings": "Eyaletini veya soruların dilini değiştir",
+      "scope": "Hangi sorular?",
+      "scopes": {
+        "general": "Genel sorular",
+        "state": "Eyaletinin soruları"
+      },
+      "noState": "Eyaletinin sorularını görmek için eyaletini seç.",
+      "goTo": "Soruya git",
+      "go": "Git",
+      "previous": "Önceki",
+      "next": "Sonraki"
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",

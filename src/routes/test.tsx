@@ -1,14 +1,15 @@
-import type { MetaArgs } from "react-router";
+import { Link, useLocation, type MetaArgs } from "react-router";
 import { ContentLanguageChoice } from "../components/content-language-choice";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { QuestionCounts } from "../components/question-counts";
 import { StateChoice } from "../components/state-choice";
 import { useT } from "../i18n";
+import { languageFromPath } from "../i18n/language";
 import { pageMeta } from "../lib/page-meta";
 
-// Each mode becomes a link when its page exists (M1-14 to M1-18).
-const MODES = ["study", "practice", "exam", "review"] as const;
+// Each mode becomes a link when its page exists (M1-15 to M1-18).
+const COMING_MODES = ["practice", "exam", "review"] as const;
 
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "test");
@@ -16,6 +17,7 @@ export function meta({ location }: MetaArgs) {
 
 export default function Test() {
   const t = useT();
+  const language = languageFromPath(useLocation().pathname) ?? "en";
 
   return (
     <>
@@ -38,7 +40,18 @@ export default function Test() {
       <section className="mt-10">
         <h2 className="text-xl font-bold">{t("pages.test.modes.heading")}</h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          {MODES.map((mode) => (
+          <li>
+            <Link
+              to={`/${language}/test/study`}
+              className="block h-full rounded-2xl border-2 border-line bg-card p-5 hover:border-link"
+            >
+              <h3 className="text-lg font-bold text-link underline underline-offset-4">
+                {t("pages.test.modes.study.name")}
+              </h3>
+              <p className="mt-3">{t("pages.test.modes.study.text")}</p>
+            </Link>
+          </li>
+          {COMING_MODES.map((mode) => (
             <li
               key={mode}
               className="flex flex-col items-start rounded-2xl border-2 border-line bg-card p-5"
