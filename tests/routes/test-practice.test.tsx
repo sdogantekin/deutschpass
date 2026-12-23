@@ -124,6 +124,19 @@ test("the second click of a double click on Next does not answer", async () => {
   expect(track).toHaveBeenCalledOnce();
 });
 
+test("a double click on Start does not skip the first question", async () => {
+  await open();
+  fireEvent.click(screen.getByRole("button", { name: "Start" }), { detail: 1 });
+  const next = () => screen.getByRole("button", { name: "Next" });
+  fireEvent.click(next(), { detail: 2 });
+  expect(heading().textContent).toContain("Question 1 of 300");
+
+  // Fast clicks on the same button count.
+  fireEvent.click(next(), { detail: 1 });
+  fireEvent.click(next(), { detail: 2 });
+  expect(heading().textContent).toContain("Question 3 of 300");
+});
+
 test("random order is not the catalog order", async () => {
   await open();
   vi.spyOn(Math, "random").mockReturnValue(0);

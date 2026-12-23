@@ -55,6 +55,19 @@
   }
 }
 
+/* The same at the top. In front, because pictures are positioned too. */
+@media (min-height: 30rem) {
+  .sticky-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  html:has(.sticky-top-bar) {
+    scroll-padding-top: 5.5rem;
+  }
+}
+
 @layer base {
   /* The page behind an open dialog does not scroll. */
   html:has(dialog[open]) {

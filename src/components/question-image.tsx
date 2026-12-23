@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import type { Question } from "../citizenship/question";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
+import { isFirstClick } from "../lib/double-click";
 
 /** The picture of a question, with a full-screen view for small details. */
 export function QuestionImage({ question }: { question: Question }) {
@@ -27,7 +28,7 @@ export function QuestionImage({ question }: { question: Question }) {
       <button
         type="button"
         // Not for the second click of a double click on "Next", as for the answers.
-        onClick={(event) => event.detail < 2 && dialog.current?.showModal()}
+        onClick={(event) => isFirstClick(event) && dialog.current?.showModal()}
         className="mt-2 min-h-11 rounded-xl border-2 border-link px-4 font-bold text-link after:absolute after:inset-0"
       >
         {t("question.image.enlarge")}

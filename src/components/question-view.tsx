@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { useLocation } from "react-router";
 import type { Question } from "../citizenship/question";
 import {
@@ -7,12 +7,15 @@ import {
 } from "../citizenship/translation";
 import { useT } from "../i18n";
 import { languageFromPath, type Language } from "../i18n/language";
+import { ignoreSecondClick, isFirstClick } from "../lib/double-click";
 import type { ContentLanguage } from "../progress";
 import { QuestionImage } from "./question-image";
 
 /**
- * One question. With `onChoose`, the answers are buttons and nothing gives the
- * solution away. Without it, the correct answer and the explanation are shown.
+ * One question. With `onChoose`, the user can answer and nothing gives the
+ * solution away: with buttons for one final answer, or, if `chosen` is given
+ * too, with radio buttons for an answer that can be changed. Without
+ * `onChoose`, the correct answer and the explanation are shown.
  */
 export function QuestionView({
   question,
@@ -22,22 +25,28 @@ export function QuestionView({
   onChoose,
   chosen,
   feedback,
+  headingLevel = 2,
 }: {
   question: Question;
   label: string; // for example "Question 21 of 300"
   contentLanguage: ContentLanguage;
   headingRef?: Ref<HTMLHeadingElement>; // to move focus to a new question (D17)
   onChoose?: (index: number) => void;
-  chosen?: number; // the user's answer, marked in the solution
+  chosen?: number | null; // the user's answer. Null: none yet
   feedback?: ReactNode; // between the answers and the explanation
+  headingLevel?: 2 | 3;
 }) {
   const uiLanguage = languageFromPath(useLocation().pathname) ?? "en";
   const translateTo = translationLanguage(contentLanguage);
   const translation = translationOf(question.text, translateTo);
+  const headingId = useId();
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const canChange = onChoose && chosen !== undefined;
 
   return (
     <article>
-      <h2
+      <Heading
+        id={headingId}
         ref={headingRef}
         tabIndex={-1}
         className="scroll-mt-4 text-xl font-bold wrap-break-word outline-none"
@@ -46,7 +55,7 @@ export function QuestionView({
           {label}
         </span>
         <span lang="de">{question.text.de}</span>
-      </h2>
+      </Heading>
       {translateTo && translation && (
         <>
           <p lang={translateTo} className="mt-2 wrap-break-word">
@@ -56,21 +65,44 @@ export function QuestionView({
         </>
       )}
       {question.image && <QuestionImage key={question.id} question={question} />}
-      <ul className="mt-5 space-y-3">
-        {question.answers.map((answer, index) => (
-          <Answer
-            key={index}
-            answer={answer}
-            translateTo={translateTo}
-            onChoose={onChoose && (() => onChoose(index))}
-            mark={onChoose ? undefined : markOf(index, question, chosen)}
-          />
-        ))}
-      </ul>
+      {canChange ? (
+        <div
+          role="radiogroup"
+          aria-labelledby={headingId}
+          className="mt-5 space-y-3"
+        >
+          {question.answers.map((answer, index) => (
+            <AnswerOption
+              key={index}
+              name={headingId}
+              answer={answer}
+              translateTo={translateTo}
+              checked={index === chosen}
+              onChoose={() => onChoose(index)}
+            />
+          ))}
+        </div>
+      ) : (
+        <ul className="mt-5 space-y-3">
+          {question.answers.map((answer, index) => (
+            <Answer
+              key={index}
+              answer={answer}
+              translateTo={translateTo}
+              onChoose={onChoose && (() => onChoose(index))}
+              mark={onChoose ? undefined : markOf(index, question, chosen)}
+            />
+          ))}
+        </ul>
+      )}
       {feedback}
       {/* There are no German explanations, so "German only" uses the page language. */}
       {!onChoose && (
-        <Explanation question={question} language={translateTo ?? uiLanguage} />
+        <Explanation
+          question={question}
+          language={translateTo ?? uiLanguage}
+          headingLevel={headingLevel === 2 ? 3 : 4}
+        />
       )}
     </article>
   );
@@ -81,12 +113,73 @@ type Mark = "correctAnswer" | "yourAnswerCorrect" | "yourAnswerWrong";
 function markOf(
   index: number,
   question: Question,
-  chosen: number | undefined,
+  chosen: number | null | undefined,
 ): Mark | undefined {
   if (index === question.correctIndex) {
     return index === chosen ? "yourAnswerCorrect" : "correctAnswer";
   }
   return index === chosen ? "yourAnswerWrong" : undefined;
+}
+
+const BOX = "rounded-xl border-2 bg-card px-4 py-3 wrap-break-word";
+
+/** Only spans, because buttons and labels must not contain paragraphs. */
+function AnswerText({
+  answer,
+  translateTo,
+  bold,
+}: {
+  answer: Question["answers"][number];
+  translateTo: Language | null;
+  bold?: boolean;
+}) {
+  const translation = translationOf(answer, translateTo);
+
+  return (
+    <>
+      <span lang="de" className={`block ${bold ? "font-bold" : ""}`}>
+        {answer.de}
+      </span>
+      {translateTo && translation && (
+        <span lang={translateTo} className="mt-1 block text-muted">
+          {translation}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** An answer that can still be changed. Only the chosen one has a thick frame. */
+function AnswerOption({
+  name,
+  answer,
+  translateTo,
+  checked,
+  onChoose,
+}: {
+  name: string;
+  answer: Question["answers"][number];
+  translateTo: Language | null;
+  checked: boolean;
+  onChoose: () => void;
+}) {
+  return (
+    <label
+      onClickCapture={ignoreSecondClick}
+      className={`${BOX} flex cursor-pointer items-center gap-3 border-muted hover:border-ink has-checked:border-link has-checked:ring-2 has-checked:ring-link`}
+    >
+      <input
+        type="radio"
+        name={name}
+        checked={checked}
+        onChange={onChoose}
+        className="size-5 shrink-0 accent-link"
+      />
+      <span className="min-w-0">
+        <AnswerText answer={answer} translateTo={translateTo} />
+      </span>
+    </label>
+  );
 }
 
 function Answer({
@@ -101,23 +194,10 @@ function Answer({
   mark?: Mark;
 }) {
   const t = useT();
-  const translation = translationOf(answer, translateTo);
   const isWrong = mark === "yourAnswerWrong";
-
-  // Only spans, because a button must not contain paragraphs.
   const text = (
-    <>
-      <span lang="de" className={`block ${mark ? "font-bold" : ""}`}>
-        {answer.de}
-      </span>
-      {translateTo && translation && (
-        <span lang={translateTo} className="mt-1 block text-muted">
-          {translation}
-        </span>
-      )}
-    </>
+    <AnswerText answer={answer} translateTo={translateTo} bold={!!mark} />
   );
-  const box = "rounded-xl border-2 bg-card px-4 py-3 wrap-break-word";
 
   if (onChoose) {
     return (
@@ -125,8 +205,8 @@ function Answer({
         <button
           type="button"
           // The second click of a double click on "Next" lands here. Ignore it.
-          onClick={(event) => event.detail < 2 && onChoose()}
-          className={`${box} w-full cursor-pointer border-muted text-left hover:border-ink hover:ring-2 hover:ring-ink`}
+          onClick={(event) => isFirstClick(event) && onChoose()}
+          className={`${BOX} w-full cursor-pointer border-muted text-left hover:border-ink hover:ring-2 hover:ring-ink`}
         >
           {text}
         </button>
@@ -135,7 +215,7 @@ function Answer({
   }
   const border = isWrong ? "border-wrong" : "border-correct";
   return (
-    <li className={`${box} ${mark ? border : "border-line"}`}>
+    <li className={`${BOX} ${mark ? border : "border-line"}`}>
       {mark && (
         <p
           className={`mb-1 flex items-center gap-2 font-bold ${isWrong ? "text-wrong" : "text-correct"}`}
@@ -158,17 +238,22 @@ function Answer({
 function Explanation({
   question,
   language,
+  headingLevel,
 }: {
   question: Question;
   language: Language;
+  headingLevel: 3 | 4;
 }) {
   const t = useT();
+  const Heading = headingLevel === 3 ? "h3" : "h4";
   const explanation = question.explanation?.[language];
   if (!explanation) return null;
 
   return (
     <section className="mt-6">
-      <h3 className="text-lg font-bold">{t("question.explanation")}</h3>
+      <Heading className="text-lg font-bold">
+        {t("question.explanation")}
+      </Heading>
       <p lang={language} className="mt-2 wrap-break-word">
         {explanation}
       </p>

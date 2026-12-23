@@ -331,7 +331,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Time:** Remaining time is `startedAt` + 60 minutes - now, limited to 0 to 60 minutes. Ticks only refresh the display. A device clock that is changed during an exam is not handled.
   - **Start:** `startExam` creates the exam only if none is running, and returns whether it did. The click handler calls `track("exam_started")` only on `true`. A reload never calls `startExam`. If an exam is running, the start screen is replaced by that exam.
   - **Submit:** `submitExam` does everything in one `updateProgress`: it scores the exam, adds the attempt, records the answered questions in `results`, and sets `exam` to `null`. It returns the attempt, or `null` if no exam with that `startedAt` was running. Only a caller that gets an attempt may send `exam_completed`. So a second click, a second tab, or a reload saves and sends nothing.
-  - **Expiry:** Only `test-layout.tsx` handles it: a timeout until the deadline, plus a check on mount and when the tab becomes visible. If the time is over, it waits for the catalog and calls `submitExam`. If the tab was closed, this happens on the next visit to any test page. The duration is then 60 minutes. Answers after the deadline are ignored.
+  - **Expiry:** Only `test-layout.tsx` handles it: a timeout until the deadline, plus a check on mount and when the tab becomes visible. While an exam is running, the check also runs at least once a second, because one long timeout stands still while the device sleeps (amended 2026-12-23, M1-16). If the time is over, it waits for the catalog and calls `submitExam`. If the tab was closed, this happens on the next visit to any test page. The duration is then 60 minutes. Answers after the deadline are ignored.
   - **To the results:** When the running exam disappears and the newest attempt has the same `startedAt`, the exam page navigates to `/test/results` with `replace`. This covers both submit and expiry. The other test pages stay where they are.
   - **Cancel:** `discardExam` removes the exam without an attempt, after a confirmation. Leaving the page does not end an exam, so this is the only clear moment for `exam_abandoned`. M1-10 makes the final call on that event.
   - **State change:** The exam keeps the state it started with and shows its name. The new state applies to the next exam.
@@ -395,12 +395,14 @@ Format for each entry: Context, Decision, Consequences, Date.
     toggleBookmark(questionId: string): void
     recordPracticeAnswer(questionId: string, correct: boolean): void
     startExam(all: Question[], state: StateCode): boolean
-    answerExam(position: number, answerIndex: number): void
-    toggleExamFlag(questionId: string): void
-    goToExamQuestion(position: number): void
+    answerExam(startedAt: number, position: number, answerIndex: number): void
+    toggleExamFlag(startedAt: number, questionId: string): void
+    goToExamQuestion(startedAt: number, position: number): void
     submitExam(all: Question[], startedAt: number): ExamAttempt | null
     discardExam(): void
     ```
+
+    The three functions that change a running exam take its `startedAt`, and do nothing if another exam is running (amended 2026-12-23, M1-16).
 
   - **Events** are sent by the components that call these functions, not by the functions.
 - Consequences: M1-11 builds `src/progress/` with its types, and M1-12 builds the logic files and `actions.ts`. The summary on the home page uses only `useProgress`, so that the home page does not load the questions: it counts results whose id starts with `gen-` or the chosen state's code.

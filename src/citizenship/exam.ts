@@ -37,6 +37,11 @@ export function remainingMs(exam: RunningExam, now: number): number {
   return Math.min(Math.max(remaining, 0), DURATION_MS);
 }
 
+/** Rounded down, so that 3600 always means the time ran out (D27). */
+export function elapsedSec(exam: RunningExam, now: number): number {
+  return Math.floor((DURATION_MS - remainingMs(exam, now)) / 1000);
+}
+
 /** False if a question of the exam is no longer in the catalog. */
 export function isIntact(exam: RunningExam, all: Question[]): boolean {
   const ids = new Set(all.map((question) => question.id));
@@ -61,8 +66,7 @@ export function finishExam(
     score: questionIds.filter(
       (id, position) => answers[position] === correctIndexes.get(id),
     ).length,
-    // Rounded down, so that 3600 always means the time ran out (D27).
-    durationSec: Math.floor((DURATION_MS - remainingMs(exam, now)) / 1000),
+    durationSec: elapsedSec(exam, now),
   };
 }
 

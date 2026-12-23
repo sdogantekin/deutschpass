@@ -53,9 +53,9 @@ Limits of the measurable metrics:
 | `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
 | `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
 | `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented in practice mode, the review page follows in M1-18 |
-| `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | planned |
-| `exam_completed` | An exam is submitted by the user or because the time is over, once per attempt | `score`, `passed`, `duration_sec`, `unanswered` | planned |
-| `exam_abandoned` | User cancels the running exam and confirms | `answered_count`, `elapsed_sec` | planned |
+| `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | implemented |
+| `exam_completed` | An exam is submitted by the user or because the time is over, once per attempt | `score`, `passed`, `duration_sec`, `unanswered` | implemented |
+| `exam_abandoned` | User cancels the running exam and confirms | `answered_count`, `elapsed_sec` | implemented |
 
 Exact rules and allowed values are in "M1 event details".
 

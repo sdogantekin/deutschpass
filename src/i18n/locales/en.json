@@ -128,7 +128,8 @@
         },
         "exam": {
           "name": "Exam simulation",
-          "text": "33 questions in 60 minutes. You need at least 17 correct answers to pass."
+          "text": "33 questions in 60 minutes. You need at least 17 correct answers to pass.",
+          "running": "You have an exam in progress."
         },
         "review": {
           "name": "Review",
@@ -190,6 +191,84 @@
         "wrong": "Wrong answers",
         "unanswered": "Not answered"
       }
+    },
+    "exam": {
+      "title": "Exam simulation for the citizenship test | Deutschpass",
+      "description": "Take a practice exam for the German citizenship test (Einbürgerungstest): 33 questions in 60 minutes, with a result at the end.",
+      "heading": "Exam simulation",
+      "expect": "What to expect",
+      "facts": {
+        "questions": "33 questions: 30 general ones and 3 about your state.",
+        "time": "60 minutes. The time keeps running if you leave or close the page.",
+        "pass": "At least 17 correct answers to pass.",
+        "result": "You see the result only at the end. Until then you can change your answers."
+      },
+      "language": {
+        "de": "The questions are in German only, as in the real test.",
+        "de_tr": "The questions are in German and Turkish here. The real test is in German only.",
+        "de_en": "The questions are in German and English here. The real test is in German only."
+      },
+      "history": "See your earlier results",
+      "noState": "Choose your state to start.",
+      "ready": "The time starts when you start the exam.",
+      "start": "Start exam",
+      "state": "State",
+      "timeLeft": "Time left",
+      "minutesLeft": "Minutes left: {{number}}",
+      "overview": "All questions",
+      "answeredCount": "Answered: {{number}} of {{total}}",
+      "question": "Question {{number}}",
+      "marks": {
+        "current": "Current question",
+        "answered": "Answered",
+        "flagged": "Flagged"
+      },
+      "flag": "Flag this question to come back to it",
+      "back": "Continue exam",
+      "finish": {
+        "button": "Finish exam",
+        "heading": "Finish the exam?",
+        "unanswered": "Not answered: {{number}}. These questions count as wrong.",
+        "flagged": "Flagged questions: {{number}}.",
+        "allAnswered": "You have answered all questions.",
+        "final": "You cannot change your answers after that.",
+        "confirm": "Finish and see the result"
+      },
+      "cancel": {
+        "button": "Cancel exam",
+        "heading": "Cancel the exam?",
+        "text": "Your answers in this exam will be deleted, and there will be no result.",
+        "confirm": "Cancel and delete"
+      },
+      "broken": {
+        "text": "This exam cannot continue, because the question catalog has changed since you started it. You can delete it and start a new one.",
+        "button": "Delete this exam"
+      }
+    },
+    "results": {
+      "title": "Exam results | Deutschpass",
+      "description": "The results of your practice exams for the German citizenship test (Einbürgerungstest), with the correct answers and explanations.",
+      "heading": "Exam results",
+      "empty": "You have not finished an exam yet.",
+      "toExam": "Go to the exam simulation",
+      "passed": "Passed",
+      "failed": "Not passed this time",
+      "failedShort": "Not passed",
+      "score": "{{score}} of {{total}} correct",
+      "rule": "You pass this simulation with at least {{pass}} of {{total}} correct answers. It is only practice and does not predict the result of the real test.",
+      "timeOver": "The time ran out, so the exam was submitted automatically.",
+      "date": "Date",
+      "state": "State",
+      "duration": "Time used (minutes)",
+      "wrong": "Wrong answers",
+      "unanswered": "Not answered",
+      "next": "What you can do next",
+      "practiceHint": "To repeat your wrong answers, choose \"{{filter}}\" in practice mode.",
+      "practice": "Go to practice",
+      "newExam": "New exam",
+      "toHistory": "Go to exam history",
+      "allCorrect": "All your answers were correct.",
+      "history": "Exam history"
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",

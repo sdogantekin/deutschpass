@@ -151,46 +151,46 @@ test("a running exam is not replaced, also when its time is over", () => {
 
 test("exam answers can be given and changed until the time is over", () => {
   start();
-  actions.answerExam(0, 0);
-  actions.answerExam(32, 3);
+  actions.answerExam(START, 0, 0);
+  actions.answerExam(START, 32, 3);
   vi.setSystemTime(START + DURATION_MS - 1);
   current();
-  actions.answerExam(0, 2);
+  actions.answerExam(START, 0, 2);
   expect(saved().exam!.answers).toEqual([2, ...Array(31).fill(null), 3]);
-  expectNoWrite(() => actions.answerExam(0, 2));
+  expectNoWrite(() => actions.answerExam(START, 0, 2));
 
   vi.setSystemTime(START + DURATION_MS);
-  expectNoWrite(() => actions.answerExam(0, 1));
+  expectNoWrite(() => actions.answerExam(START, 0, 1));
   expect(saved().results).toEqual({});
 });
 
 test("questions are flagged and unflagged", () => {
   const [first, second] = start().questionIds;
-  actions.toggleExamFlag(first);
-  actions.toggleExamFlag(second);
+  actions.toggleExamFlag(START, first);
+  actions.toggleExamFlag(START, second);
   expect(saved().exam!.flagged).toEqual([first, second]);
-  actions.toggleExamFlag(first);
+  actions.toggleExamFlag(START, first);
   expect(saved().exam!.flagged).toEqual([second]);
 });
 
 test("the position is saved", () => {
   start();
-  actions.goToExamQuestion(32);
+  actions.goToExamQuestion(START, 32);
   expect(saved().exam!.position).toBe(32);
-  expectNoWrite(() => actions.goToExamQuestion(32));
+  expectNoWrite(() => actions.goToExamQuestion(START, 32));
 });
 
 test.each([-1, 33])("position %d does not exist and is ignored", (position) => {
   start();
-  expectNoWrite(() => actions.goToExamQuestion(position));
-  expectNoWrite(() => actions.answerExam(position, 0));
+  expectNoWrite(() => actions.goToExamQuestion(START, position));
+  expectNoWrite(() => actions.answerExam(START, position, 0));
 });
 
 test("without an exam, exam actions change nothing", () => {
   expectNoWrite(() => {
-    actions.answerExam(0, 0);
-    actions.toggleExamFlag("gen-001");
-    actions.goToExamQuestion(1);
+    actions.answerExam(START, 0, 0);
+    actions.toggleExamFlag(START, "gen-001");
+    actions.goToExamQuestion(START, 1);
     expect(actions.submitExam(all, START)).toBeNull();
     expect(actions.discardExam(START)).toBeNull();
   });
@@ -203,8 +203,8 @@ test("submitting saves the attempt and the answers in one write", async () => {
   const results = { ...fullProgress().results, [right]: old, [wrong]: old };
   await load({ ...saved(), results });
   current();
-  actions.answerExam(0, correctIndexOf(right));
-  actions.answerExam(1, (correctIndexOf(wrong) + 1) % 4);
+  actions.answerExam(START, 0, correctIndexOf(right));
+  actions.answerExam(START, 1, (correctIndexOf(wrong) + 1) % 4);
   const { questionIds, answers } = saved().exam!;
   vi.setSystemTime(START + 90_500);
   const write = vi.spyOn(Storage.prototype, "setItem");
@@ -235,7 +235,7 @@ test("submitting saves the attempt and the answers in one write", async () => {
 
 test("an exam is counted once, also with a second submit or a reload", async () => {
   start();
-  actions.answerExam(0, 0);
+  actions.answerExam(START, 0, 0);
   expect(actions.submitExam(all, START)).not.toBeNull();
   expectNoWrite(() => expect(actions.submitExam(all, START)).toBeNull());
   await reloadPage();
@@ -260,6 +260,18 @@ test("a late submit of an old exam does not end the new one", () => {
   expect(saved().exam!.startedAt).toBe(START + 5000);
 });
 
+test("late changes of an old exam do not reach the new one", () => {
+  const { questionIds } = start();
+  actions.submitExam(all, START);
+  vi.setSystemTime(START + 5000);
+  start();
+  expectNoWrite(() => {
+    actions.answerExam(START, 0, 1);
+    actions.toggleExamFlag(START, questionIds[0]);
+    actions.goToExamQuestion(START, 5);
+  });
+});
+
 test("an exam submitted long after its end, on a later visit, took 60 minutes", async () => {
   start();
   await reloadPage();
@@ -269,7 +281,7 @@ test("an exam submitted long after its end, on a later visit, took 60 minutes", 
 
 test("an exam with a missing question is removed without an attempt", () => {
   const { questionIds } = start();
-  actions.answerExam(0, 0);
+  actions.answerExam(START, 0, 0);
   const changed = all.filter(({ id }) => id !== questionIds[5]);
   expect(actions.submitExam(changed, START)).toBeNull();
   expect(saved()).toEqual(emptyProgress());
@@ -277,7 +289,7 @@ test("an exam with a missing question is removed without an attempt", () => {
 
 test("discarding returns the exam and saves no attempt or answers", () => {
   start();
-  actions.answerExam(0, 0);
+  actions.answerExam(START, 0, 0);
   const { exam } = saved();
   expect(actions.discardExam(START)).toEqual(exam);
   expect(saved()).toEqual(emptyProgress());
@@ -298,7 +310,7 @@ test("exams work when nothing can be saved", () => {
     throw new Error("full");
   });
   expect(actions.startExam(all, "be")).toBe(true);
-  actions.answerExam(0, 0);
+  actions.answerExam(START, 0, 0);
   expect(actions.submitExam(all, START)?.answers[0]).toBe(0);
   expect(actions.submitExam(all, START)).toBeNull();
   expect(current().attempts).toHaveLength(1);

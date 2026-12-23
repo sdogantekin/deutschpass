@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { useT } from "../i18n";
 
 const STYLE =
@@ -10,7 +11,7 @@ export function StepButtons({
   nextLabel,
 }: {
   onPrevious?: () => void;
-  onNext?: () => void;
+  onNext?: (event: MouseEvent) => void;
   nextLabel?: string;
 }) {
   const t = useT();

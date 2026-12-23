@@ -3,14 +3,15 @@ import { ContentLanguageChoice } from "../components/content-language-choice";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { QuestionCounts } from "../components/question-counts";
+import { RunningExamNote } from "../components/running-exam-note";
 import { StateChoice } from "../components/state-choice";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { pageMeta } from "../lib/page-meta";
 
-// Each mode becomes a link when its page exists (M1-16 to M1-18).
-const MODES = ["study", "practice"] as const;
-const COMING_MODES = ["exam", "review"] as const;
+// Review becomes a link when its page exists (M1-18).
+const MODES = ["study", "practice", "exam"] as const;
+const COMING_MODES = ["review"] as const;
 
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "test");
@@ -51,6 +52,7 @@ export default function Test() {
                   {t(`pages.test.modes.${mode}.name`)}
                 </h3>
                 <p className="mt-3">{t(`pages.test.modes.${mode}.text`)}</p>
+                {mode === "exam" && <RunningExamNote />}
               </Link>
             </li>
           ))}

@@ -1,4 +1,5 @@
 import type { MetaArgs } from "react-router";
+import { DoubleClickGuard } from "../components/double-click-guard";
 import { PageHeading } from "../components/page-heading";
 import { Practice } from "../components/practice";
 import { WithQuestions } from "../components/with-questions";
@@ -18,7 +19,9 @@ export default function TestPractice() {
       <div className="mt-4">
         <WithQuestions>
           {(catalog, progress) => (
-            <Practice catalog={catalog} progress={progress} />
+            <DoubleClickGuard>
+              <Practice catalog={catalog} progress={progress} />
+            </DoubleClickGuard>
           )}
         </WithQuestions>
       </div>

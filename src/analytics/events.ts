@@ -14,4 +14,12 @@ export type AnalyticsEvents = {
   };
   question_bookmarked: { question_id: string };
   review_session_started: { type: "wrong" | "bookmarked"; count: number };
+  exam_started: { state: StateCode };
+  exam_completed: {
+    score: number;
+    passed: boolean;
+    duration_sec: number;
+    unanswered: number;
+  };
+  exam_abandoned: { answered_count: number; elapsed_sec: number };
 };

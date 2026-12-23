@@ -15,7 +15,7 @@ function show(
   question: Question,
   mode: ContentLanguage,
   url = "/en/test",
-  answer: { chosen?: number; onChoose?: (index: number) => void } = {},
+  answer: { chosen?: number | null; onChoose?: (index: number) => void } = {},
 ) {
   cleanup();
   render(
@@ -112,6 +112,34 @@ test("answers to choose from give nothing away", async () => {
 
   await userEvent.click(screen.getByRole("button", { name: /Antwort B/ }));
   expect(onChoose).toHaveBeenCalledExactlyOnceWith(1);
+});
+
+test("an answer that can be changed is a radio button, and gives nothing away", async () => {
+  const onChoose = vi.fn();
+  const draft = withTranslations(plain, "draft");
+  show(draft, "de_en", "/en/test", { onChoose, chosen: null });
+  const radios = screen.getAllByRole<HTMLInputElement>("radio");
+  expect(screen.getByRole("radiogroup", { name: /Erfundene Frage/ })).toBeDefined();
+  expect(radios.map(({ checked }) => checked)).toEqual(Array(4).fill(false));
+  const markup = radios.map((radio) =>
+    radio.closest("label")!.outerHTML.replace(/Antwort [A-D]|answer \d/g, ""),
+  );
+  expect(new Set(markup).size).toBe(1);
+  expect(document.body.textContent).not.toMatch(/correct|explanation/i);
+
+  await userEvent.click(radios[1]);
+  expect(onChoose).toHaveBeenCalledExactlyOnceWith(1);
+
+  // Marked in the same way, right or wrong.
+  for (const chosen of [1, 2]) {
+    show(draft, "de_en", "/en/test", { onChoose, chosen });
+    expect(
+      screen
+        .getAllByRole<HTMLInputElement>("radio")
+        .findIndex(({ checked }) => checked),
+    ).toBe(chosen);
+    expect(document.body.textContent).not.toMatch(/correct|explanation/i);
+  }
 });
 
 test("the chosen answer is marked in words, next to the solution", () => {

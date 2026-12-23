@@ -61,8 +61,12 @@ export function startExam(all: Question[], state: StateCode): boolean {
 }
 
 /** Ignored once the time is over. */
-export function answerExam(position: number, answerIndex: number): void {
-  updateExam((exam) => {
+export function answerExam(
+  startedAt: number,
+  position: number,
+  answerIndex: number,
+): void {
+  updateExam(startedAt, (exam) => {
     if (
       !hasPosition(exam, position) ||
       exam.answers[position] === answerIndex ||
@@ -76,15 +80,15 @@ export function answerExam(position: number, answerIndex: number): void {
   });
 }
 
-export function toggleExamFlag(questionId: string): void {
-  updateExam((exam) => ({
+export function toggleExamFlag(startedAt: number, questionId: string): void {
+  updateExam(startedAt, (exam) => ({
     ...exam,
     flagged: toggle(exam.flagged, questionId),
   }));
 }
 
-export function goToExamQuestion(position: number): void {
-  updateExam((exam) =>
+export function goToExamQuestion(startedAt: number, position: number): void {
+  updateExam(startedAt, (exam) =>
     !hasPosition(exam, position) || exam.position === position
       ? exam
       : { ...exam, position },
@@ -127,9 +131,13 @@ export function discardExam(startedAt: number): RunningExam | null {
   return removed;
 }
 
-function updateExam(change: (exam: RunningExam) => RunningExam): void {
+/** Does nothing if this exam is no longer running. */
+function updateExam(
+  startedAt: number,
+  change: (exam: RunningExam) => RunningExam,
+): void {
   updateProgress((progress) => {
-    if (!progress.exam) return progress;
+    if (progress.exam?.startedAt !== startedAt) return progress;
     const exam = change(progress.exam);
     return exam === progress.exam ? progress : { ...progress, exam };
   });

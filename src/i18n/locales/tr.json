@@ -128,7 +128,8 @@
         },
         "exam": {
           "name": "Sınav simülasyonu",
-          "text": "60 dakikada 33 soru. Geçmek için en az 17 doğru cevap gerekir."
+          "text": "60 dakikada 33 soru. Geçmek için en az 17 doğru cevap gerekir.",
+          "running": "Bir sınavın devam ediyor."
         },
         "review": {
           "name": "Tekrar",
@@ -190,6 +191,84 @@
         "wrong": "Yanlış cevaplar",
         "unanswered": "Cevaplanmayanlar"
       }
+    },
+    "exam": {
+      "title": "Vatandaşlık testi sınav simülasyonu | Deutschpass",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) için deneme sınavı: 60 dakikada 33 soru, sonuç sınavın sonunda.",
+      "heading": "Sınav simülasyonu",
+      "expect": "Seni ne bekliyor?",
+      "facts": {
+        "questions": "33 soru: 30 genel soru ve eyaletinle ilgili 3 soru.",
+        "time": "60 dakika. Sayfadan çıksan veya sayfayı kapatsan da süre işler.",
+        "pass": "Geçmek için en az 17 doğru cevap gerekir.",
+        "result": "Sonucu ancak sınavın sonunda görürsün. O zamana kadar cevaplarını değiştirebilirsin."
+      },
+      "language": {
+        "de": "Sorular, gerçek testte olduğu gibi yalnızca Almanca.",
+        "de_tr": "Sorular burada Almanca ve Türkçe. Gerçek test yalnızca Almancadır.",
+        "de_en": "Sorular burada Almanca ve İngilizce. Gerçek test yalnızca Almancadır."
+      },
+      "history": "Önceki sonuçlarını gör",
+      "noState": "Başlamak için eyaletini seç.",
+      "ready": "Süre, sınavı başlatınca işler.",
+      "start": "Sınavı başlat",
+      "state": "Eyalet",
+      "timeLeft": "Kalan süre",
+      "minutesLeft": "Kalan dakika: {{number}}",
+      "overview": "Tüm sorular",
+      "answeredCount": "Cevaplanan: {{number}} / {{total}}",
+      "question": "Soru {{number}}",
+      "marks": {
+        "current": "Şu anki soru",
+        "answered": "Cevaplandı",
+        "flagged": "İşaretlendi"
+      },
+      "flag": "Bu soruyu sonra geri dönmek için işaretle",
+      "back": "Sınava devam et",
+      "finish": {
+        "button": "Sınavı bitir",
+        "heading": "Sınavı bitirmek istiyor musun?",
+        "unanswered": "Cevaplanmayan: {{number}}. Bu sorular yanlış sayılır.",
+        "flagged": "İşaretlediğin sorular: {{number}}.",
+        "allAnswered": "Bütün soruları cevapladın.",
+        "final": "Bundan sonra cevaplarını değiştiremezsin.",
+        "confirm": "Bitir ve sonucu gör"
+      },
+      "cancel": {
+        "button": "Sınavı iptal et",
+        "heading": "Sınavı iptal etmek istiyor musun?",
+        "text": "Bu sınavdaki cevapların silinir ve sonuç gösterilmez.",
+        "confirm": "İptal et ve sil"
+      },
+      "broken": {
+        "text": "Soru kataloğu sen başladıktan sonra değiştiği için bu sınava devam edilemiyor. Bu sınavı silip yenisini başlatabilirsin.",
+        "button": "Bu sınavı sil"
+      }
+    },
+    "results": {
+      "title": "Sınav sonuçları | Deutschpass",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) deneme sınavlarının sonuçları, doğru cevaplar ve açıklamalarla.",
+      "heading": "Sınav sonuçları",
+      "empty": "Henüz bir sınavı tamamlamadın.",
+      "toExam": "Sınav simülasyonuna git",
+      "passed": "Geçtin",
+      "failed": "Bu sefer geçemedin",
+      "failedShort": "Geçemedin",
+      "score": "{{total}} sorudan {{score}} doğru",
+      "rule": "Bu simülasyonu geçmek için {{total}} sorudan en az {{pass}} tanesini doğru cevaplaman gerekir. Bu yalnızca bir alıştırmadır, gerçek testin sonucunu göstermez.",
+      "timeOver": "Süre dolduğu için sınav otomatik olarak bitirildi.",
+      "date": "Tarih",
+      "state": "Eyalet",
+      "duration": "Kullanılan süre (dakika)",
+      "wrong": "Yanlış cevaplar",
+      "unanswered": "Cevaplanmayanlar",
+      "next": "Şimdi ne yapabilirsin?",
+      "practiceHint": "Yanlışlarını tekrar etmek için alıştırmada \"{{filter}}\" seçeneğini seç.",
+      "practice": "Alıştırmaya git",
+      "newExam": "Yeni sınav",
+      "toHistory": "Sınav geçmişine git",
+      "allCorrect": "Bütün cevapların doğruydu.",
+      "history": "Sınav geçmişi"
     },
     "b1": {
       "title": "Deutsch B1 | Deutschpass",
