@@ -831,3 +831,141 @@ Format for each entry: Context, Decision, Consequences, Date.
 
 - Consequences: Only the display changes. The rating values, the intervals (D34), the saved progress, the content files, and the analytics events stay the same.
 - Date: 2026-12-23 (human, details by the orchestrator)
+
+## D39: A daily goal instead of a limit
+
+- Context: The human tried M2. "New cards left today: 0" was not clear, and a finished deck blocked all other decks. The plan and mockups for M2b are approved.
+- Decision:
+  - **A goal blocks nothing.** The saved data keeps its shape and stays at version 2. `newCardLimit` now holds the goal, and `cardDay.newCards` counts all new cards of the day, also those beyond the goal. The key `newCardLimit` keeps its name, with a comment in `progress.ts` that says why.
+  - **Names:** `NEW_CARD_LIMITS`, `NewCardLimit`, and `chooseNewCardLimit` become `NEW_CARD_GOALS`, `NewCardGoal`, and `chooseNewCardGoal`. In the locales, `newCardLimit` becomes `dailyGoal`, and `pages.deck.done.limit` becomes `pages.deck.done.goal`. `new-card-limit-choice.tsx` and `new-cards-left.tsx` are replaced by one `daily-goal.tsx`.
+  - **Pure functions:**
+
+    ```ts
+    // daily.ts
+    EXTRA_NEW_CARDS = 10
+    newCardsOn(last: CardDay | null, today: string): number     // 0 if last.day is not today
+    newCardsLeft(last, goal, today): number                     // unchanged: up to the goal, never below 0
+
+    // selection.ts
+    cardsForToday(cards: Card[], progress: Pick<Progress, "cards" | "cardDay" | "newCardLimit">, today: string):
+      { due: number; fresh: number; unseen: number }
+      // fresh: min(unseen, newCardsLeft). unseen: all cards that were never rated
+    selectCards(cards: Card[], saved: Progress["cards"], newCount: number, today: string, random: () => number):
+      { due: string[]; fresh: string[] }                        // the caller decides how many new cards
+    ```
+
+  - **Goal on the page:** "Today's goal: 4 / 10 new cards" with a bar, then the choice of 5, 10, 20, 30 (the existing `Select`). Beyond the goal the text shows the real number ("20 / 10") and the bar stays full. The bar is `aria-hidden`, because the text says the same. If no deck has a new card left, "You have started all cards" replaces the goal and the choice.
+  - **Start screens** (a deck and the mixed session) follow `cardsForToday`:
+
+    | State | The screen shows |
+    |-------|------------------|
+    | `due + fresh > 0` | the counts and "Start", as before |
+    | nothing, but `unseen > 0` | "You have reached today's goal!", why every new card means later reviews, and the button "10 more new cards" |
+    | nothing, and `unseen` is 0 | the existing text `nothingDue`, no button |
+
+    So cards that are due come before extra cards. The button shows `min(10, unseen)`. It starts a normal session with `newCount = EXTRA_NEW_CARDS`, as often as the user wants. After a reload in such a session, it offers a full 10 again.
+  - **A changed goal** applies at once to the bar, the start screens, and the report. A running session keeps its cards.
+  - **Deck list:** Each deck shows "Cards started: 10 / 40" and, as before, the cards to repeat today. New, Learning, and Known stay on the deck page, and the text that explains them (`pages.cards.stages`) moves there.
+  - **`/b1`:** `CardsToday` no longer looks at the goal. It shows `onlyNew` whenever nothing is due and new cards exist.
+- Consequences: Replaces the daily limit in D29 and D34 (`newCardsLeft` is now only the distance to the goal), and in D35 the signature of `selectCards`, "at most `newCardsLeft`", and the text about the limit. Two tabs can still go over the number, which no longer matters. More new cards mean more reviews later. The page says so, and nothing prevents it.
+- Date: 2026-12-23 (goal and mockups: human, details: architect)
+
+## D40: The mixed session
+
+- Context: The user wants to practice without choosing a deck. D35 knows only sessions of one deck.
+- Decision:
+  - **Route:** `/b1/mixed`, file `routes/b1-mixed.tsx`, id `<lang>-b1-mixed`, a child of `b1-layout`. It is not under `/b1/cards/`, so it can never clash with a deck. The path has no parameter, so `getStaticPaths()` prerenders it without a change in the config: 45 pages instead of 43. The HTML has the title and the explanation, but no counts.
+  - **Session id:** `CardSession.deckId` is a deck id or `MIXED = "mixed"` (in `card.ts`), the same value as in the events. `validate-decks.ts` rejects a deck with this id.
+  - **Selecting:** `selectCards` and `cardsForToday` stay the only functions for this. A mixed session passes other cards to them:
+
+    ```ts
+    // selection.ts
+    mixDecks(decks: DeckFile[], saved: Progress["cards"]): Card[]   // all cards of all decks
+    // decks.ts
+    ALL_CARDS: Card[]                                               // for counts
+    ```
+
+    - `mixDecks` sorts the decks by the number of started cards, fewest first, and equal ones by `order`. Then it takes the first new card of each deck, then the second of each, and so on, always in file order. The started cards follow at the end, because `selectCards` sorts the due ones itself.
+    - So 10 new cards come from all 9 decks, and with a goal of 5 the other decks get their turn the next day. Nothing has to be saved for this.
+    - The due cards come first, the longest overdue first over all decks, then the new ones.
+  - **At most 40 due cards in one session:** `MAX_DUE = 40` in `selection.ts`, applied by `selectCards` to every session. 40 is a whole deck today, so it changes nothing for a deck. After a long break, a mixed session could have hundreds of cards, and the user would never reach the new cards or the report. The cards that waited longest come first, and the report offers the rest at once (D41). The box and the start screen show the real number of due cards. Above 40 they add "One session has up to 40 cards to repeat."
+  - **Starting:** `src/b1/start-session.ts` is used by the box, the start screen, and the report. It selects, calls `startCardSession`, and sends `flashcard_session_started`. It is the one file in `src/b1` that sends an event, because three components would repeat this code. It gets the cards as a parameter, so it does not import `decks.ts`.
+
+    ```ts
+    startSession(deckId: string, cards: Card[], progress: Progress, today: string, newCount: number): boolean
+    // false: nothing selected, for example because another tab was faster. No session, no event
+    ```
+
+  - **The box "Today's cards"** (`mixed-cards.tsx`) on `/b1/cards` follows the table in D39. Its button is a real button: it starts the session and then navigates to `/b1/mixed`, so one tap is enough. It is disabled while the progress is `null`. If a mixed session is running and is not a practice round, it only navigates, and the session goes on.
+  - **Opening `/b1/mixed` directly** shows the start screen. It never starts by itself (D35).
+  - **Components:** `Flashcards` gets `deckId`, `cards`, and `keyArea` instead of `deck`. `FlashcardStart` and `DeckCounts` get `cards`. `FlashcardView` gets an optional `deckTitle`, shown next to the part of speech in the UI language, only in mixed sessions.
+
+  | What happens | Result |
+  |--------------|--------|
+  | Reload | The session is gone, the ratings are saved. The start screen shows what is left |
+  | Language switch | The session goes on, because the path is the same in both languages |
+  | Two tabs | Each has its own session. A card rated in both is saved once (D36) |
+  | Midnight | The cards stay. Each rating counts for the day on which it is made |
+  | A deck session is started while a mixed one is open, or the other way round | The new one replaces the old one, as in D35 |
+  | No new cards left anywhere | The session has only due cards. Without due cards there is no button |
+
+- Consequences: Replaces "one session covers one deck" and "due cards have no limit" in D35, and extends the files in D32 that may import `decks.ts` by `b1-mixed.tsx` and `mixed-cards.tsx`. A session has at most 70 cards (40 due, 30 new), not 500 as the tracking plan assumes for now.
+- Date: 2026-12-23 (mixed session: human, details: architect)
+
+## D41: The report and the practice round
+
+- Context: After a session, nothing showed the result or what to do next. The history by day is not saved, and the shape of the progress must not change.
+- Decision:
+  - **In memory only:** `CardSession` gets two fields. Both are gone after a reload, like the session.
+
+    ```ts
+    ratings: Partial<Record<string, Rating>>;   // by card id, the FIRST rating in this session, as the user chose it
+    practice: boolean;                           // true: nothing is saved
+
+    startCardSession(deckId: string, cardIds: string[], practice = false): void
+    // nextCard stores the rating if the card is not a repeat
+
+    // session-view.ts
+    sessionReport(session): { cards: number; remembered: number; hard: number; again: number; hardIds: string[] }
+    // remembered: good and easy. hardIds: again and hard, in the order of the session
+    nextStep(hardCount: number, today: { due: number; fresh: number }): "practice" | "more_cards" | "tomorrow"
+    ```
+
+  - **The report** (`flashcard-summary.tsx`) shows, in this order: the number of cards; remembered, hard, not remembered; the hard words with article and meaning, if there are any; the cards started, "10 / 40" for a deck and the sum of all decks ("57 / 360") for a mixed session; the cards due tomorrow; the next step; the quiet link "See all decks". The button of the next step is in the sticky bar, so a long list of words does not hide it.
+  - **Due tomorrow** counts all decks, also after a deck session: `deckStats(ALL_CARDS, cards, addDays(today, 1)).due`. Cards still due today are included, so it is the number the box will show tomorrow if the user stops now.
+  - **Exactly one next step,** the first that fits, from `cardsForToday(ALL_CARDS, ...)`:
+
+    | Step | When | What it does |
+    |------|------|--------------|
+    | `practice` | there are hard words | starts the practice round |
+    | `more_cards` | `due + fresh > 0` over all decks | starts a mixed session, from a deck page with navigation to `/b1/mixed` |
+    | `tomorrow` | otherwise | text only: today's goal is reached, or all cards are started |
+
+    `more_cards` also covers due cards that are left, in other decks or above the 40 of D40. Otherwise the report would say "come back tomorrow" while the box says "12 to repeat". The text names both numbers. The step follows the current progress, so it is right after midnight, after a changed goal, and after ratings in another tab. "10 more new cards" is not in the report. It is on the start screens and in the box.
+  - **The event needs the same step** at the last rating. `rateCard` therefore returns the progress after the rating (`Progress`), and the handler passes it to `nextStep`.
+  - **The practice round** has the same `deckId` and the hard words in the order of the report. It replaces the finished session, so its report is gone.
+    - The handler does not call `rateCard`: no ratings, due dates, streak, or goal. It sends no `flashcard_rated` and no `flashcard_session_completed`.
+    - **Two buttons:** "Not remembered" (`again`, "again in this round") and "Remembered" (`good`, "done for this round"). The four ratings differ only in the due date, and nothing is saved here. The keys are 1 and 2, and the hint about the keys says so.
+    - A line above the card says that this is practice and changes no dates.
+    - **Not remembered again:** the word comes back at the end of the round until it is remembered.
+    - **At the end** a short report shows the number of words, that nothing was saved, the cards due tomorrow, and the next step. It is computed with `hardCount` 0, so it never offers another round. Every word was remembered once by then, and it comes back on its due day anyway.
+    - **Leaving:** opening a deck from the list or pressing the button in the box ends a practice round, so that it never hides cards that are due. `closeFinishedSession` becomes `closeOldSession` and also closes a practice round. After a reload the round is gone, and nothing is lost. A language switch keeps it.
+  - "Back to the start of this deck" is removed from the summary, and with it `closeCardSession`, because the report has one step and one quiet link.
+- Consequences: Replaces the summary in D35. A report cannot be opened again after a reload, a new session, or a practice round. A history needs saved data and comes after M3 with its own decision. The user can never lose a due date through practice.
+- Date: 2026-12-23 (report and practice round: human, details: architect)
+
+## D42: How M2b is split
+
+- Context: M2b-02 to M2b-04 change the same files, so they are built one after the other, in this order.
+- Decision: Each task also changes `tr.json`, `en.json`, the existing tests that its change breaks, and `src/analytics/events.ts` as marked in the tracking plan.
+
+  | Task | New files | Changed files |
+  |------|-----------|---------------|
+  | M2b-02 (D39) | `components/daily-goal.tsx` | `b1/`: `card.ts`, `daily.ts`, `selection.ts`, `actions.ts`. `progress/progress.ts` (type names and a comment only). `components/`: `flashcards.tsx`, `flashcard-start.tsx`, `deck-link.tsx`, `cards-today.tsx`. `routes/`: `b1-cards.tsx`, `b1-deck.tsx`. Removed: `new-card-limit-choice.tsx`, `new-cards-left.tsx` |
+  | M2b-03 (D40) | `routes/b1-mixed.tsx`, `components/mixed-cards.tsx`, `b1/start-session.ts` | `routes.ts`, `scripts/validate-decks.ts`. `b1/`: `card.ts`, `decks.ts`, `selection.ts`. `components/`: `flashcards.tsx`, `flashcard-start.tsx`, `flashcard-session.tsx`, `flashcard-view.tsx`, `deck-counts.tsx`. `routes/`: `b1-cards.tsx`, `b1-deck.tsx` |
+  | M2b-04 (D41) | none | `b1/`: `card-session.ts`, `session-view.ts`, `actions.ts`. `components/`: `flashcards.tsx`, `flashcard-session.tsx`, `flashcard-summary.tsx`, `rating-buttons.tsx`, `deck-link.tsx`, `mixed-cards.tsx` |
+
+  - M2b-02 puts the goal at the top of the cards page. M2b-03 adds the box above it and the heading "Or choose a deck".
+  - `flashcard_rated` always sends `card.deckId`. The other events send the `deckId` of the session.
+- Consequences: Each task can be released alone. After M2b-02, extra cards work in every deck. After M2b-03, the mixed session ends with the old summary.
+- Date: 2026-12-23 (architect)
