@@ -210,7 +210,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Routes:** In `pages()`, `test` becomes `route("test", "routes/test-layout.tsx", { id }, [...])` with the children index (`test.tsx`), `study`, `practice`, `exam`, `results`, and `review`. Every id has the language prefix, as before. Route files stay flat in `src/routes/`.
   - **Layout:** `test-layout.tsx` renders the storage notice (D21) and an `<Outlet />`, and handles exam expiry (D22). It has no `h1` and no `meta`.
   - **Results get their own page, `/test/results`.** It shows the newest attempt in detail, then the history as a list of date, score, and duration. Older attempts have no detail page. With no attempts, it shows an empty state with a link to the exam.
-  - **URL and state:** The URL holds only the language and the page: no search parameters, no `:id` routes. A dynamic path could not be prerendered, and the language switcher keeps only the path. The exam is in storage, and the practice session is in memory. The study place (scope and position) is in memory too, so it survives navigation and a language switch, but not a reload (amended 2026-12-23, M1-14; replaced by D33 with M2-02).
+  - **URL and state:** The URL holds only the language and the page: no search parameters, no `:id` routes. A dynamic path could not be prerendered, and the language switcher keeps only the path. The exam is in storage, and the practice session is in memory. The study place (scope and position) is in storage as part of the progress, so it survives navigation, a language switch, and a reload (amended 2026-12-23, M2-02; see D33).
   - **Prerendering:** All test pages are static, so `prerender: true` covers them (23 pages in total). The HTML contains the heading, intro, and a loading placeholder. It contains no question and nothing from storage.
   - **Focus:** Each page renders `PageHeading` at once, never behind a loading state, because `usePageFocus` looks for the `h1` right after navigation. When the question changes on the same page, focus moves to the question's `h2` (`tabIndex={-1}`), but not on first mount. So a language switch leaves focus on the switcher.
 - Consequences: `/test/results` is not in `requirements.md` section 3, so the human should confirm it. `tests/app.tsx` maps a flat route list; M1-13 makes `openApp` and `metaOf` handle children. New pages need title and description in both locale files.
@@ -413,7 +413,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 
 - Context: Requirements 2 suggests Zustand or similar. Pages are prerendered, and the pages of the two languages are separate routes, so a language switch can discard component state.
 - Decision:
-  - No Zustand. `src/lib/store.ts` has `createStore<T>(initial): { get(): T; set(value: T): void; subscribe(listener: () => void): () => void }`. Three modules use it: progress, catalog, and practice session. M1-11 creates it. A fourth, `src/citizenship/study-place.ts`, uses it for the study place (amended 2026-12-23, M1-14).
+  - No Zustand. `src/lib/store.ts` has `createStore<T>(initial): { get(): T; set(value: T): void; subscribe(listener: () => void): () => void }`. Three modules use it: progress, catalog, and practice session. M1-11 creates it. A fourth, `src/citizenship/study-place.ts`, uses it for the study place (amended 2026-12-23, M1-14; removed again with M2-02, see D33).
   - Components read the stores through `useSyncExternalStore`. Its third argument returns the prerendered value: `null` for progress and for the practice session, `loading` for the catalog. React uses it for the first browser render and then switches to the real value, so there is no hydration mismatch.
   - While `useProgress()` is `null`, show a neutral placeholder, not "no state chosen".
   - **Practice session:** `practice-session.ts` keeps it in memory, outside React:
@@ -561,7 +561,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     | Plural only | `de: "Eltern", article: "die", only: "plural"` | die Eltern (plural only) |
 
     The two notes are UI strings. With `only: "plural"` the article is always `die`.
-  - **`only` is a new field that D29 does not name.** It needs the human's approval.
+  - **`only` is a new field that D29 does not name.** Approved by the human on 2026-12-23.
   - **Deck file:** One JSON object of type `DeckFile`. The file name is the deck id plus `.json`. Deck ids use only `a` to `z` and single hyphens, with ä, ö, ü, ß written as ae, oe, ue, ss: `arbeit`, `wohnen`, `gesundheit`, `behoerden`, `alltag`, `reisen`, `bildung`, `freizeit`, `einkaufen`. `order` is a positive whole number, unique among the decks. New cards are introduced in file order, so useful words come first.
   - **Card ids:** The deck id, a hyphen, and three digits. Gaps and any order are allowed. The id belongs to the word:
     - Corrections of a translation, an example, or a typo keep the id.
@@ -672,7 +672,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     // src/lib/day.ts, days are strings like "2026-12-23" and compare with <
     localDay(now: number): string               // the only function that uses the time zone
     addDays(day: string, days: number): string  // calculates in UTC, so summer time has no effect
-    isDay(value: unknown): value is string      // format check, and Date.parse is not NaN
+    isDay(value: unknown): value is string      // format check, and the day exists (not 2026-02-30)
 
     // src/lib/use-today.ts
     useToday(): string | null                   // null while prerendering and hydrating

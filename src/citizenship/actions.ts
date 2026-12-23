@@ -7,15 +7,23 @@ import type {
   ExamAttempt,
   Progress,
   RunningExam,
+  StudyPlace,
 } from "../progress";
 import { createExam, finishExam, isIntact, remainingMs } from "./exam";
 import type { Question, StateCode } from "./question";
 import { recordAnswer } from "./results";
 
+/** Another state has other questions, so its study position starts at 0 (D33). */
 export function chooseState(state: StateCode): void {
-  updateProgress((progress) =>
-    progress.state === state ? progress : { ...progress, state },
-  );
+  updateProgress((progress) => {
+    if (progress.state === state) return progress;
+    const { study } = progress;
+    return {
+      ...progress,
+      state,
+      study: { ...study, positions: { ...study.positions, state: 0 } },
+    };
+  });
 }
 
 export function chooseContentLanguage(mode: ContentLanguage): void {
@@ -24,6 +32,26 @@ export function chooseContentLanguage(mode: ContentLanguage): void {
       ? progress
       : { ...progress, contentLanguage: mode },
   );
+}
+
+export function chooseStudyScope(scope: StudyPlace["scope"]): void {
+  updateProgress((progress) =>
+    progress.study.scope === scope
+      ? progress
+      : { ...progress, study: { ...progress.study, scope } },
+  );
+}
+
+/** Goes to a question within the chosen scope. */
+export function goToStudyQuestion(position: number): void {
+  updateProgress((progress) => {
+    const { scope, positions } = progress.study;
+    if (positions[scope] === position) return progress;
+    return {
+      ...progress,
+      study: { scope, positions: { ...positions, [scope]: position } },
+    };
+  });
 }
 
 export function toggleBookmark(questionId: string): void {

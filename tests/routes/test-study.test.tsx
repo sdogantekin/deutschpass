@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -113,6 +113,9 @@ test("without a state, the state can be chosen here", async () => {
     state: "by",
   });
 
+  await user.click(button("Next"));
+  expect(await shown()).toEqual(["Question 2 of 10", german("by-002")]);
+
   await user.selectOptions(select, "Hesse");
   expect(await shown()).toEqual(["Question 1 of 10", german("he-001")]);
 });
@@ -134,6 +137,40 @@ test("the place is kept per scope, on other pages, and in the other language", a
   await user.click(screen.getByRole("radio", { name: "General questions" }));
   await user.click(screen.getByRole("link", { name: "Türkçe" }));
   expect(await shown()).toEqual(["Soru 137 / 300", german("gen-137")]);
+});
+
+test("a reload opens the same scope and question", async () => {
+  save({ state: "be" });
+  const user = userEvent.setup();
+  await open("/en/test/study");
+  await shown();
+  await jump(user, "137");
+  await open("/en/test/study");
+  expect(await shown()).toEqual(["Question 137 of 300", german("gen-137")]);
+  expect(goTo().selectedOptions[0].textContent).toBe("137");
+  expect(document.activeElement).toBe(document.body);
+
+  await user.click(screen.getByRole("radio", { name: /your state/ }));
+  await user.click(button("Next"));
+  await open("/en/test/study");
+  expect(await shown()).toEqual(["Question 2 of 10", german("be-002")]);
+
+  await user.click(screen.getByRole("radio", { name: "General questions" }));
+  expect(await shown()).toEqual(["Question 137 of 300", german("gen-137")]);
+});
+
+test("a saved position after the last question shows the last one and is not changed", async () => {
+  const study = { scope: "state", positions: { general: 300, state: 99 } } as const;
+  save({ state: "be", study });
+  const before = localStorage.getItem(KEY);
+  const user = userEvent.setup();
+  await open("/en/test/study");
+  expect(await shown()).toEqual(["Question 10 of 10", german("be-010")]);
+  expect(button("Next").disabled).toBe(true);
+  expect(localStorage.getItem(KEY)).toBe(before);
+
+  await user.click(button("Previous"));
+  expect(await shown()).toEqual(["Question 9 of 10", german("be-009")]);
 });
 
 test("the saved content language is used", async () => {
@@ -198,17 +235,20 @@ test("the second click of a double click does not bookmark", async () => {
   expect(track).toHaveBeenCalledTimes(2);
 });
 
-test("reading changes no progress and sends no event", async () => {
+test("reading saves only the place and sends no event", async () => {
   save(fullProgress());
-  const before = localStorage.getItem(KEY);
   const user = userEvent.setup();
   await open("/en/test/study");
   await shown();
+  await user.click(screen.getByRole("radio", { name: "General questions" }));
   await user.click(button("Next"));
   await jump(user, "21");
   await user.click(button("Enlarge image"));
 
-  expect(localStorage.getItem(KEY)).toBe(before);
+  expect(JSON.parse(localStorage.getItem(KEY)!)).toEqual({
+    ...fullProgress(),
+    study: { scope: "general", positions: { general: 20, state: 4 } },
+  });
   expect(track).not.toHaveBeenCalled();
 });
 
@@ -248,6 +288,39 @@ test("the prerendered page has nothing from storage and no questions", async () 
   expect(page.querySelector("h1")!.textContent).toBe("Study");
   expect(page.textContent).toContain("Loading questions…");
   expect(page.querySelector("h2, input, select")).toBeNull();
+});
+
+test("hydration starts with the placeholder, then opens the saved place", async () => {
+  save(fullProgress());
+  vi.resetModules();
+  const { default: Study } = await import("../../src/routes/test-study");
+  // The store is already filled, so only the hydration value can match the HTML.
+  const { updateProgress } = await import("../../src/progress");
+  updateProgress((progress) => progress);
+  const page = (
+    <MemoryRouter initialEntries={["/en/test/study/"]}>
+      <Study />
+    </MemoryRouter>
+  );
+  const container = document.body.appendChild(document.createElement("div"));
+  container.innerHTML = renderToString(page);
+  expect(container.textContent).toContain("Loading questions…");
+  const headings: (string | null)[] = [];
+  const observer = new MutationObserver(() => {
+    headings.push(container.querySelector("h2")?.textContent ?? null);
+  });
+  observer.observe(container, { childList: true, subtree: true });
+  const onRecoverableError = vi.fn();
+  const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+  render(page, { container, hydrate: true, onRecoverableError });
+
+  expect(await shown()).toEqual(["Question 5 of 10", german("be-005")]);
+  observer.disconnect();
+  // Question 1 was never on screen before.
+  expect(headings.filter((text) => text?.startsWith("Question 1 "))).toEqual([]);
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(logged).not.toHaveBeenCalled();
 });
 
 test("if the questions cannot be loaded, the page offers a reload", async () => {

@@ -105,7 +105,11 @@ test("a saved state is there after a reload, and can be changed", async () => {
 
   await user.selectOptions(stateSelect(), "Hesse");
   expect(await scopes()).toEqual(["General questions", "Hesse"]);
-  expect(saved()).toEqual({ ...fullProgress(), state: "he" });
+  expect(saved()).toEqual({
+    ...fullProgress(),
+    state: "he",
+    study: { scope: "state", positions: { general: 136, state: 0 } },
+  });
 
   await open("/en/test");
   expect(stateSelect().value).toBe("he");
@@ -297,7 +301,7 @@ test("a notice appears when progress cannot be saved", async () => {
 });
 
 test("a notice asks for a reload when a newer version saved the progress", async () => {
-  localStorage.setItem(KEY, JSON.stringify({ version: 2 }));
+  localStorage.setItem(KEY, JSON.stringify({ version: 3 }));
   await open("/tr/test");
   expect(
     screen.getByText(/daha yeni bir sürümüyle kaydedilmiş.*sayfayı yenile/),

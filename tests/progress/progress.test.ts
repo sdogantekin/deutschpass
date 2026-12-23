@@ -34,6 +34,8 @@ test.each([
 
 const exam = fullProgress().exam;
 const attempt = fullProgress().attempts[0];
+const card = fullProgress().cards["behoerden-001"];
+const cardDay = fullProgress().cardDay;
 
 test.each([
   ["state", "xx"],
@@ -65,6 +67,32 @@ test.each([
   ["exam", { ...exam, position: 2 }],
   ["exam", { ...exam, position: -1 }],
   ["exam", { ...exam, questionIds: [], answers: [], position: 0 }],
+  ["study", undefined],
+  ["study", null],
+  ["study", { scope: "mixed", positions: { general: 1, state: 1 } }],
+  ["study", { scope: "state" }],
+  ["study", { scope: "state", positions: { general: 1 } }],
+  ["study", { scope: "state", positions: { general: -1, state: 1 } }],
+  ["study", { scope: "state", positions: { general: 1, state: 1.5 } }],
+  ["cards", undefined],
+  ["cards", []],
+  ["cards", { "behoerden-001": null }],
+  ["cards", { "behoerden-001": card, "behoerden-002": { ...card, box: 0 } }],
+  ["cards", { "behoerden-001": { ...card, box: 6 } }],
+  ["cards", { "behoerden-001": { ...card, box: 1.5 } }],
+  ["cards", { "behoerden-001": { ...card, box: "1" } }],
+  ["cards", { "behoerden-001": { box: 1 } }],
+  ["cards", { "behoerden-001": { ...card, due: "2026-02-30" } }],
+  ["newCardLimit", undefined],
+  ["newCardLimit", 0],
+  ["newCardLimit", 15],
+  ["newCardLimit", "20"],
+  ["cardDay", undefined],
+  ["cardDay", "2026-12-23"],
+  ["cardDay", { ...cardDay, day: "2026-02-30" }],
+  ["cardDay", { ...cardDay, newCards: -1 }],
+  ["cardDay", { ...cardDay, streak: 0 }],
+  ["cardDay", { ...cardDay, streak: null }],
 ] as const)("an invalid %s falls back alone: %j", (field, value) => {
   expect(parse({ ...fullProgress(), [field]: value })).toEqual({
     status: "ok",
@@ -74,7 +102,7 @@ test.each([
 });
 
 test("data of a newer version is recognized and not interpreted", () => {
-  expect(parse({ version: 2, anything: true })).toEqual({ status: "newer" });
+  expect(parse({ version: 3, anything: true })).toEqual({ status: "newer" });
 });
 
 test("migration runs each missing step once and in order", () => {
@@ -102,13 +130,66 @@ test("migration runs each missing step once and in order", () => {
 
 test("old data is migrated on reading", () => {
   const { bookmarks, ...rest } = fullProgress();
-  const old = JSON.stringify({ ...rest, version: 0, marked: bookmarks });
+  const old = JSON.stringify({ ...rest, version: 1, marked: bookmarks });
 
   expect(
     parseProgress(old, {
-      0: ({ marked, ...data }) => ({ ...data, bookmarks: marked }),
+      1: ({ marked, ...data }) => ({ ...data, bookmarks: marked }),
     }),
   ).toEqual({ status: "ok", progress: fullProgress(), damaged: false });
+});
+
+test("a full version 1 is migrated without loss, and gets the defaults", () => {
+  // Written out, because later versions change the fixture but not this data.
+  const version1 = {
+    state: "be",
+    contentLanguage: "de_tr",
+    results: {
+      "gen-001": { correct: 2, wrong: 1, streak: 1 },
+      "be-003": { correct: 0, wrong: 4, streak: 0 },
+    },
+    bookmarks: ["gen-002", "be-001"],
+    attempts: [
+      {
+        startedAt: 1_700_000_000_000,
+        state: "by",
+        questionIds: ["gen-001", "by-001"],
+        answers: [0, null],
+        score: 1,
+        durationSec: 61,
+      },
+    ],
+    exam: {
+      startedAt: 1_800_000_000_000,
+      state: "be",
+      questionIds: ["gen-003", "be-002"],
+      answers: [null, 3],
+      flagged: ["gen-003"],
+      position: 1,
+    },
+  };
+
+  expect(parse({ version: 1, ...version1 })).toEqual({
+    status: "ok",
+    progress: {
+      ...version1,
+      version: 2,
+      study: { scope: "general", positions: { general: 0, state: 0 } },
+      cards: {},
+      newCardLimit: 10,
+      cardDay: null,
+    },
+    damaged: false,
+  });
+});
+
+test("a damaged field of version 1 falls back alone during the migration", () => {
+  const old = { ...emptyProgress(), version: 1, results: "broken", state: "be" };
+  expect(parse(old)).toEqual({
+    status: "ok",
+    progress: { ...emptyProgress(), state: "be" },
+    damaged: true,
+  });
 });
 
 test("a migration step that fails counts as damaged data", () => {

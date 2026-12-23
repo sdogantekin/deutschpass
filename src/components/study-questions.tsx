@@ -1,13 +1,9 @@
 import { useId, useRef, type SubmitEvent } from "react";
 import { useLocation } from "react-router";
+import { chooseStudyScope, goToStudyQuestion } from "../citizenship/actions";
 import { activeContentLanguage } from "../citizenship/content-language";
 import type { Question } from "../citizenship/question";
 import { questionsFor } from "../citizenship/questions";
-import {
-  chooseStudyScope,
-  goToStudyQuestion,
-  useStudyPlace,
-} from "../citizenship/study-place";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
@@ -21,7 +17,7 @@ import { StepButtons } from "./step-buttons";
 
 const SCOPES = ["general", "state"] as const;
 
-/** Browses the questions one at a time. Reading saves nothing (D23), only a bookmark does. */
+/** Browses the questions one at a time. Reading saves only the place (D33), no results (D23). */
 export function StudyQuestions({
   catalog,
   progress,
@@ -30,7 +26,7 @@ export function StudyQuestions({
   progress: Progress;
 }) {
   const t = useT();
-  const { scope, positions } = useStudyPlace();
+  const { scope, positions } = progress.study;
   const questions = questionsFor(catalog, progress.state).filter(
     (question) => question.scope === scope,
   );
@@ -54,7 +50,8 @@ export function StudyQuestions({
       {questions.length > 0 ? (
         <Browser
           questions={questions}
-          position={positions[scope]}
+          // The catalog can have fewer questions than when the place was saved.
+          position={Math.min(positions[scope], questions.length - 1)}
           savedLanguage={progress.contentLanguage}
         />
       ) : (
