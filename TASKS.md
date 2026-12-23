@@ -233,6 +233,25 @@ Reviewers: `code-reviewer` for all code, `ui-a11y-reviewer` for M2b-02 to M2b-04
 
 After M3: a page "My progress" with the history by week. It needs saved daily history, a change of the data model that the human must approve.
 
+## M2c: Fewer words, clearer start
+
+From the human's questions after M2b (2026-12-24): too much text, a dry home page, an unclear daily goal and streak, a language question that the page language already answers. Not in `requirements.md`, so this extends the scope. Comes before M3. **The plan, the mockups, and the two data changes wait for approval. No code before that.**
+
+Measure: at most half of the words on the citizenship test page and the cards page (today about 73 and 123 for a new user, without the header, the footer, and the list of states). Disclaimers stay visible, but short.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2c-01 | Design and events | `architect`, `product-analyst` | TODO | 0 | Decisions cover: both data changes with migration, one B1 page instead of two, one question on the home page without loading the whole catalog, old addresses. The tracking plan covers the first question and the hidden translation. | Data changes, only if approved: (A) saved progress version 3 with the cards rated per day, for the week and the bar of today; (B) a field on each card that marks the word in the example. |
+| M2c-02 | Citizenship test without the language question | `frontend-dev` | TODO | 0 | The translation follows the page language. "Hide translation" next to the question, and the choice is kept. The page shows the state, one main button, and three short links. | Changes 4.3 no. 6 in `requirements.md`. A saved "German only" stays as a hidden translation. |
+| M2c-03 | Home page | `frontend-dev` | TODO | 0 | New user: one real question to answer at once, then the two sections and the note about the requirements. Returning user: today's cards with one button, and a bar for each section. | The note says "usually", mentions exemptions, and links to BAMF. Sources: § 10 StAG and BAMF, read 2026-12-24; add them to `docs/sources.md`. |
+| M2c-04 | One Deutsch B1 page | `frontend-dev` | TODO | 0 | Week and streak, "Mixed deck" with today's cards (new and repeats in one number and one bar), then the decks. The page needs no explanation of the goal. | Depends on data change A. The choice of the goal moves out of the way, but stays. |
+| M2c-05 | Word marked in the example | `content-engineer`, `frontend-dev` | TODO | 0 | All 360 examples mark the word, also inflected and separated forms. The validation catches a missing or wrong mark. | Depends on data change B. About 60 examples need marks by hand. Reviewer: `content-verifier`. The German sentences do not change. |
+| M2c-06 | Tests and browser check | `qa-tester`, `ui-a11y-reviewer` | TODO | 0 | Progress from version 1 and 2 is kept. Word counts are measured again. 375 x 629px fits in TR and EN. | Then a new version on the fixed preview address, if approved. |
+
+Reviewers: `code-reviewer` for all code, `ui-a11y-reviewer` for M2c-02 to M2c-05, `product-analyst` for the events.
+
+Later: more cards for B1. Decks do not need the same size (30 to 50 each today).
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
