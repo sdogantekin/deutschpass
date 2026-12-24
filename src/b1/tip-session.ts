@@ -56,15 +56,3 @@ export function nextTipExercise(): void {
   if (!session || session.answers.length === session.position) return;
   store.set({ ...session, position: session.position + 1 });
 }
-
-/** The first tip after this one that is not done, then the first one of the list. */
-export function nextTip<T extends { slug: string }>(
-  tips: T[],
-  slug: string,
-  done: Record<string, string>,
-): T | undefined {
-  const place = tips.findIndex((tip) => tip.slug === slug) + 1;
-  return [...tips.slice(place), ...tips.slice(0, place)].find(
-    (tip) => !done[tip.slug] && tip.slug !== slug,
-  );
-}

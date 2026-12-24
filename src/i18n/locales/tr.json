@@ -121,12 +121,12 @@
       "free": "Ücretsiz. Üyelik yok.",
       "sections": {
         "test": "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
-        "b1": "Kelimeleri kartlarla öğren. Sınav ipuçları yakında."
+        "b1": "Kelimeleri kartlarla, kuralları mini derslerle öğren."
       },
       "question": "Kendini dene: tek soru",
       "choose": "Nasıl devam etmek istersin?",
       "toTest": "Vatandaşlık testine hazırlan",
-      "toB1": "B1 kelimelerini dene",
+      "toB1": "B1 Almancaya hazırlan",
       "returning": "Ana sayfa",
       "label": {
         "place": "Kaldığın yer",
@@ -156,8 +156,7 @@
       "mistakesCount_other": "{{count}} soru",
       "examFacts": "33 soru, 60 dk",
       "words": "{{number}} / {{total}} kelime",
-      "tips": "Sınav ipuçları",
-      "soon": "Yakında"
+      "flashcards": "Kelime kartları"
     },
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
@@ -332,10 +331,9 @@
       "remove": "Kaydettiklerinden çıkar"
     },
     "b1": {
-      "title": "Deutsch B1: kelime kartları | Deutschpass",
-      "description": "Almanca B1 sınavı için konulara göre kelime kartları. Türkçe çeviriler ve örnek cümleler içerir.",
+      "title": "Deutsch B1: kelime kartları ve mini dersler | Deutschpass",
+      "description": "Almanca B1 sınavı için konulara göre kelime kartları ve Türkçe anlatımlı mini dersler.",
       "heading": "Deutsch B1",
-      "subtitle": "Kelime kartları",
       "streak_one": "{{count}} gün",
       "streak_other": "{{count}} gün üst üste",
       "week": {
@@ -353,7 +351,7 @@
       "done": "Bugünkü kartların tamam!",
       "nothingDue": "Bugün tekrar edilecek kartın yok.",
       "continue": "Devam et",
-      "decks": "Desteler",
+      "decks": "Kelime desteleri",
       "started": "Çalıştığın kelime:"
     },
     "deck": {
@@ -456,10 +454,10 @@
       "intro": "Bütün konulardan karışık kelimeler."
     },
     "tips": {
-      "title": "Almanca B1 ipuçları | Deutschpass",
-      "description": "B1 Almancası için ipuçları: püf noktaları, kısa kurallar ve örnek cümleler, Türkçe anlatımla.",
-      "heading": "İpuçları",
-      "subtitle": "Kısa kurallar ve örnekler",
+      "title": "Almanca B1 mini dersleri | Deutschpass",
+      "description": "B1 Almancası için mini dersler: püf noktaları, kısa kurallar, örnek cümleler ve alıştırmalar, Türkçe anlatımla.",
+      "heading": "Mini dersler",
+      "subtitle": "Kısa kurallar, örnekler ve sorular",
       "groups": {
         "sentences": "Cümle kurma",
         "verbs": "Fiiller ve zamanlar",
@@ -467,10 +465,13 @@
         "topics": "Günlük konular",
         "writing-speaking": "Yazma ve konuşma"
       },
-      "done": "{{number}} / {{total}} tamamlandı"
+      "done": "{{number}} / {{total}} tamamlandı",
+      "first": "İlk mini ders",
+      "next": "Sıradaki mini ders",
+      "start": "Derse başla"
     },
     "tip": {
-      "title": "{{tip}}: Almanca B1 ipucu | Deutschpass",
+      "title": "{{tip}} | Deutsch B1 | Deutschpass",
       "description": "{{description}}",
       "trick": "Püf noktası",
       "mistake": "Sık yapılan hata",
@@ -485,7 +486,7 @@
       "start_one": "{{count}} soruyla dene",
       "start_other": "{{count}} soruyla dene",
       "continue": "Devam et: {{number}}. soru",
-      "back": "İpucuna dön",
+      "back": "Derse dön",
       "exercise": {
         "gap": "Boşluğu doldur",
         "build": "Cümleyi kur",
@@ -513,9 +514,8 @@
         "most": "Güzel gidiyor, çoğunu bildin.",
         "few": "Kurallara bir göz at, sonra bir daha dene.",
         "toRules": "Kurallara bak",
-        "next": "Sıradaki: {{tip}}",
-        "allDone": "Bütün ipuçlarını tamamladın!",
-        "toList": "Tüm ipuçları",
+        "allDone": "Bütün mini dersleri tamamladın!",
+        "toList": "Tüm mini dersler",
         "again": "Tekrar dene"
       }
     },
@@ -524,7 +524,7 @@
       "description": "Deutschpass nedir? Alman vatandaşlığına hazırlık için ücretsiz ve bağımsız bir platform.",
       "heading": "Hakkında",
       "intro": "Deutschpass, Alman vatandaşlığına hazırlanmak için ücretsiz bir uygulamadır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşanlar için.",
-      "modules": "Vatandaşlık testi (Einbürgerungstest) için sorular, Deutsch B1 için kelime kartları var. Pratik ipuçları yakında.",
+      "modules": "Vatandaşlık testi (Einbürgerungstest) için sorular, Deutsch B1 için kelime kartları ve mini dersler var.",
       "requirementsHeading": "Başvuru şartları",
       "requirements": "Vatandaşlık için test ve B1 Almanca dışında başka şartlar da var. Bazı kişiler için muafiyetler de olabilir. Ayrıntılar BAMF sayfasında.",
       "bamf": "Resmî bilgi: BAMF (Almanca)",

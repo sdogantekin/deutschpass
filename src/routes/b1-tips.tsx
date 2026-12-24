@@ -1,5 +1,6 @@
 import { Link, useLocation, type MetaArgs } from "react-router";
 import { TIP_GROUPS } from "../b1/tip";
+import { tipProgress } from "../b1/tip-progress";
 import { leaveTipExercises } from "../b1/tip-session";
 import { PageHeading } from "../components/page-heading";
 import { PagePath } from "../components/page-path";
@@ -20,7 +21,7 @@ export default function B1Tips() {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const done = useProgress()?.progress.tips;
-  const doneCount = FACTS.tips.filter(({ slug }) => done?.[slug]).length;
+  const { number, total } = tipProgress(done);
   const groups = TIP_GROUPS.map((group) => ({
     group,
     tips: FACTS.tips.filter((tip) => tip.group === group),
@@ -32,12 +33,10 @@ export default function B1Tips() {
       <PageHeading>{t("pages.tips.heading")}</PageHeading>
       {/* Its height depends on the progress. See "until-known" in app.css. */}
       <div className={done ? "" : "until-known"}>
-        {doneCount > 0 ? (
+        {number > 0 ? (
           <div className="mt-2 max-w-md">
-            <p>
-              {t("pages.tips.done", { number: doneCount, total: FACTS.tips.length })}
-            </p>
-            <ProgressBar value={doneCount} max={FACTS.tips.length} />
+            <p>{t("pages.tips.done", { number, total })}</p>
+            <ProgressBar value={number} max={total} />
           </div>
         ) : (
           <p className="mt-1 text-muted">{t("pages.tips.subtitle")}</p>
@@ -48,11 +47,11 @@ export default function B1Tips() {
             <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
               {tips.map(({ slug, title, description }) => (
                 <li key={slug} className="relative px-5 py-3 wrap-break-word">
-                  <div className="flex flex-wrap items-center justify-between gap-x-4">
-                    <h3 className="font-bold">
+                  <div className="flex items-center justify-between gap-x-4">
+                    <h3 className="min-w-0 font-bold">
                       {/* The link covers the whole row, but its name is only the title. */}
                       <Link
-                        to={`/${language}/b1/tips/${slug}`}
+                        to={`/${language}/b1/lessons/${slug}`}
                         onClickCapture={ignoreSecondClick}
                         // The tip comes first, not the exercises or an old result.
                         onClick={leaveTipExercises}
@@ -62,9 +61,9 @@ export default function B1Tips() {
                       </Link>
                     </h3>
                     {done?.[slug] && (
-                      <p className="flex items-center gap-2 text-sm font-bold text-correct">
+                      <p className="shrink-0 text-correct">
                         <Sign isRight />
-                        {t("pages.tip.done")}
+                        <span className="sr-only">{t("pages.tip.done")}</span>
                       </p>
                     )}
                   </div>

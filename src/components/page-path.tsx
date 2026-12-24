@@ -7,7 +7,7 @@ import type { Section } from "./section-row";
 
 /**
  * "Home › Citizenship test", above the heading of a page below a section (D52),
- * or with `page` also the page above a tip: "Home › Deutsch B1 › Tips".
+ * or with `page` also the page above a tip: "Home › Deutsch B1 › Mini lessons".
  * The heading names the page itself. A second click is ignored like in BackLink.
  */
 export function PagePath({
@@ -45,7 +45,7 @@ export function PagePath({
         {page && (
           <li className="flex items-center gap-x-2">
             <Separator />
-            <Link to={`/${language}/${section}/${page}`} {...link}>
+            <Link to={`/${language}/${section}/lessons`} {...link}>
               {t(`pages.${page}.heading`)}
             </Link>
           </li>

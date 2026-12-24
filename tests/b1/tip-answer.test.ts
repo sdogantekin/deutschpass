@@ -9,7 +9,6 @@ import {
   shownParts,
   wordsOf,
 } from "../../src/b1/tip-answer";
-import { nextTip } from "../../src/b1/tip-session";
 import type { Exercise } from "../../src/b1/tip";
 import { createTip } from "../fixtures/tips";
 
@@ -81,15 +80,4 @@ test("placed parts get a capital letter in first place, and a comma in a pair th
     "Ich nehme, wenn er nicht kommt, Taxis",
   );
   expect(show("über uns", { ...build, right: ["wir | reden | über | uns."] })).toBe("Über uns");
-});
-
-test("the next tip is the next one that is not done, then the first of the list", () => {
-  const tips = ["a", "b", "c", "d"].map((slug) => ({ slug }));
-  const next = (slug: string, ...done: string[]) =>
-    nextTip(tips, slug, Object.fromEntries(done.map((tip) => [tip, "2026-12-24"])))?.slug;
-  expect(next("b", "b")).toBe("c");
-  expect(next("b", "b", "c")).toBe("d");
-  expect(next("d", "d", "a")).toBe("b");
-  expect(next("b", "a", "b", "c", "d")).toBeUndefined();
-  expect(next("b", "a", "c", "d")).toBeUndefined();
 });

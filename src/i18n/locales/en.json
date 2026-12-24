@@ -121,12 +121,12 @@
       "free": "Free. No account.",
       "sections": {
         "test": "Official questions, explained in English. You pass with 17 of 33.",
-        "b1": "Learn words with cards. Exam tips are coming soon."
+        "b1": "Learn words with cards, and rules with mini lessons."
       },
       "question": "Try a question",
       "choose": "What would you like to do next?",
       "toTest": "Prepare for the citizenship test",
-      "toB1": "Learn B1 words",
+      "toB1": "Prepare for German B1",
       "returning": "Home page",
       "label": {
         "place": "Where you left off",
@@ -156,8 +156,7 @@
       "mistakesCount_other": "{{count}} questions",
       "examFacts": "33 questions, 60 min",
       "words": "{{number}} / {{total}} words",
-      "tips": "Exam tips",
-      "soon": "Coming soon"
+      "flashcards": "Vocabulary flashcards"
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
@@ -332,10 +331,9 @@
       "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "Deutsch B1: vocabulary flashcards | Deutschpass",
-      "description": "Vocabulary flashcards by topic for the German B1 exam, with English translations and example sentences.",
+      "title": "Deutsch B1: flashcards and mini lessons | Deutschpass",
+      "description": "Vocabulary flashcards by topic and mini lessons for the German B1 exam, explained in English.",
       "heading": "Deutsch B1",
-      "subtitle": "Vocabulary flashcards",
       "streak_one": "{{count}} day",
       "streak_other": "{{count}} days in a row",
       "week": {
@@ -353,7 +351,7 @@
       "done": "You have finished today's cards!",
       "nothingDue": "You have no cards to repeat today.",
       "continue": "Continue",
-      "decks": "Decks",
+      "decks": "Word decks",
       "started": "Words practiced:"
     },
     "deck": {
@@ -456,10 +454,10 @@
       "intro": "Words from all topics, mixed."
     },
     "tips": {
-      "title": "German B1 tips | Deutschpass",
-      "description": "Tips for B1 German: key tricks, short rules, and example sentences, explained in English.",
-      "heading": "Tips",
-      "subtitle": "Short rules and examples",
+      "title": "German B1 mini lessons | Deutschpass",
+      "description": "Mini lessons for B1 German: key tricks, short rules, example sentences, and exercises, explained in English.",
+      "heading": "Mini lessons",
+      "subtitle": "Short rules, examples, and questions",
       "groups": {
         "sentences": "Building sentences",
         "verbs": "Verbs and tenses",
@@ -467,10 +465,13 @@
         "topics": "Everyday topics",
         "writing-speaking": "Writing and speaking"
       },
-      "done": "{{number}} / {{total}} done"
+      "done": "{{number}} / {{total}} done",
+      "first": "Your first mini lesson",
+      "next": "Your next mini lesson",
+      "start": "Start the lesson"
     },
     "tip": {
-      "title": "{{tip}}: German B1 tip | Deutschpass",
+      "title": "{{tip}} | Deutsch B1 | Deutschpass",
       "description": "{{description}}",
       "trick": "Key trick",
       "mistake": "Common mistake",
@@ -485,7 +486,7 @@
       "start_one": "Try {{count}} question",
       "start_other": "Try {{count}} questions",
       "continue": "Go on with question {{number}}",
-      "back": "Back to the tip",
+      "back": "Back to the lesson",
       "exercise": {
         "gap": "Fill the gap",
         "build": "Build the sentence",
@@ -513,9 +514,8 @@
         "most": "Nice, you got most of them.",
         "few": "Take a quick look at the rules, then try again.",
         "toRules": "Look at the rules",
-        "next": "Next: {{tip}}",
-        "allDone": "You have finished all tips!",
-        "toList": "All tips",
+        "allDone": "You have finished all mini lessons!",
+        "toList": "All mini lessons",
         "again": "Try again"
       }
     },
@@ -524,7 +524,7 @@
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
       "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
-      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards for Deutsch B1. Practical tips are coming soon.",
+      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards and mini lessons for Deutsch B1.",
       "requirementsHeading": "Requirements for citizenship",
       "requirements": "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.",
       "bamf": "Official information: BAMF (in German)",

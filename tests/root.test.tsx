@@ -19,7 +19,7 @@ const PAGES = [
   ["/test/review", "review"],
   ["/b1", "b1"],
   ["/b1/mixed", "mixed"],
-  ["/b1/tips", "tips"],
+  ["/b1/lessons", "tips"],
   ["/about", "about"],
   ["/impressum", "impressum"],
   ["/datenschutz", "datenschutz"],
@@ -28,7 +28,7 @@ const PAGES = [
   ["/test/no-such-page", "notFound"],
   ["/b1/no-such-page", "notFound"],
   ["/b1/cards/no-such-deck", "notFound"],
-  ["/b1/tips/no-such-tip", "notFound"],
+  ["/b1/lessons/no-such-tip", "notFound"],
   ["/b1/cards", "notFound"], // only on Vercel, there is a redirect (D49)
 ] as const;
 

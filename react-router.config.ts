@@ -15,7 +15,7 @@ export default {
   prerender({ getStaticPaths }) {
     const pages = [
       ...namesIn("content/b1/decks").map((id) => `b1/cards/${id}`),
-      ...namesIn("content/b1/tips").map((slug) => `b1/tips/${slug}`),
+      ...namesIn("content/b1/tips").map((slug) => `b1/lessons/${slug}`),
     ];
     return [
       ...getStaticPaths(),

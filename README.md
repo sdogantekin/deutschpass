@@ -77,9 +77,9 @@ A noun without a plural has `"only": "singular"` instead of `plural`. A noun tha
 - The ids of removed cards and removed decks are never used again. A new card gets the number after the highest one ever used in its deck. If cards were removed, check the git history.
 - A card that moves to another deck gets a new id and loses its progress.
 
-## Tips
+## Mini lessons
 
-Each tip is one file, `content/b1/tips/<slug>.json`. The types in `src/b1/tip.ts` describe all fields, and D54 and D55 in `docs/decisions.md` have the rules. To add a tip, copy an existing file, choose a new `slug` (also the file name) and `order`, and set `status` to `draft`. German words in Turkish and English texts stand in `[square brackets]`. Never change or reuse a slug. Then run `npm run validate:content` and restart `npm run dev`.
+The code and the content call them tips. Each one is a file, `content/b1/tips/<slug>.json`. The types in `src/b1/tip.ts` describe all fields, and D54 and D55 in `docs/decisions.md` have the rules. To add a tip, copy an existing file, choose a new `slug` (also the file name) and `order`, and set `status` to `draft`. German words in Turkish and English texts stand in `[square brackets]`. Never change or reuse a slug. Then run `npm run validate:content` and restart `npm run dev`.
 
 ## Environment variables
 

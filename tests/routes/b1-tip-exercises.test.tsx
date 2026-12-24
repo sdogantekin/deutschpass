@@ -15,7 +15,7 @@ vi.mock("../../src/b1/tips", () => ({
 }));
 
 const KEY = "deutschpass.progress";
-const URL = "/en/b1/tips/eins";
+const URL = "/en/b1/lessons/eins";
 const DAY = "2026-12-28";
 
 let track: typeof import("../../src/analytics").track;
@@ -86,8 +86,9 @@ test("a round of five right answers is saved at the fifth answer, and sends two 
   expect(document.activeElement).toBe(task());
   expect(task().textContent).toBe("5 / 5 right");
   expect(main().textContent).toContain("Great, you got them all!");
-  const next = screen.getByRole("link", { name: "Next: Title zwei" });
-  expect(next.getAttribute("href")).toBe("/en/b1/tips/zwei");
+  expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Title zwei");
+  const next = screen.getByRole("link", { name: "Start the lesson" });
+  expect(next.getAttribute("href")).toBe("/en/b1/lessons/zwei");
   expect(events()).toHaveLength(2);
 });
 
@@ -102,8 +103,8 @@ test("a round with wrong answers also counts as done, and names the wrong exerci
   expect(saved().tips).toEqual({ eins: DAY });
   click("See the result");
   expect(task().textContent).toBe("0 / 5 right");
-  expect(main().textContent).not.toContain("Back to the tip");
-  expect(screen.getByRole("link", { name: "Next: Title zwei" })).toBeDefined();
+  expect(main().textContent).not.toContain("Back to the lesson");
+  expect(screen.getByRole("link", { name: "Your next mini lesson" })).toBeDefined();
 
   // A new round starts at the beginning and keeps the first day.
   vi.setSystemTime(new Date("2026-12-30T12:00"));
@@ -214,11 +215,11 @@ test("back to the tip keeps the round, and a language switch too", async () => {
   click("Try 5 questions");
   click("bleibe");
   click("Next");
-  click("Back to the tip");
+  click("Back to the lesson");
   expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
   expect(main().textContent).toContain("Say Hallo first.");
 
-  await act(() => router.navigate("/tr/b1/tips/eins"));
+  await act(() => router.navigate("/tr/b1/lessons/eins"));
   click("Devam et: 2. soru");
   expect(task().textContent).toContain("Yağarsa kalırım.");
   await act(() => router.navigate(URL));
@@ -231,27 +232,27 @@ test("another tip ends the round, and the list leads to the tip", async () => {
   const router = await open();
   click("Try 5 questions");
   click("bleibe");
-  await act(() => router.navigate("/en/b1/tips"));
+  await act(() => router.navigate("/en/b1/lessons"));
   await act(async () => fireEvent.click(screen.getByRole("link", { name: "Title eins" })));
   click("Go on with question 1");
   expect(document.activeElement).toBe(task());
   expect(main().textContent).toContain("Right!");
 
-  await act(() => router.navigate("/en/b1/tips/zwei"));
+  await act(() => router.navigate("/en/b1/lessons/zwei"));
   expect(screen.getByRole("button", { name: "Try 5 questions" })).toBeDefined();
   await act(() => router.navigate(URL));
   expect(screen.getByRole("button", { name: "Try 5 questions" })).toBeDefined();
 });
 
 test("after a result, the list opens the tip again, and the sign shows that it is done", async () => {
-  const router = await open("/en/b1/tips");
-  expect(main().textContent).toContain("Short rules and examples");
+  const router = await open("/en/b1/lessons");
+  expect(main().textContent).toContain("Short rules, examples, and questions");
   await act(() => router.navigate(URL));
   expect(main().textContent).not.toContain("Done");
   click("Try 5 questions");
   finish(true);
   click("See the result");
-  await act(() => router.navigate("/en/b1/tips"));
+  await act(() => router.navigate("/en/b1/lessons"));
 
   expect(main().textContent).toContain("1 / 2 done");
   expect(
@@ -270,15 +271,15 @@ test("if all tips are done, the result leads to the list, and unknown slugs do n
   click("Try 5 questions");
   finish(true);
   click("See the result");
-  expect(main().textContent).toContain("You have finished all tips!");
-  expect(screen.getByRole("link", { name: "All tips" }).getAttribute("href")).toBe("/en/b1/tips");
+  expect(main().textContent).toContain("You have finished all mini lessons!");
+  expect(screen.getByRole("link", { name: "All mini lessons" }).getAttribute("href")).toBe("/en/b1/lessons");
 
   // Not next to a bad result.
   click("Try again");
   finish(false);
   click("See the result");
-  expect(main().textContent).not.toContain("You have finished all tips!");
-  expect(screen.getByRole("link", { name: "All tips" })).toBeDefined();
+  expect(main().textContent).not.toContain("You have finished all mini lessons!");
+  expect(screen.getByRole("link", { name: "All mini lessons" })).toBeDefined();
 });
 
 test("the list counts only tips that exist", async () => {
@@ -286,13 +287,13 @@ test("the list counts only tips that exist", async () => {
     KEY,
     JSON.stringify({ ...emptyProgress(), tips: { zwei: DAY, gone: DAY } }),
   );
-  await open("/en/b1/tips");
+  await open("/en/b1/lessons");
   expect(main().textContent).toContain("1 / 2 done");
 });
 
 test.each([
   [2, ["eins-2", "eins-3", "eins-5"], "Look at the rules"],
-  [3, ["eins-2", "eins-5"], "Back to the tip"],
+  [3, ["eins-2", "eins-5"], "Back to the lesson"],
 ])("%i right answers: the event names the wrong ones, and the way back fits", async (number, wrong, back) => {
   await open();
   click("Try 5 questions");
@@ -319,7 +320,7 @@ test("back to the tip after the last answer: the tip is not completed twice", as
   await open();
   click("Try 5 questions");
   finish(true);
-  click("Back to the tip");
+  click("Back to the lesson");
   click("Go on with question 5");
   expect(within(main()).queryByRole("button", { name: "Wer" })).toBeNull();
   click("See the result");
@@ -405,7 +406,7 @@ test("without storage, the exercises still work", async () => {
   expect(events()[1]).toEqual(["tip_completed", { slug: "eins", wrong: [] }]);
   click("See the result");
   expect(task().textContent).toBe("5 / 5 right");
-  expect(screen.getByRole("link", { name: "Next: Title zwei" })).toBeDefined();
+  expect(screen.getByRole("link", { name: "Start the lesson" })).toBeDefined();
 });
 
 test("a tap right after something new has appeared is ignored, but not a quick one later", async () => {

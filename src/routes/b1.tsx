@@ -3,6 +3,7 @@ import { DECKS } from "../b1/decks";
 import { BackLink } from "../components/back-link";
 import { DailyGoal } from "../components/daily-goal";
 import { DeckLink } from "../components/deck-link";
+import { LessonsBox } from "../components/lessons-box";
 import { MarkGerman } from "../components/mark-german";
 import { MixedCards } from "../components/mixed-cards";
 import { PageHeading } from "../components/page-heading";
@@ -27,19 +28,19 @@ export default function B1() {
     <>
       <BackLink to="home" />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <div>
-          <PageHeading>
-            <MarkGerman>{t("pages.b1.heading")}</MarkGerman>
-          </PageHeading>
-          <p className="mt-1 text-muted">{t("pages.b1.subtitle")}</p>
-        </div>
+        <PageHeading>
+          <MarkGerman>{t("pages.b1.heading")}</MarkGerman>
+        </PageHeading>
         <Streak />
       </div>
       <Week />
       {/* Its height depends on the progress, so app.css hides it from users with
           saved progress until that is known. Then nothing moves. */}
       <div className={`mt-5 ${isReady ? "" : "until-known"}`}>
-        <MixedCards />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <MixedCards />
+          <LessonsBox />
+        </div>
         <section className="mt-8">
           <h2 className="text-xl font-bold">{t("pages.b1.decks")}</h2>
           <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">

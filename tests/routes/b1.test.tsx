@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { FACTS } from "../../src/content-facts";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import { createDeck } from "../fixtures/cards";
 
@@ -226,11 +227,37 @@ test("the day names are right west of UTC too", async () => {
   expect(main().querySelector("ul li [aria-hidden]")!.textContent).toBe("Mon");
 });
 
-test("a line says that the page is about word cards", async () => {
-  await open();
-  expect(screen.getByText("Vocabulary flashcards")).toBeDefined();
+const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
+const LESSONS = FACTS.tips.length;
+const allLessons = Object.fromEntries(FACTS.tips.map(({ slug }) => [slug, TODAY]));
+
+test.each<[string, Progress["tips"], string[], [string, string][]]>([
+  [
+    "none", {}, ["Kısa kurallar, örnekler ve sorular", "İlk mini ders", LESSON.title.tr],
+    [["Derse başla", `/${LESSON.slug}`], ["Tüm mini dersler", ""]],
+  ],
+  [
+    "one", { [LESSON.slug]: TODAY, gone: TODAY }, [`1 / ${LESSONS} tamamlandı`, "Sıradaki mini ders", NEXT.title.tr],
+    [["Derse başla", `/${NEXT.slug}`], ["Tüm mini dersler", ""]],
+  ],
+  ["all", allLessons, [`${LESSONS} / ${LESSONS} tamamlandı`], [["Tüm mini dersler", ""]]],
+])("the box of the mini lessons with %s done", async (_, tips, texts, links) => {
+  save({ tips });
   await open("/tr/b1");
-  expect(screen.getByText("Kelime kartları")).toBeDefined();
+  const box = within(screen.getByRole("heading", { name: "Mini dersler" }).parentElement!);
+  for (const text of texts) expect(box.getByText(text)).toBeDefined();
+  expect(
+    box.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")]),
+  ).toEqual(links.map(([name, path]) => [name, `/tr/b1/lessons${path}`]));
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("the link to a lesson opens the lesson, not its running exercises", async () => {
+  await open("/en/b1");
+  const { startTipSession } = await import("../../src/b1/tip-session");
+  act(() => startTipSession(LESSON.slug, 5));
+  await act(async () => fireEvent.click(screen.getByRole("link", { name: "Start the lesson" })));
+  expect(screen.getByRole("button", { name: "Go on with question 1" })).toBeDefined();
 });
 
 test("done, today, and open have different signs, and a missed day looks open", async () => {

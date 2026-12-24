@@ -5,7 +5,7 @@ import { LANGUAGES } from "../../src/i18n/language";
 import { openApp } from "../app";
 
 test.each(LANGUAGES)("the list in %s has every tip under its group", (language) => {
-  openApp(`/${language}/b1/tips`);
+  openApp(`/${language}/b1/lessons`);
   const main = within(screen.getByRole("main"));
 
   const groups = [...new Set(FACTS.tips.map(({ group }) => group))];
@@ -26,7 +26,7 @@ test.each(LANGUAGES)("the list in %s has every tip under its group", (language) 
       FACTS.tips
         .filter((tip) => tip.group === group)
         .map(({ slug, title, description }) => [
-          `/${language}/b1/tips/${slug}`,
+          `/${language}/b1/lessons/${slug}`,
           title[language] + description[language],
         ]),
     ),
@@ -36,7 +36,7 @@ test.each(LANGUAGES)("the list in %s has every tip under its group", (language) 
 test("a group without a tip is not shown", async () => {
   const tips = [...FACTS.tips];
   vi.spyOn(FACTS, "tips", "get").mockReturnValue(tips.slice(0, 1));
-  openApp("/en/b1/tips");
+  openApp("/en/b1/lessons");
 
   expect(
     within(screen.getByRole("main")).getAllByRole("heading", { level: 2 }),

@@ -10,9 +10,10 @@ export function MarkedText({
   children: string;
 }) {
   // split() with one capture group puts the marks at the odd positions.
+  // An ending like "-en" must not break after its hyphen.
   return children.split(/\[([^\]]*)\]/).map((part, index) =>
     index % 2 === 1 ? (
-      <b key={index} lang="de" className={`font-bold ${className}`}>
+      <b key={index} lang="de" className={`font-bold ${part.startsWith("-") ? "whitespace-nowrap" : ""} ${className}`}>
         {part}
       </b>
     ) : (

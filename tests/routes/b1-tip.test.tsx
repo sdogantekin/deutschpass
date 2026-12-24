@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 /** Opens the page with a new copy of the app, like a new visit. */
-async function open(url = "/en/b1/tips/eins") {
+async function open(url = "/en/b1/lessons/eins") {
   cleanup();
   vi.resetModules();
   ({ track } = await import("../../src/analytics"));
@@ -51,7 +51,7 @@ test.each([
   ["tr", ["Püf noktası", "Kural bir", "Kural iki", "Sık yapılan hata", "Hazır cümleler", "Bu konunun kelimeleri"]],
   ["en", ["Key trick", "Rule one", "Rule two", "Common mistake", "Ready phrases", "Words for this topic"]],
 ] as const)("the page in %s has all parts and no brackets", async (language, headings) => {
-  await open(`/${language}/b1/tips/eins`);
+  await open(`/${language}/b1/lessons/eins`);
 
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(tips[0].title[language]);
   expect(
@@ -67,7 +67,7 @@ test.each([
   expect(hrefs).toEqual([
     `/${language}`,
     `/${language}/b1`,
-    `/${language}/b1/tips`,
+    `/${language}/b1/lessons`,
     "#phrases",
     `/${language}/b1/cards/arbeit`,
   ]);
@@ -205,10 +205,10 @@ test("tip_opened is sent once per tip and visit, also after a language switch", 
   const router = await open();
   expect(events()).toEqual([["tip_opened", { slug: "eins" }]]);
 
-  await act(() => router.navigate("/tr/b1/tips/eins"));
-  await act(() => router.navigate("/tr/b1/tips/zwei"));
-  await act(() => router.navigate("/tr/b1/tips"));
-  await act(() => router.navigate("/tr/b1/tips/eins"));
+  await act(() => router.navigate("/tr/b1/lessons/eins"));
+  await act(() => router.navigate("/tr/b1/lessons/zwei"));
+  await act(() => router.navigate("/tr/b1/lessons"));
+  await act(() => router.navigate("/tr/b1/lessons/eins"));
   expect(events()).toEqual([
     ["tip_opened", { slug: "eins" }],
     ["tip_opened", { slug: "zwei" }],
@@ -219,17 +219,17 @@ test("tip_opened is sent once per tip and visit, also after a language switch", 
 });
 
 test("the list and an unknown slug send nothing", async () => {
-  await open("/en/b1/tips");
+  await open("/en/b1/lessons");
   expect(track).not.toHaveBeenCalled();
-  await open("/en/b1/tips/Eins");
+  await open("/en/b1/lessons/Eins");
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Page not found");
   expect(track).not.toHaveBeenCalled();
 });
 
 test("the title and the description of the page come from the tip", async () => {
   const { metaOf } = await import("../app");
-  expect(metaOf("/tr/b1/tips/eins")).toEqual([
-    { title: "Başlık eins: Almanca B1 ipucu | Deutschpass" },
+  expect(metaOf("/tr/b1/lessons/eins")).toEqual([
+    { title: "Başlık eins | Deutsch B1 | Deutschpass" },
     { name: "description", content: "Açıklama & eins" },
   ]);
 });
@@ -248,8 +248,8 @@ test("every tip of the app can be prerendered in both languages, without an even
       page.innerHTML = renderToString(
         <RouterProvider
           router={createMemoryRouter(
-            [{ path: `/${language}/b1/tips/:slug`, Component: B1Tip }],
-            { initialEntries: [`/${language}/b1/tips/${tip.slug}`] },
+            [{ path: `/${language}/b1/lessons/:slug`, Component: B1Tip }],
+            { initialEntries: [`/${language}/b1/lessons/${tip.slug}`] },
           )}
         />,
       );

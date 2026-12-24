@@ -61,7 +61,7 @@ export function TipTable({
         <tbody className="divide-y divide-line">
           {table.rows.map(([name, ...cells], row) => (
             <tr key={row} className="align-top">
-              <th scope="row" lang={langOf(name)} className={CELL}>
+              <th scope="row" lang={langOf(name)} className={`${CELL} hyphens-none`}>
                 <CellText cell={name} language={language} />
               </th>
               {cells.map((cell, index) => (
