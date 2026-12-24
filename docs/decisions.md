@@ -1304,3 +1304,10 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Decided by `product-analyst`** (2026-12-24): `group` is dropped, and `wrong` (ids of the exercises) replaces `correct`. `docs/tracking-plan.md` counts, not the proposal above.
 - Consequences: The saved data changes only in M3-04.
 - Date: 2026-12-24 (architect)
+
+## D59: "Mini lessons" instead of "tips"
+
+- Context: At checkpoint 1 the human doubted the name "İpuçları". A tip sounds like one piece of advice, but each page has rules, examples, and 5 exercises.
+- Decision: The user sees "Mini dersler" / "Mini lessons". The box with the key trick stays "Püf noktası". The address becomes `/b1/lessons`, now, because nothing is in production yet and a later change would need redirects. Names in code, content folder, saved data (`tips`), and events (`tip_*`) stay, because users do not see them and a change would only cost a migration.
+- Consequences: Replaces the addresses in D56. Done in M3-08 together with the entry points.
+- Date: 2026-12-24 (name: human, details: orchestrator)

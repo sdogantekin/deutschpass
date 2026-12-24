@@ -57,8 +57,8 @@ Routes:
 - `/b1` B1 home: streak and week, mixed deck, deck list
 - `/b1/mixed` Mixed session
 - `/b1/cards/:deckId` Flashcard session
-- `/b1/tips` Tips list
-- `/b1/tips/:slug` Single tip page
+- `/b1/lessons` Mini lessons list ("tips" in the code)
+- `/b1/lessons/:slug` Single mini lesson
 - `/about`, `/impressum`, `/datenschutz` (legal pages, see section 8)
 
 ## 4. Module A: Einbürgerungstest
@@ -166,7 +166,9 @@ type Deck = { id: string; title: { tr: string; en: string; de: string }; descrip
 - Rating a card updates its next due date according to the chosen algorithm, covered by unit tests.
 - Progress survives a page reload.
 
-### 5.2 Tips and tricks
+### 5.2 Mini lessons (tips and tricks)
+
+The user sees "Mini dersler" / "Mini lessons". In the code, the content, and the events they are called tips.
 
 **Content**
 - 20 topics from the owner's own topic sheets, one tip per topic. Topics and rules come from the sheets, example sentences and exercises are original.
