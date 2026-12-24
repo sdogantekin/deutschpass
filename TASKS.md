@@ -264,6 +264,14 @@ From the human's test of M2c (2026-12-24). The three mockups (home page for new 
 
 M3 must replace "Tips are coming soon" on the home page and the About page with the real tips.
 
+## M2e: First visit and the way back
+
+From the human's three questions after M2d (2026-12-24). The mockup and a new version on the fixed preview address are approved by the human (2026-12-24). Decision: D52. Branch `new-user-flow`.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2e-01 | Sections before the question, choice after it, path to the home page | `frontend-dev` | IN_PROGRESS | 0 | D52. At 375 x 629px both sections are completely in view on the first visit. After the answer the user chooses a section. From every page below a section, the home page is one tap away. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
