@@ -335,8 +335,8 @@ Guess the German word of a flashcard letter by letter, from its meaning. Address
 
 | Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|------|-------|--------|--------|---------------------|-------|
-| M3b-01 | Rules, choice of words, events | `architect`, `product-analyst` | IN PROGRESS | 0 | Decision record; events in the tracking plan without personal data | |
-| M3b-02 | Game logic and page, link on Deutsch B1 | `frontend-dev` | PLANNED | 0 | As above; TR and EN; usable by touch, keyboard, and screen reader; keys fit at 320px; no change of the saved data | Reviewers: code, UI, `product-analyst` |
+| M3b-01 | Rules, choice of words, events | `architect`, `product-analyst` | DONE | 0 | Decision record; events in the tracking plan without personal data | D61. With exactly 5 started words a new round has the same 5 (P18). "Paket", "Instrument", "Patient" stay in, although their meaning shows the word. |
+| M3b-02 | Game logic and page, link on Deutsch B1 | `frontend-dev` | IN PROGRESS | 0 | As above; TR and EN; usable by touch, keyboard, and screen reader; keys fit at 320px; no change of the saved data | Reviewers: code, UI, `product-analyst` |
 | M3b-03 | Tests of the whole flow, metrics | `qa-tester` | PLANNED | 0 | All 316 real words can be solved; a round changes nothing in the saved data | |
 | | **Checkpoint: the human tries it on the preview** | | | | | |
 
