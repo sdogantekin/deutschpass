@@ -1,17 +1,20 @@
 import type { Rating } from "../b1/card";
 import type { StateCode } from "../citizenship/question";
-import type { ContentLanguage } from "../progress";
 
 // Must match docs/tracking-plan.md. Add an event only when it is in use.
 export type AnalyticsEvents = {
-  module_selected: { module: "citizenship_test" | "b1" };
+  module_selected: {
+    module: "citizenship_test" | "b1";
+    source: "section" | "continue" | "first_question"; // the element on the home page
+  };
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
   state_selected: { state: StateCode };
-  content_language_mode_changed: { mode: ContentLanguage };
   question_answered: {
     scope: "general" | "state";
     question_id: string;
     correct: boolean;
+    source: "home" | "practice";
+    translation: "tr" | "en" | "hidden"; // what the user could see
   };
   question_bookmarked: { question_id: string };
   review_session_started: { type: "wrong" | "bookmarked"; count: number };
@@ -27,11 +30,14 @@ export type AnalyticsEvents = {
     deck_id: string;
     due_count: number;
     new_count: number;
+    beyond_goal: boolean;
   };
   flashcard_rated: { deck_id: string; rating: Rating; is_new: boolean };
   flashcard_session_completed: {
     deck_id: string;
     cards_reviewed: number;
     duration_sec: number;
+    next_step: "practice" | "more_cards" | "tomorrow";
   };
+  flashcard_practice_started: { deck_id: string };
 };

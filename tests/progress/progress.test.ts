@@ -5,6 +5,7 @@ import {
   parseProgress,
 } from "../../src/progress/progress";
 import { fullProgress } from "../fixtures/progress";
+import progressV2 from "../fixtures/progress-v2.json";
 
 const parse = (value: unknown) => parseProgress(JSON.stringify(value));
 
@@ -93,6 +94,16 @@ test.each([
   ["cardDay", { ...cardDay, newCards: -1 }],
   ["cardDay", { ...cardDay, streak: 0 }],
   ["cardDay", { ...cardDay, streak: null }],
+  ["cardsByDay", undefined],
+  ["cardsByDay", null],
+  ["cardsByDay", [14]],
+  ["cardsByDay", { "2026-12-22": 14, "2026-02-30": 5 }],
+  ["cardsByDay", { "2026-12-22": 14, today: 5 }],
+  ["cardsByDay", { "2026-12-22": 0 }],
+  ["cardsByDay", { "2026-12-22": -1 }],
+  ["cardsByDay", { "2026-12-22": 1.5 }],
+  ["cardsByDay", { "2026-12-22": "14" }],
+  ["cardsByDay", { "2026-12-22": null }],
 ] as const)("an invalid %s falls back alone: %j", (field, value) => {
   expect(parse({ ...fullProgress(), [field]: value })).toEqual({
     status: "ok",
@@ -102,7 +113,7 @@ test.each([
 });
 
 test("data of a newer version is recognized and not interpreted", () => {
-  expect(parse({ version: 3, anything: true })).toEqual({ status: "newer" });
+  expect(parse({ version: 4, anything: true })).toEqual({ status: "newer" });
 });
 
 test("migration runs each missing step once and in order", () => {
@@ -135,6 +146,7 @@ test("old data is migrated on reading", () => {
   expect(
     parseProgress(old, {
       1: ({ marked, ...data }) => ({ ...data, bookmarks: marked }),
+      2: (data) => data,
     }),
   ).toEqual({ status: "ok", progress: fullProgress(), damaged: false });
 });
@@ -173,14 +185,32 @@ test("a full version 1 is migrated without loss, and gets the defaults", () => {
     status: "ok",
     progress: {
       ...version1,
-      version: 2,
+      version: 3,
       study: { scope: "general", positions: { general: 0, state: 0 } },
       cards: {},
       newCardLimit: 10,
       cardDay: null,
+      cardsByDay: {},
     },
     damaged: false,
   });
+});
+
+test("a full version 2 is migrated without loss, and no numbers are made up", () => {
+  const { version, ...version2 } = progressV2;
+  expect(version).toBe(2);
+  expect(Object.keys(version2.cards).length).toBeGreaterThan(0);
+  expect(parse(progressV2)).toEqual({
+    status: "ok",
+    progress: { ...version2, version: 3, cardsByDay: {} },
+    damaged: false,
+  });
+});
+
+test("a field of version 3 in data of version 2 is not trusted", () => {
+  expect(parse({ ...progressV2, cardsByDay: { "2026-12-23": 99 } })).toEqual(
+    parse(progressV2),
+  );
 });
 
 test("a damaged field of version 1 falls back alone during the migration", () => {

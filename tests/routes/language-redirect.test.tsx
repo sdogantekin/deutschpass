@@ -21,8 +21,8 @@ function setBrowserLanguage(language: string) {
 }
 
 const HOME_TEXT = {
-  tr: /^Vatandaşlık testine ve B1 sınavına/,
-  en: /^Free preparation for the citizenship test/,
+  tr: "Ücretsiz. Üyelik yok.",
+  en: "Free. No account.",
 };
 
 test.each([

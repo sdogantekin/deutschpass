@@ -1,5 +1,6 @@
 import type { ExamAttempt, Progress } from "../progress/progress";
-import type { Question } from "./question";
+import type { Question, StateCode } from "./question";
+import { isOnWrongList } from "./results";
 
 const READINESS_EXAMS = 3;
 
@@ -27,10 +28,21 @@ export function countAnswered({
   state,
   results,
 }: Pick<Progress, "state" | "results">): number {
+  return Object.keys(results).filter((id) => isInScope(id, state)).length;
+}
+
+/** Questions on the wrong list, counted like above, so the same as on the review page. */
+export function countWrong({
+  state,
+  results,
+}: Pick<Progress, "state" | "results">): number {
   return Object.keys(results).filter(
-    (id) =>
-      id.startsWith("gen-") || (state !== null && id.startsWith(`${state}-`)),
+    (id) => isInScope(id, state) && isOnWrongList(results[id]),
   ).length;
+}
+
+function isInScope(id: string, state: StateCode | null): boolean {
+  return id.startsWith("gen-") || (state !== null && id.startsWith(`${state}-`));
 }
 
 /** Rounded down, so that 100 means no wrong answer. Null without answers. */

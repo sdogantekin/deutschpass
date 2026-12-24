@@ -23,6 +23,8 @@ npm ci
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
+The app reads a few facts about the content when Vite starts, for example the number of questions. So restart `npm run dev` after a change in `content/`.
+
 ## Question catalog
 
 These scripts need the source files, which are not in the repository. `docs/sources.md` has the URLs. Save them as `.sources/raw/bamf/katalog.pdf` and `.sources/raw/gii/anlage_1.html`. The scripts stop if a checksum is different. The parser also needs `pdftotext` (`brew install poppler`).
@@ -58,11 +60,14 @@ Each deck is one file, `content/b1/decks/<deck id>.json`. The types in `src/b1/c
   "tr": "başvuru",
   "en": "application",
   "exampleDe": "Ich muss den Antrag bis Freitag abgeben.",
+  "exampleMarked": "Ich muss den [Antrag] bis Freitag abgeben.",
   "exampleTr": "Başvuruyu cumaya kadar teslim etmem gerekiyor.",
   "exampleEn": "I have to hand in the application by Friday.",
   "status": "draft"
 }
 ```
+
+`exampleMarked` is a copy of `exampleDe` with square brackets around the word of the card, which the app shows in bold; a separated verb has two marks: `[tut] mir der Nacken [weh]`.
 
 A noun without a plural has `"only": "singular"` instead of `plural`. A noun that exists only in the plural has `"only": "plural"` and the article `die`. A noun for a person with the article `der` also has `feminine`, if a common feminine form exists (not for `Gast`): the singular without article, for example `"feminine": "Kollegin"`. It can be the same as `de` (der/die Angestellte), and the feminine form gets no card of its own. Verbs can have `forms`, for example `"ging, ist gegangen"`.
 
@@ -78,7 +83,7 @@ Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which
 
 ## Preview
 
-Previews are made with the Vercel CLI. Link the folder once, then deploy:
+Previews are made with the Vercel CLI. You need access to the Vercel team and `jq`. Link the folder once (it asks for a login first), then deploy:
 
 ```
 npx vercel link --project deutschpass
@@ -88,7 +93,16 @@ npx vercel deploy
 
 The second command is a check and uploads nothing. It prints every file that would be uploaded but is not in git, so it must print nothing, not even an error. If it prints something, do not deploy, and fix `.vercelignore` first. The CLI did not follow `.gitignore` (M2-13), so add every new entry of `.gitignore` to `.vercelignore` too.
 
-Anyone with a preview link can open it. Vercel sends `X-Robots-Tag: noindex` on preview URLs, so search engines should not list them. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
+Every deployment gets its own new URL. After every deploy, point the fixed address, https://deutschpass-onizleme.vercel.app, to the URL that `npx vercel deploy` printed, or it keeps showing the old version. Then check the header:
+
+```
+npx vercel alias set <preview url> deutschpass-onizleme.vercel.app --scope yoshi-f34b
+curl -sI https://deutschpass-onizleme.vercel.app/tr | grep -i x-robots-tag
+```
+
+The last command must print `x-robots-tag: noindex`. If it does not, remove the address with `npx vercel alias rm deutschpass-onizleme.vercel.app --scope yoshi-f34b` until the rule works. Use the fixed address for trying things out: the browser stores progress per address, so there it survives new previews.
+
+Anyone with a preview link can open it. Search engines should not list previews: Vercel sends `X-Robots-Tag: noindex` on the generated URLs, but not on the fixed address, so a rule in `vercel.json` sends it there. The rule is only for this host and does not affect a production domain. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
 
 Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`, in case the GitHub repository is connected later. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
 

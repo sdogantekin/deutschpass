@@ -1,9 +1,16 @@
-import { useRef, useState, type RefObject } from "react";
+import {
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import { useLocation } from "react-router";
 import { track } from "../analytics";
 import { recordPracticeAnswer } from "../citizenship/actions";
 import { activeContentLanguage } from "../citizenship/content-language";
 import {
+  nextPractice,
   selectPractice,
   type PracticeOptions,
 } from "../citizenship/practice";
@@ -21,12 +28,13 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { isFirstClick } from "../lib/double-click";
+import { takeStartRequest } from "../lib/start-request";
 import type { Progress } from "../progress";
+import { AnswerFeedback } from "./answer-feedback";
 import { BookmarkToggle } from "./bookmark-toggle";
 import { PracticeStart } from "./practice-start";
 import { PracticeSummary } from "./practice-summary";
 import { QuestionView } from "./question-view";
-import { SettingsLink } from "./settings-link";
 import { StepButtons } from "./step-buttons";
 
 /** The start screen, the running session, or its summary. */
@@ -45,6 +53,17 @@ export function Practice({
     filter: "all",
     order: "random",
   });
+
+  // The user came to start at once. A running session goes on (D46).
+  const startIfRequested = useEffectEvent(() => {
+    if (!takeStartRequest("practice")) return;
+    if (session && session.position < session.questionIds.length) return;
+    startPracticeSession(
+      nextPractice(catalog, progress, Math.random),
+      progress.state,
+    );
+  });
+  useLayoutEffect(() => startIfRequested(), []);
 
   function handleStart() {
     const ids = selectPractice(catalog, progress, options, Math.random);
@@ -106,6 +125,7 @@ function Session({
   const feedback = useRef<HTMLParagraphElement>(null);
   const { position, answers } = session;
   const chosen = answers[position];
+  const contentLanguage = activeContentLanguage(savedLanguage, language);
   const isLast = position === answers.length - 1;
 
   function handleChoose(index: number) {
@@ -125,6 +145,8 @@ function Session({
       scope: question.scope,
       question_id: question.id,
       correct,
+      source: "practice",
+      translation: contentLanguage === "de" ? "hidden" : language,
     });
   }
 
@@ -136,29 +158,16 @@ function Session({
           number: position + 1,
           total: answers.length,
         })}
-        contentLanguage={activeContentLanguage(savedLanguage, language)}
+        contentLanguage={contentLanguage}
         headingRef={heading}
         {...(chosen === null ? { onChoose: handleChoose } : { chosen })}
         feedback={
           chosen !== null && (
-            <p ref={feedback} tabIndex={-1} className="mt-5 scroll-mb-4">
-              <strong>
-                {t(
-                  chosen === question.correctIndex
-                    ? "question.feedback.correct"
-                    : "question.feedback.wrong",
-                )}
-              </strong>
-              {chosen !== question.correctIndex && (
-                <>
-                  {" "}
-                  {t("question.correctAnswer")}:{" "}
-                  <span lang="de">
-                    {question.answers[question.correctIndex].de}
-                  </span>
-                </>
-              )}
-            </p>
+            <AnswerFeedback
+              question={question}
+              chosen={chosen}
+              feedbackRef={feedback}
+            />
           )
         }
       />
@@ -178,19 +187,15 @@ function Session({
         }}
         nextLabel={isLast ? t("pages.practice.finish") : undefined}
       />
-      <div className="mt-4 flex flex-wrap items-center gap-x-6">
-        {!isLast && (
-          <button
-            type="button"
-            onClick={() => changeAndFocus(endPracticeSession, heading)}
-            className="min-h-11 text-link underline underline-offset-4"
-          >
-            {t("pages.practice.end")}
-          </button>
-        )}
-        {/* Another state would end the session. */}
-        <SettingsLink onlyLanguage />
-      </div>
+      {!isLast && (
+        <button
+          type="button"
+          onClick={() => changeAndFocus(endPracticeSession, heading)}
+          className="mt-4 min-h-11 text-link underline underline-offset-4"
+        >
+          {t("pages.practice.end")}
+        </button>
+      )}
     </>
   );
 }

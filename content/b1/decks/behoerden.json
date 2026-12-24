@@ -17,6 +17,7 @@
       "tr": "randevu",
       "en": "appointment",
       "exampleDe": "Ich habe morgen um neun Uhr einen Termin beim Bürgeramt.",
+      "exampleMarked": "Ich habe morgen um neun Uhr einen [Termin] beim Bürgeramt.",
       "exampleTr": "Yarın saat dokuzda Bürgeramt'ta randevum var.",
       "exampleEn": "I have an appointment at the citizens' office at nine tomorrow.",
       "status": "draft"
@@ -31,6 +32,7 @@
       "tr": "başvuru",
       "en": "application",
       "exampleDe": "Wenn Sie den Antrag online stellen, sparen Sie viel Zeit.",
+      "exampleMarked": "Wenn Sie den [Antrag] online stellen, sparen Sie viel Zeit.",
       "exampleTr": "Başvuruyu internetten yaparsanız çok zaman kazanırsınız.",
       "exampleEn": "If you submit the application online, you save a lot of time.",
       "status": "draft"
@@ -45,6 +47,7 @@
       "tr": "form",
       "en": "form",
       "exampleDe": "Könnten Sie mir bitte dieses Formular erklären?",
+      "exampleMarked": "Könnten Sie mir bitte dieses [Formular] erklären?",
       "exampleTr": "Bana bu formu açıklayabilir misiniz lütfen?",
       "exampleEn": "Could you please explain this form to me?",
       "status": "draft"
@@ -58,6 +61,7 @@
       "tr": "doldurmak",
       "en": "to fill in",
       "exampleDe": "Murat hat das Formular schon zu Hause ausgefüllt.",
+      "exampleMarked": "Murat hat das Formular schon zu Hause [ausgefüllt].",
       "exampleTr": "Murat formu daha evdeyken doldurmuş.",
       "exampleEn": "Murat already filled in the form at home.",
       "status": "draft"
@@ -72,6 +76,7 @@
       "tr": "belgeler, evrak",
       "en": "documents, papers",
       "exampleDe": "Bringen Sie bitte alle Unterlagen zum Termin mit.",
+      "exampleMarked": "Bringen Sie bitte alle [Unterlagen] zum Termin mit.",
       "exampleTr": "Lütfen bütün belgeleri randevuya getirin.",
       "exampleEn": "Please bring all the documents to your appointment.",
       "status": "draft"
@@ -86,6 +91,7 @@
       "tr": "kimlik",
       "en": "ID, identity card",
       "exampleDe": "Am Eingang musste ich meinen Ausweis zeigen.",
+      "exampleMarked": "Am Eingang musste ich meinen [Ausweis] zeigen.",
       "exampleTr": "Girişte kimliğimi göstermem gerekti.",
       "exampleEn": "I had to show my ID at the entrance.",
       "status": "draft"
@@ -99,6 +105,7 @@
       "tr": "imzalamak",
       "en": "to sign",
       "exampleDe": "Vergessen Sie nicht, den Antrag auf der letzten Seite zu unterschreiben.",
+      "exampleMarked": "Vergessen Sie nicht, den Antrag auf der letzten Seite zu [unterschreiben].",
       "exampleTr": "Başvurunun son sayfasını imzalamayı unutmayın.",
       "exampleEn": "Don't forget to sign the application on the last page.",
       "status": "draft"
@@ -112,6 +119,7 @@
       "tr": "(bir şey için) başvurmak, talep etmek",
       "en": "to apply for",
       "exampleDe": "Elif möchte für ihre Tochter einen neuen Pass beantragen.",
+      "exampleMarked": "Elif möchte für ihre Tochter einen neuen Pass [beantragen].",
       "exampleTr": "Elif, kızı için yeni pasaport başvurusu yapmak istiyor.",
       "exampleEn": "Elif would like to apply for a new passport for her daughter.",
       "status": "draft"
@@ -124,6 +132,7 @@
       "tr": "randevu almak",
       "en": "to make an appointment",
       "exampleDe": "Guten Tag, ich möchte gern einen Termin vereinbaren.",
+      "exampleMarked": "Guten Tag, ich möchte gern [einen Termin vereinbaren].",
       "exampleTr": "İyi günler, randevu almak istiyorum.",
       "exampleEn": "Hello, I would like to make an appointment.",
       "status": "draft"
@@ -138,6 +147,7 @@
       "tr": "resmî daire, resmî makam",
       "en": "authority, public office",
       "exampleDe": "Nicht jede Behörde hat am Nachmittag geöffnet.",
+      "exampleMarked": "Nicht jede [Behörde] hat am Nachmittag geöffnet.",
       "exampleTr": "Her resmî daire öğleden sonra açık olmuyor.",
       "exampleEn": "Not every public office is open in the afternoon.",
       "status": "draft"
@@ -151,6 +161,7 @@
       "tr": "kaydolmak, adres kaydı yaptırmak",
       "en": "to register",
       "exampleDe": "Hast du dich nach dem Umzug schon beim Bürgeramt angemeldet?",
+      "exampleMarked": "Hast du dich nach dem Umzug schon beim Bürgeramt [angemeldet]?",
       "exampleTr": "Taşındıktan sonra Bürgeramt'ta adres kaydını yaptırdın mı?",
       "exampleEn": "Have you registered at the citizens' office since you moved?",
       "status": "draft"
@@ -165,6 +176,7 @@
       "tr": "süre, son tarih",
       "en": "deadline, time limit",
       "exampleDe": "Ich habe nicht gewusst, dass die Frist am Montag endet.",
+      "exampleMarked": "Ich habe nicht gewusst, dass die [Frist] am Montag endet.",
       "exampleTr": "Sürenin pazartesi günü dolacağını bilmiyordum.",
       "exampleEn": "I didn't know that the deadline was on Monday.",
       "status": "draft"
@@ -179,6 +191,7 @@
       "tr": "oturma izni",
       "en": "residence permit",
       "exampleDe": "Mein Aufenthaltstitel läuft im Herbst ab, deshalb brauche ich einen Termin.",
+      "exampleMarked": "Mein [Aufenthaltstitel] läuft im Herbst ab, deshalb brauche ich einen Termin.",
       "exampleTr": "Oturma iznimin süresi sonbaharda doluyor, bu yüzden randevu almam gerekiyor.",
       "exampleEn": "My residence permit expires in the autumn, so I need an appointment.",
       "status": "draft"
@@ -192,6 +205,7 @@
       "tr": "teslim etmek",
       "en": "to hand in",
       "exampleDe": "Kann ich den Antrag auch bei Ihrer Kollegin abgeben?",
+      "exampleMarked": "Kann ich den Antrag auch bei Ihrer Kollegin [abgeben]?",
       "exampleTr": "Başvuruyu iş arkadaşınıza da teslim edebilir miyim?",
       "exampleEn": "Can I also hand the application in to your colleague?",
       "status": "draft"
@@ -205,6 +219,7 @@
       "tr": "uzatmak",
       "en": "to extend, to renew",
       "exampleDe": "Kann man diese Frist um eine Woche verlängern?",
+      "exampleMarked": "Kann man diese Frist um eine Woche [verlängern]?",
       "exampleTr": "Bu süre bir hafta uzatılabilir mi?",
       "exampleEn": "Can this deadline be extended by a week?",
       "status": "draft"
@@ -219,6 +234,7 @@
       "tr": "harç, ücret",
       "en": "fee",
       "exampleDe": "Die Gebühr für den neuen Ausweis können Sie mit Karte bezahlen.",
+      "exampleMarked": "Die [Gebühr] für den neuen Ausweis können Sie mit Karte bezahlen.",
       "exampleTr": "Yeni kimliğin harcını kartla ödeyebilirsiniz.",
       "exampleEn": "You can pay the fee for the new ID by card.",
       "status": "draft"
@@ -231,6 +247,7 @@
       "tr": "yetkili, sorumlu",
       "en": "responsible, in charge",
       "exampleDe": "Entschuldigung, wer ist hier für Führerscheine zuständig?",
+      "exampleMarked": "Entschuldigung, wer ist hier für Führerscheine [zuständig]?",
       "exampleTr": "Affedersiniz, burada ehliyet işlerine kim bakıyor?",
       "exampleEn": "Excuse me, who is responsible for driving licences here?",
       "status": "draft"
@@ -243,6 +260,7 @@
       "tr": "geçerli",
       "en": "valid",
       "exampleDe": "Ihr Ausweis ist nur noch bis März gültig.",
+      "exampleMarked": "Ihr Ausweis ist nur noch bis März [gültig].",
       "exampleTr": "Kimliğiniz yalnızca mart ayına kadar geçerli.",
       "exampleEn": "Your ID is only valid until March.",
       "status": "draft"
@@ -257,6 +275,7 @@
       "tr": "belge, yazı (bir kurumdan veya işverenden alınan)",
       "en": "certificate, written confirmation",
       "exampleDe": "Für die Krankenkasse brauche ich eine Bescheinigung von meinem Arbeitgeber.",
+      "exampleMarked": "Für die Krankenkasse brauche ich eine [Bescheinigung] von meinem Arbeitgeber.",
       "exampleTr": "Sağlık sigortası kurumu için işverenimden bir belge almam gerekiyor.",
       "exampleEn": "I need a certificate from my employer for my health insurance company.",
       "status": "draft"
@@ -271,6 +290,7 @@
       "tr": "kanıt, kanıtlayıcı belge",
       "en": "proof, evidence",
       "exampleDe": "Haben Sie einen Nachweis über Ihre Deutschkenntnisse dabei?",
+      "exampleMarked": "Haben Sie einen [Nachweis] über Ihre Deutschkenntnisse dabei?",
       "exampleTr": "Yanınızda Almanca bilginizi gösteren bir belge var mı?",
       "exampleEn": "Do you have proof of your German skills with you?",
       "status": "draft"
@@ -285,6 +305,7 @@
       "tr": "vatandaşlığa geçiş",
       "en": "naturalisation",
       "exampleDe": "Nach der Einbürgerung haben wir mit Freunden gefeiert.",
+      "exampleMarked": "Nach der [Einbürgerung] haben wir mit Freunden gefeiert.",
       "exampleTr": "Vatandaşlığa geçtikten sonra arkadaşlarla kutlama yaptık.",
       "exampleEn": "After our naturalisation, we celebrated with friends.",
       "status": "draft"
@@ -299,6 +320,7 @@
       "tr": "vatandaşlık, uyrukluk",
       "en": "citizenship, nationality",
       "exampleDe": "Meine Kinder haben die deutsche und die türkische Staatsangehörigkeit.",
+      "exampleMarked": "Meine Kinder haben die deutsche und die türkische [Staatsangehörigkeit].",
       "exampleTr": "Çocuklarım hem Alman hem de Türk vatandaşı.",
       "exampleEn": "My children have both German and Turkish citizenship.",
       "status": "draft"
@@ -313,6 +335,7 @@
       "tr": "yabancılar dairesi",
       "en": "immigration office",
       "exampleDe": "Heute habe ich einen Brief von der Ausländerbehörde bekommen.",
+      "exampleMarked": "Heute habe ich einen Brief von der [Ausländerbehörde] bekommen.",
       "exampleTr": "Bugün yabancılar dairesinden bir mektup aldım.",
       "exampleEn": "I got a letter from the immigration office today.",
       "status": "draft"
@@ -327,6 +350,7 @@
       "tr": "imza",
       "en": "signature",
       "exampleDe": "Auf der zweiten Seite fehlt noch Ihre Unterschrift.",
+      "exampleMarked": "Auf der zweiten Seite fehlt noch Ihre [Unterschrift].",
       "exampleTr": "İkinci sayfada imzanız hâlâ eksik.",
       "exampleEn": "Your signature is still missing on the second page.",
       "status": "draft"
@@ -341,6 +365,7 @@
       "tr": "gişe",
       "en": "counter, desk",
       "exampleDe": "Gehen Sie bitte mit diesem Zettel zu Schalter drei.",
+      "exampleMarked": "Gehen Sie bitte mit diesem Zettel zu [Schalter] drei.",
       "exampleTr": "Lütfen bu kâğıtla üç numaralı gişeye gidin.",
       "exampleEn": "Please take this slip to counter three.",
       "status": "draft"
@@ -354,6 +379,7 @@
       "tr": "sunmak, vermek (başvuru, belge)",
       "en": "to submit",
       "exampleDe": "Kann man die Unterlagen auch per Post einreichen?",
+      "exampleMarked": "Kann man die Unterlagen auch per Post [einreichen]?",
       "exampleTr": "Belgeler postayla da gönderilebiliyor mu?",
       "exampleEn": "Can you also submit the documents by post?",
       "status": "draft"
@@ -366,6 +392,7 @@
       "tr": "en geç",
       "en": "at the latest",
       "exampleDe": "Die Dokumente müssen spätestens am Freitag bei uns sein.",
+      "exampleMarked": "Die Dokumente müssen [spätestens] am Freitag bei uns sein.",
       "exampleTr": "Belgelerin en geç cuma günü elimizde olması gerekiyor.",
       "exampleEn": "The documents must reach us by Friday at the latest.",
       "status": "draft"
@@ -380,6 +407,7 @@
       "tr": "resmî karar, karar yazısı",
       "en": "official decision, notice",
       "exampleDe": "Gestern kam der Bescheid über das Kindergeld mit der Post.",
+      "exampleMarked": "Gestern kam der [Bescheid] über das Kindergeld mit der Post.",
       "exampleTr": "Çocuk parasıyla ilgili karar yazısı dün postayla geldi.",
       "exampleEn": "The decision about the child benefit came in the post yesterday.",
       "status": "draft"
@@ -392,6 +420,7 @@
       "tr": "işlemde",
       "en": "being processed",
       "exampleDe": "Ihr Antrag ist noch in Bearbeitung, bitte haben Sie etwas Geduld.",
+      "exampleMarked": "Ihr Antrag ist noch [in Bearbeitung], bitte haben Sie etwas Geduld.",
       "exampleTr": "Başvurunuz hâlâ işlemde, lütfen biraz sabredin.",
       "exampleEn": "Your application is still being processed, please be patient.",
       "status": "draft"
@@ -405,6 +434,7 @@
       "tr": "reddetmek",
       "en": "to reject, to refuse",
       "exampleDe": "Sein Antrag wurde abgelehnt, weil wichtige Unterlagen gefehlt haben.",
+      "exampleMarked": "Sein Antrag wurde [abgelehnt], weil wichtige Unterlagen gefehlt haben.",
       "exampleTr": "Önemli belgeler eksik olduğu için başvurusu reddedildi.",
       "exampleEn": "His application was rejected because important documents were missing.",
       "status": "draft"
@@ -419,6 +449,7 @@
       "tr": "itiraz",
       "en": "objection, appeal",
       "exampleDe": "Leyla hat gegen den Bescheid Widerspruch eingelegt.",
+      "exampleMarked": "Leyla hat gegen den Bescheid [Widerspruch] eingelegt.",
       "exampleTr": "Leyla karara itiraz etti.",
       "exampleEn": "Leyla has lodged an objection to the decision.",
       "status": "draft"
@@ -434,6 +465,7 @@
       "tr": "dosyaya bakan memur",
       "en": "case officer, clerk",
       "exampleDe": "Der Sachbearbeiter hat mir geduldig erklärt, welche Papiere noch fehlen.",
+      "exampleMarked": "Der [Sachbearbeiter] hat mir geduldig erklärt, welche Papiere noch fehlen.",
       "exampleTr": "Dosyama bakan memur hangi belgelerin eksik olduğunu bana sabırla açıkladı.",
       "exampleEn": "The case officer patiently explained to me which papers were still missing.",
       "status": "draft"
@@ -446,6 +478,7 @@
       "tr": "yazılı",
       "en": "written, in writing",
       "exampleDe": "Könnten Sie mir das bitte schriftlich geben?",
+      "exampleMarked": "Könnten Sie mir das bitte [schriftlich] geben?",
       "exampleTr": "Bunu bana yazılı olarak verebilir misiniz lütfen?",
       "exampleEn": "Could you please give me that in writing?",
       "status": "draft"
@@ -459,6 +492,7 @@
       "tr": "bilgi almak, sormak",
       "en": "to enquire, to ask about",
       "exampleDe": "Ich wollte mich nach dem Stand meines Antrags erkundigen.",
+      "exampleMarked": "Ich wollte mich nach dem Stand meines Antrags [erkundigen].",
       "exampleTr": "Başvurumun ne durumda olduğunu sormak istemiştim.",
       "exampleEn": "I wanted to enquire about the status of my application.",
       "status": "draft"
@@ -473,6 +507,7 @@
       "tr": "sıra numarası",
       "en": "queue number",
       "exampleDe": "Ziehen Sie bitte eine Wartenummer und nehmen Sie Platz.",
+      "exampleMarked": "Ziehen Sie bitte eine [Wartenummer] und nehmen Sie Platz.",
       "exampleTr": "Lütfen bir sıra numarası alın ve yerinize oturun.",
       "exampleEn": "Please take a queue number and have a seat.",
       "status": "draft"
@@ -487,6 +522,7 @@
       "tr": "doğum belgesi",
       "en": "birth certificate",
       "exampleDe": "Anna hat ihre Geburtsurkunde ins Deutsche übersetzen lassen.",
+      "exampleMarked": "Anna hat ihre [Geburtsurkunde] ins Deutsche übersetzen lassen.",
       "exampleTr": "Anna doğum belgesini Almancaya çevirtti.",
       "exampleEn": "Anna had her birth certificate translated into German.",
       "status": "draft"
@@ -500,6 +536,7 @@
       "tr": "sonradan teslim etmek",
       "en": "to hand in later",
       "exampleDe": "Der Mietvertrag fehlt noch, aber ich kann ihn nächste Woche nachreichen.",
+      "exampleMarked": "Der Mietvertrag fehlt noch, aber ich kann ihn nächste Woche [nachreichen].",
       "exampleTr": "Kira sözleşmesi hâlâ eksik ama haftaya teslim edebilirim.",
       "exampleEn": "The rental contract is still missing, but I can hand it in next week.",
       "status": "draft"
@@ -513,6 +550,7 @@
       "tr": "onaylamak, tasdik etmek",
       "en": "to certify",
       "exampleDe": "Wo kann ich diese Kopie beglaubigen lassen?",
+      "exampleMarked": "Wo kann ich diese Kopie [beglaubigen] lassen?",
       "exampleTr": "Bu fotokopiyi nerede onaylatabilirim?",
       "exampleEn": "Where can I get this copy certified?",
       "status": "draft"
@@ -527,6 +565,7 @@
       "tr": "ikametgâh, ikamet yeri",
       "en": "place of residence",
       "exampleDe": "Seit letztem Jahr hat Jonas seinen Wohnsitz in Leipzig.",
+      "exampleMarked": "Seit letztem Jahr hat Jonas seinen [Wohnsitz] in Leipzig.",
       "exampleTr": "Jonas geçen yıldan beri Leipzig'de ikamet ediyor.",
       "exampleEn": "Jonas has been resident in Leipzig since last year.",
       "status": "draft"
@@ -541,6 +580,7 @@
       "tr": "yetki belgesi, vekâletname",
       "en": "authorisation, power of attorney",
       "exampleDe": "Mit einer Vollmacht kann meine Schwester die Papiere für mich abholen.",
+      "exampleMarked": "Mit einer [Vollmacht] kann meine Schwester die Papiere für mich abholen.",
       "exampleTr": "Kız kardeşim yetki belgesiyle evrakı benim yerime alabilir.",
       "exampleEn": "With an authorisation, my sister can collect the papers for me.",
       "status": "draft"

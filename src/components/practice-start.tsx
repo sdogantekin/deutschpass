@@ -7,8 +7,7 @@ import type { Question } from "../citizenship/question";
 import { useT } from "../i18n";
 import type { Progress } from "../progress";
 import { RadioGroup } from "./radio-group";
-import { SettingsLink } from "./settings-link";
-import { StateChoice } from "./state-choice";
+import { StateLine } from "./state-line";
 
 const SCOPES = ["mixed", "general", "state"] as const;
 const FILTERS = ["all", "unseen", "wrong", "bookmarked"] as const;
@@ -52,12 +51,11 @@ export function PracticeStart({
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-4 text-xl font-bold outline-none"
+        className="sr-only"
       >
         {t("pages.practice.choose")}
       </h2>
-      <SettingsLink />
-      <div className="mt-4 space-y-6">
+      <div className="space-y-6">
         <RadioGroup
           legend={t("pages.practice.scope")}
           options={SCOPES.map((value) => ({
@@ -69,7 +67,7 @@ export function PracticeStart({
         />
         {scope !== "general" && (
           <div>
-            <StateChoice />
+            <StateLine />
             {scope === "mixed" && !progress.state && (
               <p className="mt-2 text-muted">
                 {t("pages.practice.onlyGeneral")}

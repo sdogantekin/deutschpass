@@ -4,10 +4,15 @@ export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv", "phrase", "other"]
 export const ARTICLES = ["der", "die", "das"] as const;
 export const CARD_STATUSES = ["draft", "reviewed"] as const;
 export const RATINGS = ["again", "hard", "good", "easy"] as const;
-export const NEW_CARD_LIMITS = [5, 10, 20, 30] as const;
+/** In a practice round, where the due date does not matter (D41). */
+export const PRACTICE_RATINGS = ["again", "good"] as const satisfies Rating[];
+export const NEW_CARD_GOALS = [5, 10, 20, 30] as const;
+
+/** Instead of a deck id, for a session with cards of all decks (D40). */
+export const MIXED = "mixed";
 
 export type Rating = (typeof RATINGS)[number];
-export type NewCardLimit = (typeof NEW_CARD_LIMITS)[number];
+export type NewCardGoal = (typeof NEW_CARD_GOALS)[number];
 
 export type Card = {
   id: string; // "behoerden-001", never reused (D31)
@@ -22,6 +27,7 @@ export type Card = {
   tr: string;
   en: string;
   exampleDe: string;
+  exampleMarked: string; // exampleDe with the word in brackets: "[tut] mir der Nacken [weh]" (D44)
   exampleTr: string;
   exampleEn: string;
   tags?: string[];

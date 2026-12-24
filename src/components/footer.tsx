@@ -12,7 +12,6 @@ export function Footer({ language }: { language: Language }) {
     <footer className="border-t border-line text-sm text-muted">
       <div className="mx-auto w-full max-w-3xl space-y-3 px-4 py-6">
         <p>{t("disclaimers.independence")}</p>
-        <p>{t("disclaimers.translations")}</p>
         <nav aria-label={t("footer.linksLabel")}>
           <ul className="flex flex-wrap gap-x-6">
             {PAGES.map((page) => (

@@ -24,6 +24,25 @@ export function selectPractice(
   return options.order === "random" ? shuffle(ids, random) : ids;
 }
 
+/** For a start without options: new questions, else the wrong ones, else all (D46). */
+export function nextPractice(
+  all: Question[],
+  progress: Pick<Progress, "state" | "results" | "bookmarks">,
+  random: () => number,
+): string[] {
+  const select = (filter: PracticeOptions["filter"]) =>
+    selectPractice(
+      all,
+      progress,
+      { scope: "mixed", filter, order: "random" },
+      random,
+    );
+  const unseen = select("unseen");
+  if (unseen.length > 0) return unseen;
+  const wrong = select("wrong");
+  return wrong.length > 0 ? wrong : select("all");
+}
+
 function matches(
   id: string,
   { results, bookmarks }: Pick<Progress, "results" | "bookmarks">,

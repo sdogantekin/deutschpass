@@ -84,7 +84,7 @@ const all = DECKS.flatMap(({ id }) => [
 test.each(all)("$id in $language: every card can be shown and rated", async ({ id, language }) => {
   const deck = DECKS.find((deck) => deck.id === id)!;
   const url = `/${language}/b1/cards/${id}`;
-  const limit = 30;
+  const goal = 30;
   // In one language all cards are due, in the other all are new.
   const isNew = language === "tr";
   const before = isNew
@@ -92,7 +92,7 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     : Object.fromEntries(deck.cards.map(({ id }) => [id, { box: 2, due: "2026-12-23" }]));
   localStorage.setItem(
     KEY,
-    JSON.stringify({ ...emptyProgress(), newCardLimit: limit, cards: before }),
+    JSON.stringify({ ...emptyProgress(), newCardLimit: goal, cards: before }),
   );
 
   const shown: string[] = [];
@@ -101,7 +101,7 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     expect(tab.main().querySelector("h1")!.textContent).toBe(deck.title[language]);
     tab.click(tab.main().querySelector(".sticky-bar button")!);
     const left = deck.cards.length - shown.length;
-    const count = isNew ? Math.min(limit, left) : left;
+    const count = Math.min(isNew ? goal : 40, left); // at most 40 due cards (D40)
     for (let index = 0; index < count; index++) {
       const { id } = checkCard(tab, language);
       // Not Again, which brings the card back, and Hard only for due cards: a
@@ -111,7 +111,8 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
       shown.push(id);
     }
     expect(tab.main().querySelector("article")).toBeNull();
-    expect(tab.main().querySelector("h2 ~ p")!.textContent).toMatch(new RegExp(`: ${count}$`));
+    const texts = [...tab.main().querySelectorAll("h2 ~ p")].map((p) => p.textContent);
+    expect(texts).toContainEqual(expect.stringMatching(new RegExp(`: ${count} (kart|cards?)$`)));
     vi.setSystemTime(Date.now() + 24 * 3_600_000);
   }
 

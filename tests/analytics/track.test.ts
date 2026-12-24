@@ -14,7 +14,7 @@ test.each([undefined, "", "false", "1", "TRUE"])(
   (flag) => {
     vi.stubEnv("VITE_ANALYTICS_ENABLED", flag);
 
-    track("module_selected", { module: "b1" });
+    track("module_selected", { module: "b1", source: "section" });
 
     expect(send).not.toHaveBeenCalled();
   },
@@ -37,6 +37,6 @@ test("track does not throw when sending fails", () => {
     throw new Error("send failed");
   });
 
-  expect(() => track("module_selected", { module: "b1" })).not.toThrow();
+  expect(() => track("module_selected", { module: "b1", source: "section" })).not.toThrow();
   expect(send).toHaveBeenCalledOnce();
 });

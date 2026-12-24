@@ -14,6 +14,7 @@ function createCard(deckId: string, number: number): Card {
     tr: "uydurma kelime",
     en: "invented word",
     exampleDe: "Das ist ein erfundenes Wort.",
+    exampleMarked: "Das ist ein erfundenes [Wort].",
     exampleTr: "Bu uydurma bir kelime.",
     exampleEn: "This is an invented word.",
     status: "draft",

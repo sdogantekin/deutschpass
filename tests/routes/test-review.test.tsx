@@ -27,11 +27,13 @@ let user: UserEvent;
 
 beforeEach(() => {
   localStorage.clear();
+  vi.useFakeTimers({ toFake: ["Date"] });
   user = userEvent.setup();
   Element.prototype.scrollIntoView = vi.fn(); // not in jsdom
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -97,11 +99,13 @@ test("lists the wrong answers and the bookmarks of the chosen state", async () =
 test("without a state, only general questions are listed", async () => {
   await open({ results: RESULTS });
   expect(names()).toEqual(["General question 1", "General question 2"]);
-  expect(main().textContent).toContain("Choose your state to see its questions");
+  expect(
+    screen.getByRole("link", { name: "Choose your state" }).getAttribute("href"),
+  ).toBe("/en/test");
 });
 
 test("an open item shows the solution and can be bookmarked", async () => {
-  await open({ state: "be", results: RESULTS, contentLanguage: "de_tr" });
+  await open({ state: "be", results: RESULTS });
   const { explanation, text } = question("be-002");
   // Closed items have no content, because there can be 310.
   expect(document.querySelector("article")).toBeNull();
@@ -111,7 +115,10 @@ test("an open item shows the solution and can be bookmarked", async () => {
     `Question 2 of 10${text.de}`,
   );
   expect(screen.getByText("Correct answer")).toBeDefined();
-  expect(screen.getByText(explanation.tr)).toBeDefined();
+  expect(screen.getByText(explanation.en)).toBeDefined();
+  await user.click(button("Hide translation"));
+  expect(screen.queryByText(text.en)).toBeNull();
+  expect(screen.getByText(explanation.en)).toBeDefined();
 
   await user.click(screen.getByRole("checkbox"));
   expect(saved().bookmarks).toEqual(["be-002"]);
@@ -198,6 +205,7 @@ test("a question leaves the list after 2 correct answers in a row", async () => 
   const repeat = async (correct: boolean) => {
     await user.click(button("Repeat your wrong answers"));
     await screen.findByRole("heading", { level: 1, name: "Practice" });
+    vi.setSystemTime(Date.now() + 1000); // not a double tap
     const { correctIndex } = question("gen-001");
     const answers = document.querySelectorAll("article li button");
     await user.click(answers[(correctIndex + (correct ? 0 : 1)) % 4]);
@@ -244,6 +252,6 @@ test("the prerendered page has nothing from storage", async () => {
     </MemoryRouter>,
   );
   expect(read).not.toHaveBeenCalled();
-  expect(page.querySelector("h1")!.textContent).toBe("Review");
+  expect(page.querySelector("h1")!.textContent).toBe("Mistakes and bookmarks");
   expect(page.querySelector("h2")).toBeNull();
 });

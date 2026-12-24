@@ -4,7 +4,7 @@ import { isDue, stageOf } from "./srs";
 
 /** Each card is new, learning, or known. A learning or known card can also be due. */
 export function deckStats(
-  cards: Card[],
+  cards: Pick<Card, "id">[],
   saved: Progress["cards"],
   today: string,
 ): { new: number; learning: number; known: number; due: number } {

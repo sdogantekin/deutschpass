@@ -217,6 +217,53 @@ D1 to D8 are answered. See `docs/decisions.md`.
 
 None.
 
+## M2b: Daily goal, mixed session, and report
+
+From the human's try of M2 (2026-12-23): "New cards left today: 0" was not clear, a finished deck blocked the other decks, there was no mixed deck, and nothing showed the result of a session or what to do next. Not in `requirements.md`, so this extends the scope. The plan and the mockups are approved by the human (2026-12-23), and so is the new version on the fixed preview address. It is there since 2026-12-24 (commit 411f2ee). The human tries it next; M2b is not merged to `main` yet.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2b-01 | Design and events | `architect`, `product-analyst` | DONE | 0 | Decisions cover: the goal instead of a limit, the mixed session, the practice round, the report. The tracking plan says how existing events count a mixed session, extra cards, and a practice round. | No change of the saved data. If one is needed, stop and ask. |
+| M2b-02 | Daily goal and more cards | `frontend-dev` | DONE | 1 | The pages show "Today's goal: 10 / 10". After the goal, every deck still offers 10 more new cards. The choice of 5, 10, 20, or 30 stays, as a goal. | Depends on M2b-01. Approved in round 1 by both; their suggestions are applied. |
+| M2b-03 | Mixed session | `frontend-dev` | DONE | 1 | One button starts a session with the due cards of all decks, then new cards from several decks up to the goal. Each card shows its deck. | Depends on M2b-02. Approved in round 1 by both. Not applied, because the human approved the mockup: the button text "Karışık çalışmaya başla", and showing "Nasıl çalışır?" first to a new user. Known: at 320 x 568 in English with more than 40 due cards, the box button ends 15px below the screen. |
+| M2b-04 | Report after a session | `frontend-dev` | DONE | 1 | The report shows the results of the first ratings, the words that were hard, the progress of the deck, the cards due tomorrow, and one next step. A practice round with the hard words changes no due dates. | Depends on M2b-03. Approved in round 1 by all three; their suggestions are applied. |
+| M2b-05 | Tests and browser check | `qa-tester`, `ui-a11y-reviewer` | DONE | 1 | Several days with goal, extra cards, mixed sessions, and practice rounds work in TR and EN. Existing progress is kept. 375 x 629px fits. | Then a new version on the fixed preview address. No bugs found; approved in round 1 by both reviewers. Not tested: Safari, Firefox, real phones, a real screen reader. |
+
+Reviewers: `code-reviewer` for all code, `ui-a11y-reviewer` for M2b-02 to M2b-04, `product-analyst` for the events.
+
+After M3: a page "My progress" with the history by week. It needs saved daily history, a change of the data model that the human must approve.
+
+## M2c: Fewer words, clearer start
+
+From the human's questions after M2b (2026-12-24): too much text, a dry home page, an unclear daily goal and streak, a language question that the page language already answers. Not in `requirements.md`, so this extends the scope. Comes before M3. The plan, the mockups, the data changes A and B, and a new version on the fixed preview address are approved by the human (2026-12-24).
+
+Measure: at most half of the words on the citizenship test page and the cards page (today about 73 and 123 for a new user, without the header, the footer, and the list of states). Disclaimers stay visible, but short.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2c-01 | Design and events | `architect`, `product-analyst` | DONE | 0 | Decisions cover: both data changes with migration, one B1 page instead of two, one question on the home page without loading the whole catalog, old addresses. The tracking plan covers the first question and the hidden translation. | Data changes, approved: (A) saved progress version 3 with the cards rated per day, for the week and the bar of today; (B) a field on each card that marks the word in the example. |
+| M2c-02 | Citizenship test without the language question | `frontend-dev` | DONE | 1 | The translation follows the page language. "Hide translation" next to the question, and the choice is kept. The page shows the state, one main button, and three short links. | Changes 4.3 no. 6 in `requirements.md`. A saved "German only" stays as a hidden translation. Approved in round 1 by all three; suggestions applied. /test went from 91 to about 35 words in Turkish (counted without the back link and the list of states). |
+| M2c-03 | Home page | `frontend-dev` | DONE | 1 | New user: one real question to answer at once, then the two sections and the note about the requirements. Returning user: today's cards with one button, and a bar for each section. | The note says "usually", mentions exemptions, and links to BAMF. Sources: § 10 StAG and BAMF, read 2026-12-24; add them to `docs/sources.md`. Approved in round 1 by all three; suggestions applied. The human must read the changed note about the requirements. |
+| M2c-04 | One Deutsch B1 page | `frontend-dev` | DONE | 1 | Week and streak, "Mixed deck" with today's cards (new and repeats in one number and one bar), then the decks. The page needs no explanation of the goal. | Depends on data change A. The choice of the goal moves out of the way, but stays. Approved in round 1 by both; suggestions applied. The page went from 146 to about 61 words in Turkish for a new user. The redirect of /b1/cards must be tested on the preview. |
+| M2c-05 | Word marked in the example | `content-engineer`, `frontend-dev` | DONE | 1 | All 360 examples mark the word, also inflected and separated forms. The validation catches a missing or wrong mark. | Depends on data change B. About 60 examples need marks by hand. Reviewer: `content-verifier`. The German sentences do not change. Approved in round 1 by all three. 39 examples were marked by hand. Shown in bold, not with the colored background of the mockup. |
+| M2c-06 | Tests and browser check | `qa-tester`, `ui-a11y-reviewer` | DONE | 1 | Progress from version 1 and 2 is kept. Word counts are measured again. 375 x 629px fits in TR and EN. | Then a new version on the fixed preview address. Approved by both and by code-reviewer for the last fixes. Known and left: a question can come again in a practice that was already running; "Choose your state" is cut in English at 320px with 200% text; with all 360 words started, the report does not always say that the cards are done. |
+
+Order (D50): M2c-02, M2c-04, M2c-03, one after the other. M2c-05 runs at the same time on the branch `m2c-05`.
+
+Reviewers: `code-reviewer` for all code, `ui-a11y-reviewer` for M2c-02 to M2c-05, `product-analyst` for the events.
+
+Later: more cards for B1. Decks do not need the same size (30 to 50 each today).
+
+## M2d: Home page that explains itself
+
+From the human's test of M2c (2026-12-24). The three mockups (home page for new and returning users, card with colored buttons), the notes below, and a new version on the fixed preview address are approved by the human (2026-12-24). Decision: D51.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2d-01 | Home page, cards on one screen, About page | `frontend-dev` | DONE | 2 | D51. New user: what the app is, then one question, then what both sections are for. Returning user: where they stopped, then the parts of each section with their own numbers. At 375 x 629px the card and its buttons fit without scrolling, and nothing moves between cards. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`. Round 1: large text cut the home page at the right. Round 2: approved by both. For later: a test for the day changing between two pages; shorter English rating texts at 320px; buttons below the screen at 320 x 454px. The human should read the text about the requirements on the About page. |
+
+M3 must replace "Tips are coming soon" on the home page and the About page with the real tips.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
@@ -227,3 +274,4 @@ None.
 - [x] M1 merged to `main`, way of working confirmed for M2 (2026-12-23)
 - [x] M2 plan and P6 to P11 approved (2026-12-23)
 - [x] M2 checkpoint 1: pilot deck read, words above B1 may stay, feminine forms wanted, no card changes asked for (2026-12-23)
+- [x] M2b, M2c, and M2d tried on the preview, merge to `main` approved (2026-12-24)

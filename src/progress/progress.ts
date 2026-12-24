@@ -1,4 +1,4 @@
-import { NEW_CARD_LIMITS, type NewCardLimit } from "../b1/card";
+import { NEW_CARD_GOALS, type NewCardGoal } from "../b1/card";
 import { STATE_CODES, type StateCode } from "../citizenship/question";
 import { isDay } from "../lib/day";
 
@@ -36,13 +36,13 @@ export type CardProgress = {
 
 export type CardDay = {
   day: string; // last day with a rated card
-  newCards: number; // new cards introduced on that day
+  newCards: number; // new cards introduced on that day, also beyond the goal
   streak: number; // days in a row, up to and with that day
 };
 
 // Every change of this shape raises the version and adds a migration step (D21).
 export type Progress = {
-  version: 2;
+  version: 3;
   state: StateCode | null;
   contentLanguage: ContentLanguage | null; // null: not chosen yet
   results: Record<string, QuestionResult>; // by question id
@@ -51,9 +51,27 @@ export type Progress = {
   exam: RunningExam | null;
   study: StudyPlace;
   cards: Record<string, CardProgress>; // by card id; no entry: new card
-  newCardLimit: NewCardLimit;
+  // The daily goal. Named after the limit it was at first, so that saved data stays valid (D39).
+  newCardLimit: NewCardGoal;
   cardDay: CardDay | null; // null: no card rated yet
+  // By day, how many different cards were rated. No entry: none, or not known (D43).
+  cardsByDay: Record<string, number>;
 };
+
+/** A choice, a bookmark, or a study place alone does not count (D47). */
+export function isReturning({
+  results,
+  cards,
+  attempts,
+  exam,
+}: Pick<Progress, "results" | "cards" | "attempts" | "exam">): boolean {
+  return (
+    Object.keys(results).length > 0 ||
+    Object.keys(cards).length > 0 ||
+    attempts.length > 0 ||
+    exam !== null
+  );
+}
 
 type Data = Record<string, unknown>;
 
@@ -64,7 +82,7 @@ export type ParsedProgress =
   | { status: "ok"; progress: Progress; damaged: boolean }
   | { status: "newer" };
 
-const VERSION = 2;
+const VERSION = 3;
 const STEPS: MigrationSteps = {
   // Fixed values, so that a later change of the defaults does not change this step.
   1: (data) => ({
@@ -74,6 +92,8 @@ const STEPS: MigrationSteps = {
     newCardLimit: 10,
     cardDay: null,
   }),
+  // No made-up number for earlier days: `cardDay` still knows which were practiced.
+  2: (data) => ({ ...data, cardsByDay: {} }),
 };
 
 const CONTENT_LANGUAGES: readonly unknown[] = [
@@ -97,6 +117,7 @@ export function emptyProgress(): Progress {
     cards: {},
     newCardLimit: 10,
     cardDay: null,
+    cardsByDay: {},
   };
 }
 
@@ -161,9 +182,10 @@ export function parseProgress(raw: string, steps = STEPS): ParsedProgress {
       (value) => isObject(value) && Object.values(value).every(isCardProgress),
     ),
     newCardLimit: field("newCardLimit", (value) =>
-      (NEW_CARD_LIMITS as readonly unknown[]).includes(value),
+      (NEW_CARD_GOALS as readonly unknown[]).includes(value),
     ),
     cardDay: field("cardDay", (value) => value === null || isCardDay(value)),
+    cardsByDay: field("cardsByDay", isCardsByDay),
   };
   return { status: "ok", progress, damaged };
 }
@@ -246,6 +268,15 @@ function isCardProgress(value: unknown): boolean {
     value.box >= 1 &&
     value.box <= 5 &&
     isDay(value.due)
+  );
+}
+
+function isCardsByDay(value: unknown): boolean {
+  return (
+    isObject(value) &&
+    Object.entries(value).every(
+      ([day, cards]) => isDay(day) && isCount(cards) && cards >= 1,
+    )
   );
 }
 

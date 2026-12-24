@@ -7,7 +7,7 @@ import { fullProgress } from "../fixtures/progress";
 
 const KEY = "deutschpass.progress";
 const BACKUP_KEY = "deutschpass.progress.backup";
-const NEWER = JSON.stringify({ version: 3, future: "data" });
+const NEWER = JSON.stringify({ version: 4, future: "data" });
 
 let app: typeof import("../../src/progress");
 
@@ -98,9 +98,9 @@ test("saved progress is read, changed, and there after a new page load", async (
 });
 
 test("progress of version 1 is kept in full and saved with the next update", () => {
-  // Without the fields of version 2.
-  const { study, cards, newCardLimit, cardDay, ...rest } = fullProgress();
-  void [study, cards, newCardLimit, cardDay];
+  // Without the fields of later versions.
+  const { study, cards, newCardLimit, cardDay, cardsByDay, ...rest } = fullProgress();
+  void [study, cards, newCardLimit, cardDay, cardsByDay];
   const old = { ...rest, version: 1 };
   localStorage.setItem(KEY, JSON.stringify(old));
   const migrated = { ...emptyProgress(), ...rest };
@@ -252,7 +252,7 @@ test("newer data that changes again does not reset the changes in memory", () =>
   localStorage.setItem(KEY, NEWER);
   const page = open();
   bookmark("gen-001");
-  localStorage.setItem(KEY, JSON.stringify({ version: 4 }));
+  localStorage.setItem(KEY, JSON.stringify({ version: 5 }));
   otherTab(KEY);
   expect(page.current?.status).toBe("newer");
   expect(page.current?.progress.bookmarks).toEqual(["gen-001"]);
@@ -336,7 +336,7 @@ test("an update that changes nothing keeps the snapshot, so effects do not loop"
       if (exam && runs < 20) app.updateProgress((progress) => progress);
     }, [exam]);
   });
-  expect(runs).toBe(2); // without progress, then with it
+  expect(runs).toBe(1); // the first render knows the progress
 
   const before = renders;
   update((progress) => progress);

@@ -13,8 +13,9 @@ import { AttemptSummary } from "./attempt-summary";
 import { ButtonLink } from "./button-link";
 import { ExamHistory } from "./exam-history";
 import { MistakeList } from "./mistake-list";
+import { TestProgress } from "./test-progress";
 
-/** The newest attempt in detail, then all attempts (D17). */
+/** The newest attempt in detail, the progress, then all attempts (D17, D48). */
 export function Results({
   catalog,
   progress,
@@ -30,7 +31,7 @@ export function Results({
   if (!newest) {
     return (
       <>
-        <p>{t("pages.results.empty")}</p>
+        <TestProgress catalog={catalog} progress={progress} />
         <ButtonLink page="exam">{t("pages.results.toExam")}</ButtonLink>
       </>
     );
@@ -73,6 +74,7 @@ export function Results({
           {t("pages.results.toHistory")}
         </button>
       </section>
+      <TestProgress catalog={catalog} progress={progress} />
       {newest.score === newest.questionIds.length && (
         <p>{t("pages.results.allCorrect")}</p>
       )}

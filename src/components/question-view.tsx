@@ -10,6 +10,7 @@ import { languageFromPath, type Language } from "../i18n/language";
 import { ignoreSecondClick, isFirstClick } from "../lib/double-click";
 import type { ContentLanguage } from "../progress";
 import { QuestionImage } from "./question-image";
+import { TranslationToggle } from "./translation-toggle";
 
 /**
  * One question. With `onChoose`, the user can answer and nothing gives the
@@ -28,7 +29,7 @@ export function QuestionView({
   headingLevel = 2,
 }: {
   question: Question;
-  label: string; // for example "Question 21 of 300"
+  label?: string; // for example "Question 21 of 300"
   contentLanguage: ContentLanguage;
   headingRef?: Ref<HTMLHeadingElement>; // to move focus to a new question (D17)
   onChoose?: (index: number) => void;
@@ -36,9 +37,13 @@ export function QuestionView({
   feedback?: ReactNode; // between the answers and the explanation
   headingLevel?: 2 | 3;
 }) {
+  const t = useT();
   const uiLanguage = languageFromPath(useLocation().pathname) ?? "en";
   const translateTo = translationLanguage(contentLanguage);
   const translation = translationOf(question.text, translateTo);
+  const hasTranslation = [question.text, ...question.answers].some((text) =>
+    translationOf(text, uiLanguage),
+  );
   const headingId = useId();
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const canChange = onChoose && chosen !== undefined;
@@ -51,18 +56,24 @@ export function QuestionView({
         tabIndex={-1}
         className="scroll-mt-4 text-xl font-bold wrap-break-word outline-none"
       >
-        <span className="mb-2 block text-base font-normal text-muted">
-          {label}
-        </span>
+        {label && (
+          <span className="mb-2 block text-base font-normal text-muted">
+            {label}
+          </span>
+        )}
         <span lang="de">{question.text.de}</span>
       </Heading>
       {translateTo && translation && (
-        <>
-          <p lang={translateTo} className="mt-2 wrap-break-word">
-            {translation}
-          </p>
-          <UnofficialNote kind="translation" question={question} />
-        </>
+        <p lang={translateTo} className="mt-2 wrap-break-word">
+          {translation}
+        </p>
+      )}
+      {hasTranslation && (
+        <TranslationToggle
+          isShown={translateTo !== null}
+          hideText={t("question.hideTranslation")}
+          showText={t("question.showTranslation")}
+        />
       )}
       {question.image && <QuestionImage key={question.id} question={question} />}
       {canChange ? (
@@ -96,11 +107,11 @@ export function QuestionView({
         </ul>
       )}
       {feedback}
-      {/* There are no German explanations, so "German only" uses the page language. */}
+      {/* Always in the page language, also when the translation is hidden. */}
       {!onChoose && (
         <Explanation
           question={question}
-          language={translateTo ?? uiLanguage}
+          language={uiLanguage}
           headingLevel={headingLevel === 2 ? 3 : 4}
         />
       )}
@@ -257,25 +268,6 @@ function Explanation({
       <p lang={language} className="mt-2 wrap-break-word">
         {explanation}
       </p>
-      <UnofficialNote kind="explanation" question={question} />
     </section>
-  );
-}
-
-function UnofficialNote({
-  kind,
-  question,
-}: {
-  kind: "translation" | "explanation";
-  question: Question;
-}) {
-  const t = useT();
-
-  return (
-    <p className="mt-2 text-sm text-muted">
-      {question.translationStatus === "draft"
-        ? t(`question.draft.${kind}`)
-        : t(`question.unofficial.${kind}`)}
-    </p>
   );
 }

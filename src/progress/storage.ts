@@ -3,6 +3,12 @@
 const KEY = "deutschpass.progress";
 const BACKUP_KEY = "deutschpass.progress.backup";
 
+/**
+ * For the head of every page: marks the page before the first paint if there is
+ * saved progress, so that the home page does not show the wrong view (D47).
+ */
+export const MARK_SAVED_PROGRESS = `try{if(localStorage.getItem("${KEY}"))document.documentElement.dataset.saved=""}catch{}`;
+
 /** Returns null if nothing is stored, and undefined if storage is blocked. */
 export function readStored(): string | null | undefined {
   try {

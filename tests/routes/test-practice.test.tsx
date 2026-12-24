@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -17,11 +17,20 @@ let user: UserEvent;
 
 beforeEach(() => {
   localStorage.clear();
-  user = userEvent.setup();
+  vi.useFakeTimers({ toFake: ["Date"] });
+  const realUser = userEvent.setup();
+  user = {
+    ...realUser,
+    click(element) {
+      wait();
+      return realUser.click(element);
+    },
+  };
   Element.prototype.scrollIntoView = vi.fn(); // not in jsdom
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -40,6 +49,8 @@ async function open(url = "/en/test/practice") {
 const save = (progress: Partial<Progress>) =>
   localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
 const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
+/** Not a double tap: the clock moves on. */
+const wait = (ms = 1000) => vi.setSystemTime(Date.now() + ms);
 const question = (id: string) => catalogJson.find((q) => q.id === id)!;
 const heading = () => screen.getByRole("heading", { level: 2 });
 const press = (name: string) =>
@@ -81,6 +92,8 @@ test("a session in catalog order: feedback, one record and one event per questio
     scope: "general",
     question_id: "gen-001",
     correct: false,
+    source: "practice",
+    translation: "en",
   });
 
   await press("Next");
@@ -91,6 +104,8 @@ test("a session in catalog order: feedback, one record and one event per questio
     scope: "general",
     question_id: "gen-002",
     correct: true,
+    source: "practice",
+    translation: "en",
   });
 
   // Going back shows the answer and offers no second one.
@@ -126,12 +141,19 @@ test("the second click of a double click on Next does not answer", async () => {
 
 test("a double click on Start does not skip the first question", async () => {
   await open();
+  wait();
   fireEvent.click(screen.getByRole("button", { name: "Start" }), { detail: 1 });
   const next = () => screen.getByRole("button", { name: "Next" });
   fireEvent.click(next(), { detail: 2 });
   expect(heading().textContent).toContain("Question 1 of 300");
 
+  // Some phones report both taps as single clicks.
+  wait(399);
+  fireEvent.click(next(), { detail: 1 });
+  expect(heading().textContent).toContain("Question 1 of 300");
+
   // Fast clicks on the same button count.
+  wait(400);
   fireEvent.click(next(), { detail: 1 });
   fireEvent.click(next(), { detail: 2 });
   expect(heading().textContent).toContain("Question 3 of 300");
@@ -143,6 +165,7 @@ test("a double click on Next does not finish the session", async () => {
   await pick("Bookmarked");
   await press("Start");
   const button = (name: string) => screen.getByRole("button", { name });
+  wait();
   fireEvent.click(button("Next"), { detail: 1 });
   fireEvent.click(button("Finish"), { detail: 2 });
   expect(heading().textContent).toContain("Question 2 of 2");
@@ -172,15 +195,15 @@ test("the saved content language is used", async () => {
 
 test("a session is over for good when the state changes", async () => {
   save({ state: "be" });
-  await open();
+  const router = await open();
   await press("Start");
   // On the test home, so the practice page does not see Bavaria at all.
-  await user.click(
-    screen.getByRole("link", { name: "Change the language of the questions" }),
-  );
+  await user.click(screen.getByRole("link", { name: "Back to the citizenship test" }));
+  await press("Change");
   await user.selectOptions(screen.getByRole("combobox"), "Bavaria");
   await user.selectOptions(screen.getByRole("combobox"), "Berlin");
-  await user.click(screen.getByRole("link", { name: /^Practice/ }));
+  await user.click(screen.getByRole("link", { name: "Read questions with answers" }));
+  await act(() => router.navigate("/en/test/practice"));
   expect(heading().textContent).toBe("Choose your questions");
 });
 
@@ -226,6 +249,8 @@ test("wrong answers: the list stays when a question leaves the wrong list", asyn
     scope: "state",
     question_id: "be-001",
     correct: false,
+    source: "practice",
+    translation: "en",
   });
 
   await press("Finish");
@@ -237,7 +262,7 @@ test("wrong answers: the list stays when a question leaves the wrong list", asyn
 
   expect(
     screen
-      .getByRole("link", { name: "Go to the review page" })
+      .getByRole("link", { name: "Mistakes and bookmarks" })
       .getAttribute("href"),
   ).toBe("/en/test/review");
 
@@ -352,4 +377,226 @@ test("the prerendered page has nothing from storage and no questions", async () 
   expect(page.querySelector("h1")!.textContent).toBe("Practice");
   expect(page.textContent).toContain("Loading questions…");
   expect(page.querySelector("h2, input, select")).toBeNull();
+});
+
+const goOn = () =>
+  user.click(screen.getByRole("link", { name: /^(Start|Continue) practicing$/ }));
+/** Opens the page of the citizenship test, which has no second heading. */
+async function openTest(slow?: Promise<null>) {
+  cleanup();
+  vi.resetModules();
+  ({ track } = await import("../../src/analytics"));
+  vi.mocked(track).mockClear();
+  const { openApp } = await import("../app");
+  return openApp(
+    "/en/test",
+    slow && { file: "routes/test-practice.tsx", until: slow },
+  );
+}
+
+test("the main button starts at once with new questions, and without an event", async () => {
+  save({ state: "be", results: { "gen-001": WRONG } });
+  await openTest();
+  await goOn();
+  await waitFor(() => expect(heading().textContent).toContain("Question 1 of 309"));
+  expect(track).not.toHaveBeenCalled();
+
+  // Only this visit. Afterwards the options are there as before.
+  await press("End practice");
+  await press("New practice");
+  expect(heading().textContent).toBe("Choose your questions");
+});
+
+test("with only wrong questions left, the main button starts them, also without an event", async () => {
+  const results = Object.fromEntries(
+    catalogJson.map(({ id }) => [id, { correct: 1, wrong: 0, streak: 1 }]),
+  );
+  save({ results: { ...results, "gen-009": WRONG } });
+  await openTest();
+  await goOn();
+  await waitFor(() => expect(heading().textContent).toContain("Question 1 of 1"));
+  expect(heading().textContent).toContain(question("gen-009").text.de);
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("the main button goes on with a running session, and replaces a finished one", async () => {
+  save({ bookmarks: ["gen-001", "gen-002"] });
+  const router = await open();
+  await pick("Bookmarked");
+  await pick("As in the catalog");
+  await press("Start");
+  await press("Next");
+  await act(() => router.navigate("/en/test"));
+  await goOn();
+  await waitFor(() => expect(heading().textContent).toContain("Question 2 of 2"));
+
+  await press("Finish");
+  await act(() => router.navigate("/en/test"));
+  await goOn();
+  await waitFor(() => expect(heading().textContent).toContain("Question 1 of 300"));
+});
+
+test("a reload or a visit without the main button starts nothing", async () => {
+  await openTest();
+  await goOn();
+  await waitFor(() => expect(heading().textContent).toContain("Question 1 of 300"));
+  await open();
+  expect(heading().textContent).toBe("Choose your questions");
+});
+
+test("a start is forgotten if the user goes somewhere else before the page is ready", async () => {
+  let finishLoading = () => {};
+  const router = await openTest(
+    new Promise((resolve) => {
+      finishLoading = () => resolve(null);
+    }),
+  );
+  await goOn();
+  expect(router.state.navigation.location?.pathname).toBe("/en/test/practice");
+  await user.click(screen.getByRole("link", { name: "Read questions with answers" }));
+  await screen.findByRole("heading", { level: 1, name: "Read questions with answers" });
+
+  finishLoading();
+  await act(() => router.navigate("/en/test/practice"));
+  await screen.findByRole("heading", { level: 1, name: "Practice" });
+  await waitFor(() => expect(heading().textContent).toBe("Choose your questions"));
+});
+
+test("a start waits for the slow page, also if the user stays", async () => {
+  let finishLoading = () => {};
+  await openTest(
+    new Promise((resolve) => {
+      finishLoading = () => resolve(null);
+    }),
+  );
+  await goOn();
+  await act(async () => finishLoading());
+  await waitFor(() => expect(heading().textContent).toContain("Question 1 of 300"));
+});
+
+test("the translation can be hidden at the question, for all questions, until it is shown again", async () => {
+  await open();
+  await pick("As in the catalog");
+  await press("Start");
+  const article = () => document.querySelector("article")!;
+  const translation = () => screen.queryByText(question("gen-001").text.en);
+  expect(translation()).not.toBeNull();
+
+  await press("Hide translation");
+  expect(document.activeElement!.textContent).toBe("Show translation");
+  expect(article().querySelector('[lang="en"]')).toBeNull();
+  expect(saved().contentLanguage).toBe("de");
+  expect(track).not.toHaveBeenCalled();
+
+  // The event says what was visible at the moment of the answer. The
+  // explanation stays in the page language.
+  await answer("gen-001", true);
+  await press("Show translation");
+  expect(vi.mocked(track).mock.calls).toEqual([
+    [
+      "question_answered",
+      {
+        scope: "general",
+        question_id: "gen-001",
+        correct: true,
+        source: "practice",
+        translation: "hidden",
+      },
+    ],
+  ]);
+  expect(translation()).not.toBeNull();
+  expect(saved().contentLanguage).toBe("de_en");
+
+  await press("Hide translation");
+  await press("Next");
+  expect(article().querySelector('[lang="en"]')).toBeNull();
+  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await press("Çeviriyi göster");
+  expect(article().querySelector('[lang="tr"]')).not.toBeNull();
+  expect(saved().contentLanguage).toBe("de_tr");
+});
+
+test("a double tap on the main button does not answer the first question", async () => {
+  // With the page and the questions already loaded, the answers come at once.
+  const router = await open();
+  await act(() => router.navigate("/en/test"));
+  await goOn();
+  await waitFor(() => expect(heading().textContent).toContain("Question 1 of 300"));
+  wait(200);
+  fireEvent.click(answers()[0], { detail: 1 });
+  expect(track).not.toHaveBeenCalled();
+  wait(400);
+  fireEvent.click(answers()[0], { detail: 1 });
+  expect(track).toHaveBeenCalledOnce();
+});
+
+test.each(["metaKey", "ctrlKey", "shiftKey", "altKey"])(
+  "a click with %s leaves no start request and no other change behind",
+  async (modifier) => {
+    save({ bookmarks: ["gen-001", "gen-002"], results: { "gen-003": WRONG } });
+    const router = await open();
+    await pick("Bookmarked");
+    await press("Start");
+    await press("Next");
+    await act(() => router.navigate("/en/test"));
+    // jsdom cannot open tabs.
+    document.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(screen.getByRole("link", { name: "Choose the questions" }), { [modifier]: true });
+    await act(() => router.navigate("/en/test/practice"));
+    expect(heading().textContent).toContain("Question 2 of 2");
+
+    await press("Finish");
+    await act(() => router.navigate("/en/test"));
+    document.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(screen.getByRole("link", { name: "Continue practicing" }), { [modifier]: true });
+    await act(() => router.navigate("/en/test/practice"));
+    expect(heading().textContent).toBe("Practice finished");
+  },
+);
+
+test("choosing the questions ends a running session and opens the start screen", async () => {
+  const router = await open();
+  await press("Start");
+  await user.click(answers()[0]);
+  const { results } = saved();
+  await act(() => router.navigate("/en/test"));
+  await user.click(screen.getByRole("link", { name: "Choose the questions" }));
+  await waitFor(() => expect(heading().textContent).toBe("Choose your questions"));
+  expect(saved().results).toEqual(results);
+});
+
+test("choosing the questions right after the main button starts nothing", async () => {
+  save({ results: { "gen-003": WRONG } });
+  let finishLoading = () => {};
+  await openTest(
+    new Promise((resolve) => {
+      finishLoading = () => resolve(null);
+    }),
+  );
+  await goOn();
+  await user.click(screen.getByRole("link", { name: "Choose the questions" }));
+  await act(async () => finishLoading());
+  await waitFor(() => expect(heading().textContent).toBe("Choose your questions"));
+});
+
+test("the event has the language on screen, not the saved one", async () => {
+  save({ contentLanguage: "de_tr" });
+  await open();
+  await press("Start");
+  await user.click(answers()[0]);
+  expect(track).toHaveBeenCalledExactlyOnceWith(
+    "question_answered",
+    expect.objectContaining({ translation: "en" }),
+  );
+});
+
+test("the second click of a double click does not show the translation again", async () => {
+  await open();
+  await press("Start");
+  const toggle = screen.getByRole("button", { name: "Hide translation" });
+  wait();
+  fireEvent.click(toggle, { detail: 1 });
+  fireEvent.click(toggle, { detail: 2 });
+  expect(toggle.textContent).toBe("Show translation");
+  expect(saved().contentLanguage).toBe("de");
 });

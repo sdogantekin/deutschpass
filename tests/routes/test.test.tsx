@@ -1,7 +1,7 @@
 import { act, cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter } from "react-router";
+import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   emptyProgress,
@@ -18,6 +18,7 @@ let track: typeof import("../../src/analytics").track;
 
 beforeEach(() => {
   localStorage.clear();
+  Element.prototype.scrollIntoView = vi.fn(); // not in jsdom
 });
 
 afterEach(() => {
@@ -39,37 +40,31 @@ const save = (progress: Partial<Progress>) =>
   localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
 const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 const stateSelect = () => screen.getByRole<HTMLSelectElement>("combobox");
-const mode = (name: string) =>
-  screen.getByRole<HTMLInputElement>("radio", { name });
-
-const ANSWERED = { "gen-001": { correct: 1, wrong: 0, streak: 1 } };
-/** The scopes with progress, once the questions are loaded. */
-async function scopes() {
-  const general = await screen.findByText(/ (of|\/) 300$/);
-  return [...general.parentElement!.parentElement!.querySelectorAll("h3")].map(
-    (h3) => h3.textContent,
-  );
-}
+const change = () => screen.getByRole("button", { name: "Change" });
+const box = () => screen.getByRole("link", { name: /practicing$/ }).parentElement!;
+const RIGHT = { correct: 1, wrong: 0, streak: 1 };
+const WRONG = { correct: 0, wrong: 1, streak: 0 };
 
 test.each([
-  ["/tr/test", "Eyaletin", "Eyaletini seç", "Bayern", "Genel sorular"],
-  ["/en/test", "Your state", "Choose your state", "Bavaria", "General questions"],
+  ["/tr/test", "Eyaletin", "Eyaletini seç", "Bayern", "Cevapladığın: 0 / 300 soru", "Cevapladığın: 0 / 310 soru"],
+  ["/en/test", "Your state", "Choose your state", "Bavaria", "Answered: 0 of 300 questions", "Answered: 0 of 310 questions"],
 ])("on %s a state can be chosen", async (...args) => {
-  const [url, label, none, bavaria, general] = args;
-  save({ results: ANSWERED });
+  const [url, label, none, bavaria, without, withState] = args;
   const user = userEvent.setup();
   await open(url);
 
   const select = screen.getByRole<HTMLSelectElement>("combobox", { name: label });
   expect(select.selectedOptions[0].textContent).toBe(none);
   expect(select.options).toHaveLength(17);
-  expect(await scopes()).toEqual([general]);
+  expect(screen.getByText(without)).toBeDefined();
 
   await user.selectOptions(select, bavaria);
 
   expect(saved().state).toBe("by");
+  // Still there: with a keyboard, every arrow key is a choice.
+  expect(stateSelect()).toBe(select);
   expect(select.selectedOptions[0].textContent).toBe(bavaria);
-  expect(await scopes()).toEqual([general, bavaria]);
+  expect(screen.getByText(withState)).toBeDefined();
   expect(track).toHaveBeenCalledExactlyOnceWith("state_selected", {
     state: "by",
   });
@@ -83,28 +78,19 @@ test("the states are in alphabetical order in English too", async () => {
   expect(names[1]).toBe("Bavaria");
 });
 
-test("loading is announced, the progress is not", async () => {
-  save({ results: ANSWERED });
-  await open("/en/test");
-  const region = screen.getByText("Loading questions…").closest(
-    '[role="status"]',
-  )!;
-  await scopes();
-
-  expect(region.isConnected).toBe(true);
-  expect(region.textContent).toBe("");
-  expect(screen.getByText(/ of 300$/).closest('[role="status"]')).toBeNull();
-});
-
-test("a saved state is there after a reload, and can be changed", async () => {
+test("a saved state is one line, and Change opens the select", async () => {
   save(fullProgress());
   const user = userEvent.setup();
   await open("/en/test");
+  expect(screen.queryByRole("combobox")).toBeNull();
+  expect(change().previousElementSibling!.textContent).toBe("Your state: Berlin");
+
+  await user.click(change());
+  expect(document.activeElement).toBe(stateSelect());
   expect(stateSelect().value).toBe("be");
-  expect(await scopes()).toEqual(["General questions", "Berlin"]);
+  expect(localStorage.getItem(KEY)).toBe(JSON.stringify(fullProgress()));
 
   await user.selectOptions(stateSelect(), "Hesse");
-  expect(await scopes()).toEqual(["General questions", "Hesse"]);
   expect(saved()).toEqual({
     ...fullProgress(),
     state: "he",
@@ -112,175 +98,107 @@ test("a saved state is there after a reload, and can be changed", async () => {
   });
 
   await open("/en/test");
-  expect(stateSelect().value).toBe("he");
-  expect(track).not.toHaveBeenCalled();
-});
-
-test("the content language follows the page until the user chooses one", async () => {
-  const user = userEvent.setup();
-  await open("/tr/test");
-  expect(mode("Almanca ve Türkçe").checked).toBe(true);
-
-  await user.click(screen.getByRole("link", { name: "English" }));
-  expect(mode("German and English").checked).toBe(true);
-  await user.click(mode("German and English"));
-  expect(localStorage.getItem(KEY)).toBeNull();
-  expect(track).toHaveBeenCalledExactlyOnceWith("ui_language_changed", {
-    from: "tr",
-    to: "en",
-  });
-
-  vi.mocked(track).mockClear();
-  await user.click(mode("German only"));
-  expect(mode("German only").checked).toBe(true);
-  expect(saved().contentLanguage).toBe("de");
-  expect(track).toHaveBeenCalledExactlyOnceWith(
-    "content_language_mode_changed",
-    { mode: "de" },
-  );
-
-  await open("/tr/test");
-  expect(mode("Yalnızca Almanca").checked).toBe(true);
+  expect(change().previousElementSibling!.textContent).toBe("Your state: Hesse");
   expect(track).not.toHaveBeenCalled();
 });
 
 test("a choice in another tab shows up without an event", async () => {
   await open("/en/test");
-  save({ state: "hh", contentLanguage: "de" });
+  save({ state: "hh" });
   act(() => {
     window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
   });
 
   expect(stateSelect().value).toBe("hh");
-  expect(mode("German only").checked).toBe(true);
   expect(track).not.toHaveBeenCalled();
 });
 
-test("all modes are links", async () => {
+test("a new user sees one main button and three links, and no zero or results", async () => {
   await open("/en/test");
   const main = within(screen.getByRole("main"));
   expect(
-    main.getAllByRole("heading", { level: 3 }).map((h3) => h3.textContent),
-  ).toEqual(["Study", "Practice", "Exam simulation", "Review"]);
-  expect(main.queryByText("Coming soon")).toBeNull();
-  const links = main.getAllByRole("link");
-  expect(links.map((link) => link.getAttribute("href"))).toEqual([
-    "/en",
-    "/en/test/study",
-    "/en/test/practice",
-    "/en/test/exam",
-    "/en/test/review",
+    main.getAllByRole("link").map((link) => [
+      link.textContent!.trim(),
+      link.getAttribute("href"),
+    ]),
+  ).toEqual([
+    ["Back to the home page", "/en"],
+    ["Start practicing", "/en/test/practice"],
+    ["Exam simulation 33 questions, 60 minutes, 17 correct to pass", "/en/test/exam"],
+    ["Read questions with answers", "/en/test/study"],
+    ["Mistakes and bookmarks", "/en/test/review"],
   ]);
+  expect(main.getByText("Einbürgerungstest").lang).toBe("de");
+  // The page language decides, so there is no question about it (D45).
+  expect(main.queryByRole("radio")).toBeNull();
 });
 
-/** The text of the progress section. */
-async function progressText(name: string) {
-  const heading = await screen.findByRole("heading", { level: 2, name });
-  return [...heading.closest("section")!.querySelectorAll("h3, p, a")]
-    .map((element) => element.textContent);
-}
-
-test("the progress shows answers and accuracy per scope, and readiness", async () => {
-  const [attempt] = fullProgress().attempts;
+test("a returning user sees how far they are, and how many wrong answers there are to review", async () => {
   save({
     state: "be",
-    results: {
-      "gen-001": { correct: 2, wrong: 1, streak: 1 },
-      "gen-002": { correct: 0, wrong: 3, streak: 0 },
-      "be-001": { correct: 4, wrong: 0, streak: 4 },
-      "by-001": { correct: 0, wrong: 9, streak: 0 },
-    },
-    attempts: [33, 16, 17, 17].map((score, index) => ({
-      ...attempt,
-      startedAt: index,
-      score,
-    })),
+    results: { "gen-001": RIGHT, "gen-002": WRONG, "be-001": WRONG, "by-001": WRONG },
+    bookmarks: ["gen-002", "gen-300", "by-002"],
   });
   await open("/en/test");
-  await scopes();
-  expect(await progressText("Your progress")).toEqual([
-    "This counts your answers in practice and in exams you have finished.",
-    "General questions",
-    "Questions answered: 2 of 300",
-    "Correct answers (including repeats): 2 of 6 (33%)",
-    "Berlin",
-    "Questions answered: 1 of 10",
-    "Correct answers (including repeats): 4 of 4 (100%)",
-    "Exam simulations",
-    // Not 17, which would be a pass.
-    "Average of your last 3 exam simulations: 16.7 of 33 correct.",
-    expect.stringContaining("does not predict the result of the real test"),
-    "Exam results and history",
-  ]);
+  expect(within(box()).getByText("Answered: 3 of 310 questions")).toBeDefined();
+  expect(within(box()).getByRole("link", { name: "Continue practicing" })).toBeDefined();
+  expect(within(box()).getByRole("link", { name: "Choose the questions" })).toBeDefined();
   expect(
-    screen
-      .getByRole("link", { name: "Exam results and history" })
-      .getAttribute("href"),
+    within(box()).getByRole("link", { name: "Detailed results" }).getAttribute("href"),
   ).toBe("/en/test/results");
+  // As on the next page: bookmarks have their own number there, and Bavaria does not count.
+  expect(screen.getByRole("link", { name: "Mistakes and bookmarks 2 wrong" })).toBeDefined();
 });
 
-test("without answers and exams, one sentence stands for the progress", async () => {
-  await open("/tr/test");
-  expect(await progressText("İlerlemen")).toEqual([
-    "Alıştırma yaptıkça ilerlemeni burada görürsün.",
-  ]);
-  // Nothing else says that state questions are missing.
-  expect(screen.getByRole("main").textContent).toContain(
-    "Eyalet seçmezsen yalnızca genel soruları görürsün.",
-  );
-});
-
-test("without exams, the progress has no average", async () => {
-  save({ results: { "gen-001": { correct: 0, wrong: 0, streak: 0 } } });
+test("a finished exam without answers leads to the results too", async () => {
+  save({ attempts: fullProgress().attempts });
   await open("/en/test");
-  await scopes();
-  expect((await progressText("Your progress")).slice(1)).toEqual([
-    "General questions",
-    "Questions answered: 1 of 300",
-    "Exam simulations",
-    "You have not finished an exam yet. After your first exam, you will see your average here.",
-  ]);
+  expect(screen.getByRole("link", { name: "Start practicing" })).toBeDefined();
+  expect(screen.getByRole("link", { name: "Detailed results" })).toBeDefined();
 });
 
-test("the prerendered page has nothing from storage and no questions", async () => {
+test("a running exam is mentioned at its link", async () => {
+  save({ exam: { ...fullProgress().exam!, startedAt: Date.now() } });
+  await open("/en/test");
+  expect(
+    screen.getByRole("link", { name: /^Exam simulation.*You have an exam in progress\.$/ }),
+  ).toBeDefined();
+});
+
+test("the prerendered page has nothing from storage", async () => {
   save(fullProgress());
   const read = vi.spyOn(Storage.prototype, "getItem");
   vi.resetModules();
   const { default: Test } = await import("../../src/routes/test");
+  const router = createMemoryRouter([{ path: "/en/test", element: <Test /> }], {
+    initialEntries: ["/en/test/"],
+  });
   const page = document.createElement("div");
   page.innerHTML = renderToString(
-    <MemoryRouter initialEntries={["/en/test/"]}>
-      <Test />
-    </MemoryRouter>,
+    <RouterProvider router={router} />,
   );
 
-  expect(read).not.toHaveBeenCalled();
-  expect(page.querySelector("select")!.disabled).toBe(true);
-  expect(page.querySelector("select")!.selectedOptions[0].textContent).toBe(
-    "Loading…",
-  );
-  expect(page.querySelector("fieldset")!.disabled).toBe(true);
-  expect(page.querySelector("input:checked")).toBeNull();
-  expect(page.textContent).not.toContain("Your progress");
-  expect(page.querySelector("select")!.textContent).not.toContain("Choose your state");
+  // The router reads a key of its own.
+  expect(read.mock.calls.filter(([key]) => key.startsWith("deutschpass"))).toEqual([]);
+  expect(page.textContent).toContain("Your state: Loading…");
+  expect(page.querySelector("select")).toBeNull();
+  expect(page.querySelector("button")!.disabled).toBe(true);
+  expect(page.querySelector(".invisible")!.textContent).toContain("questions");
+  expect(page.textContent).not.toContain("Detailed results");
 });
 
-test("if the questions cannot be loaded, the page says so and offers a reload", async () => {
-  save({ results: ANSWERED });
+test("the page works without the questions", async () => {
+  save({ results: { "gen-001": RIGHT } });
   vi.doMock(CATALOG, () => {
     throw new Error("offline");
   });
   await open("/en/test");
-
-  expect(
-    await screen.findByRole("button", { name: "Reload the page" }),
-  ).toBeDefined();
-  const error = screen.getByText(/^The questions could not be loaded/);
-  expect(error.closest('[role="status"]')).not.toBeNull();
-  expect(screen.queryByText("Loading questions…")).toBeNull();
-  // The choices still work.
+  expect(screen.getByText("Answered: 1 of 300 questions")).toBeDefined();
+  // One answer is enough to continue.
+  expect(screen.getByRole("link", { name: "Continue practicing" })).toBeDefined();
   await userEvent.selectOptions(stateSelect(), "Berlin");
-  expect(saved().state).toBe("be");
+  expect(screen.getByText("Answered: 1 of 310 questions")).toBeDefined();
+  expect(screen.queryByRole("button", { name: "Reload the page" })).toBeNull();
 });
 
 test("a notice appears when progress cannot be saved", async () => {
@@ -301,7 +219,7 @@ test("a notice appears when progress cannot be saved", async () => {
 });
 
 test("a notice asks for a reload when a newer version saved the progress", async () => {
-  localStorage.setItem(KEY, JSON.stringify({ version: 3 }));
+  localStorage.setItem(KEY, JSON.stringify({ version: 4 }));
   await open("/tr/test");
   expect(
     screen.getByText(/daha yeni bir sürümüyle kaydedilmiş.*sayfayı yenile/),

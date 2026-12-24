@@ -79,20 +79,20 @@ export function Review({
 
   return (
     <>
-      <p>{t("pages.review.intro")}</p>
-      <p className="mt-2">{t(progress.state ? "pages.review.scope" : "pages.review.noState")}</p>
-      <SettingsLink />
-      <div className="mt-4">
-        <RadioGroup
-          legend={t("pages.review.choose")}
-          options={LISTS.map((value) => ({
-            value,
-            label: `${t(`pages.review.lists.${value}`)} (${ids[value].length})`,
-          }))}
-          value={list}
-          onChange={setList}
-        />
-      </div>
+      {!progress.state && (
+        <div className="mb-4">
+          <SettingsLink />
+        </div>
+      )}
+      <RadioGroup
+        legend={t("pages.review.choose")}
+        options={LISTS.map((value) => ({
+          value,
+          label: `${t(`pages.review.lists.${value}`)} (${ids[value].length})`,
+        }))}
+        value={list}
+        onChange={setList}
+      />
       <h2
         ref={heading}
         tabIndex={-1}

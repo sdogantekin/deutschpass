@@ -254,7 +254,7 @@ How recurring terms of the question catalog are translated into Turkish and Engl
 | Bürgerinitiative | vatandaş girişimi | citizens' initiative | |
 | Bundesverdienstkreuz | Federal Liyakat Haçı | Federal Cross of Merit | |
 | Gaststättenerlaubnis | restoran işletme izni | restaurant licence | The rules differ by state |
-| Erstwohnsitz | ana ikamet | main residence | Used in the app texts |
+| Erstwohnsitz | ana ikamet | main residence | The app texts use only the translation |
 | Aufenthaltstitel | oturma izni | residence permit | The everyday word, for all kinds of residence title |
 | Einbürgerung | vatandaşlığa geçiş | naturalisation | As a verb "vatandaşlığa geçmek" |
 | Staatsangehörigkeit | vatandaşlık, uyrukluk | citizenship, nationality | |

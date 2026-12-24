@@ -3,11 +3,14 @@ import { createStore } from "../lib/store";
 import type { Rating } from "./card";
 
 export type CardSession = {
-  deckId: string;
+  deckId: string; // or MIXED
   startedAt: number; // ms, only for the duration in events
   cardIds: string[]; // grows by one with every Again
   position: number; // cardIds.length: the session is over
   flipped: boolean;
+  // By card id: the first rating in this session, as the user chose it.
+  ratings: Partial<Record<string, Rating>>;
+  practice: boolean; // a round with the hard words, which saves nothing (D41)
 };
 
 // In memory: survives navigation and a language switch, but not a reload (D35).
@@ -20,13 +23,19 @@ export function useCardSession(deckId: string): CardSession | null {
 }
 
 /** Replaces a session of another deck. */
-export function startCardSession(deckId: string, cardIds: string[]): void {
+export function startCardSession(
+  deckId: string,
+  cardIds: string[],
+  practice = false,
+): void {
   store.set({
     deckId,
     startedAt: Date.now(),
     cardIds,
     position: 0,
     flipped: false,
+    ratings: {},
+    practice,
   });
 }
 
@@ -42,12 +51,15 @@ export function flipCard(): void {
 export function nextCard(rating: Rating): void {
   const session = store.get();
   if (!session?.flipped) return;
-  const { cardIds, position } = session;
+  const { cardIds, position, ratings } = session;
   store.set({
     ...session,
     cardIds: rating === "again" ? [...cardIds, cardIds[position]] : cardIds,
     position: position + 1,
     flipped: false,
+    ratings: isRepeat(session)
+      ? ratings
+      : { ...ratings, [cardIds[position]]: rating },
   });
 }
 
@@ -56,12 +68,14 @@ export function isRepeat({ cardIds, position }: CardSession): boolean {
   return cardIds.slice(0, position).includes(cardIds[position]);
 }
 
-export function closeCardSession(): void {
-  store.set(null);
-}
-
-/** Leaves a running session alone, for every deck. */
-export function closeFinishedSession(): void {
+/**
+ * Ends a finished session or a practice round, because both would hide cards that
+ * are due. Leaves a running session alone, for every deck.
+ */
+export function closeOldSession(): void {
   const session = store.get();
-  if (session && session.position === session.cardIds.length) store.set(null);
+  if (!session) return;
+  if (session.practice || session.position === session.cardIds.length) {
+    store.set(null);
+  }
 }

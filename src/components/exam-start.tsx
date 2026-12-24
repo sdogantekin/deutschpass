@@ -5,8 +5,8 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { isFirstClick } from "../lib/double-click";
 import type { Progress } from "../progress";
-import { SettingsLink } from "./settings-link";
-import { StateChoice } from "./state-choice";
+import { StateLine } from "./state-line";
+import { TranslationToggle } from "./translation-toggle";
 
 const FACTS = ["questions", "time", "pass", "result"] as const;
 
@@ -36,11 +36,15 @@ export function ExamStart({
         {FACTS.map((fact) => (
           <li key={fact}>{t(`pages.exam.facts.${fact}`)}</li>
         ))}
-        <li>{t(`pages.exam.language.${mode}`)}</li>
+        <li>{t("pages.exam.onlyGerman")}</li>
       </ul>
-      <SettingsLink onlyLanguage />
+      <TranslationToggle
+        isShown={mode !== "de"}
+        hideText={t("pages.exam.hideTranslation")}
+        showText={t("pages.exam.showTranslation")}
+      />
       <div className="mt-4">
-        <StateChoice />
+        <StateLine />
       </div>
       {progress.attempts.length > 0 && (
         <Link

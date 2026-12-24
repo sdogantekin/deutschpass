@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
@@ -8,18 +8,23 @@ const PATHS = {
   practice: "test/practice",
   results: "test/results",
   review: "test/review",
-  cards: "b1/cards",
+  b1: "b1",
 };
 
 /**
  * A link to a page that looks like a button. It can appear right after a
- * click, so it ignores the second click of a double click.
+ * click, so it ignores the second click of a double click. With `quiet`, it is
+ * an underlined text, for a page where another button matters more.
  */
 export function ButtonLink({
   page,
+  quiet = false,
+  onClick,
   children,
 }: {
   page: keyof typeof PATHS;
+  quiet?: boolean;
+  onClick?: (event: MouseEvent) => void;
   children: ReactNode;
 }) {
   const language = languageFromPath(useLocation().pathname) ?? "en";
@@ -28,7 +33,12 @@ export function ButtonLink({
     <Link
       to={`/${language}/${PATHS[page]}`}
       onClickCapture={ignoreSecondClick}
-      className="mt-3 inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-link px-6 py-2 font-bold wrap-anywhere text-link"
+      onClick={onClick}
+      className={`mt-3 inline-flex items-center wrap-anywhere text-link ${
+        quiet
+          ? "min-h-11 underline underline-offset-4"
+          : "min-h-12 justify-center rounded-xl border-2 border-link px-6 py-2 font-bold"
+      }`}
     >
       {children}
     </Link>

@@ -1,4 +1,5 @@
 import type { MetaArgs } from "react-router";
+import { BackLink } from "../components/back-link";
 import { LegalPlaceholder } from "../components/legal-placeholder";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
@@ -14,6 +15,7 @@ export default function Datenschutz() {
 
   return (
     <>
+      <BackLink to="home" />
       <PageHeading>
         <MarkGerman>{t("pages.datenschutz.heading")}</MarkGerman>
       </PageHeading>

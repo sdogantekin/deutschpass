@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import {
+  nextPractice,
   selectPractice,
   type PracticeOptions,
 } from "../../src/citizenship/practice";
@@ -79,4 +80,25 @@ test("random order has the same questions, shuffled", () => {
   const random = select({ order: "random" });
   expect(random).not.toEqual(sequential);
   expect([...random].sort()).toEqual([...sequential].sort());
+});
+
+test("a start without options: new questions, then wrong ones, then all, shuffled", () => {
+  const RIGHT = { correct: 1, wrong: 0, streak: 1 };
+  const next = (results: typeof progress.results | Record<string, typeof RIGHT>) =>
+    nextPractice(all, { state: "be", results, bookmarks: ["gen-001"] }, seededRandom(1));
+  const everything = [...idsOf("gen"), ...idsOf("be")];
+  const answered = Object.fromEntries(everything.map((id) => [id, RIGHT]));
+
+  const unseen = next(progress.results);
+  expect([...unseen].sort()).toEqual(select({ filter: "unseen" }).sort());
+  expect(unseen).not.toEqual(select({ filter: "unseen" }));
+
+  const wrong = { correct: 0, wrong: 1, streak: 0 };
+  expect(
+    next({ ...answered, "gen-009": wrong, "be-002": wrong, "by-001": wrong }).sort(),
+  ).toEqual(["be-002", "gen-009"]);
+
+  const again = next(answered);
+  expect([...again].sort()).toEqual([...everything].sort());
+  expect(again).not.toEqual(everything);
 });

@@ -1,6 +1,7 @@
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
-import { expect, vi } from "vitest";
+import { act, cleanup, fireEvent, renderHook, within } from "@testing-library/react";
+import { beforeEach, expect, vi } from "vitest";
 import { RATINGS, type Card, type DeckFile, type Rating } from "../../src/b1/card";
+import { addDays, localDay } from "../../src/lib/day";
 import type { Progress } from "../../src/progress/progress";
 
 // What a user does and sees on the flashcard pages, with the real decks. The
@@ -19,6 +20,45 @@ const CARDS = DECKS.flatMap(({ cards }) => cards);
 export const firstCards = (deckId: string, count: number) =>
   DECKS.find(({ id }) => id === deckId)!.cards.slice(0, count).map(({ id }) => id);
 
+export type Language = "en" | "tr";
+
+// How the numbers are labelled on the pages.
+const LABELS = {
+  en: {
+    newUser: "Prepare for German citizenship in English",
+    streak: /(\d+) days? (?:in a row )?with word cards/,
+    waiting: /^(\d+) cards?(?: left)?: (.+)$/,
+    practiced: /(\d+) \/ \d+ words/,
+    stages: ["New", "Learning", "Known"],
+    due: /(\d+) to repeat/,
+    today: /Today: (?:(\d+) \/ )?(\d+) cards?/,
+    goal: /(\d+) new words a day/,
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    week: { today: "today", done: "practiced", open: "no cards" },
+  },
+  tr: {
+    newUser: "Alman vatandaşlığına kendi dilinde hazırlan",
+    streak: /Kelime kartlarıyla (?:üst üste )?(\d+) gün/,
+    waiting: /^(\d+) kart(?: kaldı)?: (.+)$/,
+    practiced: /(\d+) \/ \d+ kelime/,
+    stages: ["Yeni", "Çalışılıyor", "Öğrenildi"],
+    due: /(\d+) tekrar/,
+    today: /Bugün: (?:(\d+) \/ )?(\d+) kart/,
+    goal: /Her gün (\d+) yeni kelime/,
+    days: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+    week: { today: "bugün", done: "çalıştın", open: "boş" },
+  },
+};
+
+// By day, the different cards that were rated in this test, in all tabs. The bar of
+// today must say the same (D43).
+let rated: Record<string, Set<string>> = {};
+/** For a reload that loses the progress. */
+export const forgetRated = () => {
+  rated = {};
+};
+beforeEach(forgetRated);
+
 export const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 
 /** The German texts on the front, in their order, by the rules of D38. */
@@ -35,15 +75,23 @@ export const tellOtherTabs = () =>
   });
 
 /**
- * Sets the clock and tells open tabs that they are visible again. That they
- * notice a new day by this is tested in use-today.test.tsx, not here: a journey
- * that goes to another page would also see the new day without it.
+ * Sets the clock and tells open tabs that they are visible again, so they notice
+ * a new day. Only a test that then stays on the page proves this. After going to
+ * another page, a tab would see the new day anyway.
  */
 export function setTime(time: string) {
   vi.setSystemTime(new Date(time));
   act(() => {
     document.dispatchEvent(new Event("visibilitychange"));
   });
+}
+
+/** What a screen reader reads, with a space after each element. */
+function spokenText(element: Element): string {
+  const copy = element.cloneNode(true) as Element;
+  copy.querySelectorAll("[aria-hidden]").forEach((part) => part.remove());
+  copy.querySelectorAll("*").forEach((part) => part.append(" "));
+  return copy.textContent!;
 }
 
 export type Tab = Awaited<ReturnType<typeof openTab>>;
@@ -58,6 +106,7 @@ export async function reload(url: string): Promise<Tab> {
 export async function openTab(url: string) {
   vi.resetModules();
   const { openApp } = await import("../app");
+  const { useProgress } = await import("../../src/progress");
   const router = openApp(url);
   const root = document.body.lastElementChild as HTMLElement;
   const main = () => root.querySelector("main")!; // faster than by role
@@ -71,6 +120,10 @@ export async function openTab(url: string) {
   /** A click of a pointer, one second after the last one, so no double click. */
   function click(element: Element) {
     vi.setSystemTime(Date.now() + 1000);
+    // A practice round has only two buttons and does not count.
+    if (ratingButtons().length === 4 && ratingButtons().includes(element)) {
+      (rated[localDay(Date.now())] ??= new Set()).add(cardId());
+    }
     fireEvent.click(element, { detail: 1 });
   }
   const press = (name: string | RegExp) =>
@@ -110,43 +163,138 @@ export async function openTab(url: string) {
     });
   }
 
-  /** Every number about the cards on the pages in English. */
-  async function numbers() {
-    const numberAfter = (label: string, element: Element = main()) => {
-      const lines = [...element.querySelectorAll("p")].map((p) => p.textContent!);
+  /** The texts and the button in the box of the mixed deck, on the B1 page. */
+  function box() {
+    const box = main().querySelector("section")!;
+    const texts = [...box.querySelectorAll("p")].map((p) => p.textContent!);
+    return {
+      status: texts.find((text) => !/^(Today|Bugün): /.test(text)),
+      button: box.querySelector("button")?.textContent,
+      hasMaxDue: /Up to 40 repeats|en fazla 40 tekrar/.test(box.textContent!),
+    };
+  }
+
+  /** How full the first bar on the page is, in percent. */
+  const barWidth = () =>
+    parseFloat(main().querySelector<HTMLElement>("section [aria-hidden] > [style]")!.style.width);
+
+  /** The days of the week on the page, by their text for screen readers. */
+  const week = () =>
+    [...main().querySelector("ul")!.querySelectorAll("li .sr-only")].map(
+      (day) => day.textContent!,
+    );
+
+  /** The report on screen: every text below its heading, in order. */
+  const report = () =>
+    [...main().querySelectorAll("h2 ~ :is(p, dl, ul, div, a)")].flatMap((element) =>
+      element.matches("dl, ul, div:has(button)")
+        ? [...element.querySelectorAll("dl > div, li, button")].map((part) => {
+            const [label, number] = ["dt", "dd"].map((name) => part.querySelector(name));
+            return label ? `${label.textContent}: ${number!.textContent}` : part.textContent!;
+          })
+        : (element.textContent ?? "") || [],
+    );
+
+  /**
+   * Every number about the cards on the pages. Checks on the way that the streak,
+   * the week, the bar, and the numbers next to it fit together.
+   */
+  async function numbers(language: Language = "en") {
+    const labels = LABELS[language];
+    const numberAfter = (label: string) => {
+      const lines = [...main().querySelectorAll("p")].map((p) => p.textContent!);
       const line = lines.find((line) => line.startsWith(`${label}: `));
       return line ? parseInt(line.slice(label.length + 2)) : 0;
     };
-    await goTo("/en");
-    const streak = numberAfter("Practice streak");
-    const practiced = numberAfter("Cards practiced");
+    const numberIn = (text: string, label: RegExp) => Number(label.exec(text)?.[1] ?? 0);
+    await goTo(`/${language}`);
+    const streakOnHome = numberIn(spokenText(main()), labels.streak);
+    // Only for returning users. The box shows the cards unless an exam is running.
+    const isReturning = main().querySelector("h1")!.textContent !== labels.newUser;
+    const practiced = numberIn(spokenText(main()), labels.practiced);
+    const [, waiting = 0, offered] =
+      labels.waiting.exec(main().querySelector(".dark-box h2 + p")?.textContent ?? "") ?? [];
 
-    await goTo("/en/b1");
-    expect(numberAfter("Practice streak")).toBe(streak);
-    const due = numberAfter("To repeat today");
-    const keepStreak = text().includes("to keep your streak");
+    await goTo(`/${language}/b1`);
+    const page = spokenText(main());
+    const streak = numberIn(page, labels.streak);
+    if (isReturning) expect(streakOnHome).toBe(streak);
+    const perDay = labels.goal.exec(page)?.[1];
+    const today = localDay(Date.now());
+    // From the app, because the page does not show the new cards of today alone.
+    const { result, unmount } = renderHook(() => useProgress());
+    unmount();
+    const { cardDay } = result.current!.progress;
+    const newToday = cardDay?.day === today ? cardDay.newCards : 0;
+    const goal = perDay && `${newToday} / ${perDay}`;
 
-    await goTo("/en/b1/cards");
-    const left = numberAfter("New cards left today");
-    const items = [...main().querySelectorAll("li")];
-    const counts = items.map((item) =>
-      ["New", "Learning", "Known", "To repeat today"].map((label) =>
-        numberAfter(label, item),
+    const items = [...main().querySelectorAll("li:has(a)")].map((item) => {
+      const text = spokenText(item);
+      const [, started, total] = /(\d+) \/ (\d+)/.exec(text)!.map(Number);
+      return {
+        title: item.querySelector("a")!.textContent!,
+        started,
+        total,
+        due: numberIn(text, labels.due),
+      };
+    });
+    const due = items.reduce((sum, item) => sum + item.due, 0);
+    expect(numberIn(box().status!, labels.due)).toBe(due);
+
+    const done = rated[today]?.size ?? 0;
+    const unseen = items.reduce((sum, { started, total }) => sum + total - started, 0);
+    const fresh = Math.min(unseen, Math.max(Number(perDay ?? 0) - newToday, 0));
+    expect(practiced).toBe(items.reduce((sum, { started }) => sum + started, 0));
+    if (practiced > 0 && !result.current!.progress.exam) {
+      expect(Number(waiting)).toBe(due + fresh);
+      if (offered) expect(offered).toBe(box().status!.replace(/^(Left|Kalan): /, ""));
+    }
+    const [line, doneOnPage = "0", total] = labels.today.exec(page) ?? [];
+    expect([Number(doneOnPage), Number(total ?? 0)]).toEqual([done, done + due + fresh]);
+    if (line) expect(barWidth()).toBeCloseTo((done / Number(total)) * 100);
+
+    // The last days of the streak are done, and no other day without a rated card.
+    const weekday = (new Date(today).getUTCDay() + 6) % 7;
+    const isDone = labels.days.map((_, index) => {
+      const day = addDays(today, index - weekday);
+      const last = cardDay?.day === today ? today : addDays(today, -1);
+      return day in rated || (day <= last && day > addDays(last, -streak));
+    });
+    expect(week()).toEqual(
+      labels.days.map((name, index) =>
+        [
+          name,
+          ...(index === weekday ? [labels.week.today] : []),
+          ...(isDone[index] ? [labels.week.done] : []),
+          ...(index !== weekday && !isDone[index] ? [labels.week.open] : []),
+        ].join(", "),
       ),
     );
-    expect(counts.reduce((sum, [, , , ofDeck]) => sum + ofDeck, 0)).toBe(due);
+    const keepStreak = streak > 0 && !isDone[weekday];
 
-    // Learning, known, and due cards of each deck that was started. The number of
-    // new cards depends on the size of the deck, so it is only checked in the sum.
+    // Learning, known, and due cards of each deck that was started. The page of a
+    // running session has no counts, so then only the started and due cards.
     const decks: Record<string, number[]> = {};
-    items.forEach((item, index) => {
-      const url = item.querySelector("a")!.getAttribute("href")!;
-      const [fresh, learning, known, dueInDeck] = counts[index];
-      expect(fresh + learning + known).toBe(numberAfter("Cards", item));
-      if (learning + known > 0) decks[url.split("/").at(-1)!] = [learning, known, dueInDeck];
-    });
-    return { streak, keepStreak, practiced, due, left, decks };
+    for (const item of items.filter(({ started }) => started > 0)) {
+      const link = within(main()).getByRole("link", { name: item.title });
+      await act(async () => {
+        fireEvent.click(link); // by keyboard, so the clock can stand still
+      });
+      const id = router.state.location.pathname.split("/").at(-1)!;
+      if (main().querySelector("article")) {
+        decks[id] = [item.started, item.due];
+      } else {
+        const [fresh, learning, known] = labels.stages.map(numberAfter);
+        expect(learning + known).toBe(item.started);
+        expect(fresh + learning + known).toBe(item.total);
+        const bar = main().querySelector(".sticky-bar p")?.textContent ?? "";
+        expect(numberIn(bar, labels.due)).toBe(item.due);
+        decks[id] = [learning, known, item.due];
+      }
+      await goTo(`/${language}/b1`);
+    }
+    return { streak, keepStreak, practiced, due, goal, decks };
   }
 
-  return { router, root, main, text, goTo, click, press, showAnswer, cardId, rate, ratingButtons, numbers };
+  return { router, root, main, text, goTo, click, press, showAnswer, cardId, rate, ratingButtons, box, barWidth, week, report, numbers };
 }

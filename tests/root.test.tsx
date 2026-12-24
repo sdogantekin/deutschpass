@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -18,7 +18,7 @@ const PAGES = [
   ["/test/results", "results"],
   ["/test/review", "review"],
   ["/b1", "b1"],
-  ["/b1/cards", "cards"],
+  ["/b1/mixed", "mixed"],
   ["/about", "about"],
   ["/impressum", "impressum"],
   ["/datenschutz", "datenschutz"],
@@ -27,6 +27,7 @@ const PAGES = [
   ["/test/no-such-page", "notFound"],
   ["/b1/no-such-page", "notFound"],
   ["/b1/cards/no-such-deck", "notFound"],
+  ["/b1/cards", "notFound"], // only on Vercel, there is a redirect (D49)
 ] as const;
 
 const heading = () => screen.getByRole("heading", { level: 1 });
@@ -38,7 +39,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 test.each(
@@ -101,14 +104,15 @@ test("the 404.html fallback shows not-found in both languages", () => {
 });
 
 test.each(LANGUAGES)(
-  "the footer in %s shows both disclaimers and the legal links",
+  "the footer in %s shows the independence notice and the legal links",
   (language) => {
     openApp(`/${language}`);
     const footer = within(screen.getByRole("contentinfo"));
 
-    for (const phrase of DISCLAIMER_PHRASES[language]) {
-      expect(footer.getByText(phrase)).toBeDefined();
-    }
+    // The other notice is on the About page only (D51).
+    const [independence, translations] = DISCLAIMER_PHRASES[language];
+    expect(footer.getByText(independence)).toBeDefined();
+    expect(footer.queryByText(translations)).toBeNull();
     expect(hrefs(footer.getAllByRole("link"))).toEqual([
       `/${language}/about`,
       `/${language}/impressum`,
@@ -136,7 +140,7 @@ test("the redirect from / does not move focus", async () => {
   saveLanguage("tr");
   const router = openApp("/");
 
-  await vi.waitFor(() =>
+  await waitFor(() =>
     expect(router.state.location.pathname).toBe("/tr"),
   );
   expect(await screen.findByRole("banner")).toBeDefined();
@@ -161,16 +165,20 @@ test("opening another page focuses its heading without scrolling to it", async (
 test("going back focuses the heading of the earlier page", async () => {
   const user = userEvent.setup();
   const router = openApp("/tr");
-  await user.click(screen.getByRole("link", { name: /^Vatandaşlık testi/ }));
+  await user.click(screen.getByRole("link", { name: "Teste hazırlan" }));
 
   await act(() => router.navigate(-1));
 
-  expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
+  expect(heading().textContent).toBe("Alman vatandaşlığına kendi dilinde hazırlan");
   expect(document.activeElement).toBe(heading());
 });
 
-/** jsdom has no layout: only the elements that match are in view, wherever they are. */
+/**
+ * jsdom has no layout: the page is scrolled, and only the elements that match are
+ * in view, wherever they are.
+ */
 function showOnly(selector: string) {
+  vi.stubGlobal("scrollY", 300);
   const all = () => [...document.querySelectorAll("*")];
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
     function (this: Element) {
@@ -209,11 +217,23 @@ test("going back to a scrolled page focuses the link used there, without scrolli
   expect(focus.mock.calls).toEqual(Array(3).fill([{ preventScroll: true }]));
 });
 
+test("going back to the top of a page focuses its heading, even if it is only for screen readers", async () => {
+  const user = userEvent.setup();
+  const router = openApp("/en/about");
+  await user.click(screen.getByRole("link", { name: /Impressum/ }));
+  showOnly("a");
+  vi.stubGlobal("scrollY", 0);
+
+  await act(() => router.navigate(-1));
+
+  expect(document.activeElement).toBe(heading());
+});
+
 test("of several links to the same page, the used one gets the focus", async () => {
   const user = userEvent.setup();
-  const router = openApp("/en/test/study"); // two links to the test home
-  const settings = () =>
-    screen.getByRole("link", { name: "Change your state or the language of the questions" });
+  const router = openApp("/en/test/review"); // two links to the test home
+  const settings = () => screen.getByRole("link", { name: "Choose your state" });
+  await screen.findByText("Choose your state");
   await user.click(settings());
   showOnly("a");
 
@@ -268,12 +288,12 @@ test.each(
       to: `/${language}/test`,
       name: { tr: "Vatandaşlık testine dön", en: "Back to the citizenship test" }[language],
     })),
-    {
-      url: `/${language}/b1/cards`,
+    ...["mixed", "cards/arbeit"].map((page) => ({
+      url: `/${language}/b1/${page}`,
       to: `/${language}/b1`,
       name: { tr: "Deutsch B1 sayfasına dön", en: "Back to Deutsch B1" }[language],
-    },
-    ...["test", "b1"].map((page) => ({
+    })),
+    ...["test", "b1", "about", "impressum", "datenschutz"].map((page) => ({
       url: `/${language}/${page}`,
       to: `/${language}`,
       name: { tr: "Ana sayfaya dön", en: "Back to the home page" }[language],
@@ -291,6 +311,7 @@ test.each(
   await act(async () => {});
   expect(router.state.location.pathname).toBe(url);
 
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 1000 }); // not a double tap
   await userEvent.click(link);
   expect(router.state.location.pathname).toBe(to);
 });
@@ -300,7 +321,7 @@ test("leaving a page without a language focuses the new heading", async () => {
 
   await act(() => router.navigate("/tr"));
 
-  expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
+  expect(heading().textContent).toBe("Alman vatandaşlığına kendi dilinde hazırlan");
   expect(document.activeElement).toBe(heading());
 });
 

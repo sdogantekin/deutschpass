@@ -16,10 +16,16 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
-| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` or `flashcard_rated`, divided by visits with `module_selected`, per week | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
+| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` with `source = "practice"` or `flashcard_rated`, divided by visits with `module_selected`, per week. The question on the home page does not count (M2c) | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
+| First question follow rate (M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, or `flashcard_session_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started` | Yes, per visit |
+| Main button share (M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
+| Hidden translation share (M2c) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
 | Exam completion rate | `exam_completed` divided by `exam_started` | `exam_started`, `exam_completed`, `exam_abandoned` | Yes, per attempt |
 | Simulation pass rate | `exam_completed` with `passed = true` divided by all `exam_completed` | `exam_completed` | Yes, per attempt |
 | Flashcard session completion rate | `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions | `flashcard_session_started`, `flashcard_session_completed` | Yes, per session |
+| Studied-before share (M2b) | Visits with at least one `flashcard_session_started` with `due_count` above 0, divided by visits with at least one `flashcard_session_started`, per week | `flashcard_session_started` | Yes, per visit, but only as a sign that people come back |
+| Beyond-goal share (M2b) | Visits with at least one `flashcard_session_started` with `beyond_goal = true`, divided by visits with at least one `flashcard_session_started` with `new_count` above 0, per week | `flashcard_session_started` | Yes, per visit |
+| Practice follow rate (M2b) | `flashcard_session_completed` with `next_step = "practice"` that is followed in the same visit by `flashcard_practice_started`, before the next `flashcard_session_started`, divided by all `flashcard_session_completed` with `next_step = "practice"`, per week | `flashcard_session_completed`, `flashcard_practice_started`, `flashcard_session_started` | Yes, per completed session |
 | Tip read rate | `tip_completed` divided by `tip_opened` | `tip_opened`, `tip_completed` | Yes, per tip opening |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
@@ -31,20 +37,29 @@ Limits of the measurable metrics:
 - Exam completion rate uses event totals from the same time window. Do not join the events by visitor, because a reload during an exam breaks the link. Do not calculate it from `exam_abandoned`, which misses everyone who leaves without cancelling. An exam that expires while the app is closed is counted when the user comes back, possibly in a later week, or never.
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
-- Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards when nothing is due and the limit of new cards is reached, because no session can start. So a user who has finished for the day lowers the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
+- Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
+- **Home activation rate from M2c on:** the links in the section boxes and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing. From M2d on, a row leads directly to the exam simulation. Such visits do not count as activated either, so report the visits with `exam_started` next to the rate.
+- **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. How many new users saw the question without answering is unknown, because nothing is sent on page load.
+- **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, or an `exam_completed`. Report it per `module`: the button shows an exam, cards, or questions, depending on the case (D47).
+- **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
 - Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "Again". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
 - The rate is a lower bound for finished study. A reload ends a session without an event, and a user who finishes the rest in a new session sends two starts and one completion. Sessions that were left or replaced also have a start without an end.
-- Sessions differ in size (1 to 50 cards), and long ones are easier to leave. Compare decks or weeks only together with the average of `due_count` + `new_count`. The rate does not show how often one person studies.
+- Sessions differ in size (1 to 50 cards, mixed sessions up to 70), and long ones are easier to leave. Always report mixed sessions (`deck_id = "mixed"`) separately. Compare decks or weeks only together with the average of `due_count` + `new_count`. The rate does not show how often one person studies.
+- **Studied-before share:** a card is due one day after its rating at the earliest, so a session with due cards means that this browser was used for flashcards on an earlier day. It does not show how many people come back, how often, or after how long, and it misses people who come back when nothing is due. One person with many visits counts many times.
+- **The mixed session cannot be shown to bring people back.** That needs the same person on several days, which this setup cannot see (D5). Do not compare the share between mixed and deck sessions: a mixed session takes the due cards of all decks, so it has due cards more often by design. Compare the weekly share before and after the release, as a hint and not as proof.
+- **Beyond-goal share** depends on the chosen goal: a goal of 5 is easier to pass than one of 30. The goal is not sent.
+- **Practice follow rate** counts who started a round, not who finished it or learned from it. All steps happen in one visit, because a reload ends the session, so joining by visit is safe here.
 
 ## Events
 
 ### Navigation and settings
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
+| `module_selected` | User activates a link to a section on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
+| | Changes (M2c) | user goes from the home page to a section or a part of it; new property `source`: `section`, `continue`, `first_question` | implemented |
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
-| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | implemented |
+| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
 | `progress_exported` | User exports progress | none | planned |
 | `progress_imported` | User imports progress | none | planned |
 | `pwa_installed` | App is installed to the home screen | none | planned |
@@ -53,6 +68,8 @@ Limits of the measurable metrics:
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
+| | Change (M2c-02) | new property `translation`: `tr`, `en`, `hidden` | implemented |
+| | Changes (M2c-03) | also the question on the home page; new property `source`: `home` or `practice` | implemented |
 | `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
 | `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented |
 | `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | implemented |
@@ -64,9 +81,13 @@ Exact rules and allowed values are in "M1 event details".
 ### B1 flashcards
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `flashcard_session_started` | User starts a session with at least one card, using the start button | `deck_id`, `due_count`, `new_count` | implemented |
-| `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | implemented |
+| `flashcard_session_started` | User starts a session with at least one card, for one deck or mixed, not a practice round | `deck_id`, `due_count`, `new_count` | implemented |
+| | Changes (M2b) | `deck_id` can be `mixed`; new property `beyond_goal` | implemented |
+| `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" and not in a practice round | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | implemented |
+| | Change (M2b) | in a mixed session, `deck_id` is the deck of the card | implemented |
 | `flashcard_session_completed` | The last card of a session is rated and does not come back | `deck_id`, `cards_reviewed`, `duration_sec` | implemented |
+| | Changes (M2b) | `deck_id` can be `mixed`; new property `next_step`: `practice`, `more_cards`, `tomorrow` | implemented |
+| `flashcard_practice_started` | User starts a practice round with the hard words of a session | `deck_id` | implemented |
 
 Exact rules and allowed values are in "M2 event details".
 
@@ -83,16 +104,31 @@ All properties are required, and no others are allowed.
 
 ```ts
 type M0Events = {
-  module_selected: { module: "citizenship_test" | "b1" };
+  module_selected: {
+    module: "citizenship_test" | "b1";
+    source: "section" | "continue" | "first_question"; // the element on the home page
+  };
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
 };
 ```
 
 ### `module_selected`
 - **Decision it supports:** which module gets the next investment, and which card comes first on the home page.
-- **Fires:** once per activation of a home page card, by click, tap, or Enter, in the link's click handler. The card to `/{lang}/test` sends `citizenship_test`. The card to `/{lang}/b1` sends `b1`.
-- **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside the two cards (header, footer, not-found page); when a card is only shown, hovered, or focused.
-- **Accepted gap:** opening a card with a middle click or the context menu is not counted.
+- **Fires:** once per activation of one of the elements in the table below, by click, tap, or Enter, in the link's click handler. Links into the citizenship test send `citizenship_test`, links into Deutsch B1 send `b1`.
+- **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside these elements (header, footer, not-found page); when a link is only shown, hovered, or focused.
+- **From M2c-03 on,** the event means "the user goes from the home page to a section or a part of it". It fires once per activation of one of these, and `module` is the section that it opens:
+
+  | `source` | Element on the home page |
+  |----------|--------------------------|
+  | `section` | new users: the box of a section. Returning users: the heading of a section box, or a row in it (practice, mistakes, exam simulation, flashcards) (D51). `module` is the section of the box |
+  | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards, and `citizenship_test` for a running exam or practice questions (D47) |
+  | `first_question` | the button to go on after the first question is answered. `module` is `citizenship_test` |
+
+  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. **Questions:** does the main button get used, and does the first question lead into a section? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) and the row for tips, which is not a link before M3, send nothing.
+- **No property for the row (M2d).** The event does not say whether the user chose practice, mistakes, the exam simulation, or the heading. The next event often shows it: `question_answered`, `review_session_started`, or `exam_started`. If a visit has none of them, the row stays unknown. This is accepted, because no decision depends on it yet.
+- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has two. Count visits, and look at what follows.
+- **No property for "new or returning".** It would describe the saved history of the user.
+- **Accepted gap:** opening a link with a middle click or the context menu is not counted.
 
 ### `ui_language_changed`
 - **Decision it supports:** whether the default language rule (D3) is right. Many `en` to `tr` switches would suggest that Turkish speakers land on English.
@@ -100,6 +136,7 @@ type M0Events = {
 - **Must not fire:** on the automatic language choice at `/` (browser language or saved choice); on opening a `/tr/...` or `/en/...` URL directly; on browser back and forward between languages; on initial i18n setup or reload; when the user picks the language that is already active. Do not attach it to a general "language changed" listener or to route changes.
 - **New tab or window:** a Cmd, Ctrl, or Shift click on the other language counts once, although the current page keeps its language. The user chose that language and the choice is saved. A middle click or the context menu is not counted (accepted gap, as for `module_selected`).
 - **Not the same as** `content_language_mode_changed`, which is about question content.
+- **From M2c-02 on,** the page language also decides the language of the translations. A switch can then mean "I want the other translation", not only "the page is in the wrong language". Keep this in mind when judging D3.
 
 Both events lead to a new URL. Use client-side navigation: a full page load would start a new visit and could lose the event. Nothing may fire during prerendering.
 
@@ -110,11 +147,12 @@ All properties are required, and no others are allowed. Numbers are whole number
 ```ts
 type M1Events = {
   state_selected: { state: StateCode };
-  content_language_mode_changed: { mode: "de" | "de_tr" | "de_en" };
   question_answered: {
     scope: "general" | "state";
     question_id: string; // catalog id, "gen-001" or "bw-001"
     correct: boolean;
+    source: "home" | "practice";
+    translation: "tr" | "en" | "hidden"; // at the moment of the answer
   };
   question_bookmarked: { question_id: string };
   review_session_started: { type: "wrong" | "bookmarked"; count: number }; // count: 1 to 310
@@ -145,12 +183,14 @@ type M1Events = {
 - **Must not fire:** when the saved state is loaded or shown, or when the user picks the same state again.
 - **Accepted gap:** in some browsers the arrow keys change a select field step by step, and each step counts. Returning users who keep their state send nothing, so use `exam_started` to see which states are in active use.
 
-### `content_language_mode_changed`
+### `content_language_mode_changed` (retired)
 - **Decision it supports:** whether the default mode is right, and whether the Turkish or the English translations get more work.
 - **Fires:** once when the user picks a mode that differs from the active one. The active mode is the saved choice, or the default for the page language if there is none (D21). `mode` is the new mode.
 - **Must not fire:** when the user confirms the active mode, or when the default changes because the user switched the UI language.
 - **Accepted gap:** the arrow keys select each mode they pass, and each step counts.
 - **Limit:** it counts changes. It does not show how many people use each mode.
+- **Retired with M2c-02:** the choice of a mode is gone, so nothing can send it. The new button still calls `chooseContentLanguage`, but sends no event. The property `translation` of `question_answered` answers its questions better: it shows what people really use, also if they chose it long ago.
+- **No event for "Hide translation" / "Çeviriyi gizle".** Clicks would count people who try it out, and miss everyone whose choice is saved, including a saved "German only".
 
 ### `question_answered`
 - **Decision it supports:** which questions need a better explanation or translation (low share of `correct`), and it feeds the home activation rate.
@@ -159,6 +199,9 @@ type M1Events = {
   - in study mode. It shows the correct answer from the start, so there is no answer to record, and D23 does not count reading as seen. An event per viewed question would be noisy and would distort `correct`.
   - in an exam. Answers can change until the exam is submitted, and `exam_completed` reports the result.
   - when a question is shown, skipped, or left, or when the user goes back to an answered question.
+- **`source` (M2c-03):** `practice` for a session on `/test/practice`, however it was started, `home` for the question on the home page. The home question fires once, at the first answer, which is final. It must not fire when the question is shown, on a language switch, or on a reload. The answer is saved like a practice answer (D47), so the same person sees the question again only if progress cannot be saved or was deleted. **Question:** does the first question lead people to practice?
+- **Use only `source = "practice"`** to judge questions by `correct`. The home question is always `gen-006`, and new users answer it before they have learned anything. After that, practice does not show it as new, so `gen-006` gets few practice answers.
+- **`translation` (M2c-02):** what the user could see at the moment of the answer: `tr` or `en` (the page language), or `hidden`. A click on the button after the answer changes nothing. **Questions:** is the translation hidden often enough to keep the button at every question, and which translations get more work first?
 - **Change to the plan:** the property `mode` is removed, because only one value was left.
 
 ### `question_bookmarked`
@@ -168,7 +211,8 @@ type M1Events = {
 
 ### `review_session_started`
 - **Decision it supports:** whether reviewing mistakes and bookmarks is used enough to invest in it.
-- **Fires:** once when a session with only wrong or only bookmarked questions is created. This covers both ways in: the review page, and practice mode with the filter `wrong` or `bookmarked`. `count` is the number of questions in the session.
+- **Fires:** once when a session with only wrong or only bookmarked questions is created because the user chose it. This covers both ways in: the review page, and practice mode with the filter `wrong` or `bookmarked`. `count` is the number of questions in the session.
+- **M2c-02:** a practice session that starts at once from another page (`requestStart("practice")`, D46) sends nothing, also if `nextPractice` picks only wrong questions. The app chose them, not the user. The answers in it are normal `question_answered`.
 - **Must not fire:** when `/test/review` is opened, when there are no matching questions, for the filters `all` and `unseen`, or when the user returns to a session that is already open.
 
 ### Exam events: one start, at most one end
@@ -208,35 +252,41 @@ If two tabs act at the same moment, an event can be sent twice (accepted in D21)
 
 ## M2 event details
 
-All properties are required, and no others are allowed. Numbers are whole numbers. `Rating` is the type in `src/b1/card.ts`. The session is defined in D35, the rating rules in D34 and D36.
+All properties are required, and no others are allowed. Numbers are whole numbers. `Rating` is the type in `src/b1/card.ts`. The session is defined in D35, the rating rules in D34 and D36. For M2b: the goal in D39, the mixed session in D40, the report and the practice round in D41. For M2c: D43, D46, D47, and D49.
 
 ```ts
 type M2Events = {
   flashcard_session_started: {
-    deck_id: string; // id of an existing deck, for example "behoerden"
-    due_count: number; // 0 to 50, due cards in this session
+    deck_id: string; // id of an existing deck, for example "behoerden". M2b: or "mixed"
+    due_count: number; // due cards in this session: 0 to 50, M2b: 0 to 40
     new_count: number; // 0 to 30, new cards in this session
-  }; // due_count + new_count is at least 1 and at most 50
+    beyond_goal: boolean; // M2b: new_count is above what was left of today's goal
+  }; // due_count + new_count is at least 1 and at most 50, mixed at most 70
   flashcard_rated: {
-    deck_id: string;
+    deck_id: string; // always the deck of the card, never "mixed"
     rating: Rating; // "again" | "hard" | "good" | "easy", the button the user chose
     is_new: boolean; // the card had never been rated before
   };
   flashcard_session_completed: {
-    deck_id: string;
-    cards_reviewed: number; // 1 to 50, different cards
+    deck_id: string; // same value as in its start
+    cards_reviewed: number; // different cards: 1 to 50, M2b: mixed 1 to 70
     duration_sec: number; // 0 or more, no upper limit
+    next_step: "practice" | "more_cards" | "tomorrow"; // M2b: the step the report suggests
   };
+  flashcard_practice_started: { deck_id: string }; // M2b: same value as in the session before it
 };
 ```
 
+**M2b (implemented):** the parts marked M2b were added with their feature: `beyond_goal` in M2b-02, `"mixed"` and the maximum of 40 due cards in M2b-03, `next_step` and `flashcard_practice_started` in M2b-04. A mixed session has at most 70 cards: 40 due and 30 new (D40).
+
 ### Rules for all M2 events
 - Nothing fires during prerendering, on page load, on reload, on a UI language switch, or when saved progress is read. There is no exception.
-- Fire in the click or key handlers, never when a page, a card, or the summary is shown. The keys 1 to 4 and the buttons count the same.
+- **M2c-03:** after a tap on the main button of the home page, `flashcard_session_started` is sent from an effect on `/b1/mixed`, as soon as the cards and the progress are ready (D46). This is the only event that is not sent in a handler. It still needs a tap in this visit, and `takeStartRequest` allows it once per tap. After a reload the request is gone.
+- Fire in the click or key handlers, or in a function that only they call (M2b: `startSession`, D40), never when a page, a card, or the summary is shown. The keys 1 to 4 and the buttons count the same.
 - A change that arrives from another tab sends nothing in this tab.
 - Events fire also when progress cannot be saved (D21). After a reload the unsaved ratings are gone, so the same cards can be started and rated again, and count again.
-- `deck_id` comes from the deck file, never from the URL text. An unknown deck sends nothing.
-- Never send the word, the translation, the due date, the streak, or `startedAt`.
+- `deck_id` comes from the deck file, never from the URL text. An unknown deck sends nothing. The one other value is the fixed text `mixed` for a mixed session (M2b), so no deck may have the id `mixed`.
+- Never send the word, the translation, the due date, the streak, the chosen goal, the cards per day or the week (M2c), or `startedAt`.
 
 ### One session: one start, at most one completion
 "Again", "Hard", "Good", and "Easy" stand for the values of `rating`. The names on the buttons are in D38.
@@ -244,7 +294,12 @@ type M2Events = {
 | Situation | Event |
 |-----------|-------|
 | User clicks start and the session has at least one card | `flashcard_session_started` |
-| Nothing is due, or the limit is reached, so there is no start button | none |
+| Nothing is due and there are no new cards to offer (until M2b also: the limit is reached), so there is no start button | none |
+| M2b: user starts a mixed session | one `flashcard_session_started` with `deck_id = "mixed"`, not one per deck. The same from the box, the start screen, and the report |
+| M2c: user taps the main button on the home page for today's cards | `module_selected`, then one `flashcard_session_started` with `mixed` when the page is ready |
+| M2c: the same, but a mixed session is already running, or no card is left when the page is ready | only `module_selected` |
+| M2b: user opens `/b1/mixed` directly, or the box only leads back to a running mixed session | none |
+| M2b: user takes 10 more new cards after the goal, on a start screen or in the box | a normal `flashcard_session_started` with `beyond_goal = true`, each time |
 | User clicks start, but another tab has just rated the last available cards, so the selection is empty | none, no session starts |
 | First rating of a card in this session | `flashcard_rated` with the chosen rating |
 | Rating of a card that came back after "Again" | none, whatever the user chooses |
@@ -255,38 +310,57 @@ type M2Events = {
 | User leaves the deck or closes the tab | none, there is no clear moment for it (D35) |
 | User starts another deck while a session is open | `flashcard_session_started` for the new deck, nothing for the old one |
 | User opens another deck without starting it | none, the old session stays open |
-| User closes the summary | none |
+| User closes the summary (until M2b-04), or leaves the report | none |
+| M2b: the report is shown | none. The suggested step is in `flashcard_session_completed` |
+| M2b: user starts the practice round | one `flashcard_practice_started`, no `flashcard_session_started` |
+| M2b: user flips, rates, repeats, finishes, or leaves cards in a practice round | none |
+| M2b: second practice round for the same session | cannot happen. The round replaces the report, and its own report never suggests practice |
 | User starts the same deck again after the summary | `flashcard_session_started`, if there are cards |
 | Double click on start | one `flashcard_session_started` |
 | Double click on a rating | one `flashcard_rated`. The next card is not flipped yet, so the second click rates nothing |
 | Midnight during a session | no extra event. Each event counts for the moment it is sent |
-| The daily limit changes during a session | none, the counts of the running session stay |
+| The daily limit (M2b: goal) changes during a session | none, the counts of the running session stay |
+
+**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` are one page now. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page (D49) send nothing, and opening the page, the week, or the streak sends nothing either. The goal still means new cards only, so `beyond_goal` does not change, although the bar shows new cards and repeats together (D43).
 
 There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and starts minus completions already gives the number of unfinished sessions.
 
 ### `flashcard_session_started`
 - **Decision it supports:** which topics get more cards or new decks, and whether the default of 10 new cards fits. It is the denominator of the flashcard session completion rate.
-- **Fires:** once in the click handler of the start button, after `selectCards` returned at least one card and the session was created. `due_count` is the length of `due` and `new_count` the length of `fresh` in that result. They are not the totals of the deck.
+- **Fires:** once in the click handler of the start button (M2c: or for a start request from the home page, see the rules above), after `selectCards` returned at least one card and the session was created. `due_count` is the length of `due` and `new_count` the length of `fresh` in that result. They are not the totals of the deck.
+- **`beyond_goal` (M2b):** `true` if `new_count` is above the number of new cards that were left of today's goal just before the start (`newCardsLeft`), otherwise `false`. So it is `false` for a session with only due cards, also after the goal is reached. **Question:** do people go beyond the goal? If many do, a higher default is worth testing. If almost nobody does, "10 more" can take less space.
+- **Mixed session (M2b):** `deck_id` is `mixed`. `due_count` and `new_count` are the sums over all decks. **Question:** do people choose the mixed session or a single deck? This decides which of the two comes first on the page. Count only the first start of each visit for this: the step `more_cards` always starts a mixed session, also after a deck session, so all starts together would make the mixed session look too popular. From M2c on, also leave out visits in which `module_selected` with `source = "continue"` and `module = "b1"` comes before the first start, because this button always starts a mixed session.
+- **After M2b,** starts per deck cover only the sessions with one deck. To compare the use of decks, count `flashcard_rated` by `deck_id`.
 - **Must not fire:** when the deck page is opened, when an open session is shown again, or when a session for this deck is still running.
 
 ### `flashcard_rated`
 - **Decision it supports:** which decks are too hard or too easy and need work, from the ratings of new cards. Whether the Leitner intervals fit, from the ratings of due cards: many "Again" means that they are too long, almost only "Easy" that they are too short. It also feeds the home activation rate.
 - **Fires:** once per card and session, when the user rates a flipped card and `isRepeat(session)` is `false`. `rating` is the button the user chose. `is_new` is `true` if the card had no entry in `progress.cards` just before the rating, so read it before `rateCard`.
-- **Must not fire:** when a card is shown, flipped, or skipped by leaving, or for a repeat.
+- **Mixed session (M2b):** `deck_id` is the deck of the card, not `mixed`. The decision is about the cards of a deck, and `mixed` would hide which deck needs work.
+- **Must not fire:** when a card is shown, flipped, or skipped by leaving, for a repeat, or in a practice round (M2b). A practice round saves no ratings and comes minutes after the first answer, so it would distort the share of "Again" like a repeat.
 - **Why repeats are not sent:** the page saves every repeat as `again` (D35), whatever the user chose. Sending that value would report failures that did not happen. Sending the chosen value would mix an answer from a few minutes ago with real recall after days. Either way, the share of "Again" would be distorted.
 - **Card already rated in another tab:** the event still fires, because the user rated the card here, even if `rateCard` changes nothing. `is_new` is then `false`. The card counts once in each tab (accepted as rare).
 - **No `card_id`:** 360 cards would rarely reach 30 ratings each, and a hard word is not the same as a bad card. The deck level is enough for the decisions above.
 - **Limit:** users rate themselves. The event shows how hard a card felt, not whether the answer was right. Do not compare it with `correct` in `question_answered`.
 
 ### `flashcard_session_completed`
-- **Decision it supports:** whether sessions have a good length, and so whether the default limit of new cards should change or due cards need a limit. It is the numerator of the flashcard session completion rate.
+- **Decision it supports:** whether sessions have a good length, and so whether the default limit of new cards should change or due cards need a limit (M2b: whether the maximum of 40 fits). It is the numerator of the flashcard session completion rate.
 - **Fires:** once in the rating handler, when the rating is not `again` and the card is the last one in `cardIds`. Check this before `nextCard` changes the session.
-- **Must not fire:** when the summary is shown, shown again after a language switch, or closed.
-- **`cards_reviewed`** counts different cards, not ratings: the number of different ids in `cardIds`, the same number as in the summary (D35). A card that came back three times counts once. In a completed session it equals `due_count` + `new_count` of its start.
+- **`next_step` (M2b):** the one step the report suggests when the session ends: `practice` (practice the hard words), `more_cards` (go on with a mixed session, because due cards or new cards up to the goal are left, also if only due cards are left), or `tomorrow` (come back tomorrow, because nothing is due and the goal is reached or all cards are started). There is always exactly one. Compute it with `nextStep` from the progress that `rateCard` returns for the last rating (D41). If the report changes later, for example after midnight or a new goal, nothing is sent again. It is what the app suggests, not what the user does. **Question:** does the report lead to practice? It is the denominator of the practice follow rate. Without it, a low number of practice rounds could also mean that there were few hard words.
+- **Going on** needs no property: after `more_cards`, it is a `flashcard_session_started` with `deck_id = "mixed"` after the completion in the same visit. It can also come from the box, which is accepted. "Come back tomorrow" cannot be followed up, because the next day is a new visit.
+- **Must not fire:** when the summary is shown, shown again after a language switch, or closed, or at the end of a practice round (M2b).
+- **`cards_reviewed`** counts different cards, not ratings: the number of different ids in `cardIds`, the same number as in the summary (D35, M2b: the report). A card that came back three times counts once. In a completed session it equals `due_count` + `new_count` of its start.
 - **`duration_sec`** is the time from `startedAt` to the last rating, rounded down, and 0 if the clock was set back. It includes repeats and all time away, for example in another tab or on another page. Measuring only active time would need extra code for a small gain.
 - **Reporting:** a session can stay open for hours, so report the median of `duration_sec`, never the average.
 
-### Not tracked: changing the daily limit
-No event. The decision would be whether the default of 10 is right, and `new_count` already helps with it: a value above 10 is possible only with a limit of 20 or 30, so the share of such sessions shows how many need more. It is a lower bound, because a deck can have few new cards left and other sessions use up the limit. An event would count changes, including people who try out the setting, and could not say what share of users changed it.
+### `flashcard_practice_started` (M2b)
+- **Decision it supports:** whether the practice round stays the first suggestion in the report, or gives way to new cards. It is the numerator of the practice follow rate.
+- **Fires:** once in the click handler that starts the practice round, after the round was created with at least one card. `deck_id` is the value of the session before it, so `mixed` after a mixed session.
+- **Must not fire:** when the report or the button is shown, when a running round is shown again, or on the second click of a double click. The short report after a round never offers another one, so there is at most one round per completed session.
+- **Why a new event:** as a `flashcard_session_started`, a round would be a start without a completion, would lower the completion rate, and would count as study although it saves nothing.
+- **No event for the end, no ratings, no number of words:** no decision depends on them yet.
 
-**Accepted gap:** a lower limit of 5 cannot be told apart from a limit that is partly used up. If the median `duration_sec` or the completion rate suggests that sessions are too long, look at this again.
+### Not tracked: changing the daily limit (M2b: goal)
+No event. The decision would be whether the default of 10 is right, and `new_count` and `beyond_goal` already help with it. A `new_count` above 10 with `beyond_goal = false` is possible only with a goal of 20 or 30, and `beyond_goal = true` shows that the goal was too low for that day. It is a lower bound, because a deck can have few new cards left and other sessions use up the goal. An event would count changes, including people who try out the setting, and could not say what share of users changed it.
+
+**Accepted gap:** a lower goal of 5 cannot be told apart from a goal that is partly used up. If the median `duration_sec` or the completion rate suggests that sessions are too long, look at this again.

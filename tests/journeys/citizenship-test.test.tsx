@@ -100,20 +100,19 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
   const lines = (pattern: RegExp) =>
     screen.queryAllByText(pattern).map((line) => numbersIn(line.textContent!));
   const ANSWERED = /^(Questions answered|Cevapladığın sorular): /;
-  const ACCURACY = /^(Correct answers|Doğru cevaplar) \(/;
-  const AVERAGE = /exam simulations?( so far)?: |sınav simülasyonu/;
+  const ON_HOME = /^\d+ \/ \d+ (questions|soru)$/;
+  const ACCURACY = /^(Correct|Doğru): /;
+  const AVERAGE = /exam simulations: |sınav simülasyonu/;
 
   await goTo("");
-  const home = {
-    answered: lines(ANSWERED)[0]?.[0] ?? 0,
-    average: screen.queryByText(AVERAGE)?.textContent,
-  };
+  const home = lines(ON_HOME)[0];
 
   await goTo("/test");
   const test = {
-    answered: lines(ANSWERED),
-    accuracy: lines(ACCURACY),
-    average: screen.queryByText(AVERAGE, { selector: "section p" })?.textContent,
+    answered: lines(/^(Answered|Cevapladığın): \d+ .* (questions|soru)$/)[0],
+    wrong: Number(
+      screen.getByRole("link", { name: /^(Mistakes and|Yanlışların ve)/ }).textContent!.match(/\d+/)?.[0] ?? 0,
+    ),
   };
 
   await goTo("/test/practice");
@@ -132,9 +131,14 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
   );
 
   await goTo("/test/results");
-  const history = document.querySelectorAll("ol > li").length;
+  const results = {
+    answered: lines(ANSWERED),
+    accuracy: lines(ACCURACY),
+    average: screen.queryByText(AVERAGE, { selector: "section p" })?.textContent,
+    history: document.querySelectorAll("ol > li").length,
+  };
 
-  return { home, test, practice: { all, unseen, wrong, bookmarked }, review, history };
+  return { home, test, practice: { all, unseen, wrong, bookmarked }, review, results };
 }
 
 /** The same numbers, worked out from what the user did. */
@@ -156,15 +160,23 @@ function expectedNumbers({
   const scopes = [["gen-", 300], [`${state}-`, 10]] as const;
   const answersOf = (prefix: string) =>
     shown.filter(([id]) => id.startsWith(prefix)).flatMap(([, answers]) => answers);
-  const wrong = shown.filter(
-    ([, answers]) =>
-      answers.includes(false) && answers.slice(-2).includes(false),
-  ).length;
-  const bookmarked = bookmarks.filter(isShown).length;
+  const wrongIds = shown
+    .filter(
+      ([, answers]) =>
+        answers.includes(false) && answers.slice(-2).includes(false),
+    )
+    .map(([id]) => id);
+  const wrong = wrongIds.length;
+  const bookmarkedIds = bookmarks.filter(isShown);
+  const bookmarked = bookmarkedIds.length;
 
   return {
-    home: { answered: shown.length, average },
+    home: [shown.length, 310],
     test: {
+      answered: [shown.length, 310],
+      wrong,
+    },
+    results: {
       answered: scopes.map(([prefix, total]) => [
         shown.filter(([id]) => id.startsWith(prefix)).length,
         total,
@@ -174,13 +186,13 @@ function expectedNumbers({
         .filter((answers) => answers.length > 0)
         .map((answers) => {
           const correct = answers.filter(Boolean).length;
-          return [correct, answers.length, Math.floor((100 * correct) / answers.length)];
+          return [Math.floor((100 * correct) / answers.length)];
         }),
       average,
+      history: exams,
     },
     practice: { all: 310, unseen: 310 - shown.length, wrong, bookmarked },
     review: [wrong, bookmarked],
-    history: exams,
   };
 }
 
@@ -191,12 +203,12 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   // First visit: choose a state.
   let router = await reload("/en");
-  expect(page()).not.toContain("Your progress");
-  await follow(/^Citizenship test/, "Citizenship test (Einbürgerungstest)");
+  expect(page()).toContain("Let's start with a question");
+  await follow(/^Prepare for the test/, "Citizenship test");
   chooseState("be");
 
   // Practice with 2 wrong answers and a bookmark.
-  await follow(/^Practice/, "Practice");
+  await act(() => router.navigate("/en/test/practice"));
   pick("state");
   pick("sequential");
   press("Start");
@@ -264,7 +276,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
   vi.setSystemTime(START + 25 * MINUTE + 9000);
   press("Finish exam");
   press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
 
   questionIds.forEach((id, position) => {
     if (position < 8) (given[id] ??= []).push(false);
@@ -277,7 +289,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   const final = numbers({
     exams: 1,
-    average: "1 exam simulation so far: 20 of 33 correct.",
+    average: undefined /* a single exam has none */,
   });
   expect(await numbersOnAllPages(router)).toEqual(final);
 
@@ -328,6 +340,7 @@ test("another state or page language changes the numbers on all pages alike", as
   expect(await numbersOnAllPages(router)).toEqual(numbers("be"));
 
   await act(() => router.navigate("/en/test"));
+  press("Change");
   chooseState("by");
   expect(await numbersOnAllPages(router)).toEqual(numbers("by"));
 
@@ -337,6 +350,7 @@ test("another state or page language changes the numbers on all pages alike", as
   );
 
   await act(() => router.navigate("/en/test"));
+  press("Change");
   chooseState("be");
   expect(await numbersOnAllPages(router)).toEqual(numbers("be"));
   expect(saved()).toEqual(progress);
@@ -366,7 +380,7 @@ test("an exam in one tab and practice in another lose nothing, and a third tab s
   practice(given, "be-001", false, practiceTab.tab);
   answerExam([true], examTab.tab);
   tellOtherTabs();
-  expect(homeTab.tab.textContent).toContain("Questions answered: 1");
+  expect(homeTab.tab.textContent).toContain("1 / 310 questions");
   practiceTab.press("Next");
   practice(given, "be-002", true, practiceTab.tab);
   tellOtherTabs();
@@ -377,9 +391,7 @@ test("an exam in one tab and practice in another lose nothing, and a third tab s
   tellOtherTabs();
   await waitFor(() => expect(path(examTab.router)).toBe("/en/test/results"));
   expect(examTab.tab.textContent).toContain("3 of 33 correct");
-  const average = "Average of your last 2 exam simulations: 1.5 of 33 correct.";
-  expect(homeTab.tab.textContent).toContain("Questions answered: 6");
-  expect(homeTab.tab.textContent).toContain(average);
+  expect(homeTab.tab.textContent).toContain("6 / 310 questions");
 
   // The practice goes on where it was.
   expect(practiceTab.tab.textContent).toContain("Question 2 of 10");
@@ -394,7 +406,7 @@ test("an exam in one tab and practice in another lose nothing, and a third tab s
       bookmarks: ["be-002"],
       state: "be",
       exams: 2,
-      average,
+      average: "Average of your last 2 exam simulations: 1.5 of 33 correct.",
     }),
   );
 });
@@ -417,7 +429,7 @@ async function finishExamWithFullStorage() {
   expect(page()).toContain("Your progress cannot be saved in this browser.");
   press("Finish exam");
   press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
   expect(page()).toContain("Passed: 20 of 33 correct");
   return { router, questionIds, full };
 }
@@ -431,7 +443,7 @@ test("an exam finished with full storage counts, and is saved once there is spac
       bookmarks: [],
       state: "be",
       exams: 1,
-      average: "1 exam simulation so far: 20 of 33 correct.",
+      average: undefined /* a single exam has none */,
     });
   expect(await numbersOnAllPages(router)).toEqual(numbers());
   expect(saved().attempts).toEqual([]);
@@ -458,7 +470,7 @@ test("after a reload with full storage, the exam goes on from the last saved ans
   answer(questionIds[5], false);
   press("Finish exam");
   press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
   expect(saved().attempts).toMatchObject([{ questionIds, score: 5 }]);
   expect(Object.keys(saved().results)).toHaveLength(6);
 });

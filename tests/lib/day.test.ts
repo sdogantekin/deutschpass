@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { addDays, isDay, localDay } from "../../src/lib/day";
+import { addDays, isDay, localDay, weekOf } from "../../src/lib/day";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -37,6 +37,25 @@ test.each(["Europe/Berlin", "America/Los_Angeles", "Pacific/Auckland"])(
     expect(addDays("2027-01-01", -1)).toBe("2026-12-31");
   },
 );
+
+test.each([
+  ["2026-12-21", "2026-12-21", "2026-12-27"], // a Monday
+  ["2026-12-24", "2026-12-21", "2026-12-27"],
+  ["2026-12-27", "2026-12-21", "2026-12-27"], // a Sunday
+  ["2027-01-01", "2026-12-28", "2027-01-03"],
+  ["2026-12-31", "2026-12-28", "2027-01-03"],
+  ["2028-02-29", "2028-02-28", "2028-03-05"],
+  ["2026-03-29", "2026-03-23", "2026-03-29"], // 23 hours
+  ["2026-10-25", "2026-10-19", "2026-10-25"], // 25 hours
+])("the week of %s goes from %s to %s", (day, monday, sunday) => {
+  for (const timeZone of ["Europe/Berlin", "America/Los_Angeles", "Pacific/Auckland"]) {
+    vi.stubEnv("TZ", timeZone);
+    const week = weekOf(day);
+    expect(week).toEqual([0, 1, 2, 3, 4, 5, 6].map((days) => addDays(monday, days)));
+    expect(week.at(-1)).toBe(sunday);
+    expect(week).toContain(day);
+  }
+});
 
 test.each(["2026-12-23", "2026-01-01", "2028-02-29"])("%s is a day", (day) => {
   expect(isDay(day)).toBe(true);

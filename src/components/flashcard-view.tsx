@@ -9,14 +9,18 @@ const EXAMPLES = { tr: "exampleTr", en: "exampleEn" } as const;
 /** One card (D38). The back also shows the German side. */
 export function FlashcardView({
   card,
+  deckTitle,
   progressId,
+  isRepeat,
   flipped,
   onClick,
   headingRef,
   backRef,
 }: {
   card: Card;
-  progressId: string; // of the text that says how far the session is
+  deckTitle: string | undefined; // only in a mixed session
+  progressId: string; // of the text above the card
+  isRepeat: boolean; // the text above the card says it too, for screen readers
   flipped: boolean;
   onClick: () => void; // only an extra: the button below does the same
   headingRef: Ref<HTMLHeadingElement>; // to move focus to a new card (D35)
@@ -26,31 +30,41 @@ export function FlashcardView({
   const language = languageFromPath(useLocation().pathname) ?? "en";
 
   return (
-    // The height of most backs, so that the buttons stay in place on a phone.
-    // Only where they are always in view, as in flashcard-session.tsx.
+    // As high as the screen allows, so that the buttons stay in place.
     <article
       onClick={onClick}
-      className={`flex scroll-mt-11 scroll-mb-16 flex-col rounded-2xl border-2 border-line bg-card p-4 wrap-break-word [@media(min-height:30rem)]:@min-[15.5rem]:min-h-80 ${flipped ? "" : "cursor-pointer"}`}
+      className={`flex flex-1 flex-col rounded-2xl border-2 border-line bg-card p-4 wrap-break-word low-wide:flex-row low-wide:gap-4 ${flipped ? "" : "cursor-pointer"}`}
     >
-      {/* Starts at the top of the card, so that scrolling to it also shows the
-          progress above the card. */}
       <h2
         ref={headingRef}
         tabIndex={-1}
         aria-describedby={progressId}
-        className={`flex scroll-mt-16 flex-col outline-none ${flipped ? "" : "flex-1"}`}
+        className={`flex flex-col outline-none ${flipped ? "low-wide:flex-1" : "flex-1"}`}
       >
-        <span className="self-start rounded-full border border-muted px-2 text-sm text-muted">
-          {t(`pages.deck.pos.${card.pos}`)}
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+          <span className="rounded-full border border-muted px-2">
+            {t(`pages.deck.pos.${card.pos}`)}
+          </span>
+          {deckTitle && (
+            <>
+              {" "}
+              <span className="min-w-0">{deckTitle}</span>
+            </>
+          )}
+          {isRepeat && (
+            <span aria-hidden="true" className="ml-auto">
+              {t("pages.deck.repeat")}
+            </span>
+          )}
         </span>{" "}
-        <GermanSide card={card} />
+        <GermanSide card={card} centered={!flipped} />
       </h2>
       {flipped && (
-        <div className="mt-3 border-t border-line pt-3">
+        <div className="mt-3 border-t border-line pt-3 low-wide:mt-0 low-wide:flex-1 low-wide:border-t-0 low-wide:border-l low-wide:pt-0 low-wide:pl-4">
           <h3
             ref={backRef}
             tabIndex={-1}
-            className="scroll-mb-24 text-xl font-bold outline-none"
+            className="text-xl font-bold outline-none"
           >
             <span className="sr-only">{t("pages.deck.meaning")}:</span>{" "}
             <span lang={language}>{card[language]}</span>
@@ -61,15 +75,10 @@ export function FlashcardView({
             </p>
           )}
           <p lang="de" className="mt-3">
-            {card.exampleDe}
+            <Example>{card.exampleMarked}</Example>
           </p>
           <p lang={language} className="mt-1 text-sm text-muted">
             {card[EXAMPLES[language]]}
-          </p>
-          <p className="mt-3 text-xs text-muted">
-            {card.status === "draft"
-              ? t("question.draft.translation")
-              : t("question.unofficial.translation")}
           </p>
         </div>
       )}
@@ -78,12 +87,14 @@ export function FlashcardView({
 }
 
 /** Only spans, because it is part of a heading. */
-function GermanSide({ card }: { card: Card }) {
+function GermanSide({ card, centered }: { card: Card; centered: boolean }) {
   const t = useT();
   const { article, de, plural, only, feminine } = card;
 
   return (
-    <span className="flex flex-1 flex-col justify-center pt-2">
+    <span
+      className={`flex flex-1 flex-col justify-center pt-2 ${centered ? "text-center" : ""}`}
+    >
       <span
         lang="de"
         className="text-2xl font-bold hyphens-auto sm:text-3xl"
@@ -110,6 +121,14 @@ function GermanSide({ card }: { card: Card }) {
       )}
     </span>
   );
+}
+
+/** The word of the card stands in square brackets and is shown in bold (D44). */
+function Example({ children }: { children: string }) {
+  // split() with one capture group puts the marks at the odd positions.
+  return children
+    .split(/\[([^\]]*)\]/)
+    .map((part, index) => (index % 2 === 1 ? <b key={index}>{part}</b> : part));
 }
 
 /** Another German form of the word, after a small label. */

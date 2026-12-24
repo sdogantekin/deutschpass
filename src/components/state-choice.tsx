@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type Ref } from "react";
 import { useLocation } from "react-router";
 import { track } from "../analytics";
 import { chooseState } from "../citizenship/actions";
@@ -6,10 +6,13 @@ import { STATE_CODES, type StateCode } from "../citizenship/question";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { useProgress } from "../progress";
-import { MarkGerman } from "./mark-german";
 import { Select } from "./select";
 
-export function StateChoice() {
+export function StateChoice({
+  selectRef,
+}: {
+  selectRef?: Ref<HTMLSelectElement>;
+}) {
   const t = useT();
   const id = useId();
   const language = languageFromPath(useLocation().pathname) ?? "en";
@@ -32,18 +35,18 @@ export function StateChoice() {
         {t("stateChoice.label")}
       </label>
       <p id={`${id}-hint`} className="mt-1 text-muted">
-        <MarkGerman>{t("stateChoice.hint")}</MarkGerman>
+        {t("stateChoice.hint")}
       </p>
       <div className="mt-3">
         <Select
+          ref={selectRef}
           id={id}
           aria-describedby={`${id}-hint`}
-          disabled={!progress}
           value={progress?.state ?? ""}
           onChange={(event) => handleChange(event.target.value as StateCode)}
         >
           <option value="" disabled>
-            {t(progress ? "stateChoice.none" : "stateChoice.loading")}
+            {t("stateChoice.none")}
           </option>
           {states.map(({ code, name }) => (
             // The Turkish texts use the German names.

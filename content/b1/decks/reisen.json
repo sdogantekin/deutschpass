@@ -17,6 +17,7 @@
       "tr": "gecikme, rötar",
       "en": "delay",
       "exampleDe": "Der Zug nach Hamburg hat heute vierzig Minuten Verspätung.",
+      "exampleMarked": "Der Zug nach Hamburg hat heute vierzig Minuten [Verspätung].",
       "exampleTr": "Hamburg treninin bugün kırk dakika rötarı var.",
       "exampleEn": "The train to Hamburg is forty minutes late today.",
       "status": "draft"
@@ -30,6 +31,7 @@
       "tr": "aktarma yapmak",
       "en": "to change (trains, buses)",
       "exampleDe": "Muss ich in Hannover umsteigen, oder fährt der Zug durch?",
+      "exampleMarked": "Muss ich in Hannover [umsteigen], oder fährt der Zug durch?",
       "exampleTr": "Hannover'de aktarma yapmam gerekiyor mu, yoksa tren direkt mi gidiyor?",
       "exampleEn": "Do I have to change in Hanover, or is it a direct train?",
       "status": "draft"
@@ -44,6 +46,7 @@
       "tr": "bilet (tren, otobüs)",
       "en": "ticket (train, bus)",
       "exampleDe": "Die Fahrkarten kannst du auch in der App kaufen.",
+      "exampleMarked": "Die [Fahrkarten] kannst du auch in der App kaufen.",
       "exampleTr": "Biletleri uygulamadan da alabilirsin.",
       "exampleEn": "You can also buy the tickets in the app.",
       "status": "draft"
@@ -58,6 +61,7 @@
       "tr": "peron",
       "en": "platform",
       "exampleDe": "Unser Zug fährt heute von einem anderen Gleis ab.",
+      "exampleMarked": "Unser Zug fährt heute von einem anderen [Gleis] ab.",
       "exampleTr": "Trenimiz bugün başka bir perondan kalkıyor.",
       "exampleEn": "Our train is leaving from a different platform today.",
       "status": "draft"
@@ -71,6 +75,7 @@
       "tr": "(treni, otobüsü) kaçırmak",
       "en": "to miss",
       "exampleDe": "Weil der Wecker nicht geklingelt hat, haben wir den Bus verpasst.",
+      "exampleMarked": "Weil der Wecker nicht geklingelt hat, haben wir den Bus [verpasst].",
       "exampleTr": "Çalar saat çalmadığı için otobüsü kaçırdık.",
       "exampleEn": "We missed the bus because the alarm clock didn't go off.",
       "status": "draft"
@@ -85,6 +90,7 @@
       "tr": "bağlantılı sefer",
       "en": "connection",
       "exampleDe": "In Köln haben Sie direkt Anschluss nach Brüssel.",
+      "exampleMarked": "In Köln haben Sie direkt [Anschluss] nach Brüssel.",
       "exampleTr": "Köln'de hemen Brüksel'e bağlantılı seferiniz var.",
       "exampleEn": "In Cologne, you have an immediate connection to Brussels.",
       "status": "draft"
@@ -99,6 +105,7 @@
       "tr": "sefer tarifesi",
       "en": "train timetable, bus timetable",
       "exampleDe": "Ab nächster Woche gilt am Wochenende ein neuer Fahrplan.",
+      "exampleMarked": "Ab nächster Woche gilt am Wochenende ein neuer [Fahrplan].",
       "exampleTr": "Önümüzdeki haftadan itibaren hafta sonları yeni sefer tarifesi geçerli.",
       "exampleEn": "From next week, a new timetable applies at the weekend.",
       "status": "draft"
@@ -112,6 +119,7 @@
       "tr": "iptal olmak, yapılmamak (sefer, ders)",
       "en": "to be cancelled, to not take place",
       "exampleDe": "Wegen des Sturms sind heute viele Züge ausgefallen.",
+      "exampleMarked": "Wegen des Sturms sind heute viele Züge [ausgefallen].",
       "exampleTr": "Fırtına yüzünden bugün birçok tren seferi iptal oldu.",
       "exampleEn": "Many trains were cancelled today because of the storm.",
       "status": "draft"
@@ -125,6 +133,7 @@
       "tr": "rezervasyon yapmak",
       "en": "to book",
       "exampleDe": "Hast du das Hotel für Ostern schon gebucht?",
+      "exampleMarked": "Hast du das Hotel für Ostern schon [gebucht]?",
       "exampleTr": "Paskalya için otel rezervasyonunu yaptın mı?",
       "exampleEn": "Have you booked the hotel for Easter yet?",
       "status": "draft"
@@ -139,6 +148,7 @@
       "tr": "konaklama yeri",
       "en": "accommodation, place to stay",
       "exampleDe": "Wir suchen noch eine günstige Unterkunft in der Nähe vom Strand.",
+      "exampleMarked": "Wir suchen noch eine günstige [Unterkunft] in der Nähe vom Strand.",
       "exampleTr": "Hâlâ plaja yakın, uygun fiyatlı bir konaklama yeri arıyoruz.",
       "exampleEn": "We are still looking for a cheap place to stay near the beach.",
       "status": "draft"
@@ -152,6 +162,7 @@
       "tr": "(bir yerde) gecelemek",
       "en": "to stay overnight",
       "exampleDe": "Auf dem Weg nach Izmir haben wir bei Freunden übernachtet.",
+      "exampleMarked": "Auf dem Weg nach Izmir haben wir bei Freunden [übernachtet].",
       "exampleTr": "İzmir'e giderken geceyi arkadaşlarda geçirdik.",
       "exampleEn": "On the way to Izmir, we stayed overnight with friends.",
       "status": "draft"
@@ -166,6 +177,7 @@
       "tr": "bagaj",
       "en": "luggage",
       "exampleDe": "Könnten Sie kurz auf mein Gepäck aufpassen?",
+      "exampleMarked": "Könnten Sie kurz auf mein [Gepäck] aufpassen?",
       "exampleTr": "Bagajıma kısa bir süre göz kulak olabilir misiniz?",
       "exampleEn": "Could you keep an eye on my luggage for a moment?",
       "status": "draft"
@@ -180,6 +192,7 @@
       "tr": "bavul, valiz",
       "en": "suitcase",
       "exampleDe": "Mein Koffer ist zu schwer, ich muss etwas auspacken.",
+      "exampleMarked": "Mein [Koffer] ist zu schwer, ich muss etwas auspacken.",
       "exampleTr": "Bavulum çok ağır, içinden bir şeyler çıkarmam lazım.",
       "exampleEn": "My suitcase is too heavy, I have to take something out.",
       "status": "draft"
@@ -193,6 +206,7 @@
       "tr": "(bavul, çanta) hazırlamak",
       "en": "to pack",
       "exampleDe": "Ali packt seine Tasche immer erst am letzten Abend.",
+      "exampleMarked": "Ali [packt] seine Tasche immer erst am letzten Abend.",
       "exampleTr": "Ali çantasını hep son akşam hazırlar.",
       "exampleEn": "Ali always leaves packing his bag until the last evening.",
       "status": "draft"
@@ -207,6 +221,7 @@
       "tr": "uçuş",
       "en": "flight",
       "exampleDe": "Der Flug nach Ankara dauert ungefähr drei Stunden.",
+      "exampleMarked": "Der [Flug] nach Ankara dauert ungefähr drei Stunden.",
       "exampleTr": "Ankara uçuşu yaklaşık üç saat sürüyor.",
       "exampleEn": "The flight to Ankara takes about three hours.",
       "status": "draft"
@@ -221,6 +236,7 @@
       "tr": "kalkış, hareket (tren, otobüs)",
       "en": "departure",
       "exampleDe": "Bis zur Abfahrt haben wir noch Zeit für einen Kaffee.",
+      "exampleMarked": "Bis zur [Abfahrt] haben wir noch Zeit für einen Kaffee.",
       "exampleTr": "Hareket saatine kadar bir kahve içecek vaktimiz var.",
       "exampleEn": "We still have time for a coffee before departure.",
       "status": "draft"
@@ -235,6 +251,7 @@
       "tr": "varış",
       "en": "arrival",
       "exampleDe": "Ruf mich nach deiner Ankunft bitte kurz an.",
+      "exampleMarked": "Ruf mich nach deiner [Ankunft] bitte kurz an.",
       "exampleTr": "Varınca beni bir ara lütfen.",
       "exampleEn": "Please give me a quick call after you arrive.",
       "status": "draft"
@@ -248,6 +265,7 @@
       "tr": "iniş yapmak",
       "en": "to land",
       "exampleDe": "Das Flugzeug ist zehn Minuten früher gelandet als erwartet.",
+      "exampleMarked": "Das Flugzeug ist zehn Minuten früher [gelandet] als erwartet.",
       "exampleTr": "Uçak beklenenden on dakika erken indi.",
       "exampleEn": "The plane landed ten minutes earlier than expected.",
       "status": "draft"
@@ -260,6 +278,7 @@
       "tr": "zamanında, geç olmadan",
       "en": "in good time",
       "exampleDe": "Wenn wir jetzt losgehen, kommen wir rechtzeitig zum Bahnhof.",
+      "exampleMarked": "Wenn wir jetzt losgehen, kommen wir [rechtzeitig] zum Bahnhof.",
       "exampleTr": "Şimdi çıkarsak gara zamanında varırız.",
       "exampleEn": "If we leave now, we'll get to the station in good time.",
       "status": "draft"
@@ -274,6 +293,7 @@
       "tr": "ehliyet",
       "en": "driving licence",
       "exampleDe": "Zeynep macht gerade den Führerschein und übt jeden Samstag.",
+      "exampleMarked": "Zeynep macht gerade den [Führerschein] und übt jeden Samstag.",
       "exampleTr": "Zeynep şu sıralar ehliyet alıyor, her cumartesi direksiyon çalışıyor.",
       "exampleEn": "Zeynep is learning to drive and practises every Saturday.",
       "status": "draft"
@@ -288,6 +308,7 @@
       "tr": "trafik sıkışıklığı",
       "en": "traffic jam",
       "exampleDe": "Wir standen fast zwei Stunden im Stau.",
+      "exampleMarked": "Wir standen fast zwei Stunden im [Stau].",
       "exampleTr": "Neredeyse iki saat trafikte kaldık.",
       "exampleEn": "We were stuck in a traffic jam for almost two hours.",
       "status": "draft"
@@ -302,6 +323,7 @@
       "tr": "otoyol",
       "en": "motorway",
       "exampleDe": "Auf der Autobahn hat es angefangen zu schneien.",
+      "exampleMarked": "Auf der [Autobahn] hat es angefangen zu schneien.",
       "exampleTr": "Otoyoldayken kar yağmaya başladı.",
       "exampleEn": "It started to snow while we were on the motorway.",
       "status": "draft"
@@ -315,6 +337,7 @@
       "tr": "yola çıkmak",
       "en": "to set off",
       "exampleDe": "Wenn wir um sechs losfahren, sind wir mittags am Meer.",
+      "exampleMarked": "Wenn wir um sechs [losfahren], sind wir mittags am Meer.",
       "exampleTr": "Altıda yola çıkarsak öğlen deniz kenarında oluruz.",
       "exampleEn": "If we set off at six, we'll be at the seaside by midday.",
       "status": "draft"
@@ -328,6 +351,7 @@
       "tr": "benzin almak",
       "en": "to fill up with petrol, to refuel",
       "exampleDe": "Bevor wir losfahren, müssen wir noch tanken.",
+      "exampleMarked": "Bevor wir losfahren, müssen wir noch [tanken].",
       "exampleTr": "Yola çıkmadan önce benzin almamız lazım.",
       "exampleEn": "We still have to fill up before we set off.",
       "status": "draft"
@@ -342,6 +366,7 @@
       "tr": "kavşak",
       "en": "crossroads, junction",
       "exampleDe": "Gehen Sie an der Kreuzung links, dann sehen Sie das Museum.",
+      "exampleMarked": "Gehen Sie an der [Kreuzung] links, dann sehen Sie das Museum.",
       "exampleTr": "Kavşaktan sola dönün, müzeyi göreceksiniz.",
       "exampleEn": "Turn left at the crossroads and you'll see the museum.",
       "status": "draft"
@@ -355,6 +380,7 @@
       "tr": "(sağa, sola) dönmek, sapmak",
       "en": "to turn (left, right)",
       "exampleDe": "Ich glaube, wir hätten vorhin rechts abbiegen müssen.",
+      "exampleMarked": "Ich glaube, wir hätten vorhin rechts [abbiegen] müssen.",
       "exampleTr": "Sanırım demin sağa dönmemiz gerekiyordu.",
       "exampleEn": "I think we should have turned right just now.",
       "status": "draft"
@@ -369,6 +395,7 @@
       "tr": "güzergâh değişikliği",
       "en": "diversion",
       "exampleDe": "Wegen einer Baustelle gibt es im Zentrum eine Umleitung.",
+      "exampleMarked": "Wegen einer Baustelle gibt es im Zentrum eine [Umleitung].",
       "exampleTr": "Merkezde yol çalışması nedeniyle güzergâh değişikliği var.",
       "exampleEn": "There is a diversion in the centre because of roadworks.",
       "status": "draft"
@@ -382,6 +409,7 @@
       "tr": "(yürürken) yolunu kaybetmek",
       "en": "to get lost (on foot)",
       "exampleDe": "In der Altstadt haben wir uns zweimal verlaufen.",
+      "exampleMarked": "In der Altstadt haben wir uns zweimal [verlaufen].",
       "exampleTr": "Eski şehirde iki kez yolumuzu kaybettik.",
       "exampleEn": "We got lost twice in the old town.",
       "status": "draft"
@@ -394,6 +422,7 @@
       "tr": "yürüyerek gitmek",
       "en": "to go on foot",
       "exampleDe": "Zum Bahnhof können wir auch zu Fuß gehen.",
+      "exampleMarked": "Zum Bahnhof können wir auch [zu Fuß gehen].",
       "exampleTr": "Gara yürüyerek de gidebiliriz.",
       "exampleEn": "We can also go to the station on foot.",
       "status": "draft"
@@ -408,6 +437,7 @@
       "tr": "yurt dışı",
       "en": "foreign countries, abroad",
       "exampleDe": "Hanna hat mehrere Jahre im Ausland gelebt.",
+      "exampleMarked": "Hanna hat mehrere Jahre im [Ausland] gelebt.",
       "exampleTr": "Hanna birkaç yıl yurt dışında yaşadı.",
       "exampleEn": "Hanna lived abroad for several years.",
       "status": "draft"
@@ -422,6 +452,7 @@
       "tr": "sınır",
       "en": "border",
       "exampleDe": "An der Grenze mussten wir lange warten.",
+      "exampleMarked": "An der [Grenze] mussten wir lange warten.",
       "exampleTr": "Sınırda uzun süre beklemek zorunda kaldık.",
       "exampleEn": "We had to wait a long time at the border.",
       "status": "draft"
@@ -436,6 +467,7 @@
       "tr": "görülmeye değer yer",
       "en": "sight, tourist attraction",
       "exampleDe": "Welche Sehenswürdigkeiten sollte man in Dresden unbedingt sehen?",
+      "exampleMarked": "Welche [Sehenswürdigkeiten] sollte man in Dresden unbedingt sehen?",
       "exampleTr": "Dresden'de mutlaka görülmesi gereken yerler hangileri?",
       "exampleEn": "Which sights should you definitely see in Dresden?",
       "status": "draft"
@@ -449,6 +481,7 @@
       "tr": "(müze, şehir) gezmek",
       "en": "to visit, to look round",
       "exampleDe": "Am zweiten Tag haben wir ein altes Schloss besichtigt.",
+      "exampleMarked": "Am zweiten Tag haben wir ein altes Schloss [besichtigt].",
       "exampleTr": "İkinci gün eski bir şatoyu gezdik.",
       "exampleEn": "On the second day, we visited an old castle.",
       "status": "draft"
@@ -462,6 +495,7 @@
       "tr": "seyahate çıkmak",
       "en": "to go away (on a trip)",
       "exampleDe": "In den Sommerferien verreisen wir dieses Jahr nicht.",
+      "exampleMarked": "In den Sommerferien [verreisen] wir dieses Jahr nicht.",
       "exampleTr": "Bu yıl yaz tatilinde seyahate çıkmıyoruz.",
       "exampleEn": "We aren't going away in the summer holidays this year.",
       "status": "draft"
@@ -474,6 +508,7 @@
       "tr": "önceden, peşin",
       "en": "in advance",
       "exampleDe": "Das Zimmer mussten wir im Voraus bezahlen.",
+      "exampleMarked": "Das Zimmer mussten wir [im Voraus] bezahlen.",
       "exampleTr": "Odanın parasını önceden ödememiz gerekti.",
       "exampleEn": "We had to pay for the room in advance.",
       "status": "draft"
@@ -488,6 +523,7 @@
       "tr": "plaj, kumsal",
       "en": "beach",
       "exampleDe": "Die Kinder wollten den ganzen Tag am Strand bleiben.",
+      "exampleMarked": "Die Kinder wollten den ganzen Tag am [Strand] bleiben.",
       "exampleTr": "Çocuklar bütün gün plajda kalmak istedi.",
       "exampleEn": "The children wanted to stay on the beach all day.",
       "status": "draft"
@@ -502,6 +538,7 @@
       "tr": "manzara",
       "en": "view",
       "exampleDe": "Vom Turm hat man eine tolle Aussicht auf die Stadt.",
+      "exampleMarked": "Vom Turm hat man eine tolle [Aussicht] auf die Stadt.",
       "exampleTr": "Kuleden harika bir şehir manzarası var.",
       "exampleEn": "You get a great view of the city from the tower.",
       "status": "draft"
@@ -516,6 +553,7 @@
       "tr": "yolcu",
       "en": "passenger",
       "exampleDe": "Einige Fahrgäste mussten im Bus stehen.",
+      "exampleMarked": "Einige [Fahrgäste] mussten im Bus stehen.",
       "exampleTr": "Bazı yolcular otobüste ayakta kalmak zorundaydı.",
       "exampleEn": "Some passengers had to stand on the bus.",
       "status": "draft"
@@ -528,6 +566,7 @@
       "tr": "tıklım tıklım, aşırı kalabalık",
       "en": "overcrowded",
       "exampleDe": "Morgens ist die U-Bahn in dieser Stadt oft überfüllt.",
+      "exampleMarked": "Morgens ist die U-Bahn in dieser Stadt oft [überfüllt].",
       "exampleTr": "Bu şehirde metro sabahları çoğu zaman tıklım tıklım oluyor.",
       "exampleEn": "The underground in this city is often overcrowded in the morning.",
       "status": "draft"
@@ -542,6 +581,7 @@
       "tr": "gümrük",
       "en": "customs",
       "exampleDe": "Am Flughafen hat der Zoll unsere Taschen kontrolliert.",
+      "exampleMarked": "Am Flughafen hat der [Zoll] unsere Taschen kontrolliert.",
       "exampleTr": "Havalimanında gümrük çantalarımızı kontrol etti.",
       "exampleEn": "Customs checked our bags at the airport.",
       "status": "draft"

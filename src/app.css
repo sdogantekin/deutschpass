@@ -10,8 +10,12 @@
   --link: #a3262a;
   --red: #c8322f;
   --gold: #e0a100;
+  --gold-ink: #7a5600;
   --correct: #1d6b3c;
   --wrong: #b3261e;
+  --orange: #8a4300;
+  --orange-edge: #d9700a;
+  --blue: #1f4f94;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,8 +28,22 @@
     --link: #f3c04b;
     --red: #e5574f;
     --gold: #f3c04b;
+    --gold-ink: #f3c04b;
     --correct: #7fd19b;
     --wrong: #ff9a90;
+    --orange: #ffb26b;
+    --orange-edge: #ffb26b;
+    --blue: #9dc3ff;
+  }
+}
+
+/* A phone held sideways: low, but wide enough for four rating buttons in a row.
+   Needs an element with "@container" around it. */
+@custom-variant low-wide {
+  @media (height < 30rem) {
+    @container (width >= 36rem) {
+      @slot;
+    }
   }
 }
 
@@ -38,8 +56,34 @@
   --color-link: var(--link);
   --color-red: var(--red);
   --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
   --color-correct: var(--correct);
   --color-wrong: var(--wrong);
+  --color-orange: var(--orange);
+  --color-orange-edge: var(--orange-edge);
+  --color-blue: var(--blue);
+}
+
+/* The box for the most important thing on the home page: dark in both modes, so
+   everything in it uses these colors. */
+@layer components {
+  .dark-box {
+    --page: #2a2623;
+    --ink: #faf6ee;
+    --muted: #d6cdc0;
+    --link: #f3c04b;
+    --box-edge: var(--page);
+    border: 1px solid var(--box-edge);
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .dark-box {
+      --page: #322c26;
+      --box-edge: #83735f;
+    }
+  }
 }
 
 /* A bar at the bottom of the screen, but not on low screens. The page scrolls
@@ -67,6 +111,46 @@
 
   html:has(.sticky-top-bar) {
     scroll-padding-top: 5.5rem;
+  }
+}
+
+/* The HTML has the home page for new users. Until the app knows the progress,
+   others see only a note (D47). Without the app, the page appears after a while. */
+.loading-note {
+  display: none;
+}
+
+html[data-saved] .until-progress {
+  height: 50rem; /* about the page of returning users, so the footer hardly moves */
+  overflow: hidden;
+  visibility: hidden;
+  animation: appear 0s 10s forwards;
+}
+
+@media (width >= 40rem) {
+  html[data-saved] .until-progress {
+    height: 38rem;
+  }
+}
+
+html[data-saved] .loading-note {
+  display: block;
+  position: absolute;
+  visibility: visible;
+  animation: disappear 0s 10s forwards;
+}
+
+@keyframes appear {
+  to {
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+  }
+}
+
+@keyframes disappear {
+  to {
+    visibility: hidden;
   }
 }
 

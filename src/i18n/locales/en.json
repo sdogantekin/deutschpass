@@ -1,11 +1,11 @@
 {
   "appName": "Deutschpass",
   "skipLink": "Skip to main content",
+  "loading": "Loading…",
   "backLink": {
     "home": "Back to the home page",
     "test": "Back to the citizenship test",
-    "b1": "Back to Deutsch B1",
-    "cards": "Back to the vocabulary flashcards"
+    "b1": "Back to Deutsch B1"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -35,30 +35,16 @@
   },
   "stateChoice": {
     "label": "Your state",
-    "hint": "3 of the 33 questions are about the state where your main residence (Erstwohnsitz) is registered.",
+    "hint": "3 of the 33 test questions are about the state of your main residence.",
     "none": "Choose your state",
-    "loading": "Loading…"
-  },
-  "contentLanguage": {
-    "label": "Language of the questions",
-    "de": "German only",
-    "de_tr": "German and Turkish",
-    "de_en": "German and English"
+    "change": "Change"
   },
   "question": {
     "position": "Question {{number}} of {{total}}",
     "correctAnswer": "Correct answer",
     "explanation": "Explanation",
-    "unofficial": {
-      "translation": "Unofficial translation.",
-      "explanation": "Unofficial explanation."
-    },
-    "draft": {
-      "translation": "Unofficial draft translation, not reviewed yet.",
-      "explanation": "Unofficial draft explanation, not reviewed yet."
-    },
-    "settings": "Change your state or the language of the questions",
-    "languageSettings": "Change the language of the questions",
+    "hideTranslation": "Hide translation",
+    "showTranslation": "Show translation",
     "bookmark": "Bookmark this question to review it later",
     "yourAnswerCorrect": "Your answer is correct",
     "yourAnswerWrong": "Your answer is wrong",
@@ -75,13 +61,19 @@
       "close": "Close"
     }
   },
-  "newCardLimit": {
-    "label": "New cards per day",
-    "hint": "This limit counts for all decks together. Cards you repeat do not count.",
-    "left": "New cards left today: {{number}}"
+  "offer": {
+    "due": "{{number}} to repeat",
+    "new_one": "{{count}} new word",
+    "new_other": "{{count}} new words"
   },
-  "streak_one": "Practice streak: {{count}} day",
-  "streak_other": "Practice streak: {{count}} days",
+  "dailyGoal": {
+    "perDay": "{{goal}} new words a day",
+    "label": "Number of new words",
+    "hint": "Cards to repeat come on top.",
+    "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
+  },
+  "streak_one": "{{count}} day with word cards",
+  "streak_other": "{{count}} days in a row with word cards",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -103,14 +95,11 @@
   "progress": {
     "heading": "Your progress",
     "empty": "You will see your progress here once you start practicing.",
-    "counted": "This counts your answers in practice and in exams you have finished.",
     "answered": "Questions answered: {{number}} of {{total}}",
-    "accuracy": "Correct answers (including repeats): {{correct}} of {{total}} ({{percent}}%)",
+    "accuracy": "Correct: {{percent}}%",
     "exams": "Exam simulations",
     "noExams": "You have not finished an exam yet. After your first exam, you will see your average here.",
-    "examAverage_one": "{{count}} exam simulation so far: {{average}} of {{total}} correct.",
-    "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct.",
-    "toResults": "Exam results and history"
+    "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct."
   },
   "pages": {
     "languageRedirect": {
@@ -123,53 +112,72 @@
     "home": {
       "title": "Deutschpass: prepare for German citizenship",
       "description": "Free practice for the German citizenship test (Einbürgerungstest) and the German B1 exam, with support in English. No sign-up.",
-      "heading": "Prepare for German citizenship",
-      "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
-      "cards": {
-        "test": "Questions from the official catalog, with English translations and explanations.",
-        "b1": "Vocabulary flashcards by topic. Practical tips are coming soon."
+      "heading": "Prepare for German citizenship in English",
+      "text": "Practice the official test questions with explanations in English, and improve your B1 German.",
+      "free": "Free. No account.",
+      "question": "Let's start with a question",
+      "next": "Next question",
+      "test": {
+        "text": "The test that most applicants need: 33 questions, and 17 correct answers are enough to pass. Practice the questions, then try an exam against the real clock.",
+        "link": "Prepare for the test"
       },
-      "progress": {
-        "heading": "Your progress in the citizenship test",
-        "answered": "Questions answered: {{number}}",
-        "more": "Continue with the citizenship test"
+      "b1": {
+        "text": "Applicants are expected to know German at level B1. Learn the words with cards. Tips that can save you on exam day are coming soon.",
+        "link": "Improve your German"
       },
-      "b1Progress": {
-        "heading": "Your progress in Deutsch B1",
-        "cards": "Cards practiced: {{number}}",
-        "more": "Continue with the flashcards"
-      }
+      "returning": "Home page",
+      "label": {
+        "place": "Where you left off",
+        "today": "Your cards for today",
+        "next": "Your next step",
+        "result": "Your result is ready"
+      },
+      "practice": "Citizenship test questions",
+      "cards_one": "{{count}} card: {{cards}}",
+      "cards_other": "{{count}} cards: {{cards}}",
+      "cardsLeft_one": "{{count}} card left: {{cards}}",
+      "cardsLeft_other": "{{count}} cards left: {{cards}}",
+      "started_one": "{{count}} question answered, good start!",
+      "started_other": "{{count}} questions answered, good start!",
+      "left_one": "{{count}} question left",
+      "left_other": "{{count}} questions left",
+      "allAnswered": "You have answered all questions!",
+      "review": "Review them",
+      "examPlace": "Question {{number}} of {{total}}, {{minutes}} min left",
+      "examOver": "The time for your exam is over.",
+      "examResult": "See your result",
+      "lastPassed": "Last: {{score}} / {{total}}, passed",
+      "lastFailed": "Last: {{score}} / {{total}}, goal {{goal}}",
+      "questions": "{{number}} / {{total}} questions",
+      "mistakes": "Your mistakes",
+      "mistakesCount_one": "{{count}} question",
+      "mistakesCount_other": "{{count}} questions",
+      "examFacts": "33 questions, 60 min",
+      "words": "{{number}} / {{total}} words",
+      "tips": "Exam tips",
+      "soon": "Coming soon"
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
       "description": "Questions, practice, and exam simulations for the German citizenship test, the Einbürgerungstest, with English translations.",
-      "heading": "Citizenship test (Einbürgerungstest)",
-      "intro": "First choose your state and the language of the questions. You can change both at any time. Without a state, you only see the general questions.",
-      "modes": {
-        "heading": "Ways to prepare",
-        "study": {
-          "name": "Study",
-          "text": "Read the questions together with the correct answers and explanations."
-        },
-        "practice": {
-          "name": "Practice",
-          "text": "Answer questions and see at once whether you were right."
-        },
-        "exam": {
-          "name": "Exam simulation",
-          "text": "33 questions in 60 minutes. You need at least 17 correct answers to pass.",
-          "running": "You have an exam in progress."
-        },
-        "review": {
-          "name": "Review",
-          "text": "Go back to the questions you got wrong or bookmarked."
-        }
+      "heading": "Citizenship test",
+      "german": "Einbürgerungstest",
+      "answered": "Answered: {{number}} of {{total}} questions",
+      "start": "Start practicing",
+      "continue": "Continue practicing",
+      "choose": "Choose the questions",
+      "toResults": "Detailed results",
+      "wrong": "{{number}} wrong",
+      "exam": {
+        "name": "Exam simulation",
+        "text": "33 questions, 60 minutes, 17 correct to pass",
+        "running": "You have an exam in progress."
       }
     },
     "study": {
       "title": "Study the citizenship test questions | Deutschpass",
       "description": "Read the questions of the German citizenship test (Einbürgerungstest) with the correct answers, English translations, and explanations.",
-      "heading": "Study",
+      "heading": "Read questions with answers",
       "scope": "Which questions?",
       "scopes": {
         "general": "General questions",
@@ -214,7 +222,6 @@
       "finish": "Finish",
       "end": "End practice",
       "restart": "New practice",
-      "toReview": "Go to the review page",
       "summary": {
         "heading": "Practice finished",
         "correct": "Correct answers",
@@ -228,16 +235,14 @@
       "heading": "Exam simulation",
       "expect": "What to expect",
       "facts": {
-        "questions": "33 questions: 30 general ones and 3 about your state.",
-        "time": "60 minutes. The time keeps running if you leave or close the page.",
+        "questions": "33 questions: 30 general, 3 about your state.",
+        "time": "60 minutes. The time keeps running if you close the page.",
         "pass": "At least 17 correct answers to pass.",
-        "result": "You see the result only at the end. Until then you can change your answers."
+        "result": "You see the result at the end."
       },
-      "language": {
-        "de": "The questions are in German only, as in the real test.",
-        "de_tr": "The questions are in German and Turkish here. The real test is in German only.",
-        "de_en": "The questions are in German and English here. The real test is in German only."
-      },
+      "onlyGerman": "The real test is only in German.",
+      "hideTranslation": "Hide the translation of the questions",
+      "showTranslation": "Show the translation of the questions",
       "history": "See your earlier results",
       "noState": "Choose your state to start.",
       "ready": "The time starts when you start the exam.",
@@ -276,16 +281,15 @@
       }
     },
     "results": {
-      "title": "Exam results | Deutschpass",
-      "description": "The results of your practice exams for the German citizenship test (Einbürgerungstest), with the correct answers and explanations.",
-      "heading": "Exam results",
-      "empty": "You have not finished an exam yet.",
+      "title": "Your citizenship test results | Deutschpass",
+      "description": "Your progress in practice for the German citizenship test (Einbürgerungstest), and the results of your practice exams, with the correct answers and explanations.",
+      "heading": "Your results",
       "toExam": "Go to the exam simulation",
       "passed": "Passed",
       "failed": "Not passed this time",
       "failedShort": "Not passed",
       "score": "{{score}} of {{total}} correct",
-      "rule": "You pass this simulation with at least {{pass}} of {{total}} correct answers. It is only practice and does not predict the result of the real test.",
+      "rule": "Pass mark: {{pass}}. This does not predict the real result.",
       "timeOver": "The time ran out, so the exam was submitted automatically.",
       "date": "Date",
       "state": "State",
@@ -303,10 +307,7 @@
     "review": {
       "title": "Review your citizenship test mistakes | Deutschpass",
       "description": "Go back to the questions of the German citizenship test (Einbürgerungstest) that you got wrong or bookmarked, and repeat them.",
-      "heading": "Review",
-      "intro": "Here you can repeat the questions you answered wrong or bookmarked.",
-      "scope": "This page shows only general questions and those of your chosen state.",
-      "noState": "This page shows only general questions. Choose your state to see its questions too.",
+      "heading": "Mistakes and bookmarks",
       "choose": "Which questions?",
       "lists": {
         "wrong": "Answered wrong",
@@ -329,47 +330,52 @@
       "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "Deutsch B1 | Deutschpass",
-      "description": "Vocabulary flashcards by topic for the German B1 exam. Practical tips are coming soon.",
+      "title": "Deutsch B1: vocabulary flashcards | Deutschpass",
+      "description": "Vocabulary flashcards by topic for the German B1 exam, with English translations and example sentences.",
       "heading": "Deutsch B1",
-      "intro": "Prepare for the German B1 exam.",
-      "cards": "Learn words by topic, with example sentences. Each card comes back when it is time to repeat it.",
-      "firstTime": "You have not practiced any cards yet. Choose a deck to start.",
+      "subtitle": "Vocabulary flashcards",
+      "streak_one": "{{count}} day",
+      "streak_other": "{{count}} days in a row",
+      "week": {
+        "label": "This week",
+        "done": "practiced",
+        "today": "today",
+        "open": "no cards"
+      },
+      "today_one": "Today: {{number}} card",
+      "today_other": "Today: {{number}} cards",
+      "todayDone": "Today: {{number}} / {{total}} cards",
+      "left": "Left: {{cards}}",
+      "done": "You have finished today's cards!",
       "nothingDue": "You have no cards to repeat today.",
-      "onlyNew": "You have no cards to repeat today, but you can learn new ones.",
-      "keepStreak": "Practice at least one card today to keep your streak.",
-      "tipsLater": "Practical tips for the exam are coming soon."
-    },
-    "cards": {
-      "title": "Vocabulary flashcards for the German B1 exam | Deutschpass",
-      "description": "Learn German words for the B1 exam with flashcards, by topic, with English translations and example sentences.",
-      "heading": "Vocabulary flashcards",
-      "intro": "Learn words for the B1 exam, topic by topic.",
-      "draft": "The translations on the cards are unofficial drafts, not reviewed yet.",
-      "choose": "Choose a deck",
-      "stages": "Open a deck to start with new cards. A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
-      "deck": {
-        "cards": "Cards: {{number}}",
-        "new": "New: {{number}}",
-        "learning": "Learning: {{number}}",
-        "known": "Known: {{number}}",
-        "due": "To repeat today: {{number}}"
-      }
+      "continue": "Continue",
+      "decks": "Decks",
+      "started": "Words practiced:"
     },
     "deck": {
       "title": "{{deck}}: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
+      "counts": {
+        "cards": "Cards: {{number}}",
+        "new": "New: {{number}}",
+        "learning": "Learning: {{number}}",
+        "known": "Known: {{number}}"
+      },
       "how": {
         "heading": "How it works",
-        "look": "Look at the German word and try to remember its meaning. Then tap the card or the button to see the answer.",
-        "rate": "After that, say whether you remembered it. If you did not, choose “Not remembered”: the card comes back in this session. The easier it was, the later you see it again."
+        "look": "Look at the German word, try to remember its meaning, then tap the card.",
+        "rate": "Cards you did not remember come back."
       },
-      "session": "To repeat: {{due}}. New: {{fresh}}.",
+      "stages": "Known: cards you have remembered a few times",
+      "maxDue": "Up to {{number}} repeats at a time.",
       "start": "Start",
       "done": {
         "heading": "Done for today",
-        "limit": "You have reached your daily limit of {{number}} new cards for all decks, and no card in this deck needs repeating today. There will be more new cards tomorrow. You can change the limit on the page with all decks.",
-        "nothingDue": "You have already started all cards in this deck, and none of them needs repeating today. Each card comes back when it is time to repeat it."
+        "deckHeading": "This deck is done for today!",
+        "goal": "The new words of today come back for repeats on later days.",
+        "more_one": "Practice {{count}} more new word",
+        "more_other": "Practice {{count}} more new words",
+        "nothingDue": "You have started all cards in this deck. Each card comes back when it is time to repeat it."
       },
       "toDecks": "See all decks",
       "finished": "Cards finished: {{number}} of {{total}}.",
@@ -394,7 +400,7 @@
       "question": "Did you remember the meaning?",
       "ratings": {
         "again": "Not remembered",
-        "hard": "Hard to remember",
+        "hard": "Hard",
         "good": "Remembered",
         "easy": "Very easy"
       },
@@ -403,20 +409,53 @@
         "tomorrow": "again tomorrow",
         "days": "again in {{number}} days"
       },
-      "summary": {
+      "report": {
         "heading": "Session finished",
-        "cards": "Cards practiced: {{number}}",
-        "text": "Each card comes back when it is time to repeat it.",
-        "close": "Back to the start of this deck"
+        "cards_one": "{{deck}}: {{count}} card",
+        "cards_other": "{{deck}}: {{count}} cards",
+        "remembered": "Remembered",
+        "hard": "Hard",
+        "again": "Not remembered",
+        "hardWords": "Words that were hard for you",
+        "startedInDeck": "Words practiced in this deck: {{number}} / {{total}}",
+        "startedInAll": "Words practiced in all decks: {{number}} / {{total}}",
+        "tomorrow_zero": "No cards to repeat tomorrow.",
+        "tomorrow_one": "{{count}} card to repeat tomorrow.",
+        "tomorrow_other": "{{count}} cards to repeat tomorrow.",
+        "moreCards": "Cards left for today: {{cards}}.",
+        "comeBack": "Come back tomorrow.",
+        "onlyNewTomorrow": "Come back tomorrow for new words.",
+        "toMixed": "Continue with the mixed deck"
+      },
+      "practice": {
+        "start_one": "Practice the hard word again",
+        "start_other": "Practice the {{count}} hard words again",
+        "note": "This is only practice. It does not change when your cards come back.",
+        "again": "again in this round",
+        "good": "done for this round",
+        "keys": "With a keyboard: the space key shows the answer, and the keys 1 and 2 rate the card.",
+        "done": "Practice finished",
+        "words_one": "You practiced the hard word again. Its repeat day did not change.",
+        "words_other": "You practiced the {{count}} hard words again. Their repeat days did not change.",
+        "tomorrow_one": "{{count}} card is waiting tomorrow.",
+        "tomorrow_other": "{{count}} cards are waiting tomorrow."
       }
+    },
+    "mixed": {
+      "title": "Mixed deck: German flashcards for B1 | Deutschpass",
+      "description": "Learn German words for the B1 exam with flashcards from all topics, mixed. With English translations and example sentences.",
+      "heading": "Mixed deck",
+      "intro": "The cards come from all decks."
     },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
-      "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
-      "modules": "It has two parts: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the German B1 exam.",
-      "status": "You can already prepare for the citizenship test and learn words for the B1 exam with flashcards. The practical tips are coming soon.",
+      "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
+      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards for Deutsch B1. Practical tips are coming soon.",
+      "requirementsHeading": "Requirements for citizenship",
+      "requirements": "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.",
+      "bamf": "Official information: BAMF (in German)",
       "sourceHeading": "Where the citizenship test questions come from",
       "source": "The German questions and answer options come from the official question catalog of the Federal Office for Migration and Refugees (BAMF), version of 7 May 2025. The correct answers come from BAMF's online test centre.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",
