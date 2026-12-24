@@ -2,16 +2,20 @@ import type { ReactNode } from "react";
 
 /** Focusable, because usePageFocus moves focus here after navigation. */
 export function PageHeading({
-  small = false,
+  hidden = false,
   children,
 }: {
-  small?: boolean; // on phones, where the content below matters more
+  hidden?: boolean; // only for screen readers
   children: ReactNode;
 }) {
   return (
     <h1
       tabIndex={-1}
-      className={`${small ? "text-2xl sm:text-3xl" : "text-3xl"} font-bold text-balance wrap-break-word hyphens-auto outline-none`}
+      className={
+        hidden
+          ? "sr-only"
+          : "text-3xl font-bold text-balance wrap-break-word hyphens-auto outline-none"
+      }
     >
       {children}
     </h1>

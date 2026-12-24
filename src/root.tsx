@@ -68,14 +68,17 @@ export default function Root() {
       >
         {t("skipLink")}
       </a>
-      <Header language={language} />
-      <main
-        id="main"
-        tabIndex={-1}
-        className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 outline-none"
-      >
-        <Outlet />
-      </main>
+      {/* The cards fill the first screen, up to the size of a large phone (D51). */}
+      <div className="flex flex-1 flex-col has-[.card-session]:min-h-dvh sm:has-[.card-session]:min-h-[min(100dvh,38rem)]">
+        <Header language={language} />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 outline-none has-[.card-session]:flex has-[.card-session]:flex-col has-[.card-session]:pt-1 has-[.card-session]:pb-0"
+        >
+          <Outlet />
+        </main>
+      </div>
       <Footer language={language} />
     </div>
   );

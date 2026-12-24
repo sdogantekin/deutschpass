@@ -5,7 +5,12 @@ import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick, opensHere } from "../lib/double-click";
 import { requestStart } from "../lib/start-request";
 
-const PATHS = { exam: "test/exam", practice: "test/practice", cards: "b1/mixed" };
+const PATHS = {
+  exam: "test/exam",
+  practice: "test/practice",
+  review: "test/review",
+  cards: "b1/mixed",
+};
 
 /** The main thing to do on a page: a filled button. Practice and cards start at once. */
 export function MainLink({
@@ -34,7 +39,8 @@ export function MainLink({
       prefetch={to === "cards" ? "intent" : "render"}
       onClickCapture={ignoreSecondClick}
       onClick={(event) => {
-        if (to !== "exam" && opensHere(event)) requestStart(to);
+        const startsAtOnce = to === "practice" || to === "cards";
+        if (startsAtOnce && opensHere(event)) requestStart(to);
         onClick?.();
       }}
       className="mt-4 inline-flex min-h-12 w-full scroll-mb-4 items-center justify-center rounded-xl border-2 border-link bg-link px-1 py-2 text-center font-bold text-page sm:w-auto sm:px-6"

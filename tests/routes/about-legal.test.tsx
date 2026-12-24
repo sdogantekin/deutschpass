@@ -36,6 +36,21 @@ test.each([
   expect(main.queryByText(/still being built|yapım aşamasında/)).toBeNull();
 });
 
+test.each([
+  ["tr", "Başvuru şartları", "Vatandaşlık için test ve B1 Almanca dışında başka şartlar da var. Bazı kişiler için muafiyetler de olabilir. Ayrıntılar BAMF sayfasında.", "Resmî bilgi: BAMF (Almanca)"],
+  ["en", "Requirements for citizenship", "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.", "Official information: BAMF (in German)"],
+])("About in %s names the other requirements, with the official page", (language, title, text, name) => {
+  openApp(`/${language}/about`);
+  const main = within(screen.getByRole("main"));
+  const section = within(main.getByRole("heading", { level: 2, name: title }).parentElement!);
+
+  expect(section.getByText(text)).toBeDefined();
+  expect(section.getByRole("link", { name }).getAttribute("href")).toBe(
+    "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html",
+  );
+});
+
+const BACK = { tr: "Ana sayfaya dön", en: "Back to the home page" };
 const NOTICE = {
   tr: [
     "Bu sayfa henüz hazır değil",
@@ -91,11 +106,12 @@ test.each([
     ],
   },
 ] as const)(
-  "/$language/$page contains only the notice, headings and placeholders",
+  "/$language/$page contains only a link back, the notice, headings and placeholders",
   ({ language, page, title, sections }) => {
     openApp(`/${language}/${page}`);
     const main = screen.getByRole("main");
     const expected = [
+      BACK[language],
       title,
       ...NOTICE[language],
       ...sections.flatMap((section) => [section, PLACEHOLDER[language]]),

@@ -6,9 +6,16 @@ const CHECK_EVERY_MS = 60_000;
 
 const store = createStore<string | null>(null);
 
-/** The calendar day. Null while prerendering and hydrating (D34). */
+/**
+ * The calendar day. Null while prerendering and hydrating (D34), but known in the
+ * first render after a navigation, so that the focus finds the right heading.
+ */
 export function useToday(): string | null {
-  return useSyncExternalStore(subscribe, store.get, () => null);
+  return useSyncExternalStore(
+    subscribe,
+    () => store.get() ?? localDay(Date.now()),
+    () => null,
+  );
 }
 
 function subscribe(listener: () => void): () => void {

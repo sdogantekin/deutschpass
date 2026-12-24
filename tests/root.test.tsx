@@ -41,6 +41,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 test.each(
@@ -103,14 +104,15 @@ test("the 404.html fallback shows not-found in both languages", () => {
 });
 
 test.each(LANGUAGES)(
-  "the footer in %s shows both disclaimers and the legal links",
+  "the footer in %s shows the independence notice and the legal links",
   (language) => {
     openApp(`/${language}`);
     const footer = within(screen.getByRole("contentinfo"));
 
-    for (const phrase of DISCLAIMER_PHRASES[language]) {
-      expect(footer.getByText(phrase)).toBeDefined();
-    }
+    // The other notice is on the About page only (D51).
+    const [independence, translations] = DISCLAIMER_PHRASES[language];
+    expect(footer.getByText(independence)).toBeDefined();
+    expect(footer.queryByText(translations)).toBeNull();
     expect(hrefs(footer.getAllByRole("link"))).toEqual([
       `/${language}/about`,
       `/${language}/impressum`,
@@ -163,16 +165,20 @@ test("opening another page focuses its heading without scrolling to it", async (
 test("going back focuses the heading of the earlier page", async () => {
   const user = userEvent.setup();
   const router = openApp("/tr");
-  await user.click(screen.getByRole("link", { name: /^Vatandaşlık testi/ }));
+  await user.click(screen.getByRole("link", { name: "Teste hazırlan" }));
 
   await act(() => router.navigate(-1));
 
-  expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
+  expect(heading().textContent).toBe("Alman vatandaşlığına kendi dilinde hazırlan");
   expect(document.activeElement).toBe(heading());
 });
 
-/** jsdom has no layout: only the elements that match are in view, wherever they are. */
+/**
+ * jsdom has no layout: the page is scrolled, and only the elements that match are
+ * in view, wherever they are.
+ */
 function showOnly(selector: string) {
+  vi.stubGlobal("scrollY", 300);
   const all = () => [...document.querySelectorAll("*")];
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
     function (this: Element) {
@@ -209,6 +215,18 @@ test("going back to a scrolled page focuses the link used there, without scrolli
     screen.getByRole("link", { name: /Impressum/ }),
   );
   expect(focus.mock.calls).toEqual(Array(3).fill([{ preventScroll: true }]));
+});
+
+test("going back to the top of a page focuses its heading, even if it is only for screen readers", async () => {
+  const user = userEvent.setup();
+  const router = openApp("/en/about");
+  await user.click(screen.getByRole("link", { name: /Impressum/ }));
+  showOnly("a");
+  vi.stubGlobal("scrollY", 0);
+
+  await act(() => router.navigate(-1));
+
+  expect(document.activeElement).toBe(heading());
 });
 
 test("of several links to the same page, the used one gets the focus", async () => {
@@ -275,7 +293,7 @@ test.each(
       to: `/${language}/b1`,
       name: { tr: "Deutsch B1 sayfasına dön", en: "Back to Deutsch B1" }[language],
     })),
-    ...["test", "b1"].map((page) => ({
+    ...["test", "b1", "about", "impressum", "datenschutz"].map((page) => ({
       url: `/${language}/${page}`,
       to: `/${language}`,
       name: { tr: "Ana sayfaya dön", en: "Back to the home page" }[language],
@@ -303,7 +321,7 @@ test("leaving a page without a language focuses the new heading", async () => {
 
   await act(() => router.navigate("/tr"));
 
-  expect(heading().textContent).toBe("Alman vatandaşlığına hazırlan");
+  expect(heading().textContent).toBe("Alman vatandaşlığına kendi dilinde hazırlan");
   expect(document.activeElement).toBe(heading());
 });
 

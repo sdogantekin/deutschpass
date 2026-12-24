@@ -228,9 +228,9 @@ test("a card comes back on the day its button promised, from new to known", asyn
     ["2026-10-25", "2026-10-24", "Remembered again in 14 days"],
     ["2026-11-08", "2026-11-07", "Remembered again in 30 days"],
     ["2026-12-08", "2026-12-07", "Very easy again in 30 days"],
-    ["2027-01-07", "2027-01-06", "Hard to remember again in 30 days"],
+    ["2027-01-07", "2027-01-06", "Hard again in 30 days"],
     ["2027-02-06", "2027-02-05", "Not remembered again in this session"],
-    ["2027-02-07", "2027-02-06", "Hard to remember again tomorrow"],
+    ["2027-02-07", "2027-02-06", "Hard again tomorrow"],
     ["2027-02-08", "2027-02-07", "Very easy again in 7 days"],
     ["2027-02-15", "2027-02-14", "Remembered again in 14 days"],
   ];

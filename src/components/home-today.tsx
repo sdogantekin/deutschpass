@@ -1,18 +1,24 @@
 import type { ReactNode } from "react";
 import { track } from "../analytics";
 import { cardsForToday, todayBar } from "../b1/selection";
-import { countAnswered } from "../citizenship/stats";
+import { isPassed, PASS_SCORE } from "../citizenship/exam";
+import { countAnswered, countWrong } from "../citizenship/stats";
 import { useRemainingSeconds } from "../citizenship/use-remaining-seconds";
 import { FACTS, questionTotal } from "../content-facts";
 import { useT } from "../i18n";
-import type { Progress, RunningExam } from "../progress";
+import type { ExamAttempt, Progress, RunningExam } from "../progress";
 import { MainLink } from "./main-link";
-import { offerText, todayText } from "./offer-text";
-import { SectionLink } from "./section-link";
+import { offerText } from "./offer-text";
+import { ProgressBar } from "./progress-bar";
+import { SectionBox } from "./section-box";
+import { ROW, SectionRow } from "./section-link";
+import { Streak } from "./streak";
+import { Week } from "./week";
 
+const FIRST_STEPS = 30; // answers
 const CARDS = FACTS.cardIds.map((id) => ({ id }));
 
-/** For returning users: one thing to go on with, then the progress of both sections (D47). */
+/** For returning users: the week, one thing to go on with, and the parts of both sections (D51). */
 export function HomeToday({
   progress,
   today,
@@ -30,28 +36,75 @@ export function HomeToday({
     number: CARDS.length - offer.unseen,
     total: CARDS.length,
   };
+  const mistakes = countWrong(progress);
+  const lastExam = progress.attempts.at(-1);
+
+  function lastExamText({ score, questionIds }: ExamAttempt) {
+    return t(isPassed(score) ? "pages.home.lastPassed" : "pages.home.lastFailed", {
+      score,
+      total: questionIds.length,
+      goal: PASS_SCORE,
+    });
+  }
 
   return (
     <>
-      <div className="mt-5 rounded-2xl border-2 border-line bg-card p-5 wrap-break-word">
-        <NextStep
-          progress={progress}
-          offer={words.number > 0 ? offer : null}
-          done={todayBar(CARDS, progress, today).done}
-          questions={questions}
-        />
+      {progress.cardDay && (
+        <div className="mb-6 sm:flex sm:items-center sm:justify-between sm:gap-8">
+          <Streak />
+          <div className="max-w-md flex-1">
+            <Week />
+          </div>
+        </div>
+      )}
+      <NextStep
+        progress={progress}
+        offer={words.number > 0 ? offer : null}
+        done={todayBar(CARDS, progress, today).done}
+        questions={questions}
+        mistakes={mistakes}
+      />
+      <div className="mt-6 grid items-start gap-6 sm:grid-cols-2">
+        <SectionBox section="test" isLink>
+          <Rows>
+            <SectionRow section="test" page="practice">
+              <RowText name={t("pages.practice.heading")}>
+                {t("pages.home.questions", questions)}
+              </RowText>
+              <ProgressBar value={questions.number} max={questions.total} />
+            </SectionRow>
+            {mistakes > 0 && (
+              <SectionRow section="test" page="review">
+                <RowText name={t("pages.home.mistakes")}>
+                  {t("pages.home.mistakesCount", { count: mistakes })}
+                </RowText>
+              </SectionRow>
+            )}
+            <SectionRow section="test" page="exam">
+              <RowText name={t("pages.exam.heading")}>
+                {lastExam ? lastExamText(lastExam) : t("pages.home.examFacts")}
+              </RowText>
+            </SectionRow>
+          </Rows>
+        </SectionBox>
+        <SectionBox section="b1" isLink>
+          <Rows>
+            <SectionRow section="b1">
+              <RowText name={t("pages.b1.subtitle")}>
+                {t("pages.home.words", words)}
+              </RowText>
+              <ProgressBar value={words.number} max={words.total} />
+            </SectionRow>
+            {/* Not a link until there are tips (M3). */}
+            <p className={`${ROW} flex-wrap justify-between text-muted`}>
+              {t("pages.home.tips")}{" "}
+              <span className="rounded-full border border-dashed border-muted px-3 text-sm">
+                {t("pages.home.soon")}
+              </span>
+            </p>
+          </Rows>
+        </SectionBox>
       </div>
-      <ul className="mt-6 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
-        <SectionLink
-          page="test"
-          bar={{ value: questions.number, max: questions.total }}
-        >
-          {t("pages.home.questions", questions)}
-        </SectionLink>
-        <SectionLink page="b1" bar={{ value: words.number, max: words.total }}>
-          {t("pages.home.words", words)}
-        </SectionLink>
-      </ul>
     </>
   );
 }
@@ -62,85 +115,146 @@ function NextStep({
   offer,
   done,
   questions,
+  mistakes,
 }: {
   progress: Progress;
   offer: ReturnType<typeof cardsForToday> | null; // null: no cards started
   done: number;
   questions: { number: number; total: number };
+  mistakes: number;
 }) {
   const t = useT();
 
   if (exam) return <ExamStep exam={exam} />;
-  const practiceText = t(
-    questions.number > 0 ? "pages.test.continue" : "pages.test.start",
-  );
-  if (!offer) {
-    const left = questions.total - questions.number;
+  const waiting = offer ? offer.due + offer.fresh : 0;
+  if (offer && waiting > 0) {
     return (
-      <>
-        <BoxHeading>
-          {left > 0
-            ? t("pages.home.left", { count: left })
-            : t("pages.home.allAnswered")}
-        </BoxHeading>
-        <ContinueLink to="practice">{practiceText}</ContinueLink>
-      </>
+      <DarkBox
+        label={t(done > 0 ? "pages.home.label.place" : "pages.home.label.today")}
+        name={t("pages.mixed.heading")}
+        text={t(done > 0 ? "pages.home.cardsLeft" : "pages.home.cards", {
+          count: waiting,
+          cards: offerText(t, offer),
+        })}
+        to="cards"
+        button={t("pages.b1.continue")}
+      />
     );
   }
-  const waiting = offer.due + offer.fresh;
-  if (waiting === 0) {
-    return (
-      <>
-        <BoxHeading>{todayText(t, offer, done)}</BoxHeading>
-        <ContinueLink to="practice">{practiceText}</ContinueLink>
-      </>
+
+  const left = questions.total - questions.number;
+  if (left <= 0) {
+    return mistakes > 0 ? (
+      <DarkBox
+        label={t("pages.home.allAnswered")}
+        name={t("pages.home.mistakes")}
+        text={t("pages.home.mistakesCount", { count: mistakes })}
+        to="review"
+        button={t("pages.home.review")}
+      />
+    ) : (
+      <DarkBox
+        label={t("pages.home.allAnswered")}
+        name={t("pages.exam.heading")}
+        text={t("pages.home.examFacts")}
+        to="exam"
+        button={t("pages.deck.start")}
+      />
     );
+  }
+
+  const isStarted = questions.number > 0;
+  function label() {
+    if (offer) {
+      // Without new cards, a day can also have no cards at all.
+      const isDone = done > 0 || offer.unseen > 0;
+      return t(isDone ? "pages.b1.done" : "pages.b1.nothingDue");
+    }
+    return t(isStarted ? "pages.home.label.place" : "pages.home.label.next");
   }
   return (
-    <>
-      <BoxHeading>{t("pages.home.waiting", { count: waiting })}</BoxHeading>
-      <p className="mt-1">{offerText(t, offer)}</p>
-      <ContinueLink to="cards">{t("pages.b1.continue")}</ContinueLink>
-    </>
+    <DarkBox
+      label={label()}
+      name={t("pages.home.practice")}
+      // In the beginning, what is done says more than what is left.
+      text={
+        isStarted && questions.number < FIRST_STEPS
+          ? t("pages.home.started", { count: questions.number })
+          : t("pages.home.left", { count: left })
+      }
+      to="practice"
+      button={t(isStarted ? "pages.b1.continue" : "pages.deck.start")}
+    />
   );
 }
 
 /** The exam page also submits an exam whose time is over (D22). */
 function ExamStep({ exam }: { exam: RunningExam }) {
   const t = useT();
-  const isOver = useRemainingSeconds(exam) === 0;
+  const seconds = useRemainingSeconds(exam);
+  const isOver = seconds === 0;
 
   return (
-    <>
-      <BoxHeading>
-        {t(isOver ? "pages.home.examOver" : "pages.test.exam.running")}
-      </BoxHeading>
-      <ContinueLink to="exam">
-        {t(isOver ? "pages.home.examResult" : "pages.exam.back")}
-      </ContinueLink>
-    </>
+    <DarkBox
+      label={t(isOver ? "pages.home.label.result" : "pages.home.label.place")}
+      name={t("pages.exam.heading")}
+      text={
+        isOver
+          ? t("pages.home.examOver")
+          : t("pages.home.examPlace", {
+              number: exam.position + 1,
+              total: exam.questionIds.length,
+              minutes: Math.ceil((seconds ?? 0) / 60),
+            })
+      }
+      to="exam"
+      button={t(isOver ? "pages.home.examResult" : "pages.b1.continue")}
+    />
   );
 }
 
-function BoxHeading({ children }: { children: ReactNode }) {
-  return <h2 className="text-xl font-bold">{children}</h2>;
-}
-
-function ContinueLink({
+function DarkBox({
+  label,
+  name,
+  text,
   to,
-  children,
+  button,
 }: {
-  to: "exam" | "practice" | "cards";
-  children: ReactNode;
+  label: string;
+  name: string;
+  text: string;
+  to: "exam" | "practice" | "review" | "cards";
+  button: string;
 }) {
   const module = to === "cards" ? "b1" : "citizenship_test";
 
   return (
-    <MainLink
-      to={to}
-      onClick={() => track("module_selected", { module, source: "continue" })}
-    >
+    <section className="dark-box rounded-2xl p-5 wrap-break-word sm:p-6">
+      <p className="text-sm font-bold text-link">{label}</p>
+      <h2 className="mt-1 text-2xl font-bold text-balance">{name}</h2>
+      <p className="mt-1 text-muted">{text}</p>
+      <MainLink
+        to={to}
+        onClick={() => track("module_selected", { module, source: "continue" })}
+      >
+        {button}
+      </MainLink>
+    </section>
+  );
+}
+
+function Rows({ children }: { children: ReactNode }) {
+  return (
+    <div className="divide-y-2 divide-line border-t-2 border-line">
       {children}
-    </MainLink>
+    </div>
+  );
+}
+
+function RowText({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <span className="font-bold">{name}</span> <span>{children}</span>
+    </span>
   );
 }

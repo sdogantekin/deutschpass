@@ -38,7 +38,7 @@ Limits of the measurable metrics:
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
 - Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
-- **Home activation rate from M2c on:** the bars and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing.
+- **Home activation rate from M2c on:** the links in the section boxes and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing. From M2d on, a row leads directly to the exam simulation. Such visits do not count as activated either, so report the visits with `exam_started` next to the rate.
 - **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. How many new users saw the question without answering is unknown, because nothing is sent on page load.
 - **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, or an `exam_completed`. Report it per `module`: the button shows an exam, cards, or questions, depending on the case (D47).
 - **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
@@ -55,8 +55,8 @@ Limits of the measurable metrics:
 ### Navigation and settings
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
-| | Changes (M2c) | user goes from the home page to a section; new property `source`: `section`, `continue`, `first_question` | implemented |
+| `module_selected` | User activates a link to a section on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
+| | Changes (M2c) | user goes from the home page to a section or a part of it; new property `source`: `section`, `continue`, `first_question` | implemented |
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
@@ -114,19 +114,21 @@ type M0Events = {
 
 ### `module_selected`
 - **Decision it supports:** which module gets the next investment, and which card comes first on the home page.
-- **Fires:** once per activation of a home page card, by click, tap, or Enter, in the link's click handler. The card to `/{lang}/test` sends `citizenship_test`. The card to `/{lang}/b1` sends `b1`.
-- **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside the two cards (header, footer, not-found page); when a card is only shown, hovered, or focused.
-- **From M2c-03 on,** the event means "the user goes from the home page to a section". It fires once per activation of one of these, and `module` is the section that it opens:
+- **Fires:** once per activation of one of the elements in the table below, by click, tap, or Enter, in the link's click handler. Links into the citizenship test send `citizenship_test`, links into Deutsch B1 send `b1`.
+- **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside these elements (header, footer, not-found page); when a link is only shown, hovered, or focused.
+- **From M2c-03 on,** the event means "the user goes from the home page to a section or a part of it". It fires once per activation of one of these, and `module` is the section that it opens:
 
   | `source` | Element on the home page |
   |----------|--------------------------|
-  | `section` | the card or the bar of a section, for new and returning users |
+  | `section` | new users: the box of a section. Returning users: the heading of a section box, or a row in it (practice, mistakes, exam simulation, flashcards) (D51). `module` is the section of the box |
   | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards, and `citizenship_test` for a running exam or practice questions (D47) |
-  | `first_question` | "Continue practicing" after the first question is answered. `module` is `citizenship_test` |
+  | `first_question` | the button to go on after the first question is answered. `module` is `citizenship_test` |
 
-  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. **Questions:** does the main button get used, and does the first question lead into a section? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (BAMF, the note about the requirements, header, footer) still send nothing.
+  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. **Questions:** does the main button get used, and does the first question lead into a section? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) and the row for tips, which is not a link before M3, send nothing.
+- **No property for the row (M2d).** The event does not say whether the user chose practice, mistakes, the exam simulation, or the heading. The next event often shows it: `question_answered`, `review_session_started`, or `exam_started`. If a visit has none of them, the row stays unknown. This is accepted, because no decision depends on it yet.
+- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has two. Count visits, and look at what follows.
 - **No property for "new or returning".** It would describe the saved history of the user.
-- **Accepted gap:** opening a card with a middle click or the context menu is not counted.
+- **Accepted gap:** opening a link with a middle click or the context menu is not counted.
 
 ### `ui_language_changed`
 - **Decision it supports:** whether the default language rule (D3) is right. Many `en` to `tr` switches would suggest that Turkish speakers land on English.

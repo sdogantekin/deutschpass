@@ -13,7 +13,7 @@ export function offerText(
   ].join(", ");
 }
 
-/** About all cards of today, the same on the B1 page and the home page. */
+/** About all cards of today, on the B1 page. */
 export function todayText(
   t: ReturnType<typeof useT>,
   offer: ReturnType<typeof cardsForToday>,

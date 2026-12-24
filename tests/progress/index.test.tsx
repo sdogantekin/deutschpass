@@ -336,7 +336,7 @@ test("an update that changes nothing keeps the snapshot, so effects do not loop"
       if (exam && runs < 20) app.updateProgress((progress) => progress);
     }, [exam]);
   });
-  expect(runs).toBe(2); // without progress, then with it
+  expect(runs).toBe(1); // the first render knows the progress
 
   const before = renders;
   update((progress) => progress);

@@ -26,7 +26,6 @@ export function FlashcardStart({
 }) {
   const t = useT();
   const isMixed = deckId === MIXED;
-  const hasDrafts = cards.some(({ status }) => status === "draft");
   // Not with selectCards, which needs a random number (D35).
   const offer =
     progress && today ? cardsForToday(cards, progress, today) : null;
@@ -54,9 +53,6 @@ export function FlashcardStart({
       )}
       <DeckCounts cards={cards} />
       <p className="mt-3 text-muted">{t("pages.deck.stages")}</p>
-      {hasDrafts && (
-        <p className="mt-3 text-sm text-muted">{t("pages.b1.draft")}</p>
-      )}
       {offer && offer.due > MAX_DUE && (
         <p className="mt-3">{t("pages.deck.maxDue", { number: MAX_DUE })}</p>
       )}

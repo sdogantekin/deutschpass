@@ -260,7 +260,7 @@ From the human's test of M2c (2026-12-24). The three mockups (home page for new 
 
 | ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|-------|-------|--------|--------|---------------------|-------|
-| M2d-01 | Home page, cards on one screen, About page | `frontend-dev` | IN_PROGRESS | 0 | D51. New user: what the app is, then one question, then what both sections are for. Returning user: where they stopped, then the parts of each section with their own numbers. At 375 x 629px the card and its buttons fit without scrolling, and nothing moves between cards. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+| M2d-01 | Home page, cards on one screen, About page | `frontend-dev` | DONE | 2 | D51. New user: what the app is, then one question, then what both sections are for. Returning user: where they stopped, then the parts of each section with their own numbers. At 375 x 629px the card and its buttons fit without scrolling, and nothing moves between cards. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`. Round 1: large text cut the home page at the right. Round 2: approved by both. For later: a test for the day changing between two pages; shorter English rating texts at 320px; buttons below the screen at 320 x 454px. The human should read the text about the requirements on the About page. |
 
 M3 must replace "Tips are coming soon" on the home page and the About page with the real tips.
 

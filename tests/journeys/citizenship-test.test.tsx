@@ -203,8 +203,8 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   // First visit: choose a state.
   let router = await reload("/en");
-  expect(page()).toContain("Try a real exam question");
-  await follow(/^Citizenship test/, "Citizenship test");
+  expect(page()).toContain("Let's start with a question");
+  await follow(/^Prepare for the test/, "Citizenship test");
   chooseState("be");
 
   // Practice with 2 wrong answers and a bookmark.

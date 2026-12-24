@@ -59,3 +59,24 @@ As asked, I did not run the full test suite. The tests of the home page, practic
 ### Plan status
 
 All M2c events and properties are now `implemented`, and the changed metrics are in use as defined.
+
+## M2d
+
+### M2d-01 (round 1)
+
+Verdict: `APPROVE`
+
+Scope: the events of the new home page (D51), uncommitted. There is no new event or property, and no code change is needed.
+
+- **Headings and rows:** the heading of each box and the rows for practice, mistakes, exam simulation, and flashcards each send one `module_selected` with `section` and the right `module` (repo test for all six links).
+- **New users:** each section box is one link and sends one event, also on a double click (repo test).
+- **Tips:** not a link, so nothing is sent.
+- **Main button and first question:** still send `continue` and `first_question` as before.
+
+Two limits are now in the plan:
+- The event does not say which row was chosen. The next event often shows it. No decision depends on it yet.
+- For returning users, the citizenship test has up to four links and Deutsch B1 has two. So the number of `section` events does not show which section is more popular.
+
+Visits that go directly to the exam simulation do not count in the home activation rate. The plan now asks to report them next to it.
+
+Checks: the home page tests (68) and the type check pass. As asked, I did not run the full test suite, and I did not test in a real browser.

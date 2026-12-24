@@ -73,7 +73,7 @@ export function usePageFocus(): void {
     if (previous === page || previous === "/") return;
     const heading = document.querySelector("h1");
     const target =
-      navigationType === "POP" && heading && !isInView(heading)
+      navigationType === "POP" && window.scrollY > 0 && heading && !isInView(heading)
         ? (findPlace(usedLinks.current.get(key)) ?? heading)
         : heading;
     if (target?.matches("h2, h3")) target.tabIndex = -1;

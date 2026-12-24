@@ -35,6 +35,9 @@ afterEach(() => {
 
 const h1 = (tab: Tab) => tab.main().querySelector("h1")?.textContent;
 const h2 = (tab: Tab) => tab.main().querySelector("h2")?.textContent;
+/** The dark box of the home page: label, name, text, button. */
+const homeBox = (tab: Tab) =>
+  [...tab.main().querySelector(".dark-box")!.children].map((part) => part.textContent);
 const link = (tab: Tab, name: string | RegExp) =>
   within(tab.root).getByRole("link", { name });
 const seesHeading = (tab: Tab, text: string | RegExp) =>
@@ -51,7 +54,7 @@ async function open(tab: Tab, url: string) {
 /** Answers the question on screen and returns its id. */
 function answer(tab: Tab, correct: boolean): string {
   const article = tab.main().querySelector("article")!;
-  const german = [...article.querySelectorAll(":is(h2, li, label) [lang=de]")].map(
+  const german = [...article.querySelectorAll(":is(h2, h3, li, label) [lang=de]")].map(
     (part) => part.textContent,
   );
   const [question, ...others] = catalogJson.filter(
@@ -91,7 +94,7 @@ test("a new visitor: first question, practice, a state, an exam, cards, and the 
   await seesHeading(tab, "Question 1 of 308");
   tab.press("End practice");
   await open(tab, "/en");
-  expect(h2(tab)).toBe("308 questions left");
+  expect(homeBox(tab)[2]).toBe("2 questions answered, good start!");
 
   // An exam: 17 correct, 10 wrong, 6 open.
   await open(tab, "/en/test/exam");
@@ -103,7 +106,7 @@ test("a new visitor: first question, practice, a state, an exam, cards, and the 
   answerExam(tab, [...Array(17).fill(true), ...Array(10).fill(false)]);
   await open(tab, "/en");
   expect(tab.text()).toContain("2 / 310 questions"); // a running exam does not count yet
-  tab.click(link(tab, "Continue exam"));
+  tab.click(link(tab, "Continue"));
   await seesHeading(tab, "Question 28 of 33");
   tab.press("Finish exam");
   tab.press("Finish and see the result");
@@ -118,16 +121,16 @@ test("a new visitor: first question, practice, a state, an exam, cards, and the 
   tab.rate(...Array(10).fill("again"), ...Array(10).fill("good"));
   expect(await tab.numbers()).toMatchObject({ streak: 1, practiced: 10, due: 0 });
   await open(tab, "/en");
-  expect(h2(tab)).toBe("You have finished today's cards!");
+  expect(homeBox(tab)[0]).toBe("You have finished today's cards!");
   const left = 310 - answered.size;
-  tab.click(link(tab, "Continue practicing"));
+  tab.click(link(tab, "Continue"));
   await seesHeading(tab, `Question 1 of ${left}`);
 
   // The next day.
   const before = localStorage.getItem(KEY);
   vi.setSystemTime(new Date("2026-12-24T08:00"));
   tab = await reload("/en");
-  expect(h2(tab)).toBe("20 cards are waiting");
+  expect(homeBox(tab)[2]).toBe("20 cards: 10 new words, 10 to repeat");
   expect(tab.text()).toContain(`${answered.size} / 310 questions`);
   expect(await tab.numbers()).toMatchObject({ streak: 1, keepStreak: true, due: 10 });
   await open(tab, "/en/test/practice");
@@ -162,8 +165,8 @@ test("progress of version 1 shows on all pages, and an exam answer saves it as v
   expect(localStorage.getItem(KEY)).toBe(raw);
 
   await open(tab, "/en");
-  expect(h2(tab)).toBe("You have an exam in progress.");
-  tab.click(link(tab, "Continue exam"));
+  expect(homeBox(tab)[1]).toBe("Exam simulation");
+  tab.click(link(tab, "Continue"));
   await seesHeading(tab, "Question 10 of 33");
   const [first] = tab.main().querySelectorAll("article input[type=radio]");
   tab.click(first);
@@ -190,8 +193,8 @@ test("progress of version 2 shows on all pages, and a practice answer saves it a
   expect(localStorage.getItem(KEY)).toBe(raw);
 
   await open(tab, "/en");
-  expect(h2(tab)).toBe("You have finished today's cards!");
-  tab.click(link(tab, "Continue practicing"));
+  expect(homeBox(tab)[0]).toBe("You have finished today's cards!");
+  tab.click(link(tab, "Continue"));
   await seesHeading(tab, `Question 1 of ${310 - 32}`);
   const id = answer(tab, true);
   expect(progressV2.results).not.toHaveProperty(id);
@@ -317,7 +320,7 @@ test.each([
     await waitFor(() => expect(h1(tab)).toBe("Alıştırma"));
   } else {
     await act(() => tab.router.navigate(-1));
-    expect(h1(tab)).toBe("Today");
+    expect(h1(tab)).toBe("Home page");
     await act(() => tab.router.navigate(1));
     expect(h1(tab)).toBe("Practice");
   }

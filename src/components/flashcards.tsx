@@ -1,39 +1,39 @@
-import {
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  type RefObject,
-} from "react";
+import { useEffectEvent, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigate, useNavigation } from "react-router";
 import { track } from "../analytics";
 import { MIXED, type Card } from "../b1/card";
 import { startCardSession, useCardSession } from "../b1/card-session";
-import { DECKS, findDeck } from "../b1/decks";
+import { DECKS } from "../b1/decks";
 import { cardsForToday, mixDecks } from "../b1/selection";
 import { startSession } from "../b1/start-session";
-import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { takeStartRequest } from "../lib/start-request";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
+import { BackLink } from "./back-link";
+import { DoubleClickGuard } from "./double-click-guard";
 import { FlashcardSession } from "./flashcard-session";
 import { FlashcardStart } from "./flashcard-start";
 import { FlashcardSummary } from "./flashcard-summary";
+import { PageHeading } from "./page-heading";
 
-/** The start screen of a deck or of the mixed session, the running session, or its report. */
+/**
+ * The page of a deck or of the mixed session: its start screen, the running
+ * session, or the report. The cards fill the first screen, so the heading is then
+ * only for screen readers (D51).
+ */
 export function Flashcards({
   deckId,
+  title,
   cards,
   deckTitle,
-  keyArea,
 }: {
   deckId: string; // or MIXED
+  title: string;
   cards: Card[];
   deckTitle?: (card: Card) => string | undefined; // only in a mixed session
-  keyArea: RefObject<HTMLElement | null>;
 }) {
-  const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const navigate = useNavigate();
   const session = useCardSession(deckId);
@@ -42,6 +42,7 @@ export function Flashcards({
   const progress = useProgress()?.progress;
   const today = useToday();
   const heading = useRef<HTMLHeadingElement>(null); // of what is on screen
+  const keyArea = useRef<HTMLDivElement>(null);
 
   // The user came to start at once. A running session goes on (D46).
   const startIfRequested = useEffectEvent(() => {
@@ -59,11 +60,12 @@ export function Flashcards({
     changeAndFocus(
       () => startSession(deckId, cards, progress, today, newCount),
       heading,
+      "top",
     );
   }
 
   function handlePractice(cardIds: string[]) {
-    changeAndFocus(() => startCardSession(deckId, cardIds, true), heading);
+    changeAndFocus(() => startCardSession(deckId, cardIds, true), heading, "top");
     track("flashcard_practice_started", { deck_id: deckId });
   }
 
@@ -79,48 +81,68 @@ export function Flashcards({
     }
   }
 
-  // The report has started a mixed session, but its page is still loading. The
-  // start screen of the deck could replace that session.
-  if (!session && mixedSession && nextPath === `/${language}/b1/mixed`) {
-    return null;
+  const card = session && cards.find(({ id }) => id === session.cardIds[session.position]);
+  const isRunning = !!card && !!progress && !!today;
+
+  function content() {
+    // The report has started a mixed session, but its page is still loading. The
+    // start screen of the deck could replace that session.
+    if (!session && mixedSession && nextPath === `/${language}/b1/mixed`) {
+      return null;
+    }
+    if (!session || !progress || !today) {
+      return (
+        <FlashcardStart
+          deckId={deckId}
+          cards={cards}
+          progress={progress}
+          today={today}
+          headingRef={heading}
+          onStart={handleStart}
+        />
+      );
+    }
+    if (!card) {
+      return (
+        <FlashcardSummary
+          session={session}
+          title={title}
+          cards={cards}
+          progress={progress}
+          today={today}
+          headingRef={heading}
+          onPractice={handlePractice}
+          onMoreCards={handleMoreCards}
+        />
+      );
+    }
+    return (
+      <FlashcardSession
+        session={session}
+        card={card}
+        deckTitle={deckTitle?.(card)}
+        saved={progress.cards[card.id]}
+        today={today}
+        heading={heading}
+        keyArea={keyArea}
+      />
+    );
   }
 
-  if (!session || !progress || !today) {
-    return (
-      <FlashcardStart
-        deckId={deckId}
-        cards={cards}
-        progress={progress}
-        today={today}
-        headingRef={heading}
-        onStart={handleStart}
-      />
-    );
-  }
-  const card = cards.find(({ id }) => id === session.cardIds[session.position]);
-  if (!card) {
-    return (
-      <FlashcardSummary
-        session={session}
-        title={findDeck(deckId)?.title[language] ?? t("pages.mixed.heading")}
-        cards={cards}
-        progress={progress}
-        today={today}
-        headingRef={heading}
-        onPractice={handlePractice}
-        onMoreCards={handleMoreCards}
-      />
-    );
-  }
   return (
-    <FlashcardSession
-      session={session}
-      card={card}
-      deckTitle={deckTitle?.(card)}
-      saved={progress.cards[card.id]}
-      today={today}
-      heading={heading}
-      keyArea={keyArea}
-    />
+    // Phones do not always report the second tap of a double tap as one.
+    <DoubleClickGuard minGapMs={400}>
+      {!isRunning && <BackLink to="b1" />}
+      {/* Focusable, so that the keys also work after a click on the card. With
+          the h1, because it gets the focus when the user comes back (D10). */}
+      <div
+        ref={keyArea}
+        tabIndex={-1}
+        className={`outline-none ${isRunning ? "card-session flex flex-1 flex-col" : ""}`}
+      >
+        <PageHeading hidden={isRunning}>{title}</PageHeading>
+        {isRunning ? content() : <div className="mt-4">{content()}</div>}
+      </div>
+    </DoubleClickGuard>
   );
 }

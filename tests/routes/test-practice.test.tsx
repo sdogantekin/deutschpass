@@ -481,12 +481,10 @@ test("the translation can be hidden at the question, for all questions, until it
   const article = () => document.querySelector("article")!;
   const translation = () => screen.queryByText(question("gen-001").text.en);
   expect(translation()).not.toBeNull();
-  expect(screen.getByText("Draft translation, not official")).toBeDefined();
 
   await press("Hide translation");
   expect(document.activeElement!.textContent).toBe("Show translation");
   expect(article().querySelector('[lang="en"]')).toBeNull();
-  expect(screen.queryByText("Draft translation, not official")).toBeNull();
   expect(saved().contentLanguage).toBe("de");
   expect(track).not.toHaveBeenCalled();
 

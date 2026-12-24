@@ -51,35 +51,28 @@ test("only the correct answer is marked, with text and an icon", () => {
   expect(screen.getAllByRole("listitem")).toHaveLength(4);
 });
 
-test("a draft says so, a reviewed translation is still unofficial", () => {
-  show(withTranslations(plain, "draft"), "de_en");
-  expect(
-    screen.getByText("Draft translation, not official"),
-  ).toBeDefined();
-  expect(
-    screen.getByText("Draft explanation, not official"),
-  ).toBeDefined();
+// The About page says it once for all (D51).
+test.each(["draft", "reviewed"] as const)("a %s translation has no note", (status) => {
+  show(withTranslations(plain, status), "de_en");
+  expect(screen.getByText("Explanation")).toBeDefined();
+  expect(document.body.textContent).not.toMatch(/draft|official/i);
 
-  show(withTranslations(plain, "reviewed"), "de_en");
-  expect(screen.getByText("Unofficial translation")).toBeDefined();
-  expect(screen.getByText("Unofficial explanation")).toBeDefined();
-  expect(screen.queryByText(/draft/)).toBeNull();
+  show(withTranslations(plain, status), "de_tr", "/tr/test");
+  expect(screen.getByText("Açıklama")).toBeDefined();
+  expect(document.body.textContent).not.toMatch(/taslak|resmî/i);
 });
 
 test("German only has no translation, and explains in the page language", () => {
   show(withTranslations(plain, "draft"), "de", "/tr/test");
 
   expect(screen.queryByText(/^Uydurma cevap/)).toBeNull();
-  expect(screen.queryByText("Taslak çeviri, resmî değil")).toBeNull();
   expect(screen.getByRole("button").textContent).toBe("Çeviriyi göster");
   expect(screen.getAllByText("Uydurma metin")).toHaveLength(1);
   expect(langOf("Uydurma metin")).toBe("tr");
-  expect(screen.getByText("Taslak açıklama, resmî değil")).toBeDefined();
 });
 
-test("without translations there is no hint and no empty explanation", () => {
+test("without translations there is no empty explanation", () => {
   show(plain, "de_en");
-  expect(screen.queryByText(/Unofficial/)).toBeNull();
   expect(screen.queryByText("Explanation")).toBeNull();
   // And nothing to hide or to show.
   expect(screen.queryByRole("button")).toBeNull();

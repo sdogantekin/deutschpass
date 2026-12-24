@@ -80,7 +80,6 @@ test.each([
       ["Uydurma deste", "Çalıştığın kelime: 0 / 3"],
     ],
     "Her gün 10 yeni kelime",
-    "Taslak çeviriler, resmî değil",
   ],
   [
     "/en/b1",
@@ -89,10 +88,9 @@ test.each([
       ["Invented deck", "Words practiced: 0 / 3"],
     ],
     "10 new words a day",
-    "Draft translations, not official",
   ],
 ])("%s lists the decks in order with their progress, then the goal", async (...args) => {
-  const [url, decks, goal, draft] = args;
+  const [url, decks, goal] = args;
   save(STUDIED);
   await open(url);
   expect(deckTexts()).toEqual(decks);
@@ -100,24 +98,8 @@ test.each([
   const details = main().querySelector("details")!;
   expect(details.open).toBe(false);
   expect(details.querySelector("summary")!.textContent).toBe(goal);
-  expect(main().lastElementChild!.textContent).toBe(draft);
+  expect(main().lastElementChild!.contains(details)).toBe(true); // no note below it (D51)
   expect(track).not.toHaveBeenCalled();
-});
-
-test("the draft note stays until every card is reviewed", async () => {
-  const cards = DECKS.flatMap((deck) => deck.cards);
-  const note = /^Draft translations/;
-  try {
-    for (const card of cards.slice(1)) card.status = "reviewed";
-    await open();
-    expect(screen.getByText(note)).toBeDefined();
-
-    cards[0].status = "reviewed";
-    await open();
-    expect(screen.queryByText(note)).toBeNull();
-  } finally {
-    for (const card of cards) card.status = "draft";
-  }
 });
 
 test("each deck is one link, named by its title, and ignores a second click", async () => {

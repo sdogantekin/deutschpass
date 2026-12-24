@@ -12,7 +12,7 @@ function show(exampleDe: string, exampleMarked: string, flipped = true) {
         card={{ ...card, exampleDe, exampleMarked }}
         deckTitle={undefined}
         progressId="progress"
-        practice={false}
+        isRepeat={false}
         flipped={flipped}
         onClick={() => {}}
         headingRef={null}

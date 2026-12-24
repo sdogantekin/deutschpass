@@ -11,10 +11,6 @@ import { Week } from "../components/week";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
 
-const HAS_DRAFTS = DECKS.some(({ cards }) =>
-  cards.some(({ status }) => status === "draft"),
-);
-
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "b1");
 }
@@ -47,9 +43,6 @@ export default function B1() {
         </ul>
       </section>
       <DailyGoal />
-      {HAS_DRAFTS && (
-        <p className="mt-4 text-sm text-muted">{t("pages.b1.draft")}</p>
-      )}
     </>
   );
 }

@@ -89,7 +89,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
     BOX_EN,
     "Mixed deck: 10 cards",
     "Remembered: 8",
-    "Hard to remember: 1",
+    "Hard: 1",
     "Not remembered: 1",
     wordOf("1.1"),
     wordOf("2.1"),
@@ -187,7 +187,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
     BOX_EN,
     "Mixed deck: 12 cards",
     "Remembered: 10",
-    "Hard to remember: 1",
+    "Hard: 1",
     "Not remembered: 1",
     wordOf("1.1"),
     wordOf(hard),
@@ -451,7 +451,7 @@ test("the same mixed session in two tabs, with a practice round and extra cards 
 
   // Each report has the ratings of its own tab, but the same progress.
   expect(one.report()).toEqual(expect.arrayContaining([
-    "Remembered: 9", "Hard to remember: 1",
+    "Remembered: 9", "Hard: 1",
     `Words practiced in all decks: 10 / ${TOTAL}`, "1 card to repeat tomorrow.",
   ]));
   expect(two.report()).toEqual(expect.arrayContaining([

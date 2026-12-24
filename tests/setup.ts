@@ -10,6 +10,8 @@ configure({ asyncUtilTimeout: 10_000 });
 
 // jsdom has no layout. Here, pages are never scrolled, so the h1 is in view.
 document.elementFromPoint = () => document.querySelector("h1");
+window.scrollTo = vi.fn();
+window.scrollBy = vi.fn();
 
 afterEach(() => {
   cleanup();

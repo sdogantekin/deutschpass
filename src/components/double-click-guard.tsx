@@ -55,7 +55,11 @@ export function DoubleClickGuard({
   }, [minGapMs]);
 
   return (
-    <div onClickCapture={minGapMs === 0 ? handleClickCapture : undefined}>
+    // No box of its own, so it changes nothing about the layout.
+    <div
+      className="contents"
+      onClickCapture={minGapMs === 0 ? handleClickCapture : undefined}
+    >
       {children}
     </div>
   );

@@ -25,9 +25,9 @@ export type Language = "en" | "tr";
 // How the numbers are labelled on the pages.
 const LABELS = {
   en: {
-    newUser: "Prepare for German citizenship",
+    newUser: "Prepare for German citizenship in English",
     streak: /(\d+) days? (?:in a row )?with word cards/,
-    waiting: /^(\d+) cards? (?:is|are) waiting$/,
+    waiting: /^(\d+) cards?(?: left)?: (.+)$/,
     practiced: /(\d+) \/ \d+ words/,
     stages: ["New", "Learning", "Known"],
     due: /(\d+) to repeat/,
@@ -37,9 +37,9 @@ const LABELS = {
     week: { today: "today", done: "practiced", open: "no cards" },
   },
   tr: {
-    newUser: "Alman vatandaşlığına hazırlan",
+    newUser: "Alman vatandaşlığına kendi dilinde hazırlan",
     streak: /Kelime kartlarıyla (?:üst üste )?(\d+) gün/,
-    waiting: /^(\d+) kart seni bekliyor$/,
+    waiting: /^(\d+) kart(?: kaldı)?: (.+)$/,
     practiced: /(\d+) \/ \d+ kelime/,
     stages: ["Yeni", "Çalışılıyor", "Öğrenildi"],
     due: /(\d+) tekrar/,
@@ -212,8 +212,8 @@ export async function openTab(url: string) {
     // Only for returning users. The box shows the cards unless an exam is running.
     const isReturning = main().querySelector("h1")!.textContent !== labels.newUser;
     const practiced = numberIn(spokenText(main()), labels.practiced);
-    const waiting = numberIn(main().querySelector("h2")!.textContent!, labels.waiting);
-    const offered = main().querySelector("h2 + p")?.textContent;
+    const [, waiting = 0, offered] =
+      labels.waiting.exec(main().querySelector(".dark-box h2 + p")?.textContent ?? "") ?? [];
 
     await goTo(`/${language}/b1`);
     const page = spokenText(main());
@@ -246,8 +246,8 @@ export async function openTab(url: string) {
     const fresh = Math.min(unseen, Math.max(Number(perDay ?? 0) - newToday, 0));
     expect(practiced).toBe(items.reduce((sum, { started }) => sum + started, 0));
     if (practiced > 0 && !result.current!.progress.exam) {
-      expect(waiting).toBe(due + fresh);
-      if (waiting > 0) expect(offered).toBe(box().status!.replace(/^(Left|Kalan): /, ""));
+      expect(Number(waiting)).toBe(due + fresh);
+      if (offered) expect(offered).toBe(box().status!.replace(/^(Left|Kalan): /, ""));
     }
     const [line, doneOnPage = "0", total] = labels.today.exec(page) ?? [];
     expect([Number(doneOnPage), Number(total ?? 0)]).toEqual([done, done + due + fresh]);

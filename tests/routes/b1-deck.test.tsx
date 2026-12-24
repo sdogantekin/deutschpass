@@ -102,7 +102,6 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
     "Bread & butter",
   );
   expect(screen.getByText("2 new words, 1 to repeat")).toBeDefined();
-  expect(screen.getByText(/^Draft translations/)).toBeDefined();
   expect(track).not.toHaveBeenCalled();
 
   await press("Start");
@@ -122,27 +121,19 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
 
   await press("Show answer");
   expect(document.activeElement).toBe(back());
-  // The page moves only if something is not in view. The meaning comes last.
-  expect(
-    vi.mocked(Element.prototype.scrollIntoView).mock.contexts.slice(-3),
-  ).toEqual([heading(), article(), back()]);
-  expect(vi.mocked(Element.prototype.scrollIntoView).mock.calls.slice(-3)).toEqual(
-    Array(3).fill([{ block: "nearest" }]),
-  );
   expect(back()!.textContent).toBe("Meaning: invented word");
   expect(heading().textContent).toContain("das Wort eins-002");
   expect(article().querySelector("p[lang=de]")!.textContent).toBe(
     "Das ist ein erfundenes Wort.",
   );
   expect(screen.getByText("This is an invented word.").lang).toBe("en");
-  expect(screen.getByText("Draft translation, not official")).toBeDefined();
   expect(
     within(screen.getByRole("group", { name: "Did you remember the meaning?" }))
       .getAllByRole("button")
       .map(({ textContent }) => textContent),
   ).toEqual([
     "Not remembered again in this session",
-    "Hard to remember again in 7 days",
+    "Hard again in 7 days",
     "Remembered again in 14 days",
     "Very easy again in 30 days",
   ]);
@@ -277,13 +268,109 @@ test.each<[string, Partial<Card>, string[], string[]]>([
   expect(heading().textContent).toContain(german[0]);
 });
 
-test("a reviewed card has no draft hint, but says that the translation is unofficial", async () => {
-  onlyCard({ status: "reviewed" });
+test("while cards are shown, there is one row on top, and no note about the translation", async () => {
   await open();
-  expect(screen.queryByText(/draft/)).toBeNull();
+  const title = screen.getByRole("heading", { level: 1 });
+  expect(title.className).not.toContain("sr-only");
+  // The layout in root.tsx looks for this class: then the cards fill the screen.
+  const isFull = () => document.querySelector("main .card-session") !== null;
+  expect(isFull()).toBe(false);
+  vi.mocked(window.scrollTo).mockClear();
+  await press("Start");
+  expect(vi.mocked(window.scrollTo).mock.calls).toEqual([[0, 0]]);
+  const checkTop = (count: string) => {
+    expect(title.textContent).toBe("Bread & butter");
+    expect(title.className).toBe("sr-only");
+    expect(isFull()).toBe(true);
+    const links = within(screen.getByRole("main")).getAllByRole("link");
+    expect(links.map(({ textContent }) => textContent)).toEqual(["Back to Deutsch B1"]);
+    const row = links[0].parentElement!.parentElement!;
+    expect(row.querySelector("span.font-bold")!.textContent).toBe(count);
+    expect(row.querySelector("[style]")).not.toBeNull(); // the bar
+    expect(screen.getByRole("main").textContent).not.toMatch(/draft|official/i);
+  };
+  checkTop("0 / 3");
+  await press("Show answer");
+  checkTop("0 / 3");
+  await press(/^Remembered/);
+  checkTop("1 / 3");
+
+  // The report has its title again.
+  await user.keyboard(" 3 3");
+  expect(heading().textContent).toBe("Session finished");
+  expect(isFull()).toBe(false);
+  expect(title.className).not.toContain("sr-only");
+});
+
+/** jsdom has no layout: the card ends at `cardEnd`, the buttons start at 460. */
+function layOut(cardEnd: number, meaningTop: number) {
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    if (this.matches("article")) return new DOMRect(0, 100, 300, cardEnd - 100);
+    if (this.matches("h3")) return new DOMRect(0, meaningTop, 300, 30);
+    if (this.matches(".sticky-bar")) return new DOMRect(0, 460, 300, 150);
+    return new DOMRect();
+  });
+}
+
+test.each([
+  ["that fits does not scroll", 450, 200, []],
+  ["that is too long scrolls to its end", 500, 200, [[0, 48]]],
+  ["that is much too long keeps the meaning in view", 900, 200, [[0, 192]]],
+])("a back %s, and the next card starts at the top", async (_, cardEnd, meaningTop, scrolls) => {
+  await open();
+  await press("Start");
+  layOut(cardEnd, meaningTop);
+  vi.mocked(window.scrollBy).mockClear();
+  await press("Show answer");
+  expect(vi.mocked(window.scrollBy).mock.calls).toEqual(scrolls);
+
+  vi.mocked(window.scrollTo).mockClear();
+  await press(/^Remembered/);
+  expect(vi.mocked(window.scrollTo).mock.calls).toEqual([[0, 0]]);
+  expect(document.activeElement).toBe(heading());
+});
+
+test("each rating has its own color", async () => {
+  await open();
   await press("Start");
   await press("Show answer");
-  expect(screen.getByText("Unofficial translation")).toBeDefined();
+  const colors = () =>
+    within(screen.getByRole("group"))
+      .getAllByRole("button")
+      .map(({ className }) => /\btext-(\w+)$/.exec(className)![1]);
+  expect(colors()).toEqual(["wrong", "orange", "correct", "blue"]);
+
+  // The hard words again: red and green.
+  await user.keyboard("1 3 3 3");
+  wait();
+  await press(/hard word/i);
+  await press("Show answer");
+  expect(colors()).toEqual(["wrong", "correct"]);
+});
+
+test("in a round of the hard words too, each card starts at the top", async () => {
+  await open();
+  await press("Start");
+  await user.keyboard(" 1 1 3 3 3");
+  const top = vi.mocked(window.scrollTo).mockClear();
+  await press(/hard word/i);
+  expect(top.mock.calls).toEqual([[0, 0]]);
+  await press("Show answer");
+  await press(/^Remembered/);
+  expect(back()).toBeNull();
+  expect(top.mock.calls).toEqual([[0, 0], [0, 0]]);
+});
+
+test("only a repeated card says so on the card", async () => {
+  await open();
+  await press("Start");
+  const note = () => within(article()).queryByText("You are repeating this card.");
+  await user.keyboard(" 1");
+  expect(note()).toBeNull();
+  await user.keyboard(" 3 3"); // now the first card again
+  expect(note()).not.toBeNull();
+  await press("Show answer");
+  expect(note()).not.toBeNull();
 });
 
 test("the keys: space shows the answer, 1 to 4 rate it", async () => {
@@ -368,7 +455,7 @@ test("a key acts once when a button has the focus", async () => {
   expect(back()).not.toBeNull();
 
   // Space on a focused rating button chooses this rating.
-  button(/^Hard to remember/).focus();
+  button(/^Hard/).focus();
   await user.keyboard(" ");
   expect(events().at(-1)![1]).toMatchObject({ rating: "hard" });
   expect(back()).toBeNull();
@@ -376,7 +463,7 @@ test("a key acts once when a button has the focus", async () => {
 
   button("Show answer").focus();
   await user.keyboard("{Enter}");
-  button(/^Hard to remember/).focus();
+  button(/^Hard/).focus();
   await user.keyboard("1");
   expect(events()).toHaveLength(3);
   expect(events().at(-1)![1]).toMatchObject({ rating: "again" });
@@ -392,7 +479,7 @@ test("a click on the card shows the answer, but never turns it back or rates it"
   wait();
   await user.click(screen.getByText("Noun"));
   expect(document.activeElement).toBe(back());
-  const scroll = vi.mocked(Element.prototype.scrollIntoView).mockClear();
+  const scroll = vi.mocked(window.scrollBy).mockClear();
   const focus = vi.spyOn(HTMLElement.prototype, "focus");
   for (const element of [article(), heading(), back()!]) {
     wait();

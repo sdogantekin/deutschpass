@@ -25,7 +25,7 @@ if (typeof window !== "undefined") {
 
 /** Null while prerendering and hydrating. Show a neutral placeholder then. */
 export function useProgress(): Snapshot | null {
-  return useSyncExternalStore(subscribe, store.get, () => null);
+  return useSyncExternalStore(store.subscribe, read, () => null);
 }
 
 /** Return the same object from `change` to change nothing. Never modify it. */
@@ -51,10 +51,12 @@ export function updateProgress(change: (progress: Progress) => Progress): void {
   store.set({ progress, status: saved ? "saved" : "unsaved" });
 }
 
-function subscribe(listener: () => void): () => void {
-  const unsubscribe = store.subscribe(listener);
-  if (store.get() === null) sync(readStored());
-  return unsubscribe;
+/**
+ * Reads the storage the first time. Already while rendering, so that a page opened
+ * by a link knows the progress before it gets the focus. Nobody listens yet then.
+ */
+function read(): Snapshot {
+  return store.get() ?? sync(readStored());
 }
 
 /** Brings memory in line with what was just read, and notifies only on a change. */

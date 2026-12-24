@@ -43,14 +43,6 @@
     "position": "Soru {{number}} / {{total}}",
     "correctAnswer": "Doğru cevap",
     "explanation": "Açıklama",
-    "unofficial": {
-      "translation": "Resmî olmayan çeviri",
-      "explanation": "Resmî olmayan açıklama"
-    },
-    "draft": {
-      "translation": "Taslak çeviri, resmî değil",
-      "explanation": "Taslak açıklama, resmî değil"
-    },
     "hideTranslation": "Çeviriyi gizle",
     "showTranslation": "Çeviriyi göster",
     "bookmark": "Bu soruyu sonra tekrar etmek için kaydet",
@@ -120,23 +112,50 @@
     "home": {
       "title": "Deutschpass: Alman vatandaşlığına hazırlan",
       "description": "Almanya vatandaşlık testi (Einbürgerungstest) ve Almanca B1 sınavı için Türkçe destekli ücretsiz alıştırmalar. Üyelik gerekmez.",
-      "heading": "Alman vatandaşlığına hazırlan",
-      "intro": "Ücretsiz, üyeliksiz, Türkçe destekli",
-      "question": "Gerçek bir sınav sorusu dene",
+      "heading": "Alman vatandaşlığına kendi dilinde hazırlan",
+      "text": "Testin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
+      "free": "Ücretsiz. Üyelik yok.",
+      "question": "Hadi bir soruyla başlayalım",
       "next": "Sıradaki soru",
-      "noteBefore": "Başvuru için genellikle ikisi de gerekir:",
-      "noteAfter": "Başka şartlar ve muafiyetler de var.",
-      "bamf": "Resmî bilgi: BAMF (Almanca)",
-      "today": "Bugün",
-      "waiting_one": "{{count}} kart seni bekliyor",
-      "waiting_other": "{{count}} kart seni bekliyor",
+      "test": {
+        "text": "Başvuruda çoğu kişiden istenen test: 33 soru, geçmek için 17 doğru yeter. Soruları çöz, sonra kendini gerçek süreyle dene.",
+        "link": "Teste hazırlan"
+      },
+      "b1": {
+        "text": "Başvuruda B1 düzeyinde Almanca beklenir. Kelimeleri kartlarla öğren. Sınavda hayat kurtaracak ipuçları da yakında burada.",
+        "link": "Almancanı güçlendir"
+      },
+      "returning": "Ana sayfa",
+      "label": {
+        "place": "Kaldığın yer",
+        "today": "Bugünkü kartların",
+        "next": "Sıradaki adım",
+        "result": "Sonucun hazır"
+      },
+      "practice": "Vatandaşlık testi soruları",
+      "cards_one": "{{count}} kart: {{cards}}",
+      "cards_other": "{{count}} kart: {{cards}}",
+      "cardsLeft_one": "{{count}} kart kaldı: {{cards}}",
+      "cardsLeft_other": "{{count}} kart kaldı: {{cards}}",
+      "started_one": "{{count}} soru cevapladın, güzel başlangıç!",
+      "started_other": "{{count}} soru cevapladın, güzel başlangıç!",
       "left_one": "{{count}} soru kaldı",
       "left_other": "{{count}} soru kaldı",
       "allAnswered": "Bütün soruları cevapladın!",
+      "review": "Tekrar et",
+      "examPlace": "Soru {{number}} / {{total}}, {{minutes}} dakika kaldı",
       "examOver": "Sınavının süresi doldu.",
       "examResult": "Sonucu gör",
+      "lastPassed": "Son: {{score}} / {{total}}, geçtin",
+      "lastFailed": "Son: {{score}} / {{total}}, hedef {{goal}}",
       "questions": "{{number}} / {{total}} soru",
-      "words": "{{number}} / {{total}} kelime"
+      "mistakes": "Yanlışların",
+      "mistakesCount_one": "{{count}} soru",
+      "mistakesCount_other": "{{count}} soru",
+      "examFacts": "33 soru, 60 dk",
+      "words": "{{number}} / {{total}} kelime",
+      "tips": "Sınav ipuçları",
+      "soon": "Yakında"
     },
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
@@ -331,8 +350,7 @@
       "nothingDue": "Bugün tekrar edilecek kartın yok.",
       "continue": "Devam et",
       "decks": "Desteler",
-      "started": "Çalıştığın kelime:",
-      "draft": "Taslak çeviriler, resmî değil"
+      "started": "Çalıştığın kelime:"
     },
     "deck": {
       "title": "{{deck}}: B1 için Almanca kelime kartları | Deutschpass",
@@ -435,6 +453,9 @@
       "heading": "Hakkında",
       "intro": "Deutschpass, Alman vatandaşlığına hazırlanmak için ücretsiz bir uygulamadır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşanlar için.",
       "modules": "Vatandaşlık testi (Einbürgerungstest) için sorular, Deutsch B1 için kelime kartları var. Pratik ipuçları yakında.",
+      "requirementsHeading": "Başvuru şartları",
+      "requirements": "Vatandaşlık için test ve B1 Almanca dışında başka şartlar da var. Bazı kişiler için muafiyetler de olabilir. Ayrıntılar BAMF sayfasında.",
+      "bamf": "Resmî bilgi: BAMF (Almanca)",
       "sourceHeading": "Vatandaşlık testi sorularının kaynağı",
       "source": "Almanca sorular ve cevap seçenekleri, Federal Göç ve Mülteciler Dairesinin (BAMF) 7 Mayıs 2025 tarihli resmî soru kataloğundan alınmıştır. Doğru cevaplar, BAMF'ın çevrim içi test merkezinden alınmıştır.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

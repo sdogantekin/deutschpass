@@ -55,10 +55,13 @@ export function FirstQuestion({
   }
 
   return (
-    <div className="mt-5 rounded-2xl border-2 border-line bg-card p-4 sm:p-5">
+    <section className="mt-6 rounded-2xl border-2 border-line bg-card p-5">
+      <h2 className="mb-4 text-xl font-bold text-link">
+        {t("pages.home.question")}
+      </h2>
       <QuestionView
         question={QUESTION}
-        label={t("pages.home.question")}
+        headingLevel={3}
         contentLanguage={contentLanguage}
         {...(chosen === null ? { onChoose: handleChoose } : { chosen })}
         feedback={
@@ -85,6 +88,6 @@ export function FirstQuestion({
           {t("pages.home.next")}
         </MainLink>
       )}
-    </div>
+    </section>
   );
 }

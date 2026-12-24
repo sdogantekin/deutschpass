@@ -43,14 +43,6 @@
     "position": "Question {{number}} of {{total}}",
     "correctAnswer": "Correct answer",
     "explanation": "Explanation",
-    "unofficial": {
-      "translation": "Unofficial translation",
-      "explanation": "Unofficial explanation"
-    },
-    "draft": {
-      "translation": "Draft translation, not official",
-      "explanation": "Draft explanation, not official"
-    },
     "hideTranslation": "Hide translation",
     "showTranslation": "Show translation",
     "bookmark": "Bookmark this question to review it later",
@@ -120,23 +112,50 @@
     "home": {
       "title": "Deutschpass: prepare for German citizenship",
       "description": "Free practice for the German citizenship test (Einbürgerungstest) and the German B1 exam, with support in English. No sign-up.",
-      "heading": "Prepare for German citizenship",
-      "intro": "Free, no sign-up, with help in English",
-      "question": "Try a real exam question",
+      "heading": "Prepare for German citizenship in English",
+      "text": "Practice the official test questions with explanations in English, and improve your B1 German.",
+      "free": "Free. No account.",
+      "question": "Let's start with a question",
       "next": "Next question",
-      "noteBefore": "To apply, you usually need both:",
-      "noteAfter": "There are also other requirements and exemptions.",
-      "bamf": "Official information: BAMF (in German)",
-      "today": "Today",
-      "waiting_one": "{{count}} card is waiting",
-      "waiting_other": "{{count}} cards are waiting",
+      "test": {
+        "text": "The test that most applicants need: 33 questions, and 17 correct answers are enough to pass. Practice the questions, then try an exam against the real clock.",
+        "link": "Prepare for the test"
+      },
+      "b1": {
+        "text": "Applicants are expected to know German at level B1. Learn the words with cards. Tips that can save you on exam day are coming soon.",
+        "link": "Improve your German"
+      },
+      "returning": "Home page",
+      "label": {
+        "place": "Where you left off",
+        "today": "Your cards for today",
+        "next": "Your next step",
+        "result": "Your result is ready"
+      },
+      "practice": "Citizenship test questions",
+      "cards_one": "{{count}} card: {{cards}}",
+      "cards_other": "{{count}} cards: {{cards}}",
+      "cardsLeft_one": "{{count}} card left: {{cards}}",
+      "cardsLeft_other": "{{count}} cards left: {{cards}}",
+      "started_one": "{{count}} question answered, good start!",
+      "started_other": "{{count}} questions answered, good start!",
       "left_one": "{{count}} question left",
       "left_other": "{{count}} questions left",
       "allAnswered": "You have answered all questions!",
+      "review": "Review them",
+      "examPlace": "Question {{number}} of {{total}}, {{minutes}} min left",
       "examOver": "The time for your exam is over.",
       "examResult": "See your result",
+      "lastPassed": "Last: {{score}} / {{total}}, passed",
+      "lastFailed": "Last: {{score}} / {{total}}, goal {{goal}}",
       "questions": "{{number}} / {{total}} questions",
-      "words": "{{number}} / {{total}} words"
+      "mistakes": "Your mistakes",
+      "mistakesCount_one": "{{count}} question",
+      "mistakesCount_other": "{{count}} questions",
+      "examFacts": "33 questions, 60 min",
+      "words": "{{number}} / {{total}} words",
+      "tips": "Exam tips",
+      "soon": "Coming soon"
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
@@ -331,8 +350,7 @@
       "nothingDue": "You have no cards to repeat today.",
       "continue": "Continue",
       "decks": "Decks",
-      "started": "Words practiced:",
-      "draft": "Draft translations, not official"
+      "started": "Words practiced:"
     },
     "deck": {
       "title": "{{deck}}: German flashcards for B1 | Deutschpass",
@@ -382,7 +400,7 @@
       "question": "Did you remember the meaning?",
       "ratings": {
         "again": "Not remembered",
-        "hard": "Hard to remember",
+        "hard": "Hard",
         "good": "Remembered",
         "easy": "Very easy"
       },
@@ -396,7 +414,7 @@
         "cards_one": "{{deck}}: {{count}} card",
         "cards_other": "{{deck}}: {{count}} cards",
         "remembered": "Remembered",
-        "hard": "Hard to remember",
+        "hard": "Hard",
         "again": "Not remembered",
         "hardWords": "Words that were hard for you",
         "startedInDeck": "Words practiced in this deck: {{number}} / {{total}}",
@@ -435,6 +453,9 @@
       "heading": "About",
       "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
       "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards for Deutsch B1. Practical tips are coming soon.",
+      "requirementsHeading": "Requirements for citizenship",
+      "requirements": "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.",
+      "bamf": "Official information: BAMF (in German)",
       "sourceHeading": "Where the citizenship test questions come from",
       "source": "The German questions and answer options come from the official question catalog of the Federal Office for Migration and Refugees (BAMF), version of 7 May 2025. The correct answers come from BAMF's online test centre.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

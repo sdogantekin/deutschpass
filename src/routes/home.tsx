@@ -3,18 +3,14 @@ import { useLocation, type MetaArgs } from "react-router";
 import { FirstQuestion } from "../components/first-question";
 import { HomeToday } from "../components/home-today";
 import { PageHeading } from "../components/page-heading";
-import { SectionLink } from "../components/section-link";
+import { SectionBox } from "../components/section-box";
+import { SectionLink, type Section } from "../components/section-link";
 import { StorageNotice } from "../components/storage-notice";
-import { Streak } from "../components/streak";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
 import { isReturning } from "../progress/progress";
-
-// Recorded in docs/sources.md.
-const BAMF_URL =
-  "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html";
 
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "home");
@@ -44,10 +40,7 @@ function HomeView() {
   if (progress && today && answer === null && isReturning(progress)) {
     return (
       <>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <PageHeading>{t("pages.home.today")}</PageHeading>
-          <Streak />
-        </div>
+        <PageHeading hidden>{t("pages.home.returning")}</PageHeading>
         <HomeToday progress={progress} today={today} />
       </>
     );
@@ -55,30 +48,41 @@ function HomeView() {
   // Also the prerendered page. app.css hides it from returning users.
   const isReady = !!progress && !!today;
   return (
-    <div className={isReady ? undefined : "until-progress"}>
+    // On a phone, the dark box starts right below the header.
+    <div className={`max-sm:first:-mt-8 ${isReady ? "" : "until-progress"}`}>
       {!isReady && <p className="loading-note">{t("loading")}</p>}
-      <PageHeading small>{t("pages.home.heading")}</PageHeading>
-      <p className="mt-1 text-muted">{t("pages.home.intro")}</p>
+      <div className="dark-box -mx-4 px-4 pt-7 pb-8 max-sm:border-x-0 sm:mx-0 sm:rounded-2xl sm:p-8">
+        <PageHeading>{t("pages.home.heading")}</PageHeading>
+        <p className="mt-3 text-lg">{t("pages.home.text")}</p>
+        <p className="mt-3 font-bold text-link">{t("pages.home.free")}</p>
+      </div>
       <FirstQuestion chosen={answer} onChoose={setAnswer} />
-      <p className="mt-6">{t("pages.home.noteBefore")}</p>
-      <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
-        <SectionLink page="test">
-          <span lang="de" className="text-muted">
-            {t("pages.test.german")}
-          </span>
-        </SectionLink>
-        <SectionLink page="b1">
-          <span className="text-muted">{t("pages.b1.subtitle")}</span>
-        </SectionLink>
-      </ul>
-      <p className="mt-4">{t("pages.home.noteAfter")}</p>
-      <a
-        href={BAMF_URL}
-        hrefLang="de"
-        className="inline-flex min-h-11 items-center text-link underline underline-offset-4"
-      >
-        {t("pages.home.bamf")}
-      </a>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <Introduction section="test" />
+        <Introduction section="b1" />
+      </div>
     </div>
+  );
+}
+
+/** Why the section matters, and what to do there. The whole box is the link. */
+function Introduction({ section }: { section: Section }) {
+  const t = useT();
+
+  return (
+    <SectionBox section={section}>
+      <p className="mt-3 px-5">{t(`pages.home.${section}.text`)}</p>
+      <SectionLink
+        section={section}
+        className="mt-auto flex min-h-11 items-center px-5 pt-1 pb-3 font-bold text-link after:absolute after:inset-0 after:rounded-2xl"
+      >
+        <span>
+          <span className="underline underline-offset-4">
+            {t(`pages.home.${section}.link`)}
+          </span>
+          <span aria-hidden="true"> →</span>
+        </span>
+      </SectionLink>
+    </SectionBox>
   );
 }

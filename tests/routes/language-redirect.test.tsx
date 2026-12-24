@@ -21,8 +21,8 @@ function setBrowserLanguage(language: string) {
 }
 
 const HOME_TEXT = {
-  tr: "Ücretsiz, üyeliksiz, Türkçe destekli",
-  en: "Free, no sign-up, with help in English",
+  tr: "Ücretsiz. Üyelik yok.",
+  en: "Free. No account.",
 };
 
 test.each([

@@ -120,7 +120,7 @@ test("the report of a deck: first ratings, hard words, and one next step", async
   expect(report()).toEqual([
     "Bread: 4 cards",
     "Remembered 2",
-    "Hard to remember 1",
+    "Hard 1",
     "Not remembered 1",
     "Words that were hard for you",
     "das Wort eins-001: invented word",
@@ -161,7 +161,7 @@ test("without hard words, other cards of today come next, from all decks", async
   expect(report()).toEqual([
     "Bread: 4 cards",
     "Remembered 4",
-    "Hard to remember 0",
+    "Hard 0",
     "Not remembered 0",
     "Words practiced in this deck: 4 / 4",
     "Cards left for today: 1 new word, 1 to repeat.",
@@ -326,7 +326,7 @@ test("the report of a mixed session has all decks, and its button starts the nex
   expect(report()).toEqual([
     "Mixed deck: 40 cards",
     "Remembered 40",
-    "Hard to remember 0",
+    "Hard 0",
     "Not remembered 0",
     "Words practiced in all decks: 41 / 47",
     "Cards left for today: 1 to repeat.",

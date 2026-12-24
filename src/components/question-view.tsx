@@ -29,7 +29,7 @@ export function QuestionView({
   headingLevel = 2,
 }: {
   question: Question;
-  label: string; // for example "Question 21 of 300"
+  label?: string; // for example "Question 21 of 300"
   contentLanguage: ContentLanguage;
   headingRef?: Ref<HTMLHeadingElement>; // to move focus to a new question (D17)
   onChoose?: (index: number) => void;
@@ -56,9 +56,11 @@ export function QuestionView({
         tabIndex={-1}
         className="scroll-mt-4 text-xl font-bold wrap-break-word outline-none"
       >
-        <span className="mb-2 block text-base font-normal text-muted">
-          {label}
-        </span>
+        {label && (
+          <span className="mb-2 block text-base font-normal text-muted">
+            {label}
+          </span>
+        )}
         <span lang="de">{question.text.de}</span>
       </Heading>
       {translateTo && translation && (
@@ -67,16 +69,11 @@ export function QuestionView({
         </p>
       )}
       {hasTranslation && (
-        <div className="flex flex-wrap items-center gap-x-4">
-          {translateTo && (
-            <UnofficialNote kind="translation" question={question} />
-          )}
-          <TranslationToggle
-            isShown={translateTo !== null}
-            hideText={t("question.hideTranslation")}
-            showText={t("question.showTranslation")}
-          />
-        </div>
+        <TranslationToggle
+          isShown={translateTo !== null}
+          hideText={t("question.hideTranslation")}
+          showText={t("question.showTranslation")}
+        />
       )}
       {question.image && <QuestionImage key={question.id} question={question} />}
       {canChange ? (
@@ -271,27 +268,6 @@ function Explanation({
       <p lang={language} className="mt-2 wrap-break-word">
         {explanation}
       </p>
-      <div className="mt-2">
-        <UnofficialNote kind="explanation" question={question} />
-      </div>
     </section>
-  );
-}
-
-function UnofficialNote({
-  kind,
-  question,
-}: {
-  kind: "translation" | "explanation";
-  question: Question;
-}) {
-  const t = useT();
-
-  return (
-    <p className="text-sm text-muted">
-      {question.translationStatus === "draft"
-        ? t(`question.draft.${kind}`)
-        : t(`question.unofficial.${kind}`)}
-    </p>
   );
 }
