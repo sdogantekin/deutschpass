@@ -13,6 +13,7 @@ import { Footer } from "./components/footer";
 import { Header } from "./components/header";
 import { getT, useT } from "./i18n";
 import { languageFromPath } from "./i18n/language";
+import { useStartRequestExpiry } from "./lib/start-request";
 import { usePageFocus } from "./lib/use-page-focus";
 
 export function meta() {
@@ -51,6 +52,7 @@ export function HydrateFallback() {
 
 export default function Root() {
   usePageFocus();
+  useStartRequestExpiry();
   const t = useT();
   const language = languageFromPath(useLocation().pathname);
 

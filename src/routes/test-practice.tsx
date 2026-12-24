@@ -21,7 +21,7 @@ export default function TestPractice() {
       <div className="mt-4">
         <WithQuestions>
           {(catalog, progress) => (
-            <DoubleClickGuard>
+            <DoubleClickGuard minGapMs={400}>
               <Practice catalog={catalog} progress={progress} />
             </DoubleClickGuard>
           )}

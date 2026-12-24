@@ -1,7 +1,6 @@
 import type { MetaArgs } from "react-router";
 import { BackLink } from "../components/back-link";
 import { PageHeading } from "../components/page-heading";
-import { SettingsLink } from "../components/settings-link";
 import { StudyQuestions } from "../components/study-questions";
 import { WithQuestions } from "../components/with-questions";
 import { useT } from "../i18n";
@@ -18,14 +17,13 @@ export default function TestStudy() {
     <>
       <BackLink to="test" />
       <PageHeading>{t("pages.study.heading")}</PageHeading>
-      <div className="mt-1 mb-6">
-        <SettingsLink />
+      <div className="mt-4">
+        <WithQuestions>
+          {(catalog, progress) => (
+            <StudyQuestions catalog={catalog} progress={progress} />
+          )}
+        </WithQuestions>
       </div>
-      <WithQuestions>
-        {(catalog, progress) => (
-          <StudyQuestions catalog={catalog} progress={progress} />
-        )}
-      </WithQuestions>
     </>
   );
 }

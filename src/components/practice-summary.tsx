@@ -49,7 +49,7 @@ export function PracticeSummary({
         {t("pages.practice.restart")}
       </button>
       <div className="flex flex-col sm:items-start">
-        <ButtonLink page="review">{t("pages.practice.toReview")}</ButtonLink>
+        <ButtonLink page="review">{t("pages.review.heading")}</ButtonLink>
       </div>
     </>
   );

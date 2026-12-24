@@ -50,7 +50,7 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
         {t("pages.results.score", { score, total })}
       </p>
       <p className="mt-2 text-muted">
-        {t("pages.results.rule", { pass: PASS_SCORE, total })}
+        {t("pages.results.rule", { pass: PASS_SCORE })}
       </p>
       {/* A long value moves below its label, so that large text stays readable. */}
       <dl className="mt-4 max-w-md space-y-2">

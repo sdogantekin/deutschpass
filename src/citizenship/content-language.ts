@@ -1,16 +1,14 @@
 import type { Language } from "../i18n/language";
 import type { ContentLanguage } from "../progress";
 
-export const CONTENT_LANGUAGES = [
-  "de",
-  "de_tr",
-  "de_en",
-] as const satisfies ContentLanguage[];
-
-/** The saved choice, or the default for the page language if there is none (D21). */
+/**
+ * The translation follows the page language. Saved is only whether it is
+ * hidden: "de" hides it, and all other values show it (D45).
+ */
 export function activeContentLanguage(
   saved: ContentLanguage | null,
   language: Language,
 ): ContentLanguage {
-  return saved ?? (language === "tr" ? "de_tr" : "de_en");
+  if (saved === "de") return "de";
+  return language === "tr" ? "de_tr" : "de_en";
 }

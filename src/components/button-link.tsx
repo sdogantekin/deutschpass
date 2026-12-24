@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
@@ -19,10 +19,12 @@ const PATHS = {
 export function ButtonLink({
   page,
   quiet = false,
+  onClick,
   children,
 }: {
   page: keyof typeof PATHS;
   quiet?: boolean;
+  onClick?: (event: MouseEvent) => void;
   children: ReactNode;
 }) {
   const language = languageFromPath(useLocation().pathname) ?? "en";
@@ -31,6 +33,7 @@ export function ButtonLink({
     <Link
       to={`/${language}/${PATHS[page]}`}
       onClickCapture={ignoreSecondClick}
+      onClick={onClick}
       className={`mt-3 inline-flex items-center wrap-anywhere text-link ${
         quiet
           ? "min-h-11 underline underline-offset-4"

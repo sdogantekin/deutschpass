@@ -133,7 +133,7 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
   expect(heading().textContent).toContain("das Wort eins-002");
   expect(screen.getByText("Das ist ein erfundenes Wort.").lang).toBe("de");
   expect(screen.getByText("This is an invented word.").lang).toBe("en");
-  expect(screen.getByText(/draft translation, not reviewed yet/)).toBeDefined();
+  expect(screen.getByText("Draft translation, not official")).toBeDefined();
   expect(
     within(screen.getByRole("group", { name: "Did you remember the meaning?" }))
       .getAllByRole("button")
@@ -281,7 +281,7 @@ test("a reviewed card has no draft hint, but says that the translation is unoffi
   expect(screen.queryByText(/draft/)).toBeNull();
   await press("Start");
   await press("Show answer");
-  expect(screen.getByText("Unofficial translation.")).toBeDefined();
+  expect(screen.getByText("Unofficial translation")).toBeDefined();
 });
 
 test("the keys: space shows the answer, 1 to 4 rate it", async () => {

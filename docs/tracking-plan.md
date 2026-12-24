@@ -20,7 +20,7 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Home activation rate (change planned, M2c) | As above, but only `question_answered` with `source = "practice"` counts. The question on the home page does not | the same | Yes, per visit |
 | First question follow rate (planned, M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, or `flashcard_session_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started` | Yes, per visit |
 | Main button share (planned, M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
-| Hidden translation share (planned, M2c) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
+| Hidden translation share (M2c, from M2c-03 on with `source`) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
 | Exam completion rate | `exam_completed` divided by `exam_started` | `exam_started`, `exam_completed`, `exam_abandoned` | Yes, per attempt |
 | Simulation pass rate | `exam_completed` with `passed = true` divided by all `exam_completed` | `exam_completed` | Yes, per attempt |
 | Flashcard session completion rate | `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions | `flashcard_session_started`, `flashcard_session_completed` | Yes, per session |
@@ -60,7 +60,7 @@ Limits of the measurable metrics:
 | | Changes (M2c) | user goes from the home page to a section; new property `source`: `section`, `continue`, `first_question` | planned |
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
-| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | implemented, will be `retired` with M2c-02 |
+| `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
 | `progress_exported` | User exports progress | none | planned |
 | `progress_imported` | User imports progress | none | planned |
 | `pwa_installed` | App is installed to the home screen | none | planned |
@@ -69,7 +69,8 @@ Limits of the measurable metrics:
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
-| | Changes (M2c) | also the question on the home page; new properties `source`: `home` or `practice`, `translation`: `tr`, `en`, `hidden` | planned |
+| | Change (M2c-02) | new property `translation`: `tr`, `en`, `hidden` | implemented |
+| | Changes (M2c-03) | also the question on the home page; new property `source`: `home` or `practice` | planned |
 | `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
 | `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented |
 | `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | implemented |
@@ -145,13 +146,12 @@ All properties are required, and no others are allowed. Numbers are whole number
 ```ts
 type M1Events = {
   state_selected: { state: StateCode };
-  content_language_mode_changed: { mode: "de" | "de_tr" | "de_en" }; // removed with M2c-02
   question_answered: {
     scope: "general" | "state";
     question_id: string; // catalog id, "gen-001" or "bw-001"
     correct: boolean;
     source: "home" | "practice"; // M2c, planned
-    translation: "tr" | "en" | "hidden"; // M2c, planned: at the moment of the answer
+    translation: "tr" | "en" | "hidden"; // at the moment of the answer
   };
   question_bookmarked: { question_id: string };
   review_session_started: { type: "wrong" | "bookmarked"; count: number }; // count: 1 to 310
@@ -182,13 +182,13 @@ type M1Events = {
 - **Must not fire:** when the saved state is loaded or shown, or when the user picks the same state again.
 - **Accepted gap:** in some browsers the arrow keys change a select field step by step, and each step counts. Returning users who keep their state send nothing, so use `exam_started` to see which states are in active use.
 
-### `content_language_mode_changed`
+### `content_language_mode_changed` (retired)
 - **Decision it supports:** whether the default mode is right, and whether the Turkish or the English translations get more work.
 - **Fires:** once when the user picks a mode that differs from the active one. The active mode is the saved choice, or the default for the page language if there is none (D21). `mode` is the new mode.
 - **Must not fire:** when the user confirms the active mode, or when the default changes because the user switched the UI language.
 - **Accepted gap:** the arrow keys select each mode they pass, and each step counts.
 - **Limit:** it counts changes. It does not show how many people use each mode.
-- **Retired with M2c-02 (planned):** the choice of a mode is gone, so nothing can send it. Remove it from `events.ts` together with the choice. The new button still calls `chooseContentLanguage`, but sends no event. The property `translation` of `question_answered` answers its questions better: it shows what people really use, also if they chose it long ago.
+- **Retired with M2c-02:** the choice of a mode is gone, so nothing can send it. The new button still calls `chooseContentLanguage`, but sends no event. The property `translation` of `question_answered` answers its questions better: it shows what people really use, also if they chose it long ago.
 - **No event for "Hide translation" / "Çeviriyi gizle".** Clicks would count people who try it out, and miss everyone whose choice is saved, including a saved "German only".
 
 ### `question_answered`
@@ -200,8 +200,8 @@ type M1Events = {
   - when a question is shown, skipped, or left, or when the user goes back to an answered question.
 - **`source` (M2c-03, planned):** `practice` for a session on `/test/practice`, however it was started, `home` for the question on the home page. The home question fires once, at the first answer, which is final. It must not fire when the question is shown, on a language switch, or on a reload. The answer is saved like a practice answer (D47), so the same person sees the question again only if progress cannot be saved or was deleted. **Question:** does the first question lead people to practice?
 - **Use only `source = "practice"`** to judge questions by `correct`. The home question is always `gen-006`, and new users answer it before they have learned anything. After that, practice does not show it as new, so `gen-006` gets few practice answers.
-- **`translation` (M2c-02, planned):** what the user could see at the moment of the answer: `tr` or `en` (the page language), or `hidden`. A click on the button after the answer changes nothing. **Questions:** is the translation hidden often enough to keep the button at every question, and which translations get more work first?
-- The order is M2c-02, M2c-04, M2c-03 (D50), so `translation` is added first and `source` last.
+- **`translation` (M2c-02):** what the user could see at the moment of the answer: `tr` or `en` (the page language), or `hidden`. A click on the button after the answer changes nothing. **Questions:** is the translation hidden often enough to keep the button at every question, and which translations get more work first?
+- The order is M2c-02, M2c-04, M2c-03 (D50), so `translation` came first and `source` comes last.
 - **Change to the plan:** the property `mode` is removed, because only one value was left.
 
 ### `question_bookmarked`
@@ -212,7 +212,7 @@ type M1Events = {
 ### `review_session_started`
 - **Decision it supports:** whether reviewing mistakes and bookmarks is used enough to invest in it.
 - **Fires:** once when a session with only wrong or only bookmarked questions is created because the user chose it. This covers both ways in: the review page, and practice mode with the filter `wrong` or `bookmarked`. `count` is the number of questions in the session.
-- **M2c (planned, M2c-02):** a practice session that starts at once from another page (`requestStart("practice")`, D46) sends nothing, also if `nextPractice` picks only wrong questions. The app chose them, not the user. The answers in it are normal `question_answered`.
+- **M2c-02:** a practice session that starts at once from another page (`requestStart("practice")`, D46) sends nothing, also if `nextPractice` picks only wrong questions. The app chose them, not the user. The answers in it are normal `question_answered`.
 - **Must not fire:** when `/test/review` is opened, when there are no matching questions, for the filters `all` and `unseen`, or when the user returns to a session that is already open.
 
 ### Exam events: one start, at most one end

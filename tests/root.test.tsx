@@ -39,6 +39,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -212,9 +213,9 @@ test("going back to a scrolled page focuses the link used there, without scrolli
 
 test("of several links to the same page, the used one gets the focus", async () => {
   const user = userEvent.setup();
-  const router = openApp("/en/test/study"); // two links to the test home
-  const settings = () =>
-    screen.getByRole("link", { name: "Change your state or the language of the questions" });
+  const router = openApp("/en/test/review"); // two links to the test home
+  const settings = () => screen.getByRole("link", { name: "Choose your state" });
+  await screen.findByText("Choose your state");
   await user.click(settings());
   showOnly("a");
 
@@ -292,6 +293,7 @@ test.each(
   await act(async () => {});
   expect(router.state.location.pathname).toBe(url);
 
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 1000 }); // not a double tap
   await userEvent.click(link);
   expect(router.state.location.pathname).toBe(to);
 });

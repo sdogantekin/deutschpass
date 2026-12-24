@@ -70,7 +70,7 @@ test.each([
   await open([attempt(score, 10)]);
   const summary = section(verdict);
   expect(summary.textContent).toContain(`${score} of 33 correct`);
-  expect(summary.textContent).toContain("at least 17 of 33");
+  expect(summary.textContent).toContain("at least 17 correct");
   expect(
     [...summary.querySelectorAll("dd")].map((dd) => dd.textContent),
   ).toEqual(["10", `${23 - score}`, "25:09", "23 Dec 2026, 14:30", "Berlin"]);
@@ -99,12 +99,16 @@ test("wrong and unanswered questions have the solution and the explanation", asy
   expect(unanswered.getByText(second.explanation.en)).toBeDefined();
 });
 
-test("the mistakes use the chosen content language", async () => {
+test("the translation can be hidden here too, for all mistakes at once", async () => {
+  Element.prototype.scrollIntoView = vi.fn(); // not in jsdom
   await open([attempt(30, 1)], "/en/test/results", "de_tr");
-  const [wrong, unanswered] = catalogJson.slice(30, 32);
-  expect(screen.getByText(wrong.explanation.tr)).toBeDefined();
-  expect(screen.getByText(unanswered.explanation.tr)).toBeDefined();
-  expect(screen.queryByText(wrong.explanation.en)).toBeNull();
+  const texts = catalogJson.slice(30, 33).map(({ text }) => text.en);
+  for (const text of texts) expect(screen.getByText(text)).toBeDefined();
+
+  fireEvent.click(screen.getAllByText("Hide translation")[0]);
+  for (const text of texts) expect(screen.queryByText(text)).toBeNull();
+  expect(screen.getAllByText("Show translation")).toHaveLength(3);
+  expect(screen.getByText(catalogJson[30].explanation.en)).toBeDefined();
 });
 
 test("a button leads to the history", async () => {
@@ -156,11 +160,57 @@ test("questions that no longer exist are skipped", async () => {
   expect(document.querySelectorAll("details")).toHaveLength(32);
 });
 
-test("without attempts, the page says so and links to the exam", async () => {
-  await open([], "/tr/test/results");
-  expect(main().textContent).toContain("Henüz bir sınavı tamamlamadın.");
+/** The text of the progress section. */
+const progressText = (name: string) =>
+  [...section(name).querySelectorAll("h3, p")].map((element) => element.textContent);
+
+test("the progress shows answers and accuracy per scope, and readiness", async () => {
+  await open(
+    [33, 16, 17, 17].map((score, index) => attempt(score, 0, { startedAt: index })),
+    "/en/test/results",
+    null,
+    {
+      "gen-001": { correct: 2, wrong: 1, streak: 1 },
+      "gen-002": { correct: 0, wrong: 3, streak: 0 },
+      "be-001": { correct: 4, wrong: 0, streak: 4 },
+      "by-001": { correct: 0, wrong: 9, streak: 0 },
+    },
+  );
+  expect(progressText("Your progress")).toEqual([
+    "This counts your answers in practice and in exams you have finished.",
+    "General questions",
+    "Questions answered: 2 of 300",
+    "Correct answers (including repeats): 2 of 6 (33%)",
+    "Berlin",
+    "Questions answered: 1 of 10",
+    "Correct answers (including repeats): 4 of 4 (100%)",
+    "Exam simulations",
+    // Not 17, which would be a pass.
+    "Average of your last 3 exam simulations: 16.7 of 33 correct.",
+  ]);
+});
+
+test("without attempts, the progress is there with a link to the exam", async () => {
+  await open([], "/tr/test/results", null, {
+    "gen-001": { correct: 0, wrong: 0, streak: 0 },
+  });
+  expect(progressText("İlerlemen").slice(1)).toEqual([
+    "Genel sorular",
+    "Cevapladığın sorular: 1 / 300",
+    "Berlin",
+    "Cevapladığın sorular: 0 / 10",
+    "Sınav simülasyonları",
+    "Henüz bir sınavı tamamlamadın. İlk sınavından sonra burada ortalamanı görürsün.",
+  ]);
   const link = screen.getByRole("link", { name: "Sınav simülasyonuna git" });
   expect(link.getAttribute("href")).toBe("/tr/test/exam");
+});
+
+test("without answers and exams, one sentence stands for the progress", async () => {
+  await open([], "/tr/test/results");
+  expect(progressText("İlerlemen")).toEqual([
+    "Alıştırma yaptıkça ilerlemeni burada görürsün.",
+  ]);
 });
 
 test("a reload saves and sends nothing", async () => {
@@ -182,6 +232,6 @@ test("the prerendered page has nothing from storage", async () => {
     </MemoryRouter>,
   );
   expect(read).not.toHaveBeenCalled();
-  expect(page.querySelector("h1")!.textContent).toBe("Exam results");
+  expect(page.querySelector("h1")!.textContent).toBe("Your results");
   expect(page.querySelector("h2")).toBeNull();
 });

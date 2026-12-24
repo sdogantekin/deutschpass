@@ -130,8 +130,8 @@ test("the place is kept per scope, on other pages, and in the other language", a
   await user.click(button("Next"));
   expect(await shown()).toEqual(["Question 2 of 10", german("be-002")]);
 
-  await user.click(screen.getByRole("link", { name: /^Change your state/ }));
-  await user.click(screen.getByRole("link", { name: /^Study/ }));
+  await user.click(screen.getByRole("link", { name: "Back to the citizenship test" }));
+  await user.click(screen.getByRole("link", { name: "Read questions with answers" }));
   expect(await shown()).toEqual(["Question 2 of 10", german("be-002")]);
 
   await user.click(screen.getByRole("radio", { name: "General questions" }));
@@ -173,19 +173,33 @@ test("a saved position after the last question shows the last one and is not cha
   expect(await shown()).toEqual(["Question 9 of 10", german("be-009")]);
 });
 
-test("the saved content language is used", async () => {
-  save({ contentLanguage: "de" });
-  await open("/en/test/study");
+test.each([
+  ["en", null],
+  ["en", "de_en"],
+  ["en", "de_tr"],
+  ["tr", null],
+  ["tr", "de_en"],
+  ["tr", "de_tr"],
+] as const)("on a page in %s, the saved value %s shows that language", async (language, contentLanguage) => {
+  save({ contentLanguage });
+  await open(`/${language}/test/study`);
   await shown();
-  expect(screen.queryByText(/translation, not reviewed/)).toBeNull();
-  expect(screen.getByText(/explanation, not reviewed/)).toBeDefined();
+  const { text, explanation } = catalogJson[0];
+  expect(screen.getByText(text[language]).lang).toBe(language);
+  expect(screen.getByText(explanation[language])).toBeDefined();
+  const other = language === "tr" ? "en" : "tr";
+  expect(document.querySelector(`article [lang="${other}"]`)).toBeNull();
+});
 
-  save({ contentLanguage: "de_tr" });
-  await open("/en/test/study");
+test.each(["en", "tr"] as const)("a saved German only stays hidden in %s, except for the explanation", async (language) => {
+  save({ contentLanguage: "de" });
+  await open(`/${language}/test/study`);
   await shown();
-  expect(screen.getByText(/translation, not reviewed/)).toBeDefined();
-  expect(document.querySelector('article p[lang="tr"]')).not.toBeNull();
-  expect(document.querySelector('article p[lang="en"]')).toBeNull();
+  const { text, explanation } = catalogJson[0];
+  expect(screen.queryByText(text[language])).toBeNull();
+  expect(screen.getByText(explanation[language])).toBeDefined();
+  await userEvent.click(button(language === "tr" ? "Çeviriyi göster" : "Show translation"));
+  expect(screen.getByText(text[language])).toBeDefined();
 });
 
 test("a question can be bookmarked, and only adding sends an event", async () => {
@@ -285,7 +299,7 @@ test("the prerendered page has nothing from storage and no questions", async () 
   );
 
   expect(read).not.toHaveBeenCalled();
-  expect(page.querySelector("h1")!.textContent).toBe("Study");
+  expect(page.querySelector("h1")!.textContent).toBe("Read questions with answers");
   expect(page.textContent).toContain("Loading questions…");
   expect(page.querySelector("h2, input, select")).toBeNull();
 });

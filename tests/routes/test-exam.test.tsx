@@ -145,7 +145,7 @@ test("a full exam: start, answer, change, flag, jump, finish", async () => {
   await press("Finish exam");
   await press("Finish and see the result");
   await waitFor(() => expect(path(router)).toBe("/en/test/results"));
-  await waitFor(() => expect(document.activeElement!.textContent).toBe("Exam results"));
+  await waitFor(() => expect(document.activeElement!.textContent).toBe("Your results"));
   expect(saved().exam).toBeNull();
   expect(saved().attempts).toHaveLength(1);
   expect(saved().attempts[0]).toMatchObject({ startedAt, score: 1 });
@@ -489,18 +489,31 @@ test("controls that can appear under the pointer ignore a second click", async (
   expect(path(router)).toBe("/en/test/results");
 });
 
-test.each([
-  [null, "German and English here. The real test is in German only."],
-  ["de_tr", "German and Turkish here. The real test is in German only."],
-  ["de", "German only, as in the real test."],
-] as const)("the exam uses the content language %s and says so", async (mode, text) => {
-  save({ state: "be", contentLanguage: mode });
+test("the start says that the real test is in German, and can hide the translation", async () => {
+  save({ state: "be" });
   await open();
-  expect(screen.getByRole("main").textContent).toContain(text);
+  expect(screen.getByText("The real test is only in German.")).toBeDefined();
+  await press("Hide the translation of the questions");
+  expect(document.activeElement).toBe(button("Show the translation of the questions"));
   await press("Start exam");
-  const other = mode === "de" ? null : (mode ?? "de_en").slice(3);
-  expect(document.querySelector("article [lang=tr]") !== null).toBe(other === "tr");
-  expect(document.querySelector("article [lang=en]") !== null).toBe(other === "en");
+  expect(document.querySelector("article [lang=en]")).toBeNull();
+});
+
+test("the translation stays visible in the exam until the user hides it, and answers stay", async () => {
+  save({ exam: runningExam(), state: "be" });
+  await open();
+  expect(document.querySelectorAll("article [lang=en]").length).toBeGreaterThan(0);
+  await user.click(radios()[2]);
+  await press("Hide translation");
+  expect(document.activeElement).toBe(button("Show translation"));
+  expect(document.querySelector("article [lang=en]")).toBeNull();
+  expect(radios()[2].checked).toBe(true);
+  expect(saved().exam!.answers[0]).toBe(2);
+  await press("Next");
+  expect(document.querySelector("article [lang=en]")).toBeNull();
+  await press("Show translation");
+  expect(document.querySelectorAll("article [lang=en]").length).toBeGreaterThan(0);
+  expect(track).not.toHaveBeenCalled();
 });
 
 test("the prerendered page has nothing from storage and no questions", async () => {

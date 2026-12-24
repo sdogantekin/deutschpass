@@ -111,9 +111,10 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
 
   await goTo("/test");
   const test = {
-    answered: lines(ANSWERED),
-    accuracy: lines(ACCURACY),
-    average: screen.queryByText(AVERAGE, { selector: "section p" })?.textContent,
+    answered: lines(/^(Answered|Cevapladığın): \d+ .* (questions|soru)$/)[0],
+    toReview: Number(
+      screen.getByRole("link", { name: /^(Mistakes and|Yanlışların ve)/ }).textContent!.match(/\d+/)?.[0] ?? 0,
+    ),
   };
 
   await goTo("/test/practice");
@@ -132,9 +133,14 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
   );
 
   await goTo("/test/results");
-  const history = document.querySelectorAll("ol > li").length;
+  const results = {
+    answered: lines(ANSWERED),
+    accuracy: lines(ACCURACY),
+    average: screen.queryByText(AVERAGE, { selector: "section p" })?.textContent,
+    history: document.querySelectorAll("ol > li").length,
+  };
 
-  return { home, test, practice: { all, unseen, wrong, bookmarked }, review, history };
+  return { home, test, practice: { all, unseen, wrong, bookmarked }, review, results };
 }
 
 /** The same numbers, worked out from what the user did. */
@@ -156,15 +162,23 @@ function expectedNumbers({
   const scopes = [["gen-", 300], [`${state}-`, 10]] as const;
   const answersOf = (prefix: string) =>
     shown.filter(([id]) => id.startsWith(prefix)).flatMap(([, answers]) => answers);
-  const wrong = shown.filter(
-    ([, answers]) =>
-      answers.includes(false) && answers.slice(-2).includes(false),
-  ).length;
-  const bookmarked = bookmarks.filter(isShown).length;
+  const wrongIds = shown
+    .filter(
+      ([, answers]) =>
+        answers.includes(false) && answers.slice(-2).includes(false),
+    )
+    .map(([id]) => id);
+  const wrong = wrongIds.length;
+  const bookmarkedIds = bookmarks.filter(isShown);
+  const bookmarked = bookmarkedIds.length;
 
   return {
     home: { answered: shown.length, average },
     test: {
+      answered: [shown.length, 310],
+      toReview: new Set([...wrongIds, ...bookmarkedIds]).size,
+    },
+    results: {
       answered: scopes.map(([prefix, total]) => [
         shown.filter(([id]) => id.startsWith(prefix)).length,
         total,
@@ -177,10 +191,10 @@ function expectedNumbers({
           return [correct, answers.length, Math.floor((100 * correct) / answers.length)];
         }),
       average,
+      history: exams,
     },
     practice: { all: 310, unseen: 310 - shown.length, wrong, bookmarked },
     review: [wrong, bookmarked],
-    history: exams,
   };
 }
 
@@ -192,11 +206,11 @@ test("from the first visit to the first exam result, all pages agree", async () 
   // First visit: choose a state.
   let router = await reload("/en");
   expect(page()).not.toContain("Your progress");
-  await follow(/^Citizenship test/, "Citizenship test (Einbürgerungstest)");
+  await follow(/^Citizenship test/, "Citizenship test");
   chooseState("be");
 
   // Practice with 2 wrong answers and a bookmark.
-  await follow(/^Practice/, "Practice");
+  await act(() => router.navigate("/en/test/practice"));
   pick("state");
   pick("sequential");
   press("Start");
@@ -264,7 +278,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
   vi.setSystemTime(START + 25 * MINUTE + 9000);
   press("Finish exam");
   press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
 
   questionIds.forEach((id, position) => {
     if (position < 8) (given[id] ??= []).push(false);
@@ -328,6 +342,7 @@ test("another state or page language changes the numbers on all pages alike", as
   expect(await numbersOnAllPages(router)).toEqual(numbers("be"));
 
   await act(() => router.navigate("/en/test"));
+  press("Change");
   chooseState("by");
   expect(await numbersOnAllPages(router)).toEqual(numbers("by"));
 
@@ -337,6 +352,7 @@ test("another state or page language changes the numbers on all pages alike", as
   );
 
   await act(() => router.navigate("/en/test"));
+  press("Change");
   chooseState("be");
   expect(await numbersOnAllPages(router)).toEqual(numbers("be"));
   expect(saved()).toEqual(progress);
@@ -417,7 +433,7 @@ async function finishExamWithFullStorage() {
   expect(page()).toContain("Your progress cannot be saved in this browser.");
   press("Finish exam");
   press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
   expect(page()).toContain("Passed: 20 of 33 correct");
   return { router, questionIds, full };
 }
@@ -458,7 +474,7 @@ test("after a reload with full storage, the exam goes on from the last saved ans
   answer(questionIds[5], false);
   press("Finish exam");
   press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
   expect(saved().attempts).toMatchObject([{ questionIds, score: 5 }]);
   expect(Object.keys(saved().results)).toHaveLength(6);
 });

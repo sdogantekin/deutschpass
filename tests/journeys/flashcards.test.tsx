@@ -325,7 +325,7 @@ test("progress of M1 is kept: the exam goes on, study starts at question 1, and 
   }
   exam.press("Finish exam");
   exam.press("Finish and see the result");
-  await screen.findByRole("heading", { level: 1, name: "Exam results" });
+  await screen.findByRole("heading", { level: 1, name: "Your results" });
   const isCorrect = (answer: number | null, index: number) =>
     catalogJson.find(({ id }) => id === questionIds[index])!.correctIndex === answer;
   const score = 24 + answers.slice(0, 9).filter(isCorrect).length;

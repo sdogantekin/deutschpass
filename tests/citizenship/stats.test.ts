@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   accuracyPercent,
   countAnswered,
+  countToReview,
   readiness,
   statsOf,
 } from "../../src/citizenship/stats";
@@ -52,6 +53,22 @@ test("counts answered questions by id, without those of other states", () => {
   expect(countAnswered({ state: "be", results })).toBe(3);
   expect(countAnswered({ state: "by", results })).toBe(2);
   expect(countAnswered({ state: null, results })).toBe(2);
+});
+
+test("counts each question to review once, without those of other states", () => {
+  const wrong = { correct: 0, wrong: 1, streak: 0 };
+  const results = {
+    "gen-001": wrong,
+    "gen-002": { correct: 2, wrong: 1, streak: 2 }, // left the wrong list
+    "gen-003": { correct: 1, wrong: 0, streak: 1 },
+    "be-001": wrong,
+    "by-001": wrong,
+  };
+  const bookmarks = ["gen-001", "gen-003", "by-001", "by-002"];
+  expect(countToReview({ state: "be", results, bookmarks })).toBe(3);
+  expect(countToReview({ state: "by", results, bookmarks })).toBe(4);
+  expect(countToReview({ state: null, results, bookmarks })).toBe(2);
+  expect(countToReview({ state: "be", results: {}, bookmarks: [] })).toBe(0);
 });
 
 test.each([

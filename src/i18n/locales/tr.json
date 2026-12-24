@@ -35,30 +35,25 @@
   },
   "stateChoice": {
     "label": "Eyaletin",
-    "hint": "33 sorudan 3'ü, ana ikametinin (Erstwohnsitz) kayıtlı olduğu eyaletle ilgilidir.",
+    "hint": "Testteki 33 sorunun 3'ü, ana ikametinin olduğu eyaletle ilgili.",
     "none": "Eyaletini seç",
-    "loading": "Yükleniyor…"
-  },
-  "contentLanguage": {
-    "label": "Soruların dili",
-    "de": "Yalnızca Almanca",
-    "de_tr": "Almanca ve Türkçe",
-    "de_en": "Almanca ve İngilizce"
+    "loading": "Yükleniyor…",
+    "change": "Değiştir"
   },
   "question": {
     "position": "Soru {{number}} / {{total}}",
     "correctAnswer": "Doğru cevap",
     "explanation": "Açıklama",
     "unofficial": {
-      "translation": "Resmî olmayan çeviri.",
-      "explanation": "Resmî olmayan açıklama."
+      "translation": "Resmî olmayan çeviri",
+      "explanation": "Resmî olmayan açıklama"
     },
     "draft": {
-      "translation": "Resmî olmayan taslak çeviri, henüz kontrol edilmedi.",
-      "explanation": "Resmî olmayan taslak açıklama, henüz kontrol edilmedi."
+      "translation": "Taslak çeviri, resmî değil",
+      "explanation": "Taslak açıklama, resmî değil"
     },
-    "settings": "Eyaletini veya soruların dilini değiştir",
-    "languageSettings": "Soruların dilini değiştir",
+    "hideTranslation": "Çeviriyi gizle",
+    "showTranslation": "Çeviriyi göster",
     "bookmark": "Bu soruyu sonra tekrar etmek için kaydet",
     "yourAnswerCorrect": "Cevabın doğru",
     "yourAnswerWrong": "Cevabın yanlış",
@@ -110,8 +105,7 @@
     "exams": "Sınav simülasyonları",
     "noExams": "Henüz bir sınavı tamamlamadın. İlk sınavından sonra burada ortalamanı görürsün.",
     "examAverage_one": "Şimdiye kadar {{count}} sınav simülasyonu: {{total}} sorudan {{average}} doğru.",
-    "examAverage_other": "Son {{count}} sınav simülasyonunun ortalaması: {{total}} sorudan {{average}} doğru.",
-    "toResults": "Sınav sonuçları ve geçmişi"
+    "examAverage_other": "Son {{count}} sınav simülasyonunun ortalaması: {{total}} sorudan {{average}} doğru."
   },
   "pages": {
     "languageRedirect": {
@@ -144,33 +138,23 @@
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",
       "description": "Almanya vatandaşlık testi (Einbürgerungstest) için Türkçe çevirileriyle sorular, alıştırmalar ve sınav simülasyonu.",
-      "heading": "Vatandaşlık testi (Einbürgerungstest)",
-      "intro": "Önce eyaletini ve soruların dilini seç. İkisini de istediğin zaman değiştirebilirsin. Eyalet seçmezsen yalnızca genel soruları görürsün.",
-      "modes": {
-        "heading": "Nasıl çalışabilirsin?",
-        "study": {
-          "name": "Öğrenme",
-          "text": "Soruları doğru cevapları ve açıklamalarıyla birlikte oku."
-        },
-        "practice": {
-          "name": "Alıştırma",
-          "text": "Soruları cevapla ve doğru olup olmadığını hemen gör."
-        },
-        "exam": {
-          "name": "Sınav simülasyonu",
-          "text": "60 dakikada 33 soru. Geçmek için en az 17 doğru cevap gerekir.",
-          "running": "Bir sınavın devam ediyor."
-        },
-        "review": {
-          "name": "Tekrar",
-          "text": "Yanlış cevapladığın veya kaydettiğin sorulara geri dön."
-        }
+      "heading": "Vatandaşlık testi",
+      "german": "Einbürgerungstest",
+      "answered": "Cevapladığın: {{number}} / {{total}} soru",
+      "start": "Alıştırmaya başla",
+      "continue": "Alıştırmaya devam et",
+      "choose": "Soruları kendin seç",
+      "toResults": "Ayrıntılı sonuçlar",
+      "exam": {
+        "name": "Sınav simülasyonu",
+        "text": "33 soru, 60 dakika, geçmek için 17 doğru",
+        "running": "Bir sınavın devam ediyor."
       }
     },
     "study": {
       "title": "Vatandaşlık testi sorularını öğren | Deutschpass",
       "description": "Almanya vatandaşlık testinin (Einbürgerungstest) sorularını doğru cevapları, Türkçe çevirileri ve açıklamalarıyla oku.",
-      "heading": "Öğrenme",
+      "heading": "Soruları cevaplarıyla oku",
       "scope": "Hangi sorular?",
       "scopes": {
         "general": "Genel sorular",
@@ -215,7 +199,6 @@
       "finish": "Bitir",
       "end": "Alıştırmayı bitir",
       "restart": "Yeni alıştırma",
-      "toReview": "Tekrar sayfasına git",
       "summary": {
         "heading": "Alıştırma bitti",
         "correct": "Doğru cevaplar",
@@ -229,16 +212,14 @@
       "heading": "Sınav simülasyonu",
       "expect": "Seni ne bekliyor?",
       "facts": {
-        "questions": "33 soru: 30 genel soru ve eyaletinle ilgili 3 soru.",
-        "time": "60 dakika. Sayfadan çıksan veya sayfayı kapatsan da süre işler.",
+        "questions": "33 soru: 30 genel, 3 eyaletinle ilgili.",
+        "time": "60 dakika. Sayfayı kapatsan da süre işler.",
         "pass": "Geçmek için en az 17 doğru cevap gerekir.",
-        "result": "Sonucu ancak sınavın sonunda görürsün. O zamana kadar cevaplarını değiştirebilirsin."
+        "result": "Sonucu sınavın sonunda görürsün."
       },
-      "language": {
-        "de": "Sorular, gerçek testte olduğu gibi yalnızca Almanca.",
-        "de_tr": "Sorular burada Almanca ve Türkçe. Gerçek test yalnızca Almancadır.",
-        "de_en": "Sorular burada Almanca ve İngilizce. Gerçek test yalnızca Almancadır."
-      },
+      "onlyGerman": "Gerçek test yalnızca Almancadır.",
+      "hideTranslation": "Soruların çevirisini gizle",
+      "showTranslation": "Soruların çevirisini göster",
       "history": "Önceki sonuçlarını gör",
       "noState": "Başlamak için eyaletini seç.",
       "ready": "Süre, sınavı başlatınca işler.",
@@ -277,16 +258,15 @@
       }
     },
     "results": {
-      "title": "Sınav sonuçları | Deutschpass",
-      "description": "Almanya vatandaşlık testi (Einbürgerungstest) deneme sınavlarının sonuçları, doğru cevaplar ve açıklamalarla.",
-      "heading": "Sınav sonuçları",
-      "empty": "Henüz bir sınavı tamamlamadın.",
+      "title": "Vatandaşlık testi sonuçların | Deutschpass",
+      "description": "Almanya vatandaşlık testi (Einbürgerungstest) alıştırmalarındaki ilerlemen ve deneme sınavlarının sonuçları, doğru cevaplar ve açıklamalarla.",
+      "heading": "Sonuçların",
       "toExam": "Sınav simülasyonuna git",
       "passed": "Geçtin",
       "failed": "Bu sefer geçemedin",
       "failedShort": "Geçemedin",
       "score": "{{total}} sorudan {{score}} doğru",
-      "rule": "Bu simülasyonu geçmek için {{total}} sorudan en az {{pass}} tanesini doğru cevaplaman gerekir. Bu yalnızca bir alıştırmadır, gerçek testin sonucunu göstermez.",
+      "rule": "Geçmek için en az {{pass}} doğru gerekir. Bu, gerçek testin sonucunu göstermez.",
       "timeOver": "Süre dolduğu için sınav otomatik olarak bitirildi.",
       "date": "Tarih",
       "state": "Eyalet",
@@ -304,10 +284,7 @@
     "review": {
       "title": "Vatandaşlık testi yanlışlarını tekrar et | Deutschpass",
       "description": "Almanya vatandaşlık testinin (Einbürgerungstest) yanlış cevapladığın ve kaydettiğin sorularına geri dön ve onları tekrar et.",
-      "heading": "Tekrar",
-      "intro": "Yanlış cevapladığın ve kaydettiğin soruları burada tekrar edebilirsin.",
-      "scope": "Burada yalnızca genel sorular ve seçtiğin eyaletin soruları gösterilir.",
-      "noState": "Burada yalnızca genel sorular gösterilir. Eyalet sorularını da görmek için eyaletini seç.",
+      "heading": "Yanlışların ve kaydettiklerin",
       "choose": "Hangi sorular?",
       "lists": {
         "wrong": "Yanlış cevapladıkların",

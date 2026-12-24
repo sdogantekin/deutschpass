@@ -23,6 +23,8 @@ npm ci
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
+The app reads a few facts about the content when Vite starts, for example the number of questions. So restart `npm run dev` after a change in `content/`.
+
 ## Question catalog
 
 These scripts need the source files, which are not in the repository. `docs/sources.md` has the URLs. Save them as `.sources/raw/bamf/katalog.pdf` and `.sources/raw/gii/anlage_1.html`. The scripts stop if a checksum is different. The parser also needs `pdftotext` (`brew install poppler`).

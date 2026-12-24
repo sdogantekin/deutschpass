@@ -1,6 +1,4 @@
 import { useLocation } from "react-router";
-import { useCatalog } from "../citizenship/catalog";
-import { GENERAL_COUNT, PASS_SCORE, STATE_COUNT } from "../citizenship/exam";
 import type { Question } from "../citizenship/question";
 import {
   accuracyPercent,
@@ -9,42 +7,49 @@ import {
 } from "../citizenship/stats";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
-import { useProgress, type Progress } from "../progress";
-import { ButtonLink } from "./button-link";
-import { CatalogStatus } from "./catalog-status";
+import type { Progress } from "../progress";
 import { ExamAverage } from "./exam-average";
 
 /** Answered questions, accuracy, and readiness. */
-export function TestProgress() {
+export function TestProgress({
+  catalog,
+  progress,
+}: {
+  catalog: Question[];
+  progress: Progress;
+}) {
   const t = useT();
-  const progress = useProgress()?.progress;
-  if (!progress) return null;
-
-  const { attempts } = progress;
+  const language = languageFromPath(useLocation().pathname) ?? "en";
+  const { attempts, results, state } = progress;
   const hasExams = attempts.length > 0;
 
   return (
-    <section className="mt-10 wrap-break-word">
+    <section className="wrap-break-word">
       <h2 className="text-xl font-bold">{t("progress.heading")}</h2>
       {!hasExams && countAnswered(progress) === 0 ? (
         <p className="mt-2">{t("progress.empty")}</p>
       ) : (
         <>
           <p className="mt-2 text-muted">{t("progress.counted")}</p>
-          <Scopes progress={progress} />
+          <div className="mt-4 grid gap-x-4 gap-y-6 sm:grid-cols-2">
+            <ScopeProgress
+              name={t("pages.study.scopes.general")}
+              questions={catalog.filter(({ scope }) => scope === "general")}
+              results={results}
+            />
+            {state && (
+              <ScopeProgress
+                name={t(`states.${state}`)}
+                nameLang={language === "tr" ? "de" : undefined} // the Turkish texts use the German names
+                questions={catalog.filter((question) => question.state === state)}
+                results={results}
+              />
+            )}
+          </div>
           <h3 className="mt-6 text-lg font-bold">{t("progress.exams")}</h3>
-          <div className="mt-1 space-y-2">
+          <div className="mt-1">
             {hasExams ? (
-              <>
-                <ExamAverage attempts={attempts} />
-                <p className="text-muted">
-                  {t("pages.results.rule", {
-                    pass: PASS_SCORE,
-                    total: GENERAL_COUNT + STATE_COUNT,
-                  })}
-                </p>
-                <ButtonLink page="results">{t("progress.toResults")}</ButtonLink>
-              </>
+              <ExamAverage attempts={attempts} />
             ) : (
               <p>{t("progress.noExams")}</p>
             )}
@@ -52,43 +57,6 @@ export function TestProgress() {
         </>
       )}
     </section>
-  );
-}
-
-/** Needs the questions, unlike the rest of the progress. */
-function Scopes({ progress: { state, results } }: { progress: Progress }) {
-  const t = useT();
-  const language = languageFromPath(useLocation().pathname) ?? "en";
-  const catalog = useCatalog();
-
-  // Only loading and errors are announced, not the numbers.
-  return (
-    <div className="mt-4">
-      <div role="status">
-        {catalog.status !== "ready" && <CatalogStatus status={catalog.status} />}
-      </div>
-      {catalog.status === "ready" && (
-        <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
-          <ScopeProgress
-            name={t("pages.study.scopes.general")}
-            questions={catalog.questions.filter(
-              ({ scope }) => scope === "general",
-            )}
-            results={results}
-          />
-          {state && (
-            <ScopeProgress
-              name={t(`states.${state}`)}
-              nameLang={language === "tr" ? "de" : undefined} // the Turkish texts use the German names
-              questions={catalog.questions.filter(
-                (question) => question.state === state,
-              )}
-              results={results}
-            />
-          )}
-        </div>
-      )}
-    </div>
   );
 }
 

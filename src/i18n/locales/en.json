@@ -35,30 +35,25 @@
   },
   "stateChoice": {
     "label": "Your state",
-    "hint": "3 of the 33 questions are about the state where your main residence (Erstwohnsitz) is registered.",
+    "hint": "3 of the 33 test questions are about the state of your main residence.",
     "none": "Choose your state",
-    "loading": "Loading…"
-  },
-  "contentLanguage": {
-    "label": "Language of the questions",
-    "de": "German only",
-    "de_tr": "German and Turkish",
-    "de_en": "German and English"
+    "loading": "Loading…",
+    "change": "Change"
   },
   "question": {
     "position": "Question {{number}} of {{total}}",
     "correctAnswer": "Correct answer",
     "explanation": "Explanation",
     "unofficial": {
-      "translation": "Unofficial translation.",
-      "explanation": "Unofficial explanation."
+      "translation": "Unofficial translation",
+      "explanation": "Unofficial explanation"
     },
     "draft": {
-      "translation": "Unofficial draft translation, not reviewed yet.",
-      "explanation": "Unofficial draft explanation, not reviewed yet."
+      "translation": "Draft translation, not official",
+      "explanation": "Draft explanation, not official"
     },
-    "settings": "Change your state or the language of the questions",
-    "languageSettings": "Change the language of the questions",
+    "hideTranslation": "Hide translation",
+    "showTranslation": "Show translation",
     "bookmark": "Bookmark this question to review it later",
     "yourAnswerCorrect": "Your answer is correct",
     "yourAnswerWrong": "Your answer is wrong",
@@ -110,8 +105,7 @@
     "exams": "Exam simulations",
     "noExams": "You have not finished an exam yet. After your first exam, you will see your average here.",
     "examAverage_one": "{{count}} exam simulation so far: {{average}} of {{total}} correct.",
-    "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct.",
-    "toResults": "Exam results and history"
+    "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct."
   },
   "pages": {
     "languageRedirect": {
@@ -144,33 +138,23 @@
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
       "description": "Questions, practice, and exam simulations for the German citizenship test, the Einbürgerungstest, with English translations.",
-      "heading": "Citizenship test (Einbürgerungstest)",
-      "intro": "First choose your state and the language of the questions. You can change both at any time. Without a state, you only see the general questions.",
-      "modes": {
-        "heading": "Ways to prepare",
-        "study": {
-          "name": "Study",
-          "text": "Read the questions together with the correct answers and explanations."
-        },
-        "practice": {
-          "name": "Practice",
-          "text": "Answer questions and see at once whether you were right."
-        },
-        "exam": {
-          "name": "Exam simulation",
-          "text": "33 questions in 60 minutes. You need at least 17 correct answers to pass.",
-          "running": "You have an exam in progress."
-        },
-        "review": {
-          "name": "Review",
-          "text": "Go back to the questions you got wrong or bookmarked."
-        }
+      "heading": "Citizenship test",
+      "german": "Einbürgerungstest",
+      "answered": "Answered: {{number}} of {{total}} questions",
+      "start": "Start practicing",
+      "continue": "Continue practicing",
+      "choose": "Choose the questions",
+      "toResults": "Detailed results",
+      "exam": {
+        "name": "Exam simulation",
+        "text": "33 questions, 60 minutes, 17 correct to pass",
+        "running": "You have an exam in progress."
       }
     },
     "study": {
       "title": "Study the citizenship test questions | Deutschpass",
       "description": "Read the questions of the German citizenship test (Einbürgerungstest) with the correct answers, English translations, and explanations.",
-      "heading": "Study",
+      "heading": "Read questions with answers",
       "scope": "Which questions?",
       "scopes": {
         "general": "General questions",
@@ -215,7 +199,6 @@
       "finish": "Finish",
       "end": "End practice",
       "restart": "New practice",
-      "toReview": "Go to the review page",
       "summary": {
         "heading": "Practice finished",
         "correct": "Correct answers",
@@ -229,16 +212,14 @@
       "heading": "Exam simulation",
       "expect": "What to expect",
       "facts": {
-        "questions": "33 questions: 30 general ones and 3 about your state.",
-        "time": "60 minutes. The time keeps running if you leave or close the page.",
+        "questions": "33 questions: 30 general, 3 about your state.",
+        "time": "60 minutes. The time keeps running if you close the page.",
         "pass": "At least 17 correct answers to pass.",
-        "result": "You see the result only at the end. Until then you can change your answers."
+        "result": "You see the result at the end."
       },
-      "language": {
-        "de": "The questions are in German only, as in the real test.",
-        "de_tr": "The questions are in German and Turkish here. The real test is in German only.",
-        "de_en": "The questions are in German and English here. The real test is in German only."
-      },
+      "onlyGerman": "The real test is only in German.",
+      "hideTranslation": "Hide the translation of the questions",
+      "showTranslation": "Show the translation of the questions",
       "history": "See your earlier results",
       "noState": "Choose your state to start.",
       "ready": "The time starts when you start the exam.",
@@ -277,16 +258,15 @@
       }
     },
     "results": {
-      "title": "Exam results | Deutschpass",
-      "description": "The results of your practice exams for the German citizenship test (Einbürgerungstest), with the correct answers and explanations.",
-      "heading": "Exam results",
-      "empty": "You have not finished an exam yet.",
+      "title": "Your citizenship test results | Deutschpass",
+      "description": "Your progress in practice for the German citizenship test (Einbürgerungstest), and the results of your practice exams, with the correct answers and explanations.",
+      "heading": "Your results",
       "toExam": "Go to the exam simulation",
       "passed": "Passed",
       "failed": "Not passed this time",
       "failedShort": "Not passed",
       "score": "{{score}} of {{total}} correct",
-      "rule": "You pass this simulation with at least {{pass}} of {{total}} correct answers. It is only practice and does not predict the result of the real test.",
+      "rule": "You need at least {{pass}} correct answers to pass. This does not predict the real result.",
       "timeOver": "The time ran out, so the exam was submitted automatically.",
       "date": "Date",
       "state": "State",
@@ -304,10 +284,7 @@
     "review": {
       "title": "Review your citizenship test mistakes | Deutschpass",
       "description": "Go back to the questions of the German citizenship test (Einbürgerungstest) that you got wrong or bookmarked, and repeat them.",
-      "heading": "Review",
-      "intro": "Here you can repeat the questions you answered wrong or bookmarked.",
-      "scope": "This page shows only general questions and those of your chosen state.",
-      "noState": "This page shows only general questions. Choose your state to see its questions too.",
+      "heading": "Mistakes and bookmarks",
       "choose": "Which questions?",
       "lists": {
         "wrong": "Answered wrong",
