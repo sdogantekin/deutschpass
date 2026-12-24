@@ -131,7 +131,9 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
   );
   expect(back()!.textContent).toBe("Meaning: invented word");
   expect(heading().textContent).toContain("das Wort eins-002");
-  expect(screen.getByText("Das ist ein erfundenes Wort.").lang).toBe("de");
+  expect(article().querySelector("p[lang=de]")!.textContent).toBe(
+    "Das ist ein erfundenes Wort.",
+  );
   expect(screen.getByText("This is an invented word.").lang).toBe("en");
   expect(screen.getByText(/draft translation, not reviewed yet/)).toBeDefined();
   expect(

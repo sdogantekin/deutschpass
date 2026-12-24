@@ -171,18 +171,26 @@ describe("cards", () => {
     expect(cardProblems({ deckId })).toEqual(['eins.json: eins-001: deckId must be "eins"']);
   });
 
-  test.each(["de", "tr", "en", "exampleDe", "exampleTr", "exampleEn", "plural"])(
+  test.each(["de", "tr", "en", "exampleDe", "exampleMarked", "exampleTr", "exampleEn", "plural"])(
     "the text %s",
     (field) => {
       const invalid = field === "plural" ? [] : [undefined]; // a missing plural is tested below
       for (const text of [...invalid, null, 1, "", " ", " x", "x\n"]) {
         expect(cardProblems({ [field]: text })).toEqual([`eins.json: eins-001: ${field} ${missing}`]);
       }
+      if (field === "exampleDe" || field === "exampleMarked") return; // tested below
       expect(cardProblems({ [field]: "a \u2014 b" })).toEqual([
         `eins.json: eins-001: ${field} contains an em dash`,
       ]);
     },
   );
+
+  test("an em dash in the example", () => {
+    expect(cardProblems({ exampleDe: "a \u2014 b", exampleMarked: "[a] \u2014 b" })).toEqual([
+      "eins.json: eins-001: exampleDe contains an em dash",
+      "eins.json: eins-001: exampleMarked contains an em dash",
+    ]);
+  });
 
   test("a text that is not in the form NFC", () => {
     expect(cardProblems({ plural: "Antr\u00e4ge" })).toEqual([]);
@@ -339,6 +347,110 @@ describe("feminine forms", () => {
   });
 });
 
+describe("the word marked in the example", () => {
+  const hurt = { ...verb, de: "wehtun", forms: "tat weh, hat wehgetan" };
+
+  /** Problems of a card with this mark. The example is the text without the brackets. */
+  function markProblems(exampleMarked: string, changes: object = {}): string[] {
+    const exampleDe = exampleMarked.replace(/[[\]]/g, "");
+    return cardProblems({ exampleDe, exampleMarked, ...changes }).map((problem) =>
+      problem.replace("eins.json: eins-001: ", ""),
+    );
+  }
+
+  test.each([
+    ["the word itself", "Das [Amt] hat zu.", { de: "Amt", plural: "Ämter" }],
+    ["the plural", "Die [Ämter] haben zu.", { de: "Amt", plural: "Ämter" }],
+    ["the feminine form", "Die [Ärztin] hilft.", { article: "der", de: "Arzt", feminine: "Ärztin" }],
+    ["a separated verb", "Mir [tut] der Nacken [weh].", hurt],
+    ["the past form of a separable verb", "Der Fuß [tat weh].", hurt],
+    ["a participle", "Das hat [wehgetan].", hurt],
+    ["a verb with sich", "Er will sich [beeilen].", { ...verb, de: "sich beeilen" }],
+    ["an inflected form that no field contains", "Trotz des [Amtes].", { de: "Amt" }],
+    ["a word at the start of the sentence", "[Inzwischen] ist zu.", { ...verb, de: "inzwischen" }],
+    ["one of two places with the word", "Amt ist [Amt].", { de: "Amt" }],
+    ["a phrase with a punctuation mark", "Na dann, [gute Reise!]", { ...verb, pos: "phrase", de: "gute Reise!" }],
+    ["the word also as a part of another word", "Amtlich ist das [Büro].", { de: "Büro", plural: "Amt" }],
+  ])("%s is valid", (_, exampleMarked, changes) => {
+    expect(markProblems(exampleMarked, changes)).toEqual([]);
+  });
+
+  test.each(["Das [Amt] hat auf.", "Das [Amt] hat zu", "das [Amt] hat zu.", "Das  [Amt] hat zu."])(
+    "another text than the example: %s",
+    (exampleMarked) => {
+      expect(markProblems(exampleMarked, { exampleDe: "Das Amt hat zu." })).toEqual([
+        "exampleMarked without the brackets must be exactly exampleDe",
+      ]);
+    },
+  );
+
+  test("no mark", () => {
+    expect(markProblems("Das Amt hat zu.")).toEqual([
+      "exampleMarked must have at least one word in brackets",
+    ]);
+  });
+
+  test.each([
+    "Das [Amt hat zu.",
+    "Das Amt] hat zu.",
+    "Das ]Amt[ hat zu.",
+    "Das [[Amt]] hat zu.",
+    "[Das [Amt] hat] zu.",
+    "[Das [Amt] hat zu.",
+    "[Das] [Amt hat zu.",
+  ])("brackets that are not in pairs, or nested: %s", (exampleMarked) => {
+    expect(markProblems(exampleMarked)).toEqual([
+      "exampleMarked must have its brackets in pairs, not nested",
+    ]);
+  });
+
+  test.each([
+    ["[]", "Das []Amt hat zu."],
+    ["[ ]", "Das[ ]Amt hat zu."],
+    ["[ Amt]", "Das[ Amt] hat zu."],
+    ["[Amt ]", "Das [Amt ]hat zu."],
+  ])("the mark %j", (mark, exampleMarked) => {
+    expect(markProblems(exampleMarked)).toEqual([
+      `exampleMarked has the mark "${mark}", which is empty or has spaces at its edges`,
+    ]);
+  });
+
+  test.each([
+    ["[Tür]", "Die [Tür]en sind zu."],
+    ["[tür]", "Die Haus[tür] ist zu."],
+    ["[T]", "Die [T]ür ist zu."],
+    ["[r]", "Die Tü[r] ist zu."],
+  ])("only a part of a word: %s in %s", (mark, exampleMarked) => {
+    expect(markProblems(exampleMarked)).toEqual([
+      `exampleMarked has the mark "${mark}", which is only a part of a word`,
+    ]);
+  });
+
+  test("every wrong mark is reported", () => {
+    expect(markProblems("Die [Haus][tür] ist [zu].")).toEqual([
+      'exampleMarked has the mark "[Haus]", which is only a part of a word',
+      'exampleMarked has the mark "[tür]", which is only a part of a word',
+    ]);
+  });
+
+  test.each([
+    ['"Amt"', "Das Amt [hat] zu.", { de: "Amt" }],
+    ['"Ämter"', "Die Ämter [haben] zu.", { de: "Amt", plural: "Ämter" }],
+    ['"Ärztin"', "Die Ärztin [hilft].", { article: "der", de: "Arzt", feminine: "Ärztin" }],
+    ['"tat weh"', "Der [Fuß] tat weh.", hurt],
+    ['"wehgetan"', "Das [hat] wehgetan.", hurt],
+    ['"beeilen"', "Er will [sich] beeilen.", { ...verb, de: "sich beeilen" }],
+    ['"beeilt"', "Er hat [sich] beeilt.", { ...verb, forms: "beeilte sich, hat sich beeilt" }],
+    ['"beeilte"', "Er beeilte [sich].", { ...verb, forms: "beeilte sich, hat sich beeilt" }],
+    ['"zu Fuß"', "Sie geht zu [Fuß].", { ...verb, pos: "phrase", de: "zu Fuß" }],
+    ['"inzwischen"', "Inzwischen ist [zu].", { ...verb, de: "inzwischen" }],
+    ['"meiner Meinung nach"', "Meiner [Meinung] nach ja.", { ...verb, de: "meiner Meinung nach" }],
+    ['"Amt" or "Ämter"', "Ein Amt, zwei Ämter, [drei].", { de: "Amt", plural: "Ämter" }],
+  ])("another word is marked than %s", (forms, exampleMarked, changes) => {
+    expect(markProblems(exampleMarked, changes)).toEqual([`exampleMarked must mark ${forms}`]);
+  });
+});
+
 describe("the same word twice", () => {
   const { de, plural } = createDeck("eins", 1).cards[1]; // eins-002
 
@@ -403,8 +515,8 @@ describe("malformed data", () => {
     const cards: unknown[] = createDeck("eins", 1).cards;
     cards[0] = card;
     const problems = deckProblems({ cards });
-    // id, deckId, 6 texts, pos, and status
-    expect(problems).toHaveLength(10);
+    // id, deckId, 7 texts, pos, and status
+    expect(problems).toHaveLength(11);
     for (const problem of problems) expect(problem).toMatch(/^eins\.json: card at index 0: /);
   });
 

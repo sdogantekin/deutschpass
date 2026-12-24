@@ -17,6 +17,7 @@
       "tr": "kampanya, özel teklif",
       "en": "offer, special offer",
       "exampleDe": "Diese Woche ist Olivenöl im Angebot.",
+      "exampleMarked": "Diese Woche ist Olivenöl im [Angebot].",
       "exampleTr": "Bu hafta zeytinyağı kampanyada.",
       "exampleEn": "Olive oil is on special offer this week.",
       "status": "draft"
@@ -29,6 +30,7 @@
       "tr": "uygun fiyatlı, hesaplı",
       "en": "cheap, good value",
       "exampleDe": "Auf dem Markt ist das Gemüse abends besonders günstig.",
+      "exampleMarked": "Auf dem Markt ist das Gemüse abends besonders [günstig].",
       "exampleTr": "Pazarda sebze akşamları özellikle uygun fiyatlı oluyor.",
       "exampleEn": "Vegetables are especially cheap at the market in the evening.",
       "status": "draft"
@@ -43,6 +45,7 @@
       "tr": "fatura, hesap",
       "en": "bill, invoice",
       "exampleDe": "Die Rechnung für die Waschmaschine kommt per E-Mail.",
+      "exampleMarked": "Die [Rechnung] für die Waschmaschine kommt per E-Mail.",
       "exampleTr": "Çamaşır makinesinin faturası e-postayla geliyor.",
       "exampleEn": "The invoice for the washing machine is coming by email.",
       "status": "draft"
@@ -57,6 +60,7 @@
       "tr": "kasa",
       "en": "checkout, till",
       "exampleDe": "Bitte bezahlen Sie vorne an der Kasse.",
+      "exampleMarked": "Bitte bezahlen Sie vorne an der [Kasse].",
       "exampleTr": "Ödemeyi lütfen ön taraftaki kasada yapın.",
       "exampleEn": "Please pay at the till at the front.",
       "status": "draft"
@@ -71,6 +75,7 @@
       "tr": "gıda, yiyecek",
       "en": "food, groceries",
       "exampleDe": "Samstags kaufen wir Lebensmittel für die ganze Woche.",
+      "exampleMarked": "Samstags kaufen wir [Lebensmittel] für die ganze Woche.",
       "exampleTr": "Cumartesileri bütün haftanın yiyeceğini alıyoruz.",
       "exampleEn": "On Saturdays, we buy groceries for the whole week.",
       "status": "draft"
@@ -85,6 +90,7 @@
       "tr": "beden, numara",
       "en": "size",
       "exampleDe": "Haben Sie diese Schuhe auch in Größe neununddreißig?",
+      "exampleMarked": "Haben Sie diese Schuhe auch in [Größe] neununddreißig?",
       "exampleTr": "Bu ayakkabının otuz dokuz numarası da var mı?",
       "exampleEn": "Do you have these shoes in size thirty-nine as well?",
       "status": "draft"
@@ -98,6 +104,7 @@
       "tr": "uymak, olmak (kıyafet)",
       "en": "to fit",
       "exampleDe": "Die Hose passt mir nicht mehr, sie ist zu eng.",
+      "exampleMarked": "Die Hose [passt] mir nicht mehr, sie ist zu eng.",
       "exampleTr": "Pantolon artık bana olmuyor, çok dar.",
       "exampleEn": "The trousers don't fit me any more, they are too tight.",
       "status": "draft"
@@ -111,6 +118,7 @@
       "tr": "(giyip) denemek",
       "en": "to try on",
       "exampleDe": "Wo kann ich diesen Mantel anprobieren?",
+      "exampleMarked": "Wo kann ich diesen Mantel [anprobieren]?",
       "exampleTr": "Bu paltoyu nerede deneyebilirim?",
       "exampleEn": "Where can I try on this coat?",
       "status": "draft"
@@ -124,6 +132,7 @@
       "tr": "(alınan ürünü) değiştirmek",
       "en": "to exchange",
       "exampleDe": "Kann ich das Hemd umtauschen, wenn es nicht passt?",
+      "exampleMarked": "Kann ich das Hemd [umtauschen], wenn es nicht passt?",
       "exampleTr": "Gömlek olmazsa değiştirebilir miyim?",
       "exampleEn": "Can I exchange the shirt if it doesn't fit?",
       "status": "draft"
@@ -138,6 +147,7 @@
       "tr": "fiş, makbuz",
       "en": "receipt",
       "exampleDe": "Heb die Quittung bitte auf, falls das Gerät kaputtgeht.",
+      "exampleMarked": "Heb die [Quittung] bitte auf, falls das Gerät kaputtgeht.",
       "exampleTr": "Cihaz bozulursa diye fişi sakla lütfen.",
       "exampleEn": "Please keep the receipt in case the device breaks.",
       "status": "draft"
@@ -153,6 +163,7 @@
       "tr": "müşteri",
       "en": "customer",
       "exampleDe": "Kurz vor den Feiertagen kommen besonders viele Kunden.",
+      "exampleMarked": "Kurz vor den Feiertagen kommen besonders viele [Kunden].",
       "exampleTr": "Tatil günlerinden hemen önce her zamankinden çok daha fazla müşteri geliyor.",
       "exampleEn": "A particularly large number of customers come just before the holidays.",
       "status": "draft"
@@ -168,6 +179,7 @@
       "tr": "satıcı, tezgâhtar",
       "en": "sales assistant, seller",
       "exampleDe": "Der Verkäufer hat uns zu einem kleineren Modell geraten.",
+      "exampleMarked": "Der [Verkäufer] hat uns zu einem kleineren Modell geraten.",
       "exampleTr": "Satıcı bize daha küçük bir model önerdi.",
       "exampleEn": "The sales assistant advised us to buy a smaller model.",
       "status": "draft"
@@ -181,6 +193,7 @@
       "tr": "sipariş etmek",
       "en": "to order",
       "exampleDe": "Ich habe die Schuhe vor zwei Wochen im Internet bestellt.",
+      "exampleMarked": "Ich habe die Schuhe vor zwei Wochen im Internet [bestellt].",
       "exampleTr": "Ayakkabıyı iki hafta önce internetten sipariş ettim.",
       "exampleEn": "I ordered the shoes online two weeks ago.",
       "status": "draft"
@@ -194,6 +207,7 @@
       "tr": "karşılaştırmak",
       "en": "to compare",
       "exampleDe": "Bevor ich etwas Teures kaufe, vergleiche ich immer die Preise.",
+      "exampleMarked": "Bevor ich etwas Teures kaufe, [vergleiche] ich immer die Preise.",
       "exampleTr": "Pahalı bir şey almadan önce hep fiyatları karşılaştırırım.",
       "exampleEn": "I always compare prices before I buy something expensive.",
       "status": "draft"
@@ -207,6 +221,7 @@
       "tr": "para biriktirmek, tasarruf etmek",
       "en": "to save",
       "exampleDe": "Wir sparen gerade für ein neues Sofa.",
+      "exampleMarked": "Wir [sparen] gerade für ein neues Sofa.",
       "exampleTr": "Şu sıralar yeni bir kanepe için para biriktiriyoruz.",
       "exampleEn": "We are saving up for a new sofa at the moment.",
       "status": "draft"
@@ -220,6 +235,7 @@
       "tr": "(para) harcamak",
       "en": "to spend money",
       "exampleDe": "Für Kleidung gebe ich im Monat nicht viel aus.",
+      "exampleMarked": "Für Kleidung [gebe] ich im Monat nicht viel [aus].",
       "exampleTr": "Kıyafete ayda pek fazla para harcamıyorum.",
       "exampleEn": "I don't spend much on clothes per month.",
       "status": "draft"
@@ -234,6 +250,7 @@
       "tr": "nakit para",
       "en": "cash",
       "exampleDe": "Beim Bäcker um die Ecke brauchst du Bargeld.",
+      "exampleMarked": "Beim Bäcker um die Ecke brauchst du [Bargeld].",
       "exampleTr": "Köşedeki fırında nakit para lazım.",
       "exampleEn": "You need cash at the baker's round the corner.",
       "status": "draft"
@@ -246,6 +263,7 @@
       "tr": "kartla ödemek",
       "en": "to pay by card",
       "exampleDe": "Kann man hier auch mit Karte zahlen?",
+      "exampleMarked": "Kann man hier auch [mit Karte zahlen]?",
       "exampleTr": "Burada kartla da ödenebiliyor mu?",
       "exampleEn": "Can you pay by card here too?",
       "status": "draft"
@@ -260,6 +278,7 @@
       "tr": "açılış ve kapanış saatleri",
       "en": "opening hours",
       "exampleDe": "Die Öffnungszeiten finden Sie auf unserer Internetseite.",
+      "exampleMarked": "Die [Öffnungszeiten] finden Sie auf unserer Internetseite.",
       "exampleTr": "Mağazanın açık olduğu saatleri internet sitemizde bulabilirsiniz.",
       "exampleEn": "You can find the opening hours on our website.",
       "status": "draft"
@@ -272,6 +291,7 @@
       "tr": "indirimli",
       "en": "reduced (in price)",
       "exampleDe": "Alle Winterjacken sind im Moment um die Hälfte reduziert.",
+      "exampleMarked": "Alle Winterjacken sind im Moment um die Hälfte [reduziert].",
       "exampleTr": "Şu anda bütün kışlık montlar yarı yarıya indirimli.",
       "exampleEn": "All winter jackets are currently reduced by half.",
       "status": "draft"
@@ -285,6 +305,7 @@
       "tr": "iade etmek, geri vermek",
       "en": "to return, to give back",
       "exampleDe": "Den Pullover habe ich nach drei Tagen zurückgegeben.",
+      "exampleMarked": "Den Pullover habe ich nach drei Tagen [zurückgegeben].",
       "exampleTr": "Kazağı üç gün sonra iade ettim.",
       "exampleEn": "I returned the jumper after three days.",
       "status": "draft"
@@ -299,6 +320,7 @@
       "tr": "indirim",
       "en": "discount",
       "exampleDe": "Mit dieser Karte bekommen Sie zehn Prozent Rabatt.",
+      "exampleMarked": "Mit dieser Karte bekommen Sie zehn Prozent [Rabatt].",
       "exampleTr": "Bu kartla yüzde on indirim alıyorsunuz.",
       "exampleEn": "You get a ten per cent discount with this card.",
       "status": "draft"
@@ -311,6 +333,7 @@
       "tr": "kuyrukta beklemek",
       "en": "to queue",
       "exampleDe": "Am Samstag mussten wir vor dem Laden lange Schlange stehen.",
+      "exampleMarked": "Am Samstag mussten wir vor dem Laden lange [Schlange stehen].",
       "exampleTr": "Cumartesi günü dükkânın önünde uzun süre kuyrukta bekledik.",
       "exampleEn": "On Saturday, we had to queue outside the shop for a long time.",
       "status": "draft"
@@ -324,6 +347,7 @@
       "tr": "seçmek",
       "en": "to choose, to pick out",
       "exampleDe": "Such dir ein Eis aus, ich bezahle.",
+      "exampleMarked": "[Such] dir ein Eis [aus], ich bezahle.",
       "exampleTr": "Kendine bir dondurma seç, benden olsun.",
       "exampleEn": "Choose an ice cream, I'm paying.",
       "status": "draft"
@@ -336,6 +360,7 @@
       "tr": "taze",
       "en": "fresh",
       "exampleDe": "Das Brot ist noch warm und ganz frisch.",
+      "exampleMarked": "Das Brot ist noch warm und ganz [frisch].",
       "exampleTr": "Ekmek hâlâ sıcak, taptaze.",
       "exampleEn": "The bread is still warm and really fresh.",
       "status": "draft"
@@ -350,6 +375,7 @@
       "tr": "alışveriş listesi",
       "en": "shopping list",
       "exampleDe": "Schreib bitte noch Milch auf den Einkaufszettel.",
+      "exampleMarked": "Schreib bitte noch Milch auf den [Einkaufszettel].",
       "exampleTr": "Alışveriş listesine süt de yaz lütfen.",
       "exampleEn": "Please add milk to the shopping list.",
       "status": "draft"
@@ -364,6 +390,7 @@
       "tr": "seçenek, çeşit",
       "en": "choice, selection",
       "exampleDe": "Der neue Laden hat eine große Auswahl an Gewürzen.",
+      "exampleMarked": "Der neue Laden hat eine große [Auswahl] an Gewürzen.",
       "exampleTr": "Yeni dükkânda çok çeşitli baharatlar var.",
       "exampleEn": "The new shop has a large selection of spices.",
       "status": "draft"
@@ -378,6 +405,7 @@
       "tr": "kalite",
       "en": "quality",
       "exampleDe": "Mir ist gute Qualität wichtiger als eine bekannte Marke.",
+      "exampleMarked": "Mir ist gute [Qualität] wichtiger als eine bekannte Marke.",
       "exampleTr": "Benim için iyi kalite, bilinen bir markadan daha önemli.",
       "exampleEn": "Good quality matters more to me than a well-known brand.",
       "status": "draft"
@@ -392,6 +420,7 @@
       "tr": "sipariş",
       "en": "order",
       "exampleDe": "Ihre Bestellung können Sie ab morgen im Geschäft abholen.",
+      "exampleMarked": "Ihre [Bestellung] können Sie ab morgen im Geschäft abholen.",
       "exampleTr": "Siparişinizi yarından itibaren mağazadan alabilirsiniz.",
       "exampleEn": "You can collect your order from the shop from tomorrow.",
       "status": "draft"
@@ -406,6 +435,7 @@
       "tr": "teslimat",
       "en": "delivery",
       "exampleDe": "Die Lieferung nach Hause kostet fünf Euro extra.",
+      "exampleMarked": "Die [Lieferung] nach Hause kostet fünf Euro extra.",
       "exampleTr": "Eve teslimat için ayrıca beş euro ödeniyor.",
       "exampleEn": "Home delivery costs an extra five euros.",
       "status": "draft"
@@ -419,6 +449,7 @@
       "tr": "şikâyet etmek",
       "en": "to complain",
       "exampleDe": "Eine Kundin hat sich über die langen Wartezeiten beschwert.",
+      "exampleMarked": "Eine Kundin hat sich über die langen Wartezeiten [beschwert].",
       "exampleTr": "Bir müşteri uzun bekleme sürelerinden şikâyet etti.",
       "exampleEn": "A customer complained about the long waiting times.",
       "status": "draft"
@@ -432,6 +463,7 @@
       "tr": "(bir şeye) parası yetmek",
       "en": "to afford",
       "exampleDe": "Ein neues Auto können wir uns im Moment nicht leisten.",
+      "exampleMarked": "Ein neues Auto können wir uns im Moment nicht [leisten].",
       "exampleTr": "Şu anda yeni bir arabaya paramız yetmez.",
       "exampleEn": "We can't afford a new car at the moment.",
       "status": "draft"
@@ -444,6 +476,7 @@
       "tr": "ikinci el, kullanılmış",
       "en": "second-hand, used",
       "exampleDe": "Tom hat ein gebrauchtes Fahrrad für seine Tochter gekauft.",
+      "exampleMarked": "Tom hat ein [gebrauchtes] Fahrrad für seine Tochter gekauft.",
       "exampleTr": "Tom, kızına ikinci el bir bisiklet aldı.",
       "exampleEn": "Tom bought a second-hand bike for his daughter.",
       "status": "draft"
@@ -458,6 +491,7 @@
       "tr": "garanti",
       "en": "guarantee, warranty",
       "exampleDe": "Haben Sie auf diesen Staubsauger noch Garantie?",
+      "exampleMarked": "Haben Sie auf diesen Staubsauger noch [Garantie]?",
       "exampleTr": "Bu elektrikli süpürgenin garantisi hâlâ devam ediyor mu?",
       "exampleEn": "Is this vacuum cleaner still under guarantee?",
       "status": "draft"
@@ -472,6 +506,7 @@
       "tr": "şişe depozitosu, iade parası",
       "en": "bottle deposit",
       "exampleDe": "Wirf die Flasche nicht weg, darauf ist Pfand.",
+      "exampleMarked": "Wirf die Flasche nicht weg, darauf ist [Pfand].",
       "exampleTr": "Şişeyi atma, depozitosu var.",
       "exampleEn": "Don't throw the bottle away, there's a deposit on it.",
       "status": "draft"
@@ -486,6 +521,7 @@
       "tr": "raf",
       "en": "shelf",
       "exampleDe": "Der Reis steht im Regal hinten rechts.",
+      "exampleMarked": "Der Reis steht im [Regal] hinten rechts.",
       "exampleTr": "Pirinç arkada, sağdaki rafta duruyor.",
       "exampleEn": "The rice is on the shelf at the back on the right.",
       "status": "draft"
@@ -500,6 +536,7 @@
       "tr": "cüzdan",
       "en": "purse, wallet",
       "exampleDe": "An der Kasse habe ich gemerkt, dass mein Portemonnaie fehlt.",
+      "exampleMarked": "An der Kasse habe ich gemerkt, dass mein [Portemonnaie] fehlt.",
       "exampleTr": "Cüzdanımın yanımda olmadığını kasada fark ettim.",
       "exampleEn": "At the till, I noticed that my wallet was missing.",
       "status": "draft"
@@ -514,6 +551,7 @@
       "tr": "bozuk para",
       "en": "small change",
       "exampleDe": "Hast du Kleingeld für den Einkaufswagen?",
+      "exampleMarked": "Hast du [Kleingeld] für den Einkaufswagen?",
       "exampleTr": "Market arabası için bozuk paran var mı?",
       "exampleEn": "Do you have any change for the trolley?",
       "status": "draft"
@@ -528,6 +566,7 @@
       "tr": "deneme kabini",
       "en": "changing room, fitting room",
       "exampleDe": "Die Umkleidekabinen sind hinten links neben dem Spiegel.",
+      "exampleMarked": "Die [Umkleidekabinen] sind hinten links neben dem Spiegel.",
       "exampleTr": "Deneme kabinleri arkada solda, aynanın yanında.",
       "exampleEn": "The changing rooms are at the back on the left, next to the mirror.",
       "status": "draft"
@@ -542,6 +581,7 @@
       "tr": "ambalaj",
       "en": "packaging",
       "exampleDe": "Das Datum steht unten auf der Verpackung.",
+      "exampleMarked": "Das Datum steht unten auf der [Verpackung].",
       "exampleTr": "Tarih, ambalajın altında yazıyor.",
       "exampleEn": "The date is on the bottom of the packaging.",
       "status": "draft"

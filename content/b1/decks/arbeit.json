@@ -17,6 +17,7 @@
       "tr": "iş, pozisyon",
       "en": "job, position",
       "exampleDe": "Ich habe gehört, dass bei euch eine Stelle frei ist.",
+      "exampleMarked": "Ich habe gehört, dass bei euch eine [Stelle] frei ist.",
       "exampleTr": "Sizin şirkette boş bir pozisyon olduğunu duydum.",
       "exampleEn": "I heard there is a job open at your company.",
       "status": "draft"
@@ -30,6 +31,7 @@
       "tr": "iş başvurusu yapmak",
       "en": "to apply for a job",
       "exampleDe": "Warum haben Sie sich um diese Stelle beworben?",
+      "exampleMarked": "Warum haben Sie sich um diese Stelle [beworben]?",
       "exampleTr": "Bu pozisyona neden başvurdunuz?",
       "exampleEn": "Why did you apply for this position?",
       "status": "draft"
@@ -44,6 +46,7 @@
       "tr": "iş başvurusu",
       "en": "job application",
       "exampleDe": "Schicken Sie uns Ihre Bewerbung bitte per E-Mail.",
+      "exampleMarked": "Schicken Sie uns Ihre [Bewerbung] bitte per E-Mail.",
       "exampleTr": "Lütfen iş başvurunuzu bize e-postayla gönderin.",
       "exampleEn": "Please send us your application by email.",
       "status": "draft"
@@ -58,6 +61,7 @@
       "tr": "iş görüşmesi, mülakat",
       "en": "job interview",
       "exampleDe": "Vor dem Vorstellungsgespräch war Amir ziemlich nervös.",
+      "exampleMarked": "Vor dem [Vorstellungsgespräch] war Amir ziemlich nervös.",
       "exampleTr": "Amir iş görüşmesinden önce epey gergindi.",
       "exampleEn": "Amir was quite nervous before the job interview.",
       "status": "draft"
@@ -72,6 +76,7 @@
       "tr": "özgeçmiş",
       "en": "CV",
       "exampleDe": "Könntest du dir meinen Lebenslauf kurz ansehen?",
+      "exampleMarked": "Könntest du dir meinen [Lebenslauf] kurz ansehen?",
       "exampleTr": "Özgeçmişime kısaca bakabilir misin?",
       "exampleEn": "Could you have a quick look at my CV?",
       "status": "draft"
@@ -87,6 +92,7 @@
       "tr": "iş arkadaşı",
       "en": "colleague",
       "exampleDe": "Mit meinen neuen Kollegen verstehe ich mich sehr gut.",
+      "exampleMarked": "Mit meinen neuen [Kollegen] verstehe ich mich sehr gut.",
       "exampleTr": "Yeni iş arkadaşlarımla çok iyi anlaşıyorum.",
       "exampleEn": "I get on very well with my new colleagues.",
       "status": "draft"
@@ -102,6 +108,7 @@
       "tr": "işveren",
       "en": "employer",
       "exampleDe": "Ich bin mit meinem jetzigen Arbeitgeber zufrieden.",
+      "exampleMarked": "Ich bin mit meinem jetzigen [Arbeitgeber] zufrieden.",
       "exampleTr": "Şu anki işverenimden memnunum.",
       "exampleEn": "I'm happy with my current employer.",
       "status": "draft"
@@ -116,6 +123,7 @@
       "tr": "maaş",
       "en": "salary",
       "exampleDe": "Das Gehalt ist nicht hoch, aber die Arbeit macht Spaß.",
+      "exampleMarked": "Das [Gehalt] ist nicht hoch, aber die Arbeit macht Spaß.",
       "exampleTr": "Maaş yüksek değil ama iş keyifli.",
       "exampleEn": "The salary isn't high, but the work is fun.",
       "status": "draft"
@@ -129,6 +137,7 @@
       "tr": "(para) kazanmak",
       "en": "to earn",
       "exampleDe": "In meinem neuen Beruf verdiene ich mehr als früher.",
+      "exampleMarked": "In meinem neuen Beruf [verdiene] ich mehr als früher.",
       "exampleTr": "Yeni mesleğimde eskisinden daha çok kazanıyorum.",
       "exampleEn": "I earn more in my new profession than I used to.",
       "status": "draft"
@@ -143,6 +152,7 @@
       "tr": "sözleşme",
       "en": "contract",
       "exampleDe": "Lesen Sie den Vertrag in Ruhe durch, bevor Sie ihn unterschreiben.",
+      "exampleMarked": "Lesen Sie den [Vertrag] in Ruhe durch, bevor Sie ihn unterschreiben.",
       "exampleTr": "Sözleşmeyi imzalamadan önce baştan sona, sakince okuyun.",
       "exampleEn": "Take your time to read through the contract before you sign it.",
       "status": "draft"
@@ -157,6 +167,7 @@
       "tr": "deneyim, tecrübe",
       "en": "experience",
       "exampleDe": "Haben Sie schon Erfahrung in der Pflege?",
+      "exampleMarked": "Haben Sie schon [Erfahrung] in der Pflege?",
       "exampleTr": "Bakım alanında deneyiminiz var mı?",
       "exampleEn": "Do you already have experience in care work?",
       "status": "draft"
@@ -171,6 +182,7 @@
       "tr": "çalışma saatleri",
       "en": "working hours",
       "exampleDe": "Meine Arbeitszeiten sind flexibel, deshalb kann ich die Kinder abholen.",
+      "exampleMarked": "Meine [Arbeitszeiten] sind flexibel, deshalb kann ich die Kinder abholen.",
       "exampleTr": "Çalışma saatlerim esnek, bu yüzden çocukları ben alabiliyorum.",
       "exampleEn": "My working hours are flexible, so I can pick up the children.",
       "status": "draft"
@@ -185,6 +197,7 @@
       "tr": "toplantı",
       "en": "meeting",
       "exampleDe": "Die Besprechung dauert heute länger als geplant.",
+      "exampleMarked": "Die [Besprechung] dauert heute länger als geplant.",
       "exampleTr": "Toplantı bugün planlanandan uzun sürüyor.",
       "exampleEn": "The meeting is taking longer than planned today.",
       "status": "draft"
@@ -197,6 +210,7 @@
       "tr": "dakik, vaktinde",
       "en": "punctual, on time",
       "exampleDe": "Unsere Chefin möchte, dass alle pünktlich anfangen.",
+      "exampleMarked": "Unsere Chefin möchte, dass alle [pünktlich] anfangen.",
       "exampleTr": "Patronumuz herkesin vaktinde başlamasını istiyor.",
       "exampleEn": "Our boss wants everyone to start on time.",
       "status": "draft"
@@ -210,6 +224,7 @@
       "tr": "hasta olduğunu bildirmek (işe, okula)",
       "en": "to call in sick",
       "exampleDe": "Lukas hat sich heute Morgen telefonisch krankgemeldet.",
+      "exampleMarked": "Lukas hat sich heute Morgen telefonisch [krankgemeldet].",
       "exampleTr": "Lukas bu sabah telefonla hasta olduğunu bildirdi.",
       "exampleEn": "Lukas phoned this morning to call in sick.",
       "status": "draft"
@@ -222,6 +237,7 @@
       "tr": "izinli olmak",
       "en": "to have time off",
       "exampleDe": "Am Mittwoch habe ich frei, da können wir uns treffen.",
+      "exampleMarked": "Am Mittwoch [habe] ich [frei], da können wir uns treffen.",
       "exampleTr": "Çarşamba günü izinliyim, o zaman buluşabiliriz.",
       "exampleEn": "I have Wednesday off, so we can meet then.",
       "status": "draft"
@@ -236,6 +252,7 @@
       "tr": "fazla mesai (saati)",
       "en": "hour of overtime",
       "exampleDe": "Im Dezember mussten wir alle viele Überstunden machen.",
+      "exampleMarked": "Im Dezember mussten wir alle viele [Überstunden] machen.",
       "exampleTr": "Aralık ayında hepimiz epey fazla mesai yapmak zorunda kaldık.",
       "exampleEn": "We all had to work a lot of overtime in December.",
       "status": "draft"
@@ -250,6 +267,7 @@
       "tr": "yarı zamanlı çalışma",
       "en": "part-time work",
       "exampleDe": "Seit der Geburt ihres Sohnes arbeitet Maria in Teilzeit.",
+      "exampleMarked": "Seit der Geburt ihres Sohnes arbeitet Maria in [Teilzeit].",
       "exampleTr": "Maria, oğlu doğduğundan beri yarı zamanlı çalışıyor.",
       "exampleEn": "Maria has been working part-time since her son was born.",
       "status": "draft"
@@ -264,6 +282,7 @@
       "tr": "vardiya",
       "en": "shift",
       "exampleDe": "Meine Schicht beginnt um sechs, also muss ich früh ins Bett.",
+      "exampleMarked": "Meine [Schicht] beginnt um sechs, also muss ich früh ins Bett.",
       "exampleTr": "Vardiyam altıda başlıyor, bu yüzden erken yatmam lazım.",
       "exampleEn": "My shift starts at six, so I have to go to bed early.",
       "status": "draft"
@@ -279,6 +298,7 @@
       "tr": "çalışan, eleman",
       "en": "employee, member of staff",
       "exampleDe": "Die Firma sucht neue Mitarbeiter für das Lager.",
+      "exampleMarked": "Die Firma sucht neue [Mitarbeiter] für das Lager.",
       "exampleTr": "Şirket depoda çalışacak yeni elemanlar arıyor.",
       "exampleEn": "The company is looking for new staff for the warehouse.",
       "status": "draft"
@@ -292,6 +312,7 @@
       "tr": "istifa etmek, (birini) işten çıkarmak, (sözleşmeyi) feshetmek",
       "en": "to hand in one's notice, to dismiss, to terminate (a contract)",
       "exampleDe": "Sie hat gekündigt, weil der Weg zur Arbeit zu lang war.",
+      "exampleMarked": "Sie hat [gekündigt], weil der Weg zur Arbeit zu lang war.",
       "exampleTr": "İşe gidip gelmek çok uzun sürdüğü için istifa etti.",
       "exampleEn": "She handed in her notice because the journey to work was too long.",
       "status": "draft"
@@ -304,6 +325,7 @@
       "tr": "işsiz",
       "en": "unemployed",
       "exampleDe": "Nachdem die Fabrik geschlossen hatte, war Stefan ein Jahr arbeitslos.",
+      "exampleMarked": "Nachdem die Fabrik geschlossen hatte, war Stefan ein Jahr [arbeitslos].",
       "exampleTr": "Fabrika kapandıktan sonra Stefan bir yıl işsiz kaldı.",
       "exampleEn": "After the factory closed, Stefan was unemployed for a year.",
       "status": "draft"
@@ -318,6 +340,7 @@
       "tr": "bölüm, departman",
       "en": "department",
       "exampleDe": "In welcher Abteilung arbeitet dein Bruder eigentlich?",
+      "exampleMarked": "In welcher [Abteilung] arbeitet dein Bruder eigentlich?",
       "exampleTr": "Sahi, erkek kardeşin hangi bölümde çalışıyor?",
       "exampleEn": "Which department does your brother work in, by the way?",
       "status": "draft"
@@ -331,6 +354,7 @@
       "tr": "işe almak",
       "en": "to hire",
       "exampleDe": "Das Restaurant möchte im Sommer zwei Kellner einstellen.",
+      "exampleMarked": "Das Restaurant möchte im Sommer zwei Kellner [einstellen].",
       "exampleTr": "Restoran yazın iki garson işe almak istiyor.",
       "exampleEn": "The restaurant wants to hire two waiters in the summer.",
       "status": "draft"
@@ -344,6 +368,7 @@
       "tr": "(bir konuyu) görüşmek, konuşmak",
       "en": "to discuss, to talk through",
       "exampleDe": "Das sollten wir lieber in Ruhe mit dem Chef besprechen.",
+      "exampleMarked": "Das sollten wir lieber in Ruhe mit dem Chef [besprechen].",
       "exampleTr": "Bunu patronla sakin sakin konuşsak daha iyi olur.",
       "exampleEn": "We should take the time to talk this through with the boss.",
       "status": "draft"
@@ -356,6 +381,7 @@
       "tr": "güvenilir",
       "en": "reliable",
       "exampleDe": "Wir suchen einen zuverlässigen Fahrer mit guten Deutschkenntnissen.",
+      "exampleMarked": "Wir suchen einen [zuverlässigen] Fahrer mit guten Deutschkenntnissen.",
       "exampleTr": "Almancası iyi, güvenilir bir şoför arıyoruz.",
       "exampleEn": "We are looking for a reliable driver with good German.",
       "status": "draft"
@@ -370,6 +396,7 @@
       "tr": "sorumluluk",
       "en": "responsibility",
       "exampleDe": "Als Teamleiterin trägt Aylin viel Verantwortung.",
+      "exampleMarked": "Als Teamleiterin trägt Aylin viel [Verantwortung].",
       "exampleTr": "Aylin ekip lideri olarak büyük sorumluluk taşıyor.",
       "exampleEn": "As team leader, Aylin has a lot of responsibility.",
       "status": "draft"
@@ -384,6 +411,7 @@
       "tr": "deneme süresi",
       "en": "probation period",
       "exampleDe": "Während der Probezeit habe ich sehr viel gelernt.",
+      "exampleMarked": "Während der [Probezeit] habe ich sehr viel gelernt.",
       "exampleTr": "Deneme süresinde çok şey öğrendim.",
       "exampleEn": "I learned a great deal during my probation period.",
       "status": "draft"
@@ -397,6 +425,7 @@
       "tr": "üstlenmek, devralmak",
       "en": "to take over, to take on",
       "exampleDe": "Wer kann am Samstag meine Aufgaben übernehmen?",
+      "exampleMarked": "Wer kann am Samstag meine Aufgaben [übernehmen]?",
       "exampleTr": "Cumartesi günü benim işlerimi kim üstlenebilir?",
       "exampleEn": "Who can take over my tasks on Saturday?",
       "status": "draft"
@@ -409,6 +438,7 @@
       "tr": "evden çalışmak",
       "en": "to work from home",
       "exampleDe": "Freitags arbeite ich meistens im Homeoffice.",
+      "exampleMarked": "Freitags [arbeite] ich meistens [im Homeoffice].",
       "exampleTr": "Cumaları genellikle evden çalışıyorum.",
       "exampleEn": "On Fridays I usually work from home.",
       "status": "draft"
@@ -421,6 +451,7 @@
       "tr": "serbest çalışan, kendi işini yapan",
       "en": "self-employed",
       "exampleDe": "Mein Onkel ist selbstständig und hat ein kleines Café.",
+      "exampleMarked": "Mein Onkel ist [selbstständig] und hat ein kleines Café.",
       "exampleTr": "Amcam kendi işini yapıyor, küçük bir kafesi var.",
       "exampleEn": "My uncle is self-employed and has a small café.",
       "status": "draft"
@@ -435,6 +466,7 @@
       "tr": "bilgi (bir alanda)",
       "en": "knowledge, skills",
       "exampleDe": "Für diese Stelle braucht man gute Kenntnisse in Mathematik.",
+      "exampleMarked": "Für diese Stelle braucht man gute [Kenntnisse] in Mathematik.",
       "exampleTr": "Bu iş için iyi matematik bilgisi gerekiyor.",
       "exampleEn": "You need a good knowledge of maths for this job.",
       "status": "draft"
@@ -449,6 +481,7 @@
       "tr": "iş çıkışı, paydos",
       "en": "end of the working day",
       "exampleDe": "Nach Feierabend gehe ich oft noch eine Runde spazieren.",
+      "exampleMarked": "Nach [Feierabend] gehe ich oft noch eine Runde spazieren.",
       "exampleTr": "İş çıkışı çoğu zaman biraz yürüyüş yapıyorum.",
       "exampleEn": "After work I often go for a walk.",
       "status": "draft"
@@ -463,6 +496,7 @@
       "tr": "işletme",
       "en": "business, company",
       "exampleDe": "In unserem Betrieb arbeiten Menschen aus zwölf Ländern.",
+      "exampleMarked": "In unserem [Betrieb] arbeiten Menschen aus zwölf Ländern.",
       "exampleTr": "İşletmemizde on iki ülkeden insan çalışıyor.",
       "exampleEn": "People from twelve countries work in our company.",
       "status": "draft"
@@ -476,6 +510,7 @@
       "tr": "(birinin) yerine bakmak",
       "en": "to stand in for, to cover for",
       "exampleDe": "Können Sie mich vertreten, solange ich im Urlaub bin?",
+      "exampleMarked": "Können Sie mich [vertreten], solange ich im Urlaub bin?",
       "exampleTr": "Ben izindeyken yerime bakabilir misiniz?",
       "exampleEn": "Can you cover for me while I'm on holiday?",
       "status": "draft"
@@ -491,6 +526,7 @@
       "tr": "amir, üst",
       "en": "superior, line manager",
       "exampleDe": "Sprechen Sie zuerst mit Ihrem Vorgesetzten über das Problem.",
+      "exampleMarked": "Sprechen Sie zuerst mit Ihrem [Vorgesetzten] über das Problem.",
       "exampleTr": "Sorunu önce amirinizle konuşun.",
       "exampleEn": "Speak to your line manager about the problem first.",
       "status": "draft"
@@ -504,6 +540,7 @@
       "tr": "yönetmek",
       "en": "to lead, to manage",
       "exampleDe": "Seit Januar leitet eine junge Ingenieurin das Projekt.",
+      "exampleMarked": "Seit Januar [leitet] eine junge Ingenieurin das Projekt.",
       "exampleTr": "Projeyi ocak ayından beri genç bir mühendis yönetiyor.",
       "exampleEn": "A young engineer has been leading the project since January.",
       "status": "draft"
@@ -516,6 +553,7 @@
       "tr": "süreli, belirli süreli (sözleşme, iş)",
       "en": "fixed-term, temporary",
       "exampleDe": "Mein Vertrag ist bis Ende September befristet.",
+      "exampleMarked": "Mein Vertrag ist bis Ende September [befristet].",
       "exampleTr": "Sözleşmem süreli, eylül sonunda bitiyor.",
       "exampleEn": "My contract is fixed-term and runs until the end of September.",
       "status": "draft"
@@ -530,6 +568,7 @@
       "tr": "emeklilik, emekli maaşı",
       "en": "retirement, pension",
       "exampleDe": "Mein Vater freut sich darauf, bald in Rente zu gehen.",
+      "exampleMarked": "Mein Vater freut sich darauf, bald in [Rente] zu gehen.",
       "exampleTr": "Babam yakında emekli olmayı dört gözle bekliyor.",
       "exampleEn": "My father is looking forward to retiring soon.",
       "status": "draft"
@@ -544,6 +583,7 @@
       "tr": "sendika",
       "en": "trade union",
       "exampleDe": "Viele meiner Kolleginnen in der Fabrik sind in der Gewerkschaft.",
+      "exampleMarked": "Viele meiner Kolleginnen in der Fabrik sind in der [Gewerkschaft].",
       "exampleTr": "Fabrikadaki iş arkadaşlarımın birçoğu sendika üyesi.",
       "exampleEn": "Many of my colleagues at the factory are in the union.",
       "status": "draft"

@@ -17,6 +17,7 @@
       "tr": "muayenehane",
       "en": "doctor's practice",
       "exampleDe": "Die Praxis ist mittwochs nur am Vormittag geöffnet.",
+      "exampleMarked": "Die [Praxis] ist mittwochs nur am Vormittag geöffnet.",
       "exampleTr": "Muayenehane çarşambaları yalnızca öğleden önce açık.",
       "exampleEn": "On Wednesdays, the practice is only open in the morning.",
       "status": "draft"
@@ -32,6 +33,7 @@
       "tr": "aile hekimi",
       "en": "family doctor, GP",
       "exampleDe": "Mein Hausarzt kennt unsere ganze Familie seit Jahren.",
+      "exampleMarked": "Mein [Hausarzt] kennt unsere ganze Familie seit Jahren.",
       "exampleTr": "Aile hekimim bütün ailemizi yıllardır tanıyor.",
       "exampleEn": "My GP has known our whole family for years.",
       "status": "draft"
@@ -46,6 +48,7 @@
       "tr": "ağrı, acı",
       "en": "pain",
       "exampleDe": "Seit wann haben Sie diese Schmerzen im Rücken?",
+      "exampleMarked": "Seit wann haben Sie diese [Schmerzen] im Rücken?",
       "exampleTr": "Sırtınızdaki bu ağrı ne zamandan beri var?",
       "exampleEn": "How long have you had this pain in your back?",
       "status": "draft"
@@ -59,6 +62,7 @@
       "tr": "ağrımak, acımak",
       "en": "to hurt",
       "exampleDe": "Wenn ich lange am Computer sitze, tut mir der Nacken weh.",
+      "exampleMarked": "Wenn ich lange am Computer sitze, [tut] mir der Nacken [weh].",
       "exampleTr": "Bilgisayar başında uzun süre oturunca ensem ağrıyor.",
       "exampleEn": "When I sit at the computer for a long time, my neck hurts.",
       "status": "draft"
@@ -73,6 +77,7 @@
       "tr": "reçete",
       "en": "prescription",
       "exampleDe": "Für dieses Medikament brauchen Sie ein Rezept vom Arzt.",
+      "exampleMarked": "Für dieses Medikament brauchen Sie ein [Rezept] vom Arzt.",
       "exampleTr": "Bu ilaç için doktordan reçete almanız gerekiyor.",
       "exampleEn": "You need a prescription from the doctor for this medicine.",
       "status": "draft"
@@ -87,6 +92,7 @@
       "tr": "ilaç",
       "en": "medicine",
       "exampleDe": "Dieses Medikament bekommt man nur in der Apotheke.",
+      "exampleMarked": "Dieses [Medikament] bekommt man nur in der Apotheke.",
       "exampleTr": "Bu ilaç yalnızca eczanede bulunuyor.",
       "exampleEn": "You can only get this medicine at the chemist's.",
       "status": "draft"
@@ -101,6 +107,7 @@
       "tr": "sağlık sigortası kurumu",
       "en": "health insurance company",
       "exampleDe": "Welche Krankenkasse kannst du mir empfehlen?",
+      "exampleMarked": "Welche [Krankenkasse] kannst du mir empfehlen?",
       "exampleTr": "Bana hangi sağlık sigortası kurumunu tavsiye edersin?",
       "exampleEn": "Which health insurance company would you recommend?",
       "status": "draft"
@@ -115,6 +122,7 @@
       "tr": "sağlık sigortası kartı",
       "en": "health insurance card",
       "exampleDe": "Guten Morgen, haben Sie Ihre Gesundheitskarte dabei?",
+      "exampleMarked": "Guten Morgen, haben Sie Ihre [Gesundheitskarte] dabei?",
       "exampleTr": "Günaydın, sağlık sigortası kartınız yanınızda mı?",
       "exampleEn": "Good morning, do you have your health insurance card with you?",
       "status": "draft"
@@ -128,6 +136,7 @@
       "tr": "(kendini iyi, kötü) hissetmek",
       "en": "to feel",
       "exampleDe": "Heute fühle ich mich schon viel besser als gestern.",
+      "exampleMarked": "Heute [fühle] ich mich schon viel besser als gestern.",
       "exampleTr": "Bugün kendimi düne göre çok daha iyi hissediyorum.",
       "exampleEn": "I already feel much better today than yesterday.",
       "status": "draft"
@@ -142,6 +151,7 @@
       "tr": "soğuk algınlığı",
       "en": "cold",
       "exampleDe": "Wegen einer starken Erkältung konnte Lena nicht zum Training kommen.",
+      "exampleMarked": "Wegen einer starken [Erkältung] konnte Lena nicht zum Training kommen.",
       "exampleTr": "Lena ağır bir soğuk algınlığı yüzünden antrenmana gelemedi.",
       "exampleEn": "Lena couldn't come to training because of a bad cold.",
       "status": "draft"
@@ -155,6 +165,7 @@
       "tr": "üşütmek",
       "en": "to catch a cold",
       "exampleDe": "Zieh dir eine Jacke an, sonst erkältest du dich.",
+      "exampleMarked": "Zieh dir eine Jacke an, sonst [erkältest] du dich.",
       "exampleTr": "Üstüne bir ceket al, yoksa üşütürsün.",
       "exampleEn": "Put a jacket on or you'll catch a cold.",
       "status": "draft"
@@ -169,6 +180,7 @@
       "tr": "ateş",
       "en": "fever, high temperature",
       "exampleDe": "Das Kind hat Fieber und will nichts essen.",
+      "exampleMarked": "Das Kind hat [Fieber] und will nichts essen.",
       "exampleTr": "Çocuğun ateşi var, hiçbir şey yemek istemiyor.",
       "exampleEn": "The child has a fever and doesn't want to eat anything.",
       "status": "draft"
@@ -181,6 +193,7 @@
       "tr": "Geçmiş olsun!",
       "en": "Get well soon!",
       "exampleDe": "Ich habe gehört, dass du krank bist. Gute Besserung!",
+      "exampleMarked": "Ich habe gehört, dass du krank bist. [Gute Besserung!]",
       "exampleTr": "Hasta olduğunu duydum. Geçmiş olsun!",
       "exampleEn": "I heard you're ill. Get well soon!",
       "status": "draft"
@@ -195,6 +208,7 @@
       "tr": "muayene, tetkik",
       "en": "examination",
       "exampleDe": "Keine Sorge, die Untersuchung dauert nur zehn Minuten.",
+      "exampleMarked": "Keine Sorge, die [Untersuchung] dauert nur zehn Minuten.",
       "exampleTr": "Merak etmeyin, muayene yalnızca on dakika sürüyor.",
       "exampleEn": "Don't worry, the examination only takes ten minutes.",
       "status": "draft"
@@ -208,6 +222,7 @@
       "tr": "muayene etmek",
       "en": "to examine",
       "exampleDe": "Die Ärztin hat mein Knie gründlich untersucht.",
+      "exampleMarked": "Die Ärztin hat mein Knie gründlich [untersucht].",
       "exampleTr": "Doktor dizimi iyice muayene etti.",
       "exampleEn": "The doctor examined my knee thoroughly.",
       "status": "draft"
@@ -221,6 +236,7 @@
       "tr": "(ilaç) yazmak",
       "en": "to prescribe",
       "exampleDe": "Der Arzt hat mir Tropfen gegen den Husten verschrieben.",
+      "exampleMarked": "Der Arzt hat mir Tropfen gegen den Husten [verschrieben].",
       "exampleTr": "Doktor bana öksürük için damla yazdı.",
       "exampleEn": "The doctor prescribed me drops for my cough.",
       "status": "draft"
@@ -234,6 +250,7 @@
       "tr": "(ilaç) almak, içmek",
       "en": "to take (medicine)",
       "exampleDe": "Vergiss nicht, am Abend deine Tabletten einzunehmen.",
+      "exampleMarked": "Vergiss nicht, am Abend deine Tabletten [einzunehmen].",
       "exampleTr": "Akşam ilaçlarını almayı unutma.",
       "exampleEn": "Don't forget to take your tablets in the evening.",
       "status": "draft"
@@ -248,6 +265,7 @@
       "tr": "hastalık raporu",
       "en": "sick note",
       "exampleDe": "Die Krankschreibung ist nur bis Freitag gültig.",
+      "exampleMarked": "Die [Krankschreibung] ist nur bis Freitag gültig.",
       "exampleTr": "Hastalık raporu yalnızca cumaya kadar geçerli.",
       "exampleEn": "The sick note is only valid until Friday.",
       "status": "draft"
@@ -262,6 +280,7 @@
       "tr": "sevk, sevk kâğıdı (başka bir doktora)",
       "en": "referral",
       "exampleDe": "Meine Hausärztin hat mir eine Überweisung zum Hautarzt gegeben.",
+      "exampleMarked": "Meine Hausärztin hat mir eine [Überweisung] zum Hautarzt gegeben.",
       "exampleTr": "Aile hekimim bana cilt doktoru için sevk kâğıdı verdi.",
       "exampleEn": "My GP gave me a referral to the dermatologist.",
       "status": "draft"
@@ -277,6 +296,7 @@
       "tr": "uzman doktor",
       "en": "specialist",
       "exampleDe": "Auf den Termin beim Facharzt haben wir zwei Monate gewartet.",
+      "exampleMarked": "Auf den Termin beim [Facharzt] haben wir zwei Monate gewartet.",
       "exampleTr": "Uzman doktor randevusu için iki ay bekledik.",
       "exampleEn": "We waited two months for the appointment with the specialist.",
       "status": "draft"
@@ -291,6 +311,7 @@
       "tr": "muayene saatleri (doktorda)",
       "en": "consultation hours",
       "exampleDe": "Heute ist keine Sprechstunde, weil die Ärztin krank ist.",
+      "exampleMarked": "Heute ist keine [Sprechstunde], weil die Ärztin krank ist.",
       "exampleTr": "Doktor rahatsız olduğu için bugün hasta kabul edilmiyor.",
       "exampleEn": "There are no consultation hours today because the doctor is ill.",
       "status": "draft"
@@ -305,6 +326,7 @@
       "tr": "acil durum",
       "en": "emergency",
       "exampleDe": "Im Notfall können Sie mich auch nachts anrufen.",
+      "exampleMarked": "Im [Notfall] können Sie mich auch nachts anrufen.",
       "exampleTr": "Acil bir durumda beni gece de arayabilirsiniz.",
       "exampleEn": "In an emergency, you can call me at night too.",
       "status": "draft"
@@ -319,6 +341,7 @@
       "tr": "acil servis",
       "en": "accident and emergency (A&E)",
       "exampleDe": "In der Notaufnahme mussten wir drei Stunden warten.",
+      "exampleMarked": "In der [Notaufnahme] mussten wir drei Stunden warten.",
       "exampleTr": "Acil serviste üç saat beklemek zorunda kaldık.",
       "exampleEn": "We had to wait three hours in A&E.",
       "status": "draft"
@@ -332,6 +355,7 @@
       "tr": "yaralanmak, sakatlanmak",
       "en": "to injure oneself",
       "exampleDe": "Beim Fußballspielen hat sich Karim am Fuß verletzt.",
+      "exampleMarked": "Beim Fußballspielen hat sich Karim am Fuß [verletzt].",
       "exampleTr": "Karim futbol oynarken ayağından sakatlandı.",
       "exampleEn": "Karim injured his foot playing football.",
       "status": "draft"
@@ -346,6 +370,7 @@
       "tr": "yaralanma, sakatlık",
       "en": "injury",
       "exampleDe": "Mit dieser Verletzung kann sie einige Wochen nicht Tennis spielen.",
+      "exampleMarked": "Mit dieser [Verletzung] kann sie einige Wochen nicht Tennis spielen.",
       "exampleTr": "Bu sakatlık yüzünden birkaç hafta tenis oynayamayacak.",
       "exampleEn": "With this injury, she can't play tennis for a few weeks.",
       "status": "draft"
@@ -359,6 +384,7 @@
       "tr": "tedavi etmek",
       "en": "to treat",
       "exampleDe": "Im Krankenhaus wurde die Wunde sofort behandelt.",
+      "exampleMarked": "Im Krankenhaus wurde die Wunde sofort [behandelt].",
       "exampleTr": "Yara hastanede hemen tedavi edildi.",
       "exampleEn": "The wound was treated immediately at the hospital.",
       "status": "draft"
@@ -373,6 +399,7 @@
       "tr": "tedavi",
       "en": "treatment",
       "exampleDe": "Nach der Behandlung ging es meinem Großvater deutlich besser.",
+      "exampleMarked": "Nach der [Behandlung] ging es meinem Großvater deutlich besser.",
       "exampleTr": "Tedaviden sonra dedem kendini çok daha iyi hissediyordu.",
       "exampleEn": "After the treatment, my grandfather was feeling much better.",
       "status": "draft"
@@ -388,6 +415,7 @@
       "tr": "hasta (doktora giden kişi)",
       "en": "patient",
       "exampleDe": "Der Arzt nimmt sich für jeden Patienten viel Zeit.",
+      "exampleMarked": "Der Arzt nimmt sich für jeden [Patienten] viel Zeit.",
       "exampleTr": "Doktor her hastaya bol bol zaman ayırıyor.",
       "exampleEn": "The doctor takes plenty of time for every patient.",
       "status": "draft"
@@ -401,6 +429,7 @@
       "tr": "dinlenmek",
       "en": "to rest",
       "exampleDe": "Setz dich hin und ruh dich erst einmal aus.",
+      "exampleMarked": "Setz dich hin und [ruh] dich erst einmal [aus].",
       "exampleTr": "Otur da önce biraz dinlen.",
       "exampleEn": "Sit down and have a rest first.",
       "status": "draft"
@@ -413,6 +442,7 @@
       "tr": "alerjik, alerjisi olan",
       "en": "allergic",
       "exampleDe": "Leider bin ich allergisch gegen Katzen.",
+      "exampleMarked": "Leider bin ich [allergisch] gegen Katzen.",
       "exampleTr": "Ne yazık ki kedilere alerjim var.",
       "exampleEn": "Unfortunately, I'm allergic to cats.",
       "status": "draft"
@@ -427,6 +457,7 @@
       "tr": "aşı",
       "en": "vaccination",
       "exampleDe": "Vor der Reise hat Sofia nach den nötigen Impfungen gefragt.",
+      "exampleMarked": "Vor der Reise hat Sofia nach den nötigen [Impfungen] gefragt.",
       "exampleTr": "Sofia seyahatten önce hangi aşıların gerektiğini sordu.",
       "exampleEn": "Before the trip, Sofia asked about the necessary vaccinations.",
       "status": "draft"
@@ -440,6 +471,7 @@
       "tr": "aşılamak, aşı yapmak",
       "en": "to vaccinate",
       "exampleDe": "Wir haben unseren Hund beim Tierarzt impfen lassen.",
+      "exampleMarked": "Wir haben unseren Hund beim Tierarzt [impfen] lassen.",
       "exampleTr": "Köpeğimizi veterinerde aşılattık.",
       "exampleEn": "We had our dog vaccinated at the vet's.",
       "status": "draft"
@@ -454,6 +486,7 @@
       "tr": "yan etki",
       "en": "side effect",
       "exampleDe": "Ich wollte fragen, ob dieses Medikament Nebenwirkungen hat.",
+      "exampleMarked": "Ich wollte fragen, ob dieses Medikament [Nebenwirkungen] hat.",
       "exampleTr": "Bu ilacın yan etkisi olup olmadığını sormak istemiştim.",
       "exampleEn": "I wanted to ask whether this medicine has any side effects.",
       "status": "draft"
@@ -466,6 +499,7 @@
       "tr": "hamile",
       "en": "pregnant",
       "exampleDe": "Meine Cousine ist im fünften Monat schwanger.",
+      "exampleMarked": "Meine Cousine ist im fünften Monat [schwanger].",
       "exampleTr": "Kuzenim hamileliğinin beşinci ayında.",
       "exampleEn": "My cousin is in her fifth month of pregnancy.",
       "status": "draft"
@@ -478,6 +512,7 @@
       "tr": "bulaşıcı",
       "en": "contagious",
       "exampleDe": "Ist die Krankheit noch ansteckend, oder darf Mia wieder in die Kita?",
+      "exampleMarked": "Ist die Krankheit noch [ansteckend], oder darf Mia wieder in die Kita?",
       "exampleTr": "Hastalık hâlâ bulaşıcı mı, yoksa Mia artık kreşe gidebilir mi?",
       "exampleEn": "Is the illness still contagious, or can Mia go back to nursery?",
       "status": "draft"
@@ -490,6 +525,7 @@
       "tr": "başı dönen",
       "en": "dizzy",
       "exampleDe": "Als ich schnell aufgestanden bin, wurde mir schwindelig.",
+      "exampleMarked": "Als ich schnell aufgestanden bin, wurde mir [schwindelig].",
       "exampleTr": "Hızla ayağa kalkınca başım döndü.",
       "exampleEn": "When I stood up quickly, I felt dizzy.",
       "status": "draft"
@@ -502,6 +538,7 @@
       "tr": "aç karnına",
       "en": "with an empty stomach",
       "exampleDe": "Kommen Sie morgen bitte nüchtern zur Blutabnahme.",
+      "exampleMarked": "Kommen Sie morgen bitte [nüchtern] zur Blutabnahme.",
       "exampleTr": "Yarın kan aldırmaya lütfen aç karnına gelin.",
       "exampleEn": "Please come to your blood test tomorrow with an empty stomach.",
       "status": "draft"
@@ -516,6 +553,7 @@
       "tr": "beslenme",
       "en": "diet, nutrition",
       "exampleDe": "Eine gesunde Ernährung ist meiner Frau sehr wichtig.",
+      "exampleMarked": "Eine gesunde [Ernährung] ist meiner Frau sehr wichtig.",
       "exampleTr": "Sağlıklı beslenme eşim için çok önemli.",
       "exampleEn": "A healthy diet is very important to my wife.",
       "status": "draft"
@@ -529,6 +567,7 @@
       "tr": "kilo vermek",
       "en": "to lose weight",
       "exampleDe": "Seit er mehr Sport macht, hat Thomas fünf Kilo abgenommen.",
+      "exampleMarked": "Seit er mehr Sport macht, hat Thomas fünf Kilo [abgenommen].",
       "exampleTr": "Thomas daha çok spor yapmaya başladığından beri beş kilo verdi.",
       "exampleEn": "Thomas has lost five kilos since he started doing more exercise.",
       "status": "draft"
@@ -543,6 +582,7 @@
       "tr": "iltihap",
       "en": "inflammation",
       "exampleDe": "Der Zahnarzt hat eine Entzündung am Zahnfleisch festgestellt.",
+      "exampleMarked": "Der Zahnarzt hat eine [Entzündung] am Zahnfleisch festgestellt.",
       "exampleTr": "Diş hekimi diş etinde iltihap tespit etti.",
       "exampleEn": "The dentist found an inflammation of the gums.",
       "status": "draft"

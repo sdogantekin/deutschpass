@@ -73,7 +73,7 @@ export function FlashcardView({
             </p>
           )}
           <p lang="de" className="mt-3">
-            {card.exampleDe}
+            <Example>{card.exampleMarked}</Example>
           </p>
           <p lang={language} className="mt-1 text-sm text-muted">
             {card[EXAMPLES[language]]}
@@ -122,6 +122,14 @@ function GermanSide({ card }: { card: Card }) {
       )}
     </span>
   );
+}
+
+/** The word of the card stands in square brackets and is shown in bold (D44). */
+function Example({ children }: { children: string }) {
+  // split() with one capture group puts the marks at the odd positions.
+  return children
+    .split(/\[([^\]]*)\]/)
+    .map((part, index) => (index % 2 === 1 ? <b key={index}>{part}</b> : part));
 }
 
 /** Another German form of the word, after a small label. */
