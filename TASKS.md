@@ -283,3 +283,4 @@ From the human's three questions after M2d (2026-12-24). The mockup and a new ve
 - [x] M2 plan and P6 to P11 approved (2026-12-23)
 - [x] M2 checkpoint 1: pilot deck read, words above B1 may stay, feminine forms wanted, no card changes asked for (2026-12-23)
 - [x] M2b, M2c, and M2d tried on the preview, merge to `main` approved (2026-12-24)
+- [x] M2e merge to `main` approved (2026-12-24). The M3 plan starts only after the human says so.
