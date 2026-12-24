@@ -317,9 +317,28 @@ Source: 20 topic sheets from the human (2026-12-24), one tip each. They are scre
 | M3-11 | Finished lessons in the week and the streak | `frontend-dev` | DONE | 1 | D60. No change of the saved data. | Asked for by the human at checkpoint 2. Approved by code and UI in round 1; no event changed |
 | | **Checkpoint 2: the human approves M3** | | DONE | | | 2026-12-24 |
 
-## M3b: Word game (approved as its own milestone after M3, plan follows)
+## M3b: Word game (plan waits for the human's approval)
 
-Guess the German word letter by letter, from the meaning. 316 of the 360 cards suit it (one word, 4 to 12 letters, without "sich"). Words that the user already started come first. After the word: article, example sentence. It does not change the repeat days of the cards. 6 tries, without a hanging figure.
+Guess the German word of a flashcard letter by letter, from its meaning. Address `/b1/game`, name "Kelime oyunu" / "Word game".
+
+- **Round:** 5 words, then a result with the 5 words, right or not, and "Play again".
+- **Word:** the meaning in the UI language, the kind of word, one box per letter. A right letter opens everywhere. 6 wrong letters end the word, shown as 6 marks that go out, no figure. Then always: the word with article, the example sentence and its translation.
+- **Keyboard:** A to Z, Ä, Ö, Ü, ß on the screen, and the real keyboard. Capital letters do not matter, umlauts do: "a" does not open "ä".
+- **Words:** 316 of 360 cards: 294 single words with 4 to 12 letters, and 22 verbs with "sich", which is shown and not guessed. Phrases and longer words are left out. Words that the user already started come first, new ones only fill up the round.
+- **Not touched:** repeat days of the cards, week, streak, saved data. A round lives in memory, like the exercises.
+
+| P | Question | Proposal |
+|---|----------|----------|
+| P17 | Does a round count in the week and the streak? | No. It would need a new saved field, and the game is an extra. |
+| P18 | Can new words come up? | Only if there are fewer than 5 started ones. |
+| P19 | Where does it stand? | One quiet row on Deutsch B1, below the cards and the mini lessons. Not on home. |
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3b-01 | Rules, choice of words, events | `architect`, `product-analyst` | PLANNED | 0 | Decision record; events in the tracking plan without personal data | |
+| M3b-02 | Game logic and page, link on Deutsch B1 | `frontend-dev` | PLANNED | 0 | As above; TR and EN; usable by touch, keyboard, and screen reader; keys fit at 320px; no change of the saved data | Reviewers: code, UI, `product-analyst` |
+| M3b-03 | Tests of the whole flow, metrics | `qa-tester` | PLANNED | 0 | All 316 real words can be solved; a round changes nothing in the saved data | |
+| | **Checkpoint: the human tries it on the preview** | | | | | |
 
 ## Later: tips for the exam itself
 
