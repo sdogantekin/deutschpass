@@ -270,7 +270,7 @@ From the human's three questions after M2d (2026-12-24). The mockup and a new ve
 
 | ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|-------|-------|--------|--------|---------------------|-------|
-| M2e-01 | Sections before the question, choice after it, path to the home page | `frontend-dev` | IN_PROGRESS | 0 | D52. At 375 x 629px both sections are completely in view on the first visit. After the answer the user chooses a section. From every page below a section, the home page is one tap away. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. |
+| M2e-01 | Sections before the question, choice after it, path to the home page | `frontend-dev` | DONE | 1 | D52. At 375 x 629px both sections are completely in view on the first visit. After the answer the user chooses a section. From every page below a section, the home page is one tap away. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. Approved in round 1 by all three; suggestions applied. "Learn B1 words" is freer than the Turkish "B1 kelimelerini dene" on purpose. For later: `BackLink` needs only one of its two properties. |
 
 ## Human checkpoints
 

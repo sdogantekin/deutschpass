@@ -1156,9 +1156,10 @@ Format for each entry: Context, Decision, Consequences, Date.
 
 - Context: On a first visit the question asked for an action before the two sections were in view (they began one and a half screens down). "Next question" led into a practice of 299 questions without saying so and skipped the page of the citizenship test. From practice, the home page was two steps away through a page that the user may never have seen.
 - Decision:
-  - **Order on the first visit:** the dark box, both sections as short rows, then the question ("Try yourself: one question"). Both sections must be in view on a phone without scrolling.
-  - **After the answer:** the explanation stays, then "How do you want to go on?" with two links: the page of the citizenship test (main) and the page Deutsch B1. No practice starts by itself from the home page's first question.
+  - **Order on the first visit:** the dark box, both sections as short rows, then the question ("Try a question"). Both sections must be in view on a phone without scrolling.
+  - **After the answer:** the explanation stays, then "What would you like to do next?" with two links: the page of the citizenship test (main) and the page Deutsch B1. No practice starts by itself from the home page's first question.
   - **Way back:** pages below a section show the path "Home > Citizenship test" instead of one back link. Both parts are links. The pages of the sections keep "Back to home". A running card session keeps its arrow, because it has no room.
+  - **State on the citizenship test page:** below the practice box and above the list with the exam. Above it, new users could think that they must choose a state first (after the review).
 - Not chosen: a bottom navigation bar. It would sit on top of Safari's own bar and take room from questions and cards.
 - Consequences: Replaces the order for new users in D51 and "Next question" in D47. One more tap to the next question, but the user knows where they are. Saved data does not change.
 - Date: 2026-12-24 (human, details: orchestrator)

@@ -11,12 +11,12 @@ import { changeAndFocus } from "../lib/change-and-focus";
 import { takeStartRequest } from "../lib/start-request";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
-import { BackLink } from "./back-link";
 import { DoubleClickGuard } from "./double-click-guard";
 import { FlashcardSession } from "./flashcard-session";
 import { FlashcardStart } from "./flashcard-start";
 import { FlashcardSummary } from "./flashcard-summary";
 import { PageHeading } from "./page-heading";
+import { PagePath } from "./page-path";
 
 /**
  * The page of a deck or of the mixed session: its start screen, the running
@@ -132,13 +132,13 @@ export function Flashcards({
   return (
     // Phones do not always report the second tap of a double tap as one.
     <DoubleClickGuard minGapMs={400}>
-      {!isRunning && <BackLink to="b1" />}
+      {!isRunning && <PagePath section="b1" />}
       {/* Focusable, so that the keys also work after a click on the card. With
           the h1, because it gets the focus when the user comes back (D10). */}
       <div
         ref={keyArea}
         tabIndex={-1}
-        className={`outline-none ${isRunning ? "card-session flex flex-1 flex-col" : ""}`}
+        className={`first-screen outline-none ${isRunning ? "card-session flex flex-1 flex-col" : ""}`}
       >
         <PageHeading hidden={isRunning}>{title}</PageHeading>
         {isRunning ? content() : <div className="mt-4">{content()}</div>}

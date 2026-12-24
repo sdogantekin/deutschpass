@@ -1,7 +1,7 @@
 import type { MetaArgs } from "react-router";
-import { BackLink } from "../components/back-link";
 import { DoubleClickGuard } from "../components/double-click-guard";
 import { PageHeading } from "../components/page-heading";
+import { PagePath } from "../components/page-path";
 import { Review } from "../components/review";
 import { WithQuestions } from "../components/with-questions";
 import { useT } from "../i18n";
@@ -16,7 +16,7 @@ export default function TestReview() {
 
   return (
     <>
-      <BackLink to="test" />
+      <PagePath section="test" />
       <PageHeading>{t("pages.review.heading")}</PageHeading>
       <div className="mt-4">
         <WithQuestions>

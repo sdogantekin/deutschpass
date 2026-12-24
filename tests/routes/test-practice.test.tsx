@@ -193,12 +193,24 @@ test("the saved content language is used", async () => {
   expect(article.querySelector('[lang="en"]')).toBeNull();
 });
 
+test("a practice goes on after a look at the home page", async () => {
+  await open();
+  await pick("As in the catalog");
+  await press("Start");
+  await answer("gen-001", true);
+  await press("Next");
+  const place = heading().textContent;
+  await user.click(screen.getByRole("link", { name: "Home" }));
+  await user.click(screen.getByRole("link", { name: "Continue" }));
+  await waitFor(() => expect(heading().textContent).toBe(place));
+});
+
 test("a session is over for good when the state changes", async () => {
   save({ state: "be" });
   const router = await open();
   await press("Start");
   // On the test home, so the practice page does not see Bavaria at all.
-  await user.click(screen.getByRole("link", { name: "Back to the citizenship test" }));
+  await user.click(screen.getByRole("link", { name: "Citizenship test" }));
   await press("Change");
   await user.selectOptions(screen.getByRole("combobox"), "Bavaria");
   await user.selectOptions(screen.getByRole("combobox"), "Berlin");

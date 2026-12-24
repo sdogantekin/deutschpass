@@ -4,8 +4,11 @@
   "loading": "Loading…",
   "backLink": {
     "home": "Back to the home page",
-    "test": "Back to the citizenship test",
     "b1": "Back to Deutsch B1"
+  },
+  "path": {
+    "label": "Page path",
+    "home": "Home"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -115,16 +118,14 @@
       "heading": "Prepare for German citizenship in English",
       "text": "Practice the official test questions with explanations in English, and improve your B1 German.",
       "free": "Free. No account.",
-      "question": "Let's start with a question",
-      "next": "Next question",
-      "test": {
-        "text": "The test that most applicants need: 33 questions, and 17 correct answers are enough to pass. Practice the questions, then try an exam against the real clock.",
-        "link": "Prepare for the test"
+      "sections": {
+        "test": "Official questions, explained in English. You pass with 17 of 33.",
+        "b1": "Learn words with cards. Exam tips are coming soon."
       },
-      "b1": {
-        "text": "Applicants are expected to know German at level B1. Learn the words with cards. Tips that can save you on exam day are coming soon.",
-        "link": "Improve your German"
-      },
+      "question": "Try a question",
+      "choose": "What would you like to do next?",
+      "toTest": "Prepare for the citizenship test",
+      "toB1": "Learn B1 words",
       "returning": "Home page",
       "label": {
         "place": "Where you left off",

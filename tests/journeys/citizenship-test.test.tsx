@@ -135,7 +135,7 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
     answered: lines(ANSWERED),
     accuracy: lines(ACCURACY),
     average: screen.queryByText(AVERAGE, { selector: "section p" })?.textContent,
-    history: document.querySelectorAll("ol > li").length,
+    history: document.querySelectorAll("main > div ol > li").length,
   };
 
   return { home, test, practice: { all, unseen, wrong, bookmarked }, review, results };
@@ -203,8 +203,8 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   // First visit: choose a state.
   let router = await reload("/en");
-  expect(page()).toContain("Let's start with a question");
-  await follow(/^Prepare for the test/, "Citizenship test");
+  expect(page()).toContain("Try a question");
+  await follow(/^Citizenship test/, "Citizenship test");
   chooseState("be");
 
   // Practice with 2 wrong answers and a bookmark.
@@ -285,7 +285,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
   const history = "23 Dec 2026, 14:30Passed: 20 of 33 correctTime used (minutes): 25:09";
   expect(page()).toContain("Wrong answers (8)");
   expect(page()).toContain("Not answered (5)");
-  expect(document.querySelector("ol > li")!.textContent).toBe(history);
+  expect(document.querySelector("main > div ol > li")!.textContent).toBe(history);
 
   const final = numbers({
     exams: 1,
@@ -295,7 +295,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   // Nothing is lost or counted again after a reload.
   router = await reload("/en/test/results");
-  expect(document.querySelector("ol > li")!.textContent).toBe(history);
+  expect(document.querySelector("main > div ol > li")!.textContent).toBe(history);
   expect(await numbersOnAllPages(router)).toEqual(final);
 });
 

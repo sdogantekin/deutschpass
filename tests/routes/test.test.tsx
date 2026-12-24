@@ -78,6 +78,24 @@ test("the states are in alphabetical order in English too", async () => {
   expect(names[1]).toBe("Bavaria");
 });
 
+test.each([
+  ["a new user", {}],
+  ["a user with a state", { state: "be", results: { "gen-001": RIGHT } }],
+] as const)("%s sees practice first, then the state, then the exam", async (_, progress) => {
+  save(progress);
+  await open("/en/test");
+  const parts = [
+    screen.getByText(/^Answered: /),
+    screen.getByRole("link", { name: /practicing$/ }),
+    screen.getByText(/^Your state/),
+    screen.getByRole("link", { name: /^Exam simulation/ }),
+  ];
+  const inOrder = [...parts].sort((a, b) =>
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+  );
+  expect(inOrder).toEqual(parts);
+});
+
 test("a saved state is one line, and Change opens the select", async () => {
   save(fullProgress());
   const user = userEvent.setup();

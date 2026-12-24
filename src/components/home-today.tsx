@@ -11,7 +11,7 @@ import { MainLink } from "./main-link";
 import { offerText } from "./offer-text";
 import { ProgressBar } from "./progress-bar";
 import { SectionBox } from "./section-box";
-import { ROW, SectionRow } from "./section-link";
+import { ROW, SectionRow } from "./section-row";
 import { Streak } from "./streak";
 import { Week } from "./week";
 
@@ -65,7 +65,7 @@ export function HomeToday({
         mistakes={mistakes}
       />
       <div className="mt-6 grid items-start gap-6 sm:grid-cols-2">
-        <SectionBox section="test" isLink>
+        <SectionBox section="test">
           <Rows>
             <SectionRow section="test" page="practice">
               <RowText name={t("pages.practice.heading")}>
@@ -87,7 +87,7 @@ export function HomeToday({
             </SectionRow>
           </Rows>
         </SectionBox>
-        <SectionBox section="b1" isLink>
+        <SectionBox section="b1">
           <Rows>
             <SectionRow section="b1">
               <RowText name={t("pages.b1.subtitle")}>

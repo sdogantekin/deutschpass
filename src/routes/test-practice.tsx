@@ -1,7 +1,7 @@
 import type { MetaArgs } from "react-router";
-import { BackLink } from "../components/back-link";
 import { DoubleClickGuard } from "../components/double-click-guard";
 import { PageHeading } from "../components/page-heading";
+import { PagePath } from "../components/page-path";
 import { Practice } from "../components/practice";
 import { WithQuestions } from "../components/with-questions";
 import { useT } from "../i18n";
@@ -16,7 +16,7 @@ export default function TestPractice() {
 
   return (
     <>
-      <BackLink to="test" />
+      <PagePath section="test" />
       <PageHeading>{t("pages.practice.heading")}</PageHeading>
       <div className="mt-4">
         <WithQuestions>

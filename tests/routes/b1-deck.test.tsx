@@ -273,7 +273,9 @@ test("while cards are shown, there is one row on top, and no note about the tran
   const title = screen.getByRole("heading", { level: 1 });
   expect(title.className).not.toContain("sr-only");
   // The layout in root.tsx looks for this class: then the cards fill the screen.
-  const isFull = () => document.querySelector("main .card-session") !== null;
+  const isFull = () => document.querySelector("main .first-screen.card-session") !== null;
+  const footerIsBelow = () => document.querySelector("main .first-screen") !== null;
+  expect(footerIsBelow()).toBe(true);
   expect(isFull()).toBe(false);
   vi.mocked(window.scrollTo).mockClear();
   await press("Start");
@@ -299,6 +301,7 @@ test("while cards are shown, there is one row on top, and no note about the tran
   await user.keyboard(" 3 3");
   expect(heading().textContent).toBe("Session finished");
   expect(isFull()).toBe(false);
+  expect(footerIsBelow()).toBe(true);
   expect(title.className).not.toContain("sr-only");
 });
 

@@ -1,6 +1,6 @@
 import type { MetaArgs } from "react-router";
-import { BackLink } from "../components/back-link";
 import { PageHeading } from "../components/page-heading";
+import { PagePath } from "../components/page-path";
 import { StudyQuestions } from "../components/study-questions";
 import { WithQuestions } from "../components/with-questions";
 import { useT } from "../i18n";
@@ -15,7 +15,7 @@ export default function TestStudy() {
 
   return (
     <>
-      <BackLink to="test" />
+      <PagePath section="test" />
       <PageHeading>{t("pages.study.heading")}</PageHeading>
       <div className="mt-4">
         <WithQuestions>

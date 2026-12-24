@@ -3,8 +3,7 @@ import { useLocation, type MetaArgs } from "react-router";
 import { FirstQuestion } from "../components/first-question";
 import { HomeToday } from "../components/home-today";
 import { PageHeading } from "../components/page-heading";
-import { SectionBox } from "../components/section-box";
-import { SectionLink, type Section } from "../components/section-link";
+import { SectionIntro } from "../components/section-box";
 import { StorageNotice } from "../components/storage-notice";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
@@ -56,33 +55,11 @@ function HomeView() {
         <p className="mt-3 text-lg">{t("pages.home.text")}</p>
         <p className="mt-3 font-bold text-link">{t("pages.home.free")}</p>
       </div>
-      <FirstQuestion chosen={answer} onChoose={setAnswer} />
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <Introduction section="test" />
-        <Introduction section="b1" />
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-6">
+        <SectionIntro section="test" />
+        <SectionIntro section="b1" />
       </div>
+      <FirstQuestion chosen={answer} onChoose={setAnswer} />
     </div>
-  );
-}
-
-/** Why the section matters, and what to do there. The whole box is the link. */
-function Introduction({ section }: { section: Section }) {
-  const t = useT();
-
-  return (
-    <SectionBox section={section}>
-      <p className="mt-3 px-5">{t(`pages.home.${section}.text`)}</p>
-      <SectionLink
-        section={section}
-        className="mt-auto flex min-h-11 items-center px-5 pt-1 pb-3 font-bold text-link after:absolute after:inset-0 after:rounded-2xl"
-      >
-        <span>
-          <span className="underline underline-offset-4">
-            {t(`pages.home.${section}.link`)}
-          </span>
-          <span aria-hidden="true"> →</span>
-        </span>
-      </SectionLink>
-    </SectionBox>
   );
 }

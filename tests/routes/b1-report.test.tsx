@@ -430,9 +430,9 @@ test("opening a deck from the list ends a round", async () => {
   await open();
   await finish("2333");
   await press("Practice the hard word again");
-  await clickLink("Back to Deutsch B1");
+  await clickLink("Back to Deutsch B1"); // the arrow
   await clickLink("Milk");
-  await clickLink("Back to Deutsch B1");
+  await clickLink("Deutsch B1");
   await clickLink("Bread");
   expect(heading().textContent).toBe("Done for today");
 });
