@@ -6,6 +6,7 @@ import {
   optionsOf,
   placedParts,
   rightSentences,
+  shownParts,
   wordsOf,
 } from "../../src/b1/tip-answer";
 import { nextTip } from "../../src/b1/tip-session";
@@ -52,6 +53,34 @@ test("every listed order of a build is right, and the user's order comes first",
   });
   expect(endMarkOf(build)).toBe(".");
   expect(placedParts(buildAnswer(["zu Hause", "bin"]))).toEqual(["zu Hause", "bin"]);
+});
+
+test("placed parts get a capital letter in first place, and a comma in a pair that needs it", () => {
+  const show = (text: string, exercise = build) =>
+    shownParts(exercise, text ? text.split(" ") : []).join(" ");
+
+  // While the user builds, and in both orders of the clauses.
+  expect(show("")).toBe("");
+  expect(show("wenn es regnet")).toBe("Wenn es regnet");
+  expect(show("wenn es regnet bleibe")).toBe("Wenn es regnet, bleibe");
+  expect(show("wenn es regnet bleibe ich")).toBe("Wenn es regnet, bleibe ich");
+  expect(show("ich bleibe wenn es regnet")).toBe("Ich bleibe, wenn es regnet");
+  // Without the part after it, the comma goes again.
+  expect(show("ich bleibe")).toBe("Ich bleibe");
+  expect(show("ich bleibe es")).toBe("Ich bleibe es");
+
+  // A wrong order has a comma only where a pair fits.
+  expect(show("es wenn regnet ich bleibe")).toBe("Es wenn regnet ich bleibe");
+  expect(show("es regnet bleibe wenn ich")).toBe("Es regnet, bleibe, wenn ich");
+
+  const inserted = {
+    ...build,
+    right: ["ich | nehme, | wenn | er | nicht | kommt, | Taxis."],
+  };
+  expect(show("ich nehme wenn er nicht kommt Taxis", inserted)).toBe(
+    "Ich nehme, wenn er nicht kommt, Taxis",
+  );
+  expect(show("über uns", { ...build, right: ["wir | reden | über | uns."] })).toBe("Über uns");
 });
 
 test("the next tip is the next one that is not done, then the first of the list", () => {

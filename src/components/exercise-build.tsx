@@ -6,6 +6,7 @@ import {
   endMarkOf,
   isRight,
   placedParts,
+  shownParts,
 } from "../b1/tip-answer";
 import { useT } from "../i18n";
 import { ExerciseBar, MAIN_BUTTON } from "./exercise-bar";
@@ -39,9 +40,9 @@ export function ExerciseBuild({
     >
       <p className={ROW}>
         <span className="sr-only">{t("pages.tip.exercise.sentence")}:</span>
-        {placedParts(answer).map((part, index) => (
+        {shownParts(exercise, placedParts(answer)).map((part, index) => (
           <span key={index} lang="de" className={`${TILE} grid place-items-center border-line bg-card`}>
-            {part}{" "}
+            <Part>{part}</Part>{" "}
           </span>
         ))}
         <EndMark>{endMarkOf(exercise)}</EndMark>
@@ -71,6 +72,11 @@ function Builder({
   const placedAt = useRef(0);
   const isFull = placed.length === tiles.length;
 
+  /** The sentence so far. */
+  function shown(indexes: number[]) {
+    return shownParts(exercise, indexes.map((tile) => tiles[tile]));
+  }
+
   /**
    * The used button is gone, so the focus moves to the next thing to do. The page
    * scrolls to it only for the keyboard: nothing should move under a finger.
@@ -87,7 +93,10 @@ function Builder({
     flushSync(() => {
       setPlaced([...placed, tile]);
       setMessage(
-        t("pages.tip.exercise.placed", { word: tiles[tile], number: placed.length + 1 }),
+        t("pages.tip.exercise.placed", {
+          word: shown([...placed, tile]).at(-1),
+          number: placed.length + 1,
+        }),
       );
     });
     focusTile(event);
@@ -128,7 +137,9 @@ function Builder({
                   onClick={(event) => takeBack(tile, event)}
                   className={`${TILE} cursor-pointer border-ink bg-card hover:ring-2 hover:ring-ink`}
                 >
-                  <span lang="de">{tiles[tile]}</span>{" "}
+                  <span lang="de">
+                    <Part>{shown(placed)[index]}</Part>
+                  </span>{" "}
                   <span className="sr-only">
                     {t("pages.tip.exercise.place", { number: index + 1 })}
                   </span>
@@ -187,6 +198,19 @@ function Builder({
         </button>
       </ExerciseBar>
     </>
+  );
+}
+
+/** A comma takes no room, so that no part moves when it comes or goes. */
+function Part({ children }: { children: string }) {
+  if (!children.endsWith(",")) return children;
+  return (
+    <span>
+      {children.slice(0, -1)}
+      <span aria-hidden="true" className="inline-block w-0">
+        ,
+      </span>
+    </span>
   );
 }
 

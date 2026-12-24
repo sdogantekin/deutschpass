@@ -46,6 +46,26 @@ export function endMarkOf({ right }: Kind<"build">): string {
   return right[0].slice(-1);
 }
 
+/**
+ * Placed parts as the user sees them (D54): the first with a capital letter, and a
+ * comma between two neighbours that have one between them in a right order.
+ */
+export function shownParts({ right }: Kind<"build">, placed: string[]): string[] {
+  const pairs = right.flatMap((order) => {
+    const parts = partsOf(order);
+    return order
+      .split(SEPARATOR)
+      .flatMap((part, index) =>
+        part.endsWith(",") ? [buildAnswer([parts[index], parts[index + 1]])] : [],
+      );
+  });
+  return placed.map((part, index) => {
+    const text = index === 0 ? capitalized(part) : part;
+    const isPair = pairs.includes(buildAnswer([part, placed[index + 1]]));
+    return isPair ? `${text},` : text;
+  });
+}
+
 /** The sentence to show first after the answer, and all others that are right. */
 export function rightSentences(
   exercise: Kind<"build">,
@@ -64,6 +84,9 @@ function matchingOrder({ right }: Kind<"build">, answer: string) {
 
 /** With commas, the end mark, and a capital letter at the start. */
 function sentenceOf(order: string): string {
-  const text = order.split(SEPARATOR).join(" ");
-  return text[0].toUpperCase() + text.slice(1);
+  return capitalized(order.split(SEPARATOR).join(" "));
+}
+
+function capitalized(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

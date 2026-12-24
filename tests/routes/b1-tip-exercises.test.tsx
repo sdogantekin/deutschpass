@@ -133,7 +133,7 @@ test("a gap: the answer is final, and focus goes to the result with the right an
 
   click("Next");
   expect(document.activeElement).toBe(task());
-  expect(task().textContent).toContain("If it rains, I stay.");
+  expect(task().textContent).toBe("Build the sentence If it rains, I stay.");
 });
 
 test("a build: place, take back, check, and see all right orders", async () => {
@@ -156,24 +156,29 @@ test("a build: place, take back, check, and see all right orders", async () => {
   expect(check.disabled).toBe(true);
 
   click("ich");
-  expect(screen.getAllByRole("status").at(-1)!.textContent).toBe("ich: put in place 1");
+  expect(screen.getAllByRole("status").at(-1)!.textContent).toBe("Ich: put in place 1");
   expect(document.activeElement!.textContent).toBe("bleibe");
   click("es");
-  expect(sentence()).toEqual(["ich place 1, take back", "es place 2, take back"]);
-  click(/^ich place 1/);
+  expect(sentence()).toEqual(["Ich place 1, take back", "es place 2, take back"]);
+  click(/^Ich place 1/);
   expect(screen.getAllByRole("status").at(-1)!.textContent).toBe("ich: taken back");
   expect(document.activeElement!.textContent).toBe("ich");
-  expect(sentence()).toEqual(["es place 1, take back"]);
+  expect(sentence()).toEqual(["Es place 1, take back"]);
   expect(words()).toEqual(["bleibe", "ich", "regnet", "wenn"]);
 
   for (const word of ["wenn", "regnet", "bleibe"]) click(word);
+  // The comma comes and goes with the part after it.
+  expect(sentence()[2]).toBe("regnet, place 3, take back");
+  click(/^bleibe place 4/);
+  expect(sentence()[2]).toBe("regnet place 3, take back");
+  click("bleibe");
   expect(check.disabled).toBe(true);
   click("ich");
   expect(check.disabled).toBe(false);
   expect(document.activeElement).toBe(check);
   click("Check");
 
-  expect(main().textContent).toContain("Your sentence:es wenn regnet bleibe ich .");
+  expect(main().textContent).toContain("Your sentence:Es wenn regnet, bleibe ich .");
   expect(document.activeElement!.textContent).toBe(
     "Not quite Right sentence: Wenn es regnet, bleibe ich.",
   );
@@ -186,6 +191,7 @@ test("a mistake: the word to find and the right sentence are shown", async () =>
   click("bleibe");
   click("Next");
   build("ich", "bleibe", "wenn", "es", "regnet");
+  expect(main().textContent).toContain("Your sentence:Ich bleibe, wenn es regnet .");
   expect(document.activeElement!.textContent).toBe(
     "Right! Right sentence: Ich bleibe, wenn es regnet.",
   );
@@ -323,11 +329,12 @@ test("back to the tip after the last answer: the tip is not completed twice", as
 test("a build with the same part twice: placing one leaves the other", async () => {
   const exercise = tips[0].exercises[1];
   if (exercise.kind !== "build") throw new Error("not a build");
-  exercise.right = ["wenn | sie | kommt, | bleibt | sie."];
+  exercise.right = ["heute | kommt | sie | wie | sie."];
   await open();
   click("Try 5 questions");
   click("bleibe");
   click("Next");
+  click("wie");
   fireEvent.click(screen.getAllByRole("button", { name: "sie" })[0]);
   expect(screen.getAllByRole("button", { name: "sie" })).toHaveLength(1);
 });
@@ -383,9 +390,9 @@ test("placing and taking back scroll to the focus only for the keyboard", async 
     expect(scroll.mock.contexts).toEqual(detail > 0 ? [] : [document.activeElement]);
   }
   use("ich", 1);
-  use(/^ich place 1/, 1);
+  use(/^Ich place 1/, 1);
   use("ich", 0);
-  use(/^ich place 1/, 0);
+  use(/^Ich place 1/, 0);
 });
 
 test("without storage, the exercises still work", async () => {
