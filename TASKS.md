@@ -313,7 +313,7 @@ Source: 20 topic sheets from the human (2026-12-24), one tip each. They are scre
 | M3-06 | Tips 09 to 13 | `content-engineer` | DONE | 1 | As M3-02 | `content-verifier` asked for three small changes and gave the texts; the orchestrator put them in word for word, with two optional ones. |
 | M3-07 | Tips 15 to 19 | `content-engineer` | DONE | 2 | As M3-02; 15 to 18 link to the matching decks | Round 2 asked for three small texts, put in word for word by the orchestrator. All 20 lessons were also checked as a whole. New titles ("German term: plain explanation") and plain descriptions for all 20. No native speaker has read the texts. |
 | M3-08 | Entry points | `frontend-dev` | DONE | 2 | "Coming soon" is gone on home, B1, and About. The section is called "Mini dersler" / "Mini lessons" everywhere the user sees it, also in page titles and in the address (`/b1/lessons`). Names in code, content, saved data, and events stay `tip`. | Approved by all three. The next lesson goes by the number of the topic sheet, because relative clauses need the cases. For later: a complete letter as one box with one copy button (changes the data model). |
-| M3-09 | Tests of the whole flow, metrics | `qa-tester` | IN PROGRESS | 0 | Migration, exercise logic, flow in both languages. | |
+| M3-09 | Tests of the whole flow, metrics | `qa-tester` | DONE | 1 | Migration, exercise logic, flow in both languages. | 11 tests, no bugs. All 100 exercises run through the real checking functions. Not tested: whether a distractor is also right German (only a person can judge), Safari, screen reader. |
 | | **Checkpoint 2: the human approves M3** | | | | | |
 
 ## M3b: Word game (approved as its own milestone after M3, plan follows)
