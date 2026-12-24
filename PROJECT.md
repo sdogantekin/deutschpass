@@ -32,7 +32,7 @@ Use `content-verifier` for every content task, in addition to the standard revie
 - **i18n:** all UI strings go through i18n (`tr` and `en`). No hard-coded UI text.
 - **Copy:** no em dashes in user-facing text.
 - **Analytics:** only through the `track()` wrapper in `src/analytics`, only events from `docs/tracking-plan.md`, never personal data. Analytics stay off in production until the human enables them at M4. Keys live in environment variables and are never committed.
-- **Disclaimers:** the "independent, not official" and "unofficial translation" notices must be visible as described in `requirements.md`.
+- **Disclaimers:** the "independent, not official" notice (footer and About page) and the "unofficial translation" notice (About page) must be visible as described in `requirements.md`.
 
 ## Extra checks for agents
 

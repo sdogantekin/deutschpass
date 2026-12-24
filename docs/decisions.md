@@ -1137,3 +1137,17 @@ Format for each entry: Context, Decision, Consequences, Date.
 
 - Consequences: The saved data changes only in M2c-04, so version 3 appears in one release. `requirements.md` 3, 4.3 no. 6, 5.1, and 6 need small updates by the orchestrator.
 - Date: 2026-12-24 (architect)
+
+## D51: Home page that explains itself, cards on one screen, fewer notes
+
+- Context: The human tried M2c. The home page did not say what the app is, its two bars were wrong for whole sections (Deutsch B1 will also have tips), and the notes about drafts disturbed. At 375 x 629px a card session stood 151px down the page from the first card on. A look at other sites (Migrando, IIENSTITU, Duolingo, Babbel, Brilliant, NN/g on home pages) showed: they say what they are before they ask for anything, and good return screens name the exact place to go on.
+- Decision:
+  - **Home, new user:** a dark box with the heading, one sentence, and "free, no account"; the first question under "Let's start with a question"; one box per section that says why it matters for the application and what to do there. No sentence that the question can appear in the real test. The note about requirements and the BAMF link move to the About page.
+  - **Home, returning user:** streak and week; a dark box that names the place to go on; one box per section with a row for each part (practice, mistakes, exam simulation, flashcards, tips) and its own number. No bar for a whole section.
+  - **Tips:** "coming soon", not a link, until M3 replaces it.
+  - **Card session:** the back link, a bar, and the number are one row, so the card and the four buttons fit on one phone screen. The page does not move between cards.
+  - **Rating buttons:** red, orange, green, blue. The words stay, because color alone is not enough.
+  - **Notes about drafts and unofficial translations:** only on the About page. `status` and `translationStatus` stay in the data. The footer keeps the independence disclaimer.
+  - **About and legal pages:** get a back link to the home page.
+- Consequences: Replaces the layouts of the home page in D47, the draft lines in D38, D45 and D49, and the unofficial-translation disclaimer in the footer. Saved data does not change.
+- Date: 2026-12-24 (human, details: orchestrator)

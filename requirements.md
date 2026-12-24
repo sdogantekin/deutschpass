@@ -91,7 +91,7 @@ type Question = {
 ```
 
 - The German text and the correct answer must match the official catalog exactly.
-- TR/EN question translations and explanations are **draft** content. Generate drafts in batches with a script, mark them `draft`, and keep a review workflow so the owner can mark them `reviewed`. The UI should show a small "unofficial translation" hint.
+- TR/EN question translations and explanations are **draft** content. Generate drafts in batches with a script, mark them `draft`, and keep a review workflow so the owner can mark them `reviewed`. The About page says that they are unofficial (human, 2026-12-24: no hints at questions and cards, and not in the footer).
 - Add a data validation script (`npm run validate:content`) that checks: 300 general questions, 10 per state, 4 answers each, valid `correctIndex`, no duplicate ids, images exist.
 
 ### 4.3 Features
@@ -224,7 +224,7 @@ Note: Tips are for the B1 exam in general. Exam formats and timings differ betwe
 ## 8. Legal and compliance (Germany)
 
 - The site is public and aimed at users in Germany, so it needs an **Impressum** and a **Datenschutzerklärung** page before launch. Leave clearly marked placeholders for the owner to fill in.
-- Show the independence and unofficial-translation disclaimers (section 1) on the About page and in the footer.
+- Show the independence and unofficial-translation disclaimers (section 1) on the About page. The footer shows only the independence disclaimer.
 - Check and document the reuse terms for the BAMF question catalog in `/docs/sources.md`.
 - Do not include any copyrighted telc or Goethe exam material.
 
@@ -248,7 +248,7 @@ Note: Tips are for the B1 exam in general. Exam formats and timings differ betwe
 **M1: Citizenship test MVP**
 - Parse and validate the BAMF catalog
 - State selection, study mode, practice mode, exam simulation, results, history
-- TR/EN draft translations for as many questions as possible, with the translation status shown
+- TR/EN draft translations for as many questions as possible, with the translation status in the data
 
 **M2: B1 flashcards**
 - Deck data model, first 8 to 10 decks, flashcard session, SRS, progress

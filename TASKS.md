@@ -254,6 +254,16 @@ Reviewers: `code-reviewer` for all code, `ui-a11y-reviewer` for M2c-02 to M2c-05
 
 Later: more cards for B1. Decks do not need the same size (30 to 50 each today).
 
+## M2d: Home page that explains itself
+
+From the human's test of M2c (2026-12-24). The three mockups (home page for new and returning users, card with colored buttons), the notes below, and a new version on the fixed preview address are approved by the human (2026-12-24). Decision: D51.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2d-01 | Home page, cards on one screen, About page | `frontend-dev` | IN_PROGRESS | 0 | D51. New user: what the app is, then one question, then what both sections are for. Returning user: where they stopped, then the parts of each section with their own numbers. At 375 x 629px the card and its buttons fit without scrolling, and nothing moves between cards. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`. |
+
+M3 must replace "Tips are coming soon" on the home page and the About page with the real tips.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
