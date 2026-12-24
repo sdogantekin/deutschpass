@@ -307,8 +307,9 @@ Source: 20 topic sheets from the human (2026-12-24), one tip each. They are scre
 | M3-02 | Validation and 3 pilot tips (01, 14, 20) | `content-engineer` | DONE | 2 | A new file appears without code changes; broken data is caught; every exercise has exactly one right answer or lists all right ones; content is `draft`. | Reviewers: `content-verifier`, `code-reviewer`, both APPROVE in round 2. For the writers of the next tips: a capital verb at the start of a `build` order is not caught; keep "am 3. Mai" in one part. No native speaker has read the texts. |
 | M3-03 | List of tips and tip page | `frontend-dev` | DONE | 2 | Prerendered in TR and EN; tables readable at 320px; copy button for ready phrases (19, 20). | Approved by both in round 2. After the UI review the rule texts became shorter (at most two sentences) and the marks show the whole pattern. Not tested: Safari, real iPhone, Firefox, screen reader. |
 | M3-04 | Exercises, result, saved progress | `frontend-dev` | DONE | 2 | 4 kinds; explanation after each answer; usable by keyboard and screen reader; version 3 data survives. | Approved by code, UI and `product-analyst`. Four small changes after round 2, proposed by the reviewers, were checked by the gates and by the developer only. Not tested: Safari, real iPhone, Firefox, screen reader. |
-| | **Checkpoint 1: the human tries 3 tips on the preview** | | | | | |
-| M3-05 | Tips 02 to 08 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |
+| | **Checkpoint 1: the human tries 3 tips on the preview** | | DONE | | | 2026-12-24, also on an iPhone: texts natural and clear, no problems on the phone. Go for the other 17. Open: the name "tips" (proposal: "Mini dersler" / "Mini lessons"), stars for important tips (proposal: not now). |
+| M3-10 | Capital letter and comma in "build the sentence" | `frontend-dev` | IN PROGRESS | 0 | The word in first place is shown with a capital letter as soon as it is placed; commas are visible in the checked sentence, and the exercise says that the app adds the comma. | From checkpoint 1. Reviewers: code, UI |
+| M3-05 | Tips 02 to 08 | `content-engineer` | IN PROGRESS | 0 | As M3-02 | Reviewer: `content-verifier` |
 | M3-06 | Tips 09 to 13 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |
 | M3-07 | Tips 15 to 19 | `content-engineer` | PLANNED | 0 | As M3-02; 15 to 18 link to the matching decks | Reviewer: `content-verifier` |
 | M3-08 | Entry points | `frontend-dev` | PLANNED | 0 | "Coming soon" is gone on home, B1, and About. | Reviewers: code, UI, `product-analyst` (`module_selected` for the tips row) |
@@ -337,3 +338,4 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M2e merge to `main` approved (2026-12-24). The M3 plan starts only after the human says so.
 - [x] M2f merge to `main` approved (2026-12-24). M3 still waits for the human.
 - [x] M3 plan and P12 to P16 approved (2026-12-24)
+- [x] M3 checkpoint 1: three pilot tips tried, go for the other 17 (2026-12-24)
