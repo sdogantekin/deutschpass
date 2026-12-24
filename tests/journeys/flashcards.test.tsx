@@ -5,7 +5,7 @@ import type { Rating } from "../../src/b1/card";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import progressV1 from "../fixtures/progress-v1.json";
 import { seededRandom } from "../fixtures/random";
-import { DECKS, firstCards, KEY, openTab, reload, saved, setTime, tellOtherTabs, type Tab } from "./cards";
+import { DECKS, firstCards, forgetRated, KEY, openTab, reload, saved, setTime, tellOtherTabs, type Tab } from "./cards";
 
 // Whole visits over several days, through the real pages with the real decks.
 
@@ -44,7 +44,11 @@ async function visit(time: string) {
 
 async function startDeck(tab: Tab, deckId: string, due: number, fresh: number) {
   await tab.goTo(`/en/b1/cards/${deckId}`);
-  expect(tab.text()).toContain(`To repeat: ${due}. New: ${fresh}.`);
+  const offer = [
+    ...(fresh > 0 ? [`${fresh} new ${fresh === 1 ? "word" : "words"}`] : []),
+    ...(due > 0 ? [`${due} to repeat`] : []),
+  ];
+  expect(tab.main().querySelector(".sticky-bar p")!.textContent).toBe(offer.join(", "));
   tab.press("Start");
 }
 
@@ -62,7 +66,7 @@ test("five weeks: goal over all decks, due cards, streak, a gap, midnight, and s
   expect(tab.rate(...times(4, "good"))).toEqual(firstCards("wohnen", 4));
   expect(tab.text()).toMatch(/: 4 cards/);
   await tab.goTo("/en/b1/cards/arbeit");
-  expect(tab.text()).toContain("You have reached today's goal!");
+  expect(tab.text()).toContain("This deck is done for today!");
   expect(await tab.numbers()).toEqual({
     streak: 1, keepStreak: false, practiced: 10, due: 0, goal: "10 / 10",
     decks: { arbeit: [6, 0, 0], wohnen: [4, 0, 0] },
@@ -153,8 +157,8 @@ test("after the goal: extra cards from several decks, the next day, and another 
   for (const [deckId, already] of [["arbeit", 10], ["reisen", 0], ["reisen", 10]] as const) {
     await tab.numbers(); // closes the report, by the link in the list
     await tab.goTo(`/en/b1/cards/${deckId}`);
-    expect(h2(tab)).toBe("You have reached today's goal!");
-    tab.press("Practice 10 more new cards");
+    expect(h2(tab)).toBe("This deck is done for today!");
+    tab.press("Practice 10 more new words");
     expect(tab.rate(...times(10, "good"))).toEqual(
       firstCards(deckId, already + 10).slice(already),
     );
@@ -187,14 +191,14 @@ test("after the goal: extra cards from several decks, the next day, and another 
   await startDeck(tab, "arbeit", 20, 5);
   tab.rate(...times(20, "good"), ...times(5, "good"));
   await tab.goTo("/en/b1/cards/reisen");
-  expect(tab.text()).toContain("To repeat: 20. New: 0.");
+  expect(tab.text()).toContain("20 to repeat");
 });
 
 test("the mixed session: every deck gets its turn, and due cards come first", async () => {
   save({ newCardLimit: 5 });
   const start = async (time: string) => {
     const { tab } = await visit(time);
-    tab.press("Start mixed practice");
+    tab.press("Start");
     await vi.waitFor(() => expect(tab.router.state.location.pathname).toBe("/en/b1/mixed"));
     return tab;
   };
@@ -209,7 +213,7 @@ test("the mixed session: every deck gets its turn, and due cards come first", as
   tab = await start("2026-12-24T18:00");
   expect(tab.rate(...times(5, "good")).sort()).toEqual([...first].sort());
   const second = tab.rate(...times(5, "good"));
-  expect(tab.text()).toContain("Mixed practice: 10 cards");
+  expect(tab.text()).toContain("Mixed deck: 10 cards");
   // The other decks first, then one deck for the second time.
   expect(decksOf([...first, ...second]).size).toBe(DECKS.length);
   expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 5" });
@@ -300,8 +304,9 @@ test("progress of M1 is kept: the exam goes on, study starts at question 1, and 
   const NEW_FIELDS = {
     cards: { [card]: { box: 2, due: "2026-12-26" } },
     cardDay: { day: "2026-12-23", newCards: 1, streak: 1 },
+    cardsByDay: { "2026-12-23": 1 },
   };
-  expect(saved()).toEqual({ ...emptyProgress(), ...progressV1, ...NEW_FIELDS, version: 2 });
+  expect(saved()).toEqual({ ...emptyProgress(), ...progressV1, ...NEW_FIELDS, version: 3 });
   expect(localStorage.getItem(`${KEY}.backup`)).toBeNull(); // it is not damaged data
 
   // Study mode opens at the first question, then remembers its place.
@@ -388,7 +393,7 @@ test("two decks and study mode in three tabs lose nothing", async () => {
   // A session that is open goes on, and a new one is a choice.
   expect(home.text()).toContain("Cards finished: 6 of 10.");
   await study.goTo("/en/b1/cards/reisen");
-  expect(h2(study)).toBe("You have reached today's goal!");
+  expect(h2(study)).toBe("This deck is done for today!");
 });
 
 test("the same deck in two tabs: each card counts once", async () => {
@@ -417,7 +422,7 @@ test("the same deck in two tabs: each card counts once", async () => {
 
 const FULL: Partial<Progress> = {
   ...(progressV1 as object),
-  version: 2,
+  version: 3,
   study: { scope: "state", positions: { general: 136, state: 4 } },
   cards: {
     [firstCards("arbeit", 1)[0]]: { box: 4, due: "2026-12-23" },
@@ -431,8 +436,8 @@ const SEEN = {
   decks: { arbeit: [0, 1, 1], wohnen: [1, 0, 0] },
 };
 
-// Then the pages say that this is the first time. The streak is hidden, but kept.
-const NO_CARDS = { streak: 0, keepStreak: false, practiced: 0, due: 0, decks: {} };
+// The home page then hides the streak, but the B1 page still shows it.
+const NO_CARDS = { practiced: 0, due: 0, decks: {} };
 
 test.each<[string, unknown, Partial<Omit<typeof SEEN, "decks">> & { decks?: object }]>([
   ["study", { scope: "general", positions: { general: -1, state: 4 } }, {}],
@@ -440,6 +445,7 @@ test.each<[string, unknown, Partial<Omit<typeof SEEN, "decks">> & { decks?: obje
   ["cards", { ...FULL.cards, other: { box: 1, due: "2026-02-30" } }, NO_CARDS],
   ["newCardLimit", 1000, { goal: "0 / 10" }],
   ["cardDay", { day: "2026-12-22", newCards: 7, streak: "6" }, { streak: 0, keepStreak: false }],
+  ["cardsByDay", { "2026-12-22": 7, "2026-12-32": 1 }, {}],
 ])("a damaged field %s (%j) falls back alone, and a card can be rated", async (key, value, seen) => {
   save({ ...FULL, [key]: value });
   const damaged = localStorage.getItem(KEY);
@@ -454,6 +460,7 @@ test.each<[string, unknown, Partial<Omit<typeof SEEN, "decks">> & { decks?: obje
     ...expected,
     cards: { ...expected.cards, [id]: { box: 2, due: "2026-12-26" } },
     cardDay: { day: "2026-12-23", newCards: 1, streak: key === "cardDay" ? 1 : 7 },
+    cardsByDay: { "2026-12-23": 1 },
   });
   expect(localStorage.getItem(`${KEY}.backup`)).toBe(damaged);
 });
@@ -502,11 +509,12 @@ test("with blocked storage a whole session works until the reload", async () => 
   });
 
   tab = await reload("/en");
+  forgetRated();
   expect(await tab.numbers()).toMatchObject({ practiced: 0, goal: "0 / 10" });
 });
 
 test("data of a newer version stays untouched, also when it arrives during a session", async () => {
-  const newer = JSON.stringify({ version: 3, cards: "another shape" });
+  const newer = JSON.stringify({ version: 4, cards: "another shape" });
   const notice = "Your progress was saved by a newer version of Deutschpass.";
   vi.setSystemTime(new Date("2026-12-23T14:30"));
   const tab = await reload("/en/b1/cards/alltag");
@@ -523,6 +531,7 @@ test("data of a newer version stays untouched, also when it arrives during a ses
   expect(localStorage.getItem(`${KEY}.backup`)).toBeNull();
 
   const opened = await reload("/en/b1/cards/alltag");
+  forgetRated();
   expect(opened.text()).toContain(notice);
   opened.press("Start");
   opened.rate("good");

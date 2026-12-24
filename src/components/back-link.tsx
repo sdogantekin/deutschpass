@@ -4,7 +4,7 @@ import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
 import { MarkGerman } from "./mark-german";
 
-const PATHS = { home: "", test: "/test", b1: "/b1", cards: "/b1/cards" };
+const PATHS = { home: "", test: "/test", b1: "/b1" };
 
 /**
  * One level up, above the page heading. After a double click on a link to this

@@ -17,6 +17,14 @@ export function addDays(day: string, days: number): string {
   return utcDay(date);
 }
 
+/** The 7 days from Monday to Sunday with this day. */
+export function weekOf(day: string): string[] {
+  const sinceMonday = (new Date(day).getUTCDay() + 6) % 7;
+  return Array.from({ length: 7 }, (_, index) =>
+    addDays(day, index - sinceMonday),
+  );
+}
+
 export function isDay(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;

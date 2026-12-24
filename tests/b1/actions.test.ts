@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Card, Rating } from "../../src/b1/card";
 import { EXTRA_NEW_CARDS, newCardsLeft } from "../../src/b1/daily";
-import { selectCards } from "../../src/b1/selection";
+import { selectCards, todayBar } from "../../src/b1/selection";
 import { localDay } from "../../src/lib/day";
 import {
   emptyProgress,
@@ -11,6 +11,7 @@ import {
 } from "../../src/progress/progress";
 import { createDeck } from "../fixtures/cards";
 import { fullProgress } from "../fixtures/progress";
+import progressV2 from "../fixtures/progress-v2.json";
 import { seededRandom } from "../fixtures/random";
 
 const KEY = "deutschpass.progress";
@@ -111,7 +112,83 @@ test("a rating saves the card and the day in one write, and nothing else", async
       "alltag-001": { box: 2, due: "2026-12-26" },
     },
     cardDay: { day: "2026-12-23", newCards: 3, streak: 3 },
+    cardsByDay: { "2026-12-22": 14, "2026-12-23": 6 },
   });
+});
+
+const today = () => localDay(Date.now());
+const bar = (cards: Card[]) => {
+  const { done, total } = todayBar(cards, snapshot().progress, today());
+  return `${done} / ${total}`;
+};
+
+test("each card counts once a day: no repeat and no second tab", async () => {
+  await load({
+    ...emptyProgress(),
+    cards: { "alltag-020": { box: 3, due: "2026-12-20" } },
+  });
+  actions.rateCard("alltag-020", "again"); // due
+  actions.rateCard("alltag-001", "again"); // new
+  expect(saved().cardsByDay).toEqual({ "2026-12-23": 2 });
+  actions.rateCard("alltag-001", "again"); // repeats
+  actions.rateCard("alltag-020", "again");
+  actions.rateCard("alltag-001", "good"); // another tab
+  expect(saved().cardsByDay).toEqual({ "2026-12-23": 2 });
+
+  // They are due again tomorrow, so they count for that day too.
+  setTime("2026-12-24T00:00");
+  actions.rateCard("alltag-001", "again");
+  actions.rateCard("alltag-001", "again");
+  actions.rateCard("alltag-020", "easy");
+  expect(saved().cardsByDay).toEqual({ "2026-12-23": 2, "2026-12-24": 2 });
+});
+
+test("the bar of today never goes back, whatever the ratings are", async () => {
+  await load({
+    ...emptyProgress(),
+    newCardLimit: 5,
+    cards: Object.fromEntries(
+      alltag.slice(0, 4).map(({ id }) => [id, { box: 2, due: "2026-12-20" }]),
+    ),
+  });
+  const ratings = ["again", "hard", "good", "easy"] as const;
+  expect(bar(alltag)).toBe("0 / 9");
+  alltag.slice(0, 9).forEach(({ id }, index) => {
+    actions.rateCard(id, ratings[index % 4]);
+    expect(bar(alltag)).toBe(`${index + 1} / 9`);
+    actions.rateCard(id, "again");
+    expect(bar(alltag)).toBe(`${index + 1} / 9`);
+  });
+  // Beyond the goal, up to the last card.
+  alltag.slice(9).forEach(({ id }, index) => {
+    actions.rateCard(id, ratings[index % 4]);
+    expect(bar(alltag)).toBe(`${index + 10} / ${index + 10}`);
+  });
+
+  // The user can lower it with a higher goal, and a lower one changes nothing.
+  const all = [...alltag, ...wohnen];
+  expect(bar(all)).toBe("30 / 30");
+  actions.chooseNewCardGoal(30);
+  expect(bar(all)).toBe("30 / 34");
+  actions.chooseNewCardGoal(5);
+  expect(bar(all)).toBe("30 / 30");
+
+  setTime("2026-12-24T00:00");
+  // 9 repeats and 11 other cards rated again or hard, and 5 new ones.
+  expect(bar(all)).toBe("0 / 25");
+});
+
+test("cards rated before the update are missing in the bar, not made up", async () => {
+  localStorage.setItem(KEY, JSON.stringify(progressV2)); // 10 of 10 new cards
+  vi.resetModules();
+  app = await import("../../src/progress");
+  actions = await import("../../src/b1/actions");
+  setTime("2026-12-23T20:00");
+  expect(bar(alltag)).toBe("0 / 0");
+  actions.rateCard("invented-001", "good");
+  expect(saved().cardsByDay).toEqual({ "2026-12-23": 1 });
+  expect(saved().cardDay).toMatchObject({ newCards: 11 });
+  expect(bar(alltag)).toBe("1 / 1");
 });
 
 test("a rating returns the progress after it, also if it changed nothing", () => {

@@ -148,9 +148,9 @@ const textsOf = (heading: string) =>
   ].map((p) => p.textContent);
 
 test.each([
-  ["/tr", "2026-12-23", ["Üst üste çalıştığın gün sayısı: 3", "Çalıştığın kart sayısı: 2"]],
-  ["/en", "2026-12-23", ["Practice streak: 3 days", "Cards practiced: 2"]],
-  ["/en", "2026-12-24", ["Practice streak: 3 days", "Cards practiced: 2"]],
+  ["/tr", "2026-12-23", ["Kelime kartlarıyla üst üste 3 gün", "Çalıştığın kart sayısı: 2"]],
+  ["/en", "2026-12-23", ["3 days in a row with word cards", "Cards practiced: 2"]],
+  ["/en", "2026-12-24", ["3 days in a row with word cards", "Cards practiced: 2"]],
   ["/en", "2026-12-25", ["Cards practiced: 2"]],
 ])("on %s the B1 summary on %s has the texts %j", (url, day, texts) => {
   setDay(day);
@@ -171,14 +171,14 @@ test("a streak of one day is singular", () => {
   setDay("2026-12-23");
   save({ ...CARDS_ONLY, cardDay: { day: "2026-12-23", newCards: 2, streak: 1 } });
   render(home("/en"));
-  expect(screen.getByText("Practice streak: 1 day")).toBeDefined();
+  expect(screen.getByText("1 day with word cards")).toBeDefined();
 });
 
 test("the B1 summary leads to the cards and is not tracked", async () => {
   save(CARDS_ONLY);
   render(home("/tr"));
   const link = screen.getByRole("link", { name: "Kelime kartlarına devam et" });
-  expect(link.getAttribute("href")).toBe("/tr/b1/cards");
+  expect(link.getAttribute("href")).toBe("/tr/b1");
   await userEvent.click(link);
   expect(track).not.toHaveBeenCalled();
 });
@@ -199,5 +199,5 @@ test("without cards there is no B1 summary", () => {
   save({ ...fullProgress(), cards: {} });
   render(home("/en"));
   expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
-  expect(screen.queryByText(/Practice streak/)).toBeNull();
+  expect(screen.queryByText(/with word cards/)).toBeNull();
 });

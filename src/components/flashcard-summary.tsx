@@ -117,11 +117,11 @@ export function FlashcardSummary({
           >
             {step === "practice"
               ? t("pages.deck.practice.start", { count: report.hardIds.length })
-              : t("pages.cards.mixed.start")}
+              : t("pages.deck.report.toMixed")}
           </button>
         </div>
       )}
-      <ButtonLink page="cards" quiet>
+      <ButtonLink page="b1" quiet>
         {t("pages.deck.toDecks")}
       </ButtonLink>
     </div>

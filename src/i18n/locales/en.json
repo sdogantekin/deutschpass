@@ -4,8 +4,7 @@
   "backLink": {
     "home": "Back to the home page",
     "test": "Back to the citizenship test",
-    "b1": "Back to Deutsch B1",
-    "cards": "Back to the vocabulary flashcards"
+    "b1": "Back to Deutsch B1"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -70,14 +69,19 @@
       "close": "Close"
     }
   },
+  "offer": {
+    "due": "{{number}} to repeat",
+    "new_one": "{{count}} new word",
+    "new_other": "{{count}} new words"
+  },
   "dailyGoal": {
-    "today": "Today's goal: {{number}} / {{goal}} new cards",
-    "hint": "This goal is for all decks together, and cards you repeat do not count. You can still practice more new cards after you reach it.",
-    "change": "Change the goal",
+    "perDay": "{{goal}} new words a day",
+    "label": "Number of new words",
+    "hint": "Cards to repeat come on top.",
     "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
   },
-  "streak_one": "Practice streak: {{count}} day",
-  "streak_other": "Practice streak: {{count}} days",
+  "streak_one": "{{count}} day with word cards",
+  "streak_other": "{{count}} days in a row with word cards",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -307,61 +311,54 @@
       "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "Deutsch B1 | Deutschpass",
-      "description": "Vocabulary flashcards by topic for the German B1 exam. Practical tips are coming soon.",
+      "title": "Deutsch B1: vocabulary flashcards | Deutschpass",
+      "description": "Vocabulary flashcards by topic for the German B1 exam, with English translations and example sentences.",
       "heading": "Deutsch B1",
-      "intro": "Prepare for the German B1 exam.",
-      "cards": "Learn words by topic, with example sentences. Each card comes back when it is time to repeat it.",
-      "firstTime": "You have not practiced any cards yet. Start with today's cards.",
-      "nothingDue": "You have no cards to repeat today.",
-      "onlyNew": "You have no cards to repeat today, but you can learn new ones.",
-      "keepStreak": "Practice at least one card today to keep your streak.",
-      "tipsLater": "Practical tips for the exam are coming soon."
-    },
-    "cards": {
-      "title": "Vocabulary flashcards for the German B1 exam | Deutschpass",
-      "description": "Learn German words for the B1 exam with flashcards, by topic, with English translations and example sentences.",
-      "heading": "Vocabulary flashcards",
-      "intro": "Learn words for the B1 exam, topic by topic.",
-      "draft": "The translations on the cards are unofficial drafts, not reviewed yet.",
-      "choose": "Or choose a deck",
-      "mixed": {
-        "heading": "Today's cards",
-        "due": "{{number}} to repeat",
-        "new_one": "{{count}} new card",
-        "new_other": "{{count}} new cards",
-        "text": "Mixed from all decks",
-        "start": "Start mixed practice",
-        "continue": "Continue where you left off"
+      "subtitle": "Vocabulary flashcards",
+      "streak_one": "{{count}} day",
+      "streak_other": "{{count}} days in a row",
+      "week": {
+        "label": "This week",
+        "done": "practiced",
+        "today": "today",
+        "open": "no cards"
       },
-      "deck": {
-        "started": "Cards practiced: {{number}} / {{total}}",
-        "cards": "Cards: {{number}}",
-        "new": "New: {{number}}",
-        "learning": "Learning: {{number}}",
-        "known": "Known: {{number}}",
-        "due": "To repeat today: {{number}}"
-      }
+      "today_one": "Today: {{number}} card",
+      "today_other": "Today: {{number}} cards",
+      "todayDone": "Today: {{number}} / {{total}} cards",
+      "left": "Left: {{cards}}",
+      "done": "You have finished today's cards!",
+      "nothingDue": "You have no cards to repeat today.",
+      "continue": "Continue",
+      "decks": "Decks",
+      "started": "Cards practiced:",
+      "draft": "Draft translations, not official"
     },
     "deck": {
       "title": "{{deck}}: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
+      "counts": {
+        "cards": "Cards: {{number}}",
+        "new": "New: {{number}}",
+        "learning": "Learning: {{number}}",
+        "known": "Known: {{number}}"
+      },
       "how": {
         "heading": "How it works",
-        "look": "Look at the German word and try to remember its meaning. Then tap the card or the button to see the answer.",
-        "rate": "After that, say whether you remembered it. If you did not, choose “Not remembered”: the card comes back in this session. The easier it was, the later you see it again."
+        "look": "Look at the German word, try to remember its meaning, then tap the card.",
+        "rate": "Cards you did not remember come back."
       },
-      "stages": "A card you have practiced shows as “Learning” until you have remembered it a few times. Then it becomes “Known” and comes back less often.",
-      "maxDue": "One session has up to {{number}} cards to repeat.",
-      "session": "To repeat: {{due}}. New: {{fresh}}.",
+      "stages": "Known: cards you have remembered a few times",
+      "maxDue": "Up to {{number}} repeats at a time.",
       "start": "Start",
       "done": {
         "heading": "Done for today",
         "goalHeading": "You have reached today's goal!",
-        "goal": "You can keep going. The more new cards you practice, the more cards you will repeat on later days.",
-        "more_one": "Practice {{count}} more new card",
-        "more_other": "Practice {{count}} more new cards",
-        "nothingDue": "You have already started all cards in this deck, and none of them needs repeating today. Each card comes back when it is time to repeat it."
+        "deckHeading": "This deck is done for today!",
+        "goal": "The new words of today come back for repeats on later days.",
+        "more_one": "Practice {{count}} more new word",
+        "more_other": "Practice {{count}} more new words",
+        "nothingDue": "You have started all cards in this deck. Each card comes back when it is time to repeat it."
       },
       "toDecks": "See all decks",
       "finished": "Cards finished: {{number}} of {{total}}.",
@@ -410,7 +407,8 @@
         "tomorrow_other": "{{count}} cards to repeat tomorrow.",
         "moreCards": "Cards left for today: {{cards}}.",
         "comeBack": "Come back tomorrow.",
-        "onlyNewTomorrow": "Come back tomorrow for new cards."
+        "onlyNewTomorrow": "Come back tomorrow for new words.",
+        "toMixed": "Continue with the mixed deck"
       },
       "practice": {
         "start_one": "Practice the hard word again",
@@ -426,10 +424,10 @@
       }
     },
     "mixed": {
-      "title": "Mixed practice: German flashcards for B1 | Deutschpass",
+      "title": "Mixed deck: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards from all topics, mixed. With English translations and example sentences.",
-      "heading": "Mixed practice",
-      "intro": "The cards come from all decks: first the ones to repeat, then new ones."
+      "heading": "Mixed deck",
+      "intro": "The cards come from all decks."
     },
     "about": {
       "title": "About | Deutschpass",

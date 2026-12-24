@@ -25,7 +25,7 @@ export default function B1Deck() {
 
   return (
     <>
-      <BackLink to="cards" />
+      <BackLink to="b1" />
       {/* Focusable, so that the keys also work after a click on the card. With
           the h1, because it gets the focus when the user comes back (D10). */}
       <div ref={keyArea} tabIndex={-1} className="outline-none">

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { afterRating, newCardsLeft, newCardsOn, streakOn } from "../../src/b1/daily";
+import { afterRating, isPracticed, newCardsLeft, newCardsOn, streakOn } from "../../src/b1/daily";
 
 const TODAY = "2026-12-23";
 const on = (day: string) => ({ day, newCards: 4, streak: 6 });
@@ -78,4 +78,27 @@ test.each([
     null,
   );
   expect(last?.streak).toBe(3);
+});
+
+test("a day is practiced with an entry, or as part of the last streak", () => {
+  const progress = {
+    cardsByDay: { "2026-12-10": 1, [TODAY]: 5 },
+    cardDay: { day: TODAY, newCards: 0, streak: 3 },
+  };
+  const practiced = (day: string) => isPracticed(progress, day);
+  expect(["2026-12-10", "2026-12-21", "2026-12-22", TODAY].map(practiced)).toEqual(
+    Array(4).fill(true),
+  );
+  expect(["2026-12-09", "2026-12-11", "2026-12-20", "2026-12-24"].map(practiced)).toEqual(
+    Array(4).fill(false),
+  );
+  expect(isPracticed({ cardsByDay: {}, cardDay: null }, TODAY)).toBe(false);
+});
+
+test("the last streak still counts after it is over, and can be of any length", () => {
+  const over = { cardsByDay: {}, cardDay: { day: "2026-12-21", newCards: 0, streak: 2 } };
+  expect(isPracticed(over, "2026-12-20")).toBe(true);
+  expect(isPracticed(over, "2026-12-22")).toBe(false);
+  const long = { day: TODAY, newCards: 0, streak: Number.MAX_SAFE_INTEGER };
+  expect(isPracticed({ cardsByDay: {}, cardDay: long }, "0001-01-01")).toBe(true);
 });

@@ -30,7 +30,7 @@ export function HomeB1Progress() {
       {streak > 0 && <p>{t("streak", { count: streak })}</p>}
       <p>{t("pages.home.b1Progress.cards", { number: studied })}</p>
       <Link
-        to={`/${language}/b1/cards`}
+        to={`/${language}/b1`}
         className="inline-flex min-h-11 items-center text-link underline underline-offset-4"
       >
         {t("pages.home.b1Progress.more")}

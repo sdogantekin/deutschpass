@@ -18,7 +18,6 @@ const PAGES = [
   ["/test/results", "results"],
   ["/test/review", "review"],
   ["/b1", "b1"],
-  ["/b1/cards", "cards"],
   ["/b1/mixed", "mixed"],
   ["/about", "about"],
   ["/impressum", "impressum"],
@@ -28,6 +27,7 @@ const PAGES = [
   ["/test/no-such-page", "notFound"],
   ["/b1/no-such-page", "notFound"],
   ["/b1/cards/no-such-deck", "notFound"],
+  ["/b1/cards", "notFound"], // only on Vercel, there is a redirect (D49)
 ] as const;
 
 const heading = () => screen.getByRole("heading", { level: 1 });
@@ -270,11 +270,11 @@ test.each(
       to: `/${language}/test`,
       name: { tr: "Vatandaşlık testine dön", en: "Back to the citizenship test" }[language],
     })),
-    {
-      url: `/${language}/b1/cards`,
+    ...["mixed", "cards/arbeit"].map((page) => ({
+      url: `/${language}/b1/${page}`,
       to: `/${language}/b1`,
       name: { tr: "Deutsch B1 sayfasına dön", en: "Back to Deutsch B1" }[language],
-    },
+    })),
     ...["test", "b1"].map((page) => ({
       url: `/${language}/${page}`,
       to: `/${language}`,

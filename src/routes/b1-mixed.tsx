@@ -24,7 +24,7 @@ export default function B1Mixed() {
 
   return (
     <>
-      <BackLink to="cards" />
+      <BackLink to="b1" />
       {/* As in b1-deck.tsx. */}
       <div ref={keyArea} tabIndex={-1} className="outline-none">
         <PageHeading>{t("pages.mixed.heading")}</PageHeading>

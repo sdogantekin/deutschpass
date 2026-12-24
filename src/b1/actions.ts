@@ -18,11 +18,17 @@ export function rateCard(cardId: string, rating: Rating): Progress {
   updateProgress((progress) => {
     after = progress;
     const card = progress.cards[cardId];
-    if (card && !isDue(card, today) && rating !== "again") return progress;
+    // After any rating a card is due tomorrow or later, so a repeat does not count.
+    const isFirstToday = !card || isDue(card, today);
+    if (!isFirstToday && rating !== "again") return progress;
+    const { cardsByDay } = progress;
     after = {
       ...progress,
       cards: { ...progress.cards, [cardId]: rate(card, rating, today) },
       cardDay: afterRating(progress.cardDay, card === undefined, today),
+      cardsByDay: isFirstToday
+        ? { ...cardsByDay, [today]: (cardsByDay[today] ?? 0) + 1 }
+        : cardsByDay,
     };
     return after;
   });

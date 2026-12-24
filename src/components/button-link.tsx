@@ -8,7 +8,7 @@ const PATHS = {
   practice: "test/practice",
   results: "test/results",
   review: "test/review",
-  cards: "b1/cards",
+  b1: "b1",
 };
 
 /**

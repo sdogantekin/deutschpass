@@ -25,7 +25,6 @@ function pages(language: "tr" | "en") {
     ]),
     route("b1", "routes/b1-layout.tsx", { id: `${language}-b1-layout` }, [
       index("routes/b1.tsx", { id: `${language}-b1` }),
-      route("cards", "routes/b1-cards.tsx", { id: `${language}-b1-cards` }),
       route("cards/:deckId", "routes/b1-deck.tsx", {
         id: `${language}-b1-deck`,
       }),

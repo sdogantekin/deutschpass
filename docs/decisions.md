@@ -1120,7 +1120,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Box:** "Today: 14 cards", and after the first card "Today: 5 / 14 cards" with `todayBar`; below it what is left, "10 new words, 4 to repeat"; the button "Start". A running session, nothing left with 10 more new cards, and nothing at all behave as in D40.
   - **Decks:** each with its bar, "10 / 40", and the cards to repeat if there are any.
   - **Goal:** a closed `<details>` below the decks, "New words per day: 10", with the select inside. The separate goal line and bar (D39) are gone. New cards and repeats now share one bar.
-- Consequences: Replaces the two pages in requirements 3, D30, D36, and D40, and the goal on the page in D39. `CardsToday` is removed. The line that tips are coming soon leaves this page and stays on the About page. M3 adds the tips here. The redirect must be tested on a preview.
+- Consequences: Replaces the two pages in requirements 3, D30, D36, and D40, and the goal on the page in D39. `CardsToday` is removed. After the review, the page shows what is left ("Left: 5 new words, 4 to repeat") once a card is done, the streak says "3 days in a row", and "How does it work?" on the start screens disappears after the first rated card. The line that tips are coming soon leaves this page and stays on the About page. M3 adds the tips here. The redirect must be tested on a preview.
 - Date: 2026-12-24 (page: human, details: architect)
 
 ## D50: How M2c is split

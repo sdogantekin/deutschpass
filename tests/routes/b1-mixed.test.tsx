@@ -22,7 +22,7 @@ vi.mock("../../src/b1/decks", () => ({
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
-const LIST = "/en/b1/cards";
+const LIST = "/en/b1";
 const MIXED = "/en/b1/mixed";
 
 let track: typeof import("../../src/analytics").track;
@@ -96,8 +96,8 @@ const ALL = ["eins-001", "eins-002", "eins-003", "zwei-001", "zwei-002"];
 const GOAL_REACHED = { day: TODAY, newCards: 10, streak: 1 };
 
 test.each([
-  ["/tr/b1/cards", "Bugünün kartları", ["1 tekrar, 3 yeni kart", "Bütün destelerden karışık", "Karışık çalış"], "Ya da bir deste seç"],
-  ["/en/b1/cards", "Today's cards", ["1 to repeat, 3 new cards", "Mixed from all decks", "Start mixed practice"], "Or choose a deck"],
+  ["/tr/b1", "Karışık deste", ["Bugün: 4 kart", "3 yeni kelime, 1 tekrar", "Başla"], "Desteler"],
+  ["/en/b1", "Mixed deck", ["Today: 4 cards", "3 new words, 1 to repeat", "Start"], "Decks"],
 ])("%s starts with the cards of today from all decks", async (url, title, texts, choose) => {
   save({ cards: { ...later("eins-001"), "zwei-001": { box: 1, due: TODAY } } });
   await open(url);
@@ -109,43 +109,105 @@ test.each([
   expect(track).not.toHaveBeenCalled();
 });
 
-test.each<[string, Partial<Progress>, string[]]>([
-  ["first visit", {}, ["5 new cards", "Mixed from all decks", "Start mixed practice"]],
+const done = (cards: number) => ({ cardsByDay: { [TODAY]: cards } });
+
+test.each<[string, Partial<Progress>, string[], number | null]>([
+  ["first visit", {}, ["Today: 5 cards", "5 new words", "Start"], 0],
   [
     "one new card left",
     { cards: later(...ALL.slice(1)) },
-    ["1 new card", "Mixed from all decks", "Start mixed practice"],
+    ["Today: 1 card", "1 new word", "Start"],
+    0,
+  ],
+  [
+    "some done",
+    {
+      cards: { ...later("eins-001"), "zwei-001": { box: 1, due: TODAY } },
+      cardDay: { day: TODAY, newCards: 3, streak: 1 },
+      newCardLimit: 5,
+      ...done(3),
+    },
+    ["Today: 3 / 6 cards", "Left: 2 new words, 1 to repeat", "Start"],
+    50,
   ],
   [
     "only due cards",
-    { cards: { "eins-001": { box: 1, due: TODAY } }, cardDay: GOAL_REACHED },
-    ["1 to repeat", "Mixed from all decks", "Start mixed practice"],
+    { cards: { "eins-001": { box: 1, due: TODAY } }, cardDay: GOAL_REACHED, ...done(10) },
+    ["Today: 10 / 11 cards", "Left: 1 to repeat", "Start"],
+    (10 / 11) * 100,
   ],
   [
     "goal reached",
-    { cards: later("eins-001"), cardDay: GOAL_REACHED },
+    { cards: later("eins-001"), cardDay: GOAL_REACHED, ...done(12) },
     [
-      "You have reached today's goal!",
-      "Mixed from all decks",
-      "Practice 4 more new cards",
-      "You can keep going. The more new cards you practice, the more cards you will repeat on later days.",
+      "Today: 12 / 12 cards",
+      "You have finished today's cards!",
+      "Practice 4 more new words",
     ],
+    100,
+  ],
+  [
+    "goal reached before the days were counted",
+    { cards: later("eins-001"), cardDay: GOAL_REACHED },
+    ["You have finished today's cards!", "Practice 4 more new words"],
+    null,
+  ],
+  [
+    "all cards started, all done",
+    { cards: later(...ALL), ...done(7) },
+    ["Today: 7 / 7 cards", "Done for today"],
+    100,
   ],
   [
     "all cards started, nothing due",
     { cards: later(...ALL) },
     ["You have no cards to repeat today."],
+    null,
   ],
-])("the box, %s", async (_, progress, texts) => {
+])("the box, %s", async (_, progress, texts, percent) => {
   save(progress);
   await open(LIST);
   expect(box()).toEqual(texts);
+  const bar = heading().parentElement!.querySelector<HTMLElement>("[aria-hidden] > [style]");
+  if (percent === null) expect(bar).toBeNull();
+  else expect(parseFloat(bar!.style.width)).toBeCloseTo(percent);
+});
+
+test("the bar moves on with each card, also beyond the goal", async () => {
+  decks[0] = deck("eins", 1, 20, "Ekmek", "Bread");
+  save({ newCardLimit: 5, cards: { "zwei-001": { box: 1, due: TODAY } } });
+  const router = await open(LIST);
+  const todayAfter = async (keys: string) => {
+    if (keys) {
+      await act(() => router.navigate(MIXED));
+      await user.keyboard(keys);
+      await act(() => router.navigate(LIST));
+    }
+    return box()[0];
+  };
+  expect(await todayAfter("")).toBe("Today: 6 cards");
+  await press("Start");
+  expect(await todayAfter(" 1")).toBe("Today: 1 / 6 cards");
+  expect(await todayAfter(" 3 3 3 3 3")).toBe("Today: 6 / 6 cards");
+  expect(box().slice(1)).toEqual(["You have finished today's cards!", "Continue"]);
+  expect(await todayAfter(" 4")).toBe("Today: 6 / 6 cards"); // the first card again
+  await press("Practice 10 more new words");
+  expect(await todayAfter(" 3 3")).toBe("Today: 8 / 8 cards");
+  expect(box().slice(1)).toEqual(["You have finished today's cards!", "Continue"]);
+});
+
+test("a double click on the link to this page does not start a session", async () => {
+  await open(LIST);
+  wait();
+  fireEvent.click(button("Start"), { detail: 2 });
+  await act(async () => {});
+  expect(track).not.toHaveBeenCalled();
 });
 
 test("one press starts the session, and the events name the deck of each card", async () => {
   save({ cards: { "zwei-001": { box: 1, due: TODAY } }, newCardLimit: 5 });
   const router = await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   expect(router.state.location.pathname).toBe(MIXED);
   expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
   expect(events()).toEqual([
@@ -172,12 +234,12 @@ test("one press starts the session, and the events name the deck of each card", 
   expect(saved().cardDay!.newCards).toBe(4);
 
   expect(heading().textContent).toBe("Session finished");
-  expect(screen.getByText("Mixed practice: 5 cards")).toBeDefined();
+  expect(screen.getByText("Mixed deck: 5 cards")).toBeDefined();
   expect(screen.getByText("Cards practiced in all decks: 5 / 5")).toBeDefined();
   wait();
   await user.click(screen.getByRole("link", { name: "See all decks" }));
   expect(router.state.location.pathname).toBe(LIST);
-  expect(box()).toEqual(["You have no cards to repeat today."]);
+  expect(box()).toEqual(["Today: 5 / 5 cards", "Done for today"]);
 });
 
 test("the box offers extra cards after the goal, also after a finished session", async () => {
@@ -186,7 +248,7 @@ test("the box offers extra cards after the goal, also after a finished session",
   const router = await open(LIST);
   for (const count of [10, 10, 2]) {
     const sent = events().length;
-    await press(`Practice ${count} more new cards`);
+    await press(`Practice ${count} more new words`);
     expect(events().slice(sent)).toEqual([
       [START, { deck_id: "mixed", due_count: 0, new_count: count, beyond_goal: true }],
     ]);
@@ -201,12 +263,12 @@ test("the box offers extra cards after the goal, also after a finished session",
 test("/b1/mixed never starts by itself, and has the same start as a deck", async () => {
   save({ cards: { "zwei-001": { box: 1, due: TODAY } } });
   await open(MIXED);
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Mixed practice");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Mixed deck");
   expect(heading().textContent).toBe("How it works");
   for (const text of [
-    "The cards come from all decks: first the ones to repeat, then new ones.",
-    "Cards: 5", "New: 4", "Learning: 1", "Known: 0", "To repeat today: 1",
-    "To repeat: 1. New: 4.",
+    "The cards come from all decks.",
+    "Cards: 5", "New: 4", "Learning: 1", "Known: 0",
+    "4 new words, 1 to repeat",
   ]) {
     expect(screen.getByText(text)).toBeDefined();
   }
@@ -232,7 +294,7 @@ test("a press on the button stays on the list if no cards are left by then", asy
     selectCards: () => ({ due: [], fresh: [] }),
   }));
   const router = await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   expect(router.state.location.pathname).toBe(LIST);
   expect(track).not.toHaveBeenCalled();
 });
@@ -240,8 +302,8 @@ test("a press on the button stays on the list if no cards are left by then", asy
 test("/b1/mixed with the goal reached, and with nothing left", async () => {
   save({ cardDay: GOAL_REACHED });
   await open(MIXED);
-  expect(heading().textContent).toBe("You have reached today's goal!");
-  expect(button("Practice 5 more new cards")).toBeDefined();
+  expect(heading().textContent).toBe("You have finished today's cards!");
+  expect(button("Practice 5 more new words")).toBeDefined();
 
   otherTabSaves({ cards: later(...ALL), cardDay: GOAL_REACHED });
   expect(heading().textContent).toBe("Done for today");
@@ -252,16 +314,16 @@ test("/b1/mixed with the goal reached, and with nothing left", async () => {
 
 test("a running session goes on from the box, without a new event", async () => {
   const router = await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   await user.keyboard(" 3 ");
   await act(() => router.navigate(LIST));
   expect(box()).toEqual([
-    "Cards finished: 1 of 5.",
-    "Mixed from all decks",
-    "Continue where you left off",
+    "Today: 1 / 5 cards",
+    "Left: 4 new words",
+    "Continue",
   ]);
   const sent = events().length;
-  await press("Continue where you left off");
+  await press("Continue");
   expect(events()).toHaveLength(sent);
   expect(heading().textContent).toContain("zwei-001");
   expect(screen.getByRole("heading", { level: 3 })).toBeDefined(); // still flipped
@@ -269,15 +331,15 @@ test("a running session goes on from the box, without a new event", async () => 
 
 test("a deck session replaces the mixed one, and the other way round", async () => {
   const router = await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   await act(() => router.navigate("/en/b1/cards/zwei"));
   expect(heading().textContent).toBe("How it works");
   await press("Start");
   expect(heading().textContent).toMatch(/^Noun das Wort zwei-001/); // no deck title
 
   await act(() => router.navigate(LIST));
-  expect(button("Start mixed practice")).toBeDefined();
-  await press("Start mixed practice");
+  expect(button("Start")).toBeDefined();
+  await press("Start");
   await act(() => router.navigate("/en/b1/cards/zwei"));
   expect(heading().textContent).toBe("How it works");
   expect(events().map(([, properties]) => (properties as { deck_id: string }).deck_id)).toEqual([
@@ -287,22 +349,22 @@ test("a deck session replaces the mixed one, and the other way round", async () 
 
 test("a reload ends the session, but the ratings are saved", async () => {
   await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   await user.keyboard(" 3 3");
   await open(MIXED);
-  expect(screen.getByText("To repeat: 0. New: 3.")).toBeDefined();
+  expect(screen.getByText("3 new words")).toBeDefined();
   expect(Object.keys(saved().cards)).toEqual(["eins-001", "zwei-001"]);
   expect(track).not.toHaveBeenCalled();
 });
 
 test("a language switch keeps the session and changes the deck title", async () => {
   const router = await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   await user.keyboard(" 3 ");
   wait();
   await user.click(screen.getByRole("link", { name: "Türkçe" }));
   expect(router.state.location.pathname).toBe("/tr/b1/mixed");
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Karışık çalışma");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Karışık deste");
   expect(screen.getByText("Tamamlanan kart: 1 / 5.")).toBeDefined();
   expect(heading().textContent).toMatch(/^İsim Süt das Wort zwei-001/);
   expect(screen.getByRole("heading", { level: 3 })).toBeDefined();
@@ -310,7 +372,7 @@ test("a language switch keeps the session and changes the deck title", async () 
 
 test("the cards stay after midnight, and each rating counts for its day", async () => {
   await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   await user.keyboard(" 3");
   goToTime("2026-03-11T00:01");
   expect(screen.getByText("Cards finished: 1 of 5.")).toBeDefined();
@@ -324,7 +386,7 @@ test("the cards stay after midnight, and each rating counts for its day", async 
 
 test("a card that another tab has rated counts once", async () => {
   await open(LIST);
-  await press("Start mixed practice");
+  await press("Start");
   otherTabSaves({
     cards: later("eins-001"),
     cardDay: { day: TODAY, newCards: 1, streak: 1 },
@@ -337,7 +399,7 @@ test("a card that another tab has rated counts once", async () => {
 
 test("when another tab takes the last cards, the button goes away", async () => {
   await open(LIST);
-  expect(button("Start mixed practice")).toBeDefined();
+  expect(button("Start")).toBeDefined();
   otherTabSaves({ cards: later(...ALL) });
   expect(box()).toEqual(["You have no cards to repeat today."]);
 });
@@ -349,12 +411,12 @@ test("more than 40 due cards: the real number, a note, and a session of 40", asy
       decks[0].cards.map(({ id }) => [id, { box: 1, due: TODAY }]),
     ),
   });
-  const note = "One session has up to 40 cards to repeat.";
+  const note = "Up to 40 repeats at a time.";
   const router = await open(LIST);
-  expect(box().slice(0, 2)).toEqual(["45 to repeat, 2 new cards", note]);
+  expect(box().slice(0, 3)).toEqual(["Today: 47 cards", "2 new words, 45 to repeat", note]);
   await act(() => router.navigate(MIXED));
   expect(screen.getByText(note)).toBeDefined();
-  expect(screen.getByText("To repeat: 45. New: 2.")).toBeDefined();
+  expect(screen.getByText("2 new words, 45 to repeat")).toBeDefined();
   await press("Start");
   expect(events()).toEqual([
     [START, { deck_id: "mixed", due_count: 40, new_count: 2, beyond_goal: false }],
@@ -373,7 +435,7 @@ test("more than 40 due cards: the real number, a note, and a session of 40", asy
 test.each([1, 2])("a double tap on the button (detail %i) only starts the session", async (detail) => {
   await open(LIST);
   wait();
-  fireEvent.click(button("Start mixed practice"), { detail: 1 });
+  fireEvent.click(button("Start"), { detail: 1 });
   const flip = await screen.findByRole("button", { name: "Show answer" });
   wait(150);
   fireEvent.click(flip, { detail });
@@ -385,8 +447,8 @@ test.each([1, 2])("a double tap on the button (detail %i) only starts the sessio
 });
 
 test.each([
-  ["b1-cards", LIST, ["Today's cards", "…", "Start mixed practice"]],
-  ["b1-mixed", MIXED, ["Mixed practice", "The cards come from all decks", "To repeat today: …"]],
+  ["b1", LIST, ["Mixed deck", "Today: … cards", "Start"]],
+  ["b1-mixed", MIXED, ["Mixed deck", "The cards come from all decks", "New: …"]],
 ])("the prerendered page %s has texts, but nothing from storage", async (file, url, texts) => {
   save({ cards: { "eins-001": { box: 1, due: TODAY } } });
   const read = vi.spyOn(Storage.prototype, "getItem");

@@ -3,7 +3,7 @@ import type { Progress } from "../../src/progress/progress";
 /** Progress with a value in every field. The exams are shorter than real ones. */
 export function fullProgress(): Progress {
   return {
-    version: 2,
+    version: 3,
     state: "be",
     contentLanguage: "de_tr",
     results: { "gen-001": { correct: 2, wrong: 1, streak: 1 } },
@@ -33,5 +33,6 @@ export function fullProgress(): Progress {
     },
     newCardLimit: 20,
     cardDay: { day: "2026-12-23", newCards: 2, streak: 3 },
+    cardsByDay: { "2026-12-22": 14, "2026-12-23": 5 },
   };
 }

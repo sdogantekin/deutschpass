@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cardsForToday, MAX_DUE, mixDecks, selectCards } from "../../src/b1/selection";
+import { cardsForToday, MAX_DUE, mixDecks, selectCards, todayBar } from "../../src/b1/selection";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import { createDeck } from "../fixtures/cards";
 import { seededRandom } from "../fixtures/random";
@@ -94,6 +94,20 @@ test("today counts the due cards, and never more new cards than there are", () =
     fresh: 0,
     unseen: 0,
   });
+});
+
+test("the bar of today has what is done and what is left", () => {
+  const progress = {
+    ...emptyProgress(),
+    cards: { [id(1)]: { box: 1 as const, due: TODAY }, [id(2)]: { box: 5 as const, due: "2026-12-24" } },
+    cardDay: { day: TODAY, newCards: 6, streak: 1 },
+    cardsByDay: { "2026-12-22": 30, [TODAY]: 9 },
+  };
+  expect(todayBar(cards, progress, TODAY)).toEqual({ done: 9, total: 14 });
+  // Only ids are needed (D46), and only for the cards that are left.
+  expect(todayBar([{ id: id(1) }], progress, TODAY)).toEqual({ done: 9, total: 10 });
+  expect(todayBar(cards, progress, "2026-12-24")).toEqual({ done: 0, total: 12 });
+  expect(todayBar([], emptyProgress(), TODAY)).toEqual({ done: 0, total: 0 });
 });
 
 test("a session has at most 40 due cards, the ones that waited longest", () => {
