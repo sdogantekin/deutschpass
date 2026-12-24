@@ -1,0 +1,202 @@
+{
+  "slug": "relativsaetze",
+  "group": "sentences",
+  "order": 9,
+  "status": "draft",
+  "title": { "tr": "İsmi açıklayan cümleler", "en": "Relative clauses" },
+  "description": {
+    "tr": "“İzlediğimiz film” Almancada nasıl denir? Bir kez anla, hep kullan.",
+    "en": "How to say “the film we saw” or “the woman who helped me”."
+  },
+  "trick": {
+    "tr": "“İzlediğimiz film” Almancada tersten kurulur: önce film, sonra virgül ve açıklama. [der Film, den wir gesehen haben]",
+    "en": "English can say “the film we saw”. German needs the little word in between: [der Film, den wir gesehen haben]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Açıklama isimden sonra gelir", "en": "The explanation follows the noun" },
+      "text": {
+        "tr": "Türkçede açıklama ismin önündedir, Almancada bir virgülle ismin arkasına gelir. [der, die, das] ile başlar, çekimli fiil sonda durur.",
+        "en": "The explanation comes after the noun and a comma. It starts with [der, die, das], and the verb that changes with the person goes to the end."
+      },
+      "examples": [
+        {
+          "de": "Kennst du die Frau, [die] da drüben [wartet]?",
+          "tr": "Şurada bekleyen kadını tanıyor musun?",
+          "en": "Do you know the woman who is waiting over there?"
+        },
+        {
+          "de": "Das Café, [das] auch sonntags offen [ist], liegt gleich um die Ecke.",
+          "tr": "Pazarları da açık olan kafe hemen köşede.",
+          "en": "The café that is open on Sundays too is just around the corner."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Cinsiyet isimden, hal görevden",
+        "en": "Gender from the noun, case from the role"
+      },
+      "text": {
+        "tr": "Cinsiyet ve sayı, açıklanan isimden gelir. Hal ise kelimenin açıklama içindeki görevine bağlıdır: kim, kimi, kime?",
+        "en": "Gender and number come from the noun you explain. The case depends on the role inside the explanation: who, whom, or to whom?"
+      },
+      "table": {
+        "columns": [
+          "",
+          { "tr": "eril", "en": "masc." },
+          { "tr": "dişil", "en": "fem." },
+          { "tr": "nötr", "en": "neuter" },
+          { "tr": "çoğul", "en": "plural" }
+        ],
+        "rows": [
+          ["Nom.", "der", "die", "das", "die"],
+          ["Akk.", "den", "die", "das", "die"],
+          ["Dat.", "dem", "der", "dem", "denen"],
+          ["Gen.", "dessen", "deren", "dessen", "deren"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Der Kuchen, [den] du [gebacken hast], war super.",
+          "tr": "Yaptığın kek harikaydı.",
+          "en": "The cake you baked was great."
+        },
+        {
+          "de": "Die Nachbarin, [der] ich mein Rad [geliehen habe], hat uns eingeladen.",
+          "tr": "Bisikletimi ödünç verdiğim komşu bizi davet etti.",
+          "en": "The neighbour I lent my bike to has invited us."
+        },
+        {
+          "de": "Die Gäste, [denen] ich den Weg [erklärt habe], sind schon da.",
+          "tr": "Yolu tarif ettiğim misafirler geldi bile.",
+          "en": "The guests I explained the way to are already here."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Edat başa geçer", "en": "The preposition comes first" },
+      "text": {
+        "tr": "Edat, [der, die, das] kelimesinin önüne geçer ve onun halini belirler. Örneğin [mit] Dativ ister: [mit dem, mit der].",
+        "en": "The preposition stands before [der, die, das] and decides its case. It does not go to the end as in English: [mit der], not “who ... with”."
+      },
+      "examples": [
+        {
+          "de": "Der Chor, [in dem] ich [singe], sucht neue Stimmen.",
+          "tr": "Şarkı söylediğim koro yeni sesler arıyor.",
+          "en": "The choir I sing in is looking for new voices."
+        },
+        {
+          "de": "Endlich kommt der Brief, [auf den] ich so lange [gewartet habe].",
+          "tr": "Uzun zamandır beklediğim mektup nihayet geliyor.",
+          "en": "The letter I have waited for so long is finally coming."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Kimin? [dessen], [deren]", "en": "Whose? [dessen], [deren]" },
+      "text": {
+        "tr": "[dessen] eril ve nötr, [deren] dişil ve çoğul isimler içindir. Arkasından gelen ismin önüne artikel konmaz.",
+        "en": "[dessen] goes with masculine and neuter nouns, [deren] with feminine and plural nouns. The noun behind it has no article."
+      },
+      "examples": [
+        {
+          "de": "Wir helfen dem Nachbarn, [dessen] Keller unter Wasser [steht].",
+          "tr": "Bodrumunu su basan komşuya yardım ediyoruz.",
+          "en": "We are helping the neighbour whose cellar is flooded."
+        },
+        {
+          "de": "Ich kenne eine Frau, [deren] Sohn dort [arbeitet].",
+          "tr": "Oğlu orada çalışan bir kadın tanıyorum.",
+          "en": "I know a woman whose son works there."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Hier ist der Schlüssel, [der] du gesucht hast.",
+    "right": "Hier ist der Schlüssel, [den] du gesucht hast.",
+    "why": {
+      "tr": "Arayan sensin, aranan anahtar: neyi? [der Schlüssel] eril olduğu için Akk. biçimi [den] olur.",
+      "en": "You are the one who was looking, the key is what you were looking for. So you need the Akk., and for [der Schlüssel] it is [den]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "relativsaetze-1",
+      "kind": "gap",
+      "de": "Wo ist das Paket, ___ gestern gekommen ist?",
+      "answer": "das",
+      "distractors": ["dass", "der"],
+      "meaning": {
+        "tr": "Dün gelen paket nerede?",
+        "en": "Where is the parcel that came yesterday?"
+      },
+      "explanation": {
+        "tr": "[das Paket] nötrdür ve gelen odur, yani Nom.: [das]. [dass] bir ismi açıklamaz, “-dığını” gibi bir bilgi aktarır.",
+        "en": "[das Paket] is neuter, and it is the one that came: [das]. [dass] is also “that”, but it does not describe a noun like this."
+      }
+    },
+    {
+      "id": "relativsaetze-2",
+      "kind": "gap",
+      "de": "Der Zahnarzt, ___ du mir empfohlen hast, ist im Urlaub.",
+      "answer": "den",
+      "distractors": ["der", "dem"],
+      "meaning": {
+        "tr": "Bana önerdiğin diş hekimi tatilde.",
+        "en": "The dentist you recommended to me is on holiday."
+      },
+      "explanation": {
+        "tr": "Kimi önerdin? Onu: Akkusativ. [der Zahnarzt] eril olduğu için [den] gelir.",
+        "en": "Whom did you recommend? Him: accusative. [der Zahnarzt] is masculine, so it is [den]."
+      }
+    },
+    {
+      "id": "relativsaetze-3",
+      "kind": "build",
+      "right": [
+        "wir | suchen | eine Wohnung, | die | einen Balkon | hat.",
+        "eine Wohnung, | die | einen Balkon | hat, | suchen | wir.",
+        "eine Wohnung | suchen | wir, | die | einen Balkon | hat."
+      ],
+      "meaning": {
+        "tr": "Balkonu olan bir daire arıyoruz.",
+        "en": "We are looking for a flat that has a balcony."
+      },
+      "explanation": {
+        "tr": "Açıklama virgülden sonra [die] ile başlar, çünkü [die Wohnung] dişildir. Çekimli fiil [hat] açıklamanın sonunda durur.",
+        "en": "The explanation starts with [die] after the comma, because it is [die Wohnung]. The verb [hat] stands at the end of the explanation."
+      }
+    },
+    {
+      "id": "relativsaetze-4",
+      "kind": "mistake",
+      "wrong": "Die Ärztin, zu [die] ich immer gehe, spricht Türkisch.",
+      "right": "Die Ärztin, zu [der] ich immer gehe, spricht Türkisch.",
+      "meaning": {
+        "tr": "Hep gittiğim doktor Türkçe konuşuyor.",
+        "en": "The doctor I always go to speaks Turkish."
+      },
+      "explanation": {
+        "tr": "[zu] Dativ ister. [die Ärztin] dişildir, Dativ biçimi [der] olur: [zu der].",
+        "en": "[zu] takes the dative. For a feminine noun like [die Ärztin], that is [der]: [zu der]."
+      }
+    },
+    {
+      "id": "relativsaetze-5",
+      "kind": "gap",
+      "de": "Wie heißt der Sänger, ___ Lied gerade läuft?",
+      "answer": "dessen",
+      "distractors": ["deren", "sein"],
+      "meaning": {
+        "tr": "Şu an şarkısı çalan şarkıcının adı ne?",
+        "en": "What is the name of the singer whose song is playing?"
+      },
+      "explanation": {
+        "tr": "Kimin şarkısı? Şarkıcının, o da eril: [dessen]. [deren] dişil ve çoğul içindir, [sein] ise iki cümleyi bağlamaz.",
+        "en": "Whose song? The singer's, and [der Sänger] is masculine: [dessen]. [deren] is for feminine and plural nouns, and [sein] cannot link the two parts."
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "slug": "modalverben",
+  "group": "verbs",
+  "order": 4,
+  "status": "draft",
+  "title": { "tr": "Modal fiiller", "en": "Modal verbs" },
+  "description": {
+    "tr": "Yapabilmek, zorunda olmak, izin almak: altı küçük fiille günlük işlerini hallet.",
+    "en": "Can, must, may: six small verbs that get you through the day."
+  },
+  "trick": {
+    "tr": "[du musst nicht] ile [du darfst nicht] aynı şey değildir. Birincisi “gerek yok”, ikincisi “yasak” demektir.",
+    "en": "[du musst nicht] does not mean “you must not”. It means “you don't have to”. For “you must not”, say [du darfst nicht]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Altı fiil, altı anlam", "en": "Six verbs, six meanings" },
+      "text": {
+        "tr": "Modal fiil çekilir, asıl fiil yalın haliyle en sona gider. [sollen] çoğu zaman başka birinin isteğini aktarır: doktorun, patronun.",
+        "en": "The modal verb changes with the person, the main verb goes to the end in its basic form. [sollen] often passes on what someone else wants, such as a doctor."
+      },
+      "table": {
+        "columns": [{"tr": "Fiil", "en": "Verb"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["können", {"tr": "yapabilmek", "en": "can, to be able to"}],
+          ["müssen", {"tr": "zorunda olmak", "en": "must, to have to"}],
+          ["dürfen", {"tr": "izni olmak", "en": "may, to be allowed to"}],
+          [
+            "sollen",
+            { "tr": "(biri istediği için) yapması gerekmek", "en": "should, to be supposed to" }
+          ],
+          ["wollen", {"tr": "istemek", "en": "to want to"}],
+          ["möchten", {"tr": "kibarca istemek", "en": "would like to"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Darf] ich meinen Hund [mitbringen]?",
+          "tr": "Köpeğimi getirebilir miyim?",
+          "en": "May I bring my dog?"
+        },
+        {
+          "de": "Der Arzt sagt, ich [soll] drei Tage zu Hause [bleiben].",
+          "tr": "Doktor üç gün evde kalmamı söylüyor.",
+          "en": "The doctor says I should stay at home for three days."
+        },
+        {
+          "de": "Es ist schön, [dass] du morgen [kommen kannst].",
+          "tr": "Yarın gelebilmen çok güzel.",
+          "en": "It's great that you can come tomorrow."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[ich] ve [er] aynı biçimde", "en": "[ich] and [er] share one form" },
+      "text": {
+        "tr": "[er] ve [sie] ile sona [-t] gelmez: [er kann], [sie muss]. Tekilde çoğu fiilin ünlüsü de değişir.",
+        "en": "With [er] and [sie], there is no [-t] at the end: [er kann], [sie muss]. In the singular, most of them also change their vowel."
+      },
+      "table": {
+        "columns": ["", "ich", "du", "er/sie"],
+        "rows": [
+          ["können", "kann", "kannst", "kann"],
+          ["müssen", "muss", "musst", "muss"],
+          ["dürfen", "darf", "darfst", "darf"],
+          ["sollen", "soll", "sollst", "soll"],
+          ["wollen", "will", "willst", "will"],
+          ["möchten", "möchte", "möchtest", "möchte"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Mein Nachbar [kann] Fahrräder [reparieren].",
+          "tr": "Komşum bisiklet tamir edebiliyor.",
+          "en": "My neighbour can repair bikes."
+        },
+        {
+          "de": "Meine Tochter [will] Tierärztin [werden].",
+          "tr": "Kızım veteriner olmak istiyor.",
+          "en": "My daughter wants to become a vet."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Gerek yok mu, yasak mı?", "en": "No need or not allowed?" },
+      "text": {
+        "tr": "[nicht müssen] bir şeyin gerekmediğini söyler. Yasaklar için [nicht dürfen] gerekir.",
+        "en": "[nicht müssen] says that something is not necessary. For things that are forbidden, you need [nicht dürfen]."
+      },
+      "examples": [
+        {
+          "de": "Du [musst] die Schuhe [nicht] [ausziehen].",
+          "tr": "Ayakkabılarını çıkarmana gerek yok.",
+          "en": "You don't have to take off your shoes."
+        },
+        {
+          "de": "Nach 22 Uhr [darf] man hier [nicht] laut Musik [hören].",
+          "tr": "Burada saat 22'den sonra yüksek sesle müzik dinlemek yasak.",
+          "en": "You are not allowed to play loud music here after 10 p.m."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Geçmişte noktalar gider", "en": "In the past, the dots disappear" },
+      "text": {
+        "tr": "Geçmiş biçimlerde [ö] ve [ü] yoktur: [konnte, musste, durfte, sollte, wollte]. [möchten] için geçmişte [wollte] kullanılır.",
+        "en": "The past forms have no [ö] or [ü]: [konnte, musste, durfte, sollte, wollte]. For [möchten], people use [wollte] in the past."
+      },
+      "examples": [
+        {
+          "de": "Als Kind [wollte] ich Pilot [werden].",
+          "tr": "Çocukken pilot olmak istiyordum.",
+          "en": "As a child, I wanted to become a pilot."
+        },
+        {
+          "de": "Gestern [konnte] ich nicht [einschlafen].",
+          "tr": "Dün uykuya dalamadım.",
+          "en": "Yesterday I couldn't fall asleep."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Mein Mann [kannt] sehr gut kochen.",
+    "right": "Mein Mann [kann] sehr gut kochen.",
+    "why": {
+      "tr": "Normal fiillerde [er] ile [-t] gelir: [er kocht]. Modal fiillerde gelmez: [er kann], [er muss], [er will].",
+      "en": "Normal verbs take [-t] with [er]: [er kocht]. Modal verbs do not: [er kann], [er muss], [er will]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "modalverben-1",
+      "kind": "gap",
+      "de": "Tut mir leid, meine Tochter ___ heute nicht kommen.",
+      "answer": "kann",
+      "distractors": ["kannt", "können"],
+      "meaning": {
+        "tr": "Kusura bakma, kızım bugün gelemiyor.",
+        "en": "I'm sorry, my daughter can't come today."
+      },
+      "explanation": {
+        "tr": "[meine Tochter] = [sie], biçimi [kann] olur. Modal fiil bu kişide [-t] almaz.",
+        "en": "[meine Tochter] is [sie], so the form is [kann]. Modal verbs have no [-t] here."
+      }
+    },
+    {
+      "id": "modalverben-2",
+      "kind": "build",
+      "right": ["meine Chefin sagt, | dass | ich | früher | gehen | darf."],
+      "meaning": {
+        "tr": "Patronum daha erken çıkabileceğimi söylüyor.",
+        "en": "My boss says that I may leave early."
+      },
+      "explanation": {
+        "tr": "İzin için [dürfen] kullanılır, [ich] ile biçimi [darf] olur. [dass] çekimli fiili sona iter, bu yüzden [darf], [gehen] fiilinin de arkasındadır.",
+        "en": "For permission, use [dürfen], and with [ich] the form is [darf]. [dass] pushes it to the very end, even behind [gehen]."
+      }
+    },
+    {
+      "id": "modalverben-3",
+      "kind": "mistake",
+      "wrong": "Wir müssen vor dem Auszug alle Fenster [putzt].",
+      "right": "Wir müssen vor dem Auszug alle Fenster [putzen].",
+      "meaning": {
+        "tr": "Evden çıkmadan önce bütün camları silmemiz gerekiyor.",
+        "en": "We have to clean all the windows before we move out."
+      },
+      "explanation": {
+        "tr": "Çekilen fiil [müssen], ikinci fiil çekilmez. Yalın haliyle en sonda durur: [putzen].",
+        "en": "[müssen] is the verb that changes. The second verb stays in its basic form at the end: [putzen]."
+      }
+    },
+    {
+      "id": "modalverben-4",
+      "kind": "reply",
+      "de": "Muss ich das Formular heute noch abgeben?",
+      "answer": "Nein, das musst du nicht. Morgen reicht auch.",
+      "distractors": [
+        "Nein, das darfst du nicht. Morgen reicht auch.",
+        "Nein, das muss du nicht. Morgen reicht auch."
+      ],
+      "meaning": {
+        "tr": "Formu bugün teslim etmem şart mı?",
+        "en": "Do I have to hand in the form today?"
+      },
+      "explanation": {
+        "tr": "“Gerek yok” demek istiyorsun: [du musst nicht]. [du darfst nicht] yasak anlamına gelir, [muss] ise [du] ile kullanılmaz.",
+        "en": "You want to say “you don't have to”: [du musst nicht]. [du darfst nicht] means it is forbidden, and [muss] does not go with [du]."
+      }
+    },
+    {
+      "id": "modalverben-5",
+      "kind": "gap",
+      "de": "Früher ___ ich nachts arbeiten, heute habe ich feste Zeiten.",
+      "answer": "musste",
+      "distractors": ["müsste", "gemusst"],
+      "meaning": {
+        "tr": "Eskiden geceleri çalışmak zorundaydım, şimdi sabit saatlerim var.",
+        "en": "I used to have to work nights, now I have fixed hours."
+      },
+      "explanation": {
+        "tr": "[Früher] geçmişi gösterir, geçmişte noktalar gider: [musste]. [müsste] geçmiş değildir, gerçek olmayan bir durumu anlatır.",
+        "en": "[Früher] shows that it is the past, and in the past the dots disappear: [musste]. [müsste] means “would have to”."
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "slug": "adjektive",
+  "group": "cases",
+  "order": 8,
+  "status": "draft",
+  "title": { "tr": "Sıfatlar ve karşılaştırma", "en": "Adjectives and comparisons" },
+  "description": {
+    "tr": "Yeni daire, daha ucuz bilet, en iyi kafe: sıfata doğru eki ver.",
+    "en": "A new flat, a cheaper ticket, the best café: give adjectives the right ending."
+  },
+  "trick": {
+    "tr": "Türkçede sıfat değişmez, Almancada ismin önünde ek alır. [der, die, das] sonrası ek [-e] ya da [-en] olur, emin değilsen [-en] iyi bir tahmindir.",
+    "en": "An adjective before a noun needs an ending. After [der, die, das], it is [-e] or [-en]. If you are not sure, [-en] is a good guess."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[der, die, das] sonrası", "en": "After [der, die, das]" },
+      "text": {
+        "tr": "Artikel cinsiyeti zaten gösteriyor, sıfata [-e] ya da [-en] yeter. Sıfat isimden önce değil de fiilden sonraysa ek almaz: [Das Auto ist neu].",
+        "en": "The article already shows the gender, so [-e] or [-en] is enough. After a verb like [sein], the adjective has no ending: [Das Auto ist neu]."
+      },
+      "table": {
+        "columns": [
+          "",
+          { "tr": "eril", "en": "masc." },
+          { "tr": "dişil", "en": "fem." },
+          { "tr": "nötr", "en": "neuter" },
+          { "tr": "çoğul", "en": "plural" }
+        ],
+        "rows": [
+          ["Nom.", "-e", "-e", "-e", "-en"],
+          ["Akk.", "-en", "-e", "-e", "-en"],
+          ["Dat.", "-en", "-en", "-en", "-en"],
+          ["Gen.", "-en", "-en", "-en", "-en"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Die kleine Wohnung] ist leider schon weg.",
+          "tr": "Küçük daire maalesef çoktan gitmiş.",
+          "en": "Unfortunately, the small flat is already gone."
+        },
+        {
+          "de": "Ich nehme [den blauen Pullover].",
+          "tr": "Mavi kazağı alıyorum.",
+          "en": "I'll take the blue jumper."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[ein, kein, mein] sonrası", "en": "After [ein, kein, mein]" },
+      "text": {
+        "tr": "[ein] cinsiyeti göstermiyorsa bunu sıfat yapar: [ein neuer Job, ein neues Auto]. Öbür ekler tablodaki gibidir, artikel hiç yoksa sıfat artikelin ekini alır: [das Brot, frisches Brot].",
+        "en": "If [ein] does not show the gender, the adjective does: [ein neuer Job, ein neues Auto]. All other endings are as in the table, and with no article, the adjective takes over its ending: [das Brot, frisches Brot]."
+      },
+      "examples": [
+        {
+          "de": "Das ist [ein gutes Angebot].",
+          "tr": "Bu iyi bir teklif.",
+          "en": "That is a good offer."
+        },
+        {
+          "de": "Wir suchen [einen ruhigen Platz] am Fenster.",
+          "tr": "Pencere kenarında sakin bir yer arıyoruz.",
+          "en": "We are looking for a quiet seat by the window."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Karşılaştır: [-er als], [so ... wie]",
+        "en": "Compare: [-er als], [so ... wie]"
+      },
+      "text": {
+        "tr": "“Daha” için sıfata [-er] ekle ve ardından [als] kullan. Eşitlikte sıfat değişmez: [so ... wie].",
+        "en": "Add [-er] to the adjective and use [als] after it. If two things are equal, the adjective does not change: [so ... wie]."
+      },
+      "examples": [
+        {
+          "de": "Der Bus ist [billiger als] das Taxi.",
+          "tr": "Otobüs taksiden daha ucuz.",
+          "en": "The bus is cheaper than the taxi."
+        },
+        {
+          "de": "Mein Sohn ist schon [so groß wie] ich.",
+          "tr": "Oğlum şimdiden benim kadar uzun.",
+          "en": "My son is already as tall as me."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "En iyisi: [am besten]", "en": "The best: [am besten]" },
+      "text": {
+        "tr": "“En” anlamı [am ... -sten] ile kurulur, [am schnellsten] gibi. İsmin önünde ise [der, die, das] kullanılır: [der schnellste Weg].",
+        "en": "For “the most”, use [am ... -sten], as in [am schnellsten]. Before a noun, use [der, die, das] instead: [der schnellste Weg]."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Sıfat", "en": "Adjective" },
+          { "tr": "daha", "en": "more" },
+          { "tr": "en", "en": "most" }
+        ],
+        "rows": [
+          ["gut", "besser", "am besten"],
+          ["viel", "mehr", "am meisten"],
+          ["gern", "lieber", "am liebsten"],
+          ["groß", "größer", "am größten"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Mit dem Fahrrad bin ich [am schnellsten].",
+          "tr": "En hızlı bisikletle gidiyorum.",
+          "en": "I'm fastest by bike."
+        },
+        {
+          "de": "Das ist [das beste Café] in unserer Straße.",
+          "tr": "Bu, sokağımızdaki en iyi kafe.",
+          "en": "This is the best café in our street."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Mein Bruder ist älter [wie] ich.",
+    "right": "Mein Bruder ist älter [als] ich.",
+    "why": {
+      "tr": "[-er] varsa ardından [als] gelir: [älter als]. [wie] eşitlik içindir: [so alt wie]. Konuşurken [älter wie] duyabilirsin, ama standart değildir.",
+      "en": "After [-er], use [als]: [älter als]. [wie] is for equal things: [so alt wie]. You may hear [älter wie] in casual speech, but it is not standard."
+    }
+  },
+  "exercises": [
+    {
+      "id": "adjektive-1",
+      "kind": "gap",
+      "de": "Der ___ Aufzug ist schon wieder kaputt.",
+      "answer": "alte",
+      "distractors": ["alter", "alten"],
+      "meaning": { "tr": "Eski asansör yine bozuk.", "en": "The old lift is broken again." },
+      "explanation": {
+        "tr": "Asansör özne, yani Nom. [Der] cinsiyeti gösterdiği için sıfata [-e] yeter: [der alte Aufzug].",
+        "en": "The lift is the subject, so it is Nom. [Der] already shows the gender, and [-e] is enough: [der alte Aufzug]."
+      }
+    },
+    {
+      "id": "adjektive-2",
+      "kind": "mistake",
+      "wrong": "Meine Küche ist so [größer] wie dein Wohnzimmer.",
+      "right": "Meine Küche ist so [groß] wie dein Wohnzimmer.",
+      "meaning": {
+        "tr": "Mutfağım senin oturma odan kadar büyük.",
+        "en": "My kitchen is as big as your living room."
+      },
+      "explanation": {
+        "tr": "[so ... wie] eşitlik söyler, sıfat arada değişmeden durur: [so groß wie].",
+        "en": "[so ... wie] says that two things are equal. The adjective stands in between and does not change: [so groß wie]."
+      }
+    },
+    {
+      "id": "adjektive-3",
+      "kind": "gap",
+      "de": "Ich brauche einen ___ Schreibtisch.",
+      "answer": "größeren",
+      "distractors": ["größerer", "größere"],
+      "meaning": {
+        "tr": "Daha büyük bir çalışma masasına ihtiyacım var.",
+        "en": "I need a bigger desk."
+      },
+      "explanation": {
+        "tr": "“Daha büyük” [größer] olur, isimden önce bir de ek alır. [einen] ile eril Akk. eki [-en] gelir: [größeren].",
+        "en": "“Bigger” is [größer], and before a noun it also needs an ending. With [einen] (masculine, Akk.), that is [-en]: [größeren]."
+      }
+    },
+    {
+      "id": "adjektive-4",
+      "kind": "reply",
+      "de": "Welchen Zug nehmen wir?",
+      "answer": "Den um neun, der ist schneller als der andere.",
+      "distractors": [
+        "Den um neun, der ist mehr schnell als der andere.",
+        "Den um neun, der ist am schneller."
+      ],
+      "meaning": { "tr": "Hangi trene binelim?", "en": "Which train shall we take?" },
+      "explanation": {
+        "tr": "“Daha hızlı” için [mehr] kullanılmaz, sıfata [-er] eklenir: [schneller als]. [am] ise [-sten] ister: [am schnellsten].",
+        "en": "For “faster”, do not use [mehr], add [-er] to the adjective: [schneller als]. [am] needs [-sten]: [am schnellsten]."
+      }
+    },
+    {
+      "id": "adjektive-5",
+      "kind": "build",
+      "right": [
+        "wer | kocht | in eurer Familie | am besten?",
+        "wer | kocht | am besten | in eurer Familie?",
+        "wer | in eurer Familie | kocht | am besten?"
+      ],
+      "meaning": {
+        "tr": "Ailenizde en iyi kim yemek yapıyor?",
+        "en": "Who is the best cook in your family?"
+      },
+      "explanation": {
+        "tr": "[gut] için “en iyi” [am besten] olur. Çekimli fiil [kocht] 2. sıradadır, [wer in eurer Familie] de tek bir yer sayılır.",
+        "en": "The highest form of [gut] is [am besten]. The verb [kocht] is second, and [wer in eurer Familie] also counts as one place."
+      }
+    }
+  ]
+}

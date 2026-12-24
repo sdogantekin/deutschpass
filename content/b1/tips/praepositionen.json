@@ -1,0 +1,208 @@
+{
+  "slug": "praepositionen",
+  "group": "cases",
+  "order": 13,
+  "status": "draft",
+  "title": { "tr": "Edatlar ve yön", "en": "Prepositions and direction" },
+  "description": {
+    "tr": "Nerede, nereye, ne zamandan beri? Küçük kelimeler, büyük fark.",
+    "en": "Where, where to, since when? Small words that make a big difference."
+  },
+  "trick": {
+    "tr": "[in], [auf], [an] gibi edatlarda sor: nerede? Dativ. Nereye? Akkusativ. Hareket tek başına yetmez: [Wir tanzen in der Küche], hep mutfaktayız.",
+    "en": "With [in], [auf], or [an], ask: where? Dative. Where to? Accusative. Movement alone is not enough: [Wir tanzen in der Küche]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Hali sabit edatlar", "en": "Prepositions with a fixed case" },
+      "text": {
+        "tr": "Bu edatlarda nerede ya da nereye diye sormana gerek yok, halleri değişmez. Konuşurken [wegen] ve [trotz] ile Dativ de duyarsın.",
+        "en": "With these, you do not have to ask where or where to, the case stays the same. In conversation, you also hear the dative after [wegen] and [trotz]."
+      },
+      "table": {
+        "columns": [{"tr": "Hal", "en": "Case"}, {"tr": "Edatlar", "en": "Prepositions"}],
+        "rows": [
+          ["Akk.", "durch, für, gegen, ohne, um"],
+          ["Dat.", "aus, bei, mit, nach, seit, von, zu"],
+          ["Gen.", "wegen, trotz, während"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich bin [ohne den Schlüssel] rausgegangen.",
+          "tr": "Anahtarı almadan dışarı çıktım.",
+          "en": "I went out without the key."
+        },
+        {
+          "de": "[Nach dem Kurs] trinken wir noch einen Tee.",
+          "tr": "Kurstan sonra bir çay daha içiyoruz.",
+          "en": "After class, we'll have a cup of tea."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Nerede? Nereye?", "en": "Where? Where to?" },
+      "text": {
+        "tr": "[an, auf, hinter, in, neben, über, unter, vor, zwischen] iki hal alabilir. Yer söylerken nerede? Dat., nereye? Akk.",
+        "en": "[an, auf, hinter, in, neben, über, unter, vor, zwischen] can take two cases. For places: where? Dat., where to? Akk."
+      },
+      "examples": [
+        {
+          "de": "Der Ball liegt [unter dem Schrank].",
+          "tr": "Top dolabın altında duruyor.",
+          "en": "The ball is under the cupboard."
+        },
+        {
+          "de": "Der Ball ist [unter den Schrank] gerollt.",
+          "tr": "Top dolabın altına yuvarlandı.",
+          "en": "The ball rolled under the cupboard."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "“-e gitmek”: [nach], [in], [zu]", "en": "Going “to”: [nach], [in], [zu]" },
+      "text": {
+        "tr": "Türkçedeki “-e” eki için Almancada üç ayrı edat var. Hangisinin geleceğini gidilen yer belirler.",
+        "en": "English “to” has three common translations in German. The place you go to decides which one you need."
+      },
+      "table": {
+        "columns": [{"tr": "Örnek", "en": "Example"}, {"tr": "Ne için?", "en": "Used for"}],
+        "rows": [
+          ["nach Köln", {"tr": "şehir, artikelsiz ülke", "en": "city, country without an article"}],
+          ["in die Schweiz", {"tr": "artikelli ülke", "en": "country with an article"}],
+          ["zum Arzt", {"tr": "kişi, iş, kurum", "en": "person, work, office"}],
+          ["nach Hause", {"tr": "eve", "en": "home (going there)"}],
+          ["zu Hause", {"tr": "evde", "en": "at home"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Im Sommer fliegen wir [in die Türkei].",
+          "tr": "Yazın Türkiye'ye uçuyoruz.",
+          "en": "In summer, we are flying to Turkey."
+        },
+        {
+          "de": "Ich muss noch schnell [zur Apotheke].",
+          "tr": "Hemen bir eczaneye gitmem lazım.",
+          "en": "I just need to go to the pharmacy."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Zaman: [seit], [vor], [in]", "en": "Time: [seit], [vor], [in]" },
+      "text": {
+        "tr": "[seit] ile durum bugün de sürüyor, fiil genelde şimdiki zamanda kalır. [vor] geçmişe, [in] geleceğe bakar.",
+        "en": "With [seit], the situation still goes on, and the verb usually stays in the present tense. [vor] looks back, [in] looks ahead."
+      },
+      "table": {
+        "columns": [{"tr": "Örnek", "en": "Example"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["seit einem Jahr", {"tr": "bir yıldır", "en": "for a year (until now)"}],
+          ["vor einem Jahr", {"tr": "bir yıl önce", "en": "a year ago"}],
+          ["in einem Jahr", {"tr": "bir yıl sonra", "en": "in a year"}],
+          ["am Montag, im Mai", {"tr": "gün: am, ay: im", "en": "day: am, month: im"}],
+          ["um 8 Uhr", {"tr": "saat: um", "en": "time: um"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich [wohne] [seit zwei Jahren] hier.",
+          "tr": "İki yıldır burada oturuyorum.",
+          "en": "I have lived here for two years."
+        },
+        {
+          "de": "[Vor zwei Jahren] [war] ich noch in Ankara.",
+          "tr": "İki yıl önce daha Ankara'daydım.",
+          "en": "Two years ago, I was still in Ankara."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich lerne [vor] einem Jahr Deutsch.",
+    "right": "Ich lerne [seit] einem Jahr Deutsch.",
+    "why": {
+      "tr": "Hâlâ öğreniyorsun, yani “bir yıldır”: [seit]. [vor einem Jahr] “bir yıl önce” demektir.",
+      "en": "You are still learning, so it is [seit]. [vor einem Jahr] means “a year ago”."
+    }
+  },
+  "exercises": [
+    {
+      "id": "praepositionen-1",
+      "kind": "mistake",
+      "wrong": "Morgen fliegt meine Mutter [zu] Istanbul.",
+      "right": "Morgen fliegt meine Mutter [nach] Istanbul.",
+      "meaning": {
+        "tr": "Annem yarın İstanbul'a uçuyor.",
+        "en": "My mother is flying to Istanbul tomorrow."
+      },
+      "explanation": {
+        "tr": "Şehirlere [nach] ile gidilir. [zu] kişiler ve kurumlar içindir: [zum Arzt].",
+        "en": "You go to a city with [nach]. [zu] is for people and offices: [zum Arzt]."
+      }
+    },
+    {
+      "id": "praepositionen-2",
+      "kind": "gap",
+      "de": "Stell die Blumen bitte auf ___ Balkon.",
+      "answer": "den",
+      "distractors": ["dem", "der"],
+      "meaning": {
+        "tr": "Çiçekleri balkona koy lütfen.",
+        "en": "Please put the flowers on the balcony."
+      },
+      "explanation": {
+        "tr": "Nereye koyacaksın? Balkona: Akkusativ. [der Balkon] bu yüzden [auf den Balkon] olur.",
+        "en": "Where to? Onto the balcony: accusative. So [der Balkon] becomes [auf den Balkon]."
+      }
+    },
+    {
+      "id": "praepositionen-3",
+      "kind": "gap",
+      "de": "Meine Frau wartet vor ___ Supermarkt auf mich.",
+      "answer": "dem",
+      "distractors": ["den", "der"],
+      "meaning": {
+        "tr": "Eşim beni süpermarketin önünde bekliyor.",
+        "en": "My wife is waiting for me in front of the supermarket."
+      },
+      "explanation": {
+        "tr": "Nerede bekliyor? Süpermarketin önünde: Dativ. [der Supermarkt] bu yüzden [vor dem Supermarkt] olur.",
+        "en": "Where is she waiting? In front of it: dative. So [der Supermarkt] becomes [vor dem Supermarkt]."
+      }
+    },
+    {
+      "id": "praepositionen-4",
+      "kind": "reply",
+      "de": "Wie lange arbeitest du schon hier?",
+      "answer": "Seit einem halben Jahr.",
+      "distractors": ["Vor einem halben Jahr.", "In einem halben Jahr."],
+      "meaning": {
+        "tr": "Ne kadardır burada çalışıyorsun?",
+        "en": "How long have you been working here?"
+      },
+      "explanation": {
+        "tr": "Hâlâ burada çalışıyorsun: [seit]. [Vor] ile “altı ay önce”, [In] ile “altı ay sonra” demiş olursun.",
+        "en": "You still work here: [seit]. [Vor] would mean “six months ago”, and [In] would mean “in six months”."
+      }
+    },
+    {
+      "id": "praepositionen-5",
+      "kind": "build",
+      "right": [
+        "vor einer Woche | ist | mein Bruder | nach Köln gezogen.",
+        "mein Bruder | ist | vor einer Woche | nach Köln gezogen.",
+        "nach Köln gezogen | ist | mein Bruder | vor einer Woche.",
+        "nach Köln gezogen | ist | vor einer Woche | mein Bruder."
+      ],
+      "meaning": {
+        "tr": "Erkek kardeşim bir hafta önce Köln'e taşındı.",
+        "en": "My brother moved to Cologne a week ago."
+      },
+      "explanation": {
+        "tr": "“Bir hafta önce” [vor einer Woche] olur, edat Türkçedekinin tersine başta durur. Şehre taşınırken de [nach] kullanılır.",
+        "en": "“A week ago” is [vor einer Woche]: the preposition comes first. When you move to a city, use [nach]."
+      }
+    }
+  ]
+}

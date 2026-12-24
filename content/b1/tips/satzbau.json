@@ -189,8 +189,8 @@
         "en": "If the bus doesn't come, I'll take a taxi."
       },
       "explanation": {
-        "tr": "[wenn] fiili sona iter: [nicht kommt]. Bu bölüm baştaysa virgülden sonra hemen [nehme] gelir: fiil, virgül, fiil.",
-        "en": "[wenn] pushes its verb to the end: [nicht kommt]. If this part comes first, [nehme] follows right after the comma."
+        "tr": "[wenn] fiili sona iter: [nicht kommt]. [wenn] bölümünü ana cümleden her zaman bir virgül ayırır. Bu bölüm baştaysa virgülden hemen sonra [nehme] gelir.",
+        "en": "[wenn] pushes its verb to the end: [nicht kommt]. A comma always separates the [wenn] part from the rest. If this part comes first, [nehme] follows right after the comma."
       }
     }
   ]

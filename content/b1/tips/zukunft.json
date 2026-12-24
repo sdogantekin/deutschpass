@@ -1,0 +1,201 @@
+{
+  "slug": "zukunft",
+  "group": "verbs",
+  "order": 3,
+  "status": "draft",
+  "title": { "tr": "Gelecek ve tahmin", "en": "Future and guesses" },
+  "description": {
+    "tr": "Planını, sözünü ve tahminini söyle. Çoğu zaman şimdiki zaman bile yeter.",
+    "en": "Talk about plans, promises, and guesses. Often the present tense is enough."
+  },
+  "trick": {
+    "tr": "Her “-ecek” için [werden] arama. Zaman sözü varsa şimdiki zaman çoğu kez yeter: [Ich komme morgen] = yarın geleceğim.",
+    "en": "[ich will] does not mean “I will”, it means “I want to”. For plans, the present tense with a time word is often enough: [Ich komme morgen]."
+  },
+  "rules": [
+    {
+      "title": {
+        "tr": "Plan: şimdiki zaman + zaman sözü",
+        "en": "Plans: present tense + time word"
+      },
+      "text": {
+        "tr": "Plan belliyse şimdiki zaman yeter. Gelecekten söz ettiğini zaman sözü gösterir.",
+        "en": "If the plan is clear, the present tense is enough. The time word shows that you mean the future."
+      },
+      "table": {
+        "columns": [{"tr": "Zaman sözü", "en": "Time word"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["bald", {"tr": "yakında", "en": "soon"}],
+          ["übermorgen", {"tr": "öbür gün", "en": "the day after tomorrow"}],
+          ["am Wochenende", {"tr": "hafta sonu", "en": "at the weekend"}],
+          ["nächsten Monat", {"tr": "gelecek ay", "en": "next month"}],
+          ["in zwei Wochen", {"tr": "iki hafta sonra", "en": "in two weeks"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Nächsten Monat] [ziehe] ich mit meiner Freundin zusammen.",
+          "tr": "Gelecek ay kız arkadaşımla aynı eve çıkıyorum.",
+          "en": "Next month, I'm moving in with my girlfriend."
+        },
+        {
+          "de": "Wir [heiraten] [in zwei Wochen].",
+          "tr": "İki hafta sonra evleniyoruz.",
+          "en": "We're getting married in two weeks."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[werden]: söz ve niyet", "en": "[werden]: promises and intentions" },
+      "text": {
+        "tr": "[werden] çekilir, asıl fiil yalın haliyle en sona gider. Bu biçim, yani Futur I, söz verirken ya da niyetini vurgularken çok işe yarar.",
+        "en": "[werden] changes with the person, and the main verb goes to the end in its basic form. This form, Futur I, is useful for promises and firm intentions."
+      },
+      "table": {
+        "columns": [{"tr": "Kişi", "en": "Person"}, "werden"],
+        "rows": [
+          ["ich", "werde"],
+          ["du", "wirst"],
+          ["er/sie/es", "wird"],
+          ["wir", "werden"],
+          ["ihr", "werdet"],
+          ["sie/Sie", "werden"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich [werde] dich jeden Tag [anrufen].",
+          "tr": "Seni her gün arayacağım.",
+          "en": "I will call you every day."
+        },
+        {
+          "de": "Ab Januar [werden] wir weniger Geld [ausgeben].",
+          "tr": "Ocaktan itibaren daha az para harcayacağız.",
+          "en": "From January on, we will spend less money."
+        },
+        {
+          "de": "Ich verspreche dir, [dass] ich pünktlich [sein werde].",
+          "tr": "Sana söz veriyorum, tam vaktinde orada olacağım.",
+          "en": "I promise you that I will be on time."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Tahmin: [wohl], [wahrscheinlich]",
+        "en": "Guesses: [wohl], [wahrscheinlich]"
+      },
+      "text": {
+        "tr": "[werden] ile birlikte [wohl] ya da [wahrscheinlich] (muhtemelen) tahmin anlatır. Bu tahmin şu anla ilgili de olabilir: “evdedir” gibi.",
+        "en": "[werden] with [wohl] or [wahrscheinlich] (probably) expresses a guess. The guess can also be about now, as in “she'll be at home”."
+      },
+      "examples": [
+        {
+          "de": "Lisa geht nicht ans Telefon. Sie [wird wohl] noch [arbeiten].",
+          "tr": "Lisa telefona çıkmıyor. Hâlâ çalışıyordur.",
+          "en": "Lisa isn't answering her phone. She'll still be at work."
+        },
+        {
+          "de": "Morgen [wird] es [wahrscheinlich] [regnen].",
+          "tr": "Yarın muhtemelen yağmur yağacak.",
+          "en": "It will probably rain tomorrow."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Dilek mi, kararlı istek mi?", "en": "A wish or a firm goal?" },
+      "text": {
+        "tr": "[Ich möchte] bir dileği nazikçe söyler, [ich will] kararlı bir isteği anlatır. İkisi de kendi başına gelecek zaman değildir.",
+        "en": "[Ich möchte] expresses a wish politely, [ich will] a firm goal. Neither of them is a future tense."
+      },
+      "examples": [
+        {
+          "de": "Ich [möchte] irgendwann ein Café [eröffnen].",
+          "tr": "Bir gün bir kafe açmak istiyorum.",
+          "en": "I would like to open a café one day."
+        },
+        {
+          "de": "Ich [will] dieses Jahr den Führerschein [machen].",
+          "tr": "Bu yıl ehliyet almak istiyorum, kararlıyım.",
+          "en": "I want to get my driving licence this year."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich werde morgen länger [arbeite].",
+    "right": "Ich werde morgen länger [arbeiten].",
+    "why": {
+      "tr": "Kişiyi zaten [werde] gösteriyor. İkinci fiil çekilmez, yalın haliyle sonda kalır: [arbeiten].",
+      "en": "[werde] already shows the person. The second verb does not change and stays in its basic form at the end: [arbeiten]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "zukunft-1",
+      "kind": "gap",
+      "de": "In drei Wochen ___ die Schulferien.",
+      "answer": "beginnen",
+      "distractors": ["begonnen", "beginnt"],
+      "meaning": {
+        "tr": "Okul tatili üç hafta sonra başlıyor.",
+        "en": "The school holidays start in three weeks."
+      },
+      "explanation": {
+        "tr": "[In drei Wochen] geleceği zaten gösteriyor, şimdiki zaman yeter. [die Schulferien] çoğuldur, o yüzden [beginnen].",
+        "en": "[In drei Wochen] already points to the future, so the present tense is enough. [die Schulferien] is plural, so it is [beginnen]."
+      }
+    },
+    {
+      "id": "zukunft-2",
+      "kind": "gap",
+      "de": "Keine Sorge, ich ___ dir beim Umzug helfen.",
+      "answer": "werde",
+      "distractors": ["wird", "bin"],
+      "meaning": {
+        "tr": "Merak etme, taşınırken sana yardım edeceğim.",
+        "en": "Don't worry, I will help you with the move."
+      },
+      "explanation": {
+        "tr": "Söz veriyorsun: [ich werde] + yalın fiil. [wird] ise [er, sie, es] biçimidir.",
+        "en": "You make a promise: [ich werde] plus the basic form. [wird] is the form for [er, sie, es]."
+      }
+    },
+    {
+      "id": "zukunft-3",
+      "kind": "reply",
+      "de": "Warum ist Paul noch nicht da?",
+      "answer": "Er wird wohl im Stau stehen.",
+      "distractors": ["Er wird wohl im Stau steht.", "Er wohl wird im Stau stehen."],
+      "meaning": { "tr": "Paul neden hâlâ gelmedi?", "en": "Why isn't Paul here yet?" },
+      "explanation": {
+        "tr": "Bu bir tahmin: “trafikte kalmıştır”. [wird] 2. sırada durur, asıl fiil yalın haliyle en sona gider: [stehen].",
+        "en": "This is a guess: “he'll be stuck in traffic”. [wird] is second, and the main verb goes to the end in its basic form: [stehen]."
+      }
+    },
+    {
+      "id": "zukunft-4",
+      "kind": "mistake",
+      "wrong": "Der Zug [werdet] wahrscheinlich ausfallen.",
+      "right": "Der Zug [wird] wahrscheinlich ausfallen.",
+      "meaning": {
+        "tr": "Tren muhtemelen iptal olacak.",
+        "en": "The train will probably be cancelled."
+      },
+      "explanation": {
+        "tr": "[der Zug] yerine [er] diyebilirsin, biçimi de [wird] olur. [werdet] yalnızca [ihr] ile kullanılır.",
+        "en": "You could say [er] instead of [der Zug], and its form is [wird]. [werdet] only goes with [ihr]."
+      }
+    },
+    {
+      "id": "zukunft-5",
+      "kind": "build",
+      "right": ["ich hoffe, | dass | unser Team | gewinnen | wird."],
+      "meaning": { "tr": "Umarım takımımız kazanır.", "en": "I hope that our team will win." },
+      "explanation": {
+        "tr": "[dass] çekimli fiili sona iter. Bu yüzden [wird], asıl fiil [gewinnen] kelimesinin de arkasında durur.",
+        "en": "[dass] pushes the verb that changes to the very end. So [wird] stands even behind the main verb [gewinnen]."
+      }
+    }
+  ]
+}

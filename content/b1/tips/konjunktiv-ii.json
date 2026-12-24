@@ -1,0 +1,191 @@
+{
+  "slug": "konjunktiv-ii",
+  "group": "verbs",
+  "order": 5,
+  "status": "draft",
+  "title": { "tr": "Konjunktiv II: kibarlık ve hayal", "en": "Konjunktiv II: polite and unreal" },
+  "description": {
+    "tr": "Kibarca rica et, hayal kur, tavsiye ver: hepsi aynı küçük biçimle.",
+    "en": "Ask politely, dream, and give advice, all with the same small form."
+  },
+  "trick": {
+    "tr": "Türkçedeki “olurdu, yapardım” gibi düşün: [wäre], [hätte], [würde]. Bu üçüyle rica eder, hayal kurar, tavsiye verirsin.",
+    "en": "Think of “would”: [wäre] is “would be”, [hätte] is “would have”, [würde] is “would”. With these three, you can ask, dream, and give advice."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[würde] ya da kısa biçim", "en": "[würde] or a short form" },
+      "text": {
+        "tr": "Çoğu fiilde [würde] + yalın fiil yeter, yalın fiil sona gider. [sein], [haben] ve modal fiillerde genelde kısa biçim kullanılır.",
+        "en": "For most verbs, [würde] plus the basic form at the end is enough. [sein], [haben], and modal verbs usually have a short form."
+      },
+      "table": {
+        "columns": ["Infinitiv", "Konjunktiv II"],
+        "rows": [
+          ["sein", "ich wäre"],
+          ["haben", "ich hätte"],
+          ["können", "ich könnte"],
+          ["müssen", "ich müsste"],
+          ["sollen", "ich sollte"],
+          ["dürfen", "ich dürfte"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Heute [würde] ich lieber zu Hause [kochen].",
+          "tr": "Bugün evde yemek yapmayı tercih ederdim.",
+          "en": "Today I would rather cook at home."
+        },
+        {
+          "de": "Ein Balkon [wäre] schön.",
+          "tr": "Bir balkon güzel olurdu.",
+          "en": "A balcony would be nice."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Kibar rica ve dilek", "en": "Polite requests and wishes" },
+      "text": {
+        "tr": "[Könnten Sie] ve [Würden Sie] bir ricayı yumuşatır. Bir şey isterken [Ich hätte gern], “rica ediyorum, alabilir miyim” yerine geçer.",
+        "en": "[Könnten Sie] and [Würden Sie] make a request softer. When you want something, say [Ich hätte gern], “I would like”."
+      },
+      "examples": [
+        {
+          "de": "[Könnten Sie] mir sagen, wo das Rathaus ist?",
+          "tr": "Belediye binasının nerede olduğunu söyleyebilir misiniz?",
+          "en": "Could you tell me where the town hall is?"
+        },
+        {
+          "de": "[Ich hätte gern] vier Brötchen und einen Kaffee.",
+          "tr": "Dört küçük ekmek ve bir kahve rica ediyorum.",
+          "en": "I would like four rolls and a coffee."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Gerçek değil: “olsaydı ...”", "en": "Not real: “if I had ...”" },
+      "text": {
+        "tr": "Gerçek olmayan bir koşulda iki tarafta da Konjunktiv II kullan. [wenn] olan tarafta fiil sonda durur.",
+        "en": "If the condition is not real, use Konjunktiv II in both parts. In the part with [wenn], the verb goes to the end."
+      },
+      "examples": [
+        {
+          "de": "[Wenn] die Wohnung billiger [wäre], [würden] wir sie [nehmen].",
+          "tr": "Daire daha ucuz olsaydı tutardık.",
+          "en": "If the flat were cheaper, we would take it."
+        },
+        {
+          "de": "[Wenn] ich fliegen [könnte], [wäre] ich in einer Stunde bei dir.",
+          "tr": "Uçabilseydim bir saat içinde yanında olurdum.",
+          "en": "If I could fly, I would be with you in an hour."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Tavsiye ver", "en": "Give advice" },
+      "text": {
+        "tr": "[Du solltest] nazik bir tavsiyedir. [An deiner Stelle würde ich] “senin yerinde olsam” demektir.",
+        "en": "[Du solltest] is friendly advice. [An deiner Stelle würde ich] means “if I were you, I would”."
+      },
+      "examples": [
+        {
+          "de": "[Du solltest] den Vertrag vorher genau [lesen].",
+          "tr": "Sözleşmeyi önceden dikkatlice okumalısın.",
+          "en": "You should read the contract carefully first."
+        },
+        {
+          "de": "[An deiner Stelle würde ich] den Vermieter [fragen].",
+          "tr": "Senin yerinde olsam ev sahibine sorardım.",
+          "en": "If I were you, I would ask the landlord."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Wenn ich mehr Platz [habe], würde ich ein Klavier kaufen.",
+    "right": "Wenn ich mehr Platz [hätte], würde ich ein Klavier kaufen.",
+    "why": {
+      "tr": "Yeterli yer yok, yani bu bir hayal. O zaman iki tarafta da Konjunktiv II gerekir: [hätte ... würde].",
+      "en": "There is not enough space, so this is only a dream. Then both parts need Konjunktiv II: [hätte ... würde]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "konjunktiv-ii-1",
+      "kind": "gap",
+      "de": "___ Sie bitte das Fenster schließen?",
+      "answer": "Könnten",
+      "distractors": ["Konnten", "Könnte"],
+      "meaning": {
+        "tr": "Pencereyi kapatabilir misiniz lütfen?",
+        "en": "Could you close the window, please?"
+      },
+      "explanation": {
+        "tr": "Kibar biçimde noktalar kalır: [Könnten Sie]. [Konnten] geçmiş zamandır, [Könnte] ise [Sie] ile kullanılmaz.",
+        "en": "The polite form keeps its dots: [Könnten Sie]. [Konnten] is the past, and [Könnte] does not go with [Sie]."
+      }
+    },
+    {
+      "id": "konjunktiv-ii-2",
+      "kind": "mistake",
+      "wrong": "Ich [wurde] gern öfter schwimmen gehen.",
+      "right": "Ich [würde] gern öfter schwimmen gehen.",
+      "meaning": {
+        "tr": "Daha sık yüzmeye gitmek isterdim.",
+        "en": "I would like to go swimming more often."
+      },
+      "explanation": {
+        "tr": "Burada iki nokta anlamı değiştirir. [würde] bir dilek söyler, [wurde] ise geçmiş zamandır.",
+        "en": "The two dots change the meaning. [würde] expresses a wish, but [wurde] is a past form."
+      }
+    },
+    {
+      "id": "konjunktiv-ii-3",
+      "kind": "gap",
+      "de": "Wenn wir einen Garten ___, würden wir Tomaten pflanzen.",
+      "answer": "hätten",
+      "distractors": ["wären", "würden"],
+      "meaning": {
+        "tr": "Bahçemiz olsaydı domates ekerdik.",
+        "en": "If we had a garden, we would grow tomatoes."
+      },
+      "explanation": {
+        "tr": "Bahçeniz yok, bu bir hayal. [haben] fiilinin kısa biçimi [hätten] olur, [wären] ise [sein] fiilinden gelir.",
+        "en": "You do not have a garden, this is a dream. The short form of [haben] is [hätten], while [wären] comes from [sein]."
+      }
+    },
+    {
+      "id": "konjunktiv-ii-4",
+      "kind": "build",
+      "right": [
+        "wenn | es | wärmer wäre, | würden | wir | draußen essen.",
+        "wir | würden | draußen essen, | wenn | es | wärmer wäre.",
+        "draußen essen | würden | wir, | wenn | es | wärmer wäre.",
+        "wir | würden, | wenn | es | wärmer wäre, | draußen essen."
+      ],
+      "meaning": {
+        "tr": "Hava daha sıcak olsaydı dışarıda yerdik.",
+        "en": "If it were warmer, we would eat outside."
+      },
+      "explanation": {
+        "tr": "Hava sıcak değil, bu yüzden iki tarafta da Konjunktiv II var: [wäre] ve [würden]. [wenn] bölümü baştaysa virgülden hemen sonra [würden] gelir.",
+        "en": "It is not warm, so both parts need Konjunktiv II: [wäre] and [würden]. If the [wenn] part comes first, [würden] follows right after the comma."
+      }
+    },
+    {
+      "id": "konjunktiv-ii-5",
+      "kind": "reply",
+      "de": "Ich habe schon seit Tagen Rückenschmerzen.",
+      "answer": "An deiner Stelle würde ich einen Termin machen.",
+      "distractors": [
+        "An deiner Stelle ich würde einen Termin machen.",
+        "An deiner Stelle würde ich einen Termin gemacht."
+      ],
+      "meaning": { "tr": "Günlerdir sırtım ağrıyor.", "en": "My back has been hurting for days." },
+      "explanation": {
+        "tr": "[An deiner Stelle] 1. sırayı doldurur, hemen ardından [würde] gelir. Sonda yalın fiil durur: [machen], [gemacht] değil.",
+        "en": "[An deiner Stelle] fills the first place, so [würde] comes next. The basic form stands at the end: [machen], not [gemacht]."
+      }
+    }
+  ]
+}

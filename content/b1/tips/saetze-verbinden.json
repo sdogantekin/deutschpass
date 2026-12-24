@@ -1,0 +1,198 @@
+{
+  "slug": "saetze-verbinden",
+  "group": "sentences",
+  "order": 12,
+  "status": "draft",
+  "title": { "tr": "Cümleleri bağlamak", "en": "Linking sentences" },
+  "description": {
+    "tr": "Bu yüzden, yine de, hem ... hem de: kısa cümlelerden akıcı bir konuşma kur.",
+    "en": "So, still, both ... and: turn short sentences into fluent speech."
+  },
+  "trick": {
+    "tr": "Üç kelime, fiil için üç ayrı yer: [denn ich bin müde], [weil ich müde bin], [deshalb bin ich müde].",
+    "en": "Three linking words, three places for the verb: [denn ich bin müde], [weil ich müde bin], [deshalb bin ich müde]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Yer kaplamayanlar", "en": "Words that take no place" },
+      "text": {
+        "tr": "[und, aber, oder, denn, sondern] kelime sırasını değiştirmez. [sondern] bir olumsuzluğu düzeltir: “o değil, bu”.",
+        "en": "[und, aber, oder, denn, sondern] do not change the word order. [sondern] corrects something negative: “not this, but that”."
+      },
+      "examples": [
+        {
+          "de": "Ich komme gern, [aber] ich [habe] nur eine Stunde Zeit.",
+          "tr": "Seve seve gelirim ama sadece bir saatim var.",
+          "en": "I'd love to come, but I only have an hour."
+        },
+        {
+          "de": "Wir ziehen [nicht] nach Bonn, [sondern] nach Mainz.",
+          "tr": "Bonn'a değil, Mainz'a taşınıyoruz.",
+          "en": "We are not moving to Bonn, but to Mainz."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "1. sıraya oturanlar", "en": "Words that take the first place" },
+      "text": {
+        "tr": "Bu kelimeler başta durursa 1. sırayı doldurur. Hemen ardından fiil, sonra özne gelir.",
+        "en": "If these words come first, they fill the first place. The verb follows at once, and then the subject."
+      },
+      "table": {
+        "columns": [{"tr": "Kelime", "en": "Word"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["deshalb, deswegen", {"tr": "bu yüzden", "en": "that is why, so"}],
+          ["trotzdem", {"tr": "yine de", "en": "still, nevertheless"}],
+          ["sonst", {"tr": "yoksa", "en": "otherwise"}],
+          ["außerdem", {"tr": "ayrıca", "en": "besides"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Der Aufzug ist kaputt, [deshalb nehmen] wir die Treppe.",
+          "tr": "Asansör bozuk, bu yüzden merdiveni kullanıyoruz.",
+          "en": "The lift is broken, so we are taking the stairs."
+        },
+        {
+          "de": "Der Film dauert drei Stunden. [Trotzdem ist] er nie langweilig.",
+          "tr": "Film üç saat sürüyor. Yine de hiç sıkıcı değil.",
+          "en": "The film is three hours long. Still, it is never boring."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Sırayla anlat", "en": "Tell it step by step" },
+      "text": {
+        "tr": "Bir olayı ya da planı anlatırken bu kelimeler dinleyene yol gösterir. Başta durduklarında onlardan sonra da hemen fiil gelir.",
+        "en": "These words guide your listener through a story or a plan. If they come first, the verb follows at once here too."
+      },
+      "table": {
+        "columns": [{"tr": "Kelime", "en": "Word"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["zuerst", {"tr": "önce, ilk olarak", "en": "first"}],
+          ["dann", {"tr": "sonra", "en": "then"}],
+          ["danach", {"tr": "ondan sonra", "en": "after that"}],
+          ["schließlich", {"tr": "en sonunda", "en": "finally"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Zuerst rufe] ich den Arzt an, [dann hole] ich das Rezept.",
+          "tr": "Önce doktoru arıyorum, sonra reçeteyi alıyorum.",
+          "en": "First I'll call the doctor, then I'll pick up the prescription."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İkili bağlaçlar", "en": "Pairs" },
+      "text": {
+        "tr": "Bu çiftlerin iki parçasını birlikte öğren. [je ... desto] özeldir: ilk bölümde fiil sonda durur, ikincide [desto besser] gibi bir ifadeden hemen sonra gelir.",
+        "en": "Learn both halves together. [je ... desto] is special: in the first part, the verb goes to the end, in the second, it follows a phrase like [desto besser]."
+      },
+      "table": {
+        "columns": [{"tr": "Çift", "en": "Pair"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["sowohl ... als auch", {"tr": "hem ... hem de", "en": "both ... and"}],
+          ["entweder ... oder", {"tr": "ya ... ya da", "en": "either ... or"}],
+          ["weder ... noch", {"tr": "ne ... ne de", "en": "neither ... nor"}],
+          ["zwar ... aber", {"tr": "gerçi ... ama", "en": "it is true ... but"}],
+          ["je ... desto", {"tr": "ne kadar ... o kadar", "en": "the more ... the more"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Wir haben [weder] einen Keller [noch] einen Balkon.",
+          "tr": "Ne bodrumumuz ne de balkonumuz var.",
+          "en": "We have neither a cellar nor a balcony."
+        },
+        {
+          "de": "[Je] länger ich hier [wohne], [desto besser verstehe] ich die Leute.",
+          "tr": "Burada ne kadar uzun yaşarsam insanları o kadar iyi anlıyorum.",
+          "en": "The longer I live here, the better I understand people."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Es ist spät, deshalb [wir fahren] mit dem Taxi.",
+    "right": "Es ist spät, deshalb [fahren wir] mit dem Taxi.",
+    "why": {
+      "tr": "[deshalb] 1. sırayı doldurur, 2. sıra fiilindir. [denn] ile karıştırma: [denn wir fahren] doğrudur.",
+      "en": "[deshalb] fills the first place, and the second one belongs to the verb. Do not mix it up with [denn]: [denn wir fahren] is right."
+    }
+  },
+  "exercises": [
+    {
+      "id": "saetze-verbinden-1",
+      "kind": "gap",
+      "de": "Mein Bruder heißt nicht Jan, ___ Jonas.",
+      "answer": "sondern",
+      "distractors": ["aber", "denn"],
+      "meaning": {
+        "tr": "Erkek kardeşimin adı Jan değil, Jonas.",
+        "en": "My brother's name is not Jan but Jonas."
+      },
+      "explanation": {
+        "tr": "Önce [nicht] var, sonra doğrusu geliyor: “o değil, bu”. Bunun için [sondern] kullanılır.",
+        "en": "First there is [nicht], then comes the correct information: “not this, but that”. For this, German uses [sondern]."
+      }
+    },
+    {
+      "id": "saetze-verbinden-2",
+      "kind": "gap",
+      "de": "Das Auto springt nicht an. ___ nehmen wir den Bus.",
+      "answer": "Deshalb",
+      "distractors": ["Denn", "Weil"],
+      "meaning": {
+        "tr": "Araba çalışmıyor. Bu yüzden otobüse biniyoruz.",
+        "en": "The car won't start. That is why we are taking the bus."
+      },
+      "explanation": {
+        "tr": "Boşluktan hemen sonra fiil geliyor, yani 1. sıra dolmalı: [Deshalb]. [Denn] ve [Weil] bir sonucu değil, nedeni söyler.",
+        "en": "The verb follows at once, so the gap is the first place: [Deshalb]. [Denn] and [Weil] give a reason, not a result."
+      }
+    },
+    {
+      "id": "saetze-verbinden-3",
+      "kind": "mistake",
+      "wrong": "Nimm eine Jacke mit, [deshalb] wird dir kalt.",
+      "right": "Nimm eine Jacke mit, [sonst] wird dir kalt.",
+      "meaning": {
+        "tr": "Yanına bir ceket al, yoksa üşürsün.",
+        "en": "Take a jacket with you, otherwise you'll get cold."
+      },
+      "explanation": {
+        "tr": "Ceket almazsan olacak şeyi söylüyorsun: “yoksa” = [sonst]. [deshalb] ise “bu yüzden” demektir.",
+        "en": "You say what happens without the jacket: “otherwise” is [sonst]. [deshalb] means “that is why”."
+      }
+    },
+    {
+      "id": "saetze-verbinden-4",
+      "kind": "reply",
+      "de": "Arbeitest du samstags oder sonntags?",
+      "answer": "Weder samstags noch sonntags.",
+      "distractors": ["Weder samstags oder sonntags.", "Entweder samstags noch sonntags."],
+      "meaning": {
+        "tr": "Cumartesileri mi çalışıyorsun, pazarları mı?",
+        "en": "Do you work on Saturdays or on Sundays?"
+      },
+      "explanation": {
+        "tr": "“Ne ... ne de” çifti [weder ... noch] olur. [oder] yalnızca [entweder] ile çift kurar.",
+        "en": "“Neither ... nor” is the pair [weder ... noch]. [oder] forms a pair with [entweder]."
+      }
+    },
+    {
+      "id": "saetze-verbinden-5",
+      "kind": "build",
+      "right": ["je wärmer | es | wird, | desto mehr Leute | gehen | schwimmen."],
+      "meaning": {
+        "tr": "Hava ne kadar ısınırsa o kadar çok insan yüzmeye gidiyor.",
+        "en": "The warmer it gets, the more people go swimming."
+      },
+      "explanation": {
+        "tr": "[je] olan bölümde fiil sonda durur: [wird]. İkinci bölümde [desto mehr Leute] 1. sırayı doldurur, hemen ardından [gehen] gelir.",
+        "en": "In the part with [je], the verb goes to the end: [wird]. In the second part, [desto mehr Leute] fills the first place, and [gehen] follows at once."
+      }
+    }
+  ]
+}
