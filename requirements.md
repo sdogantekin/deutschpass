@@ -42,7 +42,7 @@ The product owner has personally passed both the telc B1 exam and the citizenshi
 - i18n: `react-i18next` or similar, for UI strings in `tr` and `en`
 - Static build, deployable to Vercel, Netlify, or Cloudflare Pages
 - Tests: Vitest for logic (exam engine, spaced repetition, data validation)
-- Content lives in the repo as JSON and Markdown files, not in a database
+- Content lives in the repo as JSON files, not in a database
 
 ## 3. Information architecture
 
@@ -169,35 +169,28 @@ type Deck = { id: string; title: { tr: string; en: string; de: string }; descrip
 ### 5.2 Tips and tricks
 
 **Content**
-- Short, practical pages, written from real exam experience. Stored as Markdown with frontmatter in `/content/b1/tips/*.md`.
-- Frontmatter:
-
-```yaml
-title: { en: "...", tr: "..." }
-slug: informal-email-opening-closing
-section: schreiben        # lesen | hoeren | schreiben | sprechen | allgemein
-level: B1
-readingTime: 3
-order: 1
-```
-
-- Each tip page should have: a short explanation, a template or structure, useful German phrases (with TR/EN meaning), a short example, and common mistakes.
+- 20 topics from the owner's own topic sheets, one tip per topic. Topics and rules come from the sheets, example sentences and exercises are original.
+- One structured JSON file per tip in `/content/b1/tips/*.json`. German is written once, explanations in TR and EN. The data model is in `docs/decisions.md`.
+- Five groups: building sentences, verbs and tenses, cases with adjectives and prepositions, everyday topics, writing and speaking.
+- Each tip has: one key trick, two to four short rules with examples (German, TR, EN), one typical mistake, and 5 exercises. Writing and speaking tips also have ready phrases.
 - Language of the page: explanations in TR and EN (user-selectable), German phrases always in German.
 
-**Starter list of tips (the owner will refine these)**
-- Schreiben: informal email (greeting, opening, closing), formal email, asking for something politely, apologizing, giving an opinion, structuring the text so all required points are covered, time management.
-- Sprechen: introducing yourself, structuring the short presentation, phrases for reacting to the partner, planning something together (suggesting, agreeing, disagreeing politely), what to do when you forget a word.
-- Lesen and Hören: time management, how to read the questions first, common traps.
-- Allgemein: exam day checklist, how to practice at home.
+**Exercises**
+- Four kinds: fill the gap, build the sentence, find the mistake, choose the right reply. Tap only, no typing.
+- An explanation after each answer. Each exercise accepts every right answer.
 
 **Features**
-- Tips list with filter by exam section.
-- Copy button for phrase blocks.
-- Mark a tip as read, show progress.
+- Tips list with a heading per group.
+- Copy button for ready phrases.
+- A tip is done after its exercises. Progress is saved and shown.
 
 **Acceptance criteria**
-- Adding a new `.md` file in `/content/b1/tips` makes it appear in the list without code changes.
+- Adding a new file in `/content/b1/tips` makes it appear in the list without code changes.
+- `npm run validate:content` catches broken tips and exercises.
 - Tips render correctly on mobile.
+- Progress saved before M3 survives.
+
+**Later, from the owner's exam experience:** Lesen and Hören, time management, exam day checklist, how to practice at home.
 
 Note: Tips are for the B1 exam in general. Exam formats and timings differ between providers. If a tip depends on them, verify them on the official website of the provider and say which exam the tip is about.
 
@@ -254,7 +247,10 @@ Note: Tips are for the B1 exam in general. Exam formats and timings differ betwe
 - Deck data model, first 8 to 10 decks, flashcard session, SRS, progress
 
 **M3: B1 tips**
-- Markdown pipeline, tips list and page, first 10 to 15 tips
+- Tips list and page, 20 tips with exercises, progress
+
+**M3b: Word game**
+- Guess the German word of a flashcard letter by letter, from its meaning. 6 tries, no hanging figure. Does not change the repeat days of the cards.
 
 **M4: Polish and launch**
 - PWA and offline, SEO, accessibility pass, Lighthouse check, legal pages filled in (including the analytics description), analytics activation, domain and launch

@@ -281,6 +281,48 @@ From the human's feedback after M2e (2026-12-24). The human asked the orchestrat
 | M2f-01 | Descriptions of the 9 decks (TR, EN) | `content-engineer` | DONE | 2 | Optional field `description` as in `requirements.md` 5; one sentence that is true for the words in the deck; checked by the validation script. | Reviewer: `content-verifier`. |
 | M2f-02 | New start screen, first question without a trace | `frontend-dev` | DONE | 1 | D53. At 375 x 629px everything up to the button is in view. No zeros and no jargon for new users. The first question on the home page changes nothing in the saved data. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. For later (UI review): once all words are started, the bar is full and no longer shows progress; the list of decks repeats "40 words" nine times. Approved in round 1 by all three. Also for later: "Done for today" on a deck with all cards started can be wrong if other decks still have cards. The human should read the 9 descriptions. |
 
+## M3: B1 tips (plan approved by the human, 2026-12-24)
+
+Source: 20 topic sheets from the human (2026-12-24), one tip each. They are screenshots outside the repository. The app takes over topics and rules; example sentences and exercises are our own.
+
+**Topics in 5 groups:** building sentences (01 word order, 09 relative clauses, 10 subordinating conjunctions, 11 zu / um ... zu / damit, 12 linking sentences); verbs and tenses (02 past, 03 future and assumptions, 04 modal verbs, 05 Konjunktiv II, 06 passive, 14 verbs with prepositions and reflexive verbs); cases, adjectives, prepositions (07, 08, 13); everyday topics (15 work and training, 16 health, 17 home, environment, transport, 18 travel, media, relationships); writing and speaking (19, 20).
+
+**Each tip:** one key trick, two to four short rules with examples (German, TR, EN), one typical mistake, 5 exercises.
+
+**Decisions, approved by the human on 2026-12-24**
+
+| ID | Question | Decision |
+|----|----------|----------|
+| P12 | Format of the content | One structured JSON file per tip instead of Markdown (requirements 5.2). German is written once, TR and EN cannot drift apart, exercises can be validated, no Markdown library needed. |
+| P13 | Groups | The 5 groups above instead of `lesen, hoeren, schreiben, sprechen, allgemein`. A list with headings instead of a filter. |
+| P14 | Exercises (new, not in the requirements) | 4 kinds: fill the gap, build the sentence, find the mistake, choose the right reply. Tap only, no typing. 5 per tip, 100 in all. |
+| P15 | Saved data | Version 4: which tips are done, and when. Migration from version 3. A tip is done after its exercises, so "mark as read" goes. |
+| P16 | Word game | Own milestone M3b after M3, before M4. |
+
+**Tasks**
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M3-01 | Data model, structure, saved data version 4 | `architect` | PLANNED | 0 | Decision records for P12 to P15; `requirements.md` updated by the orchestrator. | |
+| M3-02 | Validation and 3 pilot tips (01, 14, 20) | `content-engineer` | PLANNED | 0 | A new file appears without code changes; broken data is caught; every exercise has exactly one right answer or lists all right ones; content is `draft`. | Reviewer: `content-verifier` |
+| M3-03 | List of tips and tip page | `frontend-dev` | PLANNED | 0 | Prerendered in TR and EN; tables readable at 320px; copy button for ready phrases (19, 20). | Reviewers: code, UI |
+| M3-04 | Exercises, result, saved progress | `frontend-dev` | PLANNED | 0 | 4 kinds; explanation after each answer; usable by keyboard and screen reader; version 3 data survives. | Reviewers: code, UI, `product-analyst` |
+| | **Checkpoint 1: the human tries 3 tips on the preview** | | | | | |
+| M3-05 | Tips 02 to 08 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |
+| M3-06 | Tips 09 to 13 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |
+| M3-07 | Tips 15 to 19 | `content-engineer` | PLANNED | 0 | As M3-02; 15 to 18 link to the matching decks | Reviewer: `content-verifier` |
+| M3-08 | Entry points | `frontend-dev` | PLANNED | 0 | "Coming soon" is gone on home, B1, and About. | Reviewers: code, UI |
+| M3-09 | Tests of the whole flow, metrics | `qa-tester` | PLANNED | 0 | Migration, exercise logic, flow in both languages. | |
+| | **Checkpoint 2: the human approves M3** | | | | | |
+
+## M3b: Word game (approved as its own milestone after M3, plan follows)
+
+Guess the German word letter by letter, from the meaning. 316 of the 360 cards suit it (one word, 4 to 12 letters, without "sich"). Words that the user already started come first. After the word: article, example sentence. It does not change the repeat days of the cards. 6 tries, without a hanging figure.
+
+## Later: tips for the exam itself
+
+The 20 topics are about language. Nothing covers Lesen, Hören, time management, or the day of the exam (requirements 5.2). They need the human's own experience.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
@@ -294,3 +336,4 @@ From the human's feedback after M2e (2026-12-24). The human asked the orchestrat
 - [x] M2b, M2c, and M2d tried on the preview, merge to `main` approved (2026-12-24)
 - [x] M2e merge to `main` approved (2026-12-24). The M3 plan starts only after the human says so.
 - [x] M2f merge to `main` approved (2026-12-24). M3 still waits for the human.
+- [x] M3 plan and P12 to P16 approved (2026-12-24)
