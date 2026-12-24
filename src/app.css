@@ -70,6 +70,40 @@
   }
 }
 
+/* The HTML has the home page for new users. Until the app knows the progress,
+   others see only a note (D47). Without the app, the page appears after a while. */
+.loading-note {
+  display: none;
+}
+
+html[data-saved] .until-progress {
+  height: 25.5rem; /* about the page of returning users, so the footer hardly moves */
+  overflow: hidden;
+  visibility: hidden;
+  animation: appear 0s 10s forwards;
+}
+
+html[data-saved] .loading-note {
+  display: block;
+  position: absolute;
+  visibility: visible;
+  animation: disappear 0s 10s forwards;
+}
+
+@keyframes appear {
+  to {
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+  }
+}
+
+@keyframes disappear {
+  to {
+    visibility: hidden;
+  }
+}
+
 @layer base {
   /* The page behind an open dialog does not scroll. */
   html:has(dialog[open]) {

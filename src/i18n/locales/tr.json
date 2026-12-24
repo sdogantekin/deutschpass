@@ -1,6 +1,7 @@
 {
   "appName": "Deutschpass",
   "skipLink": "Ana içeriğe geç",
+  "loading": "Yükleniyor…",
   "backLink": {
     "home": "Ana sayfaya dön",
     "test": "Vatandaşlık testine dön",
@@ -36,7 +37,6 @@
     "label": "Eyaletin",
     "hint": "Testteki 33 sorunun 3'ü, ana ikametinin olduğu eyaletle ilgili.",
     "none": "Eyaletini seç",
-    "loading": "Yükleniyor…",
     "change": "Değiştir"
   },
   "question": {
@@ -123,21 +123,23 @@
       "title": "Deutschpass: Alman vatandaşlığına hazırlan",
       "description": "Almanya vatandaşlık testi (Einbürgerungstest) ve Almanca B1 sınavı için Türkçe destekli ücretsiz alıştırmalar. Üyelik gerekmez.",
       "heading": "Alman vatandaşlığına hazırlan",
-      "intro": "Vatandaşlık testine ve B1 sınavına ücretsiz hazırlan. Üyelik gerekmez.",
-      "cards": {
-        "test": "Resmî katalogdaki sorular, Türkçe çeviri ve açıklamalarıyla.",
-        "b1": "Konulara göre kelime kartları. Pratik ipuçları yakında eklenecek."
-      },
-      "progress": {
-        "heading": "Vatandaşlık testindeki ilerlemen",
-        "answered": "Cevapladığın sorular: {{number}}",
-        "more": "Vatandaşlık testine devam et"
-      },
-      "b1Progress": {
-        "heading": "Deutsch B1 bölümündeki ilerlemen",
-        "cards": "Çalıştığın kart sayısı: {{number}}",
-        "more": "Kelime kartlarına devam et"
-      }
+      "intro": "Ücretsiz, üyeliksiz, Türkçe destekli",
+      "question": "Gerçek bir sınav sorusu dene",
+      "next": "Sıradaki soru",
+      "noteBefore": "Başvuru için genellikle ikisi de gerekir:",
+      "noteAfter": "Başka şartlar ve muafiyetler de var.",
+      "bamf": "Resmî bilgi: BAMF (Almanca)",
+      "today": "Bugün",
+      "waiting_one": "{{count}} kart seni bekliyor",
+      "waiting_other": "{{count}} kart seni bekliyor",
+      "left_one": "{{count}} soru kaldı",
+      "left_other": "{{count}} soru kaldı",
+      "allAnswered": "Bütün soruları cevapladın!",
+      "practice": "Soru çöz",
+      "examOver": "Sınavının süresi doldu.",
+      "examResult": "Sonucu gör",
+      "questions": "{{number}} / {{total}} soru",
+      "words": "{{number}} / {{total}} kelime"
     },
     "test": {
       "title": "Vatandaşlık testi (Einbürgerungstest) | Deutschpass",

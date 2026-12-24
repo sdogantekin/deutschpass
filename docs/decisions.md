@@ -1077,7 +1077,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Context: Mockups for new and returning users are approved. The page is prerendered and cannot know who visits.
 - Decision:
   - **Returning** means: at least one entry in `results`, `cards`, or `attempts`, or a running exam (`isReturning(progress)` in `src/progress/progress.ts`). Only a chosen state, a bookmark, or a study place does not count.
-  - **New user:** the parts in the order of the mockup. The note about both requirements says "usually", mentions exemptions, and links to the BAMF page that is recorded in `docs/sources.md`.
+  - **New user:** the parts in the order of the mockup. The note about both requirements says "usually", mentions other requirements and exemptions, and links to the BAMF page that is recorded in `docs/sources.md`.
   - **The question** uses `QuestionView` with `FACTS.firstQuestion`.
     - The first answer is final. The page then shows whether it was right, the explanation, and the button "Continue practicing" (`requestStart("practice")`).
     - **It counts** through `recordPracticeAnswer`, like every practice answer. It is a real question, and practice does not show it again as new.
@@ -1092,7 +1092,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     | no cards started | "120 / 310 questions" | `requestStart("practice")`, to `/test/practice` |
 
     Below it are two bars, each a link to its section: answered questions (`countAnswered`) of `questionTotal(state)`, and started cards of all cards. A section that was not started shows 0. The streak appears only if it is above 0.
-  - **No jump on load:** The HTML contains the view for new users, which is right for first visits and search engines. A script of one line in the `<head>` sets `data-returning` on `<html>` if saved progress exists. While `useProgress()` is `null`, CSS hides the content below the header with `visibility: hidden` if this attribute is set. So a returning user never sees the wrong view. The text of the script is a constant in `storage.ts`, the only file that touches this storage key (D21).
+  - **No jump on load:** The HTML contains the view for new users, which is right for first visits and search engines. A script of one line in the `<head>` sets `data-saved` on `<html>` if saved progress exists. While `useProgress()` is `null`, CSS hides the content below the header with `visibility: hidden` if this attribute is set. So a returning user never sees the wrong view. Meanwhile the page shows "Loading…" and the footer. If the app is not ready after 10 seconds, CSS shows the view for new users, so the page is never empty. The text of the script is a constant in `storage.ts`, the only file that touches this storage key (D21).
   - The `h1` is one `PageHeading` in both views: "Alman vatandaşlığına hazırlan" or "Bugün".
 - Consequences: Replaces `HomeProgress` and `HomeB1Progress`, and the two large cards in requirements 3 and 6. If the JavaScript of the app fails to load, returning users see an empty page between header and footer. A strict Content Security Policy in M4 must allow this script by its hash.
 - Date: 2026-12-24 (views: human, details: architect)

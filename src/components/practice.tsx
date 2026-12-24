@@ -30,6 +30,7 @@ import { changeAndFocus } from "../lib/change-and-focus";
 import { isFirstClick } from "../lib/double-click";
 import { takeStartRequest } from "../lib/start-request";
 import type { Progress } from "../progress";
+import { AnswerFeedback } from "./answer-feedback";
 import { BookmarkToggle } from "./bookmark-toggle";
 import { PracticeStart } from "./practice-start";
 import { PracticeSummary } from "./practice-summary";
@@ -144,6 +145,7 @@ function Session({
       scope: question.scope,
       question_id: question.id,
       correct,
+      source: "practice",
       translation: contentLanguage === "de" ? "hidden" : language,
     });
   }
@@ -161,24 +163,11 @@ function Session({
         {...(chosen === null ? { onChoose: handleChoose } : { chosen })}
         feedback={
           chosen !== null && (
-            <p ref={feedback} tabIndex={-1} className="mt-5 scroll-mb-4">
-              <strong>
-                {t(
-                  chosen === question.correctIndex
-                    ? "question.feedback.correct"
-                    : "question.feedback.wrong",
-                )}
-              </strong>
-              {chosen !== question.correctIndex && (
-                <>
-                  {" "}
-                  {t("question.correctAnswer")}:{" "}
-                  <span lang="de">
-                    {question.answers[question.correctIndex].de}
-                  </span>
-                </>
-              )}
-            </p>
+            <AnswerFeedback
+              question={question}
+              chosen={chosen}
+              feedbackRef={feedback}
+            />
           )
         }
       />

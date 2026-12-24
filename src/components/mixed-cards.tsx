@@ -10,7 +10,7 @@ import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
-import { offerText } from "./offer-text";
+import { extraCards, todayText } from "./offer-text";
 import { ProgressBar } from "./progress-bar";
 
 /** The cards of today from all decks, with one button to practice them (D40, D49). */
@@ -31,7 +31,7 @@ export function MixedCards() {
     !session.practice &&
     session.position < session.cardIds.length;
   const isDone = offer !== null && offer.due + offer.fresh === 0;
-  const extra = isDone ? Math.min(EXTRA_NEW_CARDS, offer.unseen) : 0;
+  const extra = offer ? extraCards(offer) : 0;
 
   function handleClick() {
     if (!progress || !today || !offer) return;
@@ -45,18 +45,6 @@ export function MixedCards() {
         isDone ? EXTRA_NEW_CARDS : offer.fresh,
       );
     if (started) void navigate(`/${language}/b1/mixed`);
-  }
-
-  // About the day, not about a running session, so that it fits the bar.
-  function status(): string {
-    if (!offer || !bar) return "…";
-    if (!isDone) {
-      const cards = offerText(t, offer);
-      // Before the first card, the same numbers explain the total.
-      return bar.done > 0 ? t("pages.b1.left", { cards }) : cards;
-    }
-    if (extra > 0) return t("pages.b1.done");
-    return t(bar.done > 0 ? "pages.deck.done.heading" : "pages.b1.nothingDue");
   }
 
   function buttonText(): string {
@@ -80,7 +68,8 @@ export function MixedCards() {
           <ProgressBar value={bar?.done ?? 0} max={bar?.total ?? 1} />
         </>
       )}
-      <p className="mt-2">{status()}</p>
+      {/* About the day, not about a running session, so that it fits the bar. */}
+      <p className="mt-2">{offer && bar ? todayText(t, offer, bar.done) : "…"}</p>
       {!isRunning && offer && offer.due > MAX_DUE && (
         <p className="mt-1">{t("pages.deck.maxDue", { number: MAX_DUE })}</p>
       )}

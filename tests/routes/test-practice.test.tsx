@@ -92,6 +92,7 @@ test("a session in catalog order: feedback, one record and one event per questio
     scope: "general",
     question_id: "gen-001",
     correct: false,
+    source: "practice",
     translation: "en",
   });
 
@@ -103,6 +104,7 @@ test("a session in catalog order: feedback, one record and one event per questio
     scope: "general",
     question_id: "gen-002",
     correct: true,
+    source: "practice",
     translation: "en",
   });
 
@@ -247,6 +249,7 @@ test("wrong answers: the list stays when a question leaves the wrong list", asyn
     scope: "state",
     question_id: "be-001",
     correct: false,
+    source: "practice",
     translation: "en",
   });
 
@@ -498,6 +501,7 @@ test("the translation can be hidden at the question, for all questions, until it
         scope: "general",
         question_id: "gen-001",
         correct: true,
+        source: "practice",
         translation: "hidden",
       },
     ],

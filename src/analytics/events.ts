@@ -3,13 +3,17 @@ import type { StateCode } from "../citizenship/question";
 
 // Must match docs/tracking-plan.md. Add an event only when it is in use.
 export type AnalyticsEvents = {
-  module_selected: { module: "citizenship_test" | "b1" };
+  module_selected: {
+    module: "citizenship_test" | "b1";
+    source: "section" | "continue" | "first_question"; // the element on the home page
+  };
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
   state_selected: { state: StateCode };
   question_answered: {
     scope: "general" | "state";
     question_id: string;
     correct: boolean;
+    source: "home" | "practice";
     translation: "tr" | "en" | "hidden"; // what the user could see
   };
   question_bookmarked: { question_id: string };

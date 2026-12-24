@@ -100,14 +100,12 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
   const lines = (pattern: RegExp) =>
     screen.queryAllByText(pattern).map((line) => numbersIn(line.textContent!));
   const ANSWERED = /^(Questions answered|Cevapladığın sorular): /;
+  const ON_HOME = /^\d+ \/ \d+ (questions|soru)$/;
   const ACCURACY = /^(Correct answers|Doğru cevaplar) \(/;
   const AVERAGE = /exam simulations?( so far)?: |sınav simülasyonu/;
 
   await goTo("");
-  const home = {
-    answered: lines(ANSWERED)[0]?.[0] ?? 0,
-    average: screen.queryByText(AVERAGE)?.textContent,
-  };
+  const home = lines(ON_HOME)[0];
 
   await goTo("/test");
   const test = {
@@ -173,7 +171,7 @@ function expectedNumbers({
   const bookmarked = bookmarkedIds.length;
 
   return {
-    home: { answered: shown.length, average },
+    home: [shown.length, 310],
     test: {
       answered: [shown.length, 310],
       toReview: new Set([...wrongIds, ...bookmarkedIds]).size,
@@ -205,7 +203,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   // First visit: choose a state.
   let router = await reload("/en");
-  expect(page()).not.toContain("Your progress");
+  expect(page()).toContain("Try a real exam question");
   await follow(/^Citizenship test/, "Citizenship test");
   chooseState("be");
 
@@ -382,7 +380,7 @@ test("an exam in one tab and practice in another lose nothing, and a third tab s
   practice(given, "be-001", false, practiceTab.tab);
   answerExam([true], examTab.tab);
   tellOtherTabs();
-  expect(homeTab.tab.textContent).toContain("Questions answered: 1");
+  expect(homeTab.tab.textContent).toContain("1 / 310 questions");
   practiceTab.press("Next");
   practice(given, "be-002", true, practiceTab.tab);
   tellOtherTabs();
@@ -393,9 +391,7 @@ test("an exam in one tab and practice in another lose nothing, and a third tab s
   tellOtherTabs();
   await waitFor(() => expect(path(examTab.router)).toBe("/en/test/results"));
   expect(examTab.tab.textContent).toContain("3 of 33 correct");
-  const average = "Average of your last 2 exam simulations: 1.5 of 33 correct.";
-  expect(homeTab.tab.textContent).toContain("Questions answered: 6");
-  expect(homeTab.tab.textContent).toContain(average);
+  expect(homeTab.tab.textContent).toContain("6 / 310 questions");
 
   // The practice goes on where it was.
   expect(practiceTab.tab.textContent).toContain("Question 2 of 10");
@@ -410,7 +406,7 @@ test("an exam in one tab and practice in another lose nothing, and a third tab s
       bookmarks: ["be-002"],
       state: "be",
       exams: 2,
-      average,
+      average: "Average of your last 2 exam simulations: 1.5 of 33 correct.",
     }),
   );
 });

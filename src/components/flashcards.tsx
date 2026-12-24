@@ -1,14 +1,20 @@
-import { useRef, type RefObject } from "react";
+import {
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  type RefObject,
+} from "react";
 import { useLocation, useNavigate, useNavigation } from "react-router";
 import { track } from "../analytics";
 import { MIXED, type Card } from "../b1/card";
 import { startCardSession, useCardSession } from "../b1/card-session";
 import { DECKS, findDeck } from "../b1/decks";
-import { mixDecks } from "../b1/selection";
+import { cardsForToday, mixDecks } from "../b1/selection";
 import { startSession } from "../b1/start-session";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
+import { takeStartRequest } from "../lib/start-request";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
 import { FlashcardSession } from "./flashcard-session";
@@ -36,6 +42,17 @@ export function Flashcards({
   const progress = useProgress()?.progress;
   const today = useToday();
   const heading = useRef<HTMLHeadingElement>(null); // of what is on screen
+
+  // The user came to start at once. A running session goes on (D46).
+  const startIfRequested = useEffectEvent(() => {
+    if (deckId !== MIXED || !progress || !today) return;
+    if (!takeStartRequest("cards")) return;
+    if (session && !session.practice && session.position < session.cardIds.length)
+      return;
+    const { fresh } = cardsForToday(cards, progress, today);
+    startSession(deckId, cards, progress, today, fresh);
+  });
+  useLayoutEffect(() => startIfRequested(), []);
 
   function handleStart(newCount: number) {
     if (!progress || !today) return;

@@ -2,6 +2,7 @@ import { cleanup, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, test, vi } from "vitest";
+import { MARK_SAVED_PROGRESS } from "../src/progress/storage";
 import { Layout } from "../src/root";
 
 // These only work inside the framework build, which adds the page's assets.
@@ -50,4 +51,10 @@ test("404.html is built without a language, and gets the one in the URL in the b
   });
 
   expect(document.documentElement.lang).toBe("tr");
+});
+
+test("the script that marks saved progress runs before the page is shown (D47)", () => {
+  const html = renderToString(page("/tr"));
+  const built = new DOMParser().parseFromString(html, "text/html");
+  expect(built.head.querySelector("script")!.textContent).toBe(MARK_SAVED_PROGRESS);
 });

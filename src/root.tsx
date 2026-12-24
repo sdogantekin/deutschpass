@@ -15,6 +15,7 @@ import { getT, useT } from "./i18n";
 import { languageFromPath } from "./i18n/language";
 import { useStartRequestExpiry } from "./lib/start-request";
 import { usePageFocus } from "./lib/use-page-focus";
+import { MARK_SAVED_PROGRESS } from "./progress/storage";
 
 export function meta() {
   return [{ title: getT("en")("appName") }];
@@ -33,6 +34,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: MARK_SAVED_PROGRESS }} />
         <Meta />
         <Links />
       </head>

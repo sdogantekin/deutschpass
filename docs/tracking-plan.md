@@ -16,11 +16,10 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
-| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` or `flashcard_rated`, divided by visits with `module_selected`, per week | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
-| Home activation rate (change planned, M2c) | As above, but only `question_answered` with `source = "practice"` counts. The question on the home page does not | the same | Yes, per visit |
-| First question follow rate (planned, M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, or `flashcard_session_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started` | Yes, per visit |
-| Main button share (planned, M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
-| Hidden translation share (M2c, from M2c-03 on with `source`) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
+| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` with `source = "practice"` or `flashcard_rated`, divided by visits with `module_selected`, per week. The question on the home page does not count (M2c) | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
+| First question follow rate (M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, or `flashcard_session_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started` | Yes, per visit |
+| Main button share (M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
+| Hidden translation share (M2c) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
 | Exam completion rate | `exam_completed` divided by `exam_started` | `exam_started`, `exam_completed`, `exam_abandoned` | Yes, per attempt |
 | Simulation pass rate | `exam_completed` with `passed = true` divided by all `exam_completed` | `exam_completed` | Yes, per attempt |
 | Flashcard session completion rate | `flashcard_session_completed` divided by `flashcard_session_started`, per week, reported with the weekly number of completed sessions | `flashcard_session_started`, `flashcard_session_completed` | Yes, per session |
@@ -57,7 +56,7 @@ Limits of the measurable metrics:
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
 | `module_selected` | User activates a module card on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
-| | Changes (M2c) | user goes from the home page to a section; new property `source`: `section`, `continue`, `first_question` | planned |
+| | Changes (M2c) | user goes from the home page to a section; new property `source`: `section`, `continue`, `first_question` | implemented |
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
@@ -70,7 +69,7 @@ Limits of the measurable metrics:
 |-------|------------|------------|--------|
 | `question_answered` | User answers a question in a practice or review session, not in study mode or an exam | `scope`: `general` or `state`, `question_id`, `correct` | implemented |
 | | Change (M2c-02) | new property `translation`: `tr`, `en`, `hidden` | implemented |
-| | Changes (M2c-03) | also the question on the home page; new property `source`: `home` or `practice` | planned |
+| | Changes (M2c-03) | also the question on the home page; new property `source`: `home` or `practice` | implemented |
 | `question_bookmarked` | User adds a bookmark | `question_id` | implemented |
 | `review_session_started` | User starts a session with only wrong or only bookmarked questions | `type`: `wrong` or `bookmarked`, `count` | implemented |
 | `exam_started` | User starts a new exam simulation, once per attempt | `state`: one of the 16 state codes | implemented |
@@ -107,7 +106,7 @@ All properties are required, and no others are allowed.
 type M0Events = {
   module_selected: {
     module: "citizenship_test" | "b1";
-    source: "section" | "continue" | "first_question"; // M2c, planned
+    source: "section" | "continue" | "first_question"; // the element on the home page
   };
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
 };
@@ -117,7 +116,7 @@ type M0Events = {
 - **Decision it supports:** which module gets the next investment, and which card comes first on the home page.
 - **Fires:** once per activation of a home page card, by click, tap, or Enter, in the link's click handler. The card to `/{lang}/test` sends `citizenship_test`. The card to `/{lang}/b1` sends `b1`.
 - **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside the two cards (header, footer, not-found page); when a card is only shown, hovered, or focused.
-- **M2c (planned, M2c-03):** the event means "the user goes from the home page to a section". It fires once per activation of one of these, and `module` is the section that it opens:
+- **From M2c-03 on,** the event means "the user goes from the home page to a section". It fires once per activation of one of these, and `module` is the section that it opens:
 
   | `source` | Element on the home page |
   |----------|--------------------------|
@@ -150,7 +149,7 @@ type M1Events = {
     scope: "general" | "state";
     question_id: string; // catalog id, "gen-001" or "bw-001"
     correct: boolean;
-    source: "home" | "practice"; // M2c, planned
+    source: "home" | "practice";
     translation: "tr" | "en" | "hidden"; // at the moment of the answer
   };
   question_bookmarked: { question_id: string };
@@ -198,10 +197,9 @@ type M1Events = {
   - in study mode. It shows the correct answer from the start, so there is no answer to record, and D23 does not count reading as seen. An event per viewed question would be noisy and would distort `correct`.
   - in an exam. Answers can change until the exam is submitted, and `exam_completed` reports the result.
   - when a question is shown, skipped, or left, or when the user goes back to an answered question.
-- **`source` (M2c-03, planned):** `practice` for a session on `/test/practice`, however it was started, `home` for the question on the home page. The home question fires once, at the first answer, which is final. It must not fire when the question is shown, on a language switch, or on a reload. The answer is saved like a practice answer (D47), so the same person sees the question again only if progress cannot be saved or was deleted. **Question:** does the first question lead people to practice?
+- **`source` (M2c-03):** `practice` for a session on `/test/practice`, however it was started, `home` for the question on the home page. The home question fires once, at the first answer, which is final. It must not fire when the question is shown, on a language switch, or on a reload. The answer is saved like a practice answer (D47), so the same person sees the question again only if progress cannot be saved or was deleted. **Question:** does the first question lead people to practice?
 - **Use only `source = "practice"`** to judge questions by `correct`. The home question is always `gen-006`, and new users answer it before they have learned anything. After that, practice does not show it as new, so `gen-006` gets few practice answers.
 - **`translation` (M2c-02):** what the user could see at the moment of the answer: `tr` or `en` (the page language), or `hidden`. A click on the button after the answer changes nothing. **Questions:** is the translation hidden often enough to keep the button at every question, and which translations get more work first?
-- The order is M2c-02, M2c-04, M2c-03 (D50), so `translation` came first and `source` comes last.
 - **Change to the plan:** the property `mode` is removed, because only one value was left.
 
 ### `question_bookmarked`
@@ -281,7 +279,7 @@ type M2Events = {
 
 ### Rules for all M2 events
 - Nothing fires during prerendering, on page load, on reload, on a UI language switch, or when saved progress is read. There is no exception.
-- **M2c (planned, M2c-03):** after a tap on the main button of the home page, `flashcard_session_started` is sent from an effect on `/b1/mixed`, as soon as the cards and the progress are ready (D46). This is the only event that is not sent in a handler. It still needs a tap in this visit, and `takeStartRequest` allows it once per tap. After a reload the request is gone.
+- **M2c-03:** after a tap on the main button of the home page, `flashcard_session_started` is sent from an effect on `/b1/mixed`, as soon as the cards and the progress are ready (D46). This is the only event that is not sent in a handler. It still needs a tap in this visit, and `takeStartRequest` allows it once per tap. After a reload the request is gone.
 - Fire in the click or key handlers, or in a function that only they call (M2b: `startSession`, D40), never when a page, a card, or the summary is shown. The keys 1 to 4 and the buttons count the same.
 - A change that arrives from another tab sends nothing in this tab.
 - Events fire also when progress cannot be saved (D21). After a reload the unsaved ratings are gone, so the same cards can be started and rated again, and count again.
@@ -321,7 +319,7 @@ type M2Events = {
 | Midnight during a session | no extra event. Each event counts for the moment it is sent |
 | The daily limit (M2b: goal) changes during a session | none, the counts of the running session stay |
 
-**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` become one page. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is then the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page (D49) send nothing, and opening the page, the week, or the streak sends nothing either. The goal still means new cards only, so `beyond_goal` does not change, although the bar shows new cards and repeats together (D43).
+**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` are one page now. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page (D49) send nothing, and opening the page, the week, or the streak sends nothing either. The goal still means new cards only, so `beyond_goal` does not change, although the bar shows new cards and repeats together (D43).
 
 There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and starts minus completions already gives the number of unfinished sessions.
 

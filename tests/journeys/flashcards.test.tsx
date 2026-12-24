@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import catalogJson from "../../content/citizenship/questions.json";
 import type { Rating } from "../../src/b1/card";
@@ -294,8 +294,12 @@ test("progress of M1 is kept: the exam goes on, study starts at question 1, and 
     streak: 0, keepStreak: false, practiced: 0, due: 0, goal: "0 / 10", decks: {},
   });
   await tab.goTo("/en");
-  expect(tab.text()).toContain("Questions answered: 32");
-  expect(tab.text()).toContain("1 exam simulation so far: 22 of 33 correct.");
+  expect(tab.text()).toContain("32 / 310 questions");
+  await tab.goTo("/en/test/results");
+  await waitFor(() =>
+    expect(tab.text()).toContain("1 exam simulation so far: 22 of 33 correct."),
+  );
+  await tab.goTo("/en");
   expect(localStorage.getItem(KEY)).toBe(V1); // reading writes nothing
 
   // The first change is a card. All of M1 stays as it was.
@@ -436,7 +440,6 @@ const SEEN = {
   decks: { arbeit: [0, 1, 1], wohnen: [1, 0, 0] },
 };
 
-// The home page then hides the streak, but the B1 page still shows it.
 const NO_CARDS = { practiced: 0, due: 0, decks: {} };
 
 test.each<[string, unknown, Partial<Omit<typeof SEEN, "decks">> & { decks?: object }]>([

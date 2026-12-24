@@ -1,7 +1,7 @@
 import { act, cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter } from "react-router";
+import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   emptyProgress,
@@ -170,14 +170,16 @@ test("the prerendered page has nothing from storage", async () => {
   const read = vi.spyOn(Storage.prototype, "getItem");
   vi.resetModules();
   const { default: Test } = await import("../../src/routes/test");
+  const router = createMemoryRouter([{ path: "/en/test", element: <Test /> }], {
+    initialEntries: ["/en/test/"],
+  });
   const page = document.createElement("div");
   page.innerHTML = renderToString(
-    <MemoryRouter initialEntries={["/en/test/"]}>
-      <Test />
-    </MemoryRouter>,
+    <RouterProvider router={router} />,
   );
 
-  expect(read).not.toHaveBeenCalled();
+  // The router reads a key of its own.
+  expect(read.mock.calls.filter(([key]) => key.startsWith("deutschpass"))).toEqual([]);
   expect(page.textContent).toContain("Your state: Loading…");
   expect(page.querySelector("select")).toBeNull();
   expect(page.querySelector("button")!.disabled).toBe(true);

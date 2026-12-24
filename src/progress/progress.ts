@@ -58,6 +58,21 @@ export type Progress = {
   cardsByDay: Record<string, number>;
 };
 
+/** A choice, a bookmark, or a study place alone does not count (D47). */
+export function isReturning({
+  results,
+  cards,
+  attempts,
+  exam,
+}: Pick<Progress, "results" | "cards" | "attempts" | "exam">): boolean {
+  return (
+    Object.keys(results).length > 0 ||
+    Object.keys(cards).length > 0 ||
+    attempts.length > 0 ||
+    exam !== null
+  );
+}
+
 type Data = Record<string, unknown>;
 
 /** steps[n] turns data of version n into version n + 1. */

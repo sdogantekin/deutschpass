@@ -1,6 +1,7 @@
 {
   "appName": "Deutschpass",
   "skipLink": "Skip to main content",
+  "loading": "Loading…",
   "backLink": {
     "home": "Back to the home page",
     "test": "Back to the citizenship test",
@@ -36,7 +37,6 @@
     "label": "Your state",
     "hint": "3 of the 33 test questions are about the state of your main residence.",
     "none": "Choose your state",
-    "loading": "Loading…",
     "change": "Change"
   },
   "question": {
@@ -123,21 +123,23 @@
       "title": "Deutschpass: prepare for German citizenship",
       "description": "Free practice for the German citizenship test (Einbürgerungstest) and the German B1 exam, with support in English. No sign-up.",
       "heading": "Prepare for German citizenship",
-      "intro": "Free preparation for the citizenship test and the B1 exam. No sign-up needed.",
-      "cards": {
-        "test": "Questions from the official catalog, with English translations and explanations.",
-        "b1": "Vocabulary flashcards by topic. Practical tips are coming soon."
-      },
-      "progress": {
-        "heading": "Your progress in the citizenship test",
-        "answered": "Questions answered: {{number}}",
-        "more": "Continue with the citizenship test"
-      },
-      "b1Progress": {
-        "heading": "Your progress in Deutsch B1",
-        "cards": "Cards practiced: {{number}}",
-        "more": "Continue with the flashcards"
-      }
+      "intro": "Free, no sign-up, with help in English",
+      "question": "Try a real exam question",
+      "next": "Next question",
+      "noteBefore": "To apply, you usually need both:",
+      "noteAfter": "There are also other requirements and exemptions.",
+      "bamf": "Official information: BAMF (in German)",
+      "today": "Today",
+      "waiting_one": "{{count}} card is waiting",
+      "waiting_other": "{{count}} cards are waiting",
+      "left_one": "{{count}} question left",
+      "left_other": "{{count}} questions left",
+      "allAnswered": "You have answered all questions!",
+      "practice": "Practice questions",
+      "examOver": "The time for your exam is over.",
+      "examResult": "See your result",
+      "questions": "{{number}} / {{total}} questions",
+      "words": "{{number}} / {{total}} words"
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",

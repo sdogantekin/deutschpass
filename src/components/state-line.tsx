@@ -35,7 +35,7 @@ export function StateLine() {
             {t(`states.${progress.state}`)}
           </strong>
         ) : (
-          t("stateChoice.loading")
+          t("loading")
         )}
       </p>
       <button

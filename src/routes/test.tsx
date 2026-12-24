@@ -4,6 +4,7 @@ import { closePracticeSession } from "../citizenship/practice-session";
 import { countAnswered, countToReview } from "../citizenship/stats";
 import { BackLink } from "../components/back-link";
 import { ButtonLink } from "../components/button-link";
+import { MainLink } from "../components/main-link";
 import { PageHeading } from "../components/page-heading";
 import { ProgressBar } from "../components/progress-bar";
 import { RunningExamNote } from "../components/running-exam-note";
@@ -13,7 +14,7 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { opensHere } from "../lib/double-click";
 import { pageMeta } from "../lib/page-meta";
-import { requestStart, takeStartRequest } from "../lib/start-request";
+import { takeStartRequest } from "../lib/start-request";
 import { useProgress } from "../progress";
 
 export function meta({ location }: MetaArgs) {
@@ -53,7 +54,6 @@ export default function Test() {
 /** How far the user is, and one button that goes on at once. */
 function PracticeBox() {
   const t = useT();
-  const language = languageFromPath(useLocation().pathname) ?? "en";
   const progress = useProgress()?.progress;
   const answered = progress ? countAnswered(progress) : 0;
   const total = questionTotal(progress?.state ?? null);
@@ -73,15 +73,9 @@ function PracticeBox() {
         {t("pages.test.answered", { number: answered, total })}
       </p>
       <ProgressBar value={answered} max={total} />
-      <Link
-        to={`/${language}/test/practice`}
-        // So that the button reacts at once, also on a slow connection.
-        prefetch="render"
-        onClick={(event) => opensHere(event) && requestStart("practice")}
-        className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-link bg-link px-6 py-2 text-center font-bold text-page sm:w-auto"
-      >
+      <MainLink to="practice">
         {t(answered > 0 ? "pages.test.continue" : "pages.test.start")}
-      </Link>
+      </MainLink>
       <div className="-mb-3 flex flex-wrap gap-x-6">
         {answered > 0 && (
           <ButtonLink page="practice" quiet onClick={handleChoose}>

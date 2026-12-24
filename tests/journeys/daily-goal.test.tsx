@@ -320,7 +320,7 @@ test.each([
     streak: user.day.streak, keepStreak: true, due: user.dueTomorrow, goal: "0 / 10",
   });
   await tab.goTo("/en");
-  expect(tab.text()).toContain("Questions answered: 32");
+  expect(tab.text()).toContain("32 / 310 questions");
 });
 
 test("99 cards are due after a long break: sessions of 40 until nothing is left", async () => {

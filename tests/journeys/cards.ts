@@ -25,8 +25,10 @@ export type Language = "en" | "tr";
 // How the numbers are labelled on the pages.
 const LABELS = {
   en: {
+    newUser: "Prepare for German citizenship",
     streak: /(\d+) days? (?:in a row )?with word cards/,
-    practiced: "Cards practiced",
+    waiting: /^(\d+) cards? (?:is|are) waiting$/,
+    practiced: /(\d+) \/ \d+ words/,
     stages: ["New", "Learning", "Known"],
     due: /(\d+) to repeat/,
     today: /Today: (?:(\d+) \/ )?(\d+) cards?/,
@@ -35,8 +37,10 @@ const LABELS = {
     week: { today: "today", done: "practiced", open: "no cards" },
   },
   tr: {
+    newUser: "Alman vatandaşlığına hazırlan",
     streak: /Kelime kartlarıyla (?:üst üste )?(\d+) gün/,
-    practiced: "Çalıştığın kart sayısı",
+    waiting: /^(\d+) kart seni bekliyor$/,
+    practiced: /(\d+) \/ \d+ kelime/,
     stages: ["Yeni", "Çalışılıyor", "Öğrenildi"],
     due: /(\d+) tekrar/,
     today: /Bugün: (?:(\d+) \/ )?(\d+) kart/,
@@ -205,12 +209,16 @@ export async function openTab(url: string) {
     const numberIn = (text: string, label: RegExp) => Number(label.exec(text)?.[1] ?? 0);
     await goTo(`/${language}`);
     const streakOnHome = numberIn(spokenText(main()), labels.streak);
-    const practiced = numberAfter(labels.practiced);
+    // Only for returning users. The box shows the cards unless an exam is running.
+    const isReturning = main().querySelector("h1")!.textContent !== labels.newUser;
+    const practiced = numberIn(spokenText(main()), labels.practiced);
+    const waiting = numberIn(main().querySelector("h2")!.textContent!, labels.waiting);
+    const offered = main().querySelector("h2 + p")?.textContent;
 
     await goTo(`/${language}/b1`);
     const page = spokenText(main());
     const streak = numberIn(page, labels.streak);
-    if (practiced > 0) expect(streakOnHome).toBe(streak);
+    if (isReturning) expect(streakOnHome).toBe(streak);
     const perDay = labels.goal.exec(page)?.[1];
     const today = localDay(Date.now());
     // From the app, because the page does not show the new cards of today alone.
@@ -236,6 +244,11 @@ export async function openTab(url: string) {
     const done = rated[today]?.size ?? 0;
     const unseen = items.reduce((sum, { started, total }) => sum + total - started, 0);
     const fresh = Math.min(unseen, Math.max(Number(perDay ?? 0) - newToday, 0));
+    expect(practiced).toBe(items.reduce((sum, { started }) => sum + started, 0));
+    if (practiced > 0 && !result.current!.progress.exam) {
+      expect(waiting).toBe(due + fresh);
+      if (waiting > 0) expect(offered).toBe(box().status!.replace(/^(Left|Kalan): /, ""));
+    }
     const [line, doneOnPage = "0", total] = labels.today.exec(page) ?? [];
     expect([Number(doneOnPage), Number(total ?? 0)]).toEqual([done, done + due + fresh]);
     if (line) expect(barWidth()).toBeCloseTo((done / Number(total)) * 100);

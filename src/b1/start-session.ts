@@ -1,5 +1,6 @@
 // The one file in this module that sends an event, because more than one
-// component starts sessions (D40). Call it only in a click handler.
+// component starts sessions (D40). Call it only in a click handler,
+// or for a start request, which comes from one (D46).
 
 import { track } from "../analytics";
 import type { Progress } from "../progress";

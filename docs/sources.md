@@ -175,6 +175,14 @@ gen-072 and gen-073 depend on current politics, so the correct answer may differ
 - No official telc or Goethe word list, exam text, or task was used.
 - Articles, plurals, and verb forms were checked in DWDS (https://www.dwds.de) on 2026-12-23.
 
+## Requirements for naturalization (note on the home page)
+
+Only for the note "To apply, you usually need both: (the citizenship test and German B1). There are also other requirements and exemptions." and its link. The app gives no other information about naturalization.
+
+- § 10 StAG: https://www.gesetze-im-internet.de/stag/__10.html. Paragraph 1 sentence 1 no. 6 and paragraph 4: sufficient German, which means level B1. Paragraph 1 sentence 1 no. 7 and paragraph 5: knowledge of the legal and social order, as a rule proven by passing the Einbürgerungstest. Paragraphs 4, 4a, and 6: exemptions. The law has more requirements than these two.
+- BAMF, "Einbürgerung in Deutschland": https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html. The page linked in the app. It names all requirements and says that exceptions are possible in certain cases.
+- Read on: 2026-12-24
+
 ## Notes
 
 - Do not use telc or Goethe exam texts, tasks, or official word lists. All B1 content is original.
