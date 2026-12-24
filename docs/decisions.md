@@ -1163,3 +1163,16 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Not chosen: a bottom navigation bar. It would sit on top of Safari's own bar and take room from questions and cards.
 - Consequences: Replaces the order for new users in D51 and "Next question" in D47. One more tap to the next question, but the user knows where they are. Saved data does not change.
 - Date: 2026-12-24 (human, details: orchestrator)
+
+## D53: Start screen of a deck, first question without a trace
+
+- Context: A new user who opened a deck saw "New: 40, Learning: 0, Learned: 0", an explanation of the word "Learned", general instructions, and "10 new words" next to a button. Nothing said what the deck is about or why it is worth starting. And the one question on the home page made a visitor a "returning user" with one answered question, although they only tried it.
+- Decision:
+  - **Description:** each deck says in one sentence when its words are useful, with the number of words. It is in the deck file (`description`, already planned in the data model).
+  - **One box per word:** a grid that fills with color shows the progress: empty, learning, remembered. A legend with numbers says the same in words and leaves out what is 0. It replaces the three counts and the line about "Learned". The report after a session shows the same grid. The mixed deck has too many words for it and shows a bar.
+  - **First time in a deck:** the first German words of the session as a preview, and one sentence about the boxes instead of the legend.
+  - **Button:** filled, and it says what happens ("Start with the first 10 words", "Study today's 14 cards"). The separate text next to it goes.
+  - **"How it works" goes:** the card itself says "Show answer", and the rating buttons say when a card comes back.
+  - **First question on the home page:** a try. It writes nothing to the saved progress, so the visitor stays a new user, the counts stay at 0, and practice can show the question. The analytics event stays.
+- Consequences: Replaces "It counts" in D47 and the counts on the start screen in D38. The question on the home page can be answered again on the next visit.
+- Date: 2026-12-24 (first question: human; details: orchestrator)
