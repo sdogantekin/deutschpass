@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -138,7 +138,7 @@ test("the redirect from / does not move focus", async () => {
   saveLanguage("tr");
   const router = openApp("/");
 
-  await vi.waitFor(() =>
+  await waitFor(() =>
     expect(router.state.location.pathname).toBe("/tr"),
   );
   expect(await screen.findByRole("banner")).toBeDefined();

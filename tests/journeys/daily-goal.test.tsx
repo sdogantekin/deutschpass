@@ -1,4 +1,4 @@
-import { fireEvent, within } from "@testing-library/react";
+import { fireEvent, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Rating } from "../../src/b1/card";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
@@ -66,7 +66,7 @@ async function visit(time: string, language: "en" | "tr" = "en") {
 /** Presses the button in the box or in a report, which leads to the mixed session. */
 async function startMixed(tab: Tab, button: string) {
   tab.press(button);
-  await vi.waitFor(() => {
+  await waitFor(() => {
     expect(tab.router.state.location.pathname).toMatch(/\/b1\/mixed$/);
     expect(tab.main().querySelector("article")).not.toBeNull();
   });

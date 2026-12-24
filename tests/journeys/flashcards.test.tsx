@@ -199,7 +199,7 @@ test("the mixed session: every deck gets its turn, and due cards come first", as
   const start = async (time: string) => {
     const { tab } = await visit(time);
     tab.press("Start");
-    await vi.waitFor(() => expect(tab.router.state.location.pathname).toBe("/en/b1/mixed"));
+    await waitFor(() => expect(tab.router.state.location.pathname).toBe("/en/b1/mixed"));
     return tab;
   };
   const decksOf = (ids: string[]) =>
@@ -358,7 +358,7 @@ test("an exam of M1 whose time is over waits on the B1 pages, and is then submit
   expect(saved().exam).toEqual(progressV1.exam);
 
   await tab.goTo("/en/test");
-  await vi.waitFor(() => expect(saved().exam).toBeNull());
+  await waitFor(() => expect(saved().exam).toBeNull());
   expect(saved().attempts).toMatchObject([
     progressV1.attempts[0],
     { startedAt: progressV1.exam.startedAt, durationSec: 3600 },
