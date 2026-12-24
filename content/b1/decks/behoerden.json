@@ -5,6 +5,10 @@
     "en": "Authorities and offices",
     "de": "Behörden"
   },
+  "description": {
+    "tr": "Randevu al, formu doldur, gelen resmî yazıyı anla.",
+    "en": "Book the appointment, fill in the form, understand the official letter."
+  },
   "order": 4,
   "cards": [
     {

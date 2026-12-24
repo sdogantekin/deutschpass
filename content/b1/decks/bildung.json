@@ -5,6 +5,10 @@
     "en": "Education",
     "de": "Bildung"
   },
+  "description": {
+    "tr": "Kursta, meslek eğitiminde ve veli toplantısında lazım olacak kelimeler.",
+    "en": "Words for class, vocational training, and parents' evenings."
+  },
   "order": 7,
   "cards": [
     {

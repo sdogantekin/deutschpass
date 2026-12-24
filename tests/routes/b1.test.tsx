@@ -59,7 +59,7 @@ const deckTexts = (page?: Element) =>
   );
 const barWidths = () =>
   deckItems().map(
-    (item) => item.querySelector<HTMLElement>("[aria-hidden] > [style]")!.style.width,
+    (item) => item.querySelector<HTMLElement>("[aria-hidden] > [style]")?.style.width,
   );
 
 const STUDIED: Partial<Progress> = {
@@ -77,7 +77,7 @@ test.each([
     "/tr/b1",
     [
       ["Birinci deste", "Çalıştığın kelime: 3 / 5", "2 tekrar"],
-      ["Uydurma deste", "Çalıştığın kelime: 0 / 3"],
+      ["Uydurma deste", "3 kelime"],
     ],
     "Her gün 10 yeni kelime",
   ],
@@ -85,7 +85,7 @@ test.each([
     "/en/b1",
     [
       ["Bread & butter", "Words practiced: 3 / 5", "2 to repeat"],
-      ["Invented deck", "Words practiced: 0 / 3"],
+      ["Invented deck", "3 words"],
     ],
     "10 new words a day",
   ],
@@ -94,7 +94,8 @@ test.each([
   save(STUDIED);
   await open(url);
   expect(deckTexts()).toEqual(decks);
-  expect(barWidths()).toEqual(["60%", "0%"]);
+  // No bar before the first card (D53).
+  expect(barWidths()).toEqual(["60%", undefined]);
   const details = main().querySelector("details")!;
   expect(details.open).toBe(false);
   expect(details.querySelector("summary")!.textContent).toBe(goal);
@@ -156,12 +157,14 @@ test("there is no goal when no deck has a new card", async () => {
 
 test("progress from another tab shows up", async () => {
   await open();
-  expect(deckTexts()[0]).toContain("Words practiced: 0 / 5");
+  expect(deckTexts()[0]).toEqual(["Bread & butter", "5 words"]);
+  expect(barWidths()).toEqual([undefined, undefined]);
   save(STUDIED);
   act(() => {
     window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
   });
   expect(deckTexts()[0]).toContain("Words practiced: 3 / 5");
+  expect(document.querySelector(".until-known")).toBeNull();
 });
 
 test("a notice appears when the goal cannot be saved", async () => {
@@ -315,6 +318,11 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   expect(page.querySelector("select")!.selectedOptions[0].text).toBe("…");
   expect(page.querySelector("summary")!.textContent).toBe("… new words a day");
   expect(page.querySelectorAll("ul:first-of-type li:not(:has(h3)) svg")).toHaveLength(7);
-  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "Words practiced: … / 5"]);
+  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "5 words"]);
+  // app.css hides this from users with saved progress.
+  const hidden = page.querySelector(".until-known")!;
+  expect(hidden.contains(deckItems(page)[0])).toBe(true);
+  expect(hidden.querySelector("button")!.textContent).toBe("Start");
+  expect(hidden.querySelector("[style]")).toBeNull(); // no empty bars
   expect(page.textContent).not.toMatch(/invented word|Monday|in a row/);
 });

@@ -5,6 +5,10 @@
     "en": "Travel and transport",
     "de": "Reisen"
   },
+  "description": {
+    "tr": "Tren gecikince, yolunu kaybedince ya da kalacak yer ayırtırken lazım olacak kelimeler.",
+    "en": "Helpful when your train is late, you get lost, or you book a place to stay."
+  },
   "order": 6,
   "cards": [
     {

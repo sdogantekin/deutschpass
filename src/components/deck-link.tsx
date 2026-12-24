@@ -10,7 +10,7 @@ import { useProgress } from "../progress";
 import { offerText } from "./offer-text";
 import { ProgressBar } from "./progress-bar";
 
-/** A list item for one deck, with its progress. */
+/** A list item for one deck, with its progress once a card is started. */
 export function DeckLink({ deck }: { deck: DeckFile }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
@@ -19,10 +19,11 @@ export function DeckLink({ deck }: { deck: DeckFile }) {
   const total = deck.cards.length;
   const offer =
     progress && today ? cardsForToday(deck.cards, progress, today) : null;
-  const started = offer ? total - offer.unseen : null;
+  const started = offer ? total - offer.unseen : 0;
 
   return (
-    <li className="relative px-5 py-3 wrap-break-word">
+    // Always as high as with a bar.
+    <li className="relative flex min-h-18.5 flex-col justify-center px-5 py-3 wrap-break-word">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 className="font-bold">
           {/* The link covers the whole row, but its name is only the title. */}
@@ -37,11 +38,17 @@ export function DeckLink({ deck }: { deck: DeckFile }) {
           </Link>
         </h3>
         <p>
-          <span className="sr-only">{t("pages.b1.started")}</span>{" "}
-          {started ?? "…"} / {total}
+          {started === 0 ? (
+            t("pages.deck.words", { count: total })
+          ) : (
+            <>
+              <span className="sr-only">{t("pages.b1.started")}</span>{" "}
+              {started} / {total}
+            </>
+          )}
         </p>
       </div>
-      <ProgressBar value={started ?? 0} max={total} />
+      {started > 0 && <ProgressBar value={started} max={total} />}
       {!!offer?.due && (
         <p className="mt-1 text-sm">{offerText(t, { due: offer.due, fresh: 0 })}</p>
       )}

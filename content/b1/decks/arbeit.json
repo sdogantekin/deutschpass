@@ -5,6 +5,10 @@
     "en": "Work",
     "de": "Arbeit"
   },
+  "description": {
+    "tr": "İş ararken, görüşmede ve işyerinde lazım olacak kelimeler.",
+    "en": "Words for job hunting, interviews, and the workplace."
+  },
   "order": 1,
   "cards": [
     {

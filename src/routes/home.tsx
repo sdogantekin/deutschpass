@@ -23,7 +23,7 @@ export default function Home() {
       {/* Otherwise a returning user would not know why the progress is gone. A
           new user gets the notice about blocked storage on the next page. */}
       {status === "newer" && <StorageNotice />}
-      {/* The other language is a new page, also after the first answer (D47). */}
+      {/* The other language is a new page, also after the first answer (D53). */}
       <HomeView key={useLocation().pathname} />
     </>
   );
@@ -33,7 +33,7 @@ function HomeView() {
   const t = useT();
   const progress = useProgress()?.progress;
   const today = useToday();
-  // The first answer makes the user a returning one, but the view stays.
+  // Not saved (D53). The view stays, also if another tab saves progress now.
   const [answer, setAnswer] = useState<number | null>(null);
 
   if (progress && today && answer === null && isReturning(progress)) {

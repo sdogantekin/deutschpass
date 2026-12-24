@@ -29,9 +29,10 @@ const LABELS = {
     streak: /(\d+) days? (?:in a row )?with word cards/,
     waiting: /^(\d+) cards?(?: left)?: (.+)$/,
     practiced: /(\d+) \/ \d+ words/,
-    stages: ["New", "Learning", "Known"],
+    started: /You have started (\d+) of \d+ words/,
+    known: /words and learned (\d+)/,
     due: /(\d+) to repeat/,
-    today: /Today: (?:(\d+) \/ )?(\d+) cards?/,
+    today: /Today: (?:(\d+) \/ )?(\d+) (?:cards?|new words?)/,
     goal: /(\d+) new words a day/,
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     week: { today: "today", done: "practiced", open: "no cards" },
@@ -41,9 +42,10 @@ const LABELS = {
     streak: /Kelime kartlarıyla (?:üst üste )?(\d+) gün/,
     waiting: /^(\d+) kart(?: kaldı)?: (.+)$/,
     practiced: /(\d+) \/ \d+ kelime/,
-    stages: ["Yeni", "Çalışılıyor", "Öğrenildi"],
+    started: /kelimeden (\d+) tanesine başladın/,
+    known: /, (\d+) tanesini öğrendin/,
     due: /(\d+) tekrar/,
-    today: /Bugün: (?:(\d+) \/ )?(\d+) kart/,
+    today: /Bugün: (?:(\d+) \/ )?(\d+) (?:kart|yeni kelime)/,
     goal: /Her gün (\d+) yeni kelime/,
     days: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
     week: { today: "bugün", done: "çalıştın", open: "boş" },
@@ -92,6 +94,19 @@ function spokenText(element: Element): string {
   copy.querySelectorAll("[aria-hidden]").forEach((part) => part.remove());
   copy.querySelectorAll("*").forEach((part) => part.append(" "));
   return copy.textContent!;
+}
+
+/** The button of a deck in which a card was started. */
+export function startText(language: Language, due: number, fresh: number): string {
+  const count = Math.min(due, 40) + fresh;
+  if (language === "tr") {
+    if (due === 0) return `${fresh} yeni kelime çalış`;
+    if (due > 40) return `${count} kart çalış`;
+    return count === 1 ? "Bugünkü kartı çalış" : `Bugünkü ${count} kartı çalış`;
+  }
+  if (due === 0) return `Study ${fresh} new ${fresh === 1 ? "word" : "words"}`;
+  if (due > 40) return `Study ${count} cards`;
+  return count === 1 ? "Study today's card" : `Study today's ${count} cards`;
 }
 
 export type Tab = Awaited<ReturnType<typeof openTab>>;
@@ -174,9 +189,11 @@ export async function openTab(url: string) {
     };
   }
 
-  /** How full the first bar on the page is, in percent. */
-  const barWidth = () =>
-    parseFloat(main().querySelector<HTMLElement>("section [aria-hidden] > [style]")!.style.width);
+  /** How full the bar in the box of the mixed deck is, in percent. Null without a bar. */
+  const barWidth = () => {
+    const bar = main().querySelector("section")!.querySelector<HTMLElement>("[style]");
+    return bar && parseFloat(bar.style.width);
+  };
 
   /** The days of the week on the page, by their text for screen readers. */
   const week = () =>
@@ -190,9 +207,10 @@ export async function openTab(url: string) {
       element.matches("dl, ul, div:has(button)")
         ? [...element.querySelectorAll("dl > div, li, button")].map((part) => {
             const [label, number] = ["dt", "dd"].map((name) => part.querySelector(name));
-            return label ? `${label.textContent}: ${number!.textContent}` : part.textContent!;
+            if (label) return `${label.textContent}: ${number!.textContent}`;
+            return spokenText(part).trim().replace(/\s+/g, " ").replace(" :", ":");
           })
-        : (element.textContent ?? "") || [],
+        : spokenText(element).trim() || [],
     );
 
   /**
@@ -201,11 +219,6 @@ export async function openTab(url: string) {
    */
   async function numbers(language: Language = "en") {
     const labels = LABELS[language];
-    const numberAfter = (label: string) => {
-      const lines = [...main().querySelectorAll("p")].map((p) => p.textContent!);
-      const line = lines.find((line) => line.startsWith(`${label}: `));
-      return line ? parseInt(line.slice(label.length + 2)) : 0;
-    };
     const numberIn = (text: string, label: RegExp) => Number(label.exec(text)?.[1] ?? 0);
     await goTo(`/${language}`);
     const streakOnHome = numberIn(spokenText(main()), labels.streak);
@@ -230,7 +243,11 @@ export async function openTab(url: string) {
 
     const items = [...main().querySelectorAll("li:has(a)")].map((item) => {
       const text = spokenText(item);
-      const [, started, total] = /(\d+) \/ (\d+)/.exec(text)!.map(Number);
+      // A deck without a started card shows only its size.
+      const [, started, total] = (
+        /(\d+) \/ (\d+)/.exec(text) ?? ["", "0", /(\d+) (?:words|kelime)/.exec(text)![1]]
+      ).map(Number);
+      expect(item.querySelector("[style]") !== null).toBe(started > 0);
       return {
         title: item.querySelector("a")!.textContent!,
         started,
@@ -239,7 +256,7 @@ export async function openTab(url: string) {
       };
     });
     const due = items.reduce((sum, item) => sum + item.due, 0);
-    expect(numberIn(box().status!, labels.due)).toBe(due);
+    expect(numberIn(box().status ?? "", labels.due)).toBe(due);
 
     const done = rated[today]?.size ?? 0;
     const unseen = items.reduce((sum, { started, total }) => sum + total - started, 0);
@@ -247,11 +264,17 @@ export async function openTab(url: string) {
     expect(practiced).toBe(items.reduce((sum, { started }) => sum + started, 0));
     if (practiced > 0 && !result.current!.progress.exam) {
       expect(Number(waiting)).toBe(due + fresh);
-      if (offered) expect(offered).toBe(box().status!.replace(/^(Left|Kalan): /, ""));
+      if (offered) {
+        // Only new cards are in the line about today (D53).
+        const { status = main().querySelector("section p")!.textContent! } = box();
+        expect(offered).toBe(status.replace(/^(Left|Kalan|Today|Bugün): /, ""));
+      }
     }
-    const [line, doneOnPage = "0", total] = labels.today.exec(page) ?? [];
+    const [, doneOnPage = "0", total] = labels.today.exec(page) ?? [];
     expect([Number(doneOnPage), Number(total ?? 0)]).toEqual([done, done + due + fresh]);
-    if (line) expect(barWidth()).toBeCloseTo((done / Number(total)) * 100);
+    // No bar before the first card of the day (D53).
+    if (done === 0) expect(barWidth()).toBeNull();
+    else expect(barWidth()).toBeCloseTo((done / Number(total)) * 100);
 
     // The last days of the streak are done, and no other day without a rated card.
     const weekday = (new Date(today).getUTCDay() + 6) % 7;
@@ -284,12 +307,18 @@ export async function openTab(url: string) {
       if (main().querySelector("article")) {
         decks[id] = [item.started, item.due];
       } else {
-        const [fresh, learning, known] = labels.stages.map(numberAfter);
-        expect(learning + known).toBe(item.started);
-        expect(fresh + learning + known).toBe(item.total);
-        const bar = main().querySelector(".sticky-bar p")?.textContent ?? "";
-        expect(numberIn(bar, labels.due)).toBe(item.due);
-        decks[id] = [learning, known, item.due];
+        const text = spokenText(main());
+        const known = numberIn(text, labels.known);
+        expect(numberIn(text, labels.started)).toBe(item.started);
+        const bar = main().querySelector<HTMLElement>("[aria-hidden] > [style]")!;
+        expect(parseFloat(bar.style.width)).toBeCloseTo((item.started / item.total) * 100);
+        const left = Math.min(item.total - item.started, Math.max(Number(perDay ?? 0) - newToday, 0));
+        if (item.due + left > 0) {
+          expect(main().querySelector(".sticky-bar button")!.textContent).toBe(
+            startText(language, item.due, left),
+          );
+        }
+        decks[id] = [item.started - known, known, item.due];
       }
       await goTo(`/${language}/b1`);
     }

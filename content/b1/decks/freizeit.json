@@ -5,6 +5,10 @@
     "en": "Free time",
     "de": "Freizeit"
   },
+  "description": {
+    "tr": "Hafta sonu planı yaparken ve hobilerini anlatırken bu kelimeler yanında olsun.",
+    "en": "Keep these close when you plan a weekend or talk about your hobbies."
+  },
   "order": 8,
   "cards": [
     {

@@ -140,6 +140,12 @@ html[data-saved] .loading-note {
   animation: disappear 0s 10s forwards;
 }
 
+/* The same for parts of a page. Others see what new users see. */
+html[data-saved] .until-known {
+  visibility: hidden;
+  animation: appear 0s 10s forwards;
+}
+
 @keyframes appear {
   to {
     height: auto;

@@ -272,6 +272,15 @@ From the human's three questions after M2d (2026-12-24). The mockup and a new ve
 |----|-------|-------|--------|--------|---------------------|-------|
 | M2e-01 | Sections before the question, choice after it, path to the home page | `frontend-dev` | DONE | 1 | D52. At 375 x 629px both sections are completely in view on the first visit. After the answer the user chooses a section. From every page below a section, the home page is one tap away. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. Approved in round 1 by all three; suggestions applied. "Learn B1 words" is freer than the Turkish "B1 kelimelerini dene" on purpose. For later: `BackLink` needs only one of its two properties. |
 
+## M2f: Start screen of a deck, first question without a trace
+
+From the human's feedback after M2e (2026-12-24). The human asked the orchestrator to judge as a designer and to act where needed. Decision: D53. Branch `deck-start`. No upload before the human says so.
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M2f-01 | Descriptions of the 9 decks (TR, EN) | `content-engineer` | DONE | 2 | Optional field `description` as in `requirements.md` 5; one sentence that is true for the words in the deck; checked by the validation script. | Reviewer: `content-verifier`. |
+| M2f-02 | New start screen, first question without a trace | `frontend-dev` | DONE | 1 | D53. At 375 x 629px everything up to the button is in view. No zeros and no jargon for new users. The first question on the home page changes nothing in the saved data. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. For later (UI review): once all words are started, the bar is full and no longer shows progress; the list of decks repeats "40 words" nine times. Approved in round 1 by all three. Also for later: "Done for today" on a deck with all cards started can be wrong if other decks still have cards. The human should read the 9 descriptions. |
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
@@ -284,3 +293,4 @@ From the human's three questions after M2d (2026-12-24). The mockup and a new ve
 - [x] M2 checkpoint 1: pilot deck read, words above B1 may stay, feminine forms wanted, no card changes asked for (2026-12-23)
 - [x] M2b, M2c, and M2d tried on the preview, merge to `main` approved (2026-12-24)
 - [x] M2e merge to `main` approved (2026-12-24). The M3 plan starts only after the human says so.
+- [x] M2f merge to `main` approved (2026-12-24). M3 still waits for the human.

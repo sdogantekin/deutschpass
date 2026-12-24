@@ -26,6 +26,7 @@ export function createDeck(id: string, order: number, cardCount = 30): DeckFile 
   return {
     id,
     title: { tr: "Uydurma deste", en: "Invented deck", de: "Erfundener Stapel" },
+    description: { tr: "Uydurma kelimeler.", en: "Invented words." },
     order,
     cards: Array.from({ length: cardCount }, (_, index) => createCard(id, index + 1)),
   };

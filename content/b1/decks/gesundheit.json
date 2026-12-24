@@ -5,6 +5,10 @@
     "en": "Health",
     "de": "Gesundheit"
   },
+  "description": {
+    "tr": "Bir yerin ağrıdığında: doktorda, eczanede ya da acil serviste.",
+    "en": "For when something hurts: at the doctor's, the pharmacy, or A&E."
+  },
   "order": 3,
   "cards": [
     {

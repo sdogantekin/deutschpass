@@ -1,5 +1,5 @@
 import { EXTRA_NEW_CARDS } from "../b1/daily";
-import type { cardsForToday } from "../b1/selection";
+import { MAX_DUE, type cardsForToday } from "../b1/selection";
 import type { useT } from "../i18n";
 
 /** "10 new words, 4 to repeat", without a part that is 0. */
@@ -11,6 +11,24 @@ export function offerText(
     ...(fresh > 0 ? [t("offer.new", { count: fresh })] : []),
     ...(due > 0 ? [t("offer.due", { number: due })] : []),
   ].join(", ");
+}
+
+/** The start button: the cards of the session that it starts (D53). */
+export function startText(
+  t: ReturnType<typeof useT>,
+  offer: ReturnType<typeof cardsForToday>,
+  isFirst: boolean, // none of these cards is started
+): string {
+  const { due, fresh } = offer;
+  const extra = extraCards(offer);
+  if (extra > 0) return t("pages.deck.done.more", { count: extra });
+  if (isFirst) return t("pages.deck.start.first", { count: fresh });
+  if (due === 0) return t("pages.deck.start.new", { count: fresh });
+  // Not all cards of today, so the button does not say so.
+  if (due > MAX_DUE) {
+    return t("pages.deck.start.some", { count: MAX_DUE + fresh });
+  }
+  return t("pages.deck.start.today", { count: due + fresh });
 }
 
 /** About all cards of today, on the B1 page. */

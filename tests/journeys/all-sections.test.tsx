@@ -55,7 +55,7 @@ async function open(tab: Tab, url: string) {
 async function toPractice(tab: Tab) {
   tab.click(link(tab, "Prepare for the citizenship test"));
   await waitFor(() => expect(h1(tab)).toBe("Citizenship test"));
-  tab.click(link(tab, "Continue practicing"));
+  tab.click(link(tab, "Start practicing"));
   await waitFor(() => expect(h1(tab)).toBe("Practice"));
 }
 
@@ -89,20 +89,21 @@ function answerExam(tab: Tab, results: boolean[]) {
 test("a new visitor: first question, practice, a state, an exam, cards, and the next day", async () => {
   let tab = await reload("/en");
   expect(answer(tab, false)).toBe("gen-006");
+  expect(localStorage.getItem(KEY)).toBeNull(); // only to try (D53)
   await toPractice(tab);
-  await seesHeading(tab, "Question 1 of 299");
+  await seesHeading(tab, "Question 1 of 300");
   const second = answer(tab, true);
 
   // Another state has other questions, so the button starts a new practice.
   await open(tab, "/en/test");
-  expect(tab.text()).toContain("2 of 300 questions");
+  expect(tab.text()).toContain("1 of 300 questions");
   fireEvent.change(within(tab.root).getByRole("combobox"), { target: { value: "be" } });
-  expect(tab.text()).toContain("2 of 310 questions");
+  expect(tab.text()).toContain("1 of 310 questions");
   tab.click(link(tab, "Continue practicing"));
-  await seesHeading(tab, "Question 1 of 308");
+  await seesHeading(tab, "Question 1 of 309");
   tab.press("End practice");
   await open(tab, "/en");
-  expect(homeBox(tab)[2]).toBe("2 questions answered, good start!");
+  expect(homeBox(tab)[2]).toBe("1 question answered, good start!");
 
   // An exam: 17 correct, 10 wrong, 6 open.
   await open(tab, "/en/test/exam");
@@ -113,13 +114,13 @@ test("a new visitor: first question, practice, a state, an exam, cards, and the 
   expect(questionIds.filter((id) => id.startsWith("be-"))).toHaveLength(3);
   answerExam(tab, [...Array(17).fill(true), ...Array(10).fill(false)]);
   await open(tab, "/en");
-  expect(tab.text()).toContain("2 / 310 questions"); // a running exam does not count yet
+  expect(tab.text()).toContain("1 / 310 questions"); // a running exam does not count yet
   tab.click(link(tab, "Continue"));
   await seesHeading(tab, "Question 28 of 33");
   tab.press("Finish exam");
   tab.press("Finish and see the result");
   await waitFor(() => expect(tab.text()).toContain("Passed: 17 of 33 correct"));
-  const answered = new Set(["gen-006", second, ...questionIds.slice(0, 27)]);
+  const answered = new Set([second, ...questionIds.slice(0, 27)]);
   expect(new Set(Object.keys(saved().results))).toEqual(answered);
 
   // The first cards.
@@ -284,13 +285,13 @@ test("a hidden translation is hidden at every question, and shown again everywhe
   answer(tab, false);
   expect(languages(tab)).toEqual(new Set(["de"]));
   await toPractice(tab);
-  await seesHeading(tab, "Question 1 of 299");
+  await seesHeading(tab, "Question 1 of 300");
 
   // One finished exam with mistakes for the results, and a new one that is running.
   await open(tab, "/en/test");
   fireEvent.change(within(tab.root).getByRole("combobox"), { target: { value: "be" } });
-  tab.click(link(tab, "Continue practicing"));
-  await seesHeading(tab, "Question 1 of 309");
+  tab.click(link(tab, "Start practicing"));
+  await seesHeading(tab, "Question 1 of 310");
   await open(tab, "/en/test/exam");
   tab.press("Start exam");
   answerExam(tab, [false]);
@@ -332,12 +333,12 @@ test.each([
     expect(h1(tab)).toBe("Practice");
   }
   await act(async () => finishLoading());
-  await seesHeading(tab, isSwitch ? /299/ : "Choose your questions");
+  await seesHeading(tab, isSwitch ? /300/ : "Choose your questions");
   if (!isSwitch) return;
 
   // Only this once.
   tab.press("Alıştırmayı bitir");
   await tab.goTo("/tr/test");
   await tab.goTo("/tr/test/practice");
-  await seesHeading(tab, /^(?!.*299)/);
+  await seesHeading(tab, /^(?!.*300)/);
 });
