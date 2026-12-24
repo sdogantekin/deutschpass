@@ -3,10 +3,10 @@
   "group": "verbs",
   "order": 3,
   "status": "draft",
-  "title": { "tr": "Gelecek ve tahmin", "en": "Future and guesses" },
+  "title": { "tr": "Futur I: gelecek ve tahmin", "en": "Futur I: the future and guesses" },
   "description": {
-    "tr": "Planını, sözünü ve tahminini söyle. Çoğu zaman şimdiki zaman bile yeter.",
-    "en": "Talk about plans, promises, and guesses. Often the present tense is enough."
+    "tr": "Plan, söz ve tahmin anlatmak: şimdiki zamanla ya da werden ile.",
+    "en": "Plans, promises, and guesses: with the present tense or with werden."
   },
   "trick": {
     "tr": "Her “-ecek” için [werden] arama. Zaman sözü varsa şimdiki zaman çoğu kez yeter: [Ich komme morgen] = yarın geleceğim.",

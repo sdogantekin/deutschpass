@@ -3,10 +3,13 @@
   "group": "sentences",
   "order": 11,
   "status": "draft",
-  "title": { "tr": "zu, um ... zu, damit", "en": "zu, um ... zu, damit" },
+  "title": {
+    "tr": "Infinitiv mit zu: um ... zu, damit",
+    "en": "Infinitiv mit zu: um ... zu, damit"
+  },
   "description": {
-    "tr": "“Yapmayı unutma”, “yapmak için”, “yapmadan”: hepsi küçük bir zu ile.",
-    "en": "To do, in order to do, without doing: it all starts with a small “zu”."
+    "tr": "“Yapmayı unutmak”, “yapmak için”, “yapmadan”: ikinci fiil ne zaman zu ister?",
+    "en": "“To forget to do”, “in order to do”, “without doing”: when the verb needs zu."
   },
   "trick": {
     "tr": "“-mek için” derken kim yapıyor diye bak. Aynı kişiyse [um ... zu] en kısa yoldur, farklı kişilerse [damit] gerekir.",
@@ -88,9 +91,9 @@
           "en": "He signed without reading the contract."
         },
         {
-          "de": "[Statt zu kochen], haben wir Pizza bestellt.",
-          "tr": "Yemek yapmak yerine pizza söyledik.",
-          "en": "Instead of cooking, we ordered pizza."
+          "de": "[Statt zu kochen], sind wir essen gegangen.",
+          "tr": "Yemek yapmak yerine dışarıda yedik.",
+          "en": "Instead of cooking, we went out to eat."
         }
       ]
     }

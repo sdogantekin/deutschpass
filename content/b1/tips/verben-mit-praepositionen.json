@@ -3,10 +3,10 @@
   "group": "verbs",
   "order": 14,
   "status": "draft",
-  "title": { "tr": "Fiil + edat, dönüşlü fiiller", "en": "Verbs with prepositions and “sich”" },
+  "title": { "tr": "Verben mit Präposition: auf, für, über", "en": "Verben mit Präposition: auf, für, über" },
   "description": {
-    "tr": "Auf mu, für mü, über mi? Fiili edatıyla öğren, bir daha düşünme.",
-    "en": "Auf, für, or über? Learn the verb with its preposition and stop guessing."
+    "tr": "Fiilin istediği edat, worauf ve darauf, sich ile kullanılan fiiller.",
+    "en": "The preposition a verb needs, worauf and darauf, verbs with sich."
   },
   "trick": {
     "tr": "Fiili asla yalnız ezberleme, edatıyla mini bir cümle kur: [Ich warte auf den Arzt]. Türkçesine bakıp edatı tahmin etmeye çalışma, çoğu zaman tutmaz.",

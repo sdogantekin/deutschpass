@@ -3,10 +3,13 @@
   "group": "cases",
   "order": 7,
   "status": "draft",
-  "title": { "tr": "Haller ve zamirler: der, den, dem", "en": "Cases and pronouns: der, den, dem" },
+  "title": {
+    "tr": "Akkusativ ve Dativ: haller ve zamirler",
+    "en": "Akkusativ and Dativ: cases and pronouns"
+  },
   "description": {
-    "tr": "Kim, kimi, kime? Artikel ve zamirle cümlede kimin ne yaptığını göster.",
-    "en": "Who does what to whom? Show it with the article and the pronoun."
+    "tr": "Kim, kimi, kime: der, den, dem; ich, mich, mir ve Dativ isteyen fiiller.",
+    "en": "Who, whom, to whom: der, den, dem; ich, mich, mir; verbs with the dative."
   },
   "trick": {
     "tr": "Türkçede hal eki ismin sonuna gelir, Almancada en çok öndeki artikel değişir: [der Mann] adam, [den Mann] adamı, [dem Mann] adama.",

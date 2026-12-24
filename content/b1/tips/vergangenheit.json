@@ -3,10 +3,10 @@
   "group": "verbs",
   "order": 2,
   "status": "draft",
-  "title": { "tr": "Geçmiş zamanlar", "en": "Past tenses" },
+  "title": { "tr": "Perfekt ve Präteritum: geçmiş zaman", "en": "Perfekt and Präteritum: the past" },
   "description": {
-    "tr": "Dün ne yaptın? Doğru geçmiş zamanı seç, hikâyeni rahatça anlat.",
-    "en": "What did you do yesterday? Pick the right past tense and tell your story."
+    "tr": "Perfekt'te haben ya da sein, Partizip II, war ve hatte, Plusquamperfekt.",
+    "en": "Perfekt with haben or sein, Partizip II, war and hatte, Plusquamperfekt."
   },
   "trick": {
     "tr": "Türkçede “gittim” tek kelimedir, Almancada iki parça: [ich bin gegangen]. Fiili böyle öğren, [haben] mi [sein] mi diye düşünmezsin.",

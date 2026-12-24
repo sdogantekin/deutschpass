@@ -3,10 +3,13 @@
   "group": "cases",
   "order": 8,
   "status": "draft",
-  "title": { "tr": "Sıfatlar ve karşılaştırma", "en": "Adjectives and comparisons" },
+  "title": {
+    "tr": "Adjektive: sıfat ekleri ve karşılaştırma",
+    "en": "Adjektive: endings and comparison"
+  },
   "description": {
-    "tr": "Yeni daire, daha ucuz bilet, en iyi kafe: sıfata doğru eki ver.",
-    "en": "A new flat, a cheaper ticket, the best café: give adjectives the right ending."
+    "tr": "Sıfat ekleri: der ve ein sonrası, artikelsiz; daha ucuz, en ucuz.",
+    "en": "Endings after der, after ein, and without an article; cheaper, the cheapest."
   },
   "trick": {
     "tr": "Türkçede sıfat değişmez, Almancada ismin önünde ek alır. [der, die, das] sonrası ek [-e] ya da [-en] olur, emin değilsen [-en] iyi bir tahmindir.",

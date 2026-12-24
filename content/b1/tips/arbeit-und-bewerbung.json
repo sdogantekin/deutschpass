@@ -1,0 +1,250 @@
+{
+  "slug": "arbeit-und-bewerbung",
+  "group": "topics",
+  "order": 15,
+  "status": "draft",
+  "title": { "tr": "Beruf: iş, eğitim, başvuru", "en": "Beruf: work, training, applications" },
+  "description": {
+    "tr": "Uzun kelimeler, isim + fiil çiftleri, iş ilanı ve iş görüşmesi için cümleler.",
+    "en": "Long words, noun + verb pairs, sentences for job ads and interviews."
+  },
+  "trick": {
+    "tr": "Uzun kelimeyi sondan oku: son parça ne olduğunu söyler, artikeli de o verir. [die Arbeit] + [der Vertrag] = [der Arbeitsvertrag].",
+    "en": "Read long words from the end. The last part tells you what it is and gives the article: [die Arbeit] + [der Vertrag] = [der Arbeitsvertrag]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Uzun kelime, tanıdık parçalar", "en": "Long words, familiar parts" },
+      "text": {
+        "tr": "Türkçedeki “iş sözleşmesi” gibi, asıl kelime sondadır. Araya bazen [-s-] girer, artikel son parçadan gelir.",
+        "en": "As in “work contract”, the main word comes last. Sometimes there is an [-s-] in between, and the article comes from the last part."
+      },
+      "table": {
+        "columns": [{"tr": "Kelime", "en": "Word"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["der Arbeitsvertrag", {"tr": "iş sözleşmesi", "en": "work contract"}],
+          ["der Ausbildungsplatz", {"tr": "meslek eğitimi yeri", "en": "training place"}],
+          ["die Berufserfahrung", {"tr": "iş deneyimi", "en": "work experience"}],
+          [
+            "das Arbeitszeugnis",
+            { "tr": "eski işverenin yazdığı referans", "en": "reference from an employer" }
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "de": "In meinem [Arbeitsvertrag] stehen dreißig Tage Urlaub.",
+          "tr": "İş sözleşmemde otuz gün izin yazıyor.",
+          "en": "My work contract says thirty days of holiday."
+        },
+        {
+          "de": "[Der Ausbildungsplatz] ist leider schon vergeben.",
+          "tr": "Meslek eğitimi yeri maalesef dolmuş.",
+          "en": "Unfortunately, the training place is already taken."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İsim ve fiil bir çift", "en": "Noun and verb are a pair" },
+      "text": {
+        "tr": "Türkçede deneyim kazanılır, Almancada “toplanır”: [Erfahrung sammeln]. İsmi fiiliyle birlikte öğren, tek tek çevirme.",
+        "en": "In English you gain experience, in German you “collect” it: [Erfahrung sammeln]. Learn the noun with its verb, not word by word."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Birlikte öğren", "en": "Learn together" },
+          { "tr": "Anlamı", "en": "Meaning" }
+        ],
+        "rows": [
+          ["sich um einen Job bewerben", {"tr": "bir işe başvurmak", "en": "to apply for a job"}],
+          ["Erfahrung sammeln", {"tr": "deneyim kazanmak", "en": "to gain experience"}],
+          [
+            "eine Ausbildung machen",
+            { "tr": "meslek eğitimi almak", "en": "to do vocational training" }
+          ],
+          ["eine Prüfung bestehen", {"tr": "bir sınavı geçmek", "en": "to pass an exam"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "In der Küche habe ich viel [Erfahrung gesammelt].",
+          "tr": "Mutfakta çok deneyim kazandım.",
+          "en": "I gained a lot of experience in the kitchen."
+        },
+        {
+          "de": "Mein Neffe [bewirbt sich um] einen Platz bei der Polizei.",
+          "tr": "Yeğenim polis olmak için başvuruyor.",
+          "en": "My nephew is applying for a place with the police."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "[als], [bei], [zum]: mesleğini anlat",
+        "en": "[als], [bei], [zum]: talk about your job"
+      },
+      "text": {
+        "tr": "Mesleğini [als] ile, artikelsiz söylersin. Şirket için [bei] +\u00a0Dat., öğrendiğin meslek için [zum] ya da [zur] kullanırsın.",
+        "en": "Say your job with [als] and no article. Use [bei] +\u00a0Dat. for the company, and [zum] or [zur] for the job you are training for."
+      },
+      "examples": [
+        {
+          "de": "Früher habe ich [als Kellner] gearbeitet.",
+          "tr": "Eskiden garson olarak çalışıyordum.",
+          "en": "I used to work as a waiter."
+        },
+        {
+          "de": "Meine Schwester arbeitet [bei der Post].",
+          "tr": "Kız kardeşim postanede çalışıyor.",
+          "en": "My sister works for the post office."
+        },
+        {
+          "de": "Er macht eine Ausbildung [zum Bäcker].",
+          "tr": "Fırıncılık eğitimi alıyor.",
+          "en": "He is training to be a baker."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Güçlü yönünü kanıtla", "en": "Prove your strengths" },
+      "text": {
+        "tr": "İş görüşmesinde yalnızca bir sıfat söyleme. Hemen ardından kısa bir kanıt ekle, böylece akılda kalırsın.",
+        "en": "In an interview, do not stop at an adjective. Add a short piece of proof, and people will remember you."
+      },
+      "examples": [
+        {
+          "de": "Ich bin [geduldig], denn ich habe drei kleine Kinder.",
+          "tr": "Sabırlıyım, çünkü üç küçük çocuğum var.",
+          "en": "I am patient because I have three small children."
+        },
+        {
+          "de": "Ich [lerne schnell]. Die Kasse kannte ich nach zwei Tagen.",
+          "tr": "Çabuk öğrenirim. Kasayı iki günde öğrendim.",
+          "en": "I learn fast. I knew the till after two days."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich arbeite [wie] Fahrer bei einer Baufirma.",
+    "right": "Ich arbeite [als] Fahrer bei einer Baufirma.",
+    "why": {
+      "tr": "[wie] “gibi” demektir ve karşılaştırır. Mesleğini “olarak” ile anlatırsın, bunun Almancası [als].",
+      "en": "[wie] compares: “like a driver”. If it is really your job, it is [als], and unlike in English, there is no article."
+    }
+  },
+  "phrases": [
+    {
+      "title": { "tr": "İlanı ararken", "en": "Calling about a job" },
+      "items": [
+        {
+          "de": "Guten Tag, ich rufe wegen der Stelle als Fahrer an.",
+          "tr": "İyi günler, şoförlük işi için arıyorum.",
+          "en": "Hello, I'm calling about the job as a driver."
+        },
+        {
+          "de": "Ist die Stelle noch frei?",
+          "tr": "Pozisyon hâlâ boş mu?",
+          "en": "Is the job still open?"
+        },
+        {
+          "de": "An wen kann ich meine Unterlagen schicken?",
+          "tr": "Belgelerimi kime gönderebilirim?",
+          "en": "Who can I send my documents to?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İş görüşmesinde", "en": "In the interview" },
+      "items": [
+        {
+          "de": "In diesem Bereich habe ich schon zwei Jahre gearbeitet.",
+          "tr": "Bu alanda iki yıl çalıştım.",
+          "en": "I have already worked in this field for two years."
+        },
+        {
+          "de": "Ich könnte ab dem ersten März anfangen.",
+          "tr": "Bir marttan itibaren başlayabilirim.",
+          "en": "I could start on the first of March."
+        },
+        {
+          "de": "Wie sieht ein normaler Arbeitstag bei Ihnen aus?",
+          "tr": "Sizde normal bir iş günü nasıl geçiyor?",
+          "en": "What does a normal working day look like here?"
+        }
+      ]
+    }
+  ],
+  "decks": ["arbeit", "bildung"],
+  "exercises": [
+    {
+      "id": "arbeit-und-bewerbung-1",
+      "kind": "gap",
+      "de": "Heute habe ich endlich meinen neuen ___ unterschrieben.",
+      "answer": "Arbeitsvertrag",
+      "distractors": ["Vertragsarbeit", "Arbeitszeit"],
+      "meaning": {
+        "tr": "Bugün nihayet yeni iş sözleşmemi imzaladım.",
+        "en": "Today I finally signed my new work contract."
+      },
+      "explanation": {
+        "tr": "İmzaladığın şey bir sözleşme, yani [Vertrag] sonda durmalı: [der Arbeitsvertrag].",
+        "en": "What you sign is a contract, so [Vertrag] must be the last part: [der Arbeitsvertrag]."
+      }
+    },
+    {
+      "id": "arbeit-und-bewerbung-2",
+      "kind": "gap",
+      "de": "Nach der Schule möchte Ela eine Ausbildung ___.",
+      "answer": "machen",
+      "distractors": ["nehmen", "sammeln"],
+      "meaning": {
+        "tr": "Ela okuldan sonra meslek eğitimi almak istiyor.",
+        "en": "After school, Ela wants to do vocational training."
+      },
+      "explanation": {
+        "tr": "Türkçede eğitim alınır, Almancada yapılır: [eine Ausbildung machen]. [sammeln], [Erfahrung] ile kullanılır.",
+        "en": "The pair is [eine Ausbildung machen], as in “to do training”. [sammeln] goes with [Erfahrung]."
+      }
+    },
+    {
+      "id": "arbeit-und-bewerbung-3",
+      "kind": "mistake",
+      "wrong": "[Die] Arbeitsvertrag liegt schon auf dem Tisch.",
+      "right": "[Der] Arbeitsvertrag liegt schon auf dem Tisch.",
+      "meaning": {
+        "tr": "İş sözleşmesi masanın üstünde hazır duruyor.",
+        "en": "The work contract is already on the table."
+      },
+      "explanation": {
+        "tr": "Artikel son parçadan gelir: [der Vertrag], o yüzden [der Arbeitsvertrag]. [die Arbeit] burada artikeli belirlemez.",
+        "en": "The article comes from the last part: [der Vertrag], so [der Arbeitsvertrag]. [die Arbeit] does not decide here."
+      }
+    },
+    {
+      "id": "arbeit-und-bewerbung-4",
+      "kind": "reply",
+      "de": "Warum sollten wir Sie einstellen?",
+      "answer": "Ich bin zuverlässig. In drei Jahren war ich nie zu spät.",
+      "distractors": ["Ich bin zuverlässig, aber ich komme oft zu spät.", "Weil ich Geld brauche."],
+      "meaning": { "tr": "Neden sizi işe alalım?", "en": "Why should we hire you?" },
+      "explanation": {
+        "tr": "İyi cevap bir güçlü yön ve bir kanıttan oluşur. [zuverlässig] “güvenilir” demektir, sık sık geç kalmak bunun tersini gösterir.",
+        "en": "A good answer is a strength plus proof. [zuverlässig] means “reliable”, and often being late shows the opposite."
+      }
+    },
+    {
+      "id": "arbeit-und-bewerbung-5",
+      "kind": "build",
+      "right": ["wo | haben Sie | schon | Erfahrung | gesammelt?"],
+      "meaning": {
+        "tr": "Daha önce nerede deneyim kazandınız?",
+        "en": "Where have you gained experience so far?"
+      },
+      "explanation": {
+        "tr": "Çift [Erfahrung sammeln] olarak kalır, Perfekt'te [gesammelt] en sona gider.",
+        "en": "The pair is [Erfahrung sammeln], and in the Perfekt [gesammelt] goes to the very end."
+      }
+    }
+  ]
+}

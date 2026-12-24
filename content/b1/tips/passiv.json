@@ -5,8 +5,8 @@
   "status": "draft",
   "title": { "tr": "Passiv: edilgen cümle", "en": "Passiv: the passive" },
   "description": {
-    "tr": "Kimin yaptığı değil, ne yapıldığı önemliyse bu cümleyi kur.",
-    "en": "For when it matters what is done, not who does it."
+    "tr": "Kimin yaptığını değil, ne yapıldığını anlatmak: wird, wurde, muss ... werden.",
+    "en": "Saying what is done, not who does it: wird, wurde, muss ... werden."
   },
   "trick": {
     "tr": "Türkçedeki “-iliyor” ekinin işini Almancada [werden] yapar: [wird repariert] = tamir ediliyor, [wurde repariert] = tamir edildi.",

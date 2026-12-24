@@ -3,10 +3,10 @@
   "group": "sentences",
   "order": 9,
   "status": "draft",
-  "title": { "tr": "İsmi açıklayan cümleler", "en": "Relative clauses" },
+  "title": { "tr": "Relativsatz: ismi açıklayan cümle", "en": "Relativsatz: relative clauses" },
   "description": {
-    "tr": "“İzlediğimiz film” Almancada nasıl denir? Bir kez anla, hep kullan.",
-    "en": "How to say “the film we saw” or “the woman who helped me”."
+    "tr": "“İzlediğimiz film”, “bana yardım eden kadın”: der, die, das ile bir ismi açıklamak.",
+    "en": "“The film we saw”, “the woman who helped me”: describing a noun with der, die, das."
   },
   "trick": {
     "tr": "“İzlediğimiz film” Almancada tersten kurulur: önce film, sonra virgül ve açıklama. [der Film, den wir gesehen haben]",

@@ -1,0 +1,266 @@
+{
+  "slug": "reisen-medien-beziehungen",
+  "group": "topics",
+  "order": 18,
+  "status": "draft",
+  "title": {
+    "tr": "Freizeit: seyahat, medya, ilişkiler",
+    "en": "Freizeit: travel, media, relationships"
+  },
+  "description": {
+    "tr": "Buluşma ayarlamak, rezervasyon iptal etmek, okuduğun bir haberi aktarmak.",
+    "en": "Arranging to meet, cancelling a booking, saying what you read in the news."
+  },
+  "trick": {
+    "tr": "Buluşmak, tanışmak, barışmak: karşılıklı “-ş” Almancada çoğu zaman [sich] olur. [sich treffen, sich kennenlernen, sich versöhnen]",
+    "en": "English says “we met”, German needs one more word: [wir haben uns getroffen]. Think “each other”, and you will not forget [sich]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Birbirimizle: [uns], [sich]", "en": "Each other: [uns], [sich]" },
+      "text": {
+        "tr": "[sich] kişiye göre değişir: [wir treffen uns], [ihr trefft euch], [sie treffen sich]. [treffen] ve [kennenlernen] ile kişiyi [sich] olmadan da söyleyebilirsin: [ich treffe Mia].",
+        "en": "[sich] changes with the person: [wir treffen uns], [ihr trefft euch], [sie treffen sich]. With [treffen] and [kennenlernen], you can also name the person directly, without [sich]: [ich treffe Mia]."
+      },
+      "table": {
+        "columns": [{"tr": "Fiil", "en": "Verb"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["sich treffen", {"tr": "buluşmak", "en": "to meet (up)"}],
+          ["sich kennenlernen", {"tr": "tanışmak", "en": "to meet for the first time"}],
+          ["sich verabreden", {"tr": "buluşmak için sözleşmek", "en": "to arrange to meet"}],
+          ["sich streiten", {"tr": "tartışmak, kavga etmek", "en": "to argue"}],
+          ["sich versöhnen", {"tr": "barışmak", "en": "to make up"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Wir [haben uns] in einem Sprachkurs [kennengelernt].",
+          "tr": "Bir dil kursunda tanıştık.",
+          "en": "We met at a language course."
+        },
+        {
+          "de": "Meine Brüder [streiten sich] oft, aber nie lange.",
+          "tr": "Kardeşlerim sık sık tartışır ama hiç uzatmaz.",
+          "en": "My brothers often argue, but never for long."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "“Gidelim mi?” = [Wollen wir ...?]",
+        "en": "“Shall we?” = [Wollen wir ...?]"
+      },
+      "text": {
+        "tr": "Burada [wollen] istek değil, öneri anlatır. Hayır diyeceksen bir neden ya da yeni bir gün ekle, kibar olur.",
+        "en": "Here, [wollen] is a suggestion, not a wish. If you say no, add a reason or another day, and it sounds friendly."
+      },
+      "examples": [
+        {
+          "de": "[Wollen wir] am Sonntag zusammen frühstücken?",
+          "tr": "Pazar günü birlikte kahvaltı edelim mi?",
+          "en": "Shall we have breakfast together on Sunday?"
+        },
+        {
+          "de": "Sonntag [geht leider nicht], aber am Montag habe ich Zeit.",
+          "tr": "Pazar maalesef olmaz ama pazartesi vaktim var.",
+          "en": "Sunday doesn't work, I'm afraid, but I have time on Monday."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İptal etmek: iki ayrı fiil", "en": "To cancel: two different verbs" },
+      "text": {
+        "tr": "Ayırttığın bir şeyi [stornieren], bir buluşmayı ya da etkinliği [absagen] ile iptal edersin. Türkçede ikisi de “iptal etmek”.",
+        "en": "Use [stornieren] for something you have booked, and [absagen] for a meeting or an event. English has “cancel” for both."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Birlikte öğren", "en": "Learn together" },
+          { "tr": "Anlamı", "en": "Meaning" }
+        ],
+        "rows": [
+          ["ein Zimmer buchen", {"tr": "oda ayırtmak", "en": "to book a room"}],
+          ["einen Flug stornieren", {"tr": "uçuşu iptal etmek", "en": "to cancel a flight"}],
+          ["ein Treffen absagen", {"tr": "buluşmayı iptal etmek", "en": "to cancel a meeting"}],
+          ["ein Treffen verschieben", {"tr": "buluşmayı ertelemek", "en": "to postpone a meeting"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Bis wann kann ich das Zimmer kostenlos [stornieren]?",
+          "tr": "Odayı ne zamana kadar ücretsiz iptal edebilirim?",
+          "en": "Until when can I cancel the room for free?"
+        },
+        {
+          "de": "Wegen des Sturms wurde das Konzert [abgesagt].",
+          "tr": "Fırtına yüzünden konser iptal edildi.",
+          "en": "The concert was cancelled because of the storm."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "“Yazıyor” = [da steht]", "en": "“It says” = [da steht]" },
+      "text": {
+        "tr": "Bir haberde ya da mesajda yazanı [stehen] ile aktarırsın. [die Nachricht] bir mesaj ya da haberdir, çoğulu [die Nachrichten] haber bülteni de demektir.",
+        "en": "Use [stehen] for what a text or a message says. [die Nachricht] is a message or a piece of news, and the plural [die Nachrichten] is also the news on TV or radio."
+      },
+      "examples": [
+        {
+          "de": "In der Zeitung [steht], dass das alte Kino schließt.",
+          "tr": "Gazetede eski sinemanın kapanacağı yazıyor.",
+          "en": "The newspaper says that the old cinema is closing."
+        },
+        {
+          "de": "Was [steht] in Pauls [Nachricht]?",
+          "tr": "Paul'un mesajında ne yazıyor?",
+          "en": "What does Paul's message say?"
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Im Internet [schreibt], dass das Wetter schön bleibt.",
+    "right": "Im Internet [steht], dass das Wetter schön bleibt.",
+    "why": {
+      "tr": "Türkçede “internette yazıyor” dersin. Almancada [schreiben] için yazan bir kişi gerekir, metinde duran bilgi [steht].",
+      "en": "English says “it says on the internet”. German uses [stehen] for this. [schreiben] needs a person who writes."
+    }
+  },
+  "phrases": [
+    {
+      "title": { "tr": "Otelde", "en": "At the hotel" },
+      "items": [
+        {
+          "de": "Ich habe online ein Doppelzimmer für zwei Nächte gebucht.",
+          "tr": "İnternetten iki gecelik çift kişilik oda ayırttım.",
+          "en": "I booked a double room online for two nights."
+        },
+        {
+          "de": "Um wie viel Uhr gibt es Frühstück?",
+          "tr": "Kahvaltı saat kaçta?",
+          "en": "What time is breakfast?"
+        },
+        {
+          "de": "Können wir unsere Taschen bis heute Abend hierlassen?",
+          "tr": "Çantalarımızı akşama kadar burada bırakabilir miyiz?",
+          "en": "Can we leave our bags here until this evening?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Buluşma ayarlarken", "en": "Arranging to meet" },
+      "items": [
+        {
+          "de": "Hast du am Donnerstagabend schon etwas vor?",
+          "tr": "Perşembe akşamı bir planın var mı?",
+          "en": "Do you have plans for Thursday evening?"
+        },
+        {
+          "de": "Schade, da kann ich nicht. Ein anderes Mal gern!",
+          "tr": "Tüh, o gün olmuyor. Başka sefere seve seve!",
+          "en": "What a pity, I can't then. Another time, gladly!"
+        },
+        {
+          "de": "Können wir das auf nächste Woche verschieben?",
+          "tr": "Bunu gelecek haftaya erteleyebilir miyiz?",
+          "en": "Can we move this to next week?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Tartışmadan sonra", "en": "After an argument" },
+      "items": [
+        {
+          "de": "Es tut mir leid, das war nicht so gemeint.",
+          "tr": "Özür dilerim, öyle demek istemedim.",
+          "en": "I'm sorry, I didn't mean it like that."
+        },
+        {
+          "de": "Lass uns noch einmal in Ruhe reden.",
+          "tr": "Bir kez daha sakince konuşalım.",
+          "en": "Let's talk about it again calmly."
+        }
+      ]
+    }
+  ],
+  "decks": ["reisen", "freizeit", "alltag"],
+  "exercises": [
+    {
+      "id": "reisen-medien-beziehungen-1",
+      "kind": "gap",
+      "de": "Wo habt ihr ___ kennengelernt?",
+      "answer": "euch",
+      "distractors": ["ihnen", "sich"],
+      "meaning": { "tr": "Siz ikiniz nerede tanıştınız?", "en": "Where did you two meet?" },
+      "explanation": {
+        "tr": "Birbirinizle tanıştınız: [sich kennenlernen]. [ihr] ile [sich] değişir ve [euch] olur.",
+        "en": "You met each other: [sich kennenlernen]. With [ihr], [sich] changes to [euch]."
+      }
+    },
+    {
+      "id": "reisen-medien-beziehungen-2",
+      "kind": "mistake",
+      "wrong": "Wollen wir [sich] nach dem Kurs vor der Bibliothek treffen?",
+      "right": "Wollen wir [uns] nach dem Kurs vor der Bibliothek treffen?",
+      "meaning": {
+        "tr": "Kurstan sonra kütüphanenin önünde buluşalım mı?",
+        "en": "Shall we meet in front of the library after class?"
+      },
+      "explanation": {
+        "tr": "[wir] ile [uns] gelir: [wir treffen uns]. [sich] ise [sie] ve [er] gibi kişiler içindir.",
+        "en": "[wir] goes with [uns]: [wir treffen uns]. [sich] is for persons like [sie] or [er]."
+      }
+    },
+    {
+      "id": "reisen-medien-beziehungen-3",
+      "kind": "gap",
+      "de": "Die Trainerin ist krank und muss den Kurs heute ___.",
+      "answer": "absagen",
+      "distractors": ["stornieren", "buchen"],
+      "meaning": {
+        "tr": "Antrenör hasta, bugünkü kursu iptal etmek zorunda.",
+        "en": "The trainer is ill and has to cancel the class today."
+      },
+      "explanation": {
+        "tr": "Kurs bir etkinliktir: [absagen]. [stornieren] kendi ayırttığın oda ya da uçuş gibi şeyler içindir.",
+        "en": "The class is an event, so it is [absagen]. [stornieren] is for something you have booked, like a room or a flight."
+      }
+    },
+    {
+      "id": "reisen-medien-beziehungen-4",
+      "kind": "reply",
+      "de": "Wollen wir am Samstag zusammen kochen?",
+      "answer": "Samstag geht leider nicht, aber am Sonntag gern.",
+      "distractors": [
+        "Samstag geht leider nicht, aber am Samstag gern.",
+        "Ja, wir treffen am Samstag kochen."
+      ],
+      "meaning": {
+        "tr": "Cumartesi birlikte yemek yapalım mı?",
+        "en": "Shall we cook together on Saturday?"
+      },
+      "explanation": {
+        "tr": "Kibarca hayır diyorsun ve başka bir gün öneriyorsun. [treffen] için de [uns] gerekirdi: [wir treffen uns].",
+        "en": "You say no in a friendly way and suggest another day. And [treffen] would need [uns]: [wir treffen uns]."
+      }
+    },
+    {
+      "id": "reisen-medien-beziehungen-5",
+      "kind": "build",
+      "right": [
+        "auf der Webseite | steht, | dass | das Museum | montags | geschlossen | ist.",
+        "auf der Webseite | steht, | dass | montags | das Museum | geschlossen | ist.",
+        "dass | das Museum | montags | geschlossen | ist, | steht | auf der Webseite.",
+        "dass | montags | das Museum | geschlossen | ist, | steht | auf der Webseite."
+      ],
+      "meaning": {
+        "tr": "İnternet sitesinde müzenin pazartesileri kapalı olduğu yazıyor.",
+        "en": "The website says that the museum is closed on Mondays."
+      },
+      "explanation": {
+        "tr": "“Yazıyor” [steht] olur. [dass] ile başlayan bölümde çekimli fiil [ist] sonda durur.",
+        "en": "“It says” is [steht]. In the part with [dass], the verb [ist] stands at the end."
+      }
+    }
+  ]
+}

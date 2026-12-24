@@ -3,10 +3,10 @@
   "group": "writing-speaking",
   "order": 20,
   "status": "draft",
-  "title": { "tr": "Konuşma atölyesi", "en": "Speaking workshop" },
+  "title": { "tr": "Sprechen: tanışma, fikir, plan, sunum", "en": "Sprechen: opinion, plans, presentation" },
   "description": {
-    "tr": "Kendini tanıt, fikrini söyle, birlikte plan yap, takılınca nasıl devam edeceğini bil.",
-    "en": "Introduce yourself, give your opinion, plan together, and know what to say when stuck."
+    "tr": "Kendini tanıtmak, fikir söylemek, birlikte plan yapmak, anlamayınca sormak.",
+    "en": "Introducing yourself, giving opinions, planning together, asking when unsure."
   },
   "trick": {
     "tr": "Tek cümleyle yetinme, her fikre bir neden ve bir örnek ekle: [Meiner Meinung nach], [denn], [zum Beispiel]. Bu üçlüyle söyleyecek sözün hiç bitmez.",

@@ -3,10 +3,13 @@
   "group": "verbs",
   "order": 5,
   "status": "draft",
-  "title": { "tr": "Konjunktiv II: kibarlık ve hayal", "en": "Konjunktiv II: polite and unreal" },
+  "title": {
+    "tr": "Konjunktiv II: rica, dilek, tavsiye",
+    "en": "Konjunktiv II: requests, wishes, advice"
+  },
   "description": {
-    "tr": "Kibarca rica et, hayal kur, tavsiye ver: hepsi aynı küçük biçimle.",
-    "en": "Ask politely, dream, and give advice, all with the same small form."
+    "tr": "Kibar cümleler ve gerçek olmayan durumlar: würde, wäre, hätte, könnte.",
+    "en": "Polite sentences and unreal situations: würde, wäre, hätte, könnte."
   },
   "trick": {
     "tr": "Türkçedeki “olurdu, yapardım” gibi düşün: [wäre], [hätte], [würde]. Bu üçüyle rica eder, hayal kurar, tavsiye verirsin.",

@@ -3,10 +3,10 @@
   "group": "sentences",
   "order": 1,
   "status": "draft",
-  "title": { "tr": "Cümle düzeni", "en": "Word order" },
+  "title": { "tr": "Satzbau: cümle düzeni", "en": "Satzbau: word order" },
   "description": {
-    "tr": "Önce fiilin yerini bul, cümlenin geri kalanı kolayca yerine oturur.",
-    "en": "Find the place of the verb first, and the rest of the sentence falls into line."
+    "tr": "Fiilin yeri ve cümledeki bilgilerin sırası; weil, dass ve wenn ile kurulan cümleler.",
+    "en": "Where the verb and the other parts go; sentences with weil, dass, and wenn."
   },
   "trick": {
     "tr": "Türkçede fiil genelde sonda, Almancada 2. sıradadır. Ama [weil], [dass] ya da [wenn] görürsen fiil sona gider, tıpkı Türkçedeki gibi.",

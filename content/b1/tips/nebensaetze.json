@@ -3,10 +3,13 @@
   "group": "sentences",
   "order": 10,
   "status": "draft",
-  "title": { "tr": "Yan cümle bağlaçları", "en": "Words that open a side sentence" },
+  "title": {
+    "tr": "Nebensatz: weil, dass, ob, als, wenn",
+    "en": "Nebensatz: weil, dass, ob, als, wenn"
+  },
   "description": {
-    "tr": "Neden, ne zaman, rağmen: düşünceleri tek kelimeyle birbirine bağla.",
-    "en": "Because, when, although: connect your ideas with one small word."
+    "tr": "Neden, zaman, zıtlık ve dolaylı soru için bağlaçlar; als ile wenn arasındaki fark.",
+    "en": "Words for reason, time, contrast, and indirect questions; als or wenn."
   },
   "trick": {
     "tr": "Türkçede fiile ek gelir: geldiği için, geldiğinde. Almancada bağlaç başa, çekimli fiil sona gider: [weil er kommt], [wenn er kommt].",

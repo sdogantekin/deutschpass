@@ -3,10 +3,10 @@
   "group": "cases",
   "order": 13,
   "status": "draft",
-  "title": { "tr": "Edatlar ve yön", "en": "Prepositions and direction" },
+  "title": { "tr": "Präpositionen: yer, yön, zaman", "en": "Präpositionen: place, direction, time" },
   "description": {
-    "tr": "Nerede, nereye, ne zamandan beri? Küçük kelimeler, büyük fark.",
-    "en": "Where, where to, since when? Small words that make a big difference."
+    "tr": "Hangi edat, hangi hal: für, mit, in, auf, nach, zu, seit, vor.",
+    "en": "Which preposition, which case: für, mit, in, auf, nach, zu, seit, vor."
   },
   "trick": {
     "tr": "[in], [auf], [an] gibi edatlarda sor: nerede? Dativ. Nereye? Akkusativ. Hareket tek başına yetmez: [Wir tanzen in der Küche], hep mutfaktayız.",

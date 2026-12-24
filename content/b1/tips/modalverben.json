@@ -3,10 +3,13 @@
   "group": "verbs",
   "order": 4,
   "status": "draft",
-  "title": { "tr": "Modal fiiller", "en": "Modal verbs" },
+  "title": {
+    "tr": "Modalverben: können, müssen, dürfen",
+    "en": "Modalverben: können, müssen, dürfen"
+  },
   "description": {
-    "tr": "Yapabilmek, zorunda olmak, izin almak: altı küçük fiille günlük işlerini hallet.",
-    "en": "Can, must, may: six small verbs that get you through the day."
+    "tr": "Yapabilmek, zorunda olmak, izin: altı modal fiilin anlamı, çekimi ve geçmişi.",
+    "en": "Can, must, may: the meaning, forms, and past of the six modal verbs."
   },
   "trick": {
     "tr": "[du musst nicht] ile [du darfst nicht] aynı şey değildir. Birincisi “gerek yok”, ikincisi “yasak” demektir.",

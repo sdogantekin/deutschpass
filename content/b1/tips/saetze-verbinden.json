@@ -3,10 +3,10 @@
   "group": "sentences",
   "order": 12,
   "status": "draft",
-  "title": { "tr": "Cümleleri bağlamak", "en": "Linking sentences" },
+  "title": { "tr": "Konnektoren: cümleleri bağlamak", "en": "Konnektoren: linking sentences" },
   "description": {
-    "tr": "Bu yüzden, yine de, hem ... hem de: kısa cümlelerden akıcı bir konuşma kur.",
-    "en": "So, still, both ... and: turn short sentences into fluent speech."
+    "tr": "Anlamları ve fiilin yeri: deshalb, trotzdem, sondern, weder ... noch.",
+    "en": "What they mean and where the verb goes: deshalb, trotzdem, sondern, weder ... noch."
   },
   "trick": {
     "tr": "Üç kelime, fiil için üç ayrı yer: [denn ich bin müde], [weil ich müde bin], [deshalb bin ich müde].",

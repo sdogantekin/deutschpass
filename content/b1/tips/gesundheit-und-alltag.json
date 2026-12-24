@@ -1,0 +1,283 @@
+{
+  "slug": "gesundheit-und-alltag",
+  "group": "topics",
+  "order": 16,
+  "status": "draft",
+  "title": {
+    "tr": "Gesundheit: ağrı, randevu, alışkanlıklar",
+    "en": "Gesundheit: pain, doctor, daily habits"
+  },
+  "description": {
+    "tr": "Ağrıyı anlatmak, randevu almak, doktorun sorularına cevap vermek.",
+    "en": "Describing pain, making an appointment, answering the doctor's questions."
+  },
+  "trick": {
+    "tr": "Doktora üç bilgi yeter: ne, ne zamandan beri, ne kadar kötü? [Ich habe Husten], [seit Sonntag], [nachts ist es schlimm].",
+    "en": "Three facts help every doctor: what, since when, how bad? [Ich habe Husten], [seit Sonntag], [nachts ist es schlimm]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Neren ağrıyor?", "en": "Where does it hurt?" },
+      "text": {
+        "tr": "Ağrıyan yere [-schmerzen] ekle ya da [mir tut ... weh] de. Ağrıyan şey çoğulsa [tut] yerine [tun] gelir.",
+        "en": "Add [-schmerzen] to the part that hurts, or say [mir tut ... weh]. If more than one thing hurts, use [tun], not [tut]."
+      },
+      "table": {
+        "columns": [{"tr": "Vücut", "en": "Body"}, {"tr": "Ağrı", "en": "Pain"}],
+        "rows": [
+          ["der Kopf", "Kopfschmerzen"],
+          ["der Hals", "Halsschmerzen"],
+          ["der Bauch", "Bauchschmerzen"],
+          ["der Rücken", "Rückenschmerzen"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Mir tut] der Zahn [weh].",
+          "tr": "Dişim ağrıyor.",
+          "en": "My tooth hurts."
+        },
+        {
+          "de": "Nach dem Umzug [tun mir] die Arme [weh].",
+          "tr": "Taşınmadan sonra kollarım ağrıyor.",
+          "en": "After the move, my arms hurt."
+        },
+        {
+          "de": "Ich habe [Bauchschmerzen] und esse heute nur Suppe.",
+          "tr": "Karnım ağrıyor, bugün sadece çorba içiyorum.",
+          "en": "I have a stomach ache and am only eating soup today."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Doktorun sorduğu", "en": "What the doctor asks" },
+      "text": {
+        "tr": "[Seit wann?] süreyi, [Wo?] yeri, [Wie oft?] sıklığı sorar. Kısa cevap yeter ama tam o soruya cevap ver.",
+        "en": "[Seit wann?] asks about the time, [Wo?] about the place, [Wie oft?] how often. A short answer is fine if it fits the question."
+      },
+      "examples": [
+        {
+          "de": "Der Husten ist [seit Sonntag] da.",
+          "tr": "Öksürük pazardan beri var.",
+          "en": "I have had the cough since Sunday."
+        },
+        {
+          "de": "Es tut [hier unten am Rücken] weh.",
+          "tr": "Burası, belimin alt tarafı ağrıyor.",
+          "en": "It hurts here, in my lower back."
+        },
+        {
+          "de": "Das passiert [zwei- oder dreimal pro Woche].",
+          "tr": "Haftada iki üç kez oluyor.",
+          "en": "It happens two or three times a week."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İlaç içilmez, alınır", "en": "Pairs around your health" },
+      "text": {
+        "tr": "Türkçede ilaç içilir, Almancada alınır: [Tabletten nehmen]. Randevu ise alınmaz, kararlaştırılır: [einen Termin ausmachen].",
+        "en": "You take medicine as in English: [Tabletten nehmen]. But for “make an appointment”, learn [einen Termin ausmachen]."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Birlikte öğren", "en": "Learn together" },
+          { "tr": "Anlamı", "en": "Meaning" }
+        ],
+        "rows": [
+          ["Tabletten nehmen", {"tr": "ilaç içmek", "en": "to take pills"}],
+          [
+            "einen Termin ausmachen / vereinbaren",
+            { "tr": "randevu almak", "en": "to make an appointment" }
+          ],
+          ["ein Rezept brauchen", {"tr": "reçeteye ihtiyacı olmak", "en": "to need a prescription"}],
+          ["krank werden", {"tr": "hastalanmak", "en": "to get ill"}],
+          ["krankgeschrieben sein", {"tr": "raporlu olmak", "en": "to be on sick leave"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Nehmen] Sie die [Tropfen] mit etwas Wasser.",
+          "tr": "Damlaları biraz suyla alın.",
+          "en": "Take the drops with a little water."
+        },
+        {
+          "de": "Ich bin noch bis Mittwoch [krankgeschrieben].",
+          "tr": "Çarşambaya kadar raporluyum.",
+          "en": "I'm on sick leave until Wednesday."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Ne sıklıkta?", "en": "How often?" },
+      "text": {
+        "tr": "Alışkanlıklarını sıklık sözüyle anlat. Böyle bir söz başta durursa hemen ardından fiil gelir.",
+        "en": "Talk about your habits with a word for how often. If it comes first, the verb follows at once."
+      },
+      "table": {
+        "columns": [{"tr": "Söz", "en": "Phrase"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["täglich", {"tr": "her gün", "en": "every day"}],
+          ["zweimal pro Woche", {"tr": "haftada iki kez", "en": "twice a week"}],
+          ["ab und zu", {"tr": "arada sırada", "en": "now and then"}],
+          ["selten", {"tr": "nadiren", "en": "rarely"}],
+          ["kaum", {"tr": "neredeyse hiç", "en": "hardly ever"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Ab und zu] mache ich einen kurzen Mittagsschlaf.",
+          "tr": "Arada sırada kısa bir öğle uykusu çekerim.",
+          "en": "Now and then, I take a short nap at midday."
+        },
+        {
+          "de": "Ich [bewege mich] [zu selten].",
+          "tr": "Çok az hareket ediyorum.",
+          "en": "I don't get enough exercise."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich [trinke] morgens eine Tablette gegen meine Allergie.",
+    "right": "Ich [nehme] morgens eine Tablette gegen meine Allergie.",
+    "why": {
+      "tr": "Türkçede ilaç içilir, bu yüzden dil [trinken] demeye kayar. Almancada ilaç alınır: [nehmen].",
+      "en": "[trinken] is only for drinks. Pills go with [nehmen], just as you “take” them in English."
+    }
+  },
+  "phrases": [
+    {
+      "title": { "tr": "Muayenehaneyi ararken", "en": "Calling the practice" },
+      "items": [
+        {
+          "de": "Guten Tag, ich brauche möglichst bald einen Termin.",
+          "tr": "İyi günler, mümkün olduğunca çabuk bir randevuya ihtiyacım var.",
+          "en": "Hello, I need an appointment as soon as possible."
+        },
+        {
+          "de": "Geht es auch am Nachmittag?",
+          "tr": "Öğleden sonra da olur mu?",
+          "en": "Would the afternoon work too?"
+        },
+        {
+          "de": "Ich kann heute leider nicht kommen. Haben Sie einen anderen Termin?",
+          "tr": "Bugün maalesef gelemiyorum. Başka bir randevunuz var mı?",
+          "en": "Unfortunately, I can't come today. Do you have another appointment?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Doktorda ve eczanede", "en": "At the doctor's and the pharmacy" },
+      "items": [
+        {
+          "de": "Wie oft muss ich das nehmen?",
+          "tr": "Bunu ne sıklıkta almam gerekiyor?",
+          "en": "How often do I have to take this?"
+        },
+        {
+          "de": "Ich vertrage kein Penicillin.",
+          "tr": "Penisilin bana dokunuyor.",
+          "en": "I can't take penicillin."
+        },
+        {
+          "de": "Können Sie mir das bitte noch einmal erklären?",
+          "tr": "Bunu bana bir kez daha açıklayabilir misiniz?",
+          "en": "Could you explain that to me again, please?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İşe haber verirken", "en": "Telling your employer" },
+      "items": [
+        {
+          "de": "Ich bin krank und kann heute leider nicht arbeiten.",
+          "tr": "Hastayım, bugün maalesef çalışamayacağım.",
+          "en": "I'm ill and unfortunately can't work today."
+        },
+        {
+          "de": "Ich gehe gleich zum Arzt und melde mich danach.",
+          "tr": "Birazdan doktora gidiyorum, sonra size haber veririm.",
+          "en": "I'm going to the doctor now and will let you know afterwards."
+        }
+      ]
+    }
+  ],
+  "decks": ["gesundheit", "alltag"],
+  "exercises": [
+    {
+      "id": "gesundheit-und-alltag-1",
+      "kind": "gap",
+      "de": "Ich kann kaum sprechen, ich habe starke ___.",
+      "answer": "Halsschmerzen",
+      "distractors": ["Rückenschmerzen", "Bauchschmerzen"],
+      "meaning": {
+        "tr": "Zor konuşuyorum, boğazım çok ağrıyor.",
+        "en": "I can hardly speak, I have a very sore throat."
+      },
+      "explanation": {
+        "tr": "Boğaz [der Hals] demektir. Ağrıyı eklersen [Halsschmerzen] olur.",
+        "en": "The throat is [der Hals]. Add the pain, and you get [Halsschmerzen]."
+      }
+    },
+    {
+      "id": "gesundheit-und-alltag-2",
+      "kind": "mistake",
+      "wrong": "Seit gestern [tut] mir die Ohren weh.",
+      "right": "Seit gestern [tun] mir die Ohren weh.",
+      "meaning": {
+        "tr": "Dünden beri kulaklarım ağrıyor.",
+        "en": "My ears have been hurting since yesterday."
+      },
+      "explanation": {
+        "tr": "Ağrıyan [die Ohren], yani çoğul: [tun]. Tek kulak olsaydı [tut mir das Ohr weh] derdin.",
+        "en": "[die Ohren] is plural, so it is [tun]. With only one ear, you would say [tut mir das Ohr weh]."
+      }
+    },
+    {
+      "id": "gesundheit-und-alltag-3",
+      "kind": "gap",
+      "de": "Kann ich für nächste Woche einen Termin ___?",
+      "answer": "ausmachen",
+      "distractors": ["nehmen", "stellen"],
+      "meaning": {
+        "tr": "Gelecek hafta için bir randevu alabilir miyim?",
+        "en": "Can I make an appointment for next week?"
+      },
+      "explanation": {
+        "tr": "“Randevu almak” derken [nehmen] kullanılmaz. Doğru çift: [einen Termin ausmachen].",
+        "en": "The pair is [einen Termin ausmachen]. [nehmen] goes with medicine: [Tabletten nehmen]."
+      }
+    },
+    {
+      "id": "gesundheit-und-alltag-4",
+      "kind": "reply",
+      "de": "Wo tut es denn weh?",
+      "answer": "Hier am Knie, vor allem auf der Treppe.",
+      "distractors": ["Seit gestern Abend.", "Zwei- oder dreimal pro Woche."],
+      "meaning": { "tr": "Peki nereniz ağrıyor?", "en": "So where does it hurt?" },
+      "explanation": {
+        "tr": "[Wo] yeri sorar: [am Knie]. Öbür cevaplar [Seit wann?] ve [Wie oft?] sorularına uyar.",
+        "en": "[Wo] asks for the place: [am Knie]. The other answers fit [Seit wann?] and [Wie oft?]."
+      }
+    },
+    {
+      "id": "gesundheit-und-alltag-5",
+      "kind": "build",
+      "right": [
+        "ich | nehme | die Tabletten | erst nach dem Essen.",
+        "die Tabletten | nehme | ich | erst nach dem Essen.",
+        "erst nach dem Essen | nehme | ich | die Tabletten.",
+        "ich | nehme | erst nach dem Essen | die Tabletten."
+      ],
+      "meaning": {
+        "tr": "İlaçları ancak yemekten sonra alıyorum.",
+        "en": "I only take the pills after eating."
+      },
+      "explanation": {
+        "tr": "Çift [Tabletten nehmen]. Başa ben, ilaçlar ya da zaman gelebilir, [nehme] hep 2. sırada kalır.",
+        "en": "The pair is [Tabletten nehmen]. You can start with yourself, the pills, or the time, and [nehme] stays second."
+      }
+    }
+  ]
+}
