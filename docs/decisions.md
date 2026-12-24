@@ -1022,7 +1022,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     - at least one mark, brackets in pairs, not empty, not nested, without spaces at the edges;
     - only whole words: no letter directly outside a bracket;
     - if `de` (without "sich "), `plural`, `feminine`, or a part of `forms` stands as whole words in the sentence, at least one mark covers one of them.
-  - **Limit:** for inflected forms that no field contains, the script cannot know whether the right word is marked. `content-verifier` reads those, about 60 cards.
+  - **Limit:** for inflected forms that no field contains, the script cannot know whether the right word is marked. `content-verifier` reads those (39 cards). The script also accepts half of a separated verb and a mark that is too wide.
   - **Filling it:** `content-engineer` fills the literal matches with a script that is not kept, and the rest by hand.
   - **Display:** `FlashcardView` splits `exampleMarked` at the brackets and shows the marks in `<b>`: bold, in the normal text color, without underline, because underlined words look like links. Screen readers read the sentence as before. The front stays without the example.
 - Consequences: Extends the model in D31 and requirements 5.1. A change of `exampleDe` without `exampleMarked` fails the validation. The decks grow by about 25 KB before compression.

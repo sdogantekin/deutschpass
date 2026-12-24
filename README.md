@@ -60,11 +60,14 @@ Each deck is one file, `content/b1/decks/<deck id>.json`. The types in `src/b1/c
   "tr": "başvuru",
   "en": "application",
   "exampleDe": "Ich muss den Antrag bis Freitag abgeben.",
+  "exampleMarked": "Ich muss den [Antrag] bis Freitag abgeben.",
   "exampleTr": "Başvuruyu cumaya kadar teslim etmem gerekiyor.",
   "exampleEn": "I have to hand in the application by Friday.",
   "status": "draft"
 }
 ```
+
+`exampleMarked` is a copy of `exampleDe` with square brackets around the word of the card, which the app shows in bold; a separated verb has two marks: `[tut] mir der Nacken [weh]`.
 
 A noun without a plural has `"only": "singular"` instead of `plural`. A noun that exists only in the plural has `"only": "plural"` and the article `die`. A noun for a person with the article `der` also has `feminine`, if a common feminine form exists (not for `Gast`): the singular without article, for example `"feminine": "Kollegin"`. It can be the same as `de` (der/die Angestellte), and the feminine form gets no card of its own. Verbs can have `forms`, for example `"ging, ist gegangen"`.
 

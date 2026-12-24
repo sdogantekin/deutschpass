@@ -32,6 +32,7 @@ const CARD_FIELDS: string[] = [
   "tr",
   "en",
   "exampleDe",
+  "exampleMarked",
   "exampleTr",
   "exampleEn",
   "tags",
@@ -43,6 +44,7 @@ const REQUIRED_TEXTS = [
   "tr",
   "en",
   "exampleDe",
+  "exampleMarked",
   "exampleTr",
   "exampleEn",
 ] satisfies (keyof Card)[];
@@ -163,6 +165,7 @@ function cardProblems(card: Fields, deckId: string | undefined): string[] {
   }
   for (const field of REQUIRED_TEXTS) problems.push(...textProblems(field, card[field]));
   problems.push(...wordProblems(card));
+  problems.push(...markProblems(card));
   if (tags !== undefined && !(Array.isArray(tags) && tags.every(isText))) {
     problems.push("tags must be a list of texts that are not empty and have no spaces around them");
   }
@@ -215,6 +218,77 @@ function wordProblems({ de, pos, article, plural, only, feminine, forms }: Field
     }
   }
   return problems;
+}
+
+/** Checks the brackets around the word in the example (D44). */
+function markProblems(card: Fields): string[] {
+  const { exampleDe, exampleMarked } = card;
+  if (!isText(exampleDe) || !isText(exampleMarked)) return [];
+  if (exampleMarked.replace(/[[\]]/g, "") !== exampleDe) {
+    return ["exampleMarked without the brackets must be exactly exampleDe"];
+  }
+  if (!/^[^[\]]*(\[[^[\]]*\][^[\]]*)*$/.test(exampleMarked)) {
+    return ["exampleMarked must have its brackets in pairs, not nested"];
+  }
+
+  // Every second part is a mark. The positions are those in exampleDe.
+  const marks: { start: number; end: number }[] = [];
+  let position = 0;
+  exampleMarked.split(/[[\]]/).forEach((part, index) => {
+    if (index % 2 === 1) marks.push({ start: position, end: position + part.length });
+    position += part.length;
+  });
+  if (marks.length === 0) return ["exampleMarked must have at least one word in brackets"];
+
+  const problems: string[] = [];
+  for (const { start, end } of marks) {
+    const text = exampleDe.slice(start, end);
+    if (!isText(text)) {
+      problems.push(`exampleMarked has the mark "[${text}]", which is empty or has spaces at its edges`);
+    } else if (!isWholeWords(exampleDe, start, end)) {
+      problems.push(`exampleMarked has the mark "[${text}]", which is only a part of a word`);
+    }
+  }
+
+  const found = knownForms(card).flatMap((form) =>
+    positionsOf(form, exampleDe).map((start) => ({ form, start, end: start + form.length })),
+  );
+  const isCovered = found.some((word) =>
+    marks.some((mark) => mark.start <= word.start && word.end <= mark.end),
+  );
+  if (found.length > 0 && !isCovered) {
+    const forms = [...new Set(found.map(({ form }) => `"${form}"`))].join(" or ");
+    problems.push(`exampleMarked must mark ${forms}`);
+  }
+  return problems;
+}
+
+/** The forms of the word that the card names, without "sich", "hat", and "ist". */
+function knownForms({ de, plural, feminine, forms }: Fields): string[] {
+  const verbForms = isText(forms) ? forms.split(",") : [];
+  return [de, plural, feminine, ...verbForms]
+    .filter((form) => typeof form === "string")
+    .map((form) => form.trim().replace(/^(hat|ist) /, "").replace(/^sich | sich\b/, ""))
+    .filter(isText);
+}
+
+/**
+ * Where the text stands as whole words in the sentence. Upper and lower case are ignored, because
+ * of words at the start of a sentence. So the verb "essen" is also found in the noun "Das Essen":
+ * if that gives a wrong error, use another example sentence.
+ */
+function positionsOf(text: string, sentence: string): number[] {
+  const positions: number[] = [];
+  const word = text.toLowerCase();
+  const words = sentence.toLowerCase();
+  for (let at = words.indexOf(word); at !== -1; at = words.indexOf(word, at + 1)) {
+    if (isWholeWords(sentence, at, at + word.length)) positions.push(at);
+  }
+  return positions;
+}
+
+function isWholeWords(sentence: string, start: number, end: number): boolean {
+  return !/\p{L}$/u.test(sentence.slice(0, start)) && !/^\p{L}/u.test(sentence.slice(end));
 }
 
 function textProblems(label: string, text: unknown): string[] {

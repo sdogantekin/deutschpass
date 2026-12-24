@@ -17,6 +17,7 @@
       "tr": "boş zaman",
       "en": "free time",
       "exampleDe": "In meiner Freizeit repariere ich gern alte Radios.",
+      "exampleMarked": "In meiner [Freizeit] repariere ich gern alte Radios.",
       "exampleTr": "Boş zamanlarımda eski radyoları tamir etmeyi seviyorum.",
       "exampleEn": "In my free time, I like repairing old radios.",
       "status": "draft"
@@ -30,6 +31,7 @@
       "tr": "(biriyle) buluşmak",
       "en": "to meet up",
       "exampleDe": "Wollen wir uns am Sonntag im Park treffen?",
+      "exampleMarked": "Wollen wir uns am Sonntag im Park [treffen]?",
       "exampleTr": "Pazar günü parkta buluşalım mı?",
       "exampleEn": "Shall we meet up in the park on Sunday?",
       "status": "draft"
@@ -44,6 +46,7 @@
       "tr": "günübirlik gezi",
       "en": "trip, outing",
       "exampleDe": "Bei schönem Wetter machen wir einen Ausflug an den See.",
+      "exampleMarked": "Bei schönem Wetter machen wir einen [Ausflug] an den See.",
       "exampleTr": "Hava güzel olursa göle geziye gideceğiz.",
       "exampleEn": "If the weather is nice, we'll go on a trip to the lake.",
       "status": "draft"
@@ -57,6 +60,7 @@
       "tr": "(zaman) geçirmek",
       "en": "to spend time",
       "exampleDe": "Den Sonntag verbringe ich am liebsten mit meiner Familie.",
+      "exampleMarked": "Den Sonntag [verbringe] ich am liebsten mit meiner Familie.",
       "exampleTr": "Pazar günlerini en çok ailemle geçirmeyi seviyorum.",
       "exampleEn": "I like to spend Sundays with my family most of all.",
       "status": "draft"
@@ -70,6 +74,7 @@
       "tr": "ilgi duymak",
       "en": "to be interested",
       "exampleDe": "Interessierst du dich eigentlich für moderne Kunst?",
+      "exampleMarked": "[Interessierst] du dich eigentlich für moderne Kunst?",
       "exampleTr": "Sahi, modern sanata ilgi duyuyor musun?",
       "exampleEn": "Are you actually interested in modern art?",
       "status": "draft"
@@ -84,6 +89,7 @@
       "tr": "dernek, kulüp",
       "en": "club, association",
       "exampleDe": "Mehmet spielt seit zehn Jahren in einem Verein Fußball.",
+      "exampleMarked": "Mehmet spielt seit zehn Jahren in einem [Verein] Fußball.",
       "exampleTr": "Mehmet on yıldır bir kulüpte futbol oynuyor.",
       "exampleEn": "Mehmet has been playing football in a club for ten years.",
       "status": "draft"
@@ -98,6 +104,7 @@
       "tr": "üye",
       "en": "member",
       "exampleDe": "Unser Chor hat über fünfzig Mitglieder aus der ganzen Stadt.",
+      "exampleMarked": "Unser Chor hat über fünfzig [Mitglieder] aus der ganzen Stadt.",
       "exampleTr": "Koromuzun şehrin her yerinden elliden fazla üyesi var.",
       "exampleEn": "Our choir has more than fifty members from all over the city.",
       "status": "draft"
@@ -112,6 +119,7 @@
       "tr": "davet",
       "en": "invitation",
       "exampleDe": "Vielen Dank für die Einladung, ich komme sehr gern.",
+      "exampleMarked": "Vielen Dank für die [Einladung], ich komme sehr gern.",
       "exampleTr": "Davetin için çok teşekkürler, seve seve gelirim.",
       "exampleEn": "Thank you very much for the invitation, I'd love to come.",
       "status": "draft"
@@ -126,6 +134,7 @@
       "tr": "misafir, konuk",
       "en": "guest",
       "exampleDe": "Zu ihrem Geburtstag hat Julia zwanzig Gäste eingeladen.",
+      "exampleMarked": "Zu ihrem Geburtstag hat Julia zwanzig [Gäste] eingeladen.",
       "exampleTr": "Julia doğum gününe yirmi misafir çağırdı.",
       "exampleEn": "Julia invited twenty guests to her birthday party.",
       "status": "draft"
@@ -139,6 +148,7 @@
       "tr": "kutlamak",
       "en": "to celebrate",
       "exampleDe": "Wo feiert ihr dieses Jahr Silvester?",
+      "exampleMarked": "Wo [feiert] ihr dieses Jahr Silvester?",
       "exampleTr": "Bu yıl yılbaşını nerede kutluyorsunuz?",
       "exampleEn": "Where are you celebrating New Year's Eve this year?",
       "status": "draft"
@@ -153,6 +163,7 @@
       "tr": "etkinlik",
       "en": "event",
       "exampleDe": "Die Veranstaltung findet auch bei Regen statt.",
+      "exampleMarked": "Die [Veranstaltung] findet auch bei Regen statt.",
       "exampleTr": "Etkinlik yağmur yağsa da yapılacak.",
       "exampleEn": "The event will go ahead even if it rains.",
       "status": "draft"
@@ -166,6 +177,7 @@
       "tr": "yapılmak, gerçekleşmek",
       "en": "to take place",
       "exampleDe": "Das Konzert hat letztes Jahr im Freien stattgefunden.",
+      "exampleMarked": "Das Konzert hat letztes Jahr im Freien [stattgefunden].",
       "exampleTr": "Konser geçen yıl açık havada yapıldı.",
       "exampleEn": "The concert took place outdoors last year.",
       "status": "draft"
@@ -178,6 +190,7 @@
       "tr": "canı istemek",
       "en": "to feel like (doing something)",
       "exampleDe": "Hast du Lust, heute Abend ins Kino zu gehen?",
+      "exampleMarked": "[Hast] du [Lust], heute Abend ins Kino zu gehen?",
       "exampleTr": "Bu akşam sinemaya gitmek ister misin?",
       "exampleEn": "Do you feel like going to the cinema tonight?",
       "status": "draft"
@@ -190,6 +203,7 @@
       "tr": "ücretsiz, bedava",
       "en": "free of charge",
       "exampleDe": "Für Kinder unter sechs Jahren ist der Besuch kostenlos.",
+      "exampleMarked": "Für Kinder unter sechs Jahren ist der Besuch [kostenlos].",
       "exampleTr": "Altı yaşından küçük çocuklar için giriş ücretsiz.",
       "exampleEn": "Admission is free of charge for children under six.",
       "status": "draft"
@@ -204,6 +218,7 @@
       "tr": "giriş (ücreti)",
       "en": "admission, entrance fee",
       "exampleDe": "Der Eintritt kostet acht Euro, für Studenten nur fünf.",
+      "exampleMarked": "Der [Eintritt] kostet acht Euro, für Studenten nur fünf.",
       "exampleTr": "Giriş ücreti sekiz euro, öğrencilere yalnızca beş.",
       "exampleEn": "Admission costs eight euros, or just five for students.",
       "status": "draft"
@@ -216,6 +231,7 @@
       "tr": "heyecanlı, sürükleyici",
       "en": "exciting, gripping",
       "exampleDe": "Der Film war so spannend, dass niemand etwas gesagt hat.",
+      "exampleMarked": "Der Film war so [spannend], dass niemand etwas gesagt hat.",
       "exampleTr": "Film o kadar sürükleyiciydi ki kimse tek kelime etmedi.",
       "exampleEn": "The film was so gripping that nobody said a word.",
       "status": "draft"
@@ -229,6 +245,7 @@
       "tr": "sohbet etmek",
       "en": "to chat, to have a conversation",
       "exampleDe": "Auf der Party habe ich mich lange mit Ewa unterhalten.",
+      "exampleMarked": "Auf der Party habe ich mich lange mit Ewa [unterhalten].",
       "exampleTr": "Partide Ewa ile uzun uzun sohbet ettim.",
       "exampleEn": "I had a long chat with Ewa at the party.",
       "status": "draft"
@@ -242,6 +259,7 @@
       "tr": "sevinmek, dört gözle beklemek",
       "en": "to be pleased, to look forward",
       "exampleDe": "Die Kinder freuen sich schon auf den Zoo.",
+      "exampleMarked": "Die Kinder [freuen] sich schon auf den Zoo.",
       "exampleTr": "Çocuklar hayvanat bahçesine gitmeyi şimdiden dört gözle bekliyor.",
       "exampleEn": "The children are already looking forward to the zoo.",
       "status": "draft"
@@ -254,6 +272,7 @@
       "tr": "dışarıda",
       "en": "outside, outdoors",
       "exampleDe": "Im Sommer spielen die Kinder fast den ganzen Tag draußen.",
+      "exampleMarked": "Im Sommer spielen die Kinder fast den ganzen Tag [draußen].",
       "exampleTr": "Yazın çocuklar neredeyse bütün gün dışarıda oynuyor.",
       "exampleEn": "In summer, the children play outside almost all day.",
       "status": "draft"
@@ -268,6 +287,7 @@
       "tr": "yürüyüş, gezinti",
       "en": "walk, stroll",
       "exampleDe": "Nach dem Essen machen wir gern einen kleinen Spaziergang.",
+      "exampleMarked": "Nach dem Essen machen wir gern einen kleinen [Spaziergang].",
       "exampleTr": "Yemekten sonra kısa bir yürüyüş yapmayı severiz.",
       "exampleEn": "After dinner, we like to go for a short walk.",
       "status": "draft"
@@ -281,6 +301,7 @@
       "tr": "doğa yürüyüşü yapmak",
       "en": "to hike",
       "exampleDe": "Letzten Herbst sind wir drei Tage in den Bergen gewandert.",
+      "exampleMarked": "Letzten Herbst sind wir drei Tage in den Bergen [gewandert].",
       "exampleTr": "Geçen sonbahar dağlarda üç gün doğa yürüyüşü yaptık.",
       "exampleEn": "Last autumn, we went hiking in the mountains for three days.",
       "status": "draft"
@@ -294,6 +315,7 @@
       "tr": "rahatlamak, gevşemek",
       "en": "to relax",
       "exampleDe": "Bei ruhiger Musik kann ich mich am besten entspannen.",
+      "exampleMarked": "Bei ruhiger Musik kann ich mich am besten [entspannen].",
       "exampleTr": "En iyi sakin müzik dinlerken rahatlıyorum.",
       "exampleEn": "I relax best when I listen to quiet music.",
       "status": "draft"
@@ -308,6 +330,7 @@
       "tr": "yüzme havuzu",
       "en": "swimming pool",
       "exampleDe": "Das Schwimmbad bleibt wegen Reparaturen bis Mai geschlossen.",
+      "exampleMarked": "Das [Schwimmbad] bleibt wegen Reparaturen bis Mai geschlossen.",
       "exampleTr": "Yüzme havuzu tadilat nedeniyle mayısa kadar kapalı.",
       "exampleEn": "The swimming pool is closed until May because of repairs.",
       "status": "draft"
@@ -322,6 +345,7 @@
       "tr": "takım",
       "en": "team",
       "exampleDe": "Unsere Mannschaft hat leider wieder verloren.",
+      "exampleMarked": "Unsere [Mannschaft] hat leider wieder verloren.",
       "exampleTr": "Takımımız ne yazık ki yine kaybetti.",
       "exampleEn": "Unfortunately, our team lost again.",
       "status": "draft"
@@ -336,6 +360,7 @@
       "tr": "maç, oyun",
       "en": "match, game",
       "exampleDe": "Nach dem Spiel sind alle noch etwas trinken gegangen.",
+      "exampleMarked": "Nach dem [Spiel] sind alle noch etwas trinken gegangen.",
       "exampleTr": "Maçtan sonra herkes bir şeyler içmeye gitti.",
       "exampleEn": "After the match, everyone went for a drink.",
       "status": "draft"
@@ -349,6 +374,7 @@
       "tr": "izlemek, seyretmek",
       "en": "to watch",
       "exampleDe": "Beim Training dürfen die Eltern gern zuschauen.",
+      "exampleMarked": "Beim Training dürfen die Eltern gern [zuschauen].",
       "exampleTr": "Anne babalar isterlerse antrenmanı izleyebilir.",
       "exampleEn": "Parents are welcome to watch the training session.",
       "status": "draft"
@@ -362,6 +388,7 @@
       "tr": "(gezmek, eğlenmek için) bir şeyler yapmak",
       "en": "to do something (for fun)",
       "exampleDe": "Wir sollten mal wieder etwas zusammen unternehmen.",
+      "exampleMarked": "Wir sollten mal wieder etwas zusammen [unternehmen].",
       "exampleTr": "Yine birlikte bir şeyler yapsak ne iyi olur.",
       "exampleEn": "We should do something together again some time.",
       "status": "draft"
@@ -375,6 +402,7 @@
       "tr": "mangal yapmak",
       "en": "to barbecue",
       "exampleDe": "Darf man in diesem Park grillen?",
+      "exampleMarked": "Darf man in diesem Park [grillen]?",
       "exampleTr": "Bu parkta mangal yapmak serbest mi?",
       "exampleEn": "Are you allowed to barbecue in this park?",
       "status": "draft"
@@ -389,6 +417,7 @@
       "tr": "bisiklet turu",
       "en": "bike ride, cycling tour",
       "exampleDe": "Für die Radtour brauchen wir noch eine gute Karte.",
+      "exampleMarked": "Für die [Radtour] brauchen wir noch eine gute Karte.",
       "exampleTr": "Bisiklet turu için bize bir de iyi bir harita lazım.",
       "exampleEn": "We still need a good map for the bike ride.",
       "status": "draft"
@@ -403,6 +432,7 @@
       "tr": "gösteri, seans",
       "en": "performance, showing",
       "exampleDe": "Die letzte Vorstellung beginnt um halb elf.",
+      "exampleMarked": "Die letzte [Vorstellung] beginnt um halb elf.",
       "exampleTr": "Son seans on buçukta başlıyor.",
       "exampleEn": "The last showing starts at half past ten.",
       "status": "draft"
@@ -415,6 +445,7 @@
       "tr": "tükenmiş (bilet, ürün)",
       "en": "sold out",
       "exampleDe": "Leider waren die Karten nach einer Stunde ausverkauft.",
+      "exampleMarked": "Leider waren die Karten nach einer Stunde [ausverkauft].",
       "exampleTr": "Ne yazık ki biletler bir saatte tükendi.",
       "exampleEn": "Unfortunately, the tickets were sold out after an hour.",
       "status": "draft"
@@ -429,6 +460,7 @@
       "tr": "sergi",
       "en": "exhibition",
       "exampleDe": "Im Rathaus gibt es gerade eine Ausstellung über alte Berufe.",
+      "exampleMarked": "Im Rathaus gibt es gerade eine [Ausstellung] über alte Berufe.",
       "exampleTr": "Belediye binasında şu anda eski mesleklerle ilgili bir sergi var.",
       "exampleEn": "There is currently an exhibition about old trades at the town hall.",
       "status": "draft"
@@ -443,6 +475,7 @@
       "tr": "rehberli tur",
       "en": "guided tour",
       "exampleDe": "Die Führung durch das Museum hat uns sehr gefallen.",
+      "exampleMarked": "Die [Führung] durch das Museum hat uns sehr gefallen.",
       "exampleTr": "Müzedeki rehberli turu çok beğendik.",
       "exampleEn": "We really enjoyed the guided tour of the museum.",
       "status": "draft"
@@ -457,6 +490,7 @@
       "tr": "çalgı, enstrüman",
       "en": "(musical) instrument",
       "exampleDe": "Welches Instrument würdest du gern spielen lernen?",
+      "exampleMarked": "Welches [Instrument] würdest du gern spielen lernen?",
       "exampleTr": "Hangi çalgıyı çalmayı öğrenmek isterdin?",
       "exampleEn": "Which instrument would you like to learn to play?",
       "status": "draft"
@@ -472,6 +506,7 @@
       "tr": "seyirci, izleyici",
       "en": "spectator, viewer",
       "exampleDe": "Am Ende sind alle Zuschauer aufgestanden und haben geklatscht.",
+      "exampleMarked": "Am Ende sind alle [Zuschauer] aufgestanden und haben geklatscht.",
       "exampleTr": "Sonunda bütün seyirciler ayağa kalkıp alkışladı.",
       "exampleEn": "At the end, all the spectators stood up and clapped.",
       "status": "draft"
@@ -486,6 +521,7 @@
       "tr": "koro",
       "en": "choir",
       "exampleDe": "Marta singt jeden Dienstag in einem internationalen Chor.",
+      "exampleMarked": "Marta singt jeden Dienstag in einem internationalen [Chor].",
       "exampleTr": "Marta her salı uluslararası bir koroda şarkı söylüyor.",
       "exampleEn": "Marta sings in an international choir every Tuesday.",
       "status": "draft"
@@ -500,6 +536,7 @@
       "tr": "program (televizyonda, radyoda)",
       "en": "programme (TV, radio)",
       "exampleDe": "Meine Oma verpasst keine Folge dieser Sendung.",
+      "exampleMarked": "Meine Oma verpasst keine Folge dieser [Sendung].",
       "exampleTr": "Büyükannem bu programın hiçbir bölümünü kaçırmaz.",
       "exampleEn": "My grandma never misses an episode of this programme.",
       "status": "draft"
@@ -515,6 +552,7 @@
       "tr": "sanatçı",
       "en": "artist",
       "exampleDe": "Die Bilder im Café sind von einem jungen Künstler.",
+      "exampleMarked": "Die Bilder im Café sind von einem jungen [Künstler].",
       "exampleTr": "Kafedeki resimleri genç bir sanatçı yapmış.",
       "exampleEn": "The pictures in the café are by a young artist.",
       "status": "draft"
@@ -530,6 +568,7 @@
       "tr": "yazar",
       "en": "writer, author",
       "exampleDe": "Der Schriftsteller liest heute aus seinem neuen Buch vor.",
+      "exampleMarked": "Der [Schriftsteller] liest heute aus seinem neuen Buch vor.",
       "exampleTr": "Yazar bugün yeni kitabından bölümler okuyacak.",
       "exampleEn": "The writer is reading from his new book today.",
       "status": "draft"
@@ -544,6 +583,7 @@
       "tr": "çadır",
       "en": "tent",
       "exampleDe": "Trotz des Regens haben wir im Zelt gut geschlafen.",
+      "exampleMarked": "Trotz des Regens haben wir im [Zelt] gut geschlafen.",
       "exampleTr": "Yağmura rağmen çadırda iyi uyuduk.",
       "exampleEn": "Despite the rain, we slept well in the tent.",
       "status": "draft"

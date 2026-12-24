@@ -27,6 +27,7 @@ export type Card = {
   tr: string;
   en: string;
   exampleDe: string;
+  exampleMarked: string; // exampleDe with the word in brackets: "[tut] mir der Nacken [weh]" (D44)
   exampleTr: string;
   exampleEn: string;
   tags?: string[];
