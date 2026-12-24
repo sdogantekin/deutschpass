@@ -76,8 +76,8 @@
     "hint": "Tekrarlar buna eklenir.",
     "allStarted": "Bütün kartlara başladın. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
   },
-  "streak_one": "Kelime kartlarıyla {{count}} gün",
-  "streak_other": "Kelime kartlarıyla üst üste {{count}} gün",
+  "streak_one": "{{count}} gün çalıştın",
+  "streak_other": "Üst üste {{count}} gün çalıştın",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bayern",

@@ -76,8 +76,8 @@
     "hint": "Cards to repeat come on top.",
     "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
   },
-  "streak_one": "{{count}} day with word cards",
-  "streak_other": "{{count}} days in a row with word cards",
+  "streak_one": "You practiced on {{count}} day",
+  "streak_other": "You practiced {{count}} days in a row",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -340,7 +340,7 @@
         "label": "This week",
         "done": "practiced",
         "today": "today",
-        "open": "no cards"
+        "open": "no cards or lessons"
       },
       "today_one": "Today: {{number}} card",
       "today_other": "Today: {{number}} cards",

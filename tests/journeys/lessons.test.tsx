@@ -168,9 +168,9 @@ test.each<[Language, Language]>([["tr", "en"], ["en", "tr"]])(
 );
 
 test.each([
-  ["1, with a running exam", progressV1],
-  ["2, with cards and a streak", progressV2],
-])("a lesson on progress of version %s changes nothing else", async (_, old) => {
+  ["1, with a running exam", progressV1, 1],
+  ["2, with cards and a streak that has today", progressV2, 2],
+])("a lesson on progress of version %s changes only the streak", async (_, old, streak) => {
   localStorage.setItem(KEY, JSON.stringify(old));
   const tab = await reload("/en");
   const before = await tab.numbers();
@@ -184,9 +184,36 @@ test.each([
     ...emptyProgress(), ...old, version: 4, tips: { [FIRST.slug]: DAY },
   });
   expect(localStorage.getItem(`${KEY}.backup`)).toBeNull();
-  expect(await tab.numbers()).toEqual(before);
+  expect(await tab.numbers()).toEqual({ ...before, streak });
   await tab.goTo("/en/test/results");
   await waitFor(() => expect(tab.text()).toBe(results));
+});
+
+test("days with a lesson and days with cards are one streak", async () => {
+  let tab = await openTab(`/en/b1/lessons/${FIRST.slug}`);
+  finish(tab, FIRST, "en");
+  expect(await tab.numbers()).toMatchObject({ streak: 1, keepStreak: false });
+
+  setTime("2026-12-24T19:10");
+  tab = await reload("/en/b1/cards/arbeit");
+  expect(await tab.numbers()).toMatchObject({ streak: 1, keepStreak: true });
+  await tab.goTo("/en/b1/cards/arbeit");
+  tab.press("Start with the first 10 words");
+  tab.rate("good");
+  expect(await tab.numbers()).toMatchObject({ streak: 2, keepStreak: false });
+
+  // The same lesson again is not a new day of practice.
+  setTime("2026-12-25T19:10");
+  tab = await reload(`/en/b1/lessons/${FIRST.slug}`);
+  finish(tab, FIRST, "en");
+  expect(await tab.numbers()).toMatchObject({ streak: 2, keepStreak: true });
+  await tab.goTo(`/en/b1/lessons/${SECOND.slug}`);
+  finish(tab, SECOND, "en");
+  expect(await tab.numbers()).toMatchObject({ streak: 3, keepStreak: false });
+
+  setTime("2026-12-27T19:10");
+  tab = await reload("/en");
+  expect(await tab.numbers()).toMatchObject({ streak: 0, keepStreak: false });
 });
 
 test("lessons in two tabs and cards in a third lose nothing, and the first day stays", async () => {

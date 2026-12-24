@@ -647,11 +647,16 @@ test("the row of the lessons counts the ones that exist", async () => {
   expect(link(`Mini lessons 1 / ${LESSONS}`)).toBeDefined();
 });
 
-test("the days of the week show only once a card was rated", async () => {
+test("the days of the week show only once a card was rated or a lesson done", async () => {
   const week = () => within(main()).queryByRole("list");
   save({ results: results(3) });
   await open();
   expect(week()).toBeNull();
+  // Also a lesson that does not exist any more.
+  save({ tips: { ...tips, gone: "2026-03-08" } });
+  await open();
+  expect(within(week()!).getAllByRole("listitem")[0].textContent).toBe("MonMonday, practiced");
+  expect(screen.getByText("2 days in a row")).toBeDefined();
   save(WAITING);
   await open();
   expect(within(week()!).getAllByRole("listitem")).toHaveLength(7);

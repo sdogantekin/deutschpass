@@ -61,12 +61,50 @@ test("a changed goal applies on the same day and never goes below 0", () => {
   expect(newCardsLeft({ ...last, newCards: 25 }, 20, TODAY)).toBe(0);
 });
 
-test("the streak is shown until a whole day is missed", () => {
-  expect(streakOn(null, TODAY)).toBe(0);
-  expect(streakOn(on(TODAY), TODAY)).toBe(6);
-  expect(streakOn(on("2026-12-22"), TODAY)).toBe(6);
-  expect(streakOn(on("2026-12-21"), TODAY)).toBe(0);
-  expect(streakOn(on("2026-12-24"), TODAY)).toBe(6);
+/** Progress with cards and lessons on these days. */
+const days = (cards: string[], lessons: string[] = [], streak = 1) => ({
+  cardsByDay: Object.fromEntries(cards.map((day) => [day, 3])),
+  cardDay: cards.length > 0 ? { day: cards.at(-1)!, newCards: 0, streak } : null,
+  tips: Object.fromEntries(lessons.map((day, index) => [`lesson-${index}`, day])),
+});
+
+test.each<[string, ReturnType<typeof days>, number]>([
+  ["nothing", days([]), 0],
+  ["only cards", days(["2026-12-21", "2026-12-22", TODAY], [], 3), 3],
+  ["only lessons", days([], ["2026-12-22", TODAY]), 2],
+  ["cards and lessons in turns", days(["2026-12-20", "2026-12-22"], ["2026-12-21", TODAY]), 4],
+  ["both on one day", days([TODAY], [TODAY, TODAY]), 1],
+  ["today still open", days(["2026-12-21"], ["2026-12-22"]), 2],
+  ["a whole day missed", days(["2026-12-20"], ["2026-12-21"]), 0],
+  ["a gap before", days(["2026-12-19", TODAY], ["2026-12-20", "2026-12-22"]), 2],
+  // Of these days, only the streak is saved (D43).
+  ["a streak from before version 3", { ...days([]), cardDay: on("2026-12-22") }, 6],
+  ["the same, and a lesson today", { ...days([], [TODAY]), cardDay: on("2026-12-22") }, 7],
+  ["the same, and a lesson before it", { ...days([], ["2026-12-16"]), cardDay: on("2026-12-22") }, 7],
+  // Days that are still to come do not count.
+  ["the clock set back by a day", days(["2026-12-22", TODAY, "2026-12-24"], [], 3), 2],
+  ["the same with a lesson", days([], [TODAY, "2026-12-24"]), 1],
+  ["the clock set back by a month", days(["2027-01-23"], ["2027-01-22"]), 0],
+])("the streak with %s", (_, progress, streak) => {
+  expect(streakOn(progress, TODAY)).toBe(streak);
+});
+
+test("the streak goes on over the end of a month and of a year", () => {
+  expect(streakOn(days(["2026-02-28"], ["2026-02-27", "2026-03-01"]), "2026-03-01")).toBe(3);
+  expect(streakOn(days(["2026-12-31"], ["2027-01-01"]), "2027-01-02")).toBe(2);
+});
+
+test("a damaged streak of any length does not stop the page", () => {
+  const long = { day: TODAY, newCards: 0, streak: Number.MAX_SAFE_INTEGER };
+  expect(streakOn({ ...days([]), cardDay: long }, TODAY)).toBe(10_000);
+});
+
+test("a lesson does not change the saved streak of the cards", () => {
+  // The cards alone have a gap, but the user sees all days.
+  const last = afterRating({ day: "2026-12-21", newCards: 0, streak: 1 }, false, TODAY);
+  expect(last.streak).toBe(1);
+  const progress = { ...days(["2026-12-21", TODAY], ["2026-12-22"]), cardDay: last };
+  expect(streakOn(progress, TODAY)).toBe(3);
 });
 
 test.each([
@@ -80,25 +118,26 @@ test.each([
   expect(last?.streak).toBe(3);
 });
 
-test("a day is practiced with an entry, or as part of the last streak", () => {
+test("a day is practiced with an entry, a lesson, or as part of the last streak", () => {
   const progress = {
     cardsByDay: { "2026-12-10": 1, [TODAY]: 5 },
     cardDay: { day: TODAY, newCards: 0, streak: 3 },
+    tips: { gone: "2026-12-08" }, // also a lesson that does not exist any more
   };
   const practiced = (day: string) => isPracticed(progress, day);
-  expect(["2026-12-10", "2026-12-21", "2026-12-22", TODAY].map(practiced)).toEqual(
-    Array(4).fill(true),
+  expect(["2026-12-08", "2026-12-10", "2026-12-21", "2026-12-22", TODAY].map(practiced)).toEqual(
+    Array(5).fill(true),
   );
   expect(["2026-12-09", "2026-12-11", "2026-12-20", "2026-12-24"].map(practiced)).toEqual(
     Array(4).fill(false),
   );
-  expect(isPracticed({ cardsByDay: {}, cardDay: null }, TODAY)).toBe(false);
+  expect(isPracticed({ cardsByDay: {}, cardDay: null, tips: {} }, TODAY)).toBe(false);
 });
 
 test("the last streak still counts after it is over, and can be of any length", () => {
-  const over = { cardsByDay: {}, cardDay: { day: "2026-12-21", newCards: 0, streak: 2 } };
+  const over = { tips: {}, cardsByDay: {}, cardDay: { day: "2026-12-21", newCards: 0, streak: 2 } };
   expect(isPracticed(over, "2026-12-20")).toBe(true);
   expect(isPracticed(over, "2026-12-22")).toBe(false);
   const long = { day: TODAY, newCards: 0, streak: Number.MAX_SAFE_INTEGER };
-  expect(isPracticed({ cardsByDay: {}, cardDay: long }, "0001-01-01")).toBe(true);
+  expect(isPracticed({ cardsByDay: {}, cardDay: long, tips: {} }, "0001-01-01")).toBe(true);
 });

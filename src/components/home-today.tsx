@@ -54,7 +54,7 @@ export function HomeToday({
 
   return (
     <>
-      {progress.cardDay && (
+      {(progress.cardDay || Object.keys(progress.tips).length > 0) && (
         <div className="mb-6 sm:flex sm:items-center sm:justify-between sm:gap-8">
           <Streak />
           <div className="max-w-md flex-1">
