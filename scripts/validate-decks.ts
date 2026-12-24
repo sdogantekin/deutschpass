@@ -6,6 +6,7 @@ import {
   type Card,
   type DeckFile,
 } from "../src/b1/card.ts";
+import { isWholeWords, readMarks, withoutBrackets } from "./marks.ts";
 
 const MIN_CARDS = 30;
 const MAX_CARDS = 50;
@@ -50,18 +51,18 @@ const REQUIRED_TEXTS = [
   "exampleEn",
 ] satisfies (keyof Card)[];
 
-type Fields = Record<string, unknown>;
+export type Fields = Record<string, unknown>;
 
 /** Reading a field of the result never throws, whatever the value is. */
-function fieldsOf(value: unknown): Fields {
+export function fieldsOf(value: unknown): Fields {
   return typeof value === "object" && value !== null ? (value as Fields) : {};
 }
 
-function isText(value: unknown): value is string {
+export function isText(value: unknown): value is string {
   return typeof value === "string" && value !== "" && value === value.trim();
 }
 
-function isOneOf(value: unknown, known: readonly unknown[]): boolean {
+export function isOneOf(value: unknown, known: readonly unknown[]): boolean {
   return known.includes(value);
 }
 
@@ -233,31 +234,14 @@ function wordProblems({ de, pos, article, plural, only, feminine, forms }: Field
 function markProblems(card: Fields): string[] {
   const { exampleDe, exampleMarked } = card;
   if (!isText(exampleDe) || !isText(exampleMarked)) return [];
-  if (exampleMarked.replace(/[[\]]/g, "") !== exampleDe) {
+  if (withoutBrackets(exampleMarked) !== exampleDe) {
     return ["exampleMarked without the brackets must be exactly exampleDe"];
   }
-  if (!/^[^[\]]*(\[[^[\]]*\][^[\]]*)*$/.test(exampleMarked)) {
-    return ["exampleMarked must have its brackets in pairs, not nested"];
+  const { marks, problems } = readMarks("exampleMarked", exampleMarked);
+  if (marks.length === 0 && problems.length === 0) {
+    return ["exampleMarked must have at least one word in brackets"];
   }
-
-  // Every second part is a mark. The positions are those in exampleDe.
-  const marks: { start: number; end: number }[] = [];
-  let position = 0;
-  exampleMarked.split(/[[\]]/).forEach((part, index) => {
-    if (index % 2 === 1) marks.push({ start: position, end: position + part.length });
-    position += part.length;
-  });
-  if (marks.length === 0) return ["exampleMarked must have at least one word in brackets"];
-
-  const problems: string[] = [];
-  for (const { start, end } of marks) {
-    const text = exampleDe.slice(start, end);
-    if (!isText(text)) {
-      problems.push(`exampleMarked has the mark "[${text}]", which is empty or has spaces at its edges`);
-    } else if (!isWholeWords(exampleDe, start, end)) {
-      problems.push(`exampleMarked has the mark "[${text}]", which is only a part of a word`);
-    }
-  }
+  if (marks.length === 0) return problems;
 
   const found = knownForms(card).flatMap((form) =>
     positionsOf(form, exampleDe).map((start) => ({ form, start, end: start + form.length })),
@@ -296,11 +280,7 @@ function positionsOf(text: string, sentence: string): number[] {
   return positions;
 }
 
-function isWholeWords(sentence: string, start: number, end: number): boolean {
-  return !/\p{L}$/u.test(sentence.slice(0, start)) && !/^\p{L}/u.test(sentence.slice(end));
-}
-
-function textProblems(label: string, text: unknown): string[] {
+export function textProblems(label: string, text: unknown): string[] {
   if (!isText(text)) return [`${label} is missing, empty, or has spaces around it`];
   const problems: string[] = [];
   if (text.includes("\u2014")) problems.push(`${label} contains an em dash`);
@@ -309,7 +289,7 @@ function textProblems(label: string, text: unknown): string[] {
   return problems;
 }
 
-function unknownFieldProblems(part: Fields, known: string[], label = ""): string[] {
+export function unknownFieldProblems(part: Fields, known: string[], label = ""): string[] {
   return Object.keys(part)
     .filter((field) => !known.includes(field))
     .map((field) => `${label}has the unknown field "${field}"`);

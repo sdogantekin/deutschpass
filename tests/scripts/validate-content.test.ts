@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
@@ -81,5 +81,30 @@ describe("decks", () => {
     expect(stderr).toContain("content/b1/decks/eins.json cannot be read");
     expect(stderr).toContain("zwei.json: order must be a positive whole number");
     expect(stderr).toContain("Problems: 3");
+  });
+});
+
+describe("tips", () => {
+  const satzbau = JSON.parse(readFileSync("content/b1/tips/satzbau.json", "utf8"));
+
+  beforeEach(() => {
+    write("content/citizenship/questions.json", JSON.stringify(createCatalog()));
+    IMAGE_FILES.forEach((file) => write(`public/images/questions/${file}`, ""));
+    write("content/b1/decks/eins.json", JSON.stringify(createDeck("eins", 1)));
+  });
+
+  test("a valid tip with a deck that exists passes", () => {
+    write("content/b1/tips/satzbau.json", JSON.stringify({ ...satzbau, decks: ["eins"] }));
+    expect(run().status).toBe(0);
+  });
+
+  test("all problems are listed at once", () => {
+    write("content/b1/tips/kaputt.json", "{");
+    write("content/b1/tips/satzbau.json", JSON.stringify({ ...satzbau, decks: ["zwei"] }));
+    const { status, stderr } = run();
+    expect(status).toBe(1);
+    expect(stderr).toContain("content/b1/tips/kaputt.json cannot be read");
+    expect(stderr).toContain('satzbau.json: decks 1: the deck "zwei" does not exist');
+    expect(stderr).toContain("Problems: 2");
   });
 });

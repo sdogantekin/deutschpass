@@ -1250,6 +1250,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   8. **`gap` and `reply`:** not exactly one `___` in a gap, none allowed in a reply; not 2 or 3 distractors (`reply`: exactly 2); two equal options, also if only capital letters differ.
   9. **`build`:** not 4 to 8 parts; an order that does not use exactly the parts of the first one; the same order twice; no end mark, or different ones; a part over 20 characters; the alphabetical order is itself a right order.
   10. **`mistake`:** not exactly one bracket in `wrong` and at least one in `right`; both sentences equal without brackets.
+  - **Stricter since M3-02:** no brackets in `title`, `description`, `hint`, and `build` orders; the limit of 90 characters holds for every German sentence (`build` without the separators), 120 for `meaning`; `wrong` and `right` of the tip's own mistake differ; the mark in the `wrong` of an exercise is one word; a `build` order has exactly one end mark, only at the end, and small words like "wann" or "am" are not capital (the script knows only a list of them).
 - Consequences: Content writers see all problems at once, as with decks.
 - Date: 2026-12-24 (architect)
 

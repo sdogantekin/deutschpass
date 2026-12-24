@@ -1,0 +1,211 @@
+{
+  "slug": "verben-mit-praepositionen",
+  "group": "verbs",
+  "order": 14,
+  "status": "draft",
+  "title": { "tr": "Fiil + edat, dönüşlü fiiller", "en": "Verbs with prepositions and “sich”" },
+  "description": {
+    "tr": "Auf mu, für mü, über mi? Fiili edatıyla öğren, bir daha düşünme.",
+    "en": "Auf, für, or über? Learn the verb with its preposition and stop guessing."
+  },
+  "trick": {
+    "tr": "Fiili asla yalnız ezberleme, edatıyla mini bir cümle kur: [Ich warte auf den Arzt]. Türkçesine bakıp edatı tahmin etmeye çalışma, çoğu zaman tutmaz.",
+    "en": "Never learn the verb alone. Learn a mini sentence with the preposition: [Ich warte auf den Arzt]. Guessing from English often goes wrong."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Fiil ve edat bir pakettir", "en": "Verb and preposition are a pair" },
+      "text": {
+        "tr": "Bu paket, arkasındaki ismin halini de belirler. Akk. (Akkusativ) ile [den, die, das], Dat. (Dativ) ile [dem, der], çoğulda [den] gelir. Hali de birlikte öğren.",
+        "en": "The pair also decides the case of the noun behind it: Akk. (accusative) takes [den, die, das], Dat. (dative) takes [dem, der], plural [den]. Learn the case with the pair."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Fiil + edat", "en": "Verb + preposition" },
+          { "tr": "Anlamı", "en": "Meaning" }
+        ],
+        "rows": [
+          ["warten auf + Akk.", { "tr": "beklemek", "en": "to wait for" }],
+          [
+            "sich freuen auf + Akk.",
+            { "tr": "gelecek bir şeyi sevinçle beklemek", "en": "to look forward to" }
+          ],
+          [
+            "sich freuen über + Akk.",
+            { "tr": "olan bir şeye sevinmek", "en": "to be happy about" }
+          ],
+          ["sich interessieren für + Akk.", { "tr": "ilgilenmek", "en": "to be interested in" }],
+          ["teilnehmen an + Dat.", { "tr": "katılmak", "en": "to take part in" }],
+          ["sprechen mit + Dat.", { "tr": "biriyle konuşmak", "en": "to talk to someone" }],
+          [
+            "sprechen über + Akk.",
+            { "tr": "bir şey hakkında konuşmak", "en": "to talk about something" }
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Endlich Freitag! Ich freue mich [auf] das Wochenende.",
+          "tr": "Nihayet cuma! Hafta sonunu iple çekiyorum.",
+          "en": "Friday at last! I'm looking forward to the weekend."
+        },
+        {
+          "de": "Danke, ich habe mich sehr [über] deine Nachricht gefreut.",
+          "tr": "Teşekkürler, mesajına çok sevindim.",
+          "en": "Thanks, I was very happy about your message."
+        },
+        {
+          "de": "Ich spreche morgen [mit] der Ärztin [über] die Tabletten.",
+          "tr": "Yarın doktorla ilaçlar hakkında konuşacağım.",
+          "en": "I'm talking to the doctor about the tablets tomorrow."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Kişi mi, şey mi?", "en": "A person or a thing?" },
+      "text": {
+        "tr": "Kişide edat ayrı durur: [auf wen, auf ihn]. Şeyi sorarken [wo-], ismi tekrarlamadan “onu, ona” derken [da-] ile birleşir. Edat sesli harfle başlıyorsa araya [r] girer: [worauf, darauf].",
+        "en": "With a person, the preposition stands alone: [auf wen, auf ihn]. For a thing, it joins [wo-] in a question and [da-] when you say “it”. If it starts with a vowel, add [r]: [worauf, darauf]."
+      },
+      "table": {
+        "columns": ["", { "tr": "Soru", "en": "Question" }, { "tr": "İsim yerine", "en": "Instead of a noun" }],
+        "rows": [
+          [{ "tr": "Kişi", "en": "Person" }, "Auf wen?", "auf ihn"],
+          [{ "tr": "Şey", "en": "Thing" }, "Worauf?", "darauf"],
+          [{ "tr": "Kişi", "en": "Person" }, "Mit wem?", "mit ihr"],
+          [{ "tr": "Şey", "en": "Thing" }, "Womit?", "damit"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Mit wem] hast du gesprochen? Mit der Chefin.",
+          "tr": "Kiminle konuştun? Patronla.",
+          "en": "Who did you talk to? The boss."
+        },
+        {
+          "de": "[Wofür] interessierst du dich? Für alte Fotos.",
+          "tr": "Neyle ilgileniyorsun? Eski fotoğraflarla.",
+          "en": "What are you interested in? Old photos."
+        },
+        {
+          "de": "Am Montag beginnt mein neuer Job. Ich freue mich [darauf].",
+          "tr": "Pazartesi yeni işim başlıyor. Bunu sabırsızlıkla bekliyorum.",
+          "en": "My new job starts on Monday. I'm looking forward to it."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[mich] mi, [mir] mi?", "en": "[mich] or [mir]?" },
+      "text": {
+        "tr": "[sich] kişiye göre değişir. Genelde [mich, dich] dersin. Cümlede ayrıca bir nesne varsa (ellerimi, ceketimi) [mir, dir] olur. Öbür kişilerde ikisi aynıdır.",
+        "en": "[sich] changes with the person. Usually you say [mich, dich]. If the sentence also has an object (my hands, a jacket), it becomes [mir, dir]. For all others, both forms are the same."
+      },
+      "table": {
+        "columns": ["", "Akk.", "Dat."],
+        "rows": [
+          ["ich", "mich", "mir"],
+          ["du", "dich", "dir"],
+          ["er/sie/es", "sich", "sich"],
+          ["wir", "uns", "uns"],
+          ["ihr", "euch", "euch"],
+          ["sie/Sie", "sich", "sich"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich ziehe [mich] schnell an, dann können wir gehen.",
+          "tr": "Hemen giyineyim, sonra çıkabiliriz.",
+          "en": "I'll get dressed quickly, then we can go."
+        },
+        {
+          "de": "Ich ziehe [mir] eine Jacke an, es ist kalt.",
+          "tr": "Ceketimi giyiyorum, hava soğuk.",
+          "en": "I'm putting on a jacket, it's cold."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich interessiere mich [mit] Technik.",
+    "right": "Ich interessiere mich [für] Technik.",
+    "why": {
+      "tr": "Türkçede bir şeyle ilgilenirsin, o yüzden dile [mit] gelir. Almancada bu fiilin edatı hep [für] olur.",
+      "en": "Translating the preposition word for word does not work. In German, this verb always goes with [für]."
+    }
+  },
+  "decks": ["freizeit", "bildung"],
+  "exercises": [
+    {
+      "id": "verben-mit-praepositionen-1",
+      "kind": "gap",
+      "de": "Wir warten seit einer Stunde ___ den Handwerker.",
+      "answer": "auf",
+      "distractors": ["an", "für"],
+      "meaning": {
+        "tr": "Bir saattir ustayı bekliyoruz.",
+        "en": "We have been waiting for the repairman for an hour."
+      },
+      "explanation": {
+        "tr": "Paket [warten auf + Akk.] şeklindedir. Türkçede edat yok (ustayı bekliyoruz), Almancada [auf] şart.",
+        "en": "The pair is [warten auf + Akk.]. English says “for”, but [für] does not work here."
+      }
+    },
+    {
+      "id": "verben-mit-praepositionen-2",
+      "kind": "gap",
+      "de": "Vor dem Zahnarzttermin putze ich ___ noch schnell die Zähne.",
+      "answer": "mir",
+      "distractors": ["mich", "sich"],
+      "meaning": {
+        "tr": "Diş hekimi randevusundan önce çabucak dişlerimi fırçalıyorum.",
+        "en": "I quickly brush my teeth before my dentist appointment."
+      },
+      "explanation": {
+        "tr": "Cümlede zaten bir nesne var: [die Zähne]. O yüzden [mich] değil [mir] gelir. [sich] ise [ich] ile kullanılmaz.",
+        "en": "The sentence already has an object: [die Zähne]. That is why it is [mir], not [mich]. [sich] does not go with [ich]."
+      }
+    },
+    {
+      "id": "verben-mit-praepositionen-3",
+      "kind": "mistake",
+      "wrong": "Leyla nimmt seit März [in] einem Deutschkurs teil.",
+      "right": "Leyla nimmt seit März [an] einem Deutschkurs teil.",
+      "meaning": {
+        "tr": "Leyla marttan beri bir Almanca kursuna katılıyor.",
+        "en": "Leyla has been taking part in a German course since March."
+      },
+      "explanation": {
+        "tr": "Paket [teilnehmen an + Dat.] şeklindedir. Kursun içinde olsan bile [in] değil [an] denir.",
+        "en": "The pair is [teilnehmen an + Dat.]. In English you take part “in” something, but German uses [an]."
+      }
+    },
+    {
+      "id": "verben-mit-praepositionen-4",
+      "kind": "reply",
+      "de": "Worüber habt ihr so lange gesprochen?",
+      "answer": "Über den neuen Mietvertrag.",
+      "distractors": ["Auf den neuen Mietvertrag.", "Mit dem neuen Nachbarn."],
+      "meaning": {
+        "tr": "Bu kadar uzun süre ne hakkında konuştunuz?",
+        "en": "What did you talk about for so long?"
+      },
+      "explanation": {
+        "tr": "[Worüber] bir şeyi sorar, cevap da [über] ile başlar. [Mit dem Nachbarn] kişiyi söyler, onun sorusu [Mit wem?] olurdu.",
+        "en": "[Worüber] asks about a thing, and the answer starts with [über]. [Mit dem Nachbarn] names a person. The question for that would be [Mit wem?]."
+      }
+    },
+    {
+      "id": "verben-mit-praepositionen-5",
+      "kind": "build",
+      "right": ["worauf | freust | du | dich | am meisten?"],
+      "meaning": {
+        "tr": "En çok neyi dört gözle bekliyorsun?",
+        "en": "What are you looking forward to most?"
+      },
+      "explanation": {
+        "tr": "Bir şeyi sorarken [auf] edatı [worauf] olur. Ardından fiil, sonra [du], onun arkasında da [dich] gelir.",
+        "en": "When you ask about a thing, [auf] turns into [worauf]. Then come the verb, [du], and [dich]."
+      }
+    }
+  ]
+}

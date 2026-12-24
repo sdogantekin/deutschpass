@@ -304,8 +304,8 @@ Source: 20 topic sheets from the human (2026-12-24), one tip each. They are scre
 | ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|-------|-------|--------|--------|---------------------|-------|
 | M3-01 | Data model, structure, saved data version 4 | `architect` | DONE | 0 | Decision records for P12 to P15; `requirements.md` updated by the orchestrator. | D54 to D58. Assumptions to confirm at checkpoint 1: a finished tip does not count for the streak or the week; a user who only finished a tip counts as a returning user. |
-| M3-02 | Validation and 3 pilot tips (01, 14, 20) | `content-engineer` | IN PROGRESS | 0 | A new file appears without code changes; broken data is caught; every exercise has exactly one right answer or lists all right ones; content is `draft`. | Reviewer: `content-verifier` |
-| M3-03 | List of tips and tip page | `frontend-dev` | PLANNED | 0 | Prerendered in TR and EN; tables readable at 320px; copy button for ready phrases (19, 20). | Reviewers: code, UI |
+| M3-02 | Validation and 3 pilot tips (01, 14, 20) | `content-engineer` | DONE | 2 | A new file appears without code changes; broken data is caught; every exercise has exactly one right answer or lists all right ones; content is `draft`. | Reviewers: `content-verifier`, `code-reviewer`, both APPROVE in round 2. For the writers of the next tips: a capital verb at the start of a `build` order is not caught; keep "am 3. Mai" in one part. No native speaker has read the texts. |
+| M3-03 | List of tips and tip page | `frontend-dev` | IN PROGRESS | 0 | Prerendered in TR and EN; tables readable at 320px; copy button for ready phrases (19, 20). | Reviewers: code, UI |
 | M3-04 | Exercises, result, saved progress | `frontend-dev` | PLANNED | 0 | 4 kinds; explanation after each answer; usable by keyboard and screen reader; version 3 data survives. | Reviewers: code, UI, `product-analyst` |
 | | **Checkpoint 1: the human tries 3 tips on the preview** | | | | | |
 | M3-05 | Tips 02 to 08 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |

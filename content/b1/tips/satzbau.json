@@ -1,0 +1,197 @@
+{
+  "slug": "satzbau",
+  "group": "sentences",
+  "order": 1,
+  "status": "draft",
+  "title": { "tr": "Cümle düzeni", "en": "Word order" },
+  "description": {
+    "tr": "Önce fiilin yerini bul, cümlenin geri kalanı kolayca yerine oturur.",
+    "en": "Find the place of the verb first, and the rest of the sentence falls into line."
+  },
+  "trick": {
+    "tr": "Türkçede fiil genelde sonda, Almancada 2. sıradadır. Ama [weil], [dass] ya da [wenn] görürsen fiil sona gider, tıpkı Türkçedeki gibi.",
+    "en": "Before you speak, find the place of the verb: second in a normal sentence, but last after [weil], [dass], or [wenn]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Normal cümlede fiil 2. sırada", "en": "Normal sentence: the verb is second" },
+      "text": {
+        "tr": "Başa ne koyarsan koy, çekimli fiil (kişiye göre değişen fiil) 2. sırada kalır. Başta [ich] yoksa fiilin hemen arkasına geçer. Evet/hayır sorusunda ise fiil en başa gelir.",
+        "en": "Whatever comes first, the verb that changes with the person stays second. If you do not start with [ich], it moves right behind the verb. In a yes/no question, the verb comes first."
+      },
+      "examples": [
+        {
+          "de": "Am Montag [habe] ich einen Termin beim Jobcenter.",
+          "tr": "Pazartesi günü Jobcenter'da randevum var.",
+          "en": "On Monday, I have an appointment at the job centre."
+        },
+        {
+          "de": "Warum [kommt] der Bus heute nicht?",
+          "tr": "Otobüs bugün neden gelmiyor?",
+          "en": "Why isn't the bus coming today?"
+        },
+        {
+          "de": "[Haben] Sie nächste Woche noch einen Termin frei?",
+          "tr": "Gelecek hafta boş randevunuz var mı?",
+          "en": "Do you still have an appointment free next week?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Fiil iki parçaysa: çerçeve", "en": "Verb in two parts: the frame" },
+      "text": {
+        "tr": "[müssen] gibi fiillerde, Perfekt geçmiş zamanında ([habe ... gewartet]) ve ayrılan fiillerde ([anrufen]) fiil iki parçadır. Çekimli parça 2. sırada, öbürü en sonda durur. Gerisi araya girer.",
+        "en": "With verbs like [müssen], in the Perfekt, a past form ([habe ... gewartet]), and with separable verbs ([anrufen]), the verb has two parts. One is second, the other one goes to the very end."
+      },
+      "examples": [
+        {
+          "de": "Wir [müssen] bis Freitag die Miete [überweisen].",
+          "tr": "Cumaya kadar kirayı havale etmemiz gerekiyor.",
+          "en": "We have to transfer the rent by Friday."
+        },
+        {
+          "de": "Ich [habe] gestern zwei Stunden beim Arzt [gewartet].",
+          "tr": "Dün doktorda iki saat bekledim.",
+          "en": "I waited at the doctor's for two hours yesterday."
+        },
+        {
+          "de": "Die Chefin [ruft] dich nach der Pause [an].",
+          "tr": "Patron seni moladan sonra arayacak.",
+          "en": "The boss will call you after the break."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[weil], [dass], [wenn]: fiil sonda", "en": "[weil], [dass], [wenn]: verb at the end" },
+      "text": {
+        "tr": "Bu kelimelerle başlayan yan cümlede çekimli fiil en sona gider. Yan cümle başta duruyorsa ana cümle doğrudan fiille başlar. Aklında kalsın: fiil, virgül, fiil.",
+        "en": "In the part of the sentence that starts with these words, the verb that changes with the person goes to the end. If this part comes first, the main part starts with its verb. Remember: verb, comma, verb."
+      },
+      "examples": [
+        {
+          "de": "Ich komme später, weil mein Zug Verspätung [hat].",
+          "tr": "Trenim rötar yaptığı için daha geç geleceğim.",
+          "en": "I'll be late because my train is delayed."
+        },
+        {
+          "de": "Wenn das Kind Fieber [hat], [bleibe] ich zu Hause.",
+          "tr": "Çocuğun ateşi olursa evde kalırım.",
+          "en": "If the child has a fever, I stay at home."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Ortadaki sıra: TeKaMoLo", "en": "The middle: TeKaMoLo" },
+      "text": {
+        "tr": "Ortada çok bilgi varsa bu sırayla güvendesin. Kesin bir kural değil, vurguya göre değişebilir. İki isim varsa genelde önce kişi, sonra şey gelir.",
+        "en": "If there is a lot of information in the middle, this order is a safe choice. It is not strict and can change with the emphasis. With two nouns, the person usually comes before the thing."
+      },
+      "table": {
+        "columns": ["", { "tr": "Soru", "en": "Question" }, { "tr": "Örnek", "en": "Example" }],
+        "rows": [
+          ["Te", { "tr": "ne zaman?", "en": "when?" }, "morgen"],
+          ["Ka", { "tr": "neden?", "en": "why?" }, "wegen der Prüfung"],
+          ["Mo", { "tr": "nasıl?", "en": "how?" }, "mit dem Bus"],
+          ["Lo", { "tr": "nerede? nereye?", "en": "where?" }, "zur Schule"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich fahre [heute] [mit dem Fahrrad] [zur Arbeit].",
+          "tr": "Bugün işe bisikletle gidiyorum.",
+          "en": "I'm cycling to work today."
+        },
+        {
+          "de": "Ich schicke [dem Vermieter] [ein Foto].",
+          "tr": "Ev sahibine bir fotoğraf gönderiyorum.",
+          "en": "I'm sending the landlord a photo."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Morgen [ich habe] keine Zeit.",
+    "right": "Morgen [habe ich] keine Zeit.",
+    "why": {
+      "tr": "1. sırayı [morgen] doldurdu. Hemen ardından fiil gelmeli, [ich] onun arkasına geçer.",
+      "en": "[morgen] has already taken the first place. The verb must come next, and [ich] moves behind it."
+    }
+  },
+  "exercises": [
+    {
+      "id": "satzbau-1",
+      "kind": "gap",
+      "de": "Am Samstag ___ in eine neue Wohnung.",
+      "answer": "ziehen wir",
+      "distractors": ["wir ziehen", "wir umziehen"],
+      "meaning": {
+        "tr": "Cumartesi günü yeni bir eve taşınıyoruz.",
+        "en": "On Saturday, we are moving into a new flat."
+      },
+      "explanation": {
+        "tr": "[Am Samstag] 1. sırada. 2. sıra fiilin yeridir, bu yüzden [wir] fiilin arkasında kalır.",
+        "en": "[Am Samstag] is in first place. The second place belongs to the verb, so [wir] comes after it."
+      }
+    },
+    {
+      "id": "satzbau-2",
+      "kind": "build",
+      "right": ["wann | kannst | du | die Kinder | abholen?"],
+      "meaning": {
+        "tr": "Çocukları ne zaman alabilirsin?",
+        "en": "When can you pick up the children?"
+      },
+      "explanation": {
+        "tr": "Soru kelimesinden hemen sonra çekimli fiil [kannst] gelir. İkinci parça [abholen] en sona gider ve çerçeve kapanır.",
+        "en": "The verb [kannst] comes right after the question word. The second part, [abholen], goes to the end and closes the frame."
+      }
+    },
+    {
+      "id": "satzbau-3",
+      "kind": "mistake",
+      "wrong": "Ich muss [abholen] heute mein Paket.",
+      "right": "Ich muss heute mein Paket [abholen].",
+      "meaning": {
+        "tr": "Bugün paketimi almam gerekiyor.",
+        "en": "I have to pick up my parcel today."
+      },
+      "explanation": {
+        "tr": "[muss] çerçeveyi açar, [abholen] kapatır. Ne zaman ve neyi sorularının cevabı araya girer.",
+        "en": "[muss] opens the frame and [abholen] closes it. The answers to “when” and “what” go in between."
+      }
+    },
+    {
+      "id": "satzbau-4",
+      "kind": "gap",
+      "de": "Ich gehe heute nicht zum Kurs, weil ___.",
+      "answer": "ich Fieber habe",
+      "distractors": ["ich habe Fieber", "habe ich Fieber"],
+      "meaning": {
+        "tr": "Ateşim olduğu için bugün kursa gitmiyorum.",
+        "en": "I'm not going to the course today because I have a fever."
+      },
+      "explanation": {
+        "tr": "[weil] çekimli fiili sona gönderir: [habe] en son kelimedir. Günlük konuşmada [weil ich habe] de duyarsın, ama bu standart Almanca değildir.",
+        "en": "[weil] sends the verb to the end, so [habe] is the last word. You may hear [weil ich habe] in casual speech, but it is not standard German."
+      }
+    },
+    {
+      "id": "satzbau-5",
+      "kind": "build",
+      "right": [
+        "wenn | der Bus | nicht kommt, | nehme | ich | ein Taxi.",
+        "ich | nehme | ein Taxi, | wenn | der Bus | nicht kommt.",
+        "ein Taxi | nehme | ich, | wenn | der Bus | nicht kommt.",
+        "ich | nehme, | wenn | der Bus | nicht kommt, | ein Taxi."
+      ],
+      "meaning": {
+        "tr": "Otobüs gelmezse taksiye binerim.",
+        "en": "If the bus doesn't come, I'll take a taxi."
+      },
+      "explanation": {
+        "tr": "[wenn] fiili sona iter: [nicht kommt]. Bu bölüm baştaysa virgülden sonra hemen [nehme] gelir: fiil, virgül, fiil.",
+        "en": "[wenn] pushes its verb to the end: [nicht kommt]. If this part comes first, [nehme] follows right after the comma."
+      }
+    }
+  ]
+}
