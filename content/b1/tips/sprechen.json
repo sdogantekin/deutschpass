@@ -16,8 +16,8 @@
     {
       "title": { "tr": "Fikir + neden + örnek", "en": "Opinion + reason + example" },
       "text": {
-        "tr": "[Meiner Meinung nach] (bence) ve [zum Beispiel] (örneğin) başta durursa hemen ardından fiil gelir. [denn] (çünkü) yer kaplamaz: arkasından normal cümle gelir, genelde önce özne, sonra fiil.",
-        "en": "If [Meiner Meinung nach] (in my opinion) or [zum Beispiel] (for example) comes first, the verb follows at once. After [denn] (because), a normal sentence starts, usually with the subject."
+        "tr": "[Meiner Meinung nach] ya da [zum Beispiel] başta durursa hemen ardından fiil gelir. [denn] (çünkü) yer kaplamaz, arkasından normal cümle başlar.",
+        "en": "If [Meiner Meinung nach] or [zum Beispiel] comes first, the verb follows at once. After [denn] (because), a normal sentence starts."
       },
       "examples": [
         {
@@ -26,7 +26,7 @@
           "en": "In my opinion, working from home is practical."
         },
         {
-          "de": "Ich spare viel Zeit, [denn] ich [muss] nicht ins Büro fahren.",
+          "de": "Ich spare viel Zeit, [denn ich muss] nicht ins Büro fahren.",
           "tr": "Çok zaman kazanıyorum, çünkü ofise gitmem gerekmiyor.",
           "en": "I save a lot of time because I don't have to go to the office."
         },
@@ -40,8 +40,8 @@
     {
       "title": { "tr": "Birlikte plan yap: 5 soru", "en": "Plan together: 5 questions" },
       "text": {
-        "tr": "Bu beş soruyu sırayla konuşursan plan tamamdır. Hepsini kendin anlatma: öner, karşındakinin fikrini sor, kabul et ya da başka bir şey öner.",
-        "en": "Talk about these five questions one by one, and the plan is complete. Do not do all the talking: suggest something, ask for an opinion, agree, or offer another idea."
+        "tr": "Beş soruyu da konuşursanız plan tamamdır. Öner, karşındakinin fikrini sor, kabul et ya da başka bir şey öner.",
+        "en": "Cover all five questions, and the plan is complete. Suggest something, ask for an opinion, agree, or offer another idea."
       },
       "table": {
         "columns": [
@@ -63,7 +63,7 @@
           "en": "How about a barbecue evening in the park?"
         },
         {
-          "de": "[Ich würde lieber] am Sonntag grillen.",
+          "de": "[Ich würde lieber] am Sonntag [grillen].",
           "tr": "Ben mangalı pazar günü yapmayı tercih ederim.",
           "en": "I would rather have the barbecue on Sunday."
         }
@@ -72,12 +72,12 @@
     {
       "title": { "tr": "Bir konuyu sun", "en": "Present a topic" },
       "text": {
-        "tr": "Dinleyene yolu göster: önce konu, sonra kendi deneyimin, ardından artılar ve eksiler, en sonda fikrin. Her bölüm bir geçiş kelimesiyle başlasın.",
-        "en": "Show your listeners the way: first the topic, then your own experience, then pros and cons, and your opinion at the end. Start each part with a linking word."
+        "tr": "Önce konu, sonra deneyimin, ardından artılar ve eksiler, en sonda fikrin. Her bölüm bir geçiş kelimesiyle başlasın.",
+        "en": "First the topic, then your experience, then pros and cons, and your opinion at the end. Start each part with a linking word."
       },
       "examples": [
         {
-          "de": "Ich möchte [über] das Leben auf dem Land sprechen.",
+          "de": "Ich möchte [über] das Leben auf dem Land [sprechen].",
           "tr": "Kırsalda yaşam hakkında konuşmak istiyorum.",
           "en": "I would like to talk about life in the country."
         },
@@ -96,12 +96,12 @@
     {
       "title": { "tr": "Anlamadın mı? Sor!", "en": "Didn't understand? Ask!" },
       "text": {
-        "tr": "Susup beklemek yerine sor. Tekrar istemek ayıp değil, konuşmanın doğal bir parçası. Kibarca sormak için [Könnten Sie] ile başla.",
-        "en": "Do not go silent, ask. Asking someone to repeat something is a normal part of any conversation. To ask politely, start with [Könnten Sie]."
+        "tr": "Tekrar istemek ayıp değil, konuşmanın doğal bir parçası. Kibarca sormak için [Könnten Sie] ile başla.",
+        "en": "Asking someone to repeat something is normal. To ask politely, start with [Könnten Sie]."
       },
       "examples": [
         {
-          "de": "[Könnten Sie] das bitte noch einmal sagen?",
+          "de": "[Könnten Sie] das bitte noch einmal [sagen]?",
           "tr": "Bunu bir daha söyleyebilir misiniz?",
           "en": "Could you say that again, please?"
         },

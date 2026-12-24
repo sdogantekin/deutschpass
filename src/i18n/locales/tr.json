@@ -455,6 +455,32 @@
       "heading": "Karışık deste",
       "intro": "Bütün konulardan karışık kelimeler."
     },
+    "tips": {
+      "title": "Almanca B1 ipuçları | Deutschpass",
+      "description": "B1 Almancası için ipuçları: püf noktaları, kısa kurallar ve örnek cümleler, Türkçe anlatımla.",
+      "heading": "İpuçları",
+      "subtitle": "Kısa kurallar ve örnekler",
+      "groups": {
+        "sentences": "Cümle kurma",
+        "verbs": "Fiiller ve zamanlar",
+        "cases": "Haller, sıfatlar, edatlar",
+        "topics": "Günlük konular",
+        "writing-speaking": "Yazma ve konuşma"
+      }
+    },
+    "tip": {
+      "title": "{{tip}}: Almanca B1 ipucu | Deutschpass",
+      "description": "{{description}}",
+      "trick": "Püf noktası",
+      "mistake": "Sık yapılan hata",
+      "wrong": "Yanlış",
+      "right": "Doğru",
+      "phrases": "Hazır cümleler",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı. Cümle seçildi, elle kopyalayabilirsin.",
+      "decks": "Bu konunun kelimeleri"
+    },
     "about": {
       "title": "Hakkında | Deutschpass",
       "description": "Deutschpass nedir? Alman vatandaşlığına hazırlık için ücretsiz ve bağımsız bir platform.",

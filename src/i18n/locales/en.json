@@ -455,6 +455,32 @@
       "heading": "Mixed deck",
       "intro": "Words from all topics, mixed."
     },
+    "tips": {
+      "title": "German B1 tips | Deutschpass",
+      "description": "Tips for B1 German: key tricks, short rules, and example sentences, explained in English.",
+      "heading": "Tips",
+      "subtitle": "Short rules and examples",
+      "groups": {
+        "sentences": "Building sentences",
+        "verbs": "Verbs and tenses",
+        "cases": "Cases, adjectives, prepositions",
+        "topics": "Everyday topics",
+        "writing-speaking": "Writing and speaking"
+      }
+    },
+    "tip": {
+      "title": "{{tip}}: German B1 tip | Deutschpass",
+      "description": "{{description}}",
+      "trick": "Key trick",
+      "mistake": "Common mistake",
+      "wrong": "Wrong",
+      "right": "Right",
+      "phrases": "Ready phrases",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Copying did not work. The sentence is selected, so you can copy it yourself.",
+      "decks": "Words for this topic"
+    },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",

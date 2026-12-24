@@ -1,17 +1,25 @@
 import { readdirSync } from "node:fs";
 import type { Config } from "@react-router/dev/config";
 
+/** The file names in a content folder, without ".json". */
+function namesIn(folder: string): string[] {
+  return readdirSync(folder)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => name.slice(0, -".json".length));
+}
+
 export default {
   appDirectory: "src",
   ssr: false,
-  // The static paths leave out the decks, because their route has a parameter (D32).
+  // The static paths leave out decks and tips, because their routes have a parameter (D32, D56).
   prerender({ getStaticPaths }) {
-    const decks = readdirSync("content/b1/decks")
-      .filter((name) => name.endsWith(".json"))
-      .map((name) => name.slice(0, -".json".length));
+    const pages = [
+      ...namesIn("content/b1/decks").map((id) => `b1/cards/${id}`),
+      ...namesIn("content/b1/tips").map((slug) => `b1/tips/${slug}`),
+    ];
     return [
       ...getStaticPaths(),
-      ...decks.flatMap((id) => [`/tr/b1/cards/${id}`, `/en/b1/cards/${id}`]),
+      ...pages.flatMap((page) => [`/tr/${page}`, `/en/${page}`]),
     ];
   },
 } satisfies Config;

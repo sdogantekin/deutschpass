@@ -7,7 +7,7 @@ import type en from "../i18n/locales/en.json";
 export function pageMeta(
   pathname: string,
   page: keyof typeof en.pages,
-  values: { deck?: string } = {},
+  values: { deck?: string; tip?: string; description?: string } = {},
 ): MetaDescriptor[] {
   const t = getT(languageFromPath(pathname) ?? "en");
   return [

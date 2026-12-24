@@ -1233,6 +1233,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Capital letters and punctuation in `build`:** parts are written as in the middle of a sentence, so "ich" is small and only nouns, names, and "Sie" are capital. Commas and the end mark are written in `right`, but are not on the parts and are not checked. The end mark stands behind the empty places from the start, so a question cannot be confused with a statement. The finished sentence is shown with its capital letter and commas.
   - **`meaning`** is the translation of the German sentence. For `build` it is the task and shown at once. For the others it appears after the answer, because it could give the answer away.
   - **Order of options and parts:** alphabetical, ignoring capital letters, with a plain comparison instead of `localeCompare`. Nothing is random, so prerendering, hydration, a reload, and tests always agree. The price: a repeated exercise looks the same. `tilesOf(right)` and `inOrder(texts)` live in `tip.ts`, and the script and the app both use them.
+  - **For writers (UI review of M3-03):** a rule text has at most two short sentences and leaves out what the table or an example already shows. The marks in an example show the whole pattern: "[weil] ... [hat]", "[freue mich] [auf]".
 - Consequences: Extends requirements 5.2. The script cannot judge German: whether a distractor is also right or a right order is missing is checked by `content-verifier` for every exercise.
 - Date: 2026-12-24 (format and kinds: human, details: architect)
 

@@ -12,6 +12,11 @@ configure({ asyncUtilTimeout: 10_000 });
 document.elementFromPoint = () => document.querySelector("h1");
 window.scrollTo = vi.fn();
 window.scrollBy = vi.fn();
+window.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 
 afterEach(() => {
   cleanup();

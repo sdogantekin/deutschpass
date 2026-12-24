@@ -1,10 +1,19 @@
+import type { Text, Tip } from "./b1/tip";
 import type { Question, StateCode } from "./citizenship/question";
+
+/** What the list shows. The page of a tip loads the rest (D56). */
+export type TipSummary = Pick<
+  Tip,
+  "slug" | "group" | "order" | "title" | "description"
+>;
 
 export type ContentFacts = {
   firstQuestion: Question;
   generalCount: number;
   stateCount: number; // the same for every state
   cardIds: string[]; // of all decks
+  deckTitles: Record<string, Text>; // by deck id
+  tips: TipSummary[]; // sorted by group and order
 };
 
 // Vite puts the value here. See scripts/content-facts.ts (D46).

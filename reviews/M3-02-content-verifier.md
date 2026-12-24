@@ -113,3 +113,38 @@ Verdict: `APPROVE`
 - **Form:** all three files are `draft`, no em or en dash, `npm run validate:content` passes.
 
 Still open from round 1: a native speaker has not read the texts, and the look on the page belongs to M3-03.
+
+## After the UI review
+
+Verdict: `CHANGES_REQUESTED` (one sentence, TR and EN)
+
+Checked: the diff against the approved version in git, nothing else.
+
+### Must fix
+
+- **satzbau, rule 2, second sentence:** "Everything else goes in between" is false. The first place stays in front of the verb: "[Wir] müssen ... überweisen", "[Die Chefin] ruft ... an". The older text had the same mistake in Turkish ("Gerisi araya girer"), and I missed it in rounds 1 and 2.
+  - TR: `Çekimli parça yerinde kalır, öbürü cümlenin en sonuna gider. Baştaki bölüm dışında her şey araya girer.`
+  - EN: `The part that changes with the person keeps its place, the other part goes to the very end. Everything except the first part of the sentence goes in between.`
+
+### Optional
+
+1. **satzbau, rule 3:** "this part" now refers to nothing, and "goes to the end" can be read as the end of the whole sentence, which is wrong when this part comes first.
+   - TR: `Bu kelimelerle başlayan bölümde çekimli fiil en sona gider. Bu bölüm başta duruyorsa sıra şöyle: fiil, virgül, fiil.`
+   - EN: `In the part that starts with these words, the verb that changes with the person goes to the end. If this part comes first, remember: verb, comma, verb.`
+2. **sprechen, rule 4, EN:** "Asking again" can mean asking the same question twice. `Asking someone to repeat something is normal. To ask politely, start with [Könnten Sie].`
+
+### Fine
+
+- **Other shorter rules:** still true. The new denn rule stays correct without "usually the subject".
+- **All 15 exercises are still taught.** What left the rule texts is still visible elsewhere on the page:
+  - subject behind the verb (satzbau-1): the first example and the typical mistake;
+  - which verbs have two parts (satzbau-2, -3): the three examples;
+  - subject and verb after denn (sprechen-4, -5): the mark [denn ich muss];
+  - "sich" does not go with "ich" (verben-2): the table;
+  - [worauf] (verben-5): rule text and table.
+- **Marks:** all 13 changed examples are right. They now show the whole pattern, for example [mich] ... [über] ... [gefreut] and [mir] [eine Jacke].
+- **Non-breaking space:** in all 7 table rows and in the explanations of verben-1 and verben-3, none forgotten.
+- **TR and EN:** natural and with the same meaning, apart from the points above.
+- **Form:** all `draft`, no em or en dash, `npm run validate:content` passes.
+
+If the must-fix text is taken as written, no further round is needed from my side.
