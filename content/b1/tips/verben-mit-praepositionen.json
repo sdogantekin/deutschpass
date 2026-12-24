@@ -147,7 +147,7 @@
       },
       "explanation": {
         "tr": "Paket [warten auf +\u00a0Akk.] şeklindedir. Türkçede edat yok (ustayı bekliyoruz), Almancada [auf] şart.",
-        "en": "The pair is [warten auf +\u00a0Akk.]. English says “for”, but [für] does not work here."
+        "en": "The pair [warten auf +\u00a0Akk.] belongs together. English says “for”, but [für] does not work here."
       }
     },
     {
@@ -176,7 +176,7 @@
       },
       "explanation": {
         "tr": "Paket [teilnehmen an +\u00a0Dat.] şeklindedir. Kursun içinde olsan bile [in] değil [an] denir.",
-        "en": "The pair is [teilnehmen an +\u00a0Dat.]. In English you take part “in” something, but German uses [an]."
+        "en": "The pair [teilnehmen an +\u00a0Dat.] belongs together. In English you take part “in” something, but German uses [an]."
       }
     },
     {

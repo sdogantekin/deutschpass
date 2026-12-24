@@ -42,4 +42,6 @@ export type AnalyticsEvents = {
   flashcard_practice_started: { deck_id: string };
   tip_opened: { slug: string };
   phrase_copied: { slug: string };
+  tip_exercises_started: { slug: string };
+  tip_completed: { slug: string; wrong: string[] }; // ids of exercises
 };

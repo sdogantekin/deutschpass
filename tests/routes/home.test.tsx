@@ -375,6 +375,7 @@ test.each<[string, Partial<Progress>, boolean]>([
   ["an answer", { results: results(1) }, true],
   ["an answer for another state", { state: "be", results: { "by-001": RIGHT } }, true],
   ["a card", { cards: cards(1, 0) }, true],
+  ["a tip", { tips: { satzbau: "2026-12-23" } }, true],
   ["a finished exam", { attempts: [attempt] }, true],
   ["a running exam", { exam: examFrom(Date.now()) }, true],
 ])("with %s saved, the user is returning: %#", async (_, progress, isReturning) => {

@@ -102,10 +102,10 @@ Exact rules and allowed values are in "M2 event details".
 ### B1 tips
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `tip_opened` | A tip is on the screen for the first time in this visit | `slug` | planned (M3-03) |
-| `phrase_copied` | A ready phrase was copied with its button | `slug` | planned (M3-03) |
-| `tip_exercises_started` | User starts a round of exercises with the button | `slug` | planned (M3-04) |
-| `tip_completed` | User answers the last exercise of a round | `slug`, `wrong`: ids of the exercises answered wrong | planned (M3-04) |
+| `tip_opened` | A tip is on the screen for the first time in this visit | `slug` | implemented |
+| `phrase_copied` | A ready phrase was copied with its button | `slug` | implemented |
+| `tip_exercises_started` | User starts a round of exercises with the button | `slug` | implemented |
+| `tip_completed` | User answers the last exercise of a round | `slug`, `wrong`: ids of the exercises answered wrong | implemented |
 
 Exact rules and allowed values are in "M3 event details".
 

@@ -211,6 +211,13 @@ describe("3. brackets", () => {
     ]);
   });
 
+  test("a full stop inside and after the brackets", () => {
+    expect(tipProblems({ trick: { ...text, en: "It is [auf + Akk.]." } })).toEqual([
+      'trick (en) shows two full stops at ".]."',
+    ]);
+    expect(tipProblems({ trick: { ...text, en: "It is [auf + Akk.] here." } })).toEqual([]);
+  });
+
   test("none where they are needed", () => {
     const needed = "must have at least one word in brackets";
     expect(ruleProblems({ examples: [{ ...text, de: "Das ist so." }] })).toEqual([

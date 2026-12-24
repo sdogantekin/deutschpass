@@ -42,3 +42,15 @@ export function chooseNewCardGoal(goal: NewCardGoal): void {
       : { ...progress, newCardLimit: goal },
   );
 }
+
+/** All exercises of a tip are answered. A repeated round keeps the first day (D57). */
+export function completeTip(slug: string): void {
+  updateProgress((progress) =>
+    progress.tips[slug]
+      ? progress
+      : {
+          ...progress,
+          tips: { ...progress.tips, [slug]: localDay(Date.now()) },
+        },
+  );
+}

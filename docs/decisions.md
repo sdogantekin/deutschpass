@@ -1266,7 +1266,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **`/b1/tips`:** one list per group under its heading. Each row has the title, the description, and a sign with text if the tip is done.
   - **`/b1/tips/:slug`:** trick, rules, typical mistake, ready phrases with one copy button each, links to decks, and the main button "Try 5 questions" in the sticky bar. The first part is prerendered completely.
   - **Exercises** replace the tip on the same page, like a card session: no own URL, one row with the arrow back to the tip, the bar, and "2 / 5". One try per exercise. After the answer: right or wrong as text and sign, the right answer, the explanation, "Next". Focus moves as in D17.
-  - **Result:** "4 / 5 right". Main action: the next tip in the list that is not done, or the list if all are done. Quiet: try again, back to the tip.
+  - **Result:** "4 / 5 right". With 0 to 2 right, the main action is the way back to the rules, and the next tip is quiet (after the UI review). Main action: the next tip in the list that is not done, or the list if all are done. Quiet: try again, back to the tip.
   - **In memory:** `tip-session.ts` uses `createStore` with `{ slug, position, answers: string[] }`. It survives a language switch, but not a reload. Parts already placed in an unfinished `build` are lost with a language switch. Opening another tip or finishing ends it. It starts only with the button. The arrow back to the tip keeps the round open, so that the user can look up a rule; the button then says at which question it goes on (orchestrator).
 - Consequences: The dev server needs a restart after a new tip, because of `FACTS`. Tests must not expect a fixed number of tips.
 - Date: 2026-12-24 (layout: human, details: architect)

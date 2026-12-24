@@ -237,7 +237,7 @@ test("a notice appears when progress cannot be saved", async () => {
 });
 
 test("a notice asks for a reload when a newer version saved the progress", async () => {
-  localStorage.setItem(KEY, JSON.stringify({ version: 4 }));
+  localStorage.setItem(KEY, JSON.stringify({ version: 5 }));
   await open("/tr/test");
   expect(
     screen.getByText(/daha yeni bir sürümüyle kaydedilmiş.*sayfayı yenile/),

@@ -424,6 +424,7 @@ function markedTextProblems(label: string, text: unknown, { max, brackets }: Tex
     if (/[[\]]/.test(text)) problems.push(`${label} must not have brackets`);
     return problems;
   }
+  if (text.includes(".].")) problems.push(`${label} shows two full stops at ".]."`);
   const { marks, problems: markProblems } = readMarks(label, text);
   if (brackets === "needed" && marks.length === 0 && markProblems.length === 0) {
     problems.push(`${label} must have at least one word in brackets`);

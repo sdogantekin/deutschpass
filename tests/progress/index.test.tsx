@@ -7,7 +7,7 @@ import { fullProgress } from "../fixtures/progress";
 
 const KEY = "deutschpass.progress";
 const BACKUP_KEY = "deutschpass.progress.backup";
-const NEWER = JSON.stringify({ version: 4, future: "data" });
+const NEWER = JSON.stringify({ version: 5, future: "data" });
 
 let app: typeof import("../../src/progress");
 
@@ -99,8 +99,8 @@ test("saved progress is read, changed, and there after a new page load", async (
 
 test("progress of version 1 is kept in full and saved with the next update", () => {
   // Without the fields of later versions.
-  const { study, cards, newCardLimit, cardDay, cardsByDay, ...rest } = fullProgress();
-  void [study, cards, newCardLimit, cardDay, cardsByDay];
+  const { study, cards, newCardLimit, cardDay, cardsByDay, tips, ...rest } = fullProgress();
+  void [study, cards, newCardLimit, cardDay, cardsByDay, tips];
   const old = { ...rest, version: 1 };
   localStorage.setItem(KEY, JSON.stringify(old));
   const migrated = { ...emptyProgress(), ...rest };

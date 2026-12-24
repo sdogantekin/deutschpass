@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { Link } from "react-router";
 import { track } from "../analytics";
 import { closeOldSession } from "../b1/card-session";
@@ -12,6 +12,7 @@ import { CopyButton } from "./copy-button";
 import { MarkedText } from "./marked-text";
 import { PageHeading } from "./page-heading";
 import { PagePath } from "./page-path";
+import { Sign } from "./sign";
 import { TipTable } from "./tip-table";
 
 const BOX = "rounded-2xl border-2 border-line bg-card";
@@ -21,13 +22,25 @@ const LINK = "text-link underline underline-offset-4";
 const MARK = "rounded-sm box-decoration-clone px-0.5";
 
 /** The page of a tip (D56). */
-export function TipView({ tip, language }: { tip: Tip; language: Language }) {
+export function TipView({
+  tip,
+  language,
+  startLabel,
+  isDone,
+  onStart,
+}: {
+  tip: Tip;
+  language: Language;
+  startLabel: ReactNode;
+  isDone: boolean | null; // null: not known yet
+  onStart: () => void;
+}) {
   const t = useT();
   const { slug, title, trick, rules, mistake, phrases, decks } = tip;
   const phrasesRef = useRef<HTMLHeadingElement>(null);
 
   return (
-    <>
+    <div className="@container">
       <PagePath section="b1" page="tips" />
       <PageHeading>{title[language]}</PageHeading>
       <section className="dark-box mt-5 rounded-2xl p-5 wrap-break-word">
@@ -121,7 +134,28 @@ export function TipView({ tip, language }: { tip: Tip; language: Language }) {
           </ul>
         </section>
       )}
-    </>
+      {/* Always in view on a phone, but not with large text. Hidden from users with saved progress until
+          it is known whether the tip is done. Then nothing moves. */}
+      <div className="sticky-bar mt-6 border-t border-line bg-page py-3 @max-[15.5rem]:static!">
+        <div
+          className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${isDone === null ? "until-known" : ""}`}
+        >
+          <button
+            type="button"
+            onClick={onStart}
+            className="min-h-12 flex-auto rounded-xl border-2 border-link bg-link px-2 py-2 font-bold text-page sm:flex-none sm:px-6"
+          >
+            {startLabel}
+          </button>
+          {isDone && (
+            <p className="flex items-center gap-2 font-bold text-correct">
+              <Sign isRight />
+              {t("pages.tip.done")}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -205,13 +239,7 @@ function Sentence({
       <p
         className={`flex items-center gap-2 text-sm font-bold ${isRight ? "text-correct" : "text-wrong"}`}
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          className="size-5 shrink-0 fill-none stroke-current stroke-3"
-        >
-          <path d={isRight ? "M3 11l5 5 9-12" : "M4 4l12 12M16 4L4 16"} />
-        </svg>
+        <Sign isRight={isRight} />
         {t(isRight ? "pages.tip.right" : "pages.tip.wrong")}
       </p>
       <p lang="de" className="mt-1 text-lg">

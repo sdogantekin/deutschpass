@@ -42,7 +42,7 @@ export type CardDay = {
 
 // Every change of this shape raises the version and adds a migration step (D21).
 export type Progress = {
-  version: 3;
+  version: 4;
   state: StateCode | null;
   contentLanguage: ContentLanguage | null; // null: not chosen yet
   results: Record<string, QuestionResult>; // by question id
@@ -56,6 +56,7 @@ export type Progress = {
   cardDay: CardDay | null; // null: no card rated yet
   // By day, how many different cards were rated. No entry: none, or not known (D43).
   cardsByDay: Record<string, number>;
+  tips: Record<string, string>; // by slug, the day on which the tip was first done (D57)
 };
 
 /** A choice, a bookmark, or a study place alone does not count (D47). */
@@ -64,12 +65,14 @@ export function isReturning({
   cards,
   attempts,
   exam,
-}: Pick<Progress, "results" | "cards" | "attempts" | "exam">): boolean {
+  tips,
+}: Pick<Progress, "results" | "cards" | "attempts" | "exam" | "tips">): boolean {
   return (
     Object.keys(results).length > 0 ||
     Object.keys(cards).length > 0 ||
     attempts.length > 0 ||
-    exam !== null
+    exam !== null ||
+    Object.keys(tips).length > 0
   );
 }
 
@@ -82,7 +85,7 @@ export type ParsedProgress =
   | { status: "ok"; progress: Progress; damaged: boolean }
   | { status: "newer" };
 
-const VERSION = 3;
+const VERSION = 4;
 const STEPS: MigrationSteps = {
   // Fixed values, so that a later change of the defaults does not change this step.
   1: (data) => ({
@@ -94,6 +97,7 @@ const STEPS: MigrationSteps = {
   }),
   // No made-up number for earlier days: `cardDay` still knows which were practiced.
   2: (data) => ({ ...data, cardsByDay: {} }),
+  3: (data) => ({ ...data, tips: {} }),
 };
 
 const CONTENT_LANGUAGES: readonly unknown[] = [
@@ -118,6 +122,7 @@ export function emptyProgress(): Progress {
     newCardLimit: 10,
     cardDay: null,
     cardsByDay: {},
+    tips: {},
   };
 }
 
@@ -186,6 +191,10 @@ export function parseProgress(raw: string, steps = STEPS): ParsedProgress {
     ),
     cardDay: field("cardDay", (value) => value === null || isCardDay(value)),
     cardsByDay: field("cardsByDay", isCardsByDay),
+    tips: field(
+      "tips",
+      (value) => isObject(value) && Object.values(value).every(isDay),
+    ),
   };
   return { status: "ok", progress, damaged };
 }

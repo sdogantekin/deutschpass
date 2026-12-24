@@ -466,7 +466,8 @@
         "cases": "Haller, sıfatlar, edatlar",
         "topics": "Günlük konular",
         "writing-speaking": "Yazma ve konuşma"
-      }
+      },
+      "done": "{{number}} / {{total}} tamamlandı"
     },
     "tip": {
       "title": "{{tip}}: Almanca B1 ipucu | Deutschpass",
@@ -479,7 +480,44 @@
       "copy": "Kopyala",
       "copied": "Kopyalandı",
       "copyFailed": "Kopyalanamadı. Cümle seçildi, elle kopyalayabilirsin.",
-      "decks": "Bu konunun kelimeleri"
+      "decks": "Bu konunun kelimeleri",
+      "done": "Tamamlandı",
+      "start_one": "{{count}} soruyla dene",
+      "start_other": "{{count}} soruyla dene",
+      "continue": "Devam et: {{number}}. soru",
+      "back": "İpucuna dön",
+      "exercise": {
+        "gap": "Boşluğu doldur",
+        "build": "Cümleyi kur",
+        "mistake": "Hata nerede? Kelimeye dokun",
+        "reply": "Ne cevap verirsin?",
+        "blank": "boşluk",
+        "sentence": "Cümlen",
+        "words": "Kelimeler",
+        "place": "{{number}}. yer, geri al",
+        "placed": "{{word}}: {{number}}. yere kondu",
+        "takenBack": "{{word}}: geri alındı",
+        "check": "Kontrol et",
+        "right": "Doğru!",
+        "wrong": "Tam olmadı",
+        "rightSentence": "Doğrusu",
+        "alsoRight": "Böyle de olur",
+        "next": "Devam",
+        "toResult": "Sonucu gör",
+        "wrongWord": "yanlış kelime buydu",
+        "yourChoice": "senin seçimin"
+      },
+      "result": {
+        "score": "{{number}} / {{total}} doğru",
+        "all": "Harika, hepsini bildin!",
+        "most": "Güzel gidiyor, çoğunu bildin.",
+        "few": "Kurallara bir göz at, sonra bir daha dene.",
+        "toRules": "Kurallara bak",
+        "next": "Sıradaki: {{tip}}",
+        "allDone": "Bütün ipuçlarını tamamladın!",
+        "toList": "Tüm ipuçları",
+        "again": "Tekrar dene"
+      }
     },
     "about": {
       "title": "Hakkında | Deutschpass",

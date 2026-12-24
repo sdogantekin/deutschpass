@@ -156,7 +156,7 @@ test("copying a phrase shows and announces it, and sends one event", async () =>
   vi.mocked(track).mockClear();
   const [first, second] = copyButtons();
 
-  await act(async () => fireEvent.click(second, { detail: 1 }));
+  await act(async () => fireEvent.click(second));
   await act(async () => fireEvent.click(second, { detail: 2 }));
 
   expect(writeText.mock.calls).toEqual([["Bis bald!"]]);

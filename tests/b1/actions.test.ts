@@ -12,6 +12,7 @@ import {
 import { createDeck } from "../fixtures/cards";
 import { fullProgress } from "../fixtures/progress";
 import progressV2 from "../fixtures/progress-v2.json";
+import progressV3 from "../fixtures/progress-v3.json";
 import { seededRandom } from "../fixtures/random";
 
 const KEY = "deutschpass.progress";
@@ -367,4 +368,16 @@ test("with full storage, ratings and the goal still count in memory", () => {
   actions.rateCard("alltag-001", "easy");
   expect(snapshot().progress).toBe(before);
   expect(saved()).toEqual(emptyProgress());
+});
+
+test("a tip that is done keeps its first day, and nothing else changes", async () => {
+  await load(progressV3 as unknown as Progress);
+  setTime("2026-12-28T23:59");
+  actions.completeTip("eins");
+  expect(saved()).toEqual({ ...progressV3, version: 4, tips: { eins: "2026-12-28" } });
+
+  setTime("2026-12-29T00:01");
+  actions.completeTip("eins");
+  actions.completeTip("zwei");
+  expect(saved().tips).toEqual({ eins: "2026-12-28", zwei: "2026-12-29" });
 });

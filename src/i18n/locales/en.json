@@ -466,7 +466,8 @@
         "cases": "Cases, adjectives, prepositions",
         "topics": "Everyday topics",
         "writing-speaking": "Writing and speaking"
-      }
+      },
+      "done": "{{number}} / {{total}} done"
     },
     "tip": {
       "title": "{{tip}}: German B1 tip | Deutschpass",
@@ -479,7 +480,44 @@
       "copy": "Copy",
       "copied": "Copied",
       "copyFailed": "Copying did not work. The sentence is selected, so you can copy it yourself.",
-      "decks": "Words for this topic"
+      "decks": "Words for this topic",
+      "done": "Done",
+      "start_one": "Try {{count}} question",
+      "start_other": "Try {{count}} questions",
+      "continue": "Go on with question {{number}}",
+      "back": "Back to the tip",
+      "exercise": {
+        "gap": "Fill the gap",
+        "build": "Build the sentence",
+        "mistake": "Where is the mistake? Tap the word",
+        "reply": "What do you answer?",
+        "blank": "gap",
+        "sentence": "Your sentence",
+        "words": "Words",
+        "place": "place {{number}}, take back",
+        "placed": "{{word}}: put in place {{number}}",
+        "takenBack": "{{word}}: taken back",
+        "check": "Check",
+        "right": "Right!",
+        "wrong": "Not quite",
+        "rightSentence": "Right sentence",
+        "alsoRight": "This works too",
+        "next": "Next",
+        "toResult": "See the result",
+        "wrongWord": "this was the wrong word",
+        "yourChoice": "your choice"
+      },
+      "result": {
+        "score": "{{number}} / {{total}} right",
+        "all": "Great, you got them all!",
+        "most": "Nice, you got most of them.",
+        "few": "Take a quick look at the rules, then try again.",
+        "toRules": "Look at the rules",
+        "next": "Next: {{tip}}",
+        "allDone": "You have finished all tips!",
+        "toList": "All tips",
+        "again": "Try again"
+      }
     },
     "about": {
       "title": "About | Deutschpass",
