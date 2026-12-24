@@ -1311,3 +1311,10 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: The user sees "Mini dersler" / "Mini lessons". The box with the key trick stays "Püf noktası". The address becomes `/b1/lessons`, now, because nothing is in production yet and a later change would need redirects. Names in code, content folder, saved data (`tips`), and events (`tip_*`) stay, because users do not see them and a change would only cost a migration.
 - Consequences: Replaces the addresses in D56. Done in M3-08 together with the entry points.
 - Date: 2026-12-24 (name: human, details: orchestrator)
+
+## D60: A finished lesson counts as a day of practice
+
+- Context: The week and the streak stand above cards and lessons, but counted only cards (D43, D57). The human wants a finished lesson to count.
+- Decision: A day is practiced if a card was rated on it or a lesson was done for the first time on it. The streak is the number of practiced days in a row up to today, or up to yesterday while today is still open. Both are calculated from what is saved already (`cardsByDay`, `cardDay`, `tips`), so the saved data does not change, and lessons done before this change count too. The texts no longer say "with word cards".
+- Consequences: Replaces "Streak and week" in D57 and the last point of D43. Repeating a lesson on a later day does not count, because only the first day is saved. Citizenship test days still do not count, because they are not known.
+- Date: 2026-12-24 (human, details: orchestrator)

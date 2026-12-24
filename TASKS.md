@@ -314,7 +314,8 @@ Source: 20 topic sheets from the human (2026-12-24), one tip each. They are scre
 | M3-07 | Tips 15 to 19 | `content-engineer` | DONE | 2 | As M3-02; 15 to 18 link to the matching decks | Round 2 asked for three small texts, put in word for word by the orchestrator. All 20 lessons were also checked as a whole. New titles ("German term: plain explanation") and plain descriptions for all 20. No native speaker has read the texts. |
 | M3-08 | Entry points | `frontend-dev` | DONE | 2 | "Coming soon" is gone on home, B1, and About. The section is called "Mini dersler" / "Mini lessons" everywhere the user sees it, also in page titles and in the address (`/b1/lessons`). Names in code, content, saved data, and events stay `tip`. | Approved by all three. The next lesson goes by the number of the topic sheet, because relative clauses need the cases. For later: a complete letter as one box with one copy button (changes the data model). |
 | M3-09 | Tests of the whole flow, metrics | `qa-tester` | DONE | 1 | Migration, exercise logic, flow in both languages. | 11 tests, no bugs. All 100 exercises run through the real checking functions. Not tested: whether a distractor is also right German (only a person can judge), Safari, screen reader. |
-| | **Checkpoint 2: the human approves M3** | | | | | |
+| M3-11 | Finished lessons in the week and the streak | `frontend-dev` | IN PROGRESS | 0 | D60. No change of the saved data. | Asked for by the human at checkpoint 2. Reviewers: code, UI, `product-analyst` only if events change |
+| | **Checkpoint 2: the human approves M3** | | DONE | | | 2026-12-24 |
 
 ## M3b: Word game (approved as its own milestone after M3, plan follows)
 
@@ -339,3 +340,4 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M2f merge to `main` approved (2026-12-24). M3 still waits for the human.
 - [x] M3 plan and P12 to P16 approved (2026-12-24)
 - [x] M3 checkpoint 1: three pilot tips tried, go for the other 17 (2026-12-24)
+- [x] M3 checkpoint 2: result with 20 lessons approved, merge to `main`; a finished lesson counts in the week (2026-12-24)
