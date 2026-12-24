@@ -80,3 +80,20 @@ Two limits are now in the plan:
 Visits that go directly to the exam simulation do not count in the home activation rate. The plan now asks to report them next to it.
 
 Checks: the home page tests (68) and the type check pass. As asked, I did not run the full test suite, and I did not test in a real browser.
+
+## M2e
+
+### M2e-01 (round 1)
+
+Verdict: `APPROVE`
+
+Scope: the events of the new first visit (D52), uncommitted. There is no new event or property, and no code change is needed.
+
+- **After the answer:** each of the two links sends one `module_selected` with `first_question` and the chosen `module` (repo test for both).
+- **Nothing starts by itself:** neither link leaves a start request behind, so practice and cards send nothing (repo test).
+- **The first answer:** `question_answered` with `home` is unchanged.
+- **Section boxes and the path "Home > Citizenship test":** the boxes still send `section`, and the path sends nothing.
+
+The "First question follow rate" keeps its definition. The section page is now a step in between, so the plan asks to report that step too, split by section.
+
+Checks: the home page tests (77) and the type check pass. As asked, I did not run the full test suite, and I did not test in a real browser.

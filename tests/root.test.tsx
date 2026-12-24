@@ -165,7 +165,7 @@ test("opening another page focuses its heading without scrolling to it", async (
 test("going back focuses the heading of the earlier page", async () => {
   const user = userEvent.setup();
   const router = openApp("/tr");
-  await user.click(screen.getByRole("link", { name: "Teste hazırlan" }));
+  await user.click(screen.getByRole("link", { name: /^Vatandaşlık testi/ }));
 
   await act(() => router.navigate(-1));
 
@@ -281,27 +281,67 @@ test.each([
   expect(document.activeElement).toBe(heading());
 });
 
+const HOME = { tr: "Ana sayfa", en: "Home" };
+const TEST = { tr: "Vatandaşlık testi", en: "Citizenship test" };
+
 test.each(
   LANGUAGES.flatMap((language) => [
     ...["study", "practice", "exam", "results", "review"].map((page) => ({
       url: `/${language}/test/${page}`,
-      to: `/${language}/test`,
-      name: { tr: "Vatandaşlık testine dön", en: "Back to the citizenship test" }[language],
+      language,
+      section: TEST[language],
+      sectionUrl: `/${language}/test`,
     })),
     ...["mixed", "cards/arbeit"].map((page) => ({
       url: `/${language}/b1/${page}`,
-      to: `/${language}/b1`,
-      name: { tr: "Deutsch B1 sayfasına dön", en: "Back to Deutsch B1" }[language],
+      language,
+      section: "Deutsch B1",
+      sectionUrl: `/${language}/b1`,
     })),
+  ]),
+)("$url shows the path from the home page above its heading", ({ url, language, section, sectionUrl }) => {
+  openApp(url);
+  const main = within(screen.getByRole("main"));
+  const path = main.getByRole("navigation", { name: { tr: "Sayfa yolu", en: "Page path" }[language] });
+  const items = within(within(path).getByRole("list")).getAllByRole("listitem");
+  expect(items).toHaveLength(2);
+  expect(
+    items.map((item) => {
+      const link = within(item).getByRole("link");
+      return [link.textContent, link.getAttribute("href")];
+    }),
+  ).toEqual([
+    [HOME[language], `/${language}`],
+    [section, sectionUrl],
+  ]);
+  expect(path.contains(heading())).toBe(false);
+  expect(main.queryByRole("link", { name: /^Back to|dön$/ })).toBeNull();
+});
+
+test.each(["test", "b1", "about", "impressum", "datenschutz"])("/en/%s has no path", (page) => {
+  openApp(`/en/${page}`);
+  expect(within(screen.getByRole("main")).queryByRole("navigation")).toBeNull();
+});
+
+test.each(
+  LANGUAGES.flatMap((language) => [
+    ...["test/study", "test/practice", "test/exam", "test/results", "test/review"].flatMap((page) => [
+      { url: `/${language}/${page}`, to: `/${language}/test`, name: TEST[language] },
+      { url: `/${language}/${page}`, to: `/${language}`, name: HOME[language] },
+    ]),
+    ...["b1/mixed", "b1/cards/arbeit"].flatMap((page) => [
+      { url: `/${language}/${page}`, to: `/${language}/b1`, name: "Deutsch B1" },
+      { url: `/${language}/${page}`, to: `/${language}`, name: HOME[language] },
+    ]),
     ...["test", "b1", "about", "impressum", "datenschutz"].map((page) => ({
       url: `/${language}/${page}`,
       to: `/${language}`,
       name: { tr: "Ana sayfaya dön", en: "Back to the home page" }[language],
     })),
   ]),
-)("$url has a link back above its heading", async ({ url, to, name }) => {
+)("$url has a link to $to above its heading", async ({ url, to, name }) => {
   const router = openApp(url);
-  const link = screen.getByRole("link", { name });
+  const link = within(screen.getByRole("main")).getByRole("link", { name });
   expect(
     link.compareDocumentPosition(heading()) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();

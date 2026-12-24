@@ -1,8 +1,8 @@
 import { PrefetchPageLinks, useLocation, type MetaArgs } from "react-router";
-import { BackLink } from "../components/back-link";
 import { DoubleClickGuard } from "../components/double-click-guard";
 import { Exam } from "../components/exam";
 import { PageHeading } from "../components/page-heading";
+import { PagePath } from "../components/page-path";
 import { WithQuestions } from "../components/with-questions";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
@@ -18,7 +18,7 @@ export default function TestExam() {
 
   return (
     <>
-      <BackLink to="test" />
+      <PagePath section="test" />
       <PageHeading>{t("pages.exam.heading")}</PageHeading>
       <div className="mt-4">
         <WithQuestions>

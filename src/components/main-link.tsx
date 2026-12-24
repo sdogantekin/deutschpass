@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 import { Link, useLocation, useNavigation } from "react-router";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
@@ -6,9 +6,11 @@ import { ignoreSecondClick, opensHere } from "../lib/double-click";
 import { requestStart } from "../lib/start-request";
 
 const PATHS = {
+  test: "test",
   exam: "test/exam",
   practice: "test/practice",
   review: "test/review",
+  b1: "b1",
   cards: "b1/mixed",
 };
 
@@ -16,12 +18,12 @@ const PATHS = {
 export function MainLink({
   to,
   onClick,
-  linkRef,
+  outlined = false,
   children,
 }: {
   to: keyof typeof PATHS;
   onClick?: () => void;
-  linkRef?: Ref<HTMLAnchorElement>;
+  outlined?: boolean; // for the second choice
   children: ReactNode;
 }) {
   const t = useT();
@@ -32,18 +34,17 @@ export function MainLink({
 
   return (
     <Link
-      ref={linkRef}
       to={path}
-      // So that the button reacts at once, also on a slow connection. The page
-      // of the cards brings all decks, so it waits for the finger (D32).
-      prefetch={to === "cards" ? "intent" : "render"}
+      // So that the button reacts at once, also on a slow connection. The pages
+      // of the cards bring all decks, so they wait for the finger (D32).
+      prefetch={to === "cards" || to === "b1" ? "intent" : "render"}
       onClickCapture={ignoreSecondClick}
       onClick={(event) => {
         const startsAtOnce = to === "practice" || to === "cards";
         if (startsAtOnce && opensHere(event)) requestStart(to);
         onClick?.();
       }}
-      className="mt-4 inline-flex min-h-12 w-full scroll-mb-4 items-center justify-center rounded-xl border-2 border-link bg-link px-1 py-2 text-center font-bold text-page sm:w-auto sm:px-6"
+      className={`mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-link px-1 py-2 text-center font-bold sm:w-auto sm:px-6 ${outlined ? "text-link" : "bg-link text-page"}`}
     >
       {isLoading ? t("loading") : children}
     </Link>

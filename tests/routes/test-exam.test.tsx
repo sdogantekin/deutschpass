@@ -171,16 +171,18 @@ test("a reload and a language switch resume the exam with the right time, withou
   expect(examEvents()).toEqual([]);
 });
 
-test("the link back leaves a running exam as it is, without an event", async () => {
+test.each([
+  ["Citizenship test", "/en/test", "You have an exam in progress."],
+  ["Home", "/en", "Where you left off"],
+])("the link %s leaves a running exam as it is, without an event", async (name, url, note) => {
   save({ state: "be", exam: runningExam() });
   const router = await open();
   const before = saved().exam;
 
-  await user.click(
-    screen.getByRole("link", { name: "Back to the citizenship test" }),
-  );
+  await user.click(screen.getByRole("link", { name }));
 
-  expect(path(router)).toBe("/en/test");
+  expect(path(router)).toBe(url);
+  expect(screen.getByText(note)).toBeDefined();
   expect(saved().exam).toEqual(before);
   expect(track).not.toHaveBeenCalled();
 });

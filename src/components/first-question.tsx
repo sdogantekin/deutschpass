@@ -26,7 +26,7 @@ export function FirstQuestion({
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const progress = useProgress()?.progress;
   const feedback = useRef<HTMLParagraphElement>(null);
-  const next = useRef<HTMLAnchorElement>(null);
+  const choices = useRef<HTMLDivElement>(null);
   const contentLanguage = activeContentLanguage(
     progress?.contentLanguage ?? null,
     language,
@@ -42,8 +42,8 @@ export function FirstQuestion({
       feedback,
       "nearest",
     );
-    // The explanation and the way to go on too, if there is room for all.
-    next.current?.scrollIntoView({ block: "nearest" });
+    // The explanation and the ways to go on too, if there is room for all.
+    choices.current?.scrollIntoView({ block: "nearest" });
     feedback.current?.scrollIntoView({ block: "nearest" });
     track("question_answered", {
       scope: QUESTION.scope,
@@ -75,19 +75,22 @@ export function FirstQuestion({
         }
       />
       {chosen !== null && (
-        <MainLink
-          to="practice"
-          linkRef={next}
-          onClick={() =>
-            track("module_selected", {
-              module: "citizenship_test",
-              source: "first_question",
-            })
-          }
-        >
-          {t("pages.home.next")}
-        </MainLink>
+        <div ref={choices} className="mt-6 scroll-mb-4">
+          <h3 className="text-lg font-bold">{t("pages.home.choose")}</h3>
+          <div className="-mt-1 sm:flex sm:flex-wrap sm:gap-x-3">
+            <MainLink to="test" onClick={() => trackChoice("citizenship_test")}>
+              {t("pages.home.toTest")}
+            </MainLink>
+            <MainLink to="b1" outlined onClick={() => trackChoice("b1")}>
+              {t("pages.home.toB1")}
+            </MainLink>
+          </div>
+        </div>
       )}
     </section>
   );
+}
+
+function trackChoice(module: "citizenship_test" | "b1") {
+  track("module_selected", { module, source: "first_question" });
 }

@@ -51,6 +51,14 @@ async function open(tab: Tab, url: string) {
   );
 }
 
+/** After the first question: the page of the test, and from there into practice. */
+async function toPractice(tab: Tab) {
+  tab.click(link(tab, "Prepare for the citizenship test"));
+  await waitFor(() => expect(h1(tab)).toBe("Citizenship test"));
+  tab.click(link(tab, "Continue practicing"));
+  await waitFor(() => expect(h1(tab)).toBe("Practice"));
+}
+
 /** Answers the question on screen and returns its id. */
 function answer(tab: Tab, correct: boolean): string {
   const article = tab.main().querySelector("article")!;
@@ -81,7 +89,7 @@ function answerExam(tab: Tab, results: boolean[]) {
 test("a new visitor: first question, practice, a state, an exam, cards, and the next day", async () => {
   let tab = await reload("/en");
   expect(answer(tab, false)).toBe("gen-006");
-  tab.click(link(tab, "Next question"));
+  await toPractice(tab);
   await seesHeading(tab, "Question 1 of 299");
   const second = answer(tab, true);
 
@@ -275,7 +283,7 @@ test("a hidden translation is hidden at every question, and shown again everywhe
   expect(languages(tab)).toEqual(new Set(["de"]));
   answer(tab, false);
   expect(languages(tab)).toEqual(new Set(["de"]));
-  tab.click(link(tab, "Next question"));
+  await toPractice(tab);
   await seesHeading(tab, "Question 1 of 299");
 
   // One finished exam with mistakes for the results, and a new one that is running.
@@ -312,15 +320,14 @@ test.each([
   });
   const tab = await openTab("/en");
   answer(tab, true);
-  tab.click(link(tab, "Next question"));
-  await waitFor(() => expect(h1(tab)).toBe("Practice"));
+  await toPractice(tab);
   expect(h2(tab)).toBeUndefined(); // still loading
   if (isSwitch) {
     tab.click(link(tab, "Türkçe"));
     await waitFor(() => expect(h1(tab)).toBe("Alıştırma"));
   } else {
     await act(() => tab.router.navigate(-1));
-    expect(h1(tab)).toBe("Home page");
+    expect(h1(tab)).toBe("Citizenship test");
     await act(() => tab.router.navigate(1));
     expect(h1(tab)).toBe("Practice");
   }

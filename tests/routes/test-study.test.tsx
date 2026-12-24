@@ -130,7 +130,7 @@ test("the place is kept per scope, on other pages, and in the other language", a
   await user.click(button("Next"));
   expect(await shown()).toEqual(["Question 2 of 10", german("be-002")]);
 
-  await user.click(screen.getByRole("link", { name: "Back to the citizenship test" }));
+  await user.click(screen.getByRole("link", { name: "Citizenship test" }));
   await user.click(screen.getByRole("link", { name: "Read questions with answers" }));
   expect(await shown()).toEqual(["Question 2 of 10", german("be-002")]);
 

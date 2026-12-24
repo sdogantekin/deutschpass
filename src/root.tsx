@@ -68,8 +68,10 @@ export default function Root() {
       >
         {t("skipLink")}
       </a>
-      {/* The cards fill the first screen, up to the size of a large phone (D51). */}
-      <div className="flex flex-1 flex-col has-[.card-session]:min-h-dvh sm:has-[.card-session]:min-h-[min(100dvh,38rem)]">
+      {/* The cards fill the first screen, up to the size of a large phone (D51).
+          Before and after them too, so that the footer does not move while the
+          progress is loading. */}
+      <div className="flex flex-1 flex-col has-[.first-screen]:min-h-dvh sm:has-[.first-screen]:min-h-[min(100dvh,38rem)]">
         <Header language={language} />
         <main
           id="main"

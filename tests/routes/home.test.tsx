@@ -64,6 +64,7 @@ const main = () => screen.getByRole("main");
 const h1 = () => screen.getByRole("heading", { level: 1 }).textContent;
 const h2 = () => screen.getAllByRole("heading", { level: 2 })[0].textContent;
 const link = (name: string | RegExp) => within(main()).getByRole("link", { name });
+const answersList = () => main().querySelector("article ul")!;
 const events = () => vi.mocked(track).mock.calls;
 const answers = () => within(main()).getAllByRole("button", { name: /gesetz/i });
 /** The texts of the dark box for returning users: label, name, text, button. */
@@ -119,29 +120,25 @@ const NEW_USER = {
     "Alman vatandaşlığına kendi dilinde hazırlan",
     "Testin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
     "Ücretsiz. Üyelik yok.",
-    "Hadi bir soruyla başlayalım",
+    "Vatandaşlık testi",
+    "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
+    "Deutsch B1",
+    "Kelimeleri kartlarla öğren. Sınav ipuçları yakında.",
+    "Kendini dene: tek soru",
     "Wie heißt die deutsche Verfassung?",
     "Alman anayasasının adı nedir?",
-    "Vatandaşlık testi",
-    "Başvuruda çoğu kişiden istenen test: 33 soru, geçmek için 17 doğru yeter. Soruları çöz, sonra kendini gerçek süreyle dene.",
-    "Teste hazırlan",
-    "Deutsch B1",
-    "Başvuruda B1 düzeyinde Almanca beklenir. Kelimeleri kartlarla öğren. Sınavda hayat kurtaracak ipuçları da yakında burada.",
-    "Almancanı güçlendir",
   ],
   en: [
     "Prepare for German citizenship in English",
     "Practice the official test questions with explanations in English, and improve your B1 German.",
     "Free. No account.",
-    "Let's start with a question",
+    "Citizenship test",
+    "Official questions, explained in English. You pass with 17 of 33.",
+    "Deutsch B1",
+    "Learn words with cards. Exam tips are coming soon.",
+    "Try a question",
     "Wie heißt die deutsche Verfassung?",
     "What is the German constitution called?",
-    "Citizenship test",
-    "The test that most applicants need: 33 questions, and 17 correct answers are enough to pass. Practice the questions, then try an exam against the real clock.",
-    "Prepare for the test",
-    "Deutsch B1",
-    "Applicants are expected to know German at level B1. Learn the words with cards. Tips that can save you on exam day are coming soon.",
-    "Improve your German",
   ],
 } as const;
 
@@ -154,10 +151,7 @@ function expectInOrder(page: Element, texts: readonly string[]) {
   expect(places, page.textContent!).not.toContain(-1);
 }
 
-test.each([
-  ["tr", "Teste hazırlan", "Almancanı güçlendir"],
-  ["en", "Prepare for the test", "Improve your German"],
-] as const)("/%s shows a new user what it is, a question, and both sections", async (language, ...names) => {
+test.each(["tr", "en"] as const)("/%s shows a new user what it is, both sections, then a question", async (language) => {
   await open(`/${language}`);
   expectInOrder(main(), NEW_USER[language]);
   expect(h1()).toBe(NEW_USER[language][0]);
@@ -170,10 +164,14 @@ test.each([
     `/${language}/test`,
     `/${language}/b1`,
   ]);
-  expect(names.map((name) => link(name))).toEqual(links);
+  // The whole box is the link.
+  expect(links.map((element) => element.textContent)).toEqual([
+    NEW_USER[language].slice(3, 5).join(" "),
+    NEW_USER[language].slice(5, 7).join(" "),
+  ]);
   expect(main().textContent).not.toMatch(/doğru cevap|correct answer:|answer is|Grundgesetz 23|proclaimed/i);
   // No notes, and no other requirements (D51).
-  expect(main().textContent).not.toMatch(/taslak|draft|resmî değil|official\b(?! test)|muafiyet|exemption|BAMF/i);
+  expect(main().textContent).not.toMatch(/taslak|draft|resmî değil|unofficial|not official|muafiyet|exemption|BAMF/i);
   expect(events()).toEqual([]);
 });
 
@@ -239,18 +237,20 @@ const answered = (correct: boolean, translation: string) => [
 ];
 
 test.each([
-  ["/en", 3, true, "Your answer is correct.", "en", /^The Grundgesetz was proclaimed/, "Next question"],
-  ["/tr", 0, false, "Cevabın yanlış. Doğru cevap: Grundgesetz", "tr", /^Grundgesetz 23 Mayıs 1949/, "Sıradaki soru"],
-] as const)("on %s answer %i gets feedback, an explanation, and one way to go on", async (...args) => {
+  ["/en", 3, true, "Your answer is correct.", "en", /^The Grundgesetz was proclaimed/, ["Prepare for the citizenship test", "Learn B1 words"]],
+  ["/tr", 0, false, "Cevabın yanlış. Doğru cevap: Grundgesetz", "tr", /^Grundgesetz 23 Mayıs 1949/, ["Vatandaşlık testine hazırlan", "B1 kelimelerini dene"]],
+] as const)("on %s answer %i gets feedback, an explanation, and two ways to go on", async (...args) => {
   const [url, index, correct, feedback, translation, explanation, next] = args;
   await open(url);
   await user.click(answers()[index]);
 
   expect(document.activeElement!.textContent).toBe(feedback);
   expect(within(main()).getByText(explanation)).toBeDefined();
-  // The button comes into view, and then the feedback, which matters more.
+  const question = answersList().closest("section")!;
+  expect(within(question).getAllByRole("link").map(({ textContent }) => textContent)).toEqual(next);
+  // The buttons come into view, and then the feedback, which matters more.
   const scrolled = vi.mocked(Element.prototype.scrollIntoView).mock.contexts;
-  expect(scrolled.slice(-2)).toEqual([link(next), document.activeElement]);
+  expect(scrolled.slice(-2)).toEqual([link(next[0]).closest(".scroll-mb-4"), document.activeElement]);
   // The view stays, although the user is not new any more.
   expect(h1()).toBe(NEW_USER[translation][0]);
   expect(saved().results).toEqual({
@@ -301,18 +301,38 @@ test("without an answer, a language switch keeps the question", async () => {
   expect(answers()).toHaveLength(4);
 });
 
-test("the question goes on into practice at once, without the same question again", async () => {
+test.each([
+  ["Prepare for the citizenship test", "/en/test", "citizenship_test", "Citizenship test"],
+  ["Learn B1 words", "/en/b1", "b1", "Deutsch B1"],
+])("after the answer, %s leads to %s, and nothing starts by itself", async (name, url, module, title) => {
   const router = await open();
+  expect(within(main()).queryByRole("link", { name })).toBeNull();
   await user.click(answers()[3]);
   vi.setSystemTime(Date.now() + 1000);
-  await user.click(link("Next question"));
-  await waitFor(() => expect(h2()).toContain("Question 1 of 299"));
-  expect(router.state.location.pathname).toBe("/en/test/practice");
-  expect(events().slice(1)).toEqual([
-    ["module_selected", { module: "citizenship_test", source: "first_question" }],
-  ]);
-  await act(() => router.navigate(-1));
+  await user.click(link(name));
+  await waitFor(() => expect(router.state.location.pathname).toBe(url));
+  expect(h1()).toBe(title);
+  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
+  expect(events().slice(1)).toEqual([["module_selected", { module, source: "first_question" }]]);
+
+  // Also not on the pages where practice and cards run.
+  await act(() => router.navigate("/en/test/practice"));
+  await waitFor(() => expect(h2()).toBe("Choose your questions"));
+  await act(() => router.navigate("/en/b1/mixed"));
+  expect(main().querySelector("article")).toBeNull();
+  expect(events()).toHaveLength(2);
+
+  await act(() => router.navigate("/en"));
   expect(h1()).toBe("Home page");
+});
+
+test("after the answer, the page of the cards with all decks loads only once it is touched", async () => {
+  await open();
+  await user.click(answers()[3]);
+  await waitFor(() => expect(inAdvance()).toContain("/en-test.js"));
+  expect(inAdvance().join()).not.toContain("b1");
+  fireEvent.touchStart(link("Learn B1 words"));
+  await waitFor(() => expect(inAdvance()).toContain("/en-b1.js"));
 });
 
 // --- Returning users ---
@@ -567,7 +587,7 @@ test("a card that no deck has any more does not count", async () => {
 test("a new user can open a section too, once per double click", async () => {
   const { slow, finish } = slowPage("routes/b1.tsx");
   await open("/en", slow);
-  await user.dblClick(link("Improve your German"));
+  await user.dblClick(link(/^Deutsch B1/));
   await finish();
   await waitFor(() => expect(h1()).toBe("Deutsch B1"));
   expect(events()).toEqual([["module_selected", { module: "b1", source: "section" }]]);

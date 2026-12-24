@@ -33,11 +33,12 @@ export default function Test() {
       <p lang="de" className="mt-1 text-muted">
         {t("pages.test.german")}
       </p>
-      <div className="mt-2">
+      <PracticeBox />
+      {/* Next to the exam, which needs it. Practice works without (D52). */}
+      <div className="mt-4">
         <StateLine />
       </div>
-      <PracticeBox />
-      <ul className="mt-6 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
+      <ul className="mt-4 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
         <Row page="exam" name={t("pages.test.exam.name")}>
           <span className="block text-muted">{t("pages.test.exam.text")}</span>
           <RunningExamNote />

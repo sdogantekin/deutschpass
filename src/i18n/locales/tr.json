@@ -4,8 +4,11 @@
   "loading": "Yükleniyor…",
   "backLink": {
     "home": "Ana sayfaya dön",
-    "test": "Vatandaşlık testine dön",
     "b1": "Deutsch B1 sayfasına dön"
+  },
+  "path": {
+    "label": "Sayfa yolu",
+    "home": "Ana sayfa"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -115,16 +118,14 @@
       "heading": "Alman vatandaşlığına kendi dilinde hazırlan",
       "text": "Testin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
       "free": "Ücretsiz. Üyelik yok.",
-      "question": "Hadi bir soruyla başlayalım",
-      "next": "Sıradaki soru",
-      "test": {
-        "text": "Başvuruda çoğu kişiden istenen test: 33 soru, geçmek için 17 doğru yeter. Soruları çöz, sonra kendini gerçek süreyle dene.",
-        "link": "Teste hazırlan"
+      "sections": {
+        "test": "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
+        "b1": "Kelimeleri kartlarla öğren. Sınav ipuçları yakında."
       },
-      "b1": {
-        "text": "Başvuruda B1 düzeyinde Almanca beklenir. Kelimeleri kartlarla öğren. Sınavda hayat kurtaracak ipuçları da yakında burada.",
-        "link": "Almancanı güçlendir"
-      },
+      "question": "Kendini dene: tek soru",
+      "choose": "Nasıl devam etmek istersin?",
+      "toTest": "Vatandaşlık testine hazırlan",
+      "toB1": "B1 kelimelerini dene",
       "returning": "Ana sayfa",
       "label": {
         "place": "Kaldığın yer",
