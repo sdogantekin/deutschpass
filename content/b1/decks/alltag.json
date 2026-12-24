@@ -5,6 +5,10 @@
     "en": "Everyday life",
     "de": "Alltag"
   },
+  "description": {
+    "tr": "Ev işlerinden arkadaşlarla yapılan planlara kadar her gün karşına çıkan kelimeler.",
+    "en": "From chores to plans with friends: words you come across every day."
+  },
   "order": 5,
   "cards": [
     {

@@ -2,6 +2,7 @@
   "appName": "Deutschpass",
   "skipLink": "Skip to main content",
   "loading": "Loading…",
+  "start": "Start",
   "backLink": {
     "home": "Back to the home page",
     "b1": "Back to Deutsch B1"
@@ -345,6 +346,8 @@
       },
       "today_one": "Today: {{number}} card",
       "today_other": "Today: {{number}} cards",
+      "todayNew_one": "Today: {{count}} new word",
+      "todayNew_other": "Today: {{count}} new words",
       "todayDone": "Today: {{number}} / {{total}} cards",
       "left": "Left: {{cards}}",
       "done": "You have finished today's cards!",
@@ -356,26 +359,32 @@
     "deck": {
       "title": "{{deck}}: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
-      "counts": {
-        "cards": "Cards: {{number}}",
-        "new": "New: {{number}}",
-        "learning": "Learning: {{number}}",
-        "known": "Known: {{number}}"
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "firstWords": "Your first words",
+      "progress": {
+        "started": "{{number}} / {{total}} words",
+        "startedSpoken": "You have started {{number}} of {{total}} words.",
+        "startedAndKnown": "{{number}} / {{total}} words, {{known}} learned",
+        "startedAndKnownSpoken": "You have started {{number}} of {{total}} words and learned {{known}}."
       },
-      "how": {
-        "heading": "How it works",
-        "look": "Look at the German word, try to remember its meaning, then tap the card.",
-        "rate": "Cards you did not remember come back."
-      },
-      "stages": "Known: cards you have remembered a few times",
       "maxDue": "Up to {{number}} repeats at a time.",
-      "start": "Start",
+      "start": {
+        "first_one": "Start with the first word",
+        "first_other": "Start with the first {{count}} words",
+        "new_one": "Study {{count}} new word",
+        "new_other": "Study {{count}} new words",
+        "today_one": "Study today's card",
+        "today_other": "Study today's {{count}} cards",
+        "some_one": "Study {{count}} card",
+        "some_other": "Study {{count}} cards"
+      },
       "done": {
         "heading": "Done for today",
-        "deckHeading": "This deck is done for today!",
-        "goal": "The new words of today come back for repeats on later days.",
-        "more_one": "Practice {{count}} more new word",
-        "more_other": "Practice {{count}} more new words",
+        "newHeading": "You have finished today's new words!",
+        "goal": "Today's new words will come back on later days.",
+        "more_one": "Study {{count}} more new word",
+        "more_other": "Study {{count}} more new words",
         "nothingDue": "You have started all cards in this deck. Each card comes back when it is time to repeat it."
       },
       "toDecks": "See all decks",
@@ -418,8 +427,6 @@
         "hard": "Hard",
         "again": "Not remembered",
         "hardWords": "Words that were hard for you",
-        "startedInDeck": "Words practiced in this deck: {{number}} / {{total}}",
-        "startedInAll": "Words practiced in all decks: {{number}} / {{total}}",
         "tomorrow_zero": "No cards to repeat tomorrow.",
         "tomorrow_one": "{{count}} card to repeat tomorrow.",
         "tomorrow_other": "{{count}} cards to repeat tomorrow.",
@@ -446,7 +453,7 @@
       "title": "Mixed deck: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards from all topics, mixed. With English translations and example sentences.",
       "heading": "Mixed deck",
-      "intro": "The cards come from all decks."
+      "intro": "Words from all topics, mixed."
     },
     "about": {
       "title": "About | Deutschpass",

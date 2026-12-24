@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { useLocation } from "react-router";
 import { track } from "../analytics";
-import { recordPracticeAnswer } from "../citizenship/actions";
 import { activeContentLanguage } from "../citizenship/content-language";
 import { FACTS } from "../content-facts";
 import { useT } from "../i18n";
@@ -14,7 +13,7 @@ import { QuestionView } from "./question-view";
 
 const QUESTION = FACTS.firstQuestion;
 
-/** One real question for new users. It counts like an answer in practice (D47). */
+/** One real question for new users, only to try. The answer is not saved (D53). */
 export function FirstQuestion({
   chosen,
   onChoose,
@@ -34,14 +33,7 @@ export function FirstQuestion({
 
   function handleChoose(index: number) {
     const correct = index === QUESTION.correctIndex;
-    changeAndFocus(
-      () => {
-        onChoose(index);
-        recordPracticeAnswer(QUESTION.id, correct);
-      },
-      feedback,
-      "nearest",
-    );
+    changeAndFocus(() => onChoose(index), feedback, "nearest");
     // The explanation and the ways to go on too, if there is room for all.
     choices.current?.scrollIntoView({ block: "nearest" });
     feedback.current?.scrollIntoView({ block: "nearest" });

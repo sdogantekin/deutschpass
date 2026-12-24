@@ -21,6 +21,7 @@ export default function B1Mixed() {
     <Flashcards
       deckId={MIXED}
       title={t("pages.mixed.heading")}
+      description={t("pages.mixed.intro")}
       cards={progress ? mixDecks(DECKS, progress.cards) : ALL_CARDS}
       deckTitle={({ deckId }) => findDeck(deckId)?.title[language]}
     />

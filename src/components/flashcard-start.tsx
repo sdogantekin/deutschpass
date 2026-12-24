@@ -1,104 +1,126 @@
 import type { Ref } from "react";
-import { MIXED, type Card } from "../b1/card";
+import type { Card } from "../b1/card";
 import { EXTRA_NEW_CARDS } from "../b1/daily";
-import { cardsForToday, MAX_DUE } from "../b1/selection";
+import { ALL_CARDS } from "../b1/decks";
+import { cardsForToday } from "../b1/selection";
+import { deckStats } from "../b1/stats";
 import { useT } from "../i18n";
 import type { Progress } from "../progress";
 import { ButtonLink } from "./button-link";
-import { DeckCounts } from "./deck-counts";
-import { offerText } from "./offer-text";
+import { DeckProgress } from "./deck-progress";
+import { extraCards, startText } from "./offer-text";
 
-/** The counts of a deck or of all decks, and a start button if a card is due or new. */
+/** What a deck or the mixed deck is about, its progress, and a start button (D53). */
 export function FlashcardStart({
-  deckId,
+  description,
+  cards,
+  progress,
+  today,
+  ...rest
+}: {
+  isMixed: boolean;
+  description: string | undefined;
+  cards: Card[]; // the new ones in the order of a session
+  progress: Progress | undefined; // undefined while prerendering and hydrating
+  today: string | null; // null as well
+  headingRef: Ref<HTMLHeadingElement>;
+  onStart: (newCount: number) => void;
+}) {
+  return (
+    <>
+      {description && <p>{description}</p>}
+      {/* All at once, so that nothing moves when the progress is known. */}
+      {progress && today && (
+        <StartOffer cards={cards} progress={progress} today={today} {...rest} />
+      )}
+    </>
+  );
+}
+
+function StartOffer({
+  isMixed,
   cards,
   progress,
   today,
   headingRef,
   onStart,
 }: {
-  deckId: string; // or MIXED
+  isMixed: boolean;
   cards: Card[];
-  progress: Progress | undefined; // undefined while prerendering and hydrating
-  today: string | null; // null as well
+  progress: Progress;
+  today: string;
   headingRef: Ref<HTMLHeadingElement>;
   onStart: (newCount: number) => void;
 }) {
   const t = useT();
-  const isMixed = deckId === MIXED;
   // Not with selectCards, which needs a random number (D35).
-  const offer =
-    progress && today ? cardsForToday(cards, progress, today) : null;
-  const isDone = offer !== null && offer.due + offer.fresh === 0;
-  const extra = isDone ? Math.min(EXTRA_NEW_CARDS, offer.unseen) : 0;
+  const offer = cardsForToday(cards, progress, today);
+  const isFirst = offer.unseen === cards.length;
+  const isDone = offer.due + offer.fresh === 0;
+  const extra = extraCards(offer);
+  const newCount = isDone ? EXTRA_NEW_CARDS : offer.fresh;
 
-  // Last on the page, because it is known only after the progress is loaded.
-  const isFirstTime = progress?.cardDay === null;
-
-  function heading() {
-    if (!isDone) return "pages.deck.how.heading";
+  function doneHeading() {
     if (extra === 0) return "pages.deck.done.heading";
-    return isMixed ? "pages.b1.done" : "pages.deck.done.deckHeading";
+    // The goal is reached, but cards of other decks can still be due.
+    const { due } = deckStats(ALL_CARDS, progress.cards, today);
+    return due > 0 ? "pages.deck.done.newHeading" : "pages.b1.done";
   }
 
   return (
     <>
-      {isMixed && (
+      {isFirst ? (
         <>
-          <p>{t("pages.mixed.intro")}</p>
-          <p className="mt-1 text-muted">
-            {t("pages.deck.counts.cards", { number: cards.length })}
-          </p>
+          <h2 className="mt-5 text-lg font-bold">
+            {t("pages.deck.firstWords")}
+          </h2>
+          <ul className="mt-1 divide-y divide-line">
+            {cards.slice(0, Math.min(newCount, 3)).map((card) => (
+              <li
+                key={card.id}
+                lang="de"
+                className="py-2 text-lg font-bold wrap-break-word hyphens-auto"
+              >
+                {card.article ? `${card.article} ${card.de}` : card.de}
+              </li>
+            ))}
+          </ul>
         </>
-      )}
-      <DeckCounts cards={cards} />
-      <p className="mt-3 text-muted">{t("pages.deck.stages")}</p>
-      {offer && offer.due > MAX_DUE && (
-        <p className="mt-3">{t("pages.deck.maxDue", { number: MAX_DUE })}</p>
-      )}
-      {(isDone || isFirstTime) && (
-        <h2
-          ref={headingRef}
-          tabIndex={-1}
-          className="mt-6 scroll-mt-4 text-xl font-bold outline-none"
-        >
-          {t(heading())}
-        </h2>
+      ) : (
+        <DeckProgress cards={cards} progress={progress} today={today} />
       )}
       {isDone && (
         <>
+          <h2
+            ref={headingRef}
+            tabIndex={-1}
+            className="mt-5 scroll-mt-4 text-xl font-bold outline-none"
+          >
+            {t(doneHeading())}
+          </h2>
           <p className="mt-2">
             {extra > 0 && t("pages.deck.done.goal")}
             {extra === 0 &&
               t(isMixed ? "dailyGoal.allStarted" : "pages.deck.done.nothingDue")}
           </p>
-          <ButtonLink page="b1" quiet={extra > 0}>
-            {t("pages.deck.toDecks")}
-          </ButtonLink>
         </>
       )}
-      {!isDone && isFirstTime && (
-        <>
-          <p className="mt-2">{t("pages.deck.how.look")}</p>
-          <p className="mt-2">{t("pages.deck.how.rate")}</p>
-        </>
-      )}
-      {offer && (!isDone || extra > 0) && (
+      {(!isDone || extra > 0) && (
         // Always in view on a phone. See "sticky-bar" in app.css.
-        <div className="sticky-bar mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page py-3">
-          {!isDone && (
-            <p className="flex-1">{offerText(t, offer)}</p>
-          )}
+        <div className="sticky-bar mt-4 bg-page py-3">
           <button
             type="button"
-            onClick={() => onStart(isDone ? EXTRA_NEW_CARDS : offer.fresh)}
-            className="min-h-12 rounded-xl border-2 border-link px-6 py-2 font-bold text-link"
+            onClick={() => onStart(newCount)}
+            className="min-h-12 w-full rounded-xl border-2 border-link bg-link px-6 py-2 font-bold text-page sm:w-auto"
           >
-            {isDone
-              ? t("pages.deck.done.more", { count: extra })
-              : t("pages.deck.start")}
+            {startText(t, offer, isFirst)}
           </button>
         </div>
+      )}
+      {isDone && (
+        <ButtonLink page="b1" quiet={extra > 0}>
+          {t("pages.deck.toDecks")}
+        </ButtonLink>
       )}
     </>
   );

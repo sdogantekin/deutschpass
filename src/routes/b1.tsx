@@ -10,6 +10,8 @@ import { Streak } from "../components/streak";
 import { Week } from "../components/week";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
+import { useToday } from "../lib/use-today";
+import { useProgress } from "../progress";
 
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "b1");
@@ -17,6 +19,9 @@ export function meta({ location }: MetaArgs) {
 
 export default function B1() {
   const t = useT();
+  const progress = useProgress();
+  const today = useToday();
+  const isReady = !!progress && !!today;
 
   return (
     <>
@@ -31,18 +36,20 @@ export default function B1() {
         <Streak />
       </div>
       <Week />
-      <div className="mt-5">
+      {/* Its height depends on the progress, so app.css hides it from users with
+          saved progress until that is known. Then nothing moves. */}
+      <div className={`mt-5 ${isReady ? "" : "until-known"}`}>
         <MixedCards />
+        <section className="mt-8">
+          <h2 className="text-xl font-bold">{t("pages.b1.decks")}</h2>
+          <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
+            {DECKS.map((deck) => (
+              <DeckLink key={deck.id} deck={deck} />
+            ))}
+          </ul>
+        </section>
+        <DailyGoal />
       </div>
-      <section className="mt-8">
-        <h2 className="text-xl font-bold">{t("pages.b1.decks")}</h2>
-        <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
-          {DECKS.map((deck) => (
-            <DeckLink key={deck.id} deck={deck} />
-          ))}
-        </ul>
-      </section>
-      <DailyGoal />
     </>
   );
 }

@@ -35,8 +35,12 @@ describe("valid decks", () => {
     expect(secondDeckProblems({})).toEqual([]);
   });
 
-  test("a deck with a description and a hyphen in its id", () => {
-    const data = { ...createDeck("eins-zwei", 1), description: { tr: "x", en: "x" } };
+  test("a deck without a description", () => {
+    expect(deckProblems({ description: undefined })).toEqual([]);
+  });
+
+  test("a deck with a hyphen in its id", () => {
+    const data = createDeck("eins-zwei", 1);
     expect(validateDecks([{ name: "eins-zwei.json", data }])).toEqual([]);
   });
 
@@ -119,8 +123,14 @@ describe("decks", () => {
 
   test.each(["tr", "en"])("the description (%s)", (language) => {
     const description = { tr: "x", en: "x" };
-    expect(deckProblems({ description: { ...description, [language]: "" } })).toEqual([
-      `eins.json: description (${language}) ${missing}`,
+    for (const text of [undefined, null, 1, "", " ", " x", "x "]) {
+      expect(deckProblems({ description: { ...description, [language]: text } })).toEqual([
+        `eins.json: description (${language}) ${missing}`,
+      ]);
+    }
+    expect(deckProblems({ description: { ...description, [language]: "x".repeat(90) } })).toEqual([]);
+    expect(deckProblems({ description: { ...description, [language]: "x".repeat(91) } })).toEqual([
+      `eins.json: description (${language}) has 91 characters, at most 90 are allowed`,
     ]);
     expect(deckProblems({ description: { ...description, [language]: "a \u2014 b" } })).toEqual([
       `eins.json: description (${language}) contains an em dash`,

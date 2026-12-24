@@ -97,3 +97,19 @@ Scope: the events of the new first visit (D52), uncommitted. There is no new eve
 The "First question follow rate" keeps its definition. The section page is now a step in between, so the plan asks to report that step too, split by section.
 
 Checks: the home page tests (77) and the type check pass. As asked, I did not run the full test suite, and I did not test in a real browser.
+
+## M2f
+
+### M2f-02 (round 1)
+
+Verdict: `APPROVE`
+
+Scope: the event of the first question on the home page, which is only a try now (D53), uncommitted. There is no new event or property, and no code change is needed.
+
+- **Nothing is saved:** the answer writes nothing to the progress (repo test).
+- **The event:** `question_answered` with `home` is still sent once per answer, also on a double tap, with the same properties (repo test).
+- **Again later:** after a language switch, after leaving the page, or on the next visit, the question is open again. A new answer sends a new event, which is correct.
+
+The "First question follow rate" keeps its definition, because it counts visits. The plan now says that the number of home answers is not a number of new users, and that `gen-006` can appear as new in practice.
+
+Checks: the home page tests (79) pass. As asked, I did not run the full test suite, and I did not test in a real browser.

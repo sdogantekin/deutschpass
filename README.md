@@ -45,7 +45,7 @@ Always run `compare-ordinance.ts` after the parser. The parser checks the struct
 Each deck is one file, `content/b1/decks/<deck id>.json`. The types in `src/b1/card.ts` describe all fields. To add a deck:
 
 1. Choose a deck id with only `a` to `z` and single hyphens (write ä, ö, ü, ß as ae, oe, ue, ss). The file name is the id plus `.json`.
-2. Add `id`, `title` (`tr`, `en`, `de`), `order` (a positive whole number that no other deck has), and 30 to 50 `cards`. A `description` (`tr`, `en`) is optional. New cards are introduced in file order, so put useful words first.
+2. Add `id`, `title` (`tr`, `en`, `de`), `order` (a positive whole number that no other deck has), and 30 to 50 `cards`. A `description` (`tr`, `en`) is optional: one sentence of at most 90 characters that says when the words are useful, without the number of words. New cards are introduced in file order, so put useful words first.
 3. Give every card the `deckId` and an `id` made of the deck id, a hyphen, and three digits. Set `status` to `draft`. Only the project owner marks cards as `reviewed`.
 4. Run `npm run validate:content`.
 

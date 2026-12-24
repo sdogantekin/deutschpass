@@ -5,6 +5,10 @@
     "en": "Housing",
     "de": "Wohnen"
   },
+  "description": {
+    "tr": "Ev bulmak, taşınmak ve kalorifer bozulunca ev sahibine haber vermek için.",
+    "en": "For finding a flat, moving in, and telling the landlord the heating is broken."
+  },
   "order": 2,
   "cards": [
     {

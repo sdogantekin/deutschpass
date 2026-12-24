@@ -9,6 +9,7 @@ import {
 
 const MIN_CARDS = 30;
 const MAX_CARDS = 50;
+const MAX_DESCRIPTION = 90; // at most two lines on a phone (D53)
 const DECK_ID = /^[a-z]+(-[a-z]+)*$/;
 
 const DECK_FIELDS: string[] = [
@@ -143,6 +144,14 @@ function deckProblems(name: string, deck: Fields): string[] {
       problems.push(...textProblems(`${label} (${language})`, part[language]));
     }
     problems.push(...unknownFieldProblems(part, languages, `${label} `));
+  }
+  for (const language of ["tr", "en"]) {
+    const text = fieldsOf(description)[language];
+    if (isText(text) && text.length > MAX_DESCRIPTION) {
+      problems.push(
+        `description (${language}) has ${text.length} characters, at most ${MAX_DESCRIPTION} are allowed`,
+      );
+    }
   }
 
   if (!Array.isArray(cards)) {

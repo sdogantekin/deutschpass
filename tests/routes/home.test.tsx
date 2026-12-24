@@ -242,7 +242,9 @@ test.each([
 ] as const)("on %s answer %i gets feedback, an explanation, and two ways to go on", async (...args) => {
   const [url, index, correct, feedback, translation, explanation, next] = args;
   await open(url);
+  const write = vi.spyOn(Storage.prototype, "setItem");
   await user.click(answers()[index]);
+  expect(write).not.toHaveBeenCalled();
 
   expect(document.activeElement!.textContent).toBe(feedback);
   expect(within(main()).getByText(explanation)).toBeDefined();
@@ -251,11 +253,9 @@ test.each([
   // The buttons come into view, and then the feedback, which matters more.
   const scrolled = vi.mocked(Element.prototype.scrollIntoView).mock.contexts;
   expect(scrolled.slice(-2)).toEqual([link(next[0]).closest(".scroll-mb-4"), document.activeElement]);
-  // The view stays, although the user is not new any more.
+  // Only to try: the view stays, and nothing is saved (D53).
   expect(h1()).toBe(NEW_USER[translation][0]);
-  expect(saved().results).toEqual({
-    "gen-006": { correct: Number(correct), wrong: Number(!correct), streak: Number(correct) },
-  });
+  expect(localStorage.getItem(KEY)).toBeNull();
   expect(events()).toEqual([answered(correct, translation)]);
 });
 
@@ -263,7 +263,7 @@ test("the first answer is final, also on a double tap", async () => {
   await open();
   await user.dblClick(answers()[0]);
   expect(within(main()).queryAllByRole("button", { name: /gesetz/i })).toEqual([]);
-  expect(saved().results["gen-006"]).toEqual({ correct: 0, wrong: 1, streak: 0 });
+  expect(localStorage.getItem(KEY)).toBeNull();
   expect(events()).toHaveLength(1);
 });
 
@@ -280,18 +280,39 @@ test("a hidden translation stays hidden, and the event says so", async () => {
   expect(within(main()).getByText(/^The Grundgesetz was proclaimed/)).toBeDefined();
 });
 
-test("after the answer, a language switch and a reload show the page for returning users", async () => {
+test("after the answer, a language switch and a reload show the open question again", async () => {
   await open();
   await user.click(answers()[3]);
   await user.click(screen.getByRole("link", { name: "Türkçe" }));
-  await waitFor(() => expect(h1()).toBe("Ana sayfa"));
-  expect(box()).toEqual(["Kaldığın yer", "Vatandaşlık testi soruları", "1 soru cevapladın, güzel başlangıç!", "Devam et"]);
-  await user.click(screen.getByRole("link", { name: "English" }));
-  await waitFor(() => expect(h1()).toBe("Home page"));
+  await waitFor(() => expect(h1()).toBe(NEW_USER.tr[0]));
+  expect(answers()).toHaveLength(4);
   await open();
-  expect(h1()).toBe("Home page");
-  expect(saved().results["gen-006"]).toEqual(RIGHT);
-  expect(events()).toEqual([]);
+  expect(h1()).toBe(NEW_USER.en[0]);
+  expect(answers()).toHaveLength(4);
+  expect(saved()?.results ?? {}).toEqual({});
+});
+
+test("the answer leaves saved choices as they are, and stays on screen when another tab saves", async () => {
+  save({ state: "be", bookmarks: ["gen-001"] });
+  const before = localStorage.getItem(KEY);
+  await open();
+  await user.click(answers()[0]);
+  expect(localStorage.getItem(KEY)).toBe(before);
+  act(() => {
+    save({ results: results(1) });
+    window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
+  });
+  expect(h1()).toBe(NEW_USER.en[0]);
+  expect(document.activeElement!.textContent).toMatch(/^Your answer is wrong/);
+});
+
+test("after the answer, the citizenship test starts at 0", async () => {
+  await open();
+  await user.click(answers()[3]);
+  vi.setSystemTime(Date.now() + 1000);
+  await user.click(link("Prepare for the citizenship test"));
+  expect(await screen.findByText("Answered: 0 of 300 questions")).toBeDefined();
+  expect(link("Start practicing")).toBeDefined();
 });
 
 test("without an answer, a language switch keeps the question", async () => {
@@ -322,8 +343,10 @@ test.each([
   expect(main().querySelector("article")).toBeNull();
   expect(events()).toHaveLength(2);
 
+  // Still a new user, with the open question.
   await act(() => router.navigate("/en"));
-  expect(h1()).toBe("Home page");
+  expect(h1()).toBe(NEW_USER.en[0]);
+  expect(answers()).toHaveLength(4);
 });
 
 test("after the answer, the page of the cards with all decks loads only once it is touched", async () => {
@@ -511,7 +534,9 @@ test.each([
   await waitFor(() => expect(router.state.location.pathname).toBe(`${url}/b1`));
   expect(screen.getByText(onB1)).toBeDefined();
   expect(screen.getByText(offer)).toBeDefined();
-  const started = [...main().querySelectorAll("li:has(a)")].map((item) => parseInt(/(\d+) \/ \d+/.exec(item.textContent!)![1]));
+  // 40 cards of the first deck and 17 of the second. The others show only their size.
+  const started = [...main().querySelectorAll("li:has(a)")].map((item) => Number(/(\d+) \/ \d+/.exec(item.textContent!)?.[1] ?? 0));
+  expect(started.filter((number) => number > 0)).toHaveLength(2);
   expect(started.reduce((sum, number) => sum + number, 0)).toBe(57);
 
   expect(events()).toEqual([

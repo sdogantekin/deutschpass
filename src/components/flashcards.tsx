@@ -26,11 +26,13 @@ import { PagePath } from "./page-path";
 export function Flashcards({
   deckId,
   title,
+  description,
   cards,
   deckTitle,
 }: {
   deckId: string; // or MIXED
   title: string;
+  description: string | undefined;
   cards: Card[];
   deckTitle?: (card: Card) => string | undefined; // only in a mixed session
 }) {
@@ -93,7 +95,8 @@ export function Flashcards({
     if (!session || !progress || !today) {
       return (
         <FlashcardStart
-          deckId={deckId}
+          isMixed={deckId === MIXED}
+          description={description}
           cards={cards}
           progress={progress}
           today={today}

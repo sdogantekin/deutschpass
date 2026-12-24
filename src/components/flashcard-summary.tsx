@@ -1,6 +1,6 @@
 import type { Ref } from "react";
 import { PrefetchPageLinks, useLocation } from "react-router";
-import { MIXED, type Card } from "../b1/card";
+import type { Card } from "../b1/card";
 import type { CardSession } from "../b1/card-session";
 import { newCardsLeft } from "../b1/daily";
 import { ALL_CARDS } from "../b1/decks";
@@ -12,8 +12,8 @@ import { languageFromPath } from "../i18n/language";
 import { addDays } from "../lib/day";
 import type { Progress } from "../progress";
 import { ButtonLink } from "./button-link";
+import { DeckProgress } from "./deck-progress";
 import { offerText } from "./offer-text";
-import { ProgressBar } from "./progress-bar";
 
 /** The report after a session or a practice round, with exactly one next step (D41). */
 export function FlashcardSummary({
@@ -70,7 +70,6 @@ export function FlashcardSummary({
       ) : (
         <SessionResult
           report={report}
-          isMixed={session.deckId === MIXED}
           title={title}
           cards={cards}
           progress={progress}
@@ -135,14 +134,12 @@ export function FlashcardSummary({
 
 function SessionResult({
   report,
-  isMixed,
   title,
   cards,
   progress,
   today,
 }: {
   report: ReturnType<typeof sessionReport>;
-  isMixed: boolean;
   title: string;
   cards: Card[];
   progress: Progress;
@@ -150,8 +147,6 @@ function SessionResult({
 }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
-  const total = cards.length;
-  const started = total - cardsForToday(cards, progress, today).unseen;
   const hardCards = report.hardIds.flatMap(
     (id) => cards.find((card) => card.id === id) ?? [],
   );
@@ -191,15 +186,7 @@ function SessionResult({
           </ul>
         </>
       )}
-      <p className="mt-4">
-        {t(
-          isMixed
-            ? "pages.deck.report.startedInAll"
-            : "pages.deck.report.startedInDeck",
-          { number: started, total },
-        )}
-      </p>
-      <ProgressBar value={started} max={total} />
+      <DeckProgress cards={cards} progress={progress} today={today} />
     </>
   );
 }

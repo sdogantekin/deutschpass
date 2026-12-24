@@ -22,6 +22,7 @@ export default function B1Deck() {
     <Flashcards
       deckId={deck.id}
       title={deck.title[language]}
+      description={deck.description?.[language]}
       cards={deck.cards}
     />
   );

@@ -158,7 +158,7 @@ function NextStep({
         name={t("pages.exam.heading")}
         text={t("pages.home.examFacts")}
         to="exam"
-        button={t("pages.deck.start")}
+        button={t("start")}
       />
     );
   }
@@ -183,7 +183,7 @@ function NextStep({
           : t("pages.home.left", { count: left })
       }
       to="practice"
-      button={t(isStarted ? "pages.b1.continue" : "pages.deck.start")}
+      button={t(isStarted ? "pages.b1.continue" : "start")}
     />
   );
 }

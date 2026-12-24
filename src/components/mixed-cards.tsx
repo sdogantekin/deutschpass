@@ -32,6 +32,9 @@ export function MixedCards() {
     session.position < session.cardIds.length;
   const isDone = offer !== null && offer.due + offer.fresh === 0;
   const extra = offer ? extraCards(offer) : 0;
+  // One line says it all (D53).
+  const isOnlyNew =
+    !!offer && offer.due === 0 && offer.fresh > 0 && bar?.done === 0;
 
   function handleClick() {
     if (!progress || !today || !offer) return;
@@ -51,7 +54,15 @@ export function MixedCards() {
     if (isRunning) return t("pages.b1.continue");
     if (extra > 0) return t("pages.deck.done.more", { count: extra });
     // As on the home page, once a card is done today.
-    return t(bar && bar.done > 0 ? "pages.b1.continue" : "pages.deck.start");
+    return t(bar && bar.done > 0 ? "pages.b1.continue" : "start");
+  }
+
+  function todayLine(): string {
+    if (isOnlyNew) return t("pages.b1.todayNew", { count: offer.fresh });
+    if (bar && bar.done > 0) {
+      return t("pages.b1.todayDone", { number: bar.done, total: bar.total });
+    }
+    return t("pages.b1.today", { count: bar?.total ?? 0, number: bar?.total ?? "…" });
   }
 
   return (
@@ -62,15 +73,16 @@ export function MixedCards() {
       {bar?.total !== 0 && (
         <>
           <p className="mt-1 text-lg font-bold">
-            {bar && bar.done > 0
-              ? t("pages.b1.todayDone", { number: bar.done, total: bar.total })
-              : t("pages.b1.today", { count: bar?.total ?? 0, number: bar?.total ?? "…" })}
+            {todayLine()}
           </p>
-          <ProgressBar value={bar?.done ?? 0} max={bar?.total ?? 1} />
+          {/* Not empty: from the first card of the day on (D53). */}
+          {bar && bar.done > 0 && <ProgressBar value={bar.done} max={bar.total} />}
         </>
       )}
       {/* About the day, not about a running session, so that it fits the bar. */}
-      <p className="mt-2">{offer && bar ? todayText(t, offer, bar.done) : "…"}</p>
+      {offer && bar && !isOnlyNew && (
+        <p className="mt-2">{todayText(t, offer, bar.done)}</p>
+      )}
       {!isRunning && offer && offer.due > MAX_DUE && (
         <p className="mt-1">{t("pages.deck.maxDue", { number: MAX_DUE })}</p>
       )}

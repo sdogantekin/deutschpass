@@ -2,6 +2,7 @@
   "appName": "Deutschpass",
   "skipLink": "Ana içeriğe geç",
   "loading": "Yükleniyor…",
+  "start": "Başla",
   "backLink": {
     "home": "Ana sayfaya dön",
     "b1": "Deutsch B1 sayfasına dön"
@@ -345,6 +346,8 @@
       },
       "today_one": "Bugün: {{number}} kart",
       "today_other": "Bugün: {{number}} kart",
+      "todayNew_one": "Bugün: {{count}} yeni kelime",
+      "todayNew_other": "Bugün: {{count}} yeni kelime",
       "todayDone": "Bugün: {{number}} / {{total}} kart",
       "left": "Kalan: {{cards}}",
       "done": "Bugünkü kartların tamam!",
@@ -356,23 +359,29 @@
     "deck": {
       "title": "{{deck}}: B1 için Almanca kelime kartları | Deutschpass",
       "description": "Almanca B1 sınavı için kelime kartlarıyla çalış. Konu: {{deck}}. Türkçe çeviriler ve örnek cümleler içerir.",
-      "counts": {
-        "cards": "Kart sayısı: {{number}}",
-        "new": "Yeni: {{number}}",
-        "learning": "Çalışılıyor: {{number}}",
-        "known": "Öğrenildi: {{number}}"
+      "words_one": "{{count}} kelime",
+      "words_other": "{{count}} kelime",
+      "firstWords": "İlk kelimelerin",
+      "progress": {
+        "started": "{{number}} / {{total}} kelime",
+        "startedSpoken": "{{total}} kelimeden {{number}} tanesine başladın.",
+        "startedAndKnown": "{{number}} / {{total}} kelime, {{known}} tanesini öğrendin",
+        "startedAndKnownSpoken": "{{total}} kelimeden {{number}} tanesine başladın, {{known}} tanesini öğrendin."
       },
-      "how": {
-        "heading": "Nasıl çalışır?",
-        "look": "Almanca kelimeye bak, anlamını hatırlamaya çalış, sonra karta bas.",
-        "rate": "Hatırlamadığın kartlar yeniden gelir."
-      },
-      "stages": "Öğrenildi: birkaç kez hatırladığın kartlar",
       "maxDue": "Bir seferde en fazla {{number}} tekrar.",
-      "start": "Başla",
+      "start": {
+        "first_one": "İlk kelimeyle başla",
+        "first_other": "İlk {{count}} kelimeyle başla",
+        "new_one": "{{count}} yeni kelime çalış",
+        "new_other": "{{count}} yeni kelime çalış",
+        "today_one": "Bugünkü kartı çalış",
+        "today_other": "Bugünkü {{count}} kartı çalış",
+        "some_one": "{{count}} kart çalış",
+        "some_other": "{{count}} kart çalış"
+      },
       "done": {
         "heading": "Bugünlük bu kadar",
-        "deckHeading": "Bu deste bugünlük tamam!",
+        "newHeading": "Bugünkü yeni kelimelerin tamam!",
         "goal": "Bugünkü yeni kelimeler sonraki günlerde tekrar gelir.",
         "more_one": "{{count}} yeni kelime daha çalış",
         "more_other": "{{count}} yeni kelime daha çalış",
@@ -418,8 +427,6 @@
         "hard": "Zor hatırladın",
         "again": "Hatırlamadın",
         "hardWords": "Zorlandığın kelimeler",
-        "startedInDeck": "Bu destede çalıştığın kelime: {{number}} / {{total}}",
-        "startedInAll": "Bütün destelerde çalıştığın kelime: {{number}} / {{total}}",
         "tomorrow_zero": "Yarın tekrar edilecek kart yok.",
         "tomorrow_one": "Yarın {{count}} kart tekrar edilecek.",
         "tomorrow_other": "Yarın {{count}} kart tekrar edilecek.",
@@ -446,7 +453,7 @@
       "title": "Karışık deste: B1 için Almanca kelime kartları | Deutschpass",
       "description": "Almanca B1 sınavı için bütün konulardan karışık kelime kartlarıyla çalış. Türkçe çeviriler ve örnek cümleler içerir.",
       "heading": "Karışık deste",
-      "intro": "Kartlar bütün destelerden gelir."
+      "intro": "Bütün konulardan karışık kelimeler."
     },
     "about": {
       "title": "Hakkında | Deutschpass",

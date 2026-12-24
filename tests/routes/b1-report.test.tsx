@@ -76,6 +76,8 @@ const clickLink = async (name: string) => {
   wait();
   await user.click(screen.getByRole("link", { name }));
 };
+/** The button of a start screen that is not done for today. Its texts have their own test. */
+const START = /^(Start with|Study|İlk|Bugünkü|\d+ yeni kelime çalış)/;
 const events = () => vi.mocked(track).mock.calls;
 const goToTime = (time: string) => {
   vi.setSystemTime(new Date(time));
@@ -97,7 +99,7 @@ const report = () =>
     (element) =>
       element.matches("dl > div")
         ? `${element.querySelector("dt")!.textContent} ${element.querySelector("dd")!.textContent}`
-        : element.textContent,
+        : (element.querySelector("[aria-hidden]") ?? element).textContent, // as on screen
   );
 const buttons = () => within(main()).queryAllByRole("button").map((one) => one.textContent);
 const nextStepSent = () =>
@@ -107,7 +109,7 @@ const nextStepSent = () =>
 
 /** Starts the deck and rates by keyboard. */
 async function finish(keys: string) {
-  await press("Start");
+  await press(START);
   await user.keyboard([...keys].map((key) => ` ${key}`).join(""));
 }
 
@@ -125,7 +127,7 @@ test("the report of a deck: first ratings, hard words, and one next step", async
     "Words that were hard for you",
     "das Wort eins-001: invented word",
     "das Wort eins-002: invented word",
-    "Words practiced in this deck: 4 / 4",
+    "4 / 4 words",
     "2 cards to repeat tomorrow.",
     "Practice the 2 hard words again",
     "See all decks",
@@ -136,9 +138,18 @@ test("the report of a deck: first ratings, hard words, and one next step", async
   expect(nextStepSent()).toEqual(["practice"]);
 });
 
+test("the report counts the started and the remembered words of the deck", async () => {
+  save({ cards: { "eins-004": { box: 3, due: TODAY } }, newCardLimit: 5, cardDay: { ...GOAL_REACHED, newCards: 3 } });
+  await open();
+  await finish("333"); // the due card is remembered now
+  expect(report()).toContain("3 / 4 words, 1 learned");
+  expect(screen.getByText("You have started 3 of 4 words and learned 1.")).toBeDefined();
+  expect(document.querySelector<HTMLElement>("main [aria-hidden] > [style]")!.style.width).toBe("75%");
+});
+
 test("in Turkish, with one hard word", async () => {
   await open("/tr/b1/cards/eins");
-  await press("Başla");
+  await press(START);
   await user.keyboard(" 3 2 3 3");
   expect(report()).toEqual([
     "Ekmek: 4 kart",
@@ -147,7 +158,7 @@ test("in Turkish, with one hard word", async () => {
     "Hatırlamadın 0",
     "Zorlandığın kelimeler",
     "das Wort eins-002: uydurma kelime",
-    "Bu destede çalıştığın kelime: 4 / 4",
+    "4 / 4 kelime",
     "Yarın 1 kart tekrar edilecek.",
     "Zorlandığın kelimeyi tekrar et",
     "Bütün desteleri gör",
@@ -163,7 +174,7 @@ test("without hard words, other cards of today come next, from all decks", async
     "Remembered 4",
     "Hard 0",
     "Not remembered 0",
-    "Words practiced in this deck: 4 / 4",
+    "4 / 4 words",
     "Cards left for today: 1 new word, 1 to repeat.",
     "Continue with the mixed deck",
     "See all decks",
@@ -188,7 +199,7 @@ test("with the goal reached and nothing due tomorrow, one line asks to come back
   await finish("3333");
   expect(report()[0]).toBe("You have finished today's cards!");
   expect(report().slice(-3)).toEqual([
-    "Words practiced in this deck: 4 / 4",
+    "4 / 4 words",
     "Come back tomorrow for new words.",
     "See all decks",
   ]);
@@ -307,8 +318,8 @@ test("the start screen stays while another page loads, or the mixed one without 
     const router = await open(DECK, { file: `routes/${file}.tsx`, until });
     act(() => void router.navigate(url));
     expect(router.state.navigation.location?.pathname).toBe(url);
-    expect(heading().textContent).toBe("How it works");
-    expect(buttons()).toEqual(["Start"]);
+    expect(heading().textContent).toBe("Your first words");
+    expect(buttons()).toEqual(["Start with the first 4 words"]);
   }
 });
 
@@ -328,7 +339,7 @@ test("the report of a mixed session has all decks, and its button starts the nex
     "Remembered 40",
     "Hard 0",
     "Not remembered 0",
-    "Words practiced in all decks: 41 / 47",
+    "41 / 47 words",
     "Cards left for today: 1 to repeat.",
     "Continue with the mixed deck",
     "See all decks",
@@ -444,9 +455,9 @@ test("the box does not continue a round, it starts the cards of today", async ()
   await press("Practice the hard word again");
   await act(() => router.navigate(LIST));
   // One card is left, and the goal is reached.
-  expect(buttons()).toContain("Practice 1 more new word");
+  expect(buttons()).toContain("Study 1 more new word");
   expect(buttons()).not.toContain("Continue");
-  await press("Practice 1 more new word");
+  await press("Study 1 more new word");
   expect(router.state.location.pathname).toBe(MIXED);
   expect(screen.getByText("Cards finished: 0 of 1.")).toBeDefined();
   expect(screen.queryByText(/only practice/)).toBeNull();

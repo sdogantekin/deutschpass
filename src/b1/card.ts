@@ -37,7 +37,7 @@ export type Card = {
 export type Deck = {
   id: string;
   title: { tr: string; en: string; de: string };
-  description?: { tr: string; en: string };
+  description?: { tr: string; en: string }; // one sentence: when the words are useful (D53)
   order: number;
 };
 

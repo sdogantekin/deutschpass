@@ -5,6 +5,10 @@
     "en": "Shopping",
     "de": "Einkaufen"
   },
+  "description": {
+    "tr": "Beden sorarken, fiyat karşılaştırırken ya da iade yaparken işine yarayacak kelimeler.",
+    "en": "Use these to ask for your size, compare prices, or take something back."
+  },
   "order": 9,
   "cards": [
     {
