@@ -23,7 +23,6 @@ export default function About() {
         <p>
           <MarkGerman>{t("pages.about.modules")}</MarkGerman>
         </p>
-        <p className="font-bold">{t("pages.about.status")}</p>
       </div>
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-bold">{t("pages.about.sourceHeading")}</h2>

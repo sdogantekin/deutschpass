@@ -329,19 +329,19 @@ test.each<[string, Partial<Progress>, string[], string, "b1" | "citizenship_test
   [
     "no card left today",
     { cards: cards(57, 0), cardDay: { day: TODAY, newCards: 10, streak: 4 }, cardsByDay: { [TODAY]: 10 } },
-    ["You have finished today's cards!", "Practice questions"],
+    ["You have finished today's cards!", "Start practicing"],
     "/en/test/practice", "citizenship_test",
   ],
   [
     "all cards started, the last ones today",
     { cards: ALL_CARDS, cardDay: { day: TODAY, newCards: 2, streak: 4 }, cardsByDay: { [TODAY]: 2 } },
-    ["Done for today", "Practice questions"],
+    ["Done for today", "Start practicing"],
     "/en/test/practice", "citizenship_test",
   ],
   [
     "all cards started, and none due",
     { cards: ALL_CARDS, cardDay: yesterday },
-    ["You have no cards to repeat today.", "Practice questions"],
+    ["You have no cards to repeat today.", "Start practicing"],
     "/en/test/practice", "citizenship_test",
   ],
   [

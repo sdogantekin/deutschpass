@@ -101,8 +101,8 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
     screen.queryAllByText(pattern).map((line) => numbersIn(line.textContent!));
   const ANSWERED = /^(Questions answered|Cevapladığın sorular): /;
   const ON_HOME = /^\d+ \/ \d+ (questions|soru)$/;
-  const ACCURACY = /^(Correct answers|Doğru cevaplar) \(/;
-  const AVERAGE = /exam simulations?( so far)?: |sınav simülasyonu/;
+  const ACCURACY = /^(Correct|Doğru): /;
+  const AVERAGE = /exam simulations: |sınav simülasyonu/;
 
   await goTo("");
   const home = lines(ON_HOME)[0];
@@ -110,7 +110,7 @@ async function numbersOnAllPages(router: Router, language: "en" | "tr" = "en") {
   await goTo("/test");
   const test = {
     answered: lines(/^(Answered|Cevapladığın): \d+ .* (questions|soru)$/)[0],
-    toReview: Number(
+    wrong: Number(
       screen.getByRole("link", { name: /^(Mistakes and|Yanlışların ve)/ }).textContent!.match(/\d+/)?.[0] ?? 0,
     ),
   };
@@ -174,7 +174,7 @@ function expectedNumbers({
     home: [shown.length, 310],
     test: {
       answered: [shown.length, 310],
-      toReview: new Set([...wrongIds, ...bookmarkedIds]).size,
+      wrong,
     },
     results: {
       answered: scopes.map(([prefix, total]) => [
@@ -186,7 +186,7 @@ function expectedNumbers({
         .filter((answers) => answers.length > 0)
         .map((answers) => {
           const correct = answers.filter(Boolean).length;
-          return [correct, answers.length, Math.floor((100 * correct) / answers.length)];
+          return [Math.floor((100 * correct) / answers.length)];
         }),
       average,
       history: exams,
@@ -289,7 +289,7 @@ test("from the first visit to the first exam result, all pages agree", async () 
 
   const final = numbers({
     exams: 1,
-    average: "1 exam simulation so far: 20 of 33 correct.",
+    average: undefined /* a single exam has none */,
   });
   expect(await numbersOnAllPages(router)).toEqual(final);
 
@@ -443,7 +443,7 @@ test("an exam finished with full storage counts, and is saved once there is spac
       bookmarks: [],
       state: "be",
       exams: 1,
-      average: "1 exam simulation so far: 20 of 33 correct.",
+      average: undefined /* a single exam has none */,
     });
   expect(await numbersOnAllPages(router)).toEqual(numbers());
   expect(saved().attempts).toEqual([]);

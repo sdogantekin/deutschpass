@@ -99,3 +99,24 @@ Filled in at checkpoint 2, before the human tried the result.
 - Changes to make before the next milestone: (for the human) Orchestrator's note: ask for a "next day, tab still open" check in the first task that keeps state in memory.
 
 ---
+
+### Milestone: M2c Fewer words, clearer start
+
+Filled in before the human tried the result.
+
+- Approach: agent factory
+- Start and end time: planned and finished on 2026-12-24 (see the commits)
+- Number of tasks: 6
+- Tasks done without any rework: 6 approved in round 1; the suggestions of the reviewers were applied in every task
+- Review rounds in total: 1 per task
+- Blocking findings: 0
+- Bugs found by `qa-tester`: 1 low, accepted (a question can come again in a practice that was already running)
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): 2. Approval of the plan with mockups and two data changes; the translation stays visible in the exam simulation.
+- Gate failures: 0 in the orchestrator's runs before commits; one or two full test runs failed on a busy computer because of the time limit
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: approved mockups and a word count per page made "less text" checkable.
+- What did not: (for the human) Orchestrator's note: Safari, a phone, and a screen reader are still untested.
+- Changes to make before the next milestone: (for the human)
+
+---

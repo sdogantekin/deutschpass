@@ -103,12 +103,10 @@
   "progress": {
     "heading": "İlerlemen",
     "empty": "Alıştırma yaptıkça ilerlemeni burada görürsün.",
-    "counted": "Alıştırmalarda ve bitirdiğin sınavlarda verdiğin cevaplar sayılır.",
     "answered": "Cevapladığın sorular: {{number}} / {{total}}",
-    "accuracy": "Doğru cevaplar (tekrarlar dahil): {{correct}} / {{total}} (%{{percent}})",
+    "accuracy": "Doğru: %{{percent}}",
     "exams": "Sınav simülasyonları",
     "noExams": "Henüz bir sınavı tamamlamadın. İlk sınavından sonra burada ortalamanı görürsün.",
-    "examAverage_one": "Şimdiye kadar {{count}} sınav simülasyonu: {{total}} sorudan {{average}} doğru.",
     "examAverage_other": "Son {{count}} sınav simülasyonunun ortalaması: {{total}} sorudan {{average}} doğru."
   },
   "pages": {
@@ -135,7 +133,6 @@
       "left_one": "{{count}} soru kaldı",
       "left_other": "{{count}} soru kaldı",
       "allAnswered": "Bütün soruları cevapladın!",
-      "practice": "Soru çöz",
       "examOver": "Sınavının süresi doldu.",
       "examResult": "Sonucu gör",
       "questions": "{{number}} / {{total}} soru",
@@ -151,6 +148,7 @@
       "continue": "Alıştırmaya devam et",
       "choose": "Soruları kendin seç",
       "toResults": "Ayrıntılı sonuçlar",
+      "wrong": "{{number}} yanlış",
       "exam": {
         "name": "Sınav simülasyonu",
         "text": "33 soru, 60 dakika, geçmek için 17 doğru",
@@ -272,7 +270,7 @@
       "failed": "Bu sefer geçemedin",
       "failedShort": "Geçemedin",
       "score": "{{total}} sorudan {{score}} doğru",
-      "rule": "Geçmek için en az {{pass}} doğru gerekir. Bu, gerçek testin sonucunu göstermez.",
+      "rule": "Geçme sınırı: {{pass}}. Gerçek testin sonucunu göstermez.",
       "timeOver": "Süre dolduğu için sınav otomatik olarak bitirildi.",
       "date": "Tarih",
       "state": "Eyalet",
@@ -333,7 +331,7 @@
       "nothingDue": "Bugün tekrar edilecek kartın yok.",
       "continue": "Devam et",
       "decks": "Desteler",
-      "started": "Çalıştığın kart:",
+      "started": "Çalıştığın kelime:",
       "draft": "Taslak çeviriler, resmî değil"
     },
     "deck": {
@@ -355,7 +353,6 @@
       "start": "Başla",
       "done": {
         "heading": "Bugünlük bu kadar",
-        "goalHeading": "Bugünkü hedefin tamam!",
         "deckHeading": "Bu deste bugünlük tamam!",
         "goal": "Bugünkü yeni kelimeler sonraki günlerde tekrar gelir.",
         "more_one": "{{count}} yeni kelime daha çalış",
@@ -402,8 +399,8 @@
         "hard": "Zor hatırladın",
         "again": "Hatırlamadın",
         "hardWords": "Zorlandığın kelimeler",
-        "startedInDeck": "Bu destede çalıştığın kart: {{number}} / {{total}}",
-        "startedInAll": "Bütün destelerde çalıştığın kart: {{number}} / {{total}}",
+        "startedInDeck": "Bu destede çalıştığın kelime: {{number}} / {{total}}",
+        "startedInAll": "Bütün destelerde çalıştığın kelime: {{number}} / {{total}}",
         "tomorrow_zero": "Yarın tekrar edilecek kart yok.",
         "tomorrow_one": "Yarın {{count}} kart tekrar edilecek.",
         "tomorrow_other": "Yarın {{count}} kart tekrar edilecek.",
@@ -420,9 +417,10 @@
         "good": "bu tur için tamam",
         "keys": "Klavyeyle: boşluk tuşu cevabı gösterir, 1 ve 2 tuşları kartı değerlendirir.",
         "done": "Alıştırma bitti",
-        "words_one": "Zorlandığın kelimeyi tekrar ettin.",
-        "words_other": "Zorlandığın {{count}} kelimeyi tekrar ettin.",
-        "unchanged": "Bu bir alıştırmaydı. Kartların tekrar günleri değişmedi."
+        "words_one": "Zorlandığın kelimeyi tekrar ettin. Tekrar günü değişmedi.",
+        "words_other": "Zorlandığın {{count}} kelimeyi tekrar ettin. Tekrar günleri değişmedi.",
+        "tomorrow_one": "Yarın {{count}} kart seni bekliyor.",
+        "tomorrow_other": "Yarın {{count}} kart seni bekliyor."
       }
     },
     "mixed": {
@@ -435,9 +433,8 @@
       "title": "Hakkında | Deutschpass",
       "description": "Deutschpass nedir? Alman vatandaşlığına hazırlık için ücretsiz ve bağımsız bir platform.",
       "heading": "Hakkında",
-      "intro": "Deutschpass, Alman vatandaşlığına hazırlanmana yardımcı olan ücretsiz bir web uygulamasıdır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşan kişiler için hazırlanıyor.",
-      "modules": "İki bölümü var: vatandaşlık testi (Einbürgerungstest) için alıştırmalar ve Almanca B1 sınavı için kelime kartları ile pratik ipuçları.",
-      "status": "Vatandaşlık testine şimdiden çalışabilir, B1 sınavı için kartlarla kelime öğrenebilirsin. Pratik ipuçları yakında eklenecek.",
+      "intro": "Deutschpass, Alman vatandaşlığına hazırlanmak için ücretsiz bir uygulamadır. Almanya'da yaşayan ve Türkçe veya İngilizce konuşanlar için.",
+      "modules": "Vatandaşlık testi (Einbürgerungstest) için sorular, Deutsch B1 için kelime kartları var. Pratik ipuçları yakında.",
       "sourceHeading": "Vatandaşlık testi sorularının kaynağı",
       "source": "Almanca sorular ve cevap seçenekleri, Federal Göç ve Mülteciler Dairesinin (BAMF) 7 Mayıs 2025 tarihli resmî soru kataloğundan alınmıştır. Doğru cevaplar, BAMF'ın çevrim içi test merkezinden alınmıştır.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

@@ -76,8 +76,8 @@ test.each([
   [
     "/tr/b1",
     [
-      ["Birinci deste", "Çalıştığın kart: 3 / 5", "2 tekrar"],
-      ["Uydurma deste", "Çalıştığın kart: 0 / 3"],
+      ["Birinci deste", "Çalıştığın kelime: 3 / 5", "2 tekrar"],
+      ["Uydurma deste", "Çalıştığın kelime: 0 / 3"],
     ],
     "Her gün 10 yeni kelime",
     "Taslak çeviriler, resmî değil",
@@ -85,8 +85,8 @@ test.each([
   [
     "/en/b1",
     [
-      ["Bread & butter", "Cards practiced: 3 / 5", "2 to repeat"],
-      ["Invented deck", "Cards practiced: 0 / 3"],
+      ["Bread & butter", "Words practiced: 3 / 5", "2 to repeat"],
+      ["Invented deck", "Words practiced: 0 / 3"],
     ],
     "10 new words a day",
     "Draft translations, not official",
@@ -174,12 +174,12 @@ test("there is no goal when no deck has a new card", async () => {
 
 test("progress from another tab shows up", async () => {
   await open();
-  expect(deckTexts()[0]).toContain("Cards practiced: 0 / 5");
+  expect(deckTexts()[0]).toContain("Words practiced: 0 / 5");
   save(STUDIED);
   act(() => {
     window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
   });
-  expect(deckTexts()[0]).toContain("Cards practiced: 3 / 5");
+  expect(deckTexts()[0]).toContain("Words practiced: 3 / 5");
 });
 
 test("a notice appears when the goal cannot be saved", async () => {
@@ -333,6 +333,6 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   expect(page.querySelector("select")!.selectedOptions[0].text).toBe("…");
   expect(page.querySelector("summary")!.textContent).toBe("… new words a day");
   expect(page.querySelectorAll("ul:first-of-type li:not(:has(h3)) svg")).toHaveLength(7);
-  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "Cards practiced: … / 5"]);
+  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "Words practiced: … / 5"]);
   expect(page.textContent).not.toMatch(/invented word|Monday|in a row/);
 });

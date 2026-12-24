@@ -30,7 +30,6 @@ export function TestProgress({
         <p className="mt-2">{t("progress.empty")}</p>
       ) : (
         <>
-          <p className="mt-2 text-muted">{t("progress.counted")}</p>
           <div className="mt-4 grid gap-x-4 gap-y-6 sm:grid-cols-2">
             <ScopeProgress
               name={t("pages.study.scopes.general")}
@@ -46,14 +45,19 @@ export function TestProgress({
               />
             )}
           </div>
-          <h3 className="mt-6 text-lg font-bold">{t("progress.exams")}</h3>
-          <div className="mt-1">
-            {hasExams ? (
-              <ExamAverage attempts={attempts} />
-            ) : (
-              <p>{t("progress.noExams")}</p>
-            )}
-          </div>
+          {/* The score of a single exam is at the top of the page. */}
+          {attempts.length !== 1 && (
+            <>
+              <h3 className="mt-6 text-lg font-bold">{t("progress.exams")}</h3>
+              <div className="mt-1">
+                {hasExams ? (
+                  <ExamAverage attempts={attempts} />
+                ) : (
+                  <p>{t("progress.noExams")}</p>
+                )}
+              </div>
+            </>
+          )}
         </>
       )}
     </section>
@@ -81,11 +85,7 @@ function ScopeProgress({
         {name}
       </h3>
       <p className="mt-1">{t("progress.answered", { number: seen, total })}</p>
-      {percent !== null && (
-        <p>
-          {t("progress.accuracy", { percent, correct, total: correct + wrong })}
-        </p>
-      )}
+      {percent !== null && <p>{t("progress.accuracy", { percent })}</p>}
     </div>
   );
 }

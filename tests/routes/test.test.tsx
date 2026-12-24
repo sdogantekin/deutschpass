@@ -133,7 +133,7 @@ test("a new user sees one main button and three links, and no zero or results", 
   expect(main.queryByRole("radio")).toBeNull();
 });
 
-test("a returning user sees how far they are, and how much there is to review", async () => {
+test("a returning user sees how far they are, and how many wrong answers there are to review", async () => {
   save({
     state: "be",
     results: { "gen-001": RIGHT, "gen-002": WRONG, "be-001": WRONG, "by-001": WRONG },
@@ -146,8 +146,8 @@ test("a returning user sees how far they are, and how much there is to review", 
   expect(
     within(box()).getByRole("link", { name: "Detailed results" }).getAttribute("href"),
   ).toBe("/en/test/results");
-  // gen-002 is on both lists, and Bavaria does not count.
-  expect(screen.getByRole("link", { name: "Mistakes and bookmarks 3" })).toBeDefined();
+  // As on the next page: bookmarks have their own number there, and Bavaria does not count.
+  expect(screen.getByRole("link", { name: "Mistakes and bookmarks 2 wrong" })).toBeDefined();
 });
 
 test("a finished exam without answers leads to the results too", async () => {

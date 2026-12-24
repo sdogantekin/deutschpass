@@ -70,7 +70,7 @@ test.each([
   await open([attempt(score, 10)]);
   const summary = section(verdict);
   expect(summary.textContent).toContain(`${score} of 33 correct`);
-  expect(summary.textContent).toContain("at least 17 correct");
+  expect(summary.textContent).toContain("Pass mark: 17. This does not predict the real result.");
   expect(
     [...summary.querySelectorAll("dd")].map((dd) => dd.textContent),
   ).toEqual(["10", `${23 - score}`, "25:09", "23 Dec 2026, 14:30", "Berlin"]);
@@ -177,16 +177,29 @@ test("the progress shows answers and accuracy per scope, and readiness", async (
     },
   );
   expect(progressText("Your progress")).toEqual([
-    "This counts your answers in practice and in exams you have finished.",
     "General questions",
     "Questions answered: 2 of 300",
-    "Correct answers (including repeats): 2 of 6 (33%)",
+    "Correct: 33%",
     "Berlin",
     "Questions answered: 1 of 10",
-    "Correct answers (including repeats): 4 of 4 (100%)",
+    "Correct: 100%",
     "Exam simulations",
     // Not 17, which would be a pass.
     "Average of your last 3 exam simulations: 16.7 of 33 correct.",
+  ]);
+});
+
+test("a single exam has no average, because its score is at the top", async () => {
+  await open([attempt(20, 5)], "/en/test/results", null, {
+    "gen-001": { correct: 1, wrong: 0, streak: 1 },
+  });
+  expect(screen.getByText("20 of 33 correct")).toBeDefined();
+  expect(progressText("Your progress")).toEqual([
+    "General questions",
+    "Questions answered: 1 of 300",
+    "Correct: 100%",
+    "Berlin",
+    "Questions answered: 0 of 10",
   ]);
 });
 
@@ -194,7 +207,7 @@ test("without attempts, the progress is there with a link to the exam", async ()
   await open([], "/tr/test/results", null, {
     "gen-001": { correct: 0, wrong: 0, streak: 0 },
   });
-  expect(progressText("İlerlemen").slice(1)).toEqual([
+  expect(progressText("İlerlemen")).toEqual([
     "Genel sorular",
     "Cevapladığın sorular: 1 / 300",
     "Berlin",

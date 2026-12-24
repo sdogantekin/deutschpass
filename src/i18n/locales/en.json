@@ -103,12 +103,10 @@
   "progress": {
     "heading": "Your progress",
     "empty": "You will see your progress here once you start practicing.",
-    "counted": "This counts your answers in practice and in exams you have finished.",
     "answered": "Questions answered: {{number}} of {{total}}",
-    "accuracy": "Correct answers (including repeats): {{correct}} of {{total}} ({{percent}}%)",
+    "accuracy": "Correct: {{percent}}%",
     "exams": "Exam simulations",
     "noExams": "You have not finished an exam yet. After your first exam, you will see your average here.",
-    "examAverage_one": "{{count}} exam simulation so far: {{average}} of {{total}} correct.",
     "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct."
   },
   "pages": {
@@ -135,7 +133,6 @@
       "left_one": "{{count}} question left",
       "left_other": "{{count}} questions left",
       "allAnswered": "You have answered all questions!",
-      "practice": "Practice questions",
       "examOver": "The time for your exam is over.",
       "examResult": "See your result",
       "questions": "{{number}} / {{total}} questions",
@@ -151,6 +148,7 @@
       "continue": "Continue practicing",
       "choose": "Choose the questions",
       "toResults": "Detailed results",
+      "wrong": "{{number}} wrong",
       "exam": {
         "name": "Exam simulation",
         "text": "33 questions, 60 minutes, 17 correct to pass",
@@ -272,7 +270,7 @@
       "failed": "Not passed this time",
       "failedShort": "Not passed",
       "score": "{{score}} of {{total}} correct",
-      "rule": "You need at least {{pass}} correct answers to pass. This does not predict the real result.",
+      "rule": "Pass mark: {{pass}}. This does not predict the real result.",
       "timeOver": "The time ran out, so the exam was submitted automatically.",
       "date": "Date",
       "state": "State",
@@ -333,7 +331,7 @@
       "nothingDue": "You have no cards to repeat today.",
       "continue": "Continue",
       "decks": "Decks",
-      "started": "Cards practiced:",
+      "started": "Words practiced:",
       "draft": "Draft translations, not official"
     },
     "deck": {
@@ -355,7 +353,6 @@
       "start": "Start",
       "done": {
         "heading": "Done for today",
-        "goalHeading": "You have reached today's goal!",
         "deckHeading": "This deck is done for today!",
         "goal": "The new words of today come back for repeats on later days.",
         "more_one": "Practice {{count}} more new word",
@@ -402,8 +399,8 @@
         "hard": "Hard to remember",
         "again": "Not remembered",
         "hardWords": "Words that were hard for you",
-        "startedInDeck": "Cards practiced in this deck: {{number}} / {{total}}",
-        "startedInAll": "Cards practiced in all decks: {{number}} / {{total}}",
+        "startedInDeck": "Words practiced in this deck: {{number}} / {{total}}",
+        "startedInAll": "Words practiced in all decks: {{number}} / {{total}}",
         "tomorrow_zero": "No cards to repeat tomorrow.",
         "tomorrow_one": "{{count}} card to repeat tomorrow.",
         "tomorrow_other": "{{count}} cards to repeat tomorrow.",
@@ -420,9 +417,10 @@
         "good": "done for this round",
         "keys": "With a keyboard: the space key shows the answer, and the keys 1 and 2 rate the card.",
         "done": "Practice finished",
-        "words_one": "You practiced the hard word again.",
-        "words_other": "You practiced the {{count}} hard words again.",
-        "unchanged": "This was only practice. Your cards come back on the same days as before."
+        "words_one": "You practiced the hard word again. Its repeat day did not change.",
+        "words_other": "You practiced the {{count}} hard words again. Their repeat days did not change.",
+        "tomorrow_one": "{{count}} card is waiting tomorrow.",
+        "tomorrow_other": "{{count}} cards are waiting tomorrow."
       }
     },
     "mixed": {
@@ -435,9 +433,8 @@
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
-      "intro": "Deutschpass is a free web app that helps you prepare for German citizenship. It is made for Turkish and English speakers living in Germany.",
-      "modules": "It has two parts: practice for the citizenship test (Einbürgerungstest), and vocabulary flashcards and practical tips for the German B1 exam.",
-      "status": "You can already prepare for the citizenship test and learn words for the B1 exam with flashcards. The practical tips are coming soon.",
+      "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
+      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards for Deutsch B1. Practical tips are coming soon.",
       "sourceHeading": "Where the citizenship test questions come from",
       "source": "The German questions and answer options come from the official question catalog of the Federal Office for Migration and Refugees (BAMF), version of 7 May 2025. The correct answers come from BAMF's online test centre.",
       "sourceTitle": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",

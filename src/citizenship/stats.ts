@@ -31,15 +31,13 @@ export function countAnswered({
   return Object.keys(results).filter((id) => isInScope(id, state)).length;
 }
 
-/** Different questions on the wrong list or among the bookmarks, counted like above. */
-export function countToReview({
+/** Questions on the wrong list, counted like above, so the same as on the review page. */
+export function countWrong({
   state,
   results,
-  bookmarks,
-}: Pick<Progress, "state" | "results" | "bookmarks">): number {
-  const wrong = Object.keys(results).filter((id) => isOnWrongList(results[id]));
-  return [...new Set([...wrong, ...bookmarks])].filter((id) =>
-    isInScope(id, state),
+}: Pick<Progress, "state" | "results">): number {
+  return Object.keys(results).filter(
+    (id) => isInScope(id, state) && isOnWrongList(results[id]),
   ).length;
 }
 

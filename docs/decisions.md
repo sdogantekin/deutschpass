@@ -933,7 +933,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 
   - **The report** (`flashcard-summary.tsx`) shows, in this order: the number of cards; remembered, hard, not remembered; the hard words with article and meaning, if there are any; the cards started, "10 / 40" for a deck and the sum of all decks ("57 / 360") for a mixed session; the cards due tomorrow; the next step; the quiet link "See all decks". The button of the next step is in the sticky bar, so a long list of words does not hide it.
   - **Due tomorrow** counts all decks, also after a deck session: `deckStats(ALL_CARDS, cards, addDays(today, 1)).due`. Cards still due today are included, so it is the number the box will show tomorrow if the user stops now. With the step `more_cards` this line is left out, because it would count the cards that are still due today a second time. With the step `tomorrow`, nothing due tomorrow, and new cards left, one line replaces it: come back for new cards.
-  - **Goal reached:** if today's goal is reached, every report says so below the heading, also with hard words. The step `tomorrow` then only says to come back.
+  - **Goal reached:** if today's goal is reached, every report says so below the heading, also with hard words. The step `tomorrow` then only says to come back. (Changed in M2c-06: the report says "You have finished today's cards!", only if no repeats are left either, and the short report after a round does not say it.)
   - **Exactly one next step,** the first that fits, from `cardsForToday(ALL_CARDS, ...)`:
 
     | Step | When | What it does |
@@ -1088,7 +1088,7 @@ Format for each entry: Context, Decision, Consequences, Date.
     |------|-----|--------|
     | an exam is running | "Your exam is running" | to `/test/exam`, which also handles an exam whose time is over (D22) |
     | cards started, and `due + fresh > 0` | "14 cards are waiting", "10 new words, 4 to repeat" | `requestStart("cards")`, to `/b1/mixed` |
-    | cards started, nothing left today | "Today's cards are done" | "Practice questions": `requestStart("practice")`, to `/test/practice` |
+    | cards started, nothing left today | "Today's cards are done" | "Continue practicing" ("Start practicing" if no question was answered yet): `requestStart("practice")`, to `/test/practice` |
     | no cards started | "120 / 310 questions" | `requestStart("practice")`, to `/test/practice` |
 
     Below it are two bars, each a link to its section: answered questions (`countAnswered`) of `questionTotal(state)`, and started cards of all cards. A section that was not started shows 0. The streak appears only if it is above 0.
@@ -1103,7 +1103,7 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision:
   - **State:** with a state, one line "State: Berlin" with the button "Change", which shows the select and moves the focus to it. Without a state, the select is there at once. The hint is one short sentence.
   - **Box:** `countAnswered` of `questionTotal(state)`, a bar, and the main button "Start practicing" or, after the first answer, "Continue practicing" (`requestStart("practice")`).
-  - **Three links:** exam simulation (33 questions, 60 minutes, and the note if one is running), read with answers, wrong and saved questions with their number. The number is `countToReview(progress)` in `stats.ts`: different ids on the wrong list or bookmarked, for general questions and the chosen state, found by the ids like `countAnswered`. So the page needs no catalog.
+  - **Three links:** exam simulation (33 questions, 60 minutes, and the note if one is running), read with answers, wrong and saved questions with the number of wrong ones ("8 wrong", none at 0). The number is `countWrong(progress)` in `stats.ts`: ids on the wrong list, for general questions and the chosen state, found by the ids like `countAnswered`. So the page needs no catalog.
   - **What the mockup leaves out:** accuracy and the exam average (requirements 4.3 no. 7) have no place on the page. `TestProgress` moves to `/test/results`, and the box gets a quiet link "Detailed results" once something is answered. On the results page it also appears without an attempt.
 - Consequences: Extends D17: `/test/results` is no longer only about exams, so its title and texts change.
 - Date: 2026-12-24 (page: human, details: architect)

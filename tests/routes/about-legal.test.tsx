@@ -24,13 +24,15 @@ test.each(LANGUAGES)("About names the source of the questions in %s", (language)
 });
 
 test.each([
-  ["tr", /B1 sınavı için kartlarla kelime öğrenebilirsin\. Pratik ipuçları yakında eklenecek\.$/],
-  ["en", /with flashcards\. The practical tips are coming soon\.$/],
+  ["tr", /için sorular, .* B1 için kelime kartları var\. Pratik ipuçları yakında\.$/],
+  ["en", /^It has questions for .* and word cards for .* B1\. Practical tips are coming soon\.$/],
 ])("About says in %s that the cards exist and the tips do not", (language, status) => {
   openApp(`/${language}/about`);
   const main = within(screen.getByRole("main"));
 
-  expect(main.getByText(status)).toBeDefined();
+  // The German words in it have their own elements.
+  const texts = main.getAllByText(/./, { selector: "p" }).map((p) => p.textContent);
+  expect(texts.filter((text) => status.test(text!))).toHaveLength(1);
   expect(main.queryByText(/still being built|yapım aşamasında/)).toBeNull();
 });
 

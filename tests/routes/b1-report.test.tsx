@@ -125,7 +125,7 @@ test("the report of a deck: first ratings, hard words, and one next step", async
     "Words that were hard for you",
     "das Wort eins-001: invented word",
     "das Wort eins-002: invented word",
-    "Cards practiced in this deck: 4 / 4",
+    "Words practiced in this deck: 4 / 4",
     "2 cards to repeat tomorrow.",
     "Practice the 2 hard words again",
     "See all decks",
@@ -147,7 +147,7 @@ test("in Turkish, with one hard word", async () => {
     "Hatırlamadın 0",
     "Zorlandığın kelimeler",
     "das Wort eins-002: uydurma kelime",
-    "Bu destede çalıştığın kart: 4 / 4",
+    "Bu destede çalıştığın kelime: 4 / 4",
     "Yarın 1 kart tekrar edilecek.",
     "Zorlandığın kelimeyi tekrar et",
     "Bütün desteleri gör",
@@ -163,7 +163,7 @@ test("without hard words, other cards of today come next, from all decks", async
     "Remembered 4",
     "Hard to remember 0",
     "Not remembered 0",
-    "Cards practiced in this deck: 4 / 4",
+    "Words practiced in this deck: 4 / 4",
     "Cards left for today: 1 new word, 1 to repeat.",
     "Continue with the mixed deck",
     "See all decks",
@@ -186,9 +186,9 @@ test("with the goal reached and nothing due tomorrow, one line asks to come back
   save({ cardDay: { ...GOAL_REACHED, newCards: 6 } });
   await open();
   await finish("3333");
-  expect(report()[0]).toBe("You have reached today's goal!");
+  expect(report()[0]).toBe("You have finished today's cards!");
   expect(report().slice(-3)).toEqual([
-    "Cards practiced in this deck: 4 / 4",
+    "Words practiced in this deck: 4 / 4",
     "Come back tomorrow for new words.",
     "See all decks",
   ]);
@@ -207,8 +207,8 @@ test("the same line after a round, but not next to the practice button", async (
   expect(report()).not.toContain("Come back tomorrow for new words.");
   await press("Practice the hard word again");
   await user.keyboard(" 2");
-  expect(report().slice(-3)).toEqual([
-    "This was only practice. Your cards come back on the same days as before.",
+  expect(report()).toEqual([
+    "You practiced the hard word again. Its repeat day did not change.",
     "Come back tomorrow for new words.",
     "See all decks",
   ]);
@@ -224,7 +224,7 @@ test.each([
   });
   await open();
   await finish("3333");
-  expect(report().includes("You have reached today's goal!")).toBe(isReached);
+  expect(report().includes("You have finished today's cards!")).toBe(isReached);
   expect(report().slice(-3)).toEqual([
     "No cards to repeat tomorrow.",
     "You have started all cards. Each card comes back when it is time to repeat it.",
@@ -233,21 +233,18 @@ test.each([
   expect(nextStepSent()).toEqual(["tomorrow"]);
 });
 
-test("with hard words, the report also says that the goal is reached", async () => {
+test("with hard words, the report also says that the cards of today are finished", async () => {
   save({ cardDay: { ...GOAL_REACHED, newCards: 6 } });
   await open();
   await finish("2333");
-  expect(report()[0]).toBe("You have reached today's goal!");
+  expect(report()[0]).toBe("You have finished today's cards!");
   expect(report()).toContain("1 card to repeat tomorrow.");
   expect(report()).not.toContain("Come back tomorrow.");
   await press("Practice the hard word again");
   await user.keyboard(" 2");
   expect(report()).toEqual([
-    "You have reached today's goal!",
-    "You practiced the hard word again.",
-    "This was only practice. Your cards come back on the same days as before.",
-    "1 card to repeat tomorrow.",
-    "Come back tomorrow.",
+    "You practiced the hard word again. Its repeat day did not change.",
+    "1 card is waiting tomorrow.",
     "See all decks",
   ]);
 });
@@ -325,13 +322,13 @@ test("the report of a mixed session has all decks, and its button starts the nex
   });
   await open(MIXED);
   await finish("3".repeat(40));
+  // The goal is reached, but a card is left, so today's cards are not finished.
   expect(report()).toEqual([
-    "You have reached today's goal!", // with due cards left
     "Mixed deck: 40 cards",
     "Remembered 40",
     "Hard to remember 0",
     "Not remembered 0",
-    "Cards practiced in all decks: 41 / 47",
+    "Words practiced in all decks: 41 / 47",
     "Cards left for today: 1 to repeat.",
     "Continue with the mixed deck",
     "See all decks",
@@ -403,8 +400,7 @@ test("a practice round saves nothing, and repeats words until they are remembere
   expect(document.activeElement).toBe(heading());
   expect(heading().textContent).toBe("Practice finished");
   expect(report()).toEqual([
-    "You practiced the 2 hard words again.",
-    "This was only practice. Your cards come back on the same days as before.",
+    "You practiced the 2 hard words again. Their repeat days did not change.",
     "Cards left for today: 2 new words.", // never a second round
     "Continue with the mixed deck",
     "See all decks",
@@ -422,9 +418,12 @@ test("a round after a mixed session, with one word, and nothing left for today",
   expect(events().at(-1)).toEqual(["flashcard_practice_started", { deck_id: "mixed" }]);
   expect(heading().textContent).toContain("Bread");
   await user.keyboard(" 2");
-  expect(report()[0]).toBe("You practiced the hard word again.");
+  expect(report()).toEqual([
+    "You practiced the hard word again. Its repeat day did not change.",
+    "1 card is waiting tomorrow.",
+    "See all decks",
+  ]);
   expect(buttons()).toEqual([]);
-  expect(main().textContent).toContain("You have started all cards");
 });
 
 test("opening a deck from the list ends a round", async () => {

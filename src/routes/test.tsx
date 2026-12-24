@@ -1,7 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { Link, useLocation, type MetaArgs } from "react-router";
 import { closePracticeSession } from "../citizenship/practice-session";
-import { countAnswered, countToReview } from "../citizenship/stats";
+import { countAnswered, countWrong } from "../citizenship/stats";
 import { BackLink } from "../components/back-link";
 import { ButtonLink } from "../components/button-link";
 import { MainLink } from "../components/main-link";
@@ -24,7 +24,7 @@ export function meta({ location }: MetaArgs) {
 export default function Test() {
   const t = useT();
   const progress = useProgress()?.progress;
-  const toReview = progress ? countToReview(progress) : 0;
+  const wrong = progress ? countWrong(progress) : 0;
 
   return (
     <>
@@ -44,7 +44,7 @@ export default function Test() {
         </Row>
         <Row page="study" name={t("pages.study.heading")} />
         <Row page="review" name={t("pages.review.heading")}>
-          {toReview > 0 && <strong>{toReview}</strong>}
+          {wrong > 0 && <strong>{t("pages.test.wrong", { number: wrong })}</strong>}
         </Row>
       </ul>
     </>
@@ -67,9 +67,10 @@ function PracticeBox() {
   }
 
   return (
-    <div className="mt-4 rounded-2xl border-2 border-line bg-card p-5">
+    // With large text on a small phone, the space at the sides does not grow.
+    <div className="mt-4 rounded-2xl border-2 border-line bg-card px-[min(1.25rem,6.25vw)] py-5">
       {/* The numbers are not known before the progress is loaded. */}
-      <p className={`text-lg font-bold ${progress ? "" : "invisible"}`}>
+      <p className={`text-lg font-bold wrap-anywhere ${progress ? "" : "invisible"}`}>
         {t("pages.test.answered", { number: answered, total })}
       </p>
       <ProgressBar value={answered} max={total} />

@@ -50,7 +50,8 @@ export function MixedCards() {
   function buttonText(): string {
     if (isRunning) return t("pages.b1.continue");
     if (extra > 0) return t("pages.deck.done.more", { count: extra });
-    return t("pages.deck.start");
+    // As on the home page, once a card is done today.
+    return t(bar && bar.done > 0 ? "pages.b1.continue" : "pages.deck.start");
   }
 
   return (

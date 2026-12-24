@@ -37,7 +37,7 @@ export function MainLink({
         if (to !== "exam" && opensHere(event)) requestStart(to);
         onClick?.();
       }}
-      className="mt-4 inline-flex min-h-12 w-full scroll-mb-4 items-center justify-center rounded-xl border-2 border-link bg-link px-6 py-2 text-center font-bold text-page sm:w-auto"
+      className="mt-4 inline-flex min-h-12 w-full scroll-mb-4 items-center justify-center rounded-xl border-2 border-link bg-link px-1 py-2 text-center font-bold text-page sm:w-auto sm:px-6"
     >
       {isLoading ? t("loading") : children}
     </Link>

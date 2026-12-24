@@ -74,8 +74,6 @@ async function startMixed(tab: Tab, button: string) {
 
 const rate = (tab: Tab, ...ratings: Rating[]) => tab.rate(...ratings).map(place);
 
-const GOAL_EN = "You have reached today's goal!";
-const GOAL_TR = "Bugünkü hedefin tamam!";
 const BOX_EN = "You have finished today's cards!";
 const BOX_TR = "Bugünkü kartların tamam!";
 
@@ -88,14 +86,14 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
   expect(monday).toEqual(["1.1", "2.1", "3.1", "4.1", "5.1", "6.1", "7.1", "8.1", "9.1", "1.2"]);
   expect(rate(tab, "good")).toEqual(["1.1"]); // it came back
   expect(tab.report()).toEqual([
-    GOAL_EN,
+    BOX_EN,
     "Mixed deck: 10 cards",
     "Remembered: 8",
     "Hard to remember: 1",
     "Not remembered: 1",
     wordOf("1.1"),
     wordOf("2.1"),
-    `Cards practiced in all decks: 10 / ${TOTAL}`,
+    `Words practiced in all decks: 10 / ${TOTAL}`,
     "2 cards to repeat tomorrow.",
     "Practice the 2 hard words again",
     "See all decks",
@@ -107,11 +105,8 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
     tab.press(button);
   }
   expect(tab.report()).toEqual([
-    GOAL_EN,
-    "You practiced the 2 hard words again.",
-    "This was only practice. Your cards come back on the same days as before.",
-    "2 cards to repeat tomorrow.",
-    "Come back tomorrow.",
+    "You practiced the 2 hard words again. Their repeat days did not change.",
+    "2 cards are waiting tomorrow.",
     "See all decks",
   ]);
   expect(localStorage.getItem(KEY)).toBe(beforePractice);
@@ -130,12 +125,11 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((card) => `2.${card}`),
   );
   expect(tab.report()).toEqual([
-    GOAL_TR,
     `${deckOf(2).title.tr}: 11 kart`,
     "Hatırladın: 11",
     "Zor hatırladın: 0",
     "Hatırlamadın: 0",
-    `Bu destede çalıştığın kart: 11 / ${deckOf(2).cards.length}`,
+    `Bu destede çalıştığın kelime: 11 / ${deckOf(2).cards.length}`,
     "Bugün çalışabileceğin kartlar: 1 tekrar.",
     "Karışık desteyle devam et",
     "Bütün desteleri gör",
@@ -159,7 +153,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
   extra.push(...rate(tab, ...times(6, "good")));
   expect(extra).toEqual(["3.2", "4.2", "5.2", "6.2", "7.2", "8.2", "9.2", "1.3", "2.12", "3.3"]);
   expect(tab.report().slice(-4)).toEqual([
-    `Cards practiced in all decks: 30 / ${TOTAL}`,
+    `Words practiced in all decks: 30 / ${TOTAL}`,
     "1 card to repeat tomorrow.",
     "Come back tomorrow.",
     "See all decks",
@@ -190,14 +184,14 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
   expect(rate(tab, ...times(5, "easy"))).toEqual(["4.3", "5.3", "6.3", "7.3", "8.3"]);
   expect(rate(tab, "good")).toEqual(["1.1"]);
   expect(tab.report()).toEqual([
-    GOAL_EN,
+    BOX_EN,
     "Mixed deck: 12 cards",
     "Remembered: 10",
     "Hard to remember: 1",
     "Not remembered: 1",
     wordOf("1.1"),
     wordOf(hard),
-    `Cards practiced in all decks: 35 / ${TOTAL}`,
+    `Words practiced in all decks: 35 / ${TOTAL}`,
     "22 cards to repeat tomorrow.", // 11 of the second deck, 10 extra, and 1.1
     "Practice the 2 hard words again",
     "See all decks",
@@ -209,19 +203,19 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
     tab.showAnswer();
     tab.press(button);
   }
-  expect(tab.report()).toContain("22 cards to repeat tomorrow.");
+  expect(tab.report()).toContain("22 cards are waiting tomorrow.");
   expect(localStorage.getItem(KEY)).toBe(beforeRound);
   await tab.goTo("/en/b1");
   expect(tab.box().status).toBe(BOX_EN);
   chooseGoal(tab, "10");
-  expect(tab.box()).toMatchObject({ status: "Left: 5 new words", button: "Start" });
+  expect(tab.box()).toMatchObject({ status: "Left: 5 new words", button: "Continue" });
   await tab.goTo(`/en/b1/cards/${deckOf(7).id}`);
   expect(tab.text()).toContain("5 new words");
   tab.press("Start");
   expect(rate(tab, ...times(5, "easy"))).toEqual(["7.4", "7.5", "7.6", "7.7", "7.8"]);
   // Tomorrow counts all decks, also after a session with one deck.
   expect(tab.report().slice(-4)).toEqual([
-    `Cards practiced in this deck: 8 / ${deckOf(7).cards.length}`,
+    `Words practiced in this deck: 8 / ${deckOf(7).cards.length}`,
     "22 cards to repeat tomorrow.",
     "Come back tomorrow.",
     "See all decks",
@@ -239,12 +233,12 @@ test("a week with everything: mixed, a deck, extra cards, practice, a gap, and o
     "9.5", "1.6",
   ]);
   expect(tab.report()).toEqual([
-    GOAL_TR,
+    BOX_TR,
     "Karışık deste: 42 kart",
     "Hatırladın: 42",
     "Zor hatırladın: 0",
     "Hatırlamadın: 0",
-    `Bütün destelerde çalıştığın kart: 60 / ${TOTAL}`,
+    `Bütün destelerde çalıştığın kelime: 60 / ${TOTAL}`,
     "Yarın yeni kelimelerle devam edebilirsin.",
     "Bütün desteleri gör",
   ]);
@@ -297,7 +291,7 @@ test.each([
   );
   expect(shown.slice(0, untouched.length)).toEqual(untouched);
   expect(tab.report().slice(-2 - user.tomorrow.length)).toEqual([
-    `Cards practiced in all decks: ${user.before + 10} / ${TOTAL}`,
+    `Words practiced in all decks: ${user.before + 10} / ${TOTAL}`,
     ...user.tomorrow,
     "See all decks",
   ]);
@@ -359,7 +353,7 @@ test("99 cards are due after a long break: sessions of 40 until nothing is left"
   tab.press(/^Hatırladım/);
   expect(tab.report()).toContain("Bugün çalışabileceğin kartlar: 59 tekrar.");
   await tab.goTo("/tr/b1");
-  expect(tab.box()).toEqual({ status: "Kalan: 59 tekrar", button: "Başla", hasMaxDue: true });
+  expect(tab.box()).toEqual({ status: "Kalan: 59 tekrar", button: "Devam et", hasMaxDue: true });
   await tab.goTo("/tr/b1/mixed");
   await startMixed(tab, "Karışık desteyle devam et");
   const second = rate(tab, ...times(40, "good"));
@@ -458,11 +452,11 @@ test("the same mixed session in two tabs, with a practice round and extra cards 
   // Each report has the ratings of its own tab, but the same progress.
   expect(one.report()).toEqual(expect.arrayContaining([
     "Remembered: 9", "Hard to remember: 1",
-    `Cards practiced in all decks: 10 / ${TOTAL}`, "1 card to repeat tomorrow.",
+    `Words practiced in all decks: 10 / ${TOTAL}`, "1 card to repeat tomorrow.",
   ]));
   expect(two.report()).toEqual(expect.arrayContaining([
-    GOAL_TR, "Hatırladın: 10", "Zor hatırladın: 0",
-    `Bütün destelerde çalıştığın kart: 10 / ${TOTAL}`, "Yarın 1 kart tekrar edilecek.",
+    BOX_TR, "Hatırladın: 10", "Zor hatırladın: 0",
+    `Bütün destelerde çalıştığın kelime: 10 / ${TOTAL}`, "Yarın 1 kart tekrar edilecek.",
   ]));
   expect(saved().cardDay).toEqual({ day: "2027-01-04", newCards: 10, streak: 1 });
 
@@ -476,14 +470,14 @@ test("the same mixed session in two tabs, with a practice round and extra cards 
   one.showAnswer();
   one.press(/^Remembered/);
   expect(localStorage.getItem(KEY)).toBe(stored);
-  expect(one.report()).toContain("2 cards to repeat tomorrow.");
+  expect(one.report()).toContain("2 cards are waiting tomorrow.");
   expect(await one.numbers()).toMatchObject({ practiced: 20, due: 0, goal: "20 / 10" });
 
   // Another goal in one tab is there at once in the other one.
   chooseGoal(one, "30");
   tellOtherTabs();
   await two.goTo("/tr/b1");
-  expect(two.box()).toMatchObject({ status: "Kalan: 10 yeni kelime", button: "Başla" });
+  expect(two.box()).toMatchObject({ status: "Kalan: 10 yeni kelime", button: "Devam et" });
 
   // After midnight, both offer the cards of the new day.
   setTime("2027-01-05T00:00");

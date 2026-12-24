@@ -71,6 +71,9 @@ function NextStep({
   const t = useT();
 
   if (exam) return <ExamStep exam={exam} />;
+  const practiceText = t(
+    questions.number > 0 ? "pages.test.continue" : "pages.test.start",
+  );
   if (!offer) {
     const left = questions.total - questions.number;
     return (
@@ -80,9 +83,7 @@ function NextStep({
             ? t("pages.home.left", { count: left })
             : t("pages.home.allAnswered")}
         </BoxHeading>
-        <ContinueLink to="practice">
-          {t(questions.number > 0 ? "pages.test.continue" : "pages.test.start")}
-        </ContinueLink>
+        <ContinueLink to="practice">{practiceText}</ContinueLink>
       </>
     );
   }
@@ -91,7 +92,7 @@ function NextStep({
     return (
       <>
         <BoxHeading>{todayText(t, offer, done)}</BoxHeading>
-        <ContinueLink to="practice">{t("pages.home.practice")}</ContinueLink>
+        <ContinueLink to="practice">{practiceText}</ContinueLink>
       </>
     );
   }

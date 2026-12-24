@@ -127,13 +127,13 @@ test.each<[string, Partial<Progress>, string[], number | null]>([
       newCardLimit: 5,
       ...done(3),
     },
-    ["Today: 3 / 6 cards", "Left: 2 new words, 1 to repeat", "Start"],
+    ["Today: 3 / 6 cards", "Left: 2 new words, 1 to repeat", "Continue"],
     50,
   ],
   [
     "only due cards",
     { cards: { "eins-001": { box: 1, due: TODAY } }, cardDay: GOAL_REACHED, ...done(10) },
-    ["Today: 10 / 11 cards", "Left: 1 to repeat", "Start"],
+    ["Today: 10 / 11 cards", "Left: 1 to repeat", "Continue"],
     (10 / 11) * 100,
   ],
   [
@@ -235,7 +235,7 @@ test("one press starts the session, and the events name the deck of each card", 
 
   expect(heading().textContent).toBe("Session finished");
   expect(screen.getByText("Mixed deck: 5 cards")).toBeDefined();
-  expect(screen.getByText("Cards practiced in all decks: 5 / 5")).toBeDefined();
+  expect(screen.getByText("Words practiced in all decks: 5 / 5")).toBeDefined();
   wait();
   await user.click(screen.getByRole("link", { name: "See all decks" }));
   expect(router.state.location.pathname).toBe(LIST);

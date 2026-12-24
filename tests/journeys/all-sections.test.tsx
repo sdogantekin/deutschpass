@@ -120,7 +120,7 @@ test("a new visitor: first question, practice, a state, an exam, cards, and the 
   await open(tab, "/en");
   expect(h2(tab)).toBe("You have finished today's cards!");
   const left = 310 - answered.size;
-  tab.click(link(tab, "Practice questions"));
+  tab.click(link(tab, "Continue practicing"));
   await seesHeading(tab, `Question 1 of ${left}`);
 
   // The next day.
@@ -191,7 +191,7 @@ test("progress of version 2 shows on all pages, and a practice answer saves it a
 
   await open(tab, "/en");
   expect(h2(tab)).toBe("You have finished today's cards!");
-  tab.click(link(tab, "Practice questions"));
+  tab.click(link(tab, "Continue practicing"));
   await seesHeading(tab, `Question 1 of ${310 - 32}`);
   const id = answer(tab, true);
   expect(progressV2.results).not.toHaveProperty(id);

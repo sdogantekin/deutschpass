@@ -42,7 +42,9 @@ export function FlashcardSummary({
   const offer = cardsForToday(ALL_CARDS, progress, today);
   // A round never leads to another one.
   const step = nextStep(practice ? 0 : report.hardIds.length, offer);
-  const isGoalReached =
+  // The goal is about new cards, so there can still be cards to repeat.
+  const isDayDone =
+    offer.due === 0 &&
     newCardsLeft(progress.cardDay, progress.newCardLimit, today) === 0;
   const dueTomorrow = deckStats(ALL_CARDS, progress.cards, addDays(today, 1)).due;
   const isOnlyNewTomorrow =
@@ -58,16 +60,13 @@ export function FlashcardSummary({
         {t(practice ? "pages.deck.practice.done" : "pages.deck.report.heading")}
       </h2>
       {/* A result, so it is here, whatever the next step is. */}
-      {isGoalReached && (
-        <p className="mt-1 font-bold">{t("pages.deck.done.goalHeading")}</p>
+      {isDayDone && !practice && (
+        <p className="mt-1 font-bold">{t("pages.b1.done")}</p>
       )}
       {practice ? (
-        <>
-          <p className="mt-1">
-            {t("pages.deck.practice.words", { count: report.cards })}
-          </p>
-          <p className="mt-2">{t("pages.deck.practice.unchanged")}</p>
-        </>
+        <p className="mt-1">
+          {t("pages.deck.practice.words", { count: report.cards })}
+        </p>
       ) : (
         <SessionResult
           report={report}
@@ -81,10 +80,16 @@ export function FlashcardSummary({
       {/* With cards left for today, the number would be true only without them. */}
       {step !== "more_cards" && !isOnlyNewTomorrow && (
         <p className="mt-4">
-          {t("pages.deck.report.tomorrow", { count: dueTomorrow })}
+          {t(
+            practice && dueTomorrow > 0
+              ? "pages.deck.practice.tomorrow"
+              : "pages.deck.report.tomorrow",
+            { count: dueTomorrow },
+          )}
         </p>
       )}
-      {step === "tomorrow" && (
+      {/* After a round, the number of cards says enough. */}
+      {step === "tomorrow" && !(practice && dueTomorrow > 0) && (
         <p className={`font-bold ${isOnlyNewTomorrow ? "mt-4" : "mt-2"}`}>
           {isOnlyNewTomorrow
             ? t("pages.deck.report.onlyNewTomorrow")

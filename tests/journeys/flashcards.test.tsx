@@ -297,7 +297,7 @@ test("progress of M1 is kept: the exam goes on, study starts at question 1, and 
   expect(tab.text()).toContain("32 / 310 questions");
   await tab.goTo("/en/test/results");
   await waitFor(() =>
-    expect(tab.text()).toContain("1 exam simulation so far: 22 of 33 correct."),
+    expect(tab.text()).toContain("Passed22 of 33 correct"),
   );
   await tab.goTo("/en");
   expect(localStorage.getItem(KEY)).toBe(V1); // reading writes nothing
