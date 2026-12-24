@@ -1265,7 +1265,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **`/b1/tips/:slug`:** trick, rules, typical mistake, ready phrases with one copy button each, links to decks, and the main button "Try 5 questions" in the sticky bar. The first part is prerendered completely.
   - **Exercises** replace the tip on the same page, like a card session: no own URL, one row with the arrow back to the tip, the bar, and "2 / 5". One try per exercise. After the answer: right or wrong as text and sign, the right answer, the explanation, "Next". Focus moves as in D17.
   - **Result:** "4 / 5 right". Main action: the next tip in the list that is not done, or the list if all are done. Quiet: try again, back to the tip.
-  - **In memory:** `tip-session.ts` uses `createStore` with `{ slug, position, answers: string[] }`. It survives a language switch, but not a reload. Parts already placed in an unfinished `build` are lost with a language switch. Opening another tip or finishing ends it. It starts only with the button.
+  - **In memory:** `tip-session.ts` uses `createStore` with `{ slug, position, answers: string[] }`. It survives a language switch, but not a reload. Parts already placed in an unfinished `build` are lost with a language switch. Opening another tip or finishing ends it. It starts only with the button. The arrow back to the tip keeps the round open, so that the user can look up a rule; the button then says at which question it goes on (orchestrator).
 - Consequences: The dev server needs a restart after a new tip, because of `FACTS`. Tests must not expect a fixed number of tips.
 - Date: 2026-12-24 (layout: human, details: architect)
 
@@ -1299,5 +1299,6 @@ Format for each entry: Context, Decision, Consequences, Date.
   - The three pilots together must use all 4 kinds of exercises, a table with 2 and one with 3 columns, and phrases.
   - Until M3-08 nothing links to the tips. For checkpoint 1 the human gets the address `/tr/b1/tips`.
   - **Proposal for the events** (`product-analyst` decides): `section` becomes `group` with the values of `TIP_GROUPS`. `tip_completed` fires at the fifth answer, also when repeated, with `slug` and `correct` (0 to 5). A new event `tip_exercises_started` with `slug` fires at the button and is a better base for a completion rate than `tip_opened`, which would miss or double-count direct visits and reloads. `phrase_copied` stays.
+  - **Decided by `product-analyst`** (2026-12-24): `group` is dropped, and `wrong` (ids of the exercises) replaces `correct`. `docs/tracking-plan.md` counts, not the proposal above.
 - Consequences: The saved data changes only in M3-04.
 - Date: 2026-12-24 (architect)

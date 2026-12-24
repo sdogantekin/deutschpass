@@ -311,7 +311,7 @@ Source: 20 topic sheets from the human (2026-12-24), one tip each. They are scre
 | M3-05 | Tips 02 to 08 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |
 | M3-06 | Tips 09 to 13 | `content-engineer` | PLANNED | 0 | As M3-02 | Reviewer: `content-verifier` |
 | M3-07 | Tips 15 to 19 | `content-engineer` | PLANNED | 0 | As M3-02; 15 to 18 link to the matching decks | Reviewer: `content-verifier` |
-| M3-08 | Entry points | `frontend-dev` | PLANNED | 0 | "Coming soon" is gone on home, B1, and About. | Reviewers: code, UI |
+| M3-08 | Entry points | `frontend-dev` | PLANNED | 0 | "Coming soon" is gone on home, B1, and About. | Reviewers: code, UI, `product-analyst` (`module_selected` for the tips row) |
 | M3-09 | Tests of the whole flow, metrics | `qa-tester` | PLANNED | 0 | Migration, exercise logic, flow in both languages. | |
 | | **Checkpoint 2: the human approves M3** | | | | | |
 

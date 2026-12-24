@@ -26,11 +26,14 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Studied-before share (M2b) | Visits with at least one `flashcard_session_started` with `due_count` above 0, divided by visits with at least one `flashcard_session_started`, per week | `flashcard_session_started` | Yes, per visit, but only as a sign that people come back |
 | Beyond-goal share (M2b) | Visits with at least one `flashcard_session_started` with `beyond_goal = true`, divided by visits with at least one `flashcard_session_started` with `new_count` above 0, per week | `flashcard_session_started` | Yes, per visit |
 | Practice follow rate (M2b) | `flashcard_session_completed` with `next_step = "practice"` that is followed in the same visit by `flashcard_practice_started`, before the next `flashcard_session_started`, divided by all `flashcard_session_completed` with `next_step = "practice"`, per week | `flashcard_session_completed`, `flashcard_practice_started`, `flashcard_session_started` | Yes, per completed session |
-| Tip read rate | `tip_completed` divided by `tip_opened` | `tip_opened`, `tip_completed` | Yes, per tip opening |
+| Exercise start rate (planned, M3) | `tip_opened` that is followed in the same visit by at least one `tip_exercises_started` with the same `slug`, divided by all `tip_opened`, per week | `tip_opened`, `tip_exercises_started` | Yes, per tip and visit |
+| Exercise completion rate (planned, M3) | `tip_completed` divided by `tip_exercises_started`, per week | `tip_exercises_started`, `tip_completed` | Yes, per round of exercises |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
 
 Replaced on 2026-12-22 (approved by the human): "Activation" and "Weekly flashcard sessions per active visitor", because both needed to recognize people across page loads.
+
+Replaced on 2026-12-24 (M3): "Tip read rate" (`tip_completed` divided by `tip_opened`). A tip is done after its exercises (D57), so the rate would not have shown reading. It also mixed two problems with different solutions: people do not start the exercises, or they do not finish them.
 
 Limits of the measurable metrics:
 - They count visits, attempts, sessions, or openings, not people. Someone who takes 10 exams counts 10 times.
@@ -49,6 +52,11 @@ Limits of the measurable metrics:
 - **The mixed session cannot be shown to bring people back.** That needs the same person on several days, which this setup cannot see (D5). Do not compare the share between mixed and deck sessions: a mixed session takes the due cards of all decks, so it has due cards more often by design. Compare the weekly share before and after the release, as a hint and not as proof.
 - **Beyond-goal share** depends on the chosen goal: a goal of 5 is easier to pass than one of 30. The goal is not sent.
 - **Practice follow rate** counts who started a round, not who finished it or learned from it. All steps happen in one visit, because a reload ends the session, so joining by visit is safe here.
+
+- **Changes planned with M3:** `tip_exercises_started` also counts for the home activation rate and for the first question follow rate, like `flashcard_rated` and `flashcard_session_started`. Otherwise people who use only the tips would look inactive.
+- **Exercise start rate** is a lower bound. A reload counts as a new opening, and people who only read are not a failure: the tip can have helped them. Whether somebody read a tip cannot be measured. Search engines that run the page can add openings.
+- **Exercise completion rate:** every round counts, also a repeated one. Use event totals from the same time window. A reload ends a round without an event.
+- **Tips:** 20 tips share the events, so most tips will have fewer than 30 for a long time. Compare single tips only above that number, and until then groups of tips. The group is in the content file of the tip.
 
 ## Events
 
@@ -94,9 +102,12 @@ Exact rules and allowed values are in "M2 event details".
 ### B1 tips
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `tip_opened` | User opens a tip page | `slug`, `section` | planned |
-| `tip_completed` | User reaches the end of a tip or marks it read | `slug` | planned |
-| `phrase_copied` | User copies a phrase block | `slug` | planned |
+| `tip_opened` | A tip is on the screen for the first time in this visit | `slug` | planned (M3-03) |
+| `phrase_copied` | A ready phrase was copied with its button | `slug` | planned (M3-03) |
+| `tip_exercises_started` | User starts a round of exercises with the button | `slug` | planned (M3-04) |
+| `tip_completed` | User answers the last exercise of a round | `slug`, `wrong`: ids of the exercises answered wrong | planned (M3-04) |
+
+Exact rules and allowed values are in "M3 event details".
 
 ## M0 event details
 
@@ -124,9 +135,9 @@ type M0Events = {
   | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards, and `citizenship_test` for a running exam or practice questions (D47) |
   | `first_question` | one of the two links under "What would you like to do next?" after the first question is answered (D52). `module` is `citizenship_test` or `b1`, the section the user chose |
 
-  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. After `first_question`, only the page of the section opens and nothing starts by itself (D52). **Questions:** does the main button get used, does the first question lead into a section, and into which one? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) and the row for tips, which is not a link before M3, send nothing.
+  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. After `first_question`, only the page of the section opens and nothing starts by itself (D52). **Questions:** does the main button get used, does the first question lead into a section, and into which one? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) and the row for tips, which is not a link before M3-08, send nothing. **Planned with M3-08:** the row for tips becomes a link and sends `section` with `module = "b1"`, like the other rows.
 - **No property for the row (M2d).** The event does not say whether the user chose practice, mistakes, the exam simulation, or the heading. The next event often shows it: `question_answered`, `review_session_started`, or `exam_started`. If a visit has none of them, the row stays unknown. This is accepted, because no decision depends on it yet.
-- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has two. Count visits, and look at what follows.
+- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has two (three with M3-08). Count visits, and look at what follows.
 - **No property for "new or returning".** It would describe the saved history of the user.
 - **Accepted gap:** opening a link with a middle click or the context menu is not counted.
 
@@ -364,3 +375,72 @@ There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and 
 No event. The decision would be whether the default of 10 is right, and `new_count` and `beyond_goal` already help with it. A `new_count` above 10 with `beyond_goal = false` is possible only with a goal of 20 or 30, and `beyond_goal = true` shows that the goal was too low for that day. It is a lower bound, because a deck can have few new cards left and other sessions use up the goal. An event would count changes, including people who try out the setting, and could not say what share of users changed it.
 
 **Accepted gap:** a lower goal of 5 cannot be told apart from a goal that is partly used up. If the median `duration_sec` or the completion rate suggests that sessions are too long, look at this again.
+
+## M3 event details
+
+Planned. All properties are required, and no others are allowed. The tip is defined in D54, the pages and the round of exercises in D56, "done" in D57.
+
+```ts
+type M3Events = {
+  tip_opened: { slug: string }; // slug of an existing tip, for example "satzbau"
+  phrase_copied: { slug: string };
+  tip_exercises_started: { slug: string };
+  tip_completed: {
+    slug: string;
+    wrong: string[]; // 0 to 5 different exercise ids of this tip, for example ["satzbau-2"], in the order of the tip
+  };
+};
+```
+
+### Rules for all M3 events
+- `slug` and the exercise ids come from the content file, never from the URL text. An unknown slug sends nothing.
+- Nothing fires during prerendering, on a UI language switch, when saved progress is read, or for a change from another tab.
+- `tip_opened` is the only event that is sent without an action of the user on the page. The other three are sent because of a tap or a key.
+- Never call `track()` inside the update function of a state or a store. React can run such a function twice.
+- Events fire also when progress cannot be saved (D21).
+- Never send the chosen answer, the text of a phrase, the number of tips done, whether this tip was done before, or the day on which it was done.
+
+| Situation | Event |
+|-----------|-------|
+| User opens a tip from the list, a link, a search engine, or the address bar | `tip_opened` |
+| Language switch, back and forward, or coming back from the exercises, the list, or another tip | none, the tip was already opened in this visit |
+| Reload of a tip page | `tip_opened`, because a reload starts a new visit |
+| User opens the list of tips | none |
+| User taps "Try 5 questions" and a new round begins | `tip_exercises_started` |
+| The button only leads back to a round that is still open | none |
+| User taps "Try again" on the result | `tip_exercises_started`, a new round |
+| Answers 1 to 4 | none |
+| User answers the last exercise, right or wrong | `tip_completed` |
+| The result is shown, or shown again after a language switch | none |
+| User leaves halfway, or reloads | none, the round has a start without an end |
+| User goes on to the next tip | `tip_opened` for that tip, if it was not opened in this visit |
+| User opens a deck from a tip | none. A session in the deck sends its own events |
+
+### `tip_opened` (M3-03)
+- **Decision it supports:** which topics get more tips or a better place in the list. With `tip_exercises_started`, it separates two problems: few people find the tips, or the tip page does not lead to the exercises.
+- **Fires:** in an effect of the tip page after hydration, once per `slug` and visit. A set of slugs in memory, outside the component, remembers what was sent: check it, add the slug, then call `track()`. This also covers the double effects of React StrictMode, a language switch, and a page that is mounted again. Do not use a ref or a state for it, because a new mount forgets them.
+- **Must not fire:** for `NotFoundMessage`, or when a link is only shown, touched, or loaded in advance.
+- **Look at it again in M4:** if page views are switched on, they can replace this event.
+
+### `phrase_copied` (M3-03)
+- **Decision it supports:** whether more tips get ready phrases.
+- **Fires:** once per tap on a copy button, after the browser has confirmed the copy. The second click of a double click is ignored.
+- **Must not fire:** when copying fails, or when the user selects and copies text without the button.
+- **Reporting:** count visits with at least one `phrase_copied` per tip, divided by visits with `tip_opened` for the same tip. Do not count single copies, because one person may copy a whole list.
+
+### `tip_exercises_started` (M3-04)
+- **Decision it supports:** whether the button and the length of the tip page need work (few starts), or the exercises do (few completions). It is the denominator of the exercise completion rate.
+- **Fires:** once in the click handler that creates a new round, after it was created. This includes "Try again".
+- **Must not fire:** when the exercises are shown again after a language switch, or when an open round goes on.
+
+### `tip_completed` (M3-04)
+- **Decision it supports:** which exercise needs a better text, better options, or a check for a second right answer (an unusually high share in `wrong`), and which tip explains its topic badly. It is the numerator of the exercise completion rate.
+- **Fires:** once in the handler of the last answer, together with `completeTip` (D57), also if the tip was done before. For the kind `build`, this is the tap on "Check". Check that this exercise has no answer yet before saving it, so that a double tap sends nothing twice.
+- **Must not fire:** on "Next", or when the result is shown.
+- **`wrong`:** empty if all answers were right. The number of right answers is 5 minus its length, so no second property is needed.
+- **Reporting:** for the difficulty of an exercise, use only the first `tip_completed` per tip and visit, because the answers are known in a repeated round. People who stop halfway are missing, so an exercise that makes people give up shows in the completion rate, not in `wrong`.
+
+### Not tracked
+- **The group of a tip:** it follows from `slug`.
+- **Each single answer:** it would send five events per round, and `wrong` already names the exercises.
+- **The next step on the result:** the following `tip_opened` or `tip_exercises_started` shows it.
