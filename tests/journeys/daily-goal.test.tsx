@@ -300,7 +300,7 @@ test.each([
   expect(saved()).toEqual({
     ...emptyProgress(),
     ...user.progress,
-    version: 3,
+    version: 4,
     cards: { ...old, ...added },
     cardDay: { day: "2026-12-23", ...user.day },
     cardsByDay: { "2026-12-23": 10 }, // no number is made up for earlier cards

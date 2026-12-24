@@ -76,8 +76,8 @@
     "hint": "Cards to repeat come on top.",
     "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
   },
-  "streak_one": "{{count}} day with word cards",
-  "streak_other": "{{count}} days in a row with word cards",
+  "streak_one": "You practiced on {{count}} day",
+  "streak_other": "You practiced {{count}} days in a row",
   "states": {
     "bw": "Baden-Württemberg",
     "by": "Bavaria",
@@ -121,12 +121,12 @@
       "free": "Free. No account.",
       "sections": {
         "test": "Official questions, explained in English. You pass with 17 of 33.",
-        "b1": "Learn words with cards. Exam tips are coming soon."
+        "b1": "Learn words with cards, and rules with mini lessons."
       },
       "question": "Try a question",
       "choose": "What would you like to do next?",
       "toTest": "Prepare for the citizenship test",
-      "toB1": "Learn B1 words",
+      "toB1": "Prepare for German B1",
       "returning": "Home page",
       "label": {
         "place": "Where you left off",
@@ -156,8 +156,7 @@
       "mistakesCount_other": "{{count}} questions",
       "examFacts": "33 questions, 60 min",
       "words": "{{number}} / {{total}} words",
-      "tips": "Exam tips",
-      "soon": "Coming soon"
+      "flashcards": "Vocabulary flashcards"
     },
     "test": {
       "title": "Citizenship test (Einbürgerungstest) | Deutschpass",
@@ -332,17 +331,16 @@
       "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "Deutsch B1: vocabulary flashcards | Deutschpass",
-      "description": "Vocabulary flashcards by topic for the German B1 exam, with English translations and example sentences.",
+      "title": "Deutsch B1: flashcards and mini lessons | Deutschpass",
+      "description": "Vocabulary flashcards by topic and mini lessons for the German B1 exam, explained in English.",
       "heading": "Deutsch B1",
-      "subtitle": "Vocabulary flashcards",
       "streak_one": "{{count}} day",
       "streak_other": "{{count}} days in a row",
       "week": {
         "label": "This week",
         "done": "practiced",
         "today": "today",
-        "open": "no cards"
+        "open": "no cards or lessons"
       },
       "today_one": "Today: {{number}} card",
       "today_other": "Today: {{number}} cards",
@@ -353,7 +351,7 @@
       "done": "You have finished today's cards!",
       "nothingDue": "You have no cards to repeat today.",
       "continue": "Continue",
-      "decks": "Decks",
+      "decks": "Word decks",
       "started": "Words practiced:"
     },
     "deck": {
@@ -455,12 +453,78 @@
       "heading": "Mixed deck",
       "intro": "Words from all topics, mixed."
     },
+    "tips": {
+      "title": "German B1 mini lessons | Deutschpass",
+      "description": "Mini lessons for B1 German: key tricks, short rules, example sentences, and exercises, explained in English.",
+      "heading": "Mini lessons",
+      "subtitle": "Short rules, examples, and questions",
+      "groups": {
+        "sentences": "Building sentences",
+        "verbs": "Verbs and tenses",
+        "cases": "Cases, adjectives, prepositions",
+        "topics": "Everyday topics",
+        "writing-speaking": "Writing and speaking"
+      },
+      "done": "{{number}} / {{total}} done",
+      "first": "Your first mini lesson",
+      "next": "Your next mini lesson",
+      "start": "Start the lesson"
+    },
+    "tip": {
+      "title": "{{tip}} | Deutsch B1 | Deutschpass",
+      "description": "{{description}}",
+      "trick": "Key trick",
+      "mistake": "Common mistake",
+      "wrong": "Wrong",
+      "right": "Right",
+      "phrases": "Ready phrases",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Copying did not work. The sentence is selected, so you can copy it yourself.",
+      "decks": "Words for this topic",
+      "done": "Done",
+      "start_one": "Try {{count}} question",
+      "start_other": "Try {{count}} questions",
+      "continue": "Go on with question {{number}}",
+      "back": "Back to the lesson",
+      "exercise": {
+        "gap": "Fill the gap",
+        "build": "Build the sentence",
+        "mistake": "Where is the mistake? Tap the word",
+        "reply": "What do you answer?",
+        "blank": "gap",
+        "sentence": "Your sentence",
+        "words": "Words",
+        "place": "place {{number}}, take back",
+        "placed": "{{word}}: put in place {{number}}",
+        "takenBack": "{{word}}: taken back",
+        "check": "Check",
+        "right": "Right!",
+        "wrong": "Not quite",
+        "rightSentence": "Right sentence",
+        "alsoRight": "This works too",
+        "next": "Next",
+        "toResult": "See the result",
+        "wrongWord": "this was the wrong word",
+        "yourChoice": "your choice"
+      },
+      "result": {
+        "score": "{{number}} / {{total}} right",
+        "all": "Great, you got them all!",
+        "most": "Nice, you got most of them.",
+        "few": "Take a quick look at the rules, then try again.",
+        "toRules": "Look at the rules",
+        "allDone": "You have finished all mini lessons!",
+        "toList": "All mini lessons",
+        "again": "Try again"
+      }
+    },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
       "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
-      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards for Deutsch B1. Practical tips are coming soon.",
+      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards and mini lessons for Deutsch B1.",
       "requirementsHeading": "Requirements for citizenship",
       "requirements": "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.",
       "bamf": "Official information: BAMF (in German)",

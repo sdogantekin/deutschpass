@@ -1,0 +1,181 @@
+{
+  "slug": "passiv",
+  "group": "verbs",
+  "order": 6,
+  "status": "draft",
+  "title": { "tr": "Passiv: edilgen cümle", "en": "Passiv: the passive" },
+  "description": {
+    "tr": "Kimin yaptığını değil, ne yapıldığını anlatmak: wird, wurde, muss ... werden.",
+    "en": "Saying what is done, not who does it: wird, wurde, muss ... werden."
+  },
+  "trick": {
+    "tr": "Türkçedeki “-iliyor” ekinin işini Almancada [werden] yapar: [wird repariert] = tamir ediliyor, [wurde repariert] = tamir edildi.",
+    "en": "English says “is being repaired”, German says [wird repariert]. If something is being done, use [werden], not [sein]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[werden] + Partizip II", "en": "[werden] + participle" },
+      "text": {
+        "tr": "Kimin yaptığı bilinmiyorsa ya da önemli değilse edilgen kullan. [werden] çekilir, Partizip II ([gebaut] gibi) en sona gider.",
+        "en": "Use the passive if it is not known or not important who does it. [werden] changes with the person, and the participle (like [gebaut]) goes to the end."
+      },
+      "examples": [
+        {
+          "de": "Hier [wird] ein neuer Spielplatz [gebaut].",
+          "tr": "Burada yeni bir oyun parkı yapılıyor.",
+          "en": "A new playground is being built here."
+        },
+        {
+          "de": "Die Pakete [werden] am Vormittag [geliefert].",
+          "tr": "Paketler öğleden önce teslim ediliyor.",
+          "en": "The parcels are delivered in the morning."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Geçmişte: [wurde]", "en": "In the past: [wurde]" },
+      "text": {
+        "tr": "[wurde] + Partizip II geçmiş için en kısa yoldur. Perfekt biçiminde sona [worden] gelir, burada [geworden] denmez.",
+        "en": "[wurde] plus the participle is the shortest way to talk about the past. In the Perfekt, [worden] stands at the end, not [geworden]."
+      },
+      "table": {
+        "columns": [{"tr": "Zaman", "en": "Tense"}, {"tr": "Örnek", "en": "Example"}],
+        "rows": [
+          ["Präsens", "wird gebaut"],
+          ["Präteritum", "wurde gebaut"],
+          ["Perfekt", "ist gebaut worden"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Mein Fahrrad [wurde] letzte Nacht [gestohlen].",
+          "tr": "Dün gece bisikletim çalındı.",
+          "en": "My bike was stolen last night."
+        },
+        {
+          "de": "Die Heizung [ist] endlich [repariert worden].",
+          "tr": "Kalorifer nihayet tamir edildi.",
+          "en": "The heating has finally been repaired."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Modal fiille: ... [werden]", "en": "With a modal verb: ... [werden]" },
+      "text": {
+        "tr": "Kurallarda ve talimatlarda bu biçimi sık görürsün. Modal fiil çekilir, sonda Partizip II + [werden] durur.",
+        "en": "You often see this form in rules and instructions. The modal verb changes with the person, and the participle plus [werden] stands at the end."
+      },
+      "examples": [
+        {
+          "de": "Der Müll [muss] heute [rausgebracht werden].",
+          "tr": "Çöpün bugün dışarı çıkarılması gerekiyor.",
+          "en": "The rubbish has to be taken out today."
+        },
+        {
+          "de": "Diese Tür [darf] nicht [geöffnet werden].",
+          "tr": "Bu kapının açılması yasak.",
+          "en": "This door must not be opened."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Kim yaptı? Sonuç ne?", "en": "Who did it? What is the result?" },
+      "text": {
+        "tr": "Yapan kişiyi [von] +\u00a0Dat. (Dativ) ile eklersin. Sonuçtaki durumu ise [sein] anlatır: [wird geschlossen] kapatılıyor, [ist geschlossen] kapalı.",
+        "en": "Add the person who does it with [von] +\u00a0Dat. (dative). [sein] describes the result: [wird geschlossen] is the action, [ist geschlossen] means it is closed now."
+      },
+      "examples": [
+        {
+          "de": "Das Fest [wird von den Eltern organisiert].",
+          "tr": "Şenlik veliler tarafından düzenleniyor.",
+          "en": "The party is organised by the parents."
+        },
+        {
+          "de": "Das Schwimmbad [ist] heute [geschlossen].",
+          "tr": "Yüzme havuzu bugün kapalı.",
+          "en": "The swimming pool is closed today."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Hier [ist] jeden Montag der Müll abgeholt.",
+    "right": "Hier [wird] jeden Montag der Müll abgeholt.",
+    "why": {
+      "tr": "Çöp her pazartesi toplanıyor, yani bir iş yapılıyor: [werden]. [sein] yalnızca sonucu anlatır: [ist abgeholt] = alınmış, artık yok.",
+      "en": "The rubbish is collected every Monday, so something is being done: [werden]. [sein] only describes the result: [ist abgeholt] means it is gone."
+    }
+  },
+  "exercises": [
+    {
+      "id": "passiv-1",
+      "kind": "gap",
+      "de": "In unserer Straße ___ neue Wohnungen gebaut.",
+      "answer": "werden",
+      "distractors": ["wird", "haben"],
+      "meaning": {
+        "tr": "Bizim sokakta yeni daireler yapılıyor.",
+        "en": "New flats are being built in our street."
+      },
+      "explanation": {
+        "tr": "Daireler kendisi bir şey yapmıyor, yapılıyor: [werden] + [gebaut]. [neue Wohnungen] çoğul olduğu için [wird] olmaz.",
+        "en": "The flats do not build anything, they are built: [werden] + [gebaut]. [neue Wohnungen] is plural, so [wird] does not fit."
+      }
+    },
+    {
+      "id": "passiv-2",
+      "kind": "gap",
+      "de": "Der Mietvertrag wurde gestern ___.",
+      "hint": "unterschreiben",
+      "answer": "unterschrieben",
+      "distractors": ["unterschreiben", "unterschreibt"],
+      "meaning": {
+        "tr": "Kira sözleşmesi dün imzalandı.",
+        "en": "The rental contract was signed yesterday."
+      },
+      "explanation": {
+        "tr": "[wurde] ile sonda Partizip II durur: [unterschrieben]. “İmzalandı” demiş olursun.",
+        "en": "With [wurde], the participle stands at the end: [unterschrieben]. It means “was signed”."
+      }
+    },
+    {
+      "id": "passiv-3",
+      "kind": "reply",
+      "de": "Warum fährst du heute mit dem Bus?",
+      "answer": "Mein Fahrrad wird gerade repariert.",
+      "distractors": ["Mein Fahrrad repariert gerade.", "Mein Fahrrad wird gerade reparieren."],
+      "meaning": {
+        "tr": "Bugün neden otobüsle gidiyorsun?",
+        "en": "Why are you taking the bus today?"
+      },
+      "explanation": {
+        "tr": "Bisiklet tamir etmez, tamir edilir: [wird repariert]. [wird reparieren] ise “tamir edecek” demek olurdu.",
+        "en": "The bike does not repair anything, it is being repaired: [wird repariert]. [wird reparieren] would mean “will repair”."
+      }
+    },
+    {
+      "id": "passiv-4",
+      "kind": "mistake",
+      "wrong": "Das Paket ist gestern geliefert [geworden].",
+      "right": "Das Paket ist gestern geliefert [worden].",
+      "meaning": { "tr": "Paket dün teslim edildi.", "en": "The parcel was delivered yesterday." },
+      "explanation": {
+        "tr": "Edilgen cümlede başka bir Partizip II, burada [geliefert], varsa [ge-] düşer: [worden].",
+        "en": "In the passive, there is already another participle, here [geliefert]. Then [ge-] is dropped: [worden]."
+      }
+    },
+    {
+      "id": "passiv-5",
+      "kind": "build",
+      "right": ["wo | muss | das Formular | abgegeben | werden?"],
+      "meaning": {
+        "tr": "Form nereye teslim edilmeli?",
+        "en": "Where does the form have to be handed in?"
+      },
+      "explanation": {
+        "tr": "[muss] soru kelimesinden sonra gelir. Sonda önce [abgegeben], sonra [werden] durur.",
+        "en": "[muss] follows the question word. At the end, [abgegeben] comes first, then [werden]."
+      }
+    }
+  ]
+}

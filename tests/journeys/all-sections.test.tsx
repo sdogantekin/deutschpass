@@ -163,9 +163,9 @@ async function openAllPages(tab: Tab) {
   }
 }
 
-const NEW_IN_V3 = { version: 3, cardsByDay: {} };
+const NEW_FIELDS = { version: 4, cardsByDay: {}, tips: {} };
 
-test("progress of version 1 shows on all pages, and an exam answer saves it as version 3", async () => {
+test("progress of version 1 shows on all pages, and an exam answer saves it as version 4", async () => {
   vi.setSystemTime(new Date("2026-12-23T19:10"));
   const raw = JSON.stringify(progressV1);
   localStorage.setItem(KEY, raw);
@@ -183,7 +183,7 @@ test("progress of version 1 shows on all pages, and an exam answer saves it as v
   answers[9] = 0;
   expect(saved()).toEqual({
     ...progressV1,
-    ...NEW_IN_V3,
+    ...NEW_FIELDS,
     exam: { ...progressV1.exam, answers },
     study: { scope: "general", positions: { general: 0, state: 0 } },
     cards: {},
@@ -193,7 +193,7 @@ test("progress of version 1 shows on all pages, and an exam answer saves it as v
   expect(localStorage.getItem(`${KEY}.backup`)).toBeNull();
 });
 
-test("progress of version 2 shows on all pages, and a practice answer saves it as version 3", async () => {
+test("progress of version 2 shows on all pages, and a practice answer saves it as version 4", async () => {
   vi.setSystemTime(new Date("2026-12-23T19:10"));
   const raw = JSON.stringify(progressV2);
   localStorage.setItem(KEY, raw);
@@ -209,15 +209,15 @@ test("progress of version 2 shows on all pages, and a practice answer saves it a
   expect(progressV2.results).not.toHaveProperty(id);
   expect(saved()).toEqual({
     ...progressV2,
-    ...NEW_IN_V3,
+    ...NEW_FIELDS,
     results: { ...progressV2.results, [id]: { correct: 1, wrong: 0, streak: 1 } },
   });
   expect(localStorage.getItem(`${KEY}.backup`)).toBeNull();
 });
 
 /** Data in the right form, but with questions, cards, or days that do not fit. */
-const V3 = { ...emptyProgress(), ...(progressV2 as object), version: 3, cardsByDay: {} } as Progress;
-const [attempt] = V3.attempts;
+const FULL = { ...emptyProgress(), ...(progressV2 as object), ...NEW_FIELDS } as Progress;
+const [attempt] = FULL.attempts;
 
 test.each<[string, Partial<Record<keyof Progress, unknown>>, boolean]>([
   ["damaged results", { results: { "gen-001": { correct: -1 } } }, true],
@@ -225,7 +225,7 @@ test.each<[string, Partial<Record<keyof Progress, unknown>>, boolean]>([
   ["a damaged exam", { exam: { ...progressV1.exam, position: 33 } }, true],
   ["damaged days", { cardsByDay: { yesterday: 3 }, cardDay: 5 }, true],
   ["questions that no longer exist", {
-    results: { ...V3.results, "gen-999": { correct: 0, wrong: 1, streak: 0 } },
+    results: { ...FULL.results, "gen-999": { correct: 0, wrong: 1, streak: 0 } },
     bookmarks: ["gen-998"],
     attempts: [{ ...attempt, questionIds: attempt.questionIds.map((id) => `${id}x`) }],
     exam: { ...progressV1.exam, questionIds: progressV1.exam.questionIds.map((id) => `${id}x`) },
@@ -238,7 +238,7 @@ test.each<[string, Partial<Record<keyof Progress, unknown>>, boolean]>([
   }, false],
 ])("with %s, every page opens, and the next change keeps the rest", async (_, fields, isDamaged) => {
   vi.setSystemTime(new Date("2026-12-23T19:10"));
-  const raw = JSON.stringify({ ...V3, ...fields });
+  const raw = JSON.stringify({ ...FULL, ...fields });
   localStorage.setItem(KEY, raw);
   const tab = await reload("/en");
   await openAllPages(tab);
@@ -249,7 +249,7 @@ test.each<[string, Partial<Record<keyof Progress, unknown>>, boolean]>([
   const defaults = Object.fromEntries(
     Object.keys(fields).map((key) => [key, emptyProgress()[key as keyof Progress]]),
   );
-  expect(saved()).toEqual({ ...V3, ...(isDamaged ? defaults : fields), newCardLimit: 20 });
+  expect(saved()).toEqual({ ...FULL, ...(isDamaged ? defaults : fields), newCardLimit: 20 });
   expect(localStorage.getItem(`${KEY}.backup`)).toBe(isDamaged ? raw : null);
 });
 

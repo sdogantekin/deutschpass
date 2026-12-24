@@ -1,0 +1,183 @@
+{
+  "slug": "infinitiv-mit-zu",
+  "group": "sentences",
+  "order": 11,
+  "status": "draft",
+  "title": {
+    "tr": "Infinitiv mit zu: um ... zu, damit",
+    "en": "Infinitiv mit zu: um ... zu, damit"
+  },
+  "description": {
+    "tr": "“Yapmayı unutmak”, “yapmak için”, “yapmadan”: ikinci fiil ne zaman zu ister?",
+    "en": "“To forget to do”, “in order to do”, “without doing”: when the verb needs zu."
+  },
+  "trick": {
+    "tr": "“-mek için” derken kim yapıyor diye bak. Aynı kişiyse [um ... zu] en kısa yoldur, farklı kişilerse [damit] gerekir.",
+    "en": "Look at who does it. For the same person, [um ... zu] (in order to) is the short way. For two different people, you need [damit] (so that)."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[zu] + yalın fiil", "en": "[zu] + basic form" },
+      "text": {
+        "tr": "[versuchen], [vergessen] ya da [es ist schwer] gibi ifadelerden sonra ikinci fiil [zu] ile sona gider. Ayrılan fiilde [zu] araya girer: [abzuschließen].",
+        "en": "After [versuchen], [vergessen], or phrases like [es ist schwer], the second verb goes to the end with [zu]. In separable verbs, [zu] goes in the middle: [abzuschließen]."
+      },
+      "examples": [
+        {
+          "de": "Ich [versuche], weniger Zucker [zu essen].",
+          "tr": "Daha az şeker yemeye çalışıyorum.",
+          "en": "I'm trying to eat less sugar."
+        },
+        {
+          "de": "[Es ist schwer], hier einen Parkplatz [zu finden].",
+          "tr": "Burada park yeri bulmak zor.",
+          "en": "It is hard to find a parking space here."
+        },
+        {
+          "de": "[Vergiss nicht], die Haustür [abzuschließen].",
+          "tr": "Dış kapıyı kilitlemeyi unutma.",
+          "en": "Don't forget to lock the front door."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Modal fiilden sonra [zu] yok", "en": "No [zu] after modal verbs" },
+      "text": {
+        "tr": "[müssen], [können], [wollen] gibi modal fiillerden sonra ikinci fiil [zu] almaz. Karşılaştır:",
+        "en": "After modal verbs like [müssen], [können], or [wollen], the second verb has no [zu]. Compare:"
+      },
+      "examples": [
+        {
+          "de": "Ich [muss] heute das Bad [putzen].",
+          "tr": "Bugün banyoyu temizlemem gerekiyor.",
+          "en": "I have to clean the bathroom today."
+        },
+        {
+          "de": "Ich [habe keine Lust], das Bad [zu putzen].",
+          "tr": "Canım banyoyu temizlemek istemiyor.",
+          "en": "I don't feel like cleaning the bathroom."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Amaç: [um ... zu] ya da [damit]", "en": "Purpose: [um ... zu] or [damit]" },
+      "text": {
+        "tr": "[um ... zu] içinde kişi söylenmez, çünkü ana cümledekiyle aynıdır. [damit] kendi öznesini alır, çekimli fiil sonda durur.",
+        "en": "[um ... zu] does not name a person, because it is the same one as in the main part. [damit] has its own subject, and its verb goes to the end."
+      },
+      "examples": [
+        {
+          "de": "Ich stehe früh auf, [um] in Ruhe [zu frühstücken].",
+          "tr": "Rahat rahat kahvaltı etmek için erken kalkıyorum.",
+          "en": "I get up early to have breakfast in peace."
+        },
+        {
+          "de": "Wir sind leise, [damit] das Baby nicht [aufwacht].",
+          "tr": "Bebek uyanmasın diye sessiziz.",
+          "en": "We are being quiet so that the baby doesn't wake up."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[ohne ... zu], [statt ... zu]", "en": "[ohne ... zu], [statt ... zu]" },
+      "text": {
+        "tr": "[ohne ... zu] “-meden”, [statt ... zu] “-mek yerine” demektir. Burada da iki tarafta aynı kişi vardır.",
+        "en": "[ohne ... zu] means “without doing”, [statt ... zu] means “instead of doing”. Again, both parts are about the same person."
+      },
+      "examples": [
+        {
+          "de": "Er hat unterschrieben, [ohne] den Vertrag [zu lesen].",
+          "tr": "Sözleşmeyi okumadan imzaladı.",
+          "en": "He signed without reading the contract."
+        },
+        {
+          "de": "[Statt zu kochen], sind wir essen gegangen.",
+          "tr": "Yemek yapmak yerine dışarıda yedik.",
+          "en": "Instead of cooking, we went out to eat."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich muss heute früher [zu gehen].",
+    "right": "Ich muss heute früher [gehen].",
+    "why": {
+      "tr": "[müssen] bir modal fiildir, ikinci fiil [zu] olmadan gelir. [zu] ancak [ich versuche] gibi ifadelerden sonra gerekir.",
+      "en": "[müssen] is a modal verb, so the second verb has no [zu]. English says “have to go”, but that “to” is already part of [müssen]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "infinitiv-mit-zu-1",
+      "kind": "gap",
+      "de": "Ich habe vergessen, Milch ___.",
+      "answer": "zu kaufen",
+      "distractors": ["kaufen", "gekauft"],
+      "meaning": { "tr": "Süt almayı unuttum.", "en": "I forgot to buy milk." },
+      "explanation": {
+        "tr": "[vergessen] sonrası ikinci fiil [zu] ile gelir: [zu kaufen]. Türkçedeki “almayı” gibi düşünebilirsin.",
+        "en": "After [vergessen], the second verb takes [zu], just like “to buy” in English: [zu kaufen]."
+      }
+    },
+    {
+      "id": "infinitiv-mit-zu-2",
+      "kind": "gap",
+      "de": "Ich gehe kurz runter, ___ die Post zu holen.",
+      "answer": "um",
+      "distractors": ["damit", "für"],
+      "meaning": {
+        "tr": "Postayı almak için aşağı iniyorum.",
+        "en": "I'm going downstairs for a moment to get the post."
+      },
+      "explanation": {
+        "tr": "İnen de alan da benim, sonda [zu holen] var: [um ... zu]. [damit] bir özne isterdi, [für] ise bir isim.",
+        "en": "The same person goes and gets it, and [zu holen] is at the end: [um ... zu]. [damit] would need a subject, and [für] a noun."
+      }
+    },
+    {
+      "id": "infinitiv-mit-zu-3",
+      "kind": "mistake",
+      "wrong": "Ich schreibe alles auf, [um] mein Mann nichts vergisst.",
+      "right": "Ich schreibe alles auf, [damit] mein Mann nichts vergisst.",
+      "meaning": {
+        "tr": "Kocam bir şey unutmasın diye her şeyi yazıyorum.",
+        "en": "I write everything down so that my husband doesn't forget anything."
+      },
+      "explanation": {
+        "tr": "Yazan benim, unutmayacak olan kocam: iki ayrı kişi. Bu yüzden [damit] gerekir, fiil de çekilir: [vergisst].",
+        "en": "I write, but my husband should not forget: two different people. So you need [damit], and the verb changes with the person: [vergisst]."
+      }
+    },
+    {
+      "id": "infinitiv-mit-zu-4",
+      "kind": "build",
+      "right": [
+        "es ist besser, | den Antrag | persönlich | abzugeben.",
+        "es ist besser, | persönlich | den Antrag | abzugeben."
+      ],
+      "meaning": {
+        "tr": "Başvuruyu elden vermek daha iyi.",
+        "en": "It is better to hand in the application in person."
+      },
+      "explanation": {
+        "tr": "[abgeben] ayrılan bir fiildir, [zu] ortasına girer: [abzugeben]. Bu fiil en sonda durur.",
+        "en": "[abgeben] is a separable verb, so [zu] goes in the middle: [abzugeben]. It stands at the very end."
+      }
+    },
+    {
+      "id": "infinitiv-mit-zu-5",
+      "kind": "reply",
+      "de": "Wozu brauchst du am Samstag das Auto?",
+      "answer": "Um die neuen Möbel abzuholen.",
+      "distractors": ["Um ich die neuen Möbel abhole.", "Für die neuen Möbel abholen."],
+      "meaning": {
+        "tr": "Cumartesi araba sana ne için lazım?",
+        "en": "What do you need the car for on Saturday?"
+      },
+      "explanation": {
+        "tr": "[um ... zu] içinde özne yoktur, bu yüzden [ich] gelmez. “-mek için” derken fiilin önüne [für] konmaz.",
+        "en": "There is no subject inside [um ... zu], so [ich] does not fit. And [für] does not go with a verb like this."
+      }
+    }
+  ]
+}

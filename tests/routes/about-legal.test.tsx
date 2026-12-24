@@ -24,9 +24,9 @@ test.each(LANGUAGES)("About names the source of the questions in %s", (language)
 });
 
 test.each([
-  ["tr", /için sorular, .* B1 için kelime kartları var\. Pratik ipuçları yakında\.$/],
-  ["en", /^It has questions for .* and word cards for .* B1\. Practical tips are coming soon\.$/],
-])("About says in %s that the cards exist and the tips do not", (language, status) => {
+  ["tr", /için sorular, .* B1 için kelime kartları ve mini dersler var\.$/],
+  ["en", /^It has questions for .* and word cards and mini lessons for .* B1\.$/],
+])("About says in %s what there is", (language, status) => {
   openApp(`/${language}/about`);
   const main = within(screen.getByRole("main"));
 

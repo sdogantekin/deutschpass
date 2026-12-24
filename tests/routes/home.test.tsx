@@ -5,6 +5,7 @@ import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { DeckFile } from "../../src/b1/card";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
+import { FACTS } from "../../src/content-facts";
 import { fullProgress } from "../fixtures/progress";
 
 vi.mock("../../src/analytics");
@@ -12,6 +13,11 @@ vi.mock("../../src/analytics");
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
 const MIXED_PAGE = "routes/b1-mixed.tsx";
+const LESSONS = FACTS.tips.length;
+const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
+/** The first lesson is done. */
+const tips = { [LESSON.slug]: "2026-03-09" };
+const allTips = Object.fromEntries(FACTS.tips.map(({ slug }) => [slug, "2026-03-09"]));
 const WRONG = { correct: 0, wrong: 1, streak: 0 };
 const RIGHT = { correct: 1, wrong: 0, streak: 1 };
 
@@ -123,7 +129,7 @@ const NEW_USER = {
     "Vatandaşlık testi",
     "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
     "Deutsch B1",
-    "Kelimeleri kartlarla öğren. Sınav ipuçları yakında.",
+    "Kelimeleri kartlarla, kuralları mini derslerle öğren.",
     "Kendini dene: tek soru",
     "Wie heißt die deutsche Verfassung?",
     "Alman anayasasının adı nedir?",
@@ -135,7 +141,7 @@ const NEW_USER = {
     "Citizenship test",
     "Official questions, explained in English. You pass with 17 of 33.",
     "Deutsch B1",
-    "Learn words with cards. Exam tips are coming soon.",
+    "Learn words with cards, and rules with mini lessons.",
     "Try a question",
     "Wie heißt die deutsche Verfassung?",
     "What is the German constitution called?",
@@ -237,8 +243,8 @@ const answered = (correct: boolean, translation: string) => [
 ];
 
 test.each([
-  ["/en", 3, true, "Your answer is correct.", "en", /^The Grundgesetz was proclaimed/, ["Prepare for the citizenship test", "Learn B1 words"]],
-  ["/tr", 0, false, "Cevabın yanlış. Doğru cevap: Grundgesetz", "tr", /^Grundgesetz 23 Mayıs 1949/, ["Vatandaşlık testine hazırlan", "B1 kelimelerini dene"]],
+  ["/en", 3, true, "Your answer is correct.", "en", /^The Grundgesetz was proclaimed/, ["Prepare for the citizenship test", "Prepare for German B1"]],
+  ["/tr", 0, false, "Cevabın yanlış. Doğru cevap: Grundgesetz", "tr", /^Grundgesetz 23 Mayıs 1949/, ["Vatandaşlık testine hazırlan", "B1 Almancaya hazırlan"]],
 ] as const)("on %s answer %i gets feedback, an explanation, and two ways to go on", async (...args) => {
   const [url, index, correct, feedback, translation, explanation, next] = args;
   await open(url);
@@ -324,7 +330,7 @@ test("without an answer, a language switch keeps the question", async () => {
 
 test.each([
   ["Prepare for the citizenship test", "/en/test", "citizenship_test", "Citizenship test"],
-  ["Learn B1 words", "/en/b1", "b1", "Deutsch B1"],
+  ["Prepare for German B1", "/en/b1", "b1", "Deutsch B1"],
 ])("after the answer, %s leads to %s, and nothing starts by itself", async (name, url, module, title) => {
   const router = await open();
   expect(within(main()).queryByRole("link", { name })).toBeNull();
@@ -354,7 +360,7 @@ test("after the answer, the page of the cards with all decks loads only once it 
   await user.click(answers()[3]);
   await waitFor(() => expect(inAdvance()).toContain("/en-test.js"));
   expect(inAdvance().join()).not.toContain("b1");
-  fireEvent.touchStart(link("Learn B1 words"));
+  fireEvent.touchStart(link("Prepare for German B1"));
   await waitFor(() => expect(inAdvance()).toContain("/en-b1.js"));
 });
 
@@ -375,6 +381,7 @@ test.each<[string, Partial<Progress>, boolean]>([
   ["an answer", { results: results(1) }, true],
   ["an answer for another state", { state: "be", results: { "by-001": RIGHT } }, true],
   ["a card", { cards: cards(1, 0) }, true],
+  ["a tip", { tips: { satzbau: "2026-12-23" } }, true],
   ["a finished exam", { attempts: [attempt] }, true],
   ["a running exam", { exam: examFrom(Date.now()) }, true],
 ])("with %s saved, the user is returning: %#", async (_, progress, isReturning) => {
@@ -485,6 +492,42 @@ test.each<[string, Partial<Progress>, string[], string, "b1" | "citizenship_test
     "/en/test/practice", "citizenship_test",
   ],
   [
+    "only lessons",
+    { tips },
+    ["Your next mini lesson", NEXT.title.en, NEXT.description.en, "Start the lesson"],
+    `/en/b1/lessons/${NEXT.slug}`, "b1",
+  ],
+  [
+    "lessons, and no card left today",
+    { tips, cards: cards(57, 0), cardDay: { day: TODAY, newCards: 10, streak: 4 }, cardsByDay: { [TODAY]: 10 } },
+    ["You have finished today's cards!", NEXT.title.en, NEXT.description.en, "Start the lesson"],
+    `/en/b1/lessons/${NEXT.slug}`, "b1",
+  ],
+  [
+    "lessons, and cards for today",
+    { ...WAITING, results: {}, tips },
+    ["Your cards for today", "Mixed deck", "14 cards: 10 new words, 4 to repeat", "Continue"],
+    "/en/b1/mixed", "b1",
+  ],
+  [
+    "lessons and an answer",
+    { tips, results: results(1) },
+    ["Where you left off", QUESTIONS, "1 question answered, good start!", "Continue"],
+    "/en/test/practice", "citizenship_test",
+  ],
+  [
+    "lessons and a finished exam, but no practice",
+    { tips, attempts: [attempt] },
+    ["Your next step", QUESTIONS, "300 questions left", "Start"],
+    "/en/test/practice", "citizenship_test",
+  ],
+  [
+    "all lessons done, and nothing else",
+    { tips: allTips },
+    ["Your next step", QUESTIONS, "300 questions left", "Start"],
+    "/en/test/practice", "citizenship_test",
+  ],
+  [
     "an exam without a single answer",
     { attempts: [attempt] },
     ["Your next step", QUESTIONS, "300 questions left", "Start"],
@@ -524,7 +567,7 @@ test.each([
   expect(box()[2]).toBe(`${waiting}: ${offer}`);
   expect(link(practice)).toBeDefined();
   const widths = [...main().querySelectorAll<HTMLElement>("[style]")].map((bar) => parseFloat(bar.style.width));
-  expect(widths).toEqual([expect.closeTo((120 / 310) * 100), expect.closeTo((57 / 360) * 100)]);
+  expect(widths).toEqual([expect.closeTo((120 / 310) * 100), expect.closeTo((57 / 360) * 100), 0]);
 
   await user.click(link(test));
   await waitFor(() => expect(router.state.location.pathname).toBe(`${url}/test`));
@@ -549,28 +592,27 @@ test.each<[string, Partial<Progress>, string[]]>([
   [
     "/tr",
     { ...WAITING, results: { ...results(112), "gen-200": WRONG, "gen-201": WRONG }, attempts: [{ ...attempt, score: 16 }, { ...attempt, score: 17 }] },
-    ["Alıştırma 114 / 310 soru", "Yanlışların 2 soru", "Sınav simülasyonu Son: 17 / 33, geçtin", "Kelime kartları 57 / 360 kelime", "Sınav ipuçları Yakında"],
+    ["Alıştırma 114 / 310 soru", "Yanlışların 2 soru", "Sınav simülasyonu Son: 17 / 33, geçtin", "Kelime kartları 57 / 360 kelime", `Mini dersler 0 / ${LESSONS}`],
   ],
   [
     "/en",
     { results: { "gen-200": WRONG }, attempts: [{ ...attempt, score: 17 }, { ...attempt, score: 16 }] },
-    ["Practice 1 / 300 questions", "Your mistakes 1 question", "Exam simulation Last: 16 / 33, goal 17", "Vocabulary flashcards 0 / 360 words", "Exam tips Coming soon"],
+    ["Practice 1 / 300 questions", "Your mistakes 1 question", "Exam simulation Last: 16 / 33, goal 17", "Vocabulary flashcards 0 / 360 words", `Mini lessons 0 / ${LESSONS}`],
   ],
   [
     "/en",
     { results: results(3) },
-    ["Practice 3 / 300 questions", "Exam simulation 33 questions, 60 min", "Vocabulary flashcards 0 / 360 words", "Exam tips Coming soon"],
+    ["Practice 3 / 300 questions", "Exam simulation 33 questions, 60 min", "Vocabulary flashcards 0 / 360 words", `Mini lessons 0 / ${LESSONS}`],
   ],
 ])("on %s the sections show the last exam and their parts: %#", async (url, progress, texts) => {
   save(progress);
   await open(url);
   expect(rows()).toEqual(texts);
-  // Every part is a link, but not the tips, which do not exist yet.
   expect(within(main()).getAllByRole("link").slice(1).map((element) => element.textContent)).toEqual([
     url === "/tr" ? "Vatandaşlık testi" : "Citizenship test",
     ...texts.slice(0, -2),
     "Deutsch B1",
-    texts.at(-2),
+    ...texts.slice(-2),
   ]);
 });
 
@@ -581,6 +623,7 @@ test.each([
   [/^Exam simulation/, "/en/test/exam", "citizenship_test"],
   ["Deutsch B1", "/en/b1", "b1"],
   [/^Vocabulary flashcards/, "/en/b1", "b1"],
+  [/^Mini lessons/, "/en/b1/lessons", "b1"],
 ] as const)("%s leads to %s, with one event", async (name, url, module) => {
   save({ ...WAITING, results: { "gen-200": WRONG } });
   const router = await open();
@@ -589,11 +632,31 @@ test.each([
   expect(events()).toEqual([["module_selected", { module, source: "section" }]]);
 });
 
-test("the days of the week show only once a card was rated", async () => {
+test("the dark box opens the lesson, not its running exercises", async () => {
+  save({ tips });
+  await open();
+  const { startTipSession } = await import("../../src/b1/tip-session");
+  act(() => startTipSession(NEXT.slug, 5));
+  await user.click(link("Start the lesson"));
+  expect(await screen.findByRole("button", { name: "Go on with question 1" })).toBeDefined();
+});
+
+test("the row of the lessons counts the ones that exist", async () => {
+  save({ tips: { ...tips, gone: "2026-03-09" } });
+  await open();
+  expect(link(`Mini lessons 1 / ${LESSONS}`)).toBeDefined();
+});
+
+test("the days of the week show only once a card was rated or a lesson done", async () => {
   const week = () => within(main()).queryByRole("list");
   save({ results: results(3) });
   await open();
   expect(week()).toBeNull();
+  // Also a lesson that does not exist any more.
+  save({ tips: { ...tips, gone: "2026-03-08" } });
+  await open();
+  expect(within(week()!).getAllByRole("listitem")[0].textContent).toBe("MonMonday, practiced");
+  expect(screen.getByText("2 days in a row")).toBeDefined();
   save(WAITING);
   await open();
   expect(within(week()!).getAllByRole("listitem")).toHaveLength(7);

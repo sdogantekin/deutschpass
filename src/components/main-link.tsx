@@ -12,7 +12,11 @@ const PATHS = {
   review: "test/review",
   b1: "b1",
   cards: "b1/mixed",
+  lessons: "b1/lessons",
 };
+
+/** One of the pages above, or a single mini lesson. */
+export type MainPage = keyof typeof PATHS | `b1/lessons/${string}`;
 
 /** The main thing to do on a page: a filled button. Practice and cards start at once. */
 export function MainLink({
@@ -21,14 +25,14 @@ export function MainLink({
   outlined = false,
   children,
 }: {
-  to: keyof typeof PATHS;
+  to: MainPage;
   onClick?: () => void;
   outlined?: boolean; // for the second choice
   children: ReactNode;
 }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
-  const path = `/${language}/${PATHS[to]}`;
+  const path = `/${language}/${to in PATHS ? PATHS[to as keyof typeof PATHS] : to}`;
   // On a slow connection, the page can take seconds.
   const isLoading = useNavigation().location?.pathname === path;
 
@@ -36,8 +40,8 @@ export function MainLink({
     <Link
       to={path}
       // So that the button reacts at once, also on a slow connection. The pages
-      // of the cards bring all decks, so they wait for the finger (D32).
-      prefetch={to === "cards" || to === "b1" ? "intent" : "render"}
+      // of Deutsch B1 bring all decks or lessons, so they wait for the finger (D32).
+      prefetch={path.includes("/b1") ? "intent" : "render"}
       onClickCapture={ignoreSecondClick}
       onClick={(event) => {
         const startsAtOnce = to === "practice" || to === "cards";

@@ -314,7 +314,7 @@ test("progress of M1 is kept: the exam goes on, study starts at question 1, and 
     cardDay: { day: "2026-12-23", newCards: 1, streak: 1 },
     cardsByDay: { "2026-12-23": 1 },
   };
-  expect(saved()).toEqual({ ...emptyProgress(), ...progressV1, ...NEW_FIELDS, version: 3 });
+  expect(saved()).toEqual({ ...emptyProgress(), ...progressV1, ...NEW_FIELDS, version: 4 });
   expect(localStorage.getItem(`${KEY}.backup`)).toBeNull(); // it is not damaged data
 
   // Study mode opens at the first question, then remembers its place.
@@ -430,7 +430,7 @@ test("the same deck in two tabs: each card counts once", async () => {
 
 const FULL: Partial<Progress> = {
   ...(progressV1 as object),
-  version: 3,
+  version: 4,
   study: { scope: "state", positions: { general: 136, state: 4 } },
   cards: {
     [firstCards("arbeit", 1)[0]]: { box: 4, due: "2026-12-23" },
@@ -521,7 +521,7 @@ test("with blocked storage a whole session works until the reload", async () => 
 });
 
 test("data of a newer version stays untouched, also when it arrives during a session", async () => {
-  const newer = JSON.stringify({ version: 4, cards: "another shape" });
+  const newer = JSON.stringify({ version: 5, cards: "another shape" });
   const notice = "Your progress was saved by a newer version of Deutschpass.";
   vi.setSystemTime(new Date("2026-12-23T14:30"));
   const tab = await reload("/en/b1/cards/alltag");

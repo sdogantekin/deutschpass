@@ -3,12 +3,12 @@ import { useT } from "../i18n";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
 
-/** Days in a row with word cards. Nothing without any. */
+/** Days in a row with word cards or mini lessons. Nothing without any. */
 export function Streak() {
   const t = useT();
-  const cardDay = useProgress()?.progress.cardDay ?? null;
+  const progress = useProgress()?.progress;
   const today = useToday();
-  const days = today ? streakOn(cardDay, today) : 0;
+  const days = progress && today ? streakOn(progress, today) : 0;
   if (days === 0) return null;
 
   return (

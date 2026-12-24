@@ -98,8 +98,8 @@ const ALL = ["eins-001", "eins-002", "eins-003", "zwei-001", "zwei-002"];
 const GOAL_REACHED = { day: TODAY, newCards: 10, streak: 1 };
 
 test.each([
-  ["/tr/b1", "Karışık deste", ["Bugün: 4 kart", "3 yeni kelime, 1 tekrar", "Başla"], "Desteler"],
-  ["/en/b1", "Mixed deck", ["Today: 4 cards", "3 new words, 1 to repeat", "Start"], "Decks"],
+  ["/tr/b1", "Karışık deste", ["Bugün: 4 kart", "3 yeni kelime, 1 tekrar", "Başla"], "Kelime desteleri"],
+  ["/en/b1", "Mixed deck", ["Today: 4 cards", "3 new words, 1 to repeat", "Start"], "Word decks"],
 ])("%s starts with the cards of today from all decks", async (url, title, texts, choose) => {
   save({ cards: { ...later("eins-001"), "zwei-001": { box: 1, due: TODAY } } });
   await open(url);
@@ -107,7 +107,7 @@ test.each([
   expect(box()).toEqual(texts);
   expect(
     screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent),
-  ).toEqual([title, choose]);
+  ).toEqual([title, url === "/tr/b1" ? "Mini dersler" : "Mini lessons", choose]);
   expect(track).not.toHaveBeenCalled();
 });
 

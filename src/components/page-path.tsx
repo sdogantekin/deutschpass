@@ -6,10 +6,17 @@ import { MarkGerman } from "./mark-german";
 import type { Section } from "./section-row";
 
 /**
- * "Home › Citizenship test", above the heading of a page below a section (D52).
+ * "Home › Citizenship test", above the heading of a page below a section (D52),
+ * or with `page` also the page above a tip: "Home › Deutsch B1 › Mini lessons".
  * The heading names the page itself. A second click is ignored like in BackLink.
  */
-export function PagePath({ section }: { section: Section }) {
+export function PagePath({
+  section,
+  page,
+}: {
+  section: Section;
+  page?: "tips"; // in the section
+}) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const link = {
@@ -27,9 +34,7 @@ export function PagePath({ section }: { section: Section }) {
           </Link>
         </li>
         <li className="flex items-center gap-x-2">
-          <span aria-hidden="true" className="text-muted">
-            ›
-          </span>
+          <Separator />
           <Link to={`/${language}/${section}`} {...link}>
             {/* One flex item, like in BackLink. */}
             <span>
@@ -37,7 +42,23 @@ export function PagePath({ section }: { section: Section }) {
             </span>
           </Link>
         </li>
+        {page && (
+          <li className="flex items-center gap-x-2">
+            <Separator />
+            <Link to={`/${language}/${section}/lessons`} {...link}>
+              {t(`pages.${page}.heading`)}
+            </Link>
+          </li>
+        )}
       </ol>
     </nav>
+  );
+}
+
+function Separator() {
+  return (
+    <span aria-hidden="true" className="text-muted">
+      ›
+    </span>
   );
 }

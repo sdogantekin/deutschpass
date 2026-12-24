@@ -7,7 +7,7 @@ import { ignoreSecondClick } from "../lib/double-click";
 const MODULES = { test: "citizenship_test", b1: "b1" } as const;
 export type Section = keyof typeof MODULES;
 
-export const ROW = "flex min-h-12 items-center gap-x-4 px-5 py-3";
+const ROW = "flex min-h-12 items-center gap-x-4 px-5 py-3";
 
 /** One row of a box on the home page. The whole row is the link. */
 export function SectionRow({
@@ -16,7 +16,7 @@ export function SectionRow({
   children,
 }: {
   section: Section;
-  page?: "practice" | "review" | "exam"; // of the citizenship test
+  page?: "practice" | "review" | "exam" | "lessons"; // in the section
   children: ReactNode;
 }) {
   const language = languageFromPath(useLocation().pathname) ?? "en";

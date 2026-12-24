@@ -6,6 +6,7 @@ import {
 } from "../../src/progress/progress";
 import { fullProgress } from "../fixtures/progress";
 import progressV2 from "../fixtures/progress-v2.json";
+import progressV3 from "../fixtures/progress-v3.json";
 
 const parse = (value: unknown) => parseProgress(JSON.stringify(value));
 
@@ -104,6 +105,10 @@ test.each([
   ["cardsByDay", { "2026-12-22": 1.5 }],
   ["cardsByDay", { "2026-12-22": "14" }],
   ["cardsByDay", { "2026-12-22": null }],
+  ["tips", undefined],
+  ["tips", []],
+  ["tips", { satzbau: true }],
+  ["tips", { satzbau: "2026-12-23", sprechen: "2026-02-30" }],
 ] as const)("an invalid %s falls back alone: %j", (field, value) => {
   expect(parse({ ...fullProgress(), [field]: value })).toEqual({
     status: "ok",
@@ -113,7 +118,7 @@ test.each([
 });
 
 test("data of a newer version is recognized and not interpreted", () => {
-  expect(parse({ version: 4, anything: true })).toEqual({ status: "newer" });
+  expect(parse({ version: 5, anything: true })).toEqual({ status: "newer" });
 });
 
 test("migration runs each missing step once and in order", () => {
@@ -147,6 +152,7 @@ test("old data is migrated on reading", () => {
     parseProgress(old, {
       1: ({ marked, ...data }) => ({ ...data, bookmarks: marked }),
       2: (data) => data,
+      3: (data) => data,
     }),
   ).toEqual({ status: "ok", progress: fullProgress(), damaged: false });
 });
@@ -185,12 +191,13 @@ test("a full version 1 is migrated without loss, and gets the defaults", () => {
     status: "ok",
     progress: {
       ...version1,
-      version: 3,
+      version: 4,
       study: { scope: "general", positions: { general: 0, state: 0 } },
       cards: {},
       newCardLimit: 10,
       cardDay: null,
       cardsByDay: {},
+      tips: {},
     },
     damaged: false,
   });
@@ -202,7 +209,20 @@ test("a full version 2 is migrated without loss, and no numbers are made up", ()
   expect(Object.keys(version2.cards).length).toBeGreaterThan(0);
   expect(parse(progressV2)).toEqual({
     status: "ok",
-    progress: { ...version2, version: 3, cardsByDay: {} },
+    progress: { ...version2, version: 4, cardsByDay: {}, tips: {} },
+    damaged: false,
+  });
+});
+
+// progress-v3.json was saved by the app before the exercises (commit 7cc9883), which
+// went on from progress-v2.json: 7 cards and 3 practice questions on 2026-12-24.
+test("a full version 3 with cards, a streak, and test results is migrated without loss", () => {
+  const { version, ...version3 } = progressV3;
+  expect(version).toBe(3);
+  expect(version3.cardDay.streak).toBe(3);
+  expect(parse(progressV3)).toEqual({
+    status: "ok",
+    progress: { ...version3, version: 4, tips: {} },
     damaged: false,
   });
 });

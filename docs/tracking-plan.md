@@ -16,8 +16,8 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
-| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` with `source = "practice"` or `flashcard_rated`, divided by visits with `module_selected`, per week. The question on the home page does not count (M2c) | `module_selected`, `question_answered`, `flashcard_rated` | Yes, per visit |
-| First question follow rate (M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, or `flashcard_session_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started` | Yes, per visit |
+| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` with `source = "practice"`, `flashcard_rated`, or `tip_exercises_started`, divided by visits with `module_selected`, per week. The question on the home page does not count (M2c) | `module_selected`, `question_answered`, `flashcard_rated`, `tip_exercises_started` | Yes, per visit |
+| First question follow rate (M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, `flashcard_session_started`, or `tip_exercises_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started`, `tip_exercises_started` | Yes, per visit |
 | Main button share (M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
 | Hidden translation share (M2c) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
 | Exam completion rate | `exam_completed` divided by `exam_started` | `exam_started`, `exam_completed`, `exam_abandoned` | Yes, per attempt |
@@ -26,11 +26,14 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Studied-before share (M2b) | Visits with at least one `flashcard_session_started` with `due_count` above 0, divided by visits with at least one `flashcard_session_started`, per week | `flashcard_session_started` | Yes, per visit, but only as a sign that people come back |
 | Beyond-goal share (M2b) | Visits with at least one `flashcard_session_started` with `beyond_goal = true`, divided by visits with at least one `flashcard_session_started` with `new_count` above 0, per week | `flashcard_session_started` | Yes, per visit |
 | Practice follow rate (M2b) | `flashcard_session_completed` with `next_step = "practice"` that is followed in the same visit by `flashcard_practice_started`, before the next `flashcard_session_started`, divided by all `flashcard_session_completed` with `next_step = "practice"`, per week | `flashcard_session_completed`, `flashcard_practice_started`, `flashcard_session_started` | Yes, per completed session |
-| Tip read rate | `tip_completed` divided by `tip_opened` | `tip_opened`, `tip_completed` | Yes, per tip opening |
+| Exercise start rate (M3) | `tip_opened` that is followed in the same visit by at least one `tip_exercises_started` with the same `slug`, divided by all `tip_opened`, per week | `tip_opened`, `tip_exercises_started` | Yes, per tip and visit |
+| Exercise completion rate (M3) | `tip_completed` divided by `tip_exercises_started`, per week | `tip_exercises_started`, `tip_completed` | Yes, per round of exercises |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
 
 Replaced on 2026-12-22 (approved by the human): "Activation" and "Weekly flashcard sessions per active visitor", because both needed to recognize people across page loads.
+
+Replaced on 2026-12-24 (M3): "Tip read rate" (`tip_completed` divided by `tip_opened`). A tip is done after its exercises (D57), so the rate would not have shown reading. It also mixed two problems with different solutions: people do not start the exercises, or they do not finish them.
 
 Limits of the measurable metrics:
 - They count visits, attempts, sessions, or openings, not people. Someone who takes 10 exams counts 10 times.
@@ -40,7 +43,7 @@ Limits of the measurable metrics:
 - Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
 - **Home activation rate from M2c on:** the links in the section boxes and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing. From M2d on, a row leads directly to the exam simulation. Such visits do not count as activated either, so report the visits with `exam_started` next to the rate.
 - **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. From M2e on, the section page comes between the answer and the first practice question. So report two steps: visits with `source = "home"` that go on to any `module_selected`, split by `module`, and then this rate. In the first step, count `section` as well as `first_question`, because the boxes of the sections stay on the page after the answer. The answer is not saved (D53), so one person can answer in several visits, and also more than once in a visit. Count each visit once, and never read the number of home answers as a number of new users. How many new users saw the question without answering is unknown, because nothing is sent on page load.
-- **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, or an `exam_completed`. Report it per `module`: the button shows an exam, cards, or questions, depending on the case (D47).
+- **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, an `exam_completed`, or a `tip_exercises_started`. Report it per `module`: the button shows an exam or questions (`citizenship_test`), or cards or a mini lesson (`b1`), depending on the case (D47, M3-08).
 - **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
 - Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "Again". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
 - The rate is a lower bound for finished study. A reload ends a session without an event, and a user who finishes the rest in a new session sends two starts and one completion. Sessions that were left or replaced also have a start without an end.
@@ -49,6 +52,11 @@ Limits of the measurable metrics:
 - **The mixed session cannot be shown to bring people back.** That needs the same person on several days, which this setup cannot see (D5). Do not compare the share between mixed and deck sessions: a mixed session takes the due cards of all decks, so it has due cards more often by design. Compare the weekly share before and after the release, as a hint and not as proof.
 - **Beyond-goal share** depends on the chosen goal: a goal of 5 is easier to pass than one of 30. The goal is not sent.
 - **Practice follow rate** counts who started a round, not who finished it or learned from it. All steps happen in one visit, because a reload ends the session, so joining by visit is safe here.
+
+- **Since M3,** `tip_exercises_started` also counts for the home activation rate and for the first question follow rate, like `flashcard_rated` and `flashcard_session_started`. Otherwise people who use only the tips would look inactive.
+- **Exercise start rate** is a lower bound. A reload counts as a new opening, and people who only read are not a failure: the tip can have helped them. Whether somebody read a tip cannot be measured. Search engines that run the page can add openings.
+- **Exercise completion rate:** every round counts, also a repeated one. Use event totals from the same time window. A reload ends a round without an event.
+- **Tips:** 20 tips share the events, so most tips will have fewer than 30 for a long time. Compare single tips only above that number, and until then groups of tips. The group is in the content file of the tip.
 
 ## Events
 
@@ -91,12 +99,15 @@ Exact rules and allowed values are in "M1 event details".
 
 Exact rules and allowed values are in "M2 event details".
 
-### B1 tips
+### B1 tips ("Mini lessons" in the app)
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `tip_opened` | User opens a tip page | `slug`, `section` | planned |
-| `tip_completed` | User reaches the end of a tip or marks it read | `slug` | planned |
-| `phrase_copied` | User copies a phrase block | `slug` | planned |
+| `tip_opened` | A tip is on the screen for the first time in this visit | `slug` | implemented |
+| `phrase_copied` | A ready phrase was copied with its button | `slug` | implemented |
+| `tip_exercises_started` | User starts a round of exercises with the button | `slug` | implemented |
+| `tip_completed` | User answers the last exercise of a round | `slug`, `wrong`: ids of the exercises answered wrong | implemented |
+
+Exact rules and allowed values are in "M3 event details".
 
 ## M0 event details
 
@@ -120,13 +131,14 @@ type M0Events = {
 
   | `source` | Element on the home page |
   |----------|--------------------------|
-  | `section` | new users: the box of a section. Returning users: the heading of a section box, or a row in it (practice, mistakes, exam simulation, flashcards) (D51). `module` is the section of the box |
-  | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards, and `citizenship_test` for a running exam or practice questions (D47) |
+  | `section` | new users: the box of a section. Returning users: the heading of a section box, or a row in it (practice, mistakes, exam simulation, flashcards, mini lessons) (D51, M3-08). `module` is the section of the box |
+  | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards or the next mini lesson, and `citizenship_test` for a running exam or practice questions (D47) |
   | `first_question` | one of the two links under "What would you like to do next?" after the first question is answered (D52). `module` is `citizenship_test` or `b1`, the section the user chose |
 
-  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. After `first_question`, only the page of the section opens and nothing starts by itself (D52). **Questions:** does the main button get used, does the first question lead into a section, and into which one? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) and the row for tips, which is not a link before M3, send nothing.
-- **No property for the row (M2d).** The event does not say whether the user chose practice, mistakes, the exam simulation, or the heading. The next event often shows it: `question_answered`, `review_session_started`, or `exam_started`. If a visit has none of them, the row stays unknown. This is accepted, because no decision depends on it yet.
-- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has two. Count visits, and look at what follows.
+  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. After `first_question`, only the page of the section opens and nothing starts by itself (D52). **Questions:** does the main button get used, does the first question lead into a section, and into which one? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) send nothing.
+- **No property for the row (M2d).** The event does not say which row the user chose, or whether it was the heading. The next event often shows it: `question_answered`, `review_session_started`, `exam_started`, `flashcard_session_started`, or `tip_opened`. If a visit has none of them, the row stays unknown. This is accepted, because no decision depends on it yet.
+- **`continue` with `b1` can mean cards or a mini lesson (M3-08).** There is no extra value for it. The next event shows it: `flashcard_session_started` for cards, `tip_opened` for a lesson. It stays unknown only if a mixed session was already running, the lesson was already opened in this visit, or the user left before the page was ready. The app chooses between the two by fixed rules, so no decision depends on the difference.
+- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has three. Count visits, and look at what follows.
 - **No property for "new or returning".** It would describe the saved history of the user.
 - **Accepted gap:** opening a link with a middle click or the context menu is not counted.
 
@@ -329,7 +341,7 @@ There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and 
 - **Decision it supports:** which topics get more cards or new decks, and whether the default of 10 new cards fits. It is the denominator of the flashcard session completion rate.
 - **Fires:** once in the click handler of the start button (M2c: or for a start request from the home page, see the rules above), after `selectCards` returned at least one card and the session was created. `due_count` is the length of `due` and `new_count` the length of `fresh` in that result. They are not the totals of the deck.
 - **`beyond_goal` (M2b):** `true` if `new_count` is above the number of new cards that were left of today's goal just before the start (`newCardsLeft`), otherwise `false`. So it is `false` for a session with only due cards, also after the goal is reached. **Question:** do people go beyond the goal? If many do, a higher default is worth testing. If almost nobody does, "10 more" can take less space.
-- **Mixed session (M2b):** `deck_id` is `mixed`. `due_count` and `new_count` are the sums over all decks. **Question:** do people choose the mixed session or a single deck? This decides which of the two comes first on the page. Count only the first start of each visit for this: the step `more_cards` always starts a mixed session, also after a deck session, so all starts together would make the mixed session look too popular. From M2c on, also leave out visits in which `module_selected` with `source = "continue"` and `module = "b1"` comes before the first start, because this button always starts a mixed session.
+- **Mixed session (M2b):** `deck_id` is `mixed`. `due_count` and `new_count` are the sums over all decks. **Question:** do people choose the mixed session or a single deck? This decides which of the two comes first on the page. Count only the first start of each visit for this: the step `more_cards` always starts a mixed session, also after a deck session, so all starts together would make the mixed session look too popular. From M2c on, also leave out visits in which `module_selected` with `source = "continue"` and `module = "b1"` comes before the first start with no `tip_opened` between them, because for cards this button always starts a mixed session. With a `tip_opened` between them, the button led to a mini lesson, and the user chose the session later.
 - **After M2b,** starts per deck cover only the sessions with one deck. To compare the use of decks, count `flashcard_rated` by `deck_id`.
 - **Must not fire:** when the deck page is opened, when an open session is shown again, or when a session for this deck is still running.
 
@@ -364,3 +376,74 @@ There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and 
 No event. The decision would be whether the default of 10 is right, and `new_count` and `beyond_goal` already help with it. A `new_count` above 10 with `beyond_goal = false` is possible only with a goal of 20 or 30, and `beyond_goal = true` shows that the goal was too low for that day. It is a lower bound, because a deck can have few new cards left and other sessions use up the goal. An event would count changes, including people who try out the setting, and could not say what share of users changed it.
 
 **Accepted gap:** a lower goal of 5 cannot be told apart from a goal that is partly used up. If the median `duration_sec` or the completion rate suggests that sessions are too long, look at this again.
+
+## M3 event details
+
+All properties are required, and no others are allowed. Users see the name "Mini dersler" / "Mini lessons" and the address `/b1/lessons` (D59). In events, code, and this plan, it is still called a tip. The tip is defined in D54, the pages and the round of exercises in D56, "done" in D57.
+
+```ts
+type M3Events = {
+  tip_opened: { slug: string }; // slug of an existing tip, for example "satzbau"
+  phrase_copied: { slug: string };
+  tip_exercises_started: { slug: string };
+  tip_completed: {
+    slug: string;
+    wrong: string[]; // 0 to 5 different exercise ids of this tip, for example ["satzbau-2"], in the order of the tip
+  };
+};
+```
+
+### Rules for all M3 events
+- `slug` and the exercise ids come from the content file, never from the URL text. An unknown slug sends nothing.
+- Nothing fires during prerendering, on a UI language switch, when saved progress is read, or for a change from another tab.
+- `tip_opened` is the only event that is sent without an action of the user on the page. The other three are sent because of a tap or a key.
+- Never call `track()` inside the update function of a state or a store. React can run such a function twice.
+- Events fire also when progress cannot be saved (D21).
+- Never send the chosen answer, the text of a phrase, the number of tips done, whether this tip was done before, or the day on which it was done.
+
+| Situation | Event |
+|-----------|-------|
+| User opens a tip from the list, a link, a search engine, or the address bar | `tip_opened` |
+| Language switch, back and forward, or coming back from the exercises, the list, or another tip | none, the tip was already opened in this visit |
+| Reload of a tip page | `tip_opened`, because a reload starts a new visit |
+| User opens the list of tips | none |
+| User opens a tip with the main button on the home page | `module_selected` with `continue` and `b1`, then `tip_opened`, if it was not opened in this visit |
+| User opens a tip from the box on the page Deutsch B1 | only `tip_opened`, if it was not opened in this visit |
+| User taps "Try 5 questions" and a new round begins | `tip_exercises_started` |
+| The button only leads back to a round that is still open | none |
+| User taps "Try again" on the result | `tip_exercises_started`, a new round |
+| Answers 1 to 4 | none |
+| User answers the last exercise, right or wrong | `tip_completed` |
+| The result is shown, or shown again after a language switch | none |
+| User leaves halfway, or reloads | none, the round has a start without an end |
+| User goes on to the next tip | `tip_opened` for that tip, if it was not opened in this visit |
+| User opens a deck from a tip | none. A session in the deck sends its own events |
+
+### `tip_opened` (M3-03)
+- **Decision it supports:** which topics get more tips or a better place in the list. With `tip_exercises_started`, it separates two problems: few people find the tips, or the tip page does not lead to the exercises.
+- **Fires:** in an effect of the tip page after hydration, once per `slug` and visit. A set of slugs in memory, outside the component, remembers what was sent: check it, add the slug, then call `track()`. This also covers the double effects of React StrictMode, a language switch, and a page that is mounted again. Do not use a ref or a state for it, because a new mount forgets them.
+- **Must not fire:** for `NotFoundMessage`, or when a link is only shown, touched, or loaded in advance.
+- **Look at it again in M4:** if page views are switched on, they can replace this event.
+
+### `phrase_copied` (M3-03)
+- **Decision it supports:** whether more tips get ready phrases.
+- **Fires:** once per tap on a copy button, after the browser has confirmed the copy. The second click of a double click is ignored.
+- **Must not fire:** when copying fails, or when the user selects and copies text without the button.
+- **Reporting:** count visits with at least one `phrase_copied` per tip, divided by visits with `tip_opened` for the same tip. Do not count single copies, because one person may copy a whole list.
+
+### `tip_exercises_started` (M3-04)
+- **Decision it supports:** whether the button and the length of the tip page need work (few starts), or the exercises do (few completions). It is the denominator of the exercise completion rate.
+- **Fires:** once in the click handler that creates a new round, after it was created. This includes "Try again".
+- **Must not fire:** when the exercises are shown again after a language switch, or when an open round goes on.
+
+### `tip_completed` (M3-04)
+- **Decision it supports:** which exercise needs a better text, better options, or a check for a second right answer (an unusually high share in `wrong`), and which tip explains its topic badly. It is the numerator of the exercise completion rate.
+- **Fires:** once in the handler of the last answer, together with `completeTip` (D57), also if the tip was done before. For the kind `build`, this is the tap on "Check". Check that this exercise has no answer yet before saving it, so that a double tap sends nothing twice.
+- **Must not fire:** on "Next", or when the result is shown.
+- **`wrong`:** empty if all answers were right. The number of right answers is 5 minus its length, so no second property is needed.
+- **Reporting:** for the difficulty of an exercise, use only the first `tip_completed` per tip and visit, because the answers are known in a repeated round. People who stop halfway are missing, so an exercise that makes people give up shows in the completion rate, not in `wrong`.
+
+### Not tracked
+- **The group of a tip:** it follows from `slug`.
+- **Each single answer:** it would send five events per round, and `wrong` already names the exercises.
+- **The next step on the result:** the following `tip_opened` or `tip_exercises_started` shows it.

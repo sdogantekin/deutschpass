@@ -26,7 +26,7 @@ export type Language = "en" | "tr";
 const LABELS = {
   en: {
     newUser: "Prepare for German citizenship in English",
-    streak: /(\d+) days? (?:in a row )?with word cards/,
+    streak: /You practiced (?:on )?(\d+) days?/,
     waiting: /^(\d+) cards?(?: left)?: (.+)$/,
     practiced: /(\d+) \/ \d+ words/,
     started: /You have started (\d+) of \d+ words/,
@@ -35,11 +35,11 @@ const LABELS = {
     today: /Today: (?:(\d+) \/ )?(\d+) (?:cards?|new words?)/,
     goal: /(\d+) new words a day/,
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    week: { today: "today", done: "practiced", open: "no cards" },
+    week: { today: "today", done: "practiced", open: "no cards or lessons" },
   },
   tr: {
     newUser: "Alman vatandaşlığına kendi dilinde hazırlan",
-    streak: /Kelime kartlarıyla (?:üst üste )?(\d+) gün/,
+    streak: /(\d+) gün çalıştın/,
     waiting: /^(\d+) kart(?: kaldı)?: (.+)$/,
     practiced: /(\d+) \/ \d+ kelime/,
     started: /kelimeden (\d+) tanesine başladın/,
@@ -237,7 +237,7 @@ export async function openTab(url: string) {
     // From the app, because the page does not show the new cards of today alone.
     const { result, unmount } = renderHook(() => useProgress());
     unmount();
-    const { cardDay } = result.current!.progress;
+    const { cardDay, tips } = result.current!.progress;
     const newToday = cardDay?.day === today ? cardDay.newCards : 0;
     const goal = perDay && `${newToday} / ${perDay}`;
 
@@ -276,12 +276,15 @@ export async function openTab(url: string) {
     if (done === 0) expect(barWidth()).toBeNull();
     else expect(barWidth()).toBeCloseTo((done / Number(total)) * 100);
 
-    // The last days of the streak are done, and no other day without a rated card.
+    // The last days of the streak are done, and no other day without a rated card
+    // or a lesson (D60).
     const weekday = (new Date(today).getUTCDay() + 6) % 7;
+    const lessonDays = Object.values(tips);
+    const last =
+      cardDay?.day === today || lessonDays.includes(today) ? today : addDays(today, -1);
     const isDone = labels.days.map((_, index) => {
       const day = addDays(today, index - weekday);
-      const last = cardDay?.day === today ? today : addDays(today, -1);
-      return day in rated || (day <= last && day > addDays(last, -streak));
+      return day in rated || lessonDays.includes(day) || (day <= last && day > addDays(last, -streak));
     });
     expect(week()).toEqual(
       labels.days.map((name, index) =>

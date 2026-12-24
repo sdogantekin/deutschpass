@@ -281,6 +281,50 @@ From the human's feedback after M2e (2026-12-24). The human asked the orchestrat
 | M2f-01 | Descriptions of the 9 decks (TR, EN) | `content-engineer` | DONE | 2 | Optional field `description` as in `requirements.md` 5; one sentence that is true for the words in the deck; checked by the validation script. | Reviewer: `content-verifier`. |
 | M2f-02 | New start screen, first question without a trace | `frontend-dev` | DONE | 1 | D53. At 375 x 629px everything up to the button is in view. No zeros and no jargon for new users. The first question on the home page changes nothing in the saved data. | Reviewers: `code-reviewer`, `ui-a11y-reviewer`, `product-analyst`. For later (UI review): once all words are started, the bar is full and no longer shows progress; the list of decks repeats "40 words" nine times. Approved in round 1 by all three. Also for later: "Done for today" on a deck with all cards started can be wrong if other decks still have cards. The human should read the 9 descriptions. |
 
+## M3: B1 tips (plan approved by the human, 2026-12-24)
+
+Source: 20 topic sheets from the human (2026-12-24), one tip each. They are screenshots outside the repository. The app takes over topics and rules; example sentences and exercises are our own.
+
+**Topics in 5 groups:** building sentences (01 word order, 09 relative clauses, 10 subordinating conjunctions, 11 zu / um ... zu / damit, 12 linking sentences); verbs and tenses (02 past, 03 future and assumptions, 04 modal verbs, 05 Konjunktiv II, 06 passive, 14 verbs with prepositions and reflexive verbs); cases, adjectives, prepositions (07, 08, 13); everyday topics (15 work and training, 16 health, 17 home, environment, transport, 18 travel, media, relationships); writing and speaking (19, 20).
+
+**Each tip:** one key trick, two to four short rules with examples (German, TR, EN), one typical mistake, 5 exercises.
+
+**Decisions, approved by the human on 2026-12-24**
+
+| ID | Question | Decision |
+|----|----------|----------|
+| P12 | Format of the content | One structured JSON file per tip instead of Markdown (requirements 5.2). German is written once, TR and EN cannot drift apart, exercises can be validated, no Markdown library needed. |
+| P13 | Groups | The 5 groups above instead of `lesen, hoeren, schreiben, sprechen, allgemein`. A list with headings instead of a filter. |
+| P14 | Exercises (new, not in the requirements) | 4 kinds: fill the gap, build the sentence, find the mistake, choose the right reply. Tap only, no typing. 5 per tip, 100 in all. |
+| P15 | Saved data | Version 4: which tips are done, and when. Migration from version 3. A tip is done after its exercises, so "mark as read" goes. |
+| P16 | Word game | Own milestone M3b after M3, before M4. |
+
+**Tasks**
+
+| ID | Title | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|-------|-------|--------|--------|---------------------|-------|
+| M3-01 | Data model, structure, saved data version 4 | `architect` | DONE | 0 | Decision records for P12 to P15; `requirements.md` updated by the orchestrator. | D54 to D58. Assumptions to confirm at checkpoint 1: a finished tip does not count for the streak or the week; a user who only finished a tip counts as a returning user. |
+| M3-02 | Validation and 3 pilot tips (01, 14, 20) | `content-engineer` | DONE | 2 | A new file appears without code changes; broken data is caught; every exercise has exactly one right answer or lists all right ones; content is `draft`. | Reviewers: `content-verifier`, `code-reviewer`, both APPROVE in round 2. For the writers of the next tips: a capital verb at the start of a `build` order is not caught; keep "am 3. Mai" in one part. No native speaker has read the texts. |
+| M3-03 | List of tips and tip page | `frontend-dev` | DONE | 2 | Prerendered in TR and EN; tables readable at 320px; copy button for ready phrases (19, 20). | Approved by both in round 2. After the UI review the rule texts became shorter (at most two sentences) and the marks show the whole pattern. Not tested: Safari, real iPhone, Firefox, screen reader. |
+| M3-04 | Exercises, result, saved progress | `frontend-dev` | DONE | 2 | 4 kinds; explanation after each answer; usable by keyboard and screen reader; version 3 data survives. | Approved by code, UI and `product-analyst`. Four small changes after round 2, proposed by the reviewers, were checked by the gates and by the developer only. Not tested: Safari, real iPhone, Firefox, screen reader. |
+| | **Checkpoint 1: the human tries 3 tips on the preview** | | DONE | | | 2026-12-24, also on an iPhone: texts natural and clear, no problems on the phone. Go for the other 17. The section is called "Mini dersler" / "Mini lessons" (human). No stars for now: 20 topics fit in one list and done ones are marked; look again after all 20, perhaps a "look again" sign after 0 to 2 right. |
+| M3-10 | Capital letter and comma in "build the sentence" | `frontend-dev` | DONE | 1 | The word in first place is shown with a capital letter as soon as it is placed; the comma appears in the sentence while it is built, without any note. | From checkpoint 1. Approved by code and UI in round 1 |
+| M3-05 | Tips 02 to 08 | `content-engineer` | DONE | 2 | As M3-02 | APPROVE by `content-verifier` in round 2. No native speaker has read the texts. |
+| M3-06 | Tips 09 to 13 | `content-engineer` | DONE | 1 | As M3-02 | `content-verifier` asked for three small changes and gave the texts; the orchestrator put them in word for word, with two optional ones. |
+| M3-07 | Tips 15 to 19 | `content-engineer` | DONE | 2 | As M3-02; 15 to 18 link to the matching decks | Round 2 asked for three small texts, put in word for word by the orchestrator. All 20 lessons were also checked as a whole. New titles ("German term: plain explanation") and plain descriptions for all 20. No native speaker has read the texts. |
+| M3-08 | Entry points | `frontend-dev` | DONE | 2 | "Coming soon" is gone on home, B1, and About. The section is called "Mini dersler" / "Mini lessons" everywhere the user sees it, also in page titles and in the address (`/b1/lessons`). Names in code, content, saved data, and events stay `tip`. | Approved by all three. The next lesson goes by the number of the topic sheet, because relative clauses need the cases. For later: a complete letter as one box with one copy button (changes the data model). |
+| M3-09 | Tests of the whole flow, metrics | `qa-tester` | DONE | 1 | Migration, exercise logic, flow in both languages. | 11 tests, no bugs. All 100 exercises run through the real checking functions. Not tested: whether a distractor is also right German (only a person can judge), Safari, screen reader. |
+| M3-11 | Finished lessons in the week and the streak | `frontend-dev` | DONE | 1 | D60. No change of the saved data. | Asked for by the human at checkpoint 2. Approved by code and UI in round 1; no event changed |
+| | **Checkpoint 2: the human approves M3** | | DONE | | | 2026-12-24 |
+
+## M3b: Word game (approved as its own milestone after M3, plan follows)
+
+Guess the German word letter by letter, from the meaning. 316 of the 360 cards suit it (one word, 4 to 12 letters, without "sich"). Words that the user already started come first. After the word: article, example sentence. It does not change the repeat days of the cards. 6 tries, without a hanging figure.
+
+## Later: tips for the exam itself
+
+The 20 topics are about language. Nothing covers Lesen, Hören, time management, or the day of the exam (requirements 5.2). They need the human's own experience.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
@@ -294,3 +338,6 @@ From the human's feedback after M2e (2026-12-24). The human asked the orchestrat
 - [x] M2b, M2c, and M2d tried on the preview, merge to `main` approved (2026-12-24)
 - [x] M2e merge to `main` approved (2026-12-24). The M3 plan starts only after the human says so.
 - [x] M2f merge to `main` approved (2026-12-24). M3 still waits for the human.
+- [x] M3 plan and P12 to P16 approved (2026-12-24)
+- [x] M3 checkpoint 1: three pilot tips tried, go for the other 17 (2026-12-24)
+- [x] M3 checkpoint 2: result with 20 lessons approved, merge to `main`; a finished lesson counts in the week (2026-12-24)

@@ -19,7 +19,7 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
-| `npm run validate:content` | Checks the question catalog and the flashcard decks in `content/` and lists every problem |
+| `npm run validate:content` | Checks the question catalog, the flashcard decks, and the tips in `content/` and lists every problem |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
@@ -76,6 +76,10 @@ A noun without a plural has `"only": "singular"` instead of `plural`. A noun tha
 - Corrections (a typo, a translation, an example) keep the id. Another word is a new card with a new id.
 - The ids of removed cards and removed decks are never used again. A new card gets the number after the highest one ever used in its deck. If cards were removed, check the git history.
 - A card that moves to another deck gets a new id and loses its progress.
+
+## Mini lessons
+
+The code and the content call them tips. Each one is a file, `content/b1/tips/<slug>.json`. The types in `src/b1/tip.ts` describe all fields, and D54 and D55 in `docs/decisions.md` have the rules. To add a tip, copy an existing file, choose a new `slug` (also the file name) and `order`, and set `status` to `draft`. German words in Turkish and English texts stand in `[square brackets]`. Never change or reuse a slug. Then run `npm run validate:content` and restart `npm run dev`.
 
 ## Environment variables
 

@@ -1179,3 +1179,142 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **List of decks on the B1 page:** a deck that was not started shows only its number of words, without "0 / 40" and an empty bar.
 - Consequences: Replaces "It counts" in D47 and the counts on the start screen in D38. The question on the home page can be answered again on the next visit.
 - Date: 2026-12-24 (first question: human; details: orchestrator)
+
+## D54: The data model of a tip
+
+- Context: P12 and P14 are approved: one JSON file per tip, 4 kinds of exercises, tap only. One model must fit 20 topics, from tables of endings to ready phrases, at 320px.
+- Decision: `src/b1/tip.ts` holds the types, like `card.ts` without imports, so that Node can load it.
+
+  ```ts
+  export const TIP_GROUPS = ["sentences", "verbs", "cases", "topics", "writing-speaking"] as const;  // in the order of the list
+  export type TipGroup = (typeof TIP_GROUPS)[number];
+  export type Text = { tr: string; en: string };              // [brackets]: a German word
+  export type Example = { de: string; tr: string; en: string };  // [brackets] in de: the part that matters
+  export type Cell = string | Text;                           // string: German
+  export type Table = { columns: Cell[]; rows: Cell[][] };    // the first column names the row
+
+  export type Tip = {
+    slug: string;                       // "satzbau", also the file name
+    group: TipGroup;
+    order: number;                      // the number of the topic sheet, 1 to 20, unique over all tips
+    status: "draft" | "reviewed";
+    title: Text;
+    description: Text;                  // one sentence, for the list and the meta description
+    trick: Text;                        // "Püf noktası"
+    rules: { title: Text; text: Text; table?: Table; examples: Example[] }[];   // 2 to 4 rules, 1 to 3 examples
+    mistake: { wrong: string; right: string; why: Text };                       // with brackets
+    phrases?: { title: Text; items: Example[] }[];   // no brackets, because the text is copied
+    decks?: string[];                   // deck ids
+    exercises: Exercise[];              // 5
+  };
+
+  type Base = { id: string; meaning: Text; explanation: Text };   // id: "satzbau-1"
+  export type Exercise = Base & (
+    | { kind: "gap"; de: string; hint?: string; answer: string; distractors: string[] }
+    | { kind: "build"; right: string[] }
+    | { kind: "mistake"; wrong: string; right: string }
+    | { kind: "reply"; de: string; answer: string; distractors: string[] }
+  );
+  ```
+
+  - **Slug:** `a` to `z` and single hyphens, in German like the deck ids, because both languages share it. It is in the URL, the saved data, and the events, so it never changes and is never used again. Pilots: `satzbau` (01), `verben-mit-praepositionen` (14), `sprechen` (20).
+  - **Brackets** work as in D44, but `de` is the only copy, so nothing can drift apart. In TR and EN texts they mark German words. Both are shown in bold, and the German words get `lang="de"` for screen readers.
+  - **Tables at 320px:** 2 to 5 columns, and the cells wrap. What does not wrap is a long word, so the longest word per cell is limited: 18 characters with 2 columns, 11 with 3, 8 with 4, 6 with 5. That fits "Nom. der die das die" and "ihnen/Ihnen". Long headers are shortened ("Akk."). Verb lists have two columns: the verb with its preposition, and the meaning. Word order needs no format of its own: a table with up to 3 columns, or marked examples.
+  - **Exercises:**
+
+    | Kind | Written as | The user |
+    |------|------------|----------|
+    | `gap` | `de: "Heute ___ ich zu Hause."`, `hint: "bleiben"` | taps one of 3 or 4 options |
+    | `build` | `right: ["ich \| lerne \| heute \| Deutsch.", "heute \| lerne \| ich \| Deutsch."]` | taps parts in order, then "Check". A tap on a placed part puts it back |
+    | `mistake` | `wrong: "Ich freue mich [für] den Urlaub."` hidden brackets, `right: "Ich freue mich [auf] den Urlaub."` | taps the wrong word |
+    | `reply` | `de`: what the other person says | taps one of 3 replies |
+
+  - **Right answers:** `gap`, `mistake`, and `reply` have exactly one. If a second option is also right, the options must change. `build` lists **all** right orders, and the first is the model answer. Use parts of several words ("zu Hause") to keep the list short. After the answer, the page also shows the other right orders.
+  - **Capital letters and punctuation in `build`:** parts are written as in the middle of a sentence, so "ich" is small and only nouns, names, and "Sie" are capital. Commas and the end mark are written in `right`, but are not on the parts and are not checked. The end mark stands behind the empty places from the start, so a question cannot be confused with a statement. The finished sentence is shown with its capital letter and commas. **Changed after checkpoint 1 (human, 2026-12-24):** the small letter and the missing comma looked like mistakes. The part in first place now gets its capital letter as soon as it is placed, and a comma appears between two placed parts as soon as they stand next to each other as in a right order. No note explains this (human). The words to choose from stay small, so nothing is given away.
+  - **`meaning`** is the translation of the German sentence. For `build` it is the task and shown at once. For the others it appears after the answer, because it could give the answer away.
+  - **Order of options and parts:** alphabetical, ignoring capital letters, with a plain comparison instead of `localeCompare`. Nothing is random, so prerendering, hydration, a reload, and tests always agree. The price: a repeated exercise looks the same. `tilesOf(right)` and `inOrder(texts)` live in `tip.ts`, and the script and the app both use them.
+  - **For writers (UI review of M3-03):** a rule text has at most two short sentences and leaves out what the table or an example already shows. The marks in an example show the whole pattern: "[weil] ... [hat]", "[freue mich] [auf]".
+- Consequences: Extends requirements 5.2. The script cannot judge German: whether a distractor is also right or a right order is missing is checked by `content-verifier` for every exercise.
+- Date: 2026-12-24 (format and kinds: human, details: architect)
+
+## D55: Validation of the tips
+
+- Context: Broken data must fail before it reaches a user.
+- Decision: `scripts/validate-tips.ts` has `validateTips(files: { name: string; data: unknown }[], deckIds: string[]): string[]`, called by `validate-content.ts`. The bracket check of `validate-decks.ts` moves to `scripts/marks.ts` and is used by both. It reports:
+  1. **File:** not an object, unknown or missing fields at any level, `slug` not equal to the file name or with other characters, `group` or `status` not in the list, `order` not a whole number from 1 or used twice.
+  2. **Texts:** missing TR or EN, empty, spaces at the edges, an em dash, not NFC, longer than the limit: title 40 characters, description 90, trick 160, rule title 40, rule text 220, German example 90, explanation and `why` 200.
+  3. **Brackets:** not in pairs, nested, empty, or around a part of a word; none in `de` of a rule example, or in `mistake.wrong` and `mistake.right`; any in phrases, gaps, options, or replies.
+  4. **Numbers:** rules not 2 to 4, examples not 1 to 3, exercises not 5, empty `phrases` or `decks`.
+  5. **Tables:** not 2 to 5 columns, no rows, a row of another length, a word over the limit in D54, an empty cell (only the first column title may be empty).
+  6. **Decks:** an id that does not exist, or twice.
+  7. **Exercise ids:** not the slug, a hyphen, and a number, or used twice.
+  8. **`gap` and `reply`:** not exactly one `___` in a gap, none allowed in a reply; not 2 or 3 distractors (`reply`: exactly 2); two equal options, also if only capital letters differ.
+  9. **`build`:** not 4 to 8 parts; an order that does not use exactly the parts of the first one; the same order twice; no end mark, or different ones; a part over 20 characters; the alphabetical order is itself a right order.
+  10. **`mistake`:** not exactly one bracket in `wrong` and at least one in `right`; both sentences equal without brackets.
+  - **Stricter since M3-02:** no brackets in `title`, `description`, `hint`, and `build` orders; the limit of 90 characters holds for every German sentence (`build` without the separators), 120 for `meaning`; `wrong` and `right` of the tip's own mistake differ; the mark in the `wrong` of an exercise is one word; a `build` order has exactly one end mark, only at the end, and small words like "wann" or "am" are not capital (the script knows only a list of them).
+- Consequences: Content writers see all problems at once, as with decks.
+- Date: 2026-12-24 (architect)
+
+## D56: Loading, routes, and pages of the tips
+
+- Context: A new file must appear without code changes, and the list must not load rules and exercises.
+- Decision:
+  - **List:** `scripts/content-facts.ts` adds `tips: TipSummary[]` (slug, group, order, title, description) to `FACTS` (D46), sorted by group and order. That is about 5 KB for 20 tips before compression. The home page can count tips with it too. The group names are UI strings. A group without a tip is not shown.
+  - **Tip page:** `src/b1/tips.ts` imports all files with an eager glob, like the decks (D32). Only `b1-tip.tsx` and its components may import it. 20 tips are roughly 160 KB, about 45 KB compressed (estimate), loaded once and only when a tip is opened. One file per tip on demand would need route loaders and a loading state. Look at this again above 100 KB compressed.
+  - **Routes** under `b1-layout`: `tips` (`b1-tips.tsx`) and `tips/:slug` (`b1-tip.tsx`). `react-router.config.ts` reads the slugs from the folder, as for the decks. An unknown slug shows `NotFoundMessage`, as in D32.
+  - **Title and description** of a tip page come from the tip. `pageMeta` gets the values `tip` and `description`.
+  - **`/b1/tips`:** one list per group under its heading. Each row has the title, the description, and a sign with text if the tip is done.
+  - **`/b1/tips/:slug`:** trick, rules, typical mistake, ready phrases with one copy button each, links to decks, and the main button "Try 5 questions" in the sticky bar. The first part is prerendered completely.
+  - **Exercises** replace the tip on the same page, like a card session: no own URL, one row with the arrow back to the tip, the bar, and "2 / 5". One try per exercise. After the answer: right or wrong as text and sign, the right answer, the explanation, "Next". Focus moves as in D17.
+  - **Result:** "4 / 5 right". With 0 to 2 right, the main action is the way back to the rules, and the next tip is quiet (after the UI review). Main action: the next tip by `order` that is not done, or the list if all are done. Quiet: try again, back to the tip.
+  - **In memory:** `tip-session.ts` uses `createStore` with `{ slug, position, answers: string[] }`. It survives a language switch, but not a reload. Parts already placed in an unfinished `build` are lost with a language switch. Opening another tip or finishing ends it. It starts only with the button. The arrow back to the tip keeps the round open, so that the user can look up a rule; the button then says at which question it goes on (orchestrator).
+- Consequences: The dev server needs a restart after a new tip, because of `FACTS`. Tests must not expect a fixed number of tips.
+- Date: 2026-12-24 (layout: human, details: architect)
+
+## D57: Progress version 4: tips that are done
+
+- Context: P15 is approved: which tips are done, and when.
+- Decision: One new field, `tips: Record<string, string>`: the slug and the day on which the tip was **first** done, `{ "satzbau": "2026-12-28" }`. The default is `{}`, `steps[3]` adds `tips: {}`, and nothing else changes. Valid is an object in which every value is a day.
+  - **Done** means that all 5 exercises are answered, right or wrong. The explanations teach also after a wrong answer, and a required score would turn a tip into a test. `completeTip(slug)` in `b1/actions.ts` saves it at the fifth answer, not at the result page.
+  - **Repeating** writes nothing, so the first day stays. The number of right answers is not saved, because nothing would use it.
+  - **Leaving halfway** saves nothing. Five taps are quickly done again.
+  - **A slug that no longer exists** stays in the data and is ignored: every count goes over `FACTS.tips`.
+  - **Streak and week:** a tip does not count. Both are about cards and say so (D43), and a tip is done once, so it cannot carry a daily habit.
+  - **Returning user:** `isReturning` is also true with at least one tip done.
+  - **Export and import** come in M4 and use this object with `parseProgress`, so an export of version 3 gets the new field by the same step. M3 has nothing to build for it.
+- Consequences: Replaces the shape in D43. An older open tab writes nothing and asks for a reload, as before.
+- Date: 2026-12-24 (field: human, details: architect)
+
+## D58: How M3 is split, and a proposal for the events
+
+- Context: `content-engineer` and `frontend-dev` must not edit the same files.
+- Decision: M3-02 delivers `tip.ts` and one valid tip first. Then M3-03 can start while the other pilots are written. M3-04 follows M3-03.
+
+  | Task | New files | Changed files |
+  |------|-----------|---------------|
+  | M3-02 `content-engineer` | `src/b1/tip.ts`, `scripts/validate-tips.ts`, `scripts/marks.ts`, `content/b1/tips/`: `satzbau.json`, `verben-mit-praepositionen.json`, `sprechen.json`, `tests/scripts/validate-tips.test.ts` | `scripts/validate-content.ts`, `scripts/validate-decks.ts`, `tests/scripts/validate-content.test.ts` |
+  | M3-03 `frontend-dev` | `src/b1/tips.ts`, `routes/`: `b1-tips.tsx`, `b1-tip.tsx`, `components/`: `tip-view.tsx`, `tip-table.tsx`, `marked-text.tsx`, `copy-button.tsx`, and tests | `scripts/content-facts.ts`, `src/content-facts.ts`, `routes.ts`, `react-router.config.ts`, `lib/page-meta.ts`, `tr.json`, `en.json`, `analytics/events.ts` |
+  | M3-04 `frontend-dev` | `b1/tip-session.ts`, `b1/tip-answer.ts` (checks an answer, pure), `components/`: `tip-exercises.tsx`, `exercise-choice.tsx` (gap, reply), `exercise-build.tsx`, `exercise-mistake.tsx`, `tip-result.tsx`, and tests | `progress/progress.ts`, `b1/actions.ts`, `routes/`: `b1-tips.tsx`, `b1-tip.tsx`, `components/tip-view.tsx`, `tests/fixtures/progress.ts`, `tr.json`, `en.json`, `analytics/events.ts` |
+  | M3-05 to M3-07 `content-engineer` | `content/b1/tips/*.json` | none, so they can run at the same time as other tasks |
+  | M3-08 `frontend-dev` | none | home page, `routes/b1.tsx`, `routes/about.tsx`, `tr.json`, `en.json` |
+
+  - The three pilots together must use all 4 kinds of exercises, a table with 2 and one with 3 columns, and phrases.
+  - Until M3-08 nothing links to the tips. For checkpoint 1 the human gets the address `/tr/b1/tips`.
+  - **Proposal for the events** (`product-analyst` decides): `section` becomes `group` with the values of `TIP_GROUPS`. `tip_completed` fires at the fifth answer, also when repeated, with `slug` and `correct` (0 to 5). A new event `tip_exercises_started` with `slug` fires at the button and is a better base for a completion rate than `tip_opened`, which would miss or double-count direct visits and reloads. `phrase_copied` stays.
+  - **Decided by `product-analyst`** (2026-12-24): `group` is dropped, and `wrong` (ids of the exercises) replaces `correct`. `docs/tracking-plan.md` counts, not the proposal above.
+- Consequences: The saved data changes only in M3-04.
+- Date: 2026-12-24 (architect)
+
+## D59: "Mini lessons" instead of "tips"
+
+- Context: At checkpoint 1 the human doubted the name "İpuçları". A tip sounds like one piece of advice, but each page has rules, examples, and 5 exercises.
+- Decision: The user sees "Mini dersler" / "Mini lessons". The box with the key trick stays "Püf noktası". The address becomes `/b1/lessons`, now, because nothing is in production yet and a later change would need redirects. Names in code, content folder, saved data (`tips`), and events (`tip_*`) stay, because users do not see them and a change would only cost a migration.
+- Consequences: Replaces the addresses in D56. Done in M3-08 together with the entry points.
+- Date: 2026-12-24 (name: human, details: orchestrator)
+
+## D60: A finished lesson counts as a day of practice
+
+- Context: The week and the streak stand above cards and lessons, but counted only cards (D43, D57). The human wants a finished lesson to count.
+- Decision: A day is practiced if a card was rated on it or a lesson was done for the first time on it. The streak is the number of practiced days in a row up to today, or up to yesterday while today is still open. Both are calculated from what is saved already (`cardsByDay`, `cardDay`, `tips`), so the saved data does not change, and lessons done before this change count too. The texts no longer say "with word cards".
+- Consequences: Replaces "Streak and week" in D57 and the last point of D43. Repeating a lesson on a later day does not count, because only the first day is saved. Citizenship test days still do not count, because they are not known.
+- Date: 2026-12-24 (human, details: orchestrator)

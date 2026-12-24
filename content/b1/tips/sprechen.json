@@ -1,0 +1,311 @@
+{
+  "slug": "sprechen",
+  "group": "writing-speaking",
+  "order": 20,
+  "status": "draft",
+  "title": { "tr": "Sprechen: tanışma, fikir, plan, sunum", "en": "Sprechen: opinion, plans, presentation" },
+  "description": {
+    "tr": "Kendini tanıtmak, fikir söylemek, birlikte plan yapmak, anlamayınca sormak.",
+    "en": "Introducing yourself, giving opinions, planning together, asking when unsure."
+  },
+  "trick": {
+    "tr": "Tek cümleyle yetinme, her fikre bir neden ve bir örnek ekle: [Meiner Meinung nach], [denn], [zum Beispiel]. Bu üçlüyle söyleyecek sözün hiç bitmez.",
+    "en": "Never stop after one sentence. Add a reason and an example to every opinion: [Meiner Meinung nach], [denn], [zum Beispiel]. These three keep you talking."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Fikir + neden + örnek", "en": "Opinion + reason + example" },
+      "text": {
+        "tr": "[Meiner Meinung nach] ya da [zum Beispiel] başta durursa hemen ardından fiil gelir. [denn] (çünkü) yer kaplamaz, arkasından normal cümle başlar.",
+        "en": "If [Meiner Meinung nach] or [zum Beispiel] comes first, the verb follows at once. After [denn] (because), a normal sentence starts."
+      },
+      "examples": [
+        {
+          "de": "[Meiner Meinung nach] [ist] Homeoffice praktisch.",
+          "tr": "Bence evden çalışmak pratik.",
+          "en": "In my opinion, working from home is practical."
+        },
+        {
+          "de": "Ich spare viel Zeit, [denn ich muss] nicht ins Büro fahren.",
+          "tr": "Çok zaman kazanıyorum, çünkü ofise gitmem gerekmiyor.",
+          "en": "I save a lot of time because I don't have to go to the office."
+        },
+        {
+          "de": "[Zum Beispiel] [kann] ich mittags mit meinem Sohn essen.",
+          "tr": "Örneğin öğlen oğlumla yemek yiyebiliyorum.",
+          "en": "For example, I can have lunch with my son."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Birlikte plan yap: 5 soru", "en": "Plan together: 5 questions" },
+      "text": {
+        "tr": "Beş soruyu da konuşursanız plan tamamdır. Öner, karşındakinin fikrini sor, kabul et ya da başka bir şey öner.",
+        "en": "Cover all five questions, and the plan is complete. Suggest something, ask for an opinion, agree, or offer another idea."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Soru", "en": "Question" },
+          { "tr": "Neyi konuşursunuz?", "en": "What to talk about" }
+        ],
+        "rows": [
+          ["Was?", { "tr": "ne yapacağınızı", "en": "what you will do" }],
+          ["Wann?", { "tr": "günü ve saati", "en": "the day and the time" }],
+          ["Wo?", { "tr": "buluşma yerini", "en": "where to meet" }],
+          ["Wer?", { "tr": "kimin neyi getireceğini", "en": "who brings what" }],
+          ["Was kostet es?", { "tr": "masrafı ve kimin ödeyeceğini", "en": "the costs and who pays" }]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Wie wäre es mit] einem Grillabend im Park?",
+          "tr": "Parkta mangal akşamına ne dersin?",
+          "en": "How about a barbecue evening in the park?"
+        },
+        {
+          "de": "[Ich würde lieber] am Sonntag [grillen].",
+          "tr": "Ben mangalı pazar günü yapmayı tercih ederim.",
+          "en": "I would rather have the barbecue on Sunday."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Bir konuyu sun", "en": "Present a topic" },
+      "text": {
+        "tr": "Önce konu, sonra deneyimin, ardından artılar ve eksiler, en sonda fikrin. Her bölüm bir geçiş kelimesiyle başlasın.",
+        "en": "First the topic, then your experience, then pros and cons, and your opinion at the end. Start each part with a linking word."
+      },
+      "examples": [
+        {
+          "de": "Ich möchte [über] das Leben auf dem Land [sprechen].",
+          "tr": "Kırsalda yaşam hakkında konuşmak istiyorum.",
+          "en": "I would like to talk about life in the country."
+        },
+        {
+          "de": "[Zuerst] erzähle ich, wie ich als Kind gewohnt habe.",
+          "tr": "Önce çocukken nasıl bir yerde yaşadığımı anlatacağım.",
+          "en": "First, I will tell you how I lived as a child."
+        },
+        {
+          "de": "[Zum Schluss] sage ich, wo ich lieber wohnen möchte.",
+          "tr": "Son olarak nerede yaşamayı tercih ettiğimi söyleyeceğim.",
+          "en": "Finally, I will say where I would prefer to live."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Anlamadın mı? Sor!", "en": "Didn't understand? Ask!" },
+      "text": {
+        "tr": "Tekrar istemek ayıp değil, konuşmanın doğal bir parçası. Kibarca sormak için [Könnten Sie] ile başla.",
+        "en": "Asking someone to repeat something is normal. To ask politely, start with [Könnten Sie]."
+      },
+      "examples": [
+        {
+          "de": "[Könnten Sie] das bitte noch einmal [sagen]?",
+          "tr": "Bunu bir daha söyleyebilir misiniz?",
+          "en": "Could you say that again, please?"
+        },
+        {
+          "de": "Entschuldigung, [was bedeutet] das Wort „Kaution“?",
+          "tr": "Affedersiniz, “Kaution” kelimesi ne demek?",
+          "en": "Excuse me, what does the word “Kaution” mean?"
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Meiner Meinung nach [das ist] zu teuer.",
+    "right": "Meiner Meinung nach [ist das] zu teuer.",
+    "why": {
+      "tr": "“Bence” Almancada üç kelimedir ama tek bir yer kaplar: 1. sıra. Hemen ardından fiil gelir.",
+      "en": "[Meiner Meinung nach] has three words but fills only one place: the first. The verb comes right after it."
+    }
+  },
+  "phrases": [
+    {
+      "title": { "tr": "Kendini tanıtırken", "en": "Introducing yourself" },
+      "items": [
+        {
+          "de": "Ich komme aus der Türkei und lebe seit drei Jahren in Berlin.",
+          "tr": "Türkiyeliyim ve üç yıldır Berlin'de yaşıyorum.",
+          "en": "I come from Turkey and have been living in Berlin for three years."
+        },
+        {
+          "de": "Ich arbeite als Verkäuferin in einem Supermarkt.",
+          "tr": "Bir süpermarkette satış görevlisi olarak çalışıyorum. (kadın)",
+          "en": "I work as a shop assistant in a supermarket. (woman)"
+        },
+        {
+          "de": "In meiner Freizeit koche ich gern für Freunde.",
+          "tr": "Boş zamanlarımda arkadaşlarıma yemek yapmayı severim.",
+          "en": "In my free time, I like cooking for friends."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Fikrini söylerken", "en": "Giving your opinion" },
+      "items": [
+        {
+          "de": "Das sehe ich auch so.",
+          "tr": "Ben de öyle düşünüyorum.",
+          "en": "I see it the same way."
+        },
+        {
+          "de": "Da bin ich anderer Meinung.",
+          "tr": "Bu konuda farklı düşünüyorum.",
+          "en": "I have a different opinion on that."
+        },
+        {
+          "de": "Was denkst du darüber?",
+          "tr": "Sen bu konuda ne düşünüyorsun?",
+          "en": "What do you think about it?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Birlikte plan yaparken", "en": "Planning together" },
+      "items": [
+        {
+          "de": "Wie wäre es mit Samstagnachmittag?",
+          "tr": "Cumartesi öğleden sonraya ne dersin?",
+          "en": "How about Saturday afternoon?"
+        },
+        {
+          "de": "Gute Idee, das machen wir!",
+          "tr": "İyi fikir, öyle yapalım!",
+          "en": "Good idea, let's do that!"
+        },
+        {
+          "de": "Das passt mir leider nicht. Geht es auch am Sonntag?",
+          "tr": "Bu bana uymuyor maalesef. Pazar da olur mu?",
+          "en": "Unfortunately, that doesn't suit me. Would Sunday work too?"
+        },
+        {
+          "de": "Ich kümmere mich um die Getränke.",
+          "tr": "İçecekleri ben hallederim.",
+          "en": "I'll take care of the drinks."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Konu sunarken", "en": "Presenting a topic" },
+      "items": [
+        {
+          "de": "Ein Vorteil ist, dass man kein Auto braucht.",
+          "tr": "Bir avantajı, arabaya ihtiyaç olmaması.",
+          "en": "One advantage is that you don't need a car."
+        },
+        {
+          "de": "Ein Nachteil ist, dass die Mieten hoch sind.",
+          "tr": "Bir dezavantajı, kiraların yüksek olması.",
+          "en": "One disadvantage is that rents are high."
+        },
+        {
+          "de": "Das war mein Thema. Haben Sie noch Fragen?",
+          "tr": "Konum buydu. Sorunuz var mı?",
+          "en": "That was my topic. Do you have any questions?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Takılınca", "en": "When you are stuck" },
+      "items": [
+        {
+          "de": "Könnten Sie bitte etwas langsamer sprechen?",
+          "tr": "Biraz daha yavaş konuşabilir misiniz?",
+          "en": "Could you speak a little more slowly, please?"
+        },
+        {
+          "de": "Einen Moment bitte, ich muss kurz überlegen.",
+          "tr": "Bir saniye lütfen, biraz düşünmem lazım.",
+          "en": "One moment, please, I need to think for a second."
+        },
+        {
+          "de": "Mir fällt das Wort gerade nicht ein.",
+          "tr": "Kelime şu an aklıma gelmiyor.",
+          "en": "I can't think of the word right now."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "sprechen-1",
+      "kind": "gap",
+      "de": "___ Meinung nach brauchen wir mehr Spielplätze.",
+      "answer": "Meiner",
+      "distractors": ["Mein", "Meine"],
+      "meaning": {
+        "tr": "Bence daha fazla oyun parkına ihtiyacımız var.",
+        "en": "In my opinion, we need more playgrounds."
+      },
+      "explanation": {
+        "tr": "Kalıp olarak ezberle: [Meiner Meinung nach]. [nach] burada sonda durur ve Dativ ister, bu yüzden [Meiner] denir.",
+        "en": "Learn it as one phrase: [Meiner Meinung nach]. Here, [nach] stands at the end and takes the dative, so it is [Meiner]."
+      }
+    },
+    {
+      "id": "sprechen-2",
+      "kind": "mistake",
+      "wrong": "In meinem Vortrag spreche ich [um] das Leben ohne Auto.",
+      "right": "In meinem Vortrag spreche ich [über] das Leben ohne Auto.",
+      "meaning": {
+        "tr": "Sunumumda arabasız yaşam hakkında konuşuyorum.",
+        "en": "In my presentation, I talk about life without a car."
+      },
+      "explanation": {
+        "tr": "Bir konu hakkında konuşurken [sprechen über] dersin. Sunumunun ilk cümlesi bu kalıpla hazır.",
+        "en": "When you talk about a topic, it is [sprechen über]. This gives you the first sentence of your presentation."
+      }
+    },
+    {
+      "id": "sprechen-3",
+      "kind": "reply",
+      "de": "Wie wäre es mit Kino am Freitagabend?",
+      "answer": "Gute Idee, aber ich würde lieber am Samstag gehen.",
+      "distractors": ["Ja, der Film hat mir sehr gut gefallen.", "Vielen Dank, mir geht es wieder gut."],
+      "meaning": {
+        "tr": "Cuma akşamı sinemaya ne dersin?",
+        "en": "How about the cinema on Friday evening?"
+      },
+      "explanation": {
+        "tr": "[Wie wäre es mit ...?] bir öneridir. Kabul edersin ya da [ich würde lieber] ile başka bir şey önerirsin.",
+        "en": "[Wie wäre es mit ...?] is a suggestion. You agree, or you offer another idea with [ich würde lieber]."
+      }
+    },
+    {
+      "id": "sprechen-4",
+      "kind": "build",
+      "right": [
+        "wir | fahren | mit dem Zug, | denn | die Autobahn | ist voll.",
+        "mit dem Zug | fahren | wir, | denn | die Autobahn | ist voll."
+      ],
+      "meaning": {
+        "tr": "Trenle gidiyoruz, çünkü otoyol çok yoğun.",
+        "en": "We are going by train because the motorway is busy."
+      },
+      "explanation": {
+        "tr": "[denn] sırayı bozmaz: önce [die Autobahn], sonra fiil [ist]. Fiil [weil] ile olduğu gibi sona gitmez.",
+        "en": "[denn] does not change the order: first [die Autobahn], then the verb [ist]. It does not go to the end as with [weil]."
+      }
+    },
+    {
+      "id": "sprechen-5",
+      "kind": "reply",
+      "de": "Ich finde, wir sollten alle mit dem Auto zum See fahren.",
+      "answer": "Da bin ich anderer Meinung, denn das Parken ist dort teuer.",
+      "distractors": [
+        "Da bin ich anderer Meinung, denn ist das Parken dort teuer.",
+        "Meiner Meinung nach der Bus ist besser."
+      ],
+      "meaning": {
+        "tr": "Bence göle hepimiz arabayla gitmeliyiz.",
+        "en": "I think we should all go to the lake by car."
+      },
+      "explanation": {
+        "tr": "[denn] sonrası önce özne: [das Parken ist]. [Meiner Meinung nach] sonrası ise önce fiil: [ist der Bus besser].",
+        "en": "After [denn], the subject comes first: [das Parken ist]. After [Meiner Meinung nach], the verb does: [ist der Bus besser]."
+      }
+    }
+  ]
+}

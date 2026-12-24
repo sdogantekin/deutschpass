@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { FACTS } from "../../src/content-facts";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import { createDeck } from "../fixtures/cards";
 
@@ -190,14 +191,14 @@ const streak = () => {
 test.each([
   [
     "/tr/b1",
-    ["3 gün üst üste", "Kelime kartlarıyla üst üste 3 gün"],
+    ["3 gün üst üste", "Üst üste 3 gün çalıştın"],
     ["Pazartesi, çalıştın", "Salı, bugün, çalıştın", "Çarşamba, boş", "Perşembe, boş", "Cuma, boş", "Cumartesi, boş", "Pazar, boş"],
     ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
   ],
   [
     "/en/b1",
-    ["3 days in a row", "3 days in a row with word cards"],
-    ["Monday, practiced", "Tuesday, today, practiced", "Wednesday, no cards", "Thursday, no cards", "Friday, no cards", "Saturday, no cards", "Sunday, no cards"],
+    ["3 days in a row", "You practiced 3 days in a row"],
+    ["Monday, practiced", "Tuesday, today, practiced", "Wednesday, no cards or lessons", "Thursday, no cards or lessons", "Friday, no cards or lessons", "Saturday, no cards or lessons", "Sunday, no cards or lessons"],
     ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   ],
 ])("%s shows the streak and this week", async (url, streakTexts, days, names) => {
@@ -221,16 +222,42 @@ test("the day names are right west of UTC too", async () => {
   vi.stubEnv("TZ", "America/Los_Angeles");
   vi.setSystemTime(new Date("2026-03-10T23:30"));
   await open();
-  expect(week()[0]).toBe("Monday, no cards");
+  expect(week()[0]).toBe("Monday, no cards or lessons");
   expect(week()[1]).toBe("Tuesday, today");
   expect(main().querySelector("ul li [aria-hidden]")!.textContent).toBe("Mon");
 });
 
-test("a line says that the page is about word cards", async () => {
-  await open();
-  expect(screen.getByText("Vocabulary flashcards")).toBeDefined();
+const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
+const LESSONS = FACTS.tips.length;
+const allLessons = Object.fromEntries(FACTS.tips.map(({ slug }) => [slug, TODAY]));
+
+test.each<[string, Progress["tips"], string[], [string, string][]]>([
+  [
+    "none", {}, ["Kısa kurallar, örnekler ve sorular", "İlk mini ders", LESSON.title.tr],
+    [["Derse başla", `/${LESSON.slug}`], ["Tüm mini dersler", ""]],
+  ],
+  [
+    "one", { [LESSON.slug]: TODAY, gone: TODAY }, [`1 / ${LESSONS} tamamlandı`, "Sıradaki mini ders", NEXT.title.tr],
+    [["Derse başla", `/${NEXT.slug}`], ["Tüm mini dersler", ""]],
+  ],
+  ["all", allLessons, [`${LESSONS} / ${LESSONS} tamamlandı`], [["Tüm mini dersler", ""]]],
+])("the box of the mini lessons with %s done", async (_, tips, texts, links) => {
+  save({ tips });
   await open("/tr/b1");
-  expect(screen.getByText("Kelime kartları")).toBeDefined();
+  const box = within(screen.getByRole("heading", { name: "Mini dersler" }).parentElement!);
+  for (const text of texts) expect(box.getByText(text)).toBeDefined();
+  expect(
+    box.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")]),
+  ).toEqual(links.map(([name, path]) => [name, `/tr/b1/lessons${path}`]));
+  expect(track).not.toHaveBeenCalled();
+});
+
+test("the link to a lesson opens the lesson, not its running exercises", async () => {
+  await open("/en/b1");
+  const { startTipSession } = await import("../../src/b1/tip-session");
+  act(() => startTipSession(LESSON.slug, 5));
+  await act(async () => fireEvent.click(screen.getByRole("link", { name: "Start the lesson" })));
+  expect(screen.getByRole("button", { name: "Go on with question 1" })).toBeDefined();
 });
 
 test("done, today, and open have different signs, and a missed day looks open", async () => {
@@ -248,7 +275,7 @@ test("done, today, and open have different signs, and a missed day looks open", 
   expect(signs()).toEqual(["check", "check", "", "", "", "", ""]);
   goTo("2026-03-12T12:00");
   expect(signs()).toEqual(["check", "check", "", "dot", "", "", ""]);
-  expect(week().slice(1, 4)).toEqual(["Tuesday, practiced", "Wednesday, no cards", "Thursday, today"]);
+  expect(week().slice(1, 4)).toEqual(["Tuesday, practiced", "Wednesday, no cards or lessons", "Thursday, today"]);
   expect(streak()).toBeNull();
 });
 
@@ -261,14 +288,14 @@ test("the week changes on Monday, over a new month and a new year", async () => 
   });
   await open();
   expect(week()).toEqual([
-    "Monday, no cards", "Tuesday, practiced", "Wednesday, no cards", "Thursday, no cards",
-    "Friday, no cards", "Saturday, practiced", "Sunday, today, practiced",
+    "Monday, no cards or lessons", "Tuesday, practiced", "Wednesday, no cards or lessons", "Thursday, no cards or lessons",
+    "Friday, no cards or lessons", "Saturday, practiced", "Sunday, today, practiced",
   ]);
   expect(streak()![0]).toBe("2 days in a row");
 
   goTo("2027-01-04T00:00");
   expect(week()[0]).toBe("Monday, today");
-  expect(week().slice(1).every((day) => day!.endsWith(", no cards"))).toBe(true);
+  expect(week().slice(1).every((day) => day!.endsWith(", no cards or lessons"))).toBe(true);
   expect(streak()![0]).toBe("2 days in a row"); // until this day is over
   goTo("2027-01-05T00:00");
   expect(streak()).toBeNull();
@@ -287,8 +314,8 @@ test("at midnight, the cards of the new day show up in the open page", async () 
 test("a new user has an empty week, no streak, and no blame", async () => {
   await open();
   expect(week()).toEqual([
-    "Monday, no cards", "Tuesday, today", "Wednesday, no cards", "Thursday, no cards",
-    "Friday, no cards", "Saturday, no cards", "Sunday, no cards",
+    "Monday, no cards or lessons", "Tuesday, today", "Wednesday, no cards or lessons", "Thursday, no cards or lessons",
+    "Friday, no cards or lessons", "Saturday, no cards or lessons", "Sunday, no cards or lessons",
   ]);
   expect(streak()).toBeNull();
 });
@@ -296,7 +323,7 @@ test("a new user has an empty week, no streak, and no blame", async () => {
 test("a streak of one day is singular", async () => {
   save(STUDIED);
   await open();
-  expect(streak()).toEqual(["1 day", "1 day with word cards"]);
+  expect(streak()).toEqual(["1 day", "You practiced on 1 day"]);
 });
 
 test("the prerendered page has titles and totals, but nothing from storage", async () => {

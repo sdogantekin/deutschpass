@@ -120,3 +120,24 @@ Filled in before the human tried the result.
 - Changes to make before the next milestone: (for the human)
 
 ---
+
+### Milestone: M3 Mini lessons
+
+Filled in before the human tried the result with all 20 lessons.
+
+- Approach: agent factory
+- Start and end time: planned and finished on 2026-12-24 (see the commits)
+- Number of tasks: 10
+- Tasks done without any rework: 4 approved in round 1 (M3-04, M3-08, M3-09, M3-10); suggestions of the reviewers were applied in the first two. M3-01 had no review.
+- Review rounds in total: 1 or 2 per task
+- Blocking findings: 28. Content: 26 (6, 10, 3, and 7 in the four content tasks), mostly a second right answer, a missing right order, or a rule that became false when shortened. Code 1, UI 1. Later, small points in a new round: 1 false sentence and 3 texts.
+- Bugs found by `qa-tester`: 0
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): 4. Approval of the plan; checkpoint 1 with three pilots (small letter and missing comma looked like mistakes); no note about the comma; the name "Mini dersler".
+- Gate failures: 0 in the orchestrator's runs before commits
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: three pilots before the other 17 fixed length, tone, and rules for the writers early. The human saw in minutes what no reviewer had named: the sentence without capital letter and comma.
+- What did not: (for the human) Orchestrator's note: the orchestrator proposed a small note instead of fixing the screen. One local commit first missed its content files and was amended. No native speaker has read the lessons.
+- Changes to make before the next milestone: (for the human)
+
+---

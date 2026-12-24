@@ -1,0 +1,339 @@
+{
+  "slug": "schreiben",
+  "group": "writing-speaking",
+  "order": 19,
+  "status": "draft",
+  "title": { "tr": "Schreiben: e\u2011posta ve mesaj", "en": "Schreiben: e-mails and messages" },
+  "description": {
+    "tr": "Resmî ve samimi yazışma: hitap, sıra, kapanış; iptal ve şikâyet için cümleler.",
+    "en": "Formal and informal: greeting, order, closing; sentences to cancel and complain."
+  },
+  "trick": {
+    "tr": "Yazmadan önce tek soruya cevap ver: siz mi, sen mi? Hitap, [Ihnen] ya da [dir] ve kapanış buna göre belli olur.",
+    "en": "Before you write, answer one question: [Sie] or [du]? It decides the greeting, the small words, and the closing."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Mektubun sırası", "en": "The order of a letter" },
+      "text": {
+        "tr": "Hitaptan sonra virgül konur, ilk cümle küçük harfle başlar (isimler ve [Sie] hariç). Kapanıştan sonra virgül yoktur, altına adın gelir.",
+        "en": "After the greeting there is a comma, and the first sentence starts with a small letter (except nouns and [Sie]). There is no comma after the closing."
+      },
+      "table": {
+        "columns": [{"tr": "Bölüm", "en": "Part"}, {"tr": "Örnek", "en": "Example"}],
+        "rows": [
+          [{"tr": "Konu", "en": "Subject"}, "Betreff: Frage zur Rechnung"],
+          [{"tr": "Hitap", "en": "Greeting"}, "Sehr geehrte Frau Kaya,"],
+          [
+            { "tr": "Neden yazıyorsun?", "en": "Why do you write?" },
+            "ich habe Ihre Rechnung bekommen und ..."
+          ],
+          [{"tr": "Ne istiyorsun?", "en": "What do you want?"}, "Könnten Sie mir bitte ...?"],
+          [{"tr": "Kapanış", "en": "Closing"}, "Mit freundlichen Grüßen"],
+          [{"tr": "Ad", "en": "Name"}, "Can Aydın"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Sehr geehrte Frau Kaya, [ich] habe eine Frage zur Rechnung.",
+          "tr": "Sayın Kaya, faturayla ilgili bir sorum var.",
+          "en": "Dear Ms Kaya, I have a question about the bill."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[Sie] mi, [du] mu?", "en": "[Sie] or [du]?" },
+      "text": {
+        "tr": "Baştan sona aynı kal, ikisini karıştırma. Kibar [Sie], [Ihnen], [Ihr] büyük harfle yazılır.",
+        "en": "Stay with one of them from start to finish. The polite forms [Sie], [Ihnen], and [Ihr] have a capital letter."
+      },
+      "table": {
+        "columns": ["Sie", "du"],
+        "rows": [
+          ["Sehr geehrte Frau Kaya,", "Liebe Mina,"],
+          ["Sehr geehrter Herr Kaya,", "Lieber Tom,"],
+          ["Sehr geehrte Damen und Herren,", "Hallo zusammen,"],
+          ["Mit freundlichen Grüßen", "Liebe Grüße"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Vielen Dank für [Ihre] schnelle Antwort.",
+          "tr": "Hızlı cevabınız için çok teşekkürler.",
+          "en": "Thank you very much for your quick reply. (formal)"
+        },
+        {
+          "de": "Vielen Dank für [deine] schnelle Antwort.",
+          "tr": "Hızlı cevabın için çok teşekkürler.",
+          "en": "Thank you very much for your quick reply. (informal)"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İptal ve şikâyet: aynı yol", "en": "Declining and complaining" },
+      "text": {
+        "tr": "Önce [leider] ile sorunu söyle, sonra nedeni ya da ayrıntıyı ver. En sonda ne istediğini kibarca yaz.",
+        "en": "First, name the problem with [leider], then give the reason or the details. At the end, say politely what you want."
+      },
+      "examples": [
+        {
+          "de": "[Leider] kann ich am Freitag nicht kommen, [weil] ich arbeiten muss.",
+          "tr": "Maalesef cuma günü gelemiyorum, çünkü çalışmam gerekiyor.",
+          "en": "Unfortunately, I can't come on Friday because I have to work."
+        },
+        {
+          "de": "[Leider] fehlen bei dem Regal zwei Schrauben.",
+          "tr": "Maalesef rafın iki vidası eksik.",
+          "en": "Unfortunately, two screws are missing from the shelf."
+        },
+        {
+          "de": "[Könnten Sie] mir die Schrauben [bitte] bis Montag schicken?",
+          "tr": "Vidaları pazartesiye kadar gönderebilir misiniz lütfen?",
+          "en": "Could you please send me the screws by Monday?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Göndermeden önce kontrol et", "en": "Check before you send" },
+      "text": {
+        "tr": "Sana birden fazla şey sorulduysa her birine en az bir cümle yaz. Eksik kalan nokta, küçük bir yazım hatasından daha çok fark edilir.",
+        "en": "If you were asked several things, write at least one sentence about each. A missing point is easier to notice than a small spelling mistake."
+      },
+      "table": {
+        "columns": [{"tr": "Kontrol", "en": "Check"}, {"tr": "Soru", "en": "Question"}],
+        "rows": [
+          [
+            { "tr": "Noktalar", "en": "Points" },
+            { "tr": "Her soruya cevap verdim mi?", "en": "Did I answer every question?" }
+          ],
+          [
+            { "tr": "Hitap", "en": "Greeting" },
+            {
+              "tr": "Baştan sona aynı mı: siz ya da sen?",
+              "en": "Is it formal or informal all the way?"
+            }
+          ],
+          [
+            { "tr": "Neden", "en": "Reason" },
+            { "tr": "En az bir neden yazdım mı?", "en": "Did I give at least one reason?" }
+          ],
+          [
+            { "tr": "Fiiller", "en": "Verbs" },
+            { "tr": "Her fiil yerinde mi?", "en": "Is every verb in the right place?" }
+          ],
+          [
+            { "tr": "Kapanış", "en": "Closing" },
+            { "tr": "Selam ve adım var mı?", "en": "Are the closing and my name there?" }
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Ja, ich komme gern.] [Ich bringe einen Salat mit.]",
+          "tr": "Evet, seve seve gelirim. Bir salata getiriyorum.",
+          "en": "Yes, I'd love to come. I'll bring a salad."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Lieber Tom, vielen Dank für [Ihre] Einladung.",
+    "right": "Lieber Tom, vielen Dank für [deine] Einladung.",
+    "why": {
+      "tr": "[Lieber Tom] samimi bir hitaptır, devamı da “sen” ile gelmeli: [deine]. [Ihre], [Sehr geehrter Herr ...] ile uyumludur.",
+      "en": "[Lieber Tom] is informal, so go on with [du]: [deine]. [Ihre] is for formal letters."
+    }
+  },
+  "phrases": [
+    {
+      "title": {
+        "tr": "Resmî e-posta: bilgi isterken",
+        "en": "Formal e-mail: asking for information"
+      },
+      "items": [
+        {
+          "de": "Sehr geehrte Damen und Herren,",
+          "tr": "Sayın Yetkili,",
+          "en": "Dear Sir or Madam,"
+        },
+        {
+          "de": "ich interessiere mich für Ihren Schwimmkurs am Abend.",
+          "tr": "akşam düzenlediğiniz yüzme kursuyla ilgileniyorum.",
+          "en": "I am interested in your evening swimming course."
+        },
+        {
+          "de": "Könnten Sie mir bitte schreiben, was der Kurs kostet?",
+          "tr": "Kursun ücretini bana yazabilir misiniz lütfen?",
+          "en": "Could you please write to me what the course costs?"
+        },
+        {
+          "de": "Ich danke Ihnen schon jetzt für Ihre Hilfe.",
+          "tr": "Yardımınız için şimdiden teşekkür ederim.",
+          "en": "Thank you in advance for your help."
+        },
+        {
+          "de": "Mit freundlichen Grüßen",
+          "tr": "Saygılarımla",
+          "en": "Kind regards"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İptal ederken", "en": "Cancelling" },
+      "items": [
+        {
+          "de": "Leider kann ich am Donnerstag nicht zu unserem Gespräch kommen.",
+          "tr": "Maalesef perşembe günkü görüşmemize gelemiyorum.",
+          "en": "Unfortunately, I can't come to our meeting on Thursday."
+        },
+        {
+          "de": "Ich muss an diesem Tag beruflich nach Hannover fahren.",
+          "tr": "O gün iş için Hannover'e gitmem gerekiyor.",
+          "en": "I have to go to Hanover for work that day."
+        },
+        {
+          "de": "Hätten Sie auch in der Woche danach Zeit?",
+          "tr": "Bir sonraki hafta da vaktiniz olur mu?",
+          "en": "Would you have time the week after?"
+        },
+        {
+          "de": "Bitte entschuldigen Sie die Umstände.",
+          "tr": "Verdiğim rahatsızlık için özür dilerim.",
+          "en": "I apologise for the inconvenience."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Şikâyet ederken", "en": "Complaining" },
+      "items": [
+        {
+          "de": "Am 2. Juni habe ich bei Ihnen eine Lampe bestellt.",
+          "tr": "2 Haziran'da sizden bir lamba sipariş ettim.",
+          "en": "I ordered a lamp from you on 2 June."
+        },
+        {
+          "de": "Leider ist sie kaputt angekommen.",
+          "tr": "Maalesef bozuk geldi.",
+          "en": "Unfortunately, it was broken when it arrived."
+        },
+        {
+          "de": "Bitte schicken Sie mir bis Ende nächster Woche eine neue Lampe.",
+          "tr": "Lütfen bana gelecek haftanın sonuna kadar yeni bir lamba gönderin.",
+          "en": "Please send me a new lamp by the end of next week."
+        },
+        {
+          "de": "Wenn das nicht möglich ist, möchte ich mein Geld zurück.",
+          "tr": "Bu mümkün değilse paramı geri istiyorum.",
+          "en": "If that is not possible, I would like my money back."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Arkadaşına yazarken", "en": "Writing to a friend" },
+      "items": [
+        {
+          "de": "Liebe Mina,",
+          "tr": "Sevgili Mina,",
+          "en": "Dear Mina,"
+        },
+        {
+          "de": "danke für deine Einladung, ich habe mich sehr gefreut!",
+          "tr": "davetin için teşekkürler, çok sevindim!",
+          "en": "thanks for your invitation, I was so happy!"
+        },
+        {
+          "de": "Ich komme gern, aber erst gegen acht.",
+          "tr": "Seve seve gelirim ama ancak sekize doğru.",
+          "en": "I'd love to come, but not until about eight."
+        },
+        {
+          "de": "Kann ich etwas zu essen mitbringen?",
+          "tr": "Yiyecek bir şey getirebilir miyim?",
+          "en": "Can I bring something to eat?"
+        },
+        {
+          "de": "Bis Samstag und liebe Grüße",
+          "tr": "Cumartesi görüşürüz, sevgiler",
+          "en": "See you on Saturday, best wishes"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "schreiben-1",
+      "kind": "gap",
+      "de": "Sehr ___ Herr Schneider, vielen Dank für Ihre E-Mail.",
+      "answer": "geehrter",
+      "distractors": ["geehrte", "geehrten"],
+      "meaning": {
+        "tr": "Sayın Schneider, e-postanız için çok teşekkürler.",
+        "en": "Dear Mr Schneider, thank you very much for your e-mail."
+      },
+      "explanation": {
+        "tr": "Erkeğe [geehrter], kadına [geehrte] yazılır: [Sehr geehrter Herr Schneider]. [Lieber] kullanırsan başına [Sehr] gelmez.",
+        "en": "For a man it is [geehrter], for a woman [geehrte]: [Sehr geehrter Herr Schneider]. [Lieber] stands without [Sehr]."
+      }
+    },
+    {
+      "id": "schreiben-2",
+      "kind": "mistake",
+      "wrong": "Sehr geehrte Frau Arslan, [Leider] bin ich am Montag krank geworden.",
+      "right": "Sehr geehrte Frau Arslan, [leider] bin ich am Montag krank geworden.",
+      "meaning": {
+        "tr": "Sayın Arslan, maalesef pazartesi günü hastalandım.",
+        "en": "Dear Ms Arslan, unfortunately I fell ill on Monday."
+      },
+      "explanation": {
+        "tr": "Hitaptan sonra virgül var, yani cümle devam ediyor: küçük harf. [leider] bir isim de değildir.",
+        "en": "There is a comma after the greeting, so the sentence goes on with a small letter. [leider] is not a noun either."
+      }
+    },
+    {
+      "id": "schreiben-3",
+      "kind": "reply",
+      "de": "Wie endet eine E-Mail an die Hausverwaltung?",
+      "answer": "Mit freundlichen Grüßen",
+      "distractors": ["Liebe Grüße, dein Can", "Bis bald, ich umarme dich"],
+      "meaning": {
+        "tr": "Bina yönetimine yazılan bir e-posta nasıl biter?",
+        "en": "How does an e-mail to the property management end?"
+      },
+      "explanation": {
+        "tr": "Yönetime [Sie] ile yazarsın, kapanış da resmî olur. [dein] ve [dich] arkadaşlar içindir.",
+        "en": "You write to the management with [Sie], so the closing is formal too. [dein] and [dich] are for friends."
+      }
+    },
+    {
+      "id": "schreiben-4",
+      "kind": "reply",
+      "de": "Wann kommst du am Samstag, und was bringst du mit?",
+      "answer": "Ich komme um sechs und bringe einen Kuchen mit.",
+      "distractors": [
+        "Ich komme um sechs und freue mich schon.",
+        "Ich bringe gern einen Kuchen mit."
+      ],
+      "meaning": {
+        "tr": "Cumartesi ne zaman geliyorsun ve ne getiriyorsun?",
+        "en": "When are you coming on Saturday, and what are you bringing?"
+      },
+      "explanation": {
+        "tr": "Mesajda iki soru var: [wann] ve [was]. Yalnızca bir cevap ikisini de içeriyor, öbürlerinde bir nokta eksik.",
+        "en": "The message has two questions: [wann] and [was]. Only one answer covers both, the others miss a point."
+      }
+    },
+    {
+      "id": "schreiben-5",
+      "kind": "build",
+      "right": ["ich schreibe Ihnen, | weil | mein Paket | noch nicht | angekommen | ist."],
+      "meaning": {
+        "tr": "Size yazıyorum, çünkü paketim hâlâ gelmedi.",
+        "en": "I am writing to you because my parcel has not arrived yet."
+      },
+      "explanation": {
+        "tr": "Neden yazdığını ilk cümlede söyle. [weil] çekimli fiili sona iter: [ist] en sonda durur.",
+        "en": "Say why you are writing in the first sentence. [weil] pushes the verb that changes to the end: [ist] comes last."
+      }
+    }
+  ]
+}

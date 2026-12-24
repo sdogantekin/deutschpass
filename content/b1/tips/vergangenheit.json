@@ -1,0 +1,205 @@
+{
+  "slug": "vergangenheit",
+  "group": "verbs",
+  "order": 2,
+  "status": "draft",
+  "title": { "tr": "Perfekt ve Präteritum: geçmiş zaman", "en": "Perfekt and Präteritum: the past" },
+  "description": {
+    "tr": "Perfekt'te haben ya da sein, Partizip II, war ve hatte, Plusquamperfekt.",
+    "en": "Perfekt with haben or sein, Partizip II, war and hatte, Plusquamperfekt."
+  },
+  "trick": {
+    "tr": "Türkçede “gittim” tek kelimedir, Almancada iki parça: [ich bin gegangen]. Fiili böyle öğren, [haben] mi [sein] mi diye düşünmezsin.",
+    "en": "Learn each verb as a mini sentence: [ich habe gekauft], [ich bin gegangen]. Then you do not have to think about [haben] or [sein]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Perfekt: konuşurken geçmiş", "en": "Perfekt: the past when you speak" },
+      "text": {
+        "tr": "Perfekt, [haben] ya da [sein] + Partizip II (fiilin [gekauft] gibi geçmiş biçimi) ile kurulur. Bir yere gitmeyi ya da bir değişimi anlatan fiillerin çoğu [sein] ister.",
+        "en": "The Perfekt is [haben] or [sein] plus the participle (a form like [gekauft]). Most verbs that describe going somewhere or a change take [sein]."
+      },
+      "examples": [
+        {
+          "de": "Wir [haben] am Samstag endlich ein Sofa [gekauft].",
+          "tr": "Cumartesi günü nihayet bir kanepe aldık.",
+          "en": "We finally bought a sofa on Saturday."
+        },
+        {
+          "de": "Nach der Arbeit [bin] ich zum Elternabend [gegangen].",
+          "tr": "İşten sonra veli toplantısına gittim.",
+          "en": "After work, I went to the parents' evening."
+        },
+        {
+          "de": "Das Baby [ist] um fünf Uhr [aufgewacht].",
+          "tr": "Bebek saat beşte uyandı.",
+          "en": "The baby woke up at five."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Partizip II: [ge-] nerede?", "en": "The participle: where is [ge-]?" },
+      "text": {
+        "tr": "Çoğu fiil başına [ge-] alır, ayrılan fiillerde [ge] ortaya girer. [be-, er-, ver-] ile başlayan ve [-ieren] ile biten fiiller [ge-] almaz.",
+        "en": "Most verbs start with [ge-], and in separable verbs [ge] moves to the middle. Verbs that start with [be-, er-, ver-] or end in [-ieren] have no [ge-]."
+      },
+      "table": {
+        "columns": [{"tr": "Fiil", "en": "Verb"}, "Partizip II", "ge-"],
+        "rows": [
+          ["machen", "gemacht", {"tr": "başta", "en": "at the start"}],
+          ["finden", "gefunden", {"tr": "başta", "en": "at the start"}],
+          ["einkaufen", "eingekauft", {"tr": "ortada", "en": "in the middle"}],
+          ["bezahlen", "bezahlt", {"tr": "yok", "en": "none"}],
+          ["reparieren", "repariert", {"tr": "yok", "en": "none"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Hast] du die Rechnung schon [bezahlt]?",
+          "tr": "Faturayı ödedin mi?",
+          "en": "Have you paid the bill yet?"
+        },
+        {
+          "de": "Ich [habe] nach dem Kurs noch schnell [eingekauft].",
+          "tr": "Kurstan sonra hızlıca alışveriş yaptım.",
+          "en": "I quickly did some shopping after class."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[war], [hatte], [konnte]", "en": "[war], [hatte], [konnte]" },
+      "text": {
+        "tr": "[sein], [haben] ve [können] gibi modal fiillerde konuşurken de bu kısa geçmiş biçimi kullanılır. Adı Präteritum, öbür fiillerde onu en çok yazılı metinlerde görürsün.",
+        "en": "With [sein], [haben], and modal verbs like [können], people use this short past form in conversation too. It is the Präteritum, and with other verbs you mostly see it in writing."
+      },
+      "table": {
+        "columns": ["Infinitiv", "Präteritum"],
+        "rows": [
+          ["sein", "ich war"],
+          ["haben", "ich hatte"],
+          ["können", "ich konnte"],
+          ["müssen", "ich musste"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Gestern [war] ich krank und [konnte] nicht arbeiten.",
+          "tr": "Dün hastaydım ve çalışamadım.",
+          "en": "Yesterday I was ill and couldn't work."
+        },
+        {
+          "de": "Als Kind [hatte] ich große Angst vor Hunden.",
+          "tr": "Çocukken köpeklerden çok korkardım.",
+          "en": "As a child, I was very afraid of dogs."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Geçmişten de önce", "en": "Before another past event" },
+      "text": {
+        "tr": "Geçmişteki iki olaydan önce olanı [hatte] ya da [war] + Partizip II ile söylersin. Türkçedeki “gitmişti, bitmişti” gibidir, adı Plusquamperfekt.",
+        "en": "Of two past events, the earlier one takes [hatte] or [war] plus the participle. It is like “had gone” in English and is called Plusquamperfekt."
+      },
+      "examples": [
+        {
+          "de": "Als ich am Bahnhof ankam, [war] der Zug schon [abgefahren].",
+          "tr": "Gara vardığımda tren çoktan kalkmıştı.",
+          "en": "When I got to the station, the train had already left."
+        },
+        {
+          "de": "[Nachdem] wir alles [ausgepackt hatten], haben wir Pizza bestellt.",
+          "tr": "Her şeyi yerleştirdikten sonra pizza söyledik.",
+          "en": "After we had unpacked everything, we ordered pizza."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Wir [haben] am Sonntag ins Museum gegangen.",
+    "right": "Wir [sind] am Sonntag ins Museum gegangen.",
+    "why": {
+      "tr": "[gehen] bir yerden bir yere gitmeyi anlatır, bu yüzden [sein] ister. Çoğu fiil [haben] aldığı için dil kolayca [haben] demeye kayar.",
+      "en": "[gehen] means moving from one place to another, so it takes [sein]. English says “I have gone”, but German does not use [haben] here."
+    }
+  },
+  "exercises": [
+    {
+      "id": "vergangenheit-1",
+      "kind": "gap",
+      "de": "Am Wochenende ___ wir nach Leipzig gefahren.",
+      "answer": "sind",
+      "distractors": ["haben", "seid"],
+      "meaning": {
+        "tr": "Hafta sonu Leipzig'e gittik.",
+        "en": "At the weekend, we went to Leipzig."
+      },
+      "explanation": {
+        "tr": "Bir yere gidiyorsunuz, o yüzden [fahren] burada [sein] ister. [wir] ile biçimi [sind] olur.",
+        "en": "You go from one place to another, so [fahren] takes [sein] here. With [wir], the form is [sind]."
+      }
+    },
+    {
+      "id": "vergangenheit-2",
+      "kind": "gap",
+      "de": "Im Sommer haben wir meine Tante in Izmir ___.",
+      "hint": "besuchen",
+      "answer": "besucht",
+      "distractors": ["gebesucht", "besuchen"],
+      "meaning": {
+        "tr": "Yazın İzmir'deki teyzemi ziyaret ettik.",
+        "en": "In summer, we visited my aunt in Izmir."
+      },
+      "explanation": {
+        "tr": "[besuchen] [be-] ile başlar, bu yüzden [ge-] almaz. [besuchen] ise yalın halidir, geçmiş için [-t] gerekir.",
+        "en": "[besuchen] starts with [be-], so it has no [ge-]. The basic form [besuchen] does not work here, the participle ends in [-t]."
+      }
+    },
+    {
+      "id": "vergangenheit-3",
+      "kind": "mistake",
+      "wrong": "Mein Bruder hat in München Medizin [gestudiert].",
+      "right": "Mein Bruder hat in München Medizin [studiert].",
+      "meaning": {
+        "tr": "Erkek kardeşim Münih'te tıp okudu.",
+        "en": "My brother studied medicine in Munich."
+      },
+      "explanation": {
+        "tr": "[-ieren] ile biten fiiller [ge-] almaz: [studieren, studiert]. [reparieren] ve [telefonieren] de böyledir.",
+        "en": "Verbs that end in [-ieren] have no [ge-]: [studieren, studiert]. The same goes for [reparieren] and [telefonieren]."
+      }
+    },
+    {
+      "id": "vergangenheit-4",
+      "kind": "build",
+      "right": [
+        "als | der Bus | endlich ankam, | war | der Film | schon zu Ende.",
+        "der Film | war | schon zu Ende, | als | der Bus | endlich ankam.",
+        "der Film | war, | als | der Bus | endlich ankam, | schon zu Ende.",
+        "schon zu Ende | war | der Film, | als | der Bus | endlich ankam."
+      ],
+      "meaning": {
+        "tr": "Otobüs nihayet vardığında film çoktan bitmişti.",
+        "en": "When the bus finally arrived, the film was already over."
+      },
+      "explanation": {
+        "tr": "[sein] konuşurken de kısa geçmiş biçimi alır: [war]. [als] fiili sona iter, bu bölüm baştaysa virgülden hemen sonra [war] gelir.",
+        "en": "In conversation too, [sein] takes the short past form: [war]. [als] pushes its verb to the end. If this part comes first, [war] follows right after the comma."
+      }
+    },
+    {
+      "id": "vergangenheit-5",
+      "kind": "gap",
+      "de": "Als wir ankamen, ___ die anderen Gäste schon gegangen.",
+      "answer": "waren",
+      "distractors": ["hatten", "haben"],
+      "meaning": {
+        "tr": "Biz vardığımızda öbür misafirler çoktan gitmişti.",
+        "en": "When we arrived, the other guests had already left."
+      },
+      "explanation": {
+        "tr": "Misafirler bizden önce gitti: “gitmişti”. [gehen], [sein] istediği için [hatten] değil [waren] gelir.",
+        "en": "The guests left before we arrived: “had left”. [gehen] takes [sein], so it is [waren], not [hatten]."
+      }
+    }
+  ]
+}

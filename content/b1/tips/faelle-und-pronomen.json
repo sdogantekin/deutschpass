@@ -1,0 +1,209 @@
+{
+  "slug": "faelle-und-pronomen",
+  "group": "cases",
+  "order": 7,
+  "status": "draft",
+  "title": {
+    "tr": "Akkusativ ve Dativ: haller ve zamirler",
+    "en": "Akkusativ and Dativ: cases and pronouns"
+  },
+  "description": {
+    "tr": "Kim, kimi, kime: der, den, dem; ich, mich, mir ve Dativ isteyen fiiller.",
+    "en": "Who, whom, to whom: der, den, dem; ich, mich, mir; verbs with the dative."
+  },
+  "trick": {
+    "tr": "Türkçede hal eki ismin sonuna gelir, Almancada en çok öndeki artikel değişir: [der Mann] adam, [den Mann] adamı, [dem Mann] adama.",
+    "en": "German shows who does what mostly with the article: [der Mann] does something, you see [den Mann], and you give something to [dem Mann]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Dört hal", "en": "The four cases" },
+      "text": {
+        "tr": "Nom. [wer, was]? (kim, ne), Akk. [wen, was]? (kimi, neyi), Dat. [wem]? (kime), Gen. [wessen]? (kimin) sorusuna cevap verir. Akkusativ'de yalnızca eril artikel değişir: [der], [den] olur.",
+        "en": "Nom. answers [wer, was]? (who, what), Akk. [wen, was]? (whom, what), Dat. [wem]? (to whom), Gen. [wessen]? (whose). In the accusative, only the masculine article changes: [der] becomes [den]."
+      },
+      "table": {
+        "columns": [
+          "",
+          { "tr": "eril", "en": "masc." },
+          { "tr": "dişil", "en": "fem." },
+          { "tr": "nötr", "en": "neuter" },
+          { "tr": "çoğul", "en": "plural" }
+        ],
+        "rows": [
+          ["Nom.", "der", "die", "das", "die"],
+          ["Akk.", "den", "die", "das", "die"],
+          ["Dat.", "dem", "der", "dem", "den"],
+          ["Gen.", "des", "der", "des", "der"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Der Schlüssel] liegt auf dem Tisch.",
+          "tr": "Anahtar masanın üstünde duruyor.",
+          "en": "The key is on the table."
+        },
+        {
+          "de": "Ich suche [den Schlüssel].",
+          "tr": "Anahtarı arıyorum.",
+          "en": "I'm looking for the key."
+        },
+        {
+          "de": "Wie ist die Nummer [des Hausmeisters]?",
+          "tr": "Kapıcının numarası kaç?",
+          "en": "What is the caretaker's number?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[mich] mi, [mir] mi?", "en": "[mich] or [mir]?" },
+      "text": {
+        "tr": "“Beni, seni” dediğinde çoğu zaman Akk., “bana, sana” dediğinde Dat. gelir. Kibar [Sie] ve [Ihnen] büyük harfle yazılır.",
+        "en": "Use Akk. for the person you see or call, and Dat. for the person who gets something. The polite forms [Sie] and [Ihnen] have a capital letter."
+      },
+      "table": {
+        "columns": ["Nom.", "Akk.", "Dat."],
+        "rows": [
+          ["ich", "mich", "mir"],
+          ["du", "dich", "dir"],
+          ["er", "ihn", "ihm"],
+          ["sie", "sie", "ihr"],
+          ["es", "es", "ihm"],
+          ["wir", "uns", "uns"],
+          ["ihr", "euch", "euch"],
+          ["sie/Sie", "sie/Sie", "ihnen/Ihnen"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich hole [dich] am Bahnhof ab.",
+          "tr": "Seni gardan alırım.",
+          "en": "I'll pick you up at the station."
+        },
+        {
+          "de": "Kannst du [mir] kurz dein Handy geben?",
+          "tr": "Bana telefonunu biraz verebilir misin?",
+          "en": "Can you give me your phone for a moment?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Bu fiiller Dativ ister", "en": "These verbs take the dative" },
+      "text": {
+        "tr": "[helfen], [danken], [gefallen], [gehören] ve [passen] yanındaki kişi Dativ olur. Türkçede de çoğunda “-e” vardır: sana yardım ederim, [ich helfe dir].",
+        "en": "With [helfen], [danken], [gefallen], [gehören], and [passen], the person is in the dative. English does not show it: “I help you” is [ich helfe dir]."
+      },
+      "examples": [
+        {
+          "de": "[Gefällt] [Ihnen] die Wohnung?",
+          "tr": "Daire hoşunuza gidiyor mu?",
+          "en": "Do you like the flat?"
+        },
+        {
+          "de": "Die Jacke [gehört] [meinem Bruder].",
+          "tr": "Ceket erkek kardeşime ait.",
+          "en": "The jacket belongs to my brother."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "[der Kollege], ama [den Kollegen]",
+        "en": "[der Kollege], but [den Kollegen]"
+      },
+      "text": {
+        "tr": "Bazı eril isimler tekilde Nom. dışında sona [-n] ya da [-en] alır. Çoğu insan ya da hayvandır: [Kunde, Nachbar, Student].",
+        "en": "Some masculine nouns add [-n] or [-en] in the singular, except in the Nom. Most of them are people or animals: [Kunde, Nachbar, Student]."
+      },
+      "examples": [
+        {
+          "de": "Frag doch [deinen Kollegen]!",
+          "tr": "Meslektaşına sorsana!",
+          "en": "Why don't you ask your colleague?"
+        },
+        {
+          "de": "Ich habe [dem Nachbarn] ein Stück Kuchen gebracht.",
+          "tr": "Komşuya bir dilim kek götürdüm.",
+          "en": "I took the neighbour a piece of cake."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich danke [Sie] für Ihre Hilfe.",
+    "right": "Ich danke [Ihnen] für Ihre Hilfe.",
+    "why": {
+      "tr": "[danken] Dativ ister: “size teşekkür ederim”. [Sie] biçiminin Dativ hali [Ihnen] olur.",
+      "en": "[danken] takes the dative. The dative of [Sie] is [Ihnen], even though English just says “you”."
+    }
+  },
+  "exercises": [
+    {
+      "id": "faelle-und-pronomen-1",
+      "kind": "gap",
+      "de": "Hast du ___ Brief vom Finanzamt schon geöffnet?",
+      "answer": "den",
+      "distractors": ["der", "dem"],
+      "meaning": {
+        "tr": "Vergi dairesinden gelen mektubu açtın mı?",
+        "en": "Have you opened the letter from the tax office yet?"
+      },
+      "explanation": {
+        "tr": "Neyi açtın? Mektubu: Akkusativ. [der Brief] eril olduğu için [der], [den] olur.",
+        "en": "What did you open? The letter: accusative. [der Brief] is masculine, so [der] becomes [den]."
+      }
+    },
+    {
+      "id": "faelle-und-pronomen-2",
+      "kind": "mistake",
+      "wrong": "Der neue Kurs gefällt [mich] sehr gut.",
+      "right": "Der neue Kurs gefällt [mir] sehr gut.",
+      "meaning": { "tr": "Yeni kurs çok hoşuma gidiyor.", "en": "I like the new course very much." },
+      "explanation": {
+        "tr": "[gefallen] Dativ ister, o yüzden [mich] değil [mir] gelir. Kelimesi kelimesine: kurs bana hoş geliyor.",
+        "en": "[gefallen] takes the dative, so it is [mir], not [mich]. Word for word: the course is pleasing to me."
+      }
+    },
+    {
+      "id": "faelle-und-pronomen-3",
+      "kind": "gap",
+      "de": "Die Schuhe passen ___ nicht mehr, du brauchst neue.",
+      "answer": "dir",
+      "distractors": ["dich", "du"],
+      "meaning": {
+        "tr": "Ayakkabılar artık sana olmuyor, yenisine ihtiyacın var.",
+        "en": "The shoes don't fit you any more, you need new ones."
+      },
+      "explanation": {
+        "tr": "[passen] Dativ ister: “sana olmuyor”. [du] zamirinin Dativ hali [dir] olur.",
+        "en": "[passen] takes the dative. The dative of [du] is [dir], and [dich] is the accusative."
+      }
+    },
+    {
+      "id": "faelle-und-pronomen-4",
+      "kind": "build",
+      "right": ["wem | hast | du | den Schlüssel | gegeben?"],
+      "meaning": { "tr": "Anahtarı kime verdin?", "en": "Who did you give the key to?" },
+      "explanation": {
+        "tr": "[wem] “kime” demektir ve Dativ sorar. Verilen şey Akkusativ olur: [den Schlüssel].",
+        "en": "[wem] means “to whom” and asks for the dative. The thing you give is in the accusative: [den Schlüssel]."
+      }
+    },
+    {
+      "id": "faelle-und-pronomen-5",
+      "kind": "gap",
+      "de": "Ich habe gerade mit einem ___ telefoniert.",
+      "hint": "der Kunde",
+      "answer": "Kunden",
+      "distractors": ["Kunde", "Kundes"],
+      "meaning": {
+        "tr": "Az önce bir müşteriyle telefonda konuştum.",
+        "en": "I have just been on the phone with a customer."
+      },
+      "explanation": {
+        "tr": "[mit] Dativ ister: [einem]. [der Kunde] da Nom. dışında sona [-n] alır: [einem Kunden].",
+        "en": "[mit] takes the dative: [einem]. And [der Kunde] adds [-n] in every case except the Nom.: [einem Kunden]."
+      }
+    }
+  ]
+}

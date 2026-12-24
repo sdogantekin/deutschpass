@@ -1,0 +1,197 @@
+{
+  "slug": "nebensaetze",
+  "group": "sentences",
+  "order": 10,
+  "status": "draft",
+  "title": {
+    "tr": "Nebensatz: weil, dass, ob, als, wenn",
+    "en": "Nebensatz: weil, dass, ob, als, wenn"
+  },
+  "description": {
+    "tr": "Neden, zaman, zıtlık ve dolaylı soru için bağlaçlar; als ile wenn arasındaki fark.",
+    "en": "Words for reason, time, contrast, and indirect questions; als or wenn."
+  },
+  "trick": {
+    "tr": "Türkçede fiile ek gelir: geldiği için, geldiğinde. Almancada bağlaç başa, çekimli fiil sona gider: [weil er kommt], [wenn er kommt].",
+    "en": "English “if” is two words in German. [wenn] is for a condition, [ob] for a yes/no question. Test it: if “whether” fits, say [ob]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Bağlaç başta, anlamı açık", "en": "One word, one meaning" },
+      "text": {
+        "tr": "Türkçede ekle söylediğin anlamı Almancada baştaki kelime taşır. En çok işine yarayacak olanlar bunlar.",
+        "en": "The word at the start shows the meaning: a reason, a fact, or a contrast. The verb that changes with the person goes to the end."
+      },
+      "table": {
+        "columns": [{"tr": "Bağlaç", "en": "Word"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["weil", {"tr": "-dığı için", "en": "because"}],
+          ["dass", {"tr": "-dığını, -diği", "en": "that"}],
+          ["ob", {"tr": "-ip -mediğini", "en": "whether"}],
+          ["obwohl", {"tr": "-dığı halde", "en": "although"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Er arbeitet heute, [obwohl] er frei [hat].",
+          "tr": "İzinli olduğu halde bugün çalışıyor.",
+          "en": "He is working today although it is his day off."
+        },
+        {
+          "de": "Ich finde es schön, [dass] du [mitkommst].",
+          "tr": "Senin de gelmen güzel.",
+          "en": "I'm glad that you are coming along."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[als] mi, [wenn] mi?", "en": "[als] or [wenn]?" },
+      "text": {
+        "tr": "Geçmişte bir kez olan şey ya da tek bir dönem için [als] kullan. Tekrarlanan şeyler, şimdi ve gelecek için [wenn] gerekir.",
+        "en": "Use [als] for something that happened once in the past, or for one period. For repeated things, the present, and the future, use [wenn]."
+      },
+      "examples": [
+        {
+          "de": "[Als] ich nach Deutschland [kam], war ich dreißig.",
+          "tr": "Almanya'ya geldiğimde otuz yaşındaydım.",
+          "en": "When I came to Germany, I was thirty."
+        },
+        {
+          "de": "[Wenn] wir bei Oma [waren], gab es immer Kuchen.",
+          "tr": "Büyükanneye her gittiğimizde kek olurdu.",
+          "en": "Whenever we were at Grandma's, there was cake."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Önce, sonra, o sırada", "en": "Before, after, meanwhile" },
+      "text": {
+        "tr": "Zamanı da baştaki kelime gösterir. [seitdem] ile durum hâlâ sürüyorsa fiil şimdiki zamanda kalır.",
+        "en": "The first word also tells you the time. If the situation with [seitdem] still goes on, German uses the present tense."
+      },
+      "table": {
+        "columns": [{"tr": "Bağlaç", "en": "Word"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["bevor", {"tr": "-meden önce", "en": "before"}],
+          ["nachdem", {"tr": "-dikten sonra", "en": "after"}],
+          ["während", {"tr": "-irken", "en": "while"}],
+          ["bis", {"tr": "-ene kadar", "en": "until"}],
+          ["seitdem", {"tr": "-diğinden beri", "en": "since"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Iss noch etwas, [bevor] du [losfährst].",
+          "tr": "Yola çıkmadan önce bir şeyler ye.",
+          "en": "Eat something before you leave."
+        },
+        {
+          "de": "[Seitdem] ich schwimmen [gehe], schlafe ich besser.",
+          "tr": "Yüzmeye gittiğimden beri daha iyi uyuyorum.",
+          "en": "Since I started going swimming, I have been sleeping better."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Soruyu cümleye yerleştir", "en": "Put a question into a sentence" },
+      "text": {
+        "tr": "Evet/hayır sorusunu [ob] ile aktarırsın. Öbür sorularda soru kelimesi bağlaç olur, çekimli fiil yine sona gider.",
+        "en": "A yes/no question starts with [ob]. In other questions, the question word does the job, and the verb still goes to the end."
+      },
+      "examples": [
+        {
+          "de": "Weißt du, [ob] der Laden noch offen [ist]?",
+          "tr": "Dükkân hâlâ açık mı, biliyor musun?",
+          "en": "Do you know whether the shop is still open?"
+        },
+        {
+          "de": "Ich weiß nicht, [wo] mein Ausweis [ist].",
+          "tr": "Kimliğimin nerede olduğunu bilmiyorum.",
+          "en": "I don't know where my ID card is."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "[Wenn] ich achtzehn war, habe ich meinen Mann kennengelernt.",
+    "right": "[Als] ich achtzehn war, habe ich meinen Mann kennengelernt.",
+    "why": {
+      "tr": "On sekiz yaş geçmişte tek bir dönemdir, o yüzden [als]. Türkçedeki “-dığında” ikisini ayırmaz, Almanca ayırır.",
+      "en": "Being eighteen is one period in the past, so it is [als]. English uses “when” for both, German does not."
+    }
+  },
+  "exercises": [
+    {
+      "id": "nebensaetze-1",
+      "kind": "gap",
+      "de": "Ich weiß nicht, ___ die Bibliothek heute geöffnet ist.",
+      "answer": "ob",
+      "distractors": ["wenn", "als"],
+      "meaning": {
+        "tr": "Kütüphane bugün açık mı, bilmiyorum.",
+        "en": "I don't know if the library is open today."
+      },
+      "explanation": {
+        "tr": "Arkadaki soru evet/hayır sorusu: açık mı? Onu [ob] aktarır, [wenn] ise koşul ya da zaman anlatır.",
+        "en": "Behind it is a yes/no question: is it open? “Whether” fits, so it is [ob]. [wenn] is for a condition or a time."
+      }
+    },
+    {
+      "id": "nebensaetze-2",
+      "kind": "gap",
+      "de": "___ ich zum ersten Mal Schnee sah, war ich zehn.",
+      "answer": "Als",
+      "distractors": ["Wenn", "Ob"],
+      "meaning": {
+        "tr": "İlk kez kar gördüğümde on yaşındaydım.",
+        "en": "When I saw snow for the first time, I was ten."
+      },
+      "explanation": {
+        "tr": "“İlk kez” geçmişte yalnızca bir kez olur, bu yüzden [als]. [wenn] geçmişte “her seferinde” demektir.",
+        "en": "The first time happens only once, and it is in the past: [als]. In the past, [wenn] means “whenever”."
+      }
+    },
+    {
+      "id": "nebensaetze-3",
+      "kind": "mistake",
+      "wrong": "Wir bleiben drinnen, [bevor] der Regen aufhört.",
+      "right": "Wir bleiben drinnen, [bis] der Regen aufhört.",
+      "meaning": {
+        "tr": "Yağmur dinene kadar içeride kalıyoruz.",
+        "en": "We are staying inside until the rain stops."
+      },
+      "explanation": {
+        "tr": "Yağmur dinince dışarı çıkacaksınız: “-ene kadar” = [bis]. [bevor] “-meden önce” demektir.",
+        "en": "When the rain stops, you will go out: “until” is [bis]. [bevor] means “before”."
+      }
+    },
+    {
+      "id": "nebensaetze-4",
+      "kind": "build",
+      "right": ["kannst du mir sagen, | ob | der Zug | pünktlich | ist?"],
+      "meaning": {
+        "tr": "Tren zamanında mı, söyleyebilir misin?",
+        "en": "Can you tell me if the train is on time?"
+      },
+      "explanation": {
+        "tr": "Trenle ilgili soru bir evet/hayır sorusudur, bu yüzden [ob] ile başlar. Çekimli fiil [ist] en sona gider.",
+        "en": "The question about the train is a yes/no question, so it starts with [ob]. The verb [ist] goes to the end."
+      }
+    },
+    {
+      "id": "nebensaetze-5",
+      "kind": "reply",
+      "de": "Seit wann wohnst du allein?",
+      "answer": "Seitdem ich in Köln arbeite.",
+      "distractors": ["Bis ich in Köln arbeite.", "Seitdem ich arbeite in Köln."],
+      "meaning": {
+        "tr": "Ne zamandan beri yalnız yaşıyorsun?",
+        "en": "Since when have you been living alone?"
+      },
+      "explanation": {
+        "tr": "“-diğinden beri” [seitdem] ile söylenir, çekimli fiil [arbeite] sona gider. [bis] ise “-ene kadar” demektir.",
+        "en": "“Since” is [seitdem], and the verb [arbeite] goes to the end. [bis] means “until”."
+      }
+    }
+  ]
+}

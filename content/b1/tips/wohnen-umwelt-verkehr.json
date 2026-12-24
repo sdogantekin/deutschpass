@@ -1,0 +1,251 @@
+{
+  "slug": "wohnen-umwelt-verkehr",
+  "group": "topics",
+  "order": 17,
+  "status": "draft",
+  "title": { "tr": "Wohnen und Umwelt: ev, çevre, ulaşım", "en": "Wohnen und Umwelt: home and transport" },
+  "description": {
+    "tr": "Evdeki bir sorunu bildirmek, aktarma yapmak, çevre için yaptıklarını anlatmak.",
+    "en": "Reporting a problem at home, changing trains, talking about the environment."
+  },
+  "trick": {
+    "tr": "Binmek, inmek, aktarma yapmak: Almancada tek fiil, üç ön ek. [ein-] içeri, [aus-] dışarı, [um-] değiştirmek.",
+    "en": "Three small parts open many verbs: [ein-] is in, [aus-] is out, [um-] is change. They work for trains and for flats."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[ein-], [aus-], [um-]", "en": "[ein-], [aus-], [um-]" },
+      "text": {
+        "tr": "[steigen] ile araçlardan, [ziehen] ile evden söz edersin. Bu altı fiil ayrılır ve Perfekt'te [sein] alır.",
+        "en": "With [steigen], you talk about buses and trains, with [ziehen] about homes. All six verbs are separable and take [sein] in the Perfekt."
+      },
+      "table": {
+        "columns": ["", {"tr": "Araç", "en": "Vehicle"}, {"tr": "Ev", "en": "Home"}],
+        "rows": [
+          [{"tr": "içeri", "en": "in"}, "einsteigen", "einziehen"],
+          [{"tr": "dışarı", "en": "out"}, "aussteigen", "ausziehen"],
+          [{"tr": "değiştir", "en": "change"}, "umsteigen", "umziehen"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "In Kassel [steigen] wir in einen anderen Zug [um].",
+          "tr": "Kassel'de başka bir trene aktarma yapıyoruz.",
+          "en": "We change to another train in Kassel."
+        },
+        {
+          "de": "Die Leute über uns [sind] letzte Woche [ausgezogen].",
+          "tr": "Üst katımızdakiler geçen hafta taşındı.",
+          "en": "The people above us moved out last week."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Evde sorun var", "en": "Something is broken" },
+      "text": {
+        "tr": "Ev sahibine kısa yaz: ne bozuk, ne zamandan beri, ne istiyorsun? Rica [könnten Sie] ile kibar olur.",
+        "en": "Keep it short for your landlord: what is wrong, since when, and what do you want? [könnten Sie] makes the request polite."
+      },
+      "table": {
+        "columns": [{"tr": "Sorun", "en": "Problem"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["Das Licht geht nicht.", {"tr": "Işık yanmıyor.", "en": "The light doesn't work."}],
+          ["Die Tür klemmt.", {"tr": "Kapı sıkışıyor.", "en": "The door is stuck."}],
+          ["Der Abfluss ist verstopft.", {"tr": "Gider tıkalı.", "en": "The drain is blocked."}],
+          [
+            "Das Fenster ist undicht.",
+            { "tr": "Pencere hava ya da su alıyor.", "en": "The window lets in air or water." }
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Der Abfluss in der Küche [ist seit gestern verstopft].",
+          "tr": "Mutfaktaki gider dünden beri tıkalı.",
+          "en": "The kitchen drain has been blocked since yesterday."
+        },
+        {
+          "de": "Wann [könnten Sie] jemanden [vorbeischicken]?",
+          "tr": "Ne zaman birini gönderebilirsiniz?",
+          "en": "When could you send someone round?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Çevre için ne yapıyorsun?", "en": "What do you do for the environment?" },
+      "text": {
+        "tr": "[sparen] tasarruf etmek, [verbrauchen] tüketmek demektir. Yani [Strom sparen], [weniger Strom verbrauchen] ile aynı kapıya çıkar.",
+        "en": "[sparen] means to save, [verbrauchen] means to use up. So [Strom sparen] is the same as [weniger Strom verbrauchen]."
+      },
+      "table": {
+        "columns": [
+          { "tr": "Birlikte öğren", "en": "Learn together" },
+          { "tr": "Anlamı", "en": "Meaning" }
+        ],
+        "rows": [
+          ["den Müll trennen", {"tr": "çöpü ayrıştırmak", "en": "to separate the rubbish"}],
+          ["Strom sparen", {"tr": "elektrik tasarrufu yapmak", "en": "to save electricity"}],
+          ["Wasser verbrauchen", {"tr": "su harcamak", "en": "to use water"}],
+          ["Plastik vermeiden", {"tr": "plastikten kaçınmak", "en": "to avoid plastic"}],
+          ["die Umwelt schützen", {"tr": "çevreyi korumak", "en": "to protect the environment"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Bei 30 Grad [verbraucht] die Waschmaschine [weniger Strom].",
+          "tr": "Çamaşır makinesi 30 derecede daha az elektrik harcar.",
+          "en": "At 30 degrees, the washing machine uses less electricity."
+        },
+        {
+          "de": "Auf dem Markt kann man [Plastik] gut [vermeiden].",
+          "tr": "Pazarda plastikten kolayca kaçınabilirsin.",
+          "en": "At the market, it is easy to avoid plastic."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Neyle gidiyorsun?", "en": "How do you get there?" },
+      "text": {
+        "tr": "Araçlar [mit] +\u00a0Dat. ile söylenir: [mit dem Rad], [mit der Bahn]. Yürüyorsan [zu Fuß] dersin, artikel gelmez.",
+        "en": "Use [mit] +\u00a0Dat. for every means of transport: [mit dem Rad], [mit der Bahn]. If you walk, it is [zu Fuß], without an article."
+      },
+      "examples": [
+        {
+          "de": "[Mit dem Rad] bin ich schneller als [mit der U-Bahn].",
+          "tr": "Bisikletle metrodan daha hızlıyım.",
+          "en": "I'm faster by bike than by underground."
+        },
+        {
+          "de": "Zum Bäcker gehen wir immer [zu Fuß].",
+          "tr": "Fırına hep yürüyerek gideriz.",
+          "en": "We always walk to the bakery."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Bei schönem Wetter gehe ich [mit] Fuß nach Hause.",
+    "right": "Bei schönem Wetter gehe ich [zu] Fuß nach Hause.",
+    "why": {
+      "tr": "[mit] araçlar içindir. “Yürüyerek” sabit bir sözdür: [zu Fuß].",
+      "en": "[mit] is for vehicles. “On foot” is a fixed phrase in German: [zu Fuß]."
+    }
+  },
+  "phrases": [
+    {
+      "title": { "tr": "Ev sahibini ararken", "en": "Calling the landlord" },
+      "items": [
+        {
+          "de": "Guten Tag, hier ist Demir aus dem zweiten Stock.",
+          "tr": "İyi günler, ben ikinci kattan Demir.",
+          "en": "Hello, this is Demir from the second floor."
+        },
+        {
+          "de": "In unserem Bad kommt nur noch kaltes Wasser.",
+          "tr": "Banyomuzda yalnızca soğuk su akıyor.",
+          "en": "In our bathroom, there is only cold water now."
+        },
+        {
+          "de": "Ich bin morgen den ganzen Tag zu Hause.",
+          "tr": "Yarın bütün gün evdeyim.",
+          "en": "I'm at home all day tomorrow."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Yolda", "en": "On the way" },
+      "items": [
+        {
+          "de": "Entschuldigung, hält dieser Bus am Rathaus?",
+          "tr": "Affedersiniz, bu otobüs belediyede duruyor mu?",
+          "en": "Excuse me, does this bus stop at the town hall?"
+        },
+        {
+          "de": "Von welchem Gleis fährt der Zug nach Ulm?",
+          "tr": "Ulm treni hangi perondan kalkıyor?",
+          "en": "Which platform does the train to Ulm leave from?"
+        },
+        {
+          "de": "An welcher Haltestelle muss ich aussteigen?",
+          "tr": "Hangi durakta inmem gerekiyor?",
+          "en": "Which stop do I have to get off at?"
+        }
+      ]
+    }
+  ],
+  "decks": ["wohnen", "reisen"],
+  "exercises": [
+    {
+      "id": "wohnen-umwelt-verkehr-1",
+      "kind": "gap",
+      "de": "Unsere Wohnung ist zu klein, wir möchten bald ___.",
+      "answer": "umziehen",
+      "distractors": ["umsteigen", "aussteigen"],
+      "meaning": {
+        "tr": "Dairemiz çok küçük, yakında taşınmak istiyoruz.",
+        "en": "Our flat is too small, we would like to move soon."
+      },
+      "explanation": {
+        "tr": "Ev değiştirmek: [um-] + [ziehen]. [umsteigen] de değiştirmektir ama otobüs ya da tren için kullanılır.",
+        "en": "Changing homes is [um-] + [ziehen]. [umsteigen] is also a change, but from one bus or train to another."
+      }
+    },
+    {
+      "id": "wohnen-umwelt-verkehr-2",
+      "kind": "gap",
+      "de": "Die Rechnung ist niedriger, weil die neue Lampe weniger Strom ___.",
+      "answer": "verbraucht",
+      "distractors": ["spart", "trennt"],
+      "meaning": {
+        "tr": "Fatura daha düşük, çünkü yeni lamba daha az elektrik harcıyor.",
+        "en": "The bill is lower because the new lamp uses less electricity."
+      },
+      "explanation": {
+        "tr": "“Daha az harcamak” [weniger verbrauchen] olur. [weniger sparen] ise daha az tasarruf etmek demektir, yani tam tersi.",
+        "en": "To use less is [weniger verbrauchen]. [weniger sparen] would mean that it saves less, which is the opposite."
+      }
+    },
+    {
+      "id": "wohnen-umwelt-verkehr-3",
+      "kind": "mistake",
+      "wrong": "Der Zug endet hier und fährt nicht weiter, bitte alle [einsteigen].",
+      "right": "Der Zug endet hier und fährt nicht weiter, bitte alle [aussteigen].",
+      "meaning": {
+        "tr": "Burası son durak, tren devam etmiyor, lütfen herkes insin.",
+        "en": "The train ends here and goes no further, everybody off, please."
+      },
+      "explanation": {
+        "tr": "Tren burada bitiyorsa dışarı çıkman gerekir: [aus-], yani [aussteigen]. [einsteigen] “binmek” demektir.",
+        "en": "If the train ends here, you have to get out: [aus-], so [aussteigen]. [einsteigen] means “to get on”."
+      }
+    },
+    {
+      "id": "wohnen-umwelt-verkehr-4",
+      "kind": "reply",
+      "de": "Was ist denn mit der Dusche?",
+      "answer": "Der Abfluss ist seit gestern verstopft.",
+      "distractors": ["Der Abfluss hat gestern verstopfen.", "Ich dusche seit gestern gern."],
+      "meaning": { "tr": "Duşta sorun ne?", "en": "What is wrong with the shower?" },
+      "explanation": {
+        "tr": "Sorunu ve süreyi birlikte söylüyorsun: [ist seit gestern verstopft]. [verstopft] burada bir durumu anlatır, “tıkalı”.",
+        "en": "You give the problem and the time: [ist seit gestern verstopft]. Here, [verstopft] describes a state, “blocked”."
+      }
+    },
+    {
+      "id": "wohnen-umwelt-verkehr-5",
+      "kind": "build",
+      "right": [
+        "könnten Sie bitte | noch heute | einen Handwerker | schicken?",
+        "könnten Sie bitte | einen Handwerker | noch heute | schicken?"
+      ],
+      "meaning": {
+        "tr": "Lütfen bugün bir tamirci gönderebilir misiniz?",
+        "en": "Could you please send a repairman today?"
+      },
+      "explanation": {
+        "tr": "Kibar rica [könnten Sie] ile başlar, asıl fiil [schicken] sona gider.",
+        "en": "A polite request starts with [könnten Sie], and the main verb [schicken] goes to the end."
+      }
+    }
+  ]
+}
