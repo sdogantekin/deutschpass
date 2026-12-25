@@ -361,9 +361,13 @@ At the end of each package: commit, push, and upload to the preview address with
 | M3d-04 | Tests of the whole flow | `qa-tester` | DONE | 1 | All 360 cards show both examples; short run time | 7 tests, no bugs. Not tested: Safari, a real phone, a screen reader. |
 | M3d-05 | Two rating buttons, new rule for a new card | `frontend-dev` | DONE | 1 | D64; saved progress unchanged | Reviewers: code, UI, `product-analyst` |
 
-### M3e: Menu and "My progress" (mockup of the menu first)
+### M3e: Menu and "My progress" (mockups approved 2026-12-25)
 
-Bottom tabs (home, test, German, progress), hidden in cards, lessons, game, and exam; small language button; page "My progress" with exam scores against the pass line, weak topics, days of practice, words, lessons; small celebrations; colors and drawings for the decks. From saved data that exists.
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3e-01 | Menu, language, "Almanca B1", gold word | `frontend-dev` | IN PROGRESS | 0 | D65; menu usable at 320px and with 200% text, covers nothing | Reviewers: code, UI, `product-analyst` |
+| M3e-02 | "My progress", deck colors, celebrations | `frontend-dev` | IN PROGRESS | 0 | D65; right numbers from old and new saved data | Reviewers: code, UI, `product-analyst` |
+| M3e-03 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | Menu on every page, numbers, empty state | |
 
 ### M3f: Content
 
