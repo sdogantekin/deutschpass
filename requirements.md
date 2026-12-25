@@ -159,7 +159,7 @@ type Deck = { id: string; title: { tr: string; en: string; de: string }; descrip
 - Spaced repetition: start with a simple Leitner system (5 boxes) or a simplified SM-2. Keep the algorithm in one isolated, tested module so it can be changed.
 - Daily session: due cards first, then a limited number of new cards (10, the same for everybody, D62).
 - Deck progress (new, learning, known) and a streak counter.
-- Keyboard shortcuts on desktop (space to flip, 1 to 4 to rate).
+- Keyboard shortcuts on desktop (space to flip, 1 and 2 to rate).
 - Optional later: audio pronunciation (see section 9).
 
 **Acceptance criteria**
