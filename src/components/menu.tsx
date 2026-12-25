@@ -32,17 +32,23 @@ export function Menu({ language }: { language: Language }) {
     >
       <ul className="grid grid-cols-[auto_auto] tabs-bottom:mx-auto tabs-bottom:max-w-lg tabs-bottom:grid-cols-4 tabs-row:flex tabs-row:justify-between">
         {(Object.keys(TABS) as Tab[]).map((tab) => (
-          <li key={tab}>
+          <li key={tab} className="tabs-bottom:nth-2:z-1 tabs-bottom:flex tabs-bottom:justify-center">
             <Link
               to={`/${language}${TABS[tab]}`}
               aria-current={tab === current ? "page" : undefined}
               onClickCapture={ignoreSecondClick}
               onClick={() => handleClick(tab)}
-              // A line marks the current tab too, not only its color.
-              className="relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-xs font-bold text-muted after:absolute after:inset-x-1 tabs-bottom:after:inset-x-3 after:bottom-0 after:border-link hover:text-ink aria-[current]:text-link aria-[current]:after:border-b-3 tabs-bottom:min-h-(--menu-height) tabs-bottom:justify-start tabs-bottom:px-0 tabs-bottom:after:top-0 tabs-bottom:after:bottom-auto tabs-row:min-h-11 tabs-row:flex-row tabs-row:gap-1 tabs-row:px-1.5 tabs-row:text-sm tabs-row:after:inset-x-1.5"
+              // A line marks the current tab too, not only its color. At the bottom, a
+              // long name makes its link wider than the tab, equally on both sides and in
+              // front of the next tab. It breaks only with wider letter spacing.
+              className="group relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-xs font-bold text-muted after:absolute after:inset-x-1 tabs-bottom:after:inset-x-3 after:bottom-0 after:border-link hover:text-ink aria-[current]:text-link aria-[current]:after:border-b-3 tabs-bottom:min-h-(--menu-height) tabs-bottom:min-w-full tabs-bottom:shrink-0 tabs-bottom:pb-1 tabs-bottom:outline-none tabs-bottom:max-[22.5rem]:text-[0.6875rem]/4 tabs-bottom:max-[22.5rem]:tracking-[-0.01em] tabs-bottom:after:top-0 tabs-bottom:after:bottom-auto tabs-row:min-h-11 tabs-row:flex-row tabs-row:gap-1 tabs-row:px-1.5 tabs-row:text-sm tabs-row:after:inset-x-1.5"
             >
-              <SectionIcon name={tab} className="hidden size-6 tabs-bottom:block tabs-row-tall:block tabs-row-tall:size-5" />
-              <span>{t(`menu.${tab}`)}</span>
+              {/* At the bottom, the focus ring is here, so that it does not cross the
+                  long name of the next tab. */}
+              <span className="contents tabs-bottom:flex tabs-bottom:flex-col tabs-bottom:items-center tabs-bottom:gap-0.5 tabs-bottom:rounded-sm tabs-bottom:px-0.5 tabs-bottom:outline-link tabs-bottom:group-focus-visible:outline-3">
+                <SectionIcon name={tab} className="hidden size-6 tabs-bottom:block tabs-row-tall:block tabs-row-tall:size-5" />
+                <span className="tabs-bottom:max-w-[calc(min(25vw,8rem)+1rem)]">{t(`menu.${tab}`)}</span>
+              </span>
             </Link>
           </li>
         ))}

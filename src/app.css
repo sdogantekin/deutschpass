@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: light dark;
-  --menu-height: 4.5rem;
+  --menu-height: 3.25rem;
   --page: #fdfcf9;
   --card: #ffffff;
   --ink: #211f1c;
@@ -44,9 +44,10 @@
 
 /* Where the menu is (D65): at the bottom of a phone, or as one row in the header,
    from "md" on next to the logo. Else, with very large text, two by two in the
-   header and without icons. The widths grow with the text size of the browser. */
+   header and without icons, before the names could touch. The widths grow with the
+   text size of the browser. */
 @custom-variant tabs-bottom {
-  @media (18rem <= width < 48rem) and (height >= 30rem) {
+  @media (20rem <= width < 48rem) and (height >= 30rem) {
     @slot;
   }
 }
@@ -126,7 +127,7 @@ body {
 }
 
 /* Room for the menu at the bottom, also when an element gets the focus. */
-@media (18rem <= width < 48rem) and (height >= 30rem) {
+@media (20rem <= width < 48rem) and (height >= 30rem) {
   .with-menu {
     padding-bottom: calc(var(--menu-height) + env(safe-area-inset-bottom));
   }

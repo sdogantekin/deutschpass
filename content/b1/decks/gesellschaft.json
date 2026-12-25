@@ -1,0 +1,810 @@
+{
+  "id": "gesellschaft",
+  "title": {
+    "tr": "Toplum ve siyaset",
+    "en": "Society and politics",
+    "de": "Gesellschaft"
+  },
+  "description": {
+    "tr": "Siyaset, birlikte yaşam ve gönüllülük hakkında konuşurken lazım olacak kelimeler.",
+    "en": "Words for politics, living together, and helping others."
+  },
+  "order": 15,
+  "cards": [
+    {
+      "id": "gesellschaft-001",
+      "deckId": "gesellschaft",
+      "de": "Gesellschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gesellschaften",
+      "tr": "toplum",
+      "en": "society",
+      "exampleDe": "In unserer Gesellschaft leben viele Kulturen zusammen.",
+      "exampleMarked": "In unserer [Gesellschaft] leben viele Kulturen zusammen.",
+      "exampleTr": "Toplumumuzda birçok kültür bir arada yaşıyor.",
+      "exampleEn": "Many cultures live together in our society.",
+      "second": {
+        "marked": "In vielen [Gesellschaften] ist die Familie sehr wichtig.",
+        "tr": "Birçok toplumda aile çok önemlidir.",
+        "en": "Family is very important in many societies."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-002",
+      "deckId": "gesellschaft",
+      "de": "Staat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Staaten",
+      "tr": "devlet",
+      "en": "state, country",
+      "exampleDe": "Das Grundstück am See gehört dem Staat.",
+      "exampleMarked": "Das Grundstück am See gehört dem [Staat].",
+      "exampleTr": "Göl kenarındaki arsa devlete ait.",
+      "exampleEn": "The land by the lake belongs to the state.",
+      "second": {
+        "marked": "In Europa gibt es große und kleine [Staaten].",
+        "tr": "Avrupa'da büyük ve küçük devletler var.",
+        "en": "There are large and small countries in Europe."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-003",
+      "deckId": "gesellschaft",
+      "de": "Bürger",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bürger",
+      "feminine": "Bürgerin",
+      "tr": "vatandaş",
+      "en": "citizen",
+      "exampleDe": "Jeder Bürger kann im Rathaus Fragen stellen.",
+      "exampleMarked": "Jeder [Bürger] kann im Rathaus Fragen stellen.",
+      "exampleTr": "Her vatandaş belediyede soru sorabilir.",
+      "exampleEn": "Every citizen can ask questions at the town hall.",
+      "second": {
+        "marked": "Die Stadt hat alle [Bürger] zum Fest eingeladen.",
+        "tr": "Belediye bütün vatandaşları şenliğe davet etti.",
+        "en": "The city has invited all citizens to the festival."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-004",
+      "deckId": "gesellschaft",
+      "de": "Politik",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "siyaset, politika",
+      "en": "politics",
+      "exampleDe": "Beim Frühstück reden wir nie über Politik.",
+      "exampleMarked": "Beim Frühstück reden wir nie über [Politik].",
+      "exampleTr": "Kahvaltıda hiç siyaset konuşmayız.",
+      "exampleEn": "We never talk about politics at breakfast.",
+      "second": {
+        "marked": "Meine Tochter interessiert sich sehr für [Politik].",
+        "tr": "Kızım siyasete çok ilgi duyuyor.",
+        "en": "My daughter is very interested in politics."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-005",
+      "deckId": "gesellschaft",
+      "de": "Politiker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Politiker",
+      "feminine": "Politikerin",
+      "tr": "siyasetçi, politikacı",
+      "en": "politician",
+      "exampleDe": "Ein Politiker hat heute unsere Schule besucht.",
+      "exampleMarked": "Ein [Politiker] hat heute unsere Schule besucht.",
+      "exampleTr": "Bugün bir siyasetçi okulumuzu ziyaret etti.",
+      "exampleEn": "A politician visited our school today.",
+      "second": {
+        "marked": "Im Fernsehen diskutieren vier [Politiker].",
+        "tr": "Televizyonda dört siyasetçi tartışıyor.",
+        "en": "Four politicians are having a debate on TV."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-006",
+      "deckId": "gesellschaft",
+      "de": "Regierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Regierungen",
+      "tr": "hükümet",
+      "en": "government",
+      "exampleDe": "Die Regierung plant ein neues Gesetz.",
+      "exampleMarked": "Die [Regierung] plant ein neues Gesetz.",
+      "exampleTr": "Hükümet yeni bir yasa planlıyor.",
+      "exampleEn": "The government is planning a new law.",
+      "second": {
+        "marked": "Beide [Regierungen] arbeiten eng zusammen.",
+        "tr": "İki hükümet yakın iş birliği yapıyor.",
+        "en": "Both governments work closely together."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-007",
+      "deckId": "gesellschaft",
+      "de": "Demokratie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Demokratien",
+      "tr": "demokrasi",
+      "en": "democracy",
+      "exampleDe": "In einer Demokratie darf jeder seine Meinung sagen.",
+      "exampleMarked": "In einer [Demokratie] darf jeder seine Meinung sagen.",
+      "exampleTr": "Demokraside herkes fikrini söyleyebilir.",
+      "exampleEn": "In a democracy, everyone may say what they think.",
+      "second": {
+        "marked": "In [Demokratien] gibt es regelmäßig Wahlen.",
+        "tr": "Demokrasilerde düzenli olarak seçim yapılır.",
+        "en": "Democracies hold regular elections."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-008",
+      "deckId": "gesellschaft",
+      "de": "Wahl",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wahlen",
+      "tr": "seçim",
+      "en": "election",
+      "exampleDe": "Vor der Wahl hängen überall Plakate.",
+      "exampleMarked": "Vor der [Wahl] hängen überall Plakate.",
+      "exampleTr": "Seçimden önce her yerde afişler asılı olur.",
+      "exampleEn": "There are posters everywhere before the election.",
+      "second": {
+        "marked": "Bei den letzten [Wahlen] war ich krank.",
+        "tr": "Son seçimlerde hastaydım.",
+        "en": "I was ill at the time of the last elections."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-009",
+      "deckId": "gesellschaft",
+      "de": "wählen",
+      "pos": "verb",
+      "forms": "wählte, hat gewählt",
+      "tr": "(seçimde) oy vermek, seçmek",
+      "en": "to vote, to elect",
+      "exampleDe": "Wir wählen heute eine neue Sprecherin für den Kurs.",
+      "exampleMarked": "Wir [wählen] heute eine neue Sprecherin für den Kurs.",
+      "exampleTr": "Bugün kurs için yeni bir temsilci seçiyoruz.",
+      "exampleEn": "We're electing a new representative for the class today.",
+      "second": {
+        "marked": "Meine Oma hat schon per Brief [gewählt].",
+        "tr": "Büyükannem mektupla oyunu verdi bile.",
+        "en": "My grandma has already voted by post."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-010",
+      "deckId": "gesellschaft",
+      "de": "Stimme",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Stimmen",
+      "tr": "oy (seçimde)",
+      "en": "vote",
+      "exampleDe": "Bei der Wahl im Kurs hat jeder eine Stimme.",
+      "exampleMarked": "Bei der Wahl im Kurs hat jeder eine [Stimme].",
+      "exampleTr": "Kurstaki seçimde herkesin bir oyu var.",
+      "exampleEn": "In the class election, everyone has one vote.",
+      "second": {
+        "marked": "Um acht Uhr waren alle [Stimmen] gezählt.",
+        "tr": "Saat sekizde bütün oylar sayılmıştı.",
+        "en": "By eight o'clock, all the votes had been counted."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-011",
+      "deckId": "gesellschaft",
+      "de": "Partei",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Parteien",
+      "tr": "parti (siyasi)",
+      "en": "(political) party",
+      "exampleDe": "Er ist seit Jahren Mitglied in einer Partei.",
+      "exampleMarked": "Er ist seit Jahren Mitglied in einer [Partei].",
+      "exampleTr": "Yıllardır bir partinin üyesi.",
+      "exampleEn": "He has been a member of a party for years.",
+      "second": {
+        "marked": "Die [Parteien] stellen heute ihre Pläne vor.",
+        "tr": "Partiler bugün planlarını tanıtıyor.",
+        "en": "The parties are presenting their plans today."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-012",
+      "deckId": "gesellschaft",
+      "de": "Gesetz",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gesetze",
+      "tr": "yasa, kanun",
+      "en": "law",
+      "exampleDe": "Ist das wirklich verboten? Wie heißt das Gesetz?",
+      "exampleMarked": "Ist das wirklich verboten? Wie heißt das [Gesetz]?",
+      "exampleTr": "Bu gerçekten yasak mı? Yasanın adı ne?",
+      "exampleEn": "Is that really forbidden? What's the law called?",
+      "second": {
+        "marked": "Die [Gesetze] sind nicht in jedem Land gleich.",
+        "tr": "Yasalar her ülkede aynı değil.",
+        "en": "Laws aren't the same in every country."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-013",
+      "deckId": "gesellschaft",
+      "de": "Pflicht",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pflichten",
+      "tr": "görev, zorunluluk",
+      "en": "duty, obligation",
+      "exampleDe": "In diesem Bus ist ein Ticket Pflicht.",
+      "exampleMarked": "In diesem Bus ist ein Ticket [Pflicht].",
+      "exampleTr": "Bu otobüste bilet zorunlu.",
+      "exampleEn": "You have to have a ticket on this bus.",
+      "second": {
+        "marked": "Auch Kinder haben zu Hause kleine [Pflichten].",
+        "tr": "Çocukların da evde küçük görevleri var.",
+        "en": "Children have small duties at home too."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-014",
+      "deckId": "gesellschaft",
+      "de": "erlauben",
+      "pos": "verb",
+      "forms": "erlaubte, hat erlaubt",
+      "tr": "izin vermek",
+      "en": "to allow",
+      "exampleDe": "Meine Eltern erlauben mir das leider nicht.",
+      "exampleMarked": "Meine Eltern [erlauben] mir das leider nicht.",
+      "exampleTr": "Annemle babam buna maalesef izin vermiyor.",
+      "exampleEn": "Unfortunately, my parents don't allow me to do that.",
+      "second": {
+        "marked": "Der Vermieter hat uns einen Hund [erlaubt].",
+        "tr": "Ev sahibi köpek beslememize izin verdi.",
+        "en": "The landlord has allowed us to have a dog."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-015",
+      "deckId": "gesellschaft",
+      "de": "verbieten",
+      "pos": "verb",
+      "forms": "verbot, hat verboten",
+      "tr": "yasaklamak",
+      "en": "to forbid, to ban",
+      "exampleDe": "Warum verbietest du den Kindern das Handy?",
+      "exampleMarked": "Warum [verbietest] du den Kindern das Handy?",
+      "exampleTr": "Çocuklara telefonu neden yasaklıyorsun?",
+      "exampleEn": "Why do you ban the children from using their phones?",
+      "second": {
+        "marked": "Der Arzt hat ihm das Rauchen [verboten].",
+        "tr": "Doktor ona sigarayı yasakladı.",
+        "en": "The doctor has forbidden him to smoke."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-016",
+      "deckId": "gesellschaft",
+      "de": "Freiheit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Freiheiten",
+      "tr": "özgürlük",
+      "en": "freedom",
+      "exampleDe": "Mein Fahrrad bedeutet für mich Freiheit.",
+      "exampleMarked": "Mein Fahrrad bedeutet für mich [Freiheit].",
+      "exampleTr": "Bisikletim benim için özgürlük demek.",
+      "exampleEn": "To me, my bike means freedom.",
+      "second": {
+        "marked": "Mit sechzehn bekommt man zu Hause mehr [Freiheiten].",
+        "tr": "On altı yaşında evde daha fazla özgürlüğün olur.",
+        "en": "At sixteen, you get more freedom at home."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-017",
+      "deckId": "gesellschaft",
+      "de": "Frieden",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "barış",
+      "en": "peace",
+      "exampleDe": "Alle Menschen wünschen sich Frieden.",
+      "exampleMarked": "Alle Menschen wünschen sich [Frieden].",
+      "exampleTr": "Bütün insanlar barış ister.",
+      "exampleEn": "Everyone wants peace.",
+      "second": {
+        "marked": "Zum Glück leben beide Länder heute in [Frieden].",
+        "tr": "Neyse ki iki ülke bugün barış içinde yaşıyor.",
+        "en": "Luckily, both countries live in peace today."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-018",
+      "deckId": "gesellschaft",
+      "de": "Krieg",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kriege",
+      "tr": "savaş",
+      "en": "war",
+      "exampleDe": "Mein Großvater erzählt nicht gern vom Krieg.",
+      "exampleMarked": "Mein Großvater erzählt nicht gern vom [Krieg].",
+      "exampleTr": "Büyükbabam savaştan söz etmeyi sevmez.",
+      "exampleEn": "My grandfather doesn't like talking about the war.",
+      "second": {
+        "marked": "Über alte [Kriege] haben wir in der Schule viel gelernt.",
+        "tr": "Okulda eski savaşlar hakkında çok şey öğrendik.",
+        "en": "We learned a lot about old wars at school."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-019",
+      "deckId": "gesellschaft",
+      "de": "Polizei",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "polis",
+      "en": "police",
+      "exampleDe": "Nach dem Unfall haben wir die Polizei gerufen.",
+      "exampleMarked": "Nach dem Unfall haben wir die [Polizei] gerufen.",
+      "exampleTr": "Kazadan sonra polis çağırdık.",
+      "exampleEn": "We called the police after the accident.",
+      "second": {
+        "marked": "Die [Polizei] sucht noch den Fahrer.",
+        "tr": "Polis hâlâ sürücüyü arıyor.",
+        "en": "The police are still looking for the driver."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-020",
+      "deckId": "gesellschaft",
+      "de": "Steuer",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Steuern",
+      "tr": "vergi",
+      "en": "tax",
+      "exampleDe": "Wie hoch ist die Steuer für den Hund?",
+      "exampleMarked": "Wie hoch ist die [Steuer] für den Hund?",
+      "exampleTr": "Köpek vergisi ne kadar?",
+      "exampleEn": "How much is the tax for the dog?",
+      "second": {
+        "marked": "Von meinem Gehalt gehen noch die [Steuern] ab.",
+        "tr": "Maaşımdan bir de vergiler kesiliyor.",
+        "en": "Taxes still come off my salary."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-021",
+      "deckId": "gesellschaft",
+      "de": "Bundesland",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Bundesländer",
+      "tr": "eyalet",
+      "en": "federal state",
+      "exampleDe": "In welchem Bundesland wohnst du?",
+      "exampleMarked": "In welchem [Bundesland] wohnst du?",
+      "exampleTr": "Hangi eyalette yaşıyorsun?",
+      "exampleEn": "Which federal state do you live in?",
+      "second": {
+        "marked": "Die Schulferien sind nicht in allen [Bundesländern] gleich.",
+        "tr": "Okul tatilleri bütün eyaletlerde aynı değil.",
+        "en": "The school holidays aren't the same in all federal states."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-022",
+      "deckId": "gesellschaft",
+      "de": "Hauptstadt",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Hauptstädte",
+      "tr": "başkent",
+      "en": "capital city",
+      "exampleDe": "Wie heißt die Hauptstadt von Österreich?",
+      "exampleMarked": "Wie heißt die [Hauptstadt] von Österreich?",
+      "exampleTr": "Avusturya'nın başkenti neresi?",
+      "exampleEn": "What's the capital of Austria?",
+      "second": {
+        "marked": "Sie hat schon viele europäische [Hauptstädte] besucht.",
+        "tr": "Avrupa'nın birçok başkentini gezdi.",
+        "en": "She has already visited many European capitals."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-023",
+      "deckId": "gesellschaft",
+      "de": "Recht",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Rechte",
+      "tr": "hak",
+      "en": "right",
+      "exampleDe": "Du hast das Recht, Fragen zu stellen.",
+      "exampleMarked": "Du hast das [Recht], Fragen zu stellen.",
+      "exampleTr": "Soru sormaya hakkın var.",
+      "exampleEn": "You have the right to ask questions.",
+      "second": {
+        "marked": "Welche [Rechte] habe ich als Mieter?",
+        "tr": "Kiracı olarak hangi haklarım var?",
+        "en": "What rights do I have as a tenant?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-024",
+      "deckId": "gesellschaft",
+      "de": "Bürgermeister",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bürgermeister",
+      "feminine": "Bürgermeisterin",
+      "tr": "belediye başkanı",
+      "en": "mayor",
+      "exampleDe": "Der Bürgermeister eröffnet heute das Stadtfest.",
+      "exampleMarked": "Der [Bürgermeister] eröffnet heute das Stadtfest.",
+      "exampleTr": "Belediye başkanı bugün şehir şenliğini açıyor.",
+      "exampleEn": "The mayor is opening the town festival today.",
+      "second": {
+        "marked": "Zum Treffen kamen [Bürgermeister] aus der ganzen Region.",
+        "tr": "Toplantıya bütün bölgeden belediye başkanları geldi.",
+        "en": "Mayors from all over the region came to the meeting."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-025",
+      "deckId": "gesellschaft",
+      "de": "Einwohner",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Einwohner",
+      "feminine": "Einwohnerin",
+      "tr": "(şehirde, köyde) yaşayan kişi",
+      "en": "inhabitant, resident",
+      "exampleDe": "Jeder Einwohner kennt hier den alten Turm.",
+      "exampleMarked": "Jeder [Einwohner] kennt hier den alten Turm.",
+      "exampleTr": "Burada yaşayan herkes eski kuleyi bilir.",
+      "exampleEn": "Every resident here knows the old tower.",
+      "second": {
+        "marked": "Unser Dorf hat nur achthundert [Einwohner].",
+        "tr": "Köyümüzde sadece sekiz yüz kişi yaşıyor.",
+        "en": "Our village only has eight hundred inhabitants."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-026",
+      "deckId": "gesellschaft",
+      "de": "Mehrheit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mehrheiten",
+      "tr": "çoğunluk",
+      "en": "majority",
+      "exampleDe": "Die Mehrheit im Kurs möchte eine längere Pause.",
+      "exampleMarked": "Die [Mehrheit] im Kurs möchte eine längere Pause.",
+      "exampleTr": "Kursun çoğunluğu daha uzun bir ara istiyor.",
+      "exampleEn": "The majority of the class wants a longer break.",
+      "second": {
+        "marked": "In der Klasse war die [Mehrheit] für den Zoo.",
+        "tr": "Sınıfta çoğunluk hayvanat bahçesinden yanaydı.",
+        "en": "The majority of the class was in favour of the zoo."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-027",
+      "deckId": "gesellschaft",
+      "de": "öffentlich",
+      "pos": "adj",
+      "tr": "halka açık, kamuya ait",
+      "en": "public",
+      "exampleDe": "Gibt es hier in der Nähe eine öffentliche Toilette?",
+      "exampleMarked": "Gibt es hier in der Nähe eine [öffentliche] Toilette?",
+      "exampleTr": "Yakında halka açık bir tuvalet var mı?",
+      "exampleEn": "Is there a public toilet near here?",
+      "second": {
+        "marked": "Die Sitzung im Rathaus ist [öffentlich].",
+        "tr": "Belediyedeki toplantı halka açık.",
+        "en": "The meeting at the town hall is open to the public."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-028",
+      "deckId": "gesellschaft",
+      "de": "Kultur",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kulturen",
+      "tr": "kültür",
+      "en": "culture",
+      "exampleDe": "Durch die Musik habe ich die Kultur kennengelernt.",
+      "exampleMarked": "Durch die Musik habe ich die [Kultur] kennengelernt.",
+      "exampleTr": "Kültürü müzik sayesinde tanıdım.",
+      "exampleEn": "I got to know the culture through music.",
+      "second": {
+        "marked": "In meiner Straße treffen sich viele [Kulturen].",
+        "tr": "Sokağımda birçok kültür bir araya geliyor.",
+        "en": "Many cultures come together in my street."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-029",
+      "deckId": "gesellschaft",
+      "de": "Religion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Religionen",
+      "tr": "din",
+      "en": "religion",
+      "exampleDe": "Über Religion sprechen wir zu Hause ganz offen.",
+      "exampleMarked": "Über [Religion] sprechen wir zu Hause ganz offen.",
+      "exampleTr": "Evde din hakkında çok açık konuşuruz.",
+      "exampleEn": "We talk quite openly about religion at home.",
+      "second": {
+        "marked": "Wir feiern die Feste von zwei [Religionen].",
+        "tr": "İki dinin bayramlarını da kutluyoruz.",
+        "en": "We celebrate the festivals of two religions."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-030",
+      "deckId": "gesellschaft",
+      "de": "Feiertag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Feiertage",
+      "tr": "resmî tatil, bayram",
+      "en": "public holiday",
+      "exampleDe": "Morgen ist Feiertag, die Geschäfte sind geschlossen.",
+      "exampleMarked": "Morgen ist [Feiertag], die Geschäfte sind geschlossen.",
+      "exampleTr": "Yarın resmî tatil, mağazalar kapalı.",
+      "exampleEn": "Tomorrow is a public holiday, the shops are closed.",
+      "second": {
+        "marked": "An [Feiertagen] kommt die ganze Familie zusammen.",
+        "tr": "Bayramlarda bütün aile bir araya gelir.",
+        "en": "The whole family gets together on public holidays."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-031",
+      "deckId": "gesellschaft",
+      "de": "Heimat",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "memleket, vatan",
+      "en": "home, homeland",
+      "exampleDe": "Berlin ist für mich eine zweite Heimat geworden.",
+      "exampleMarked": "Berlin ist für mich eine zweite [Heimat] geworden.",
+      "exampleTr": "Berlin benim için ikinci bir memleket oldu.",
+      "exampleEn": "Berlin has become a second home to me.",
+      "second": {
+        "marked": "Aus meiner [Heimat] vermisse ich vor allem das Meer.",
+        "tr": "Memleketimden en çok denizi özlüyorum.",
+        "en": "What I miss most from home is the sea."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-032",
+      "deckId": "gesellschaft",
+      "de": "Geflüchtete",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Geflüchteten",
+      "feminine": "Geflüchtete",
+      "tr": "mülteci",
+      "en": "refugee",
+      "exampleDe": "In unserer Bäckerei arbeitet ein junger Geflüchteter.",
+      "exampleMarked": "In unserer Bäckerei arbeitet ein junger [Geflüchteter].",
+      "exampleTr": "Fırınımızda genç bir mülteci çalışıyor.",
+      "exampleEn": "A young refugee works in our bakery.",
+      "second": {
+        "marked": "Für die [Geflüchteten] gibt es einen kostenlosen Deutschkurs.",
+        "tr": "Mülteciler için ücretsiz bir Almanca kursu var.",
+        "en": "There's a free German course for the refugees."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-033",
+      "deckId": "gesellschaft",
+      "de": "Respekt",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "saygı",
+      "en": "respect",
+      "exampleDe": "Vor dieser Arbeit habe ich großen Respekt.",
+      "exampleMarked": "Vor dieser Arbeit habe ich großen [Respekt].",
+      "exampleTr": "Bu işe büyük saygı duyuyorum.",
+      "exampleEn": "I have great respect for this work.",
+      "second": {
+        "marked": "Alle Gäste behandeln wir mit [Respekt].",
+        "tr": "Bütün misafirlere saygılı davranırız.",
+        "en": "We treat all our guests with respect."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-034",
+      "deckId": "gesellschaft",
+      "de": "Vorurteil",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Vorurteile",
+      "tr": "ön yargı",
+      "en": "prejudice",
+      "exampleDe": "Das ist nur ein Vorurteil, das stimmt nicht.",
+      "exampleMarked": "Das ist nur ein [Vorurteil], das stimmt nicht.",
+      "exampleTr": "Bu sadece bir ön yargı, doğru değil.",
+      "exampleEn": "That's just a prejudice, it isn't true.",
+      "second": {
+        "marked": "Im Kurs haben wir über [Vorurteile] gesprochen.",
+        "tr": "Kursta ön yargılar hakkında konuştuk.",
+        "en": "We talked about prejudices in class."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-035",
+      "deckId": "gesellschaft",
+      "de": "Gleichberechtigung",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "eşitlik, eşit haklar",
+      "en": "equality, equal rights",
+      "exampleDe": "In diesem Buch geht es um Gleichberechtigung im Beruf.",
+      "exampleMarked": "In diesem Buch geht es um [Gleichberechtigung] im Beruf.",
+      "exampleTr": "Bu kitap iş hayatında eşitliği konu alıyor.",
+      "exampleEn": "This book is about equality at work.",
+      "second": {
+        "marked": "Über [Gleichberechtigung] diskutieren wir auch in der Familie.",
+        "tr": "Eşit haklar konusunu ailede de tartışıyoruz.",
+        "en": "We discuss equal rights in the family too."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-036",
+      "deckId": "gesellschaft",
+      "de": "gerecht",
+      "pos": "adj",
+      "tr": "adil",
+      "en": "fair, just",
+      "exampleDe": "Mama teilt die Schokolade immer gerecht.",
+      "exampleMarked": "Mama teilt die Schokolade immer [gerecht].",
+      "exampleTr": "Annem çikolatayı hep adil bölüştürür.",
+      "exampleEn": "Mum always divides the chocolate fairly.",
+      "second": {
+        "marked": "Ich finde, das war eine [gerechte] Entscheidung.",
+        "tr": "Bence bu adil bir karardı.",
+        "en": "I think that was a fair decision."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-037",
+      "deckId": "gesellschaft",
+      "de": "unterstützen",
+      "pos": "verb",
+      "forms": "unterstützte, hat unterstützt",
+      "tr": "desteklemek",
+      "en": "to support",
+      "exampleDe": "Unsere Nachbarn unterstützen uns beim Umzug.",
+      "exampleMarked": "Unsere Nachbarn [unterstützen] uns beim Umzug.",
+      "exampleTr": "Komşularımız taşınırken bize destek oluyor.",
+      "exampleEn": "Our neighbours are supporting us with our move.",
+      "second": {
+        "marked": "Meine Familie hat mich immer [unterstützt].",
+        "tr": "Ailem beni her zaman destekledi.",
+        "en": "My family has always supported me."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-038",
+      "deckId": "gesellschaft",
+      "de": "spenden",
+      "pos": "verb",
+      "forms": "spendete, hat gespendet",
+      "tr": "bağışlamak, bağış yapmak",
+      "en": "to donate",
+      "exampleDe": "Jedes Jahr spende ich Kleidung für den Winter.",
+      "exampleMarked": "Jedes Jahr [spende] ich Kleidung für den Winter.",
+      "exampleTr": "Her yıl kış için kıyafet bağışlarım.",
+      "exampleEn": "I donate clothes for the winter every year.",
+      "second": {
+        "marked": "Mein Kollege hat gestern Blut [gespendet].",
+        "tr": "İş arkadaşım dün kan bağışladı.",
+        "en": "My colleague gave blood yesterday."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-039",
+      "deckId": "gesellschaft",
+      "de": "sich engagieren",
+      "pos": "verb",
+      "forms": "engagierte sich, hat sich engagiert",
+      "tr": "gönüllü çalışmak, emek vermek",
+      "en": "to get involved, to volunteer",
+      "exampleDe": "Viele Eltern engagieren sich in der Schule.",
+      "exampleMarked": "Viele Eltern [engagieren] sich in der Schule.",
+      "exampleTr": "Birçok veli okulda gönüllü çalışıyor.",
+      "exampleEn": "Many parents get involved at school.",
+      "second": {
+        "marked": "Als Studentin hat sie sich im Tierheim [engagiert].",
+        "tr": "Öğrenciyken hayvan barınağında gönüllü çalıştı.",
+        "en": "As a student, she volunteered at an animal shelter."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "gesellschaft-040",
+      "deckId": "gesellschaft",
+      "de": "Demonstration",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Demonstrationen",
+      "tr": "protesto gösterisi",
+      "en": "demonstration, protest",
+      "exampleDe": "Wegen einer Demonstration fährt die Straßenbahn nicht.",
+      "exampleMarked": "Wegen einer [Demonstration] fährt die Straßenbahn nicht.",
+      "exampleTr": "Bir gösteri nedeniyle tramvay çalışmıyor.",
+      "exampleEn": "The tram isn't running because of a demonstration.",
+      "second": {
+        "marked": "Am Wochenende gab es zwei friedliche [Demonstrationen].",
+        "tr": "Hafta sonu iki barışçıl gösteri yapıldı.",
+        "en": "There were two peaceful demonstrations at the weekend."
+      },
+      "status": "draft"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-import { PrefetchPageLinks, useLocation, type MetaArgs } from "react-router";
+import { useEffect } from "react";
+import type { MetaArgs } from "react-router";
 import { DeckLink } from "../components/deck-link";
 import { GameBox } from "../components/game-box";
 import { LessonsBox } from "../components/lessons-box";
@@ -7,7 +8,6 @@ import { PageHeading } from "../components/page-heading";
 import { Streak } from "../components/streak";
 import { FACTS } from "../content-facts";
 import { useT } from "../i18n";
-import { languageFromPath } from "../i18n/language";
 import { pageMeta } from "../lib/page-meta";
 import { useToday } from "../lib/use-today";
 import { useProgress } from "../progress";
@@ -18,20 +18,21 @@ export function meta({ location }: MetaArgs) {
 
 export default function B1() {
   const t = useT();
-  const language = languageFromPath(useLocation().pathname) ?? "en";
   const progress = useProgress();
   const today = useToday();
   const isReady = !!progress && !!today;
 
+  // The cards for the next tap, once this page works. Not with PrefetchPageLinks: it
+  // reloads this page if a file fails, again and again (D67). Here a failure leaves
+  // the page alone; at most the first tap on a deck then reloads it once. Never on a
+  // server, and saying so avoids a warning of the build.
+  useEffect(() => {
+    if (!isReady || import.meta.env.SSR) return;
+    import("../components/flashcards").catch(() => {});
+  }, [isReady]);
+
   return (
     <>
-      {/* The pages for the next tap. One deck is enough, because all share their files.
-          Only once this page works, because the links would be in the prerendered HTML
-          otherwise (D67). */}
-      {isReady &&
-        ["mixed", "game", `cards/${FACTS.decks[0].id}`].map((page) => (
-          <PrefetchPageLinks key={page} page={`/${language}/b1/${page}`} />
-        ))}
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <PageHeading>{t("pages.b1.heading")}</PageHeading>
         <Streak />

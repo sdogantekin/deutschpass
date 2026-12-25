@@ -1,0 +1,772 @@
+{
+  "id": "menschen",
+  "title": {
+    "tr": "İnsanlar ve duygular",
+    "en": "People and feelings",
+    "de": "Menschen"
+  },
+  "description": {
+    "tr": "İnsanları tanıtırken ve neler hissettiğini anlatırken lazım olacak kelimeler.",
+    "en": "Words for describing people and saying how you feel."
+  },
+  "order": 11,
+  "cards": [
+    {
+      "id": "menschen-001",
+      "deckId": "menschen",
+      "de": "Gefühl",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gefühle",
+      "tr": "duygu, his",
+      "en": "feeling",
+      "exampleDe": "Ich habe das Gefühl, dass Emma traurig ist.",
+      "exampleMarked": "Ich habe das [Gefühl], dass Emma traurig ist.",
+      "exampleTr": "Emma'nın üzgün olduğu hissine kapılıyorum.",
+      "exampleEn": "I have the feeling that Emma is sad.",
+      "second": {
+        "marked": "Über [Gefühle] spricht mein Vater nur selten.",
+        "tr": "Babam duygularından nadiren söz eder.",
+        "en": "My father rarely talks about feelings."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-002",
+      "deckId": "menschen",
+      "de": "glücklich",
+      "pos": "adj",
+      "tr": "mutlu",
+      "en": "happy",
+      "exampleDe": "Seit der Geburt ihrer Tochter sind sie sehr glücklich.",
+      "exampleMarked": "Seit der Geburt ihrer Tochter sind sie sehr [glücklich].",
+      "exampleTr": "Kızları doğduğundan beri çok mutlular.",
+      "exampleEn": "They have been very happy since their daughter was born.",
+      "second": {
+        "marked": "Sie hatten eine [glückliche] Kindheit auf dem Land.",
+        "tr": "Kırsalda mutlu bir çocukluk geçirdiler.",
+        "en": "They had a happy childhood in the country."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-003",
+      "deckId": "menschen",
+      "de": "traurig",
+      "pos": "adj",
+      "tr": "üzgün, üzücü",
+      "en": "sad",
+      "exampleDe": "Warum bist du heute so traurig?",
+      "exampleMarked": "Warum bist du heute so [traurig]?",
+      "exampleTr": "Bugün neden bu kadar üzgünsün?",
+      "exampleEn": "Why are you so sad today?",
+      "second": {
+        "marked": "Das ist wirklich eine [traurige] Geschichte.",
+        "tr": "Bu gerçekten üzücü bir hikâye.",
+        "en": "That's a really sad story."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-004",
+      "deckId": "menschen",
+      "de": "Angst",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ängste",
+      "tr": "korku",
+      "en": "fear",
+      "exampleDe": "Unser Sohn hat Angst vor großen Hunden.",
+      "exampleMarked": "Unser Sohn hat [Angst] vor großen Hunden.",
+      "exampleTr": "Oğlumuz büyük köpeklerden korkuyor.",
+      "exampleEn": "Our son is afraid of big dogs.",
+      "second": {
+        "marked": "Mit einer Freundin kann ich über meine [Ängste] reden.",
+        "tr": "Bir arkadaşımla korkularımı konuşabiliyorum.",
+        "en": "I can talk about my fears with a friend."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-005",
+      "deckId": "menschen",
+      "de": "kennenlernen",
+      "pos": "verb",
+      "forms": "lernte kennen, hat kennengelernt",
+      "tr": "(biriyle) tanışmak, tanımak",
+      "en": "to get to know, to meet",
+      "exampleDe": "Ich möchte gern neue Leute kennenlernen.",
+      "exampleMarked": "Ich möchte gern neue Leute [kennenlernen].",
+      "exampleTr": "Yeni insanlarla tanışmak istiyorum.",
+      "exampleEn": "I'd like to meet new people.",
+      "second": {
+        "marked": "Meine Frau habe ich im Deutschkurs [kennengelernt].",
+        "tr": "Eşimle Almanca kursunda tanıştım.",
+        "en": "I met my wife on a German course."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-006",
+      "deckId": "menschen",
+      "de": "Freundschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Freundschaften",
+      "tr": "arkadaşlık, dostluk",
+      "en": "friendship",
+      "exampleDe": "Unsere Freundschaft ist mir sehr wichtig.",
+      "exampleMarked": "Unsere [Freundschaft] ist mir sehr wichtig.",
+      "exampleTr": "Arkadaşlığımız benim için çok önemli.",
+      "exampleEn": "Our friendship is very important to me.",
+      "second": {
+        "marked": "Aus der Schulzeit habe ich noch zwei gute [Freundschaften].",
+        "tr": "Okul yıllarından hâlâ süren iki iyi arkadaşlığım var.",
+        "en": "I still have two good friendships from my school days."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-007",
+      "deckId": "menschen",
+      "de": "Liebe",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "aşk, sevgi",
+      "en": "love",
+      "exampleDe": "Bei den beiden war es Liebe auf den ersten Blick.",
+      "exampleMarked": "Bei den beiden war es [Liebe] auf den ersten Blick.",
+      "exampleTr": "İkisininki ilk görüşte aşktı.",
+      "exampleEn": "It was love at first sight for the two of them.",
+      "second": {
+        "marked": "Kinder brauchen viel [Liebe] und Zeit.",
+        "tr": "Çocukların bol sevgiye ve zamana ihtiyacı var.",
+        "en": "Children need a lot of love and time."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-008",
+      "deckId": "menschen",
+      "de": "sich verlieben",
+      "pos": "verb",
+      "forms": "verliebte sich, hat sich verliebt",
+      "tr": "âşık olmak",
+      "en": "to fall in love",
+      "exampleDe": "Im Urlaub verliebt man sich leicht.",
+      "exampleMarked": "Im Urlaub [verliebt] man sich leicht.",
+      "exampleTr": "İnsan tatilde kolay âşık olur.",
+      "exampleEn": "It's easy to fall in love on holiday.",
+      "second": {
+        "marked": "Mein Bruder hat sich in eine Kollegin [verliebt].",
+        "tr": "Erkek kardeşim bir iş arkadaşına âşık oldu.",
+        "en": "My brother has fallen in love with a colleague."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-009",
+      "deckId": "menschen",
+      "de": "heiraten",
+      "pos": "verb",
+      "forms": "heiratete, hat geheiratet",
+      "tr": "evlenmek",
+      "en": "to get married, to marry",
+      "exampleDe": "Nächsten Sommer wollen wir heiraten.",
+      "exampleMarked": "Nächsten Sommer wollen wir [heiraten].",
+      "exampleTr": "Gelecek yaz evlenmek istiyoruz.",
+      "exampleEn": "We want to get married next summer.",
+      "second": {
+        "marked": "Meine Eltern haben sehr jung [geheiratet].",
+        "tr": "Annemle babam çok genç evlendi.",
+        "en": "My parents got married very young."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-010",
+      "deckId": "menschen",
+      "de": "Hochzeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Hochzeiten",
+      "tr": "düğün",
+      "en": "wedding",
+      "exampleDe": "Zu unserer Hochzeit kommen über hundert Gäste.",
+      "exampleMarked": "Zu unserer [Hochzeit] kommen über hundert Gäste.",
+      "exampleTr": "Düğünümüze yüzden fazla misafir geliyor.",
+      "exampleEn": "More than a hundred guests are coming to our wedding.",
+      "second": {
+        "marked": "Im Mai war ich auf drei [Hochzeiten].",
+        "tr": "Mayısta üç düğüne gittim.",
+        "en": "I went to three weddings in May."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-011",
+      "deckId": "menschen",
+      "de": "verheiratet",
+      "pos": "adj",
+      "tr": "evli",
+      "en": "married",
+      "exampleDe": "Meine Großeltern sind seit fünfzig Jahren verheiratet.",
+      "exampleMarked": "Meine Großeltern sind seit fünfzig Jahren [verheiratet].",
+      "exampleTr": "Büyükannemle büyükbabam elli yıldır evli.",
+      "exampleEn": "My grandparents have been married for fifty years.",
+      "second": {
+        "marked": "Mein [verheirateter] Bruder wohnt in Kassel.",
+        "tr": "Evli olan erkek kardeşim Kassel'de oturuyor.",
+        "en": "My married brother lives in Kassel."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-012",
+      "deckId": "menschen",
+      "de": "geschieden",
+      "pos": "adj",
+      "tr": "boşanmış",
+      "en": "divorced",
+      "exampleDe": "Seine Eltern sind geschieden, verstehen sich aber gut.",
+      "exampleMarked": "Seine Eltern sind [geschieden], verstehen sich aber gut.",
+      "exampleTr": "Annesiyle babası boşanmış ama iyi anlaşıyor.",
+      "exampleEn": "His parents are divorced, but they get on well.",
+      "second": {
+        "marked": "Kinder von [geschiedenen] Eltern haben oft zwei Zimmer.",
+        "tr": "Anne babası boşanmış çocukların çoğu zaman iki odası olur.",
+        "en": "Children of divorced parents often have two rooms."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-013",
+      "deckId": "menschen",
+      "de": "Geschwister",
+      "pos": "noun",
+      "article": "die",
+      "only": "plural",
+      "tr": "kardeşler",
+      "en": "brothers and sisters, siblings",
+      "exampleDe": "Hast du Geschwister, oder bist du ein Einzelkind?",
+      "exampleMarked": "Hast du [Geschwister], oder bist du ein Einzelkind?",
+      "exampleTr": "Kardeşin var mı, yoksa tek çocuk musun?",
+      "exampleEn": "Do you have any brothers or sisters, or are you an only child?",
+      "second": {
+        "marked": "Meine [Geschwister] leben alle in der Türkei.",
+        "tr": "Kardeşlerimin hepsi Türkiye'de yaşıyor.",
+        "en": "My brothers and sisters all live in Turkey."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-014",
+      "deckId": "menschen",
+      "de": "zufrieden",
+      "pos": "adj",
+      "tr": "memnun",
+      "en": "satisfied, pleased",
+      "exampleDe": "Bist du mit deiner neuen Arbeit zufrieden?",
+      "exampleMarked": "Bist du mit deiner neuen Arbeit [zufrieden]?",
+      "exampleTr": "Yeni işinden memnun musun?",
+      "exampleEn": "Are you happy with your new job?",
+      "second": {
+        "marked": "Der Arzt ist mit dem Ergebnis sehr [zufrieden].",
+        "tr": "Doktor sonuçtan çok memnun.",
+        "en": "The doctor is very pleased with the result."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-015",
+      "deckId": "menschen",
+      "de": "wütend",
+      "pos": "adj",
+      "tr": "çok kızgın, öfkeli",
+      "en": "furious, angry",
+      "exampleDe": "Sie ist wütend, weil niemand auf sie gewartet hat.",
+      "exampleMarked": "Sie ist [wütend], weil niemand auf sie gewartet hat.",
+      "exampleTr": "Kimse onu beklemediği için çok kızgın.",
+      "exampleEn": "She's furious because nobody waited for her.",
+      "second": {
+        "marked": "Ein [wütender] Gast hat das Restaurant verlassen.",
+        "tr": "Öfkeli bir müşteri restorandan çıkıp gitti.",
+        "en": "An angry guest left the restaurant."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-016",
+      "deckId": "menschen",
+      "de": "sich ärgern",
+      "pos": "verb",
+      "forms": "ärgerte sich, hat sich geärgert",
+      "tr": "sinirlenmek, kızmak",
+      "en": "to be annoyed, to get angry",
+      "exampleDe": "Ärgere dich nicht, morgen klappt es bestimmt.",
+      "exampleMarked": "[Ärgere] dich nicht, morgen klappt es bestimmt.",
+      "exampleTr": "Sinirlenme, yarın kesin olur.",
+      "exampleEn": "Don't get annoyed, it'll work tomorrow.",
+      "second": {
+        "marked": "Über den Strafzettel habe ich mich sehr [geärgert].",
+        "tr": "Trafik cezasına çok sinirlendim.",
+        "en": "I was very annoyed about the parking ticket."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-017",
+      "deckId": "menschen",
+      "de": "sich entschuldigen",
+      "pos": "verb",
+      "forms": "entschuldigte sich, hat sich entschuldigt",
+      "tr": "özür dilemek",
+      "en": "to apologise",
+      "exampleDe": "Du musst dich bei deiner Schwester entschuldigen.",
+      "exampleMarked": "Du musst dich bei deiner Schwester [entschuldigen].",
+      "exampleTr": "Kız kardeşinden özür dilemen gerekiyor.",
+      "exampleEn": "You have to apologise to your sister.",
+      "second": {
+        "marked": "Für den Lärm hat er sich sofort [entschuldigt].",
+        "tr": "Gürültü için hemen özür diledi.",
+        "en": "He apologised for the noise right away."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-018",
+      "deckId": "menschen",
+      "de": "ehrlich",
+      "pos": "adj",
+      "tr": "dürüst",
+      "en": "honest",
+      "exampleDe": "Sei bitte ehrlich: Schmeckt dir die Suppe?",
+      "exampleMarked": "Sei bitte [ehrlich]: Schmeckt dir die Suppe?",
+      "exampleTr": "Lütfen dürüst ol: Çorbayı beğendin mi?",
+      "exampleEn": "Please be honest: do you like the soup?",
+      "second": {
+        "marked": "Danke für deine [ehrliche] Antwort.",
+        "tr": "Dürüst cevabın için teşekkürler.",
+        "en": "Thank you for your honest answer."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-019",
+      "deckId": "menschen",
+      "de": "höflich",
+      "pos": "adj",
+      "tr": "kibar, nazik",
+      "en": "polite",
+      "exampleDe": "Der junge Mann hat sehr höflich gefragt.",
+      "exampleMarked": "Der junge Mann hat sehr [höflich] gefragt.",
+      "exampleTr": "Genç adam çok kibar bir şekilde sordu.",
+      "exampleEn": "The young man asked very politely.",
+      "second": {
+        "marked": "Sie schreibt immer [höfliche] E-Mails.",
+        "tr": "Hep nazik e-postalar yazar.",
+        "en": "She always writes polite e-mails."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-020",
+      "deckId": "menschen",
+      "de": "hilfsbereit",
+      "pos": "adj",
+      "tr": "yardımsever",
+      "en": "helpful",
+      "exampleDe": "In diesem Haus sind alle Nachbarn hilfsbereit.",
+      "exampleMarked": "In diesem Haus sind alle Nachbarn [hilfsbereit].",
+      "exampleTr": "Bu binada bütün komşular yardımsever.",
+      "exampleEn": "All the neighbours in this building are helpful.",
+      "second": {
+        "marked": "Eine [hilfsbereite] Frau hat mir den Weg gezeigt.",
+        "tr": "Yardımsever bir kadın bana yolu gösterdi.",
+        "en": "A helpful woman showed me the way."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-021",
+      "deckId": "menschen",
+      "de": "schüchtern",
+      "pos": "adj",
+      "tr": "utangaç",
+      "en": "shy",
+      "exampleDe": "Als Kind war ich sehr schüchtern.",
+      "exampleMarked": "Als Kind war ich sehr [schüchtern].",
+      "exampleTr": "Çocukken çok utangaçtım.",
+      "exampleEn": "I was very shy as a child.",
+      "second": {
+        "marked": "Das [schüchterne] Mädchen hat leise Hallo gesagt.",
+        "tr": "Utangaç kız alçak sesle merhaba dedi.",
+        "en": "The shy girl said hello quietly."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-022",
+      "deckId": "menschen",
+      "de": "stolz",
+      "pos": "adj",
+      "tr": "gururlu",
+      "en": "proud",
+      "exampleDe": "Du kannst wirklich stolz auf dich sein.",
+      "exampleMarked": "Du kannst wirklich [stolz] auf dich sein.",
+      "exampleTr": "Kendinle gerçekten gurur duyabilirsin.",
+      "exampleEn": "You can really be proud of yourself.",
+      "second": {
+        "marked": "Der [stolze] Vater zeigt allen ein Foto vom Baby.",
+        "tr": "Gururlu baba herkese bebeğin fotoğrafını gösteriyor.",
+        "en": "The proud father is showing everyone a photo of the baby."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-023",
+      "deckId": "menschen",
+      "de": "enttäuscht",
+      "pos": "adj",
+      "tr": "hayal kırıklığına uğramış",
+      "en": "disappointed",
+      "exampleDe": "Ich bin enttäuscht, dass du nicht kommst.",
+      "exampleMarked": "Ich bin [enttäuscht], dass du nicht kommst.",
+      "exampleTr": "Gelmemen beni hayal kırıklığına uğrattı.",
+      "exampleEn": "I'm disappointed that you're not coming.",
+      "second": {
+        "marked": "Nach dem Spiel gab es viele [enttäuschte] Gesichter.",
+        "tr": "Maçtan sonra birçok yüzde hayal kırıklığı vardı.",
+        "en": "There were a lot of disappointed faces after the match."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-024",
+      "deckId": "menschen",
+      "de": "vermissen",
+      "pos": "verb",
+      "forms": "vermisste, hat vermisst",
+      "tr": "özlemek",
+      "en": "to miss (someone)",
+      "exampleDe": "Hier vermisse ich vor allem meine Familie.",
+      "exampleMarked": "Hier [vermisse] ich vor allem meine Familie.",
+      "exampleTr": "Burada en çok ailemi özlüyorum.",
+      "exampleEn": "What I miss most here is my family.",
+      "second": {
+        "marked": "Wir haben dich auf der Party sehr [vermisst]!",
+        "tr": "Partide seni çok özledik!",
+        "en": "We really missed you at the party!"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-025",
+      "deckId": "menschen",
+      "de": "sich erinnern",
+      "pos": "verb",
+      "forms": "erinnerte sich, hat sich erinnert",
+      "tr": "hatırlamak",
+      "en": "to remember (the past)",
+      "exampleDe": "Erinnerst du dich noch an unsere erste Wohnung?",
+      "exampleMarked": "[Erinnerst] du dich noch an unsere erste Wohnung?",
+      "exampleTr": "İlk evimizi hâlâ hatırlıyor musun?",
+      "exampleEn": "Do you still remember our first flat?",
+      "second": {
+        "marked": "An seinen Namen habe ich mich leider nicht [erinnert].",
+        "tr": "Adını maalesef hatırlayamadım.",
+        "en": "Unfortunately, I didn't remember his name."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-026",
+      "deckId": "menschen",
+      "de": "Erinnerung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Erinnerungen",
+      "tr": "anı, hatıra",
+      "en": "memory",
+      "exampleDe": "Dieses Foto ist eine schöne Erinnerung an Oma.",
+      "exampleMarked": "Dieses Foto ist eine schöne [Erinnerung] an Oma.",
+      "exampleTr": "Bu fotoğraf büyükannemi hatırlatan güzel bir anı.",
+      "exampleEn": "This photo is a lovely memory of Grandma.",
+      "second": {
+        "marked": "An die Schulzeit habe ich nur gute [Erinnerungen].",
+        "tr": "Okul yıllarına dair sadece güzel anılarım var.",
+        "en": "I only have good memories of my school days."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-027",
+      "deckId": "menschen",
+      "de": "vertrauen",
+      "pos": "verb",
+      "forms": "vertraute, hat vertraut",
+      "tr": "güvenmek",
+      "en": "to trust",
+      "exampleDe": "Meiner besten Freundin vertraue ich immer.",
+      "exampleMarked": "Meiner besten Freundin [vertraue] ich immer.",
+      "exampleTr": "En yakın arkadaşıma her zaman güvenirim.",
+      "exampleEn": "I always trust my best friend.",
+      "second": {
+        "marked": "Er hat seinem Partner immer [vertraut].",
+        "tr": "Eşine her zaman güvendi.",
+        "en": "He always trusted his partner."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-028",
+      "deckId": "menschen",
+      "de": "lachen",
+      "pos": "verb",
+      "forms": "lachte, hat gelacht",
+      "tr": "gülmek",
+      "en": "to laugh",
+      "exampleDe": "Über diesen Witz muss ich immer lachen.",
+      "exampleMarked": "Über diesen Witz muss ich immer [lachen].",
+      "exampleTr": "Bu fıkraya hep gülerim.",
+      "exampleEn": "This joke always makes me laugh.",
+      "second": {
+        "marked": "Gestern haben wir den ganzen Abend [gelacht].",
+        "tr": "Dün bütün akşam güldük.",
+        "en": "We laughed all evening yesterday."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-029",
+      "deckId": "menschen",
+      "de": "weinen",
+      "pos": "verb",
+      "forms": "weinte, hat geweint",
+      "tr": "ağlamak",
+      "en": "to cry",
+      "exampleDe": "Das Baby weint, vielleicht hat es Hunger.",
+      "exampleMarked": "Das Baby [weint], vielleicht hat es Hunger.",
+      "exampleTr": "Bebek ağlıyor, belki acıkmıştır.",
+      "exampleEn": "The baby is crying, maybe it's hungry.",
+      "second": {
+        "marked": "Am Ende des Films habe ich [geweint].",
+        "tr": "Filmin sonunda ağladım.",
+        "en": "I cried at the end of the film."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-030",
+      "deckId": "menschen",
+      "de": "aufwachsen",
+      "pos": "verb",
+      "forms": "wuchs auf, ist aufgewachsen",
+      "tr": "(bir yerde) büyümek",
+      "en": "to grow up",
+      "exampleDe": "Unsere Kinder wachsen mit zwei Sprachen auf.",
+      "exampleMarked": "Unsere Kinder [wachsen] mit zwei Sprachen [auf].",
+      "exampleTr": "Çocuklarımız iki dille büyüyor.",
+      "exampleEn": "Our children are growing up with two languages.",
+      "second": {
+        "marked": "Ich bin in einem kleinen Dorf [aufgewachsen].",
+        "tr": "Küçük bir köyde büyüdüm.",
+        "en": "I grew up in a small village."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-031",
+      "deckId": "menschen",
+      "de": "Erwachsene",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Erwachsenen",
+      "feminine": "Erwachsene",
+      "tr": "yetişkin",
+      "en": "adult",
+      "exampleDe": "Ein Erwachsener muss das Kind begleiten.",
+      "exampleMarked": "Ein [Erwachsener] muss das Kind begleiten.",
+      "exampleTr": "Çocuğa bir yetişkinin eşlik etmesi gerekiyor.",
+      "exampleEn": "An adult has to accompany the child.",
+      "second": {
+        "marked": "Die [Erwachsenen] sitzen im Garten und unterhalten sich.",
+        "tr": "Yetişkinler bahçede oturmuş sohbet ediyor.",
+        "en": "The adults are sitting in the garden and chatting."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-032",
+      "deckId": "menschen",
+      "de": "Jugendliche",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Jugendlichen",
+      "feminine": "Jugendliche",
+      "tr": "genç (ergenlik çağında)",
+      "en": "teenager, young person",
+      "exampleDe": "Ein Jugendlicher hat mir im Bus seinen Platz gegeben.",
+      "exampleMarked": "Ein [Jugendlicher] hat mir im Bus seinen Platz gegeben.",
+      "exampleTr": "Otobüste bir genç bana yerini verdi.",
+      "exampleEn": "A teenager gave me his seat on the bus.",
+      "second": {
+        "marked": "Die [Jugendlichen] treffen sich abends am Sportplatz.",
+        "tr": "Gençler akşamları spor sahasında buluşuyor.",
+        "en": "The teenagers meet at the sports ground in the evenings."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-033",
+      "deckId": "menschen",
+      "de": "Eigenschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Eigenschaften",
+      "tr": "özellik",
+      "en": "quality, characteristic",
+      "exampleDe": "Geduld ist eine gute Eigenschaft.",
+      "exampleMarked": "Geduld ist eine gute [Eigenschaft].",
+      "exampleTr": "Sabır iyi bir özelliktir.",
+      "exampleEn": "Patience is a good quality.",
+      "second": {
+        "marked": "Welche [Eigenschaften] sind dir bei Freunden wichtig?",
+        "tr": "Arkadaşlarında hangi özellikler senin için önemli?",
+        "en": "Which qualities are important to you in friends?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-034",
+      "deckId": "menschen",
+      "de": "eifersüchtig",
+      "pos": "adj",
+      "tr": "kıskanç",
+      "en": "jealous",
+      "exampleDe": "Unsere Katze ist eifersüchtig auf das Baby.",
+      "exampleMarked": "Unsere Katze ist [eifersüchtig] auf das Baby.",
+      "exampleTr": "Kedimiz bebeği kıskanıyor.",
+      "exampleEn": "Our cat is jealous of the baby.",
+      "second": {
+        "marked": "Er ist kein [eifersüchtiger] Mensch.",
+        "tr": "O kıskanç biri değil.",
+        "en": "He's not a jealous person."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-035",
+      "deckId": "menschen",
+      "de": "einsam",
+      "pos": "adj",
+      "tr": "kendini yalnız hisseden",
+      "en": "lonely",
+      "exampleDe": "In der neuen Stadt war sie am Anfang einsam.",
+      "exampleMarked": "In der neuen Stadt war sie am Anfang [einsam].",
+      "exampleTr": "Yeni şehirde başta kendini yalnız hissediyordu.",
+      "exampleEn": "She was lonely in the new city at first.",
+      "second": {
+        "marked": "Viele [einsame] Menschen freuen sich über Besuch.",
+        "tr": "Kendini yalnız hisseden birçok kişi ziyarete sevinir.",
+        "en": "Many lonely people are happy to have visitors."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-036",
+      "deckId": "menschen",
+      "de": "aufgeregt",
+      "pos": "adj",
+      "tr": "heyecanlı (kişi)",
+      "en": "excited, nervous",
+      "exampleDe": "Vor dem ersten Schultag war ich sehr aufgeregt.",
+      "exampleMarked": "Vor dem ersten Schultag war ich sehr [aufgeregt].",
+      "exampleTr": "Okulun ilk gününden önce çok heyecanlıydım.",
+      "exampleEn": "I was very nervous before the first day of school.",
+      "second": {
+        "marked": "Die [aufgeregten] Kinder konnten nicht einschlafen.",
+        "tr": "Heyecanlı çocuklar uykuya dalamadı.",
+        "en": "The excited children couldn't fall asleep."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-037",
+      "deckId": "menschen",
+      "de": "sich verstehen",
+      "pos": "verb",
+      "forms": "verstand sich, hat sich verstanden",
+      "tr": "(biriyle) anlaşmak",
+      "en": "to get on (with someone)",
+      "exampleDe": "Verstehst du dich gut mit deinen Schwiegereltern?",
+      "exampleMarked": "[Verstehst] du dich gut mit deinen Schwiegereltern?",
+      "exampleTr": "Kayınvaliden ve kayınpederinle iyi anlaşıyor musun?",
+      "exampleEn": "Do you get on well with your parents-in-law?",
+      "second": {
+        "marked": "Wir haben uns vom ersten Tag an gut [verstanden].",
+        "tr": "İlk günden beri iyi anlaştık.",
+        "en": "We got on well from the very first day."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-038",
+      "deckId": "menschen",
+      "de": "Stimmung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Stimmungen",
+      "tr": "ortam, hava (neşeli, gergin)",
+      "en": "mood, atmosphere",
+      "exampleDe": "Auf dem Fest war die Stimmung richtig gut.",
+      "exampleMarked": "Auf dem Fest war die [Stimmung] richtig gut.",
+      "exampleTr": "Şenlikte ortam gerçekten çok güzeldi.",
+      "exampleEn": "There was a really good atmosphere at the party.",
+      "second": {
+        "marked": "Bei Regen ist die [Stimmung] im Büro schlecht.",
+        "tr": "Yağmurlu günlerde ofisteki hava kötü olur.",
+        "en": "The mood in the office is bad when it rains."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-039",
+      "deckId": "menschen",
+      "de": "loben",
+      "pos": "verb",
+      "forms": "lobte, hat gelobt",
+      "tr": "övmek",
+      "en": "to praise",
+      "exampleDe": "Meine Chefin lobt uns leider viel zu selten.",
+      "exampleMarked": "Meine Chefin [lobt] uns leider viel zu selten.",
+      "exampleTr": "Patronum bizi maalesef çok nadir över.",
+      "exampleEn": "Unfortunately, my boss praises us far too rarely.",
+      "second": {
+        "marked": "Die Lehrerin hat Moritz für sein Bild [gelobt].",
+        "tr": "Öğretmen Moritz'i resmi için övdü.",
+        "en": "The teacher praised Moritz for his picture."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "menschen-040",
+      "deckId": "menschen",
+      "de": "gute Laune haben",
+      "pos": "phrase",
+      "tr": "keyfi yerinde olmak",
+      "en": "to be in a good mood",
+      "exampleDe": "Morgens habe ich selten gute Laune.",
+      "exampleMarked": "Morgens [habe] ich selten [gute Laune].",
+      "exampleTr": "Sabahları keyfim pek yerinde olmaz.",
+      "exampleEn": "I'm rarely in a good mood in the morning.",
+      "second": {
+        "marked": "Alle [hatten gute Laune] und haben mitgesungen.",
+        "tr": "Herkesin keyfi yerindeydi, hep birlikte şarkı söylendi.",
+        "en": "Everyone was in a good mood and sang along."
+      },
+      "status": "draft"
+    }
+  ]
+}

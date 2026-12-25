@@ -6,6 +6,7 @@ import { emptyProgress } from "../../src/progress/progress";
 import progressV1 from "../fixtures/progress-v1.json";
 import progressV2 from "../fixtures/progress-v2.json";
 import progressV3 from "../fixtures/progress-v3.json";
+import progressV4 from "../fixtures/progress-v4.json";
 import { seededRandom } from "../fixtures/random";
 import { firstCards, KEY, openTab, saved, type Tab } from "./cards";
 
@@ -167,6 +168,8 @@ test.each([
   ["1", progressV1, "2026-12-23T19:10", { wrong: 8, learning: 0, days: undefined }],
   ["2", progressV2, "2026-12-23T20:00", { wrong: 8, learning: 14, days: "22 December, 23 December" }],
   ["3", progressV3, "2026-12-25T10:00", { wrong: 11, learning: 19, days: "22 December, 23 December, 24 December" }],
+  // From the app of M3e, before the decks and lessons of M3f.
+  ["4", progressV4, "2026-12-25T10:00", { exams: [7], wrong: 23, learning: 40, lessons: 3, days: "21 December, 22 December, 24 December" }],
 ])("progress of version %s: the pages agree, and reading saves nothing", async (_, old, time, expected) => {
   vi.setSystemTime(new Date(time));
   const text = JSON.stringify(old);

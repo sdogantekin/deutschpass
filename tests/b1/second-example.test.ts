@@ -11,6 +11,8 @@ const PLURAL_NOT_SHOWN = {
   "einkaufen-028": "Qualität: people speak of quality in general",
   "einkaufen-034": "Garantie: 'drei Jahre Garantie' has no plural",
   "freizeit-015": "Eintritt: the price or the entry, in the singular",
+  "gesellschaft-026": "Mehrheit: a vote has one",
+  "menschen-038": "Stimmung: a place has one at a time",
   "reisen-017": "Ankunft: one arrival per journey",
   "reisen-037": "Aussicht: 'mit Aussicht', and the plural means chances",
   "reisen-040": "Zoll: the office, and the plural means the taxes",

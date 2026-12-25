@@ -209,8 +209,8 @@ test("the mixed session: every deck gets its turn, and due cards come first", as
   tab = await start("2026-12-24T18:00");
   expect(tab.rate(...times(5, "good")).sort()).toEqual([...first].sort());
   const second = tab.rate(...times(5, "good"));
-  // The other decks first, then one deck for the second time.
-  expect(decksOf([...first, ...second]).size).toBe(DECKS.length);
+  // The other decks first: no deck comes twice while another one waits.
+  expect(decksOf([...first, ...second]).size).toBe(Math.min(DECKS.length, 10));
   expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 10" });
 });
 

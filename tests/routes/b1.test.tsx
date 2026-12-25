@@ -255,12 +255,39 @@ test("the page works without the cards, and starts a mixed session (D67)", async
   );
 });
 
-test("the page fetches the cards in advance", async () => {
-  await open();
-  const links = [...document.querySelectorAll("link[rel=modulepreload]")];
-  expect(links.map((link) => link.getAttribute("href"))).toEqual(
-    expect.arrayContaining([/mixed/, /b1-deck/, /b1-game/].map((page) => expect.stringMatching(page))),
-  );
+/**
+ * Without the framework around it, so PrefetchPageLinks would throw here: it reloads
+ * the page if a file fails (D67).
+ */
+async function renderAlone(cards: () => object) {
+  vi.resetModules();
+  const load = vi.fn(cards);
+  vi.doMock("../../src/components/flashcards", load);
+  const { default: B1 } = await import("../../src/routes/b1");
+  const router = createMemoryRouter([{ path: "/en/b1", Component: B1 }], {
+    initialEntries: ["/en/b1"],
+  });
+  render(<RouterProvider router={router} />);
+  await vi.waitFor(() => expect(load).toHaveBeenCalled());
+  await act(async () => {});
+  vi.doUnmock("../../src/components/flashcards");
+  return load;
+}
+
+test("the page loads the cards in advance, once", async () => {
+  const load = await renderAlone(() => ({ Flashcards: () => null }));
+  goTo("2026-03-11T00:01");
+  expect(load).toHaveBeenCalledTimes(1);
+});
+
+// An unhandled rejection would fail the run.
+test("if the cards cannot be loaded, the page stays as it is", async () => {
+  await renderAlone(() => {
+    throw new Error("No connection");
+  });
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("German B1");
+  expect(deckTexts(document.body)).toHaveLength(2);
+  expect(screen.getByRole("button", { name: "Start" })).toBeDefined();
 });
 
 test("the prerendered page has titles and totals, but nothing from storage", async () => {

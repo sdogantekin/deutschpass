@@ -1,0 +1,199 @@
+{
+  "slug": "wortbildung",
+  "group": "cases",
+  "order": 20,
+  "status": "draft",
+  "title": { "tr": "Wortbildung: kelimeden kelime", "en": "Wortbildung: how words are built" },
+  "description": {
+    "tr": "Uzun kelimeleri çöz, artikeli sondan bul: -ung, -heit, -chen; un- ve -los.",
+    "en": "Take long words apart and find the article at the end: -ung, -heit, -chen; un-, -los."
+  },
+  "trick": {
+    "tr": "Uzun kelimeyi sondan oku: [Haustürschlüssel] bir anahtardır ([Schlüssel]). Artikel de son kelimeden gelir: [der Schlüssel].",
+    "en": "Read a long word from the end: a [Haustürschlüssel] is a key ([Schlüssel]). The article comes from the last word too: [der Schlüssel]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Son kelime belirler", "en": "The last word decides" },
+      "text": {
+        "tr": "Birleşik kelimenin ne olduğunu ve artikelini son parça söyler, öndekiler onu açıklar. Araya bazen [-s-] ya da [-n-] girer: [Arbeitszeit], [Straßenbahn].",
+        "en": "The last part tells you what the thing is and gives it its article. The parts before it describe it. Sometimes [-s-] or [-n-] goes in between: [Arbeitszeit], [Straßenbahn]."
+      },
+      "table": {
+        "columns": [{"tr": "Parçalar", "en": "Parts"}, {"tr": "Kelime", "en": "Word"}],
+        "rows": [
+          ["das Haus + die Tür", "die Haustür"],
+          ["die Hand + der Schuh", "der Handschuh"],
+          ["die Zeit + das Problem", "das Zeitproblem"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Wo ist [der Haustürschlüssel]?",
+          "tr": "Dış kapının anahtarı nerede?",
+          "en": "Where is the front door key?"
+        },
+        {
+          "de": "[Die Telefonnummer] steht auf der Karte.",
+          "tr": "Telefon numarası kartta yazıyor.",
+          "en": "The phone number is on the card."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Ek, artikeli ele verir", "en": "The ending gives the article away" },
+      "text": {
+        "tr": "Bu ekleri tanırsan artikeli ezberlemen gerekmez. [-ung] çoğu zaman fiilden ([wohnen]), [-heit] ve [-keit] sıfattan ([frei]) isim yapar.",
+        "en": "If you know these endings, you do not have to memorise the article. [-ung] usually makes a noun from a verb ([wohnen]), [-heit] and [-keit] from an adjective ([frei])."
+      },
+      "table": {
+        "columns": [{"tr": "Ek", "en": "Ending"}, "Artikel", {"tr": "Örnek", "en": "Example"}],
+        "rows": [
+          ["-ung", "die", "Wohnung"],
+          ["-heit", "die", "Freiheit"],
+          ["-keit", "die", "Höflichkeit"],
+          ["-schaft", "die", "Mannschaft"],
+          ["-chen", "das", "Brötchen"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Die Wohnung] ist hell und ruhig.",
+          "tr": "Ev aydınlık ve sessiz.",
+          "en": "The flat is bright and quiet."
+        },
+        {
+          "de": "[Das Brötchen] ist noch warm.",
+          "tr": "Küçük ekmek hâlâ sıcak.",
+          "en": "The bread roll is still warm."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[un-], [-los], [-bar]", "en": "[un-], [-los], [-bar]" },
+      "text": {
+        "tr": "[un-] anlamı tersine çevirir: [bequem], [unbequem]. [-los] Türkçedeki “-siz” gibidir: [arbeitslos]. [-bar] ise “-ebilir” der: [essbar], yenebilir.",
+        "en": "[un-] turns the meaning around: [bequem], [unbequem]. [-los] is like “-less” or “without”: [arbeitslos]. [-bar] is like “-able”: [essbar] means you can eat it."
+      },
+      "examples": [
+        {
+          "de": "Das Sofa ist leider sehr [unbequem].",
+          "tr": "Kanepe maalesef çok rahatsız.",
+          "en": "Unfortunately, the sofa is very uncomfortable."
+        },
+        {
+          "de": "Der Flug war lang, aber [problemlos].",
+          "tr": "Uçuş uzun ama sorunsuzdu.",
+          "en": "The flight was long, but there were no problems."
+        },
+        {
+          "de": "Dieses Wasser ist nicht [trinkbar].",
+          "tr": "Bu su içilmez.",
+          "en": "You can't drink this water."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Kadınlar için [-in]", "en": "[-in] for women" },
+      "text": {
+        "tr": "Meslek ve kişi adlarına [-in] gelir, artikel [die] olur. Bazen ünlü de değişir: [Arzt], [Ärztin]. Çoğulu [-innen] ile biter.",
+        "en": "Words for jobs and people take [-in], and the article is [die]. Sometimes the vowel changes too: [Arzt], [Ärztin]. The plural ends in [-innen]."
+      },
+      "examples": [
+        {
+          "de": "Meine [Ärztin] spricht auch Türkisch.",
+          "tr": "Doktorum Türkçe de biliyor.",
+          "en": "My doctor speaks Turkish too."
+        },
+        {
+          "de": "Die [Lehrerinnen] planen einen Ausflug.",
+          "tr": "Öğretmenler bir gezi planlıyor.",
+          "en": "The teachers are planning a trip."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich finde [das] Autoschlüssel nicht.",
+    "right": "Ich finde [den] Autoschlüssel nicht.",
+    "why": {
+      "tr": "Artikel [Auto] kelimesinden değil, sondaki [Schlüssel] kelimesinden gelir: [der Schlüssel]. Akkusativ'de [den] olur.",
+      "en": "The article does not come from [Auto], but from [Schlüssel] at the end: [der Schlüssel]. In the Akkusativ, it is [den]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "wortbildung-1",
+      "kind": "gap",
+      "de": "___ Geburtstagstorte schmeckt wunderbar.",
+      "answer": "Die",
+      "distractors": ["Der", "Das"],
+      "meaning": {
+        "tr": "Doğum günü pastası harika olmuş.",
+        "en": "The birthday cake tastes wonderful."
+      },
+      "explanation": {
+        "tr": "Son kelimeye bak: [die Torte]. [der Geburtstag] artikeli belirlemez.",
+        "en": "Look at the last word: [die Torte]. [der Geburtstag] does not decide the article."
+      }
+    },
+    {
+      "id": "wortbildung-2",
+      "kind": "gap",
+      "de": "Vielen Dank für die ___ zu eurer Party!",
+      "hint": "einladen",
+      "answer": "Einladung",
+      "distractors": ["Einladheit", "Einladkeit"],
+      "meaning": {
+        "tr": "Partinize davet ettiğiniz için çok teşekkürler!",
+        "en": "Thank you very much for the invitation to your party!"
+      },
+      "explanation": {
+        "tr": "[einladen] bir fiildir, fiilden isim çoğu zaman [-ung] ile yapılır. [-heit] ve [-keit] sıfatlara gelir.",
+        "en": "[einladen] is a verb, and nouns from verbs often end in [-ung]. The endings [-heit] and [-keit] go with adjectives."
+      }
+    },
+    {
+      "id": "wortbildung-3",
+      "kind": "mistake",
+      "wrong": "[Die] Mädchen auf dem Foto ist meine Tochter.",
+      "right": "[Das] Mädchen auf dem Foto ist meine Tochter.",
+      "meaning": {
+        "tr": "Fotoğraftaki kız benim kızım.",
+        "en": "The girl in the photo is my daughter."
+      },
+      "explanation": {
+        "tr": "Küçültme eki [-chen] hep [das] ister, bir kızdan söz etsen bile. [ist] de tek kişi olduğunu gösterir.",
+        "en": "The ending [-chen], which makes things small, always takes [das], even if you talk about a girl. [ist] shows that it is only one person."
+      }
+    },
+    {
+      "id": "wortbildung-4",
+      "kind": "gap",
+      "de": "Er hat seine Stelle verloren und ist jetzt ___.",
+      "hint": "Arbeit",
+      "answer": "arbeitslos",
+      "distractors": ["unarbeit", "arbeitbar"],
+      "meaning": {
+        "tr": "İşini kaybetti, şimdi işsiz.",
+        "en": "He lost his job and is now unemployed."
+      },
+      "explanation": {
+        "tr": "“İşsiz” derken “-siz” eki [-los] olur: [arbeitslos]. Araya bir [-s-] girer.",
+        "en": "“Without work” takes the ending [-los]: [arbeitslos]. An [-s-] goes in between."
+      }
+    },
+    {
+      "id": "wortbildung-5",
+      "kind": "reply",
+      "de": "Ist der neue Stuhl bequem?",
+      "answer": "Nein, er ist leider unbequem.",
+      "distractors": ["Nein, er ist leider bequemlos.", "Nein, er ist leider unbequembar."],
+      "meaning": { "tr": "Yeni sandalye rahat mı?", "en": "Is the new chair comfortable?" },
+      "explanation": {
+        "tr": "Bir sıfatın tersini çoğu zaman [un-] ile yaparsın: [unbequem]. [-los] isimlere gelir: [arbeitslos], [problemlos].",
+        "en": "You often make the opposite of an adjective with [un-]: [unbequem]. The ending [-los] goes on nouns: [arbeitslos], [problemlos]."
+      }
+    }
+  ]
+}

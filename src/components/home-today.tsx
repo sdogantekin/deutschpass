@@ -12,6 +12,7 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import type { ExamAttempt, Progress, RunningExam } from "../progress";
 import { MainLink, type MainPage } from "./main-link";
+import { MarkedText } from "./marked-text";
 import { offerText } from "./offer-text";
 import { ProgressBar } from "./progress-bar";
 import { SectionBox } from "./section-box";
@@ -166,7 +167,7 @@ function NextStep({
       <DarkBox
         label={label(t("pages.tips.next"))}
         name={next.title[language]}
-        text={next.description[language]}
+        text={<MarkedText>{next.description[language]}</MarkedText>}
         to={`b1/lessons/${next.slug}`}
         button={t("pages.tips.start")}
       />
@@ -244,7 +245,7 @@ function DarkBox({
 }: {
   label: string;
   name: string;
-  text: string;
+  text: ReactNode;
   to: MainPage;
   button: string;
 }) {

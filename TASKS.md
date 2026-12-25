@@ -199,6 +199,7 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size. At 320px with 200% text, pages are 4 to 5px too wide because of the header (and the Turkish home page cards).
 - M4, before import is built: `isAttempt` in `src/progress/progress.ts` must reject impossible values, such as a score of 99 or a negative duration (M1-20).
 - M4: when the service worker exists, remove `PrefetchPageLinks` from `src/routes/test-exam.tsx` (D22). Then check that an exam can be finished offline and that the results page opens. Consider preloading the question file: on slow 4G the first question appears after 2.5 s (M1-21).
+- M4, same place: a file that fails to load in advance reloads the page again and again (`PrefetchPageLinks` in `test-exam.tsx`; read in the code, not tested: `flashcard-summary.tsx` and `main-link.tsx`). `/b1` no longer uses it (D67, found in M3f-06).
 - M4: Vercel sends `max-age=0` for the files in `assets/`, so each visit asks for them again. Their names change with their content, so they can be cached for long (`headers` in `vercel.json`).
 - M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
 
@@ -376,9 +377,10 @@ At the end of each package: commit, push, and upload to the preview address with
 | M3f-01 | How decks load with 600 and later 1,000 cards, goal with few words left, place of new lessons | `architect` | DONE | 0 | D67 | |
 | M3f-02 | Build D67, colors and drawings for 6 decks, heading of the first question | `frontend-dev` | DONE | 2 | D66, D67; pages load only what they need | Reviewers: code, UI |
 | M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | IN REVIEW | 2 | D66 | `content-verifier` APPROVE round 2; waits for the human |
-| M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | PLANNED | 0 | 200 cards | After the human read the pilot |
-| M3f-05 | Lessons 2 to 6 | `content-engineer` | PLANNED | 0 | 5 lessons | After the human read the pilot |
-| M3f-06 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | 600 cards, 26 lessons | |
+| M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | IN REVIEW | 2 | 200 cards | `content-verifier` APPROVE round 2; waits for the human |
+| M3f-05 | Lessons 2 to 6 | `content-engineer` | IN REVIEW | 2 | 5 lessons | `content-verifier` APPROVE round 2; waits for the human |
+| M3f-06 | Tests of the whole flow | `qa-tester` | DONE | 1 | 600 cards, 26 lessons | |
+| M3f-07 | Lower menu at the bottom of phones | `frontend-dev` | DONE | 2 | D68; one line, about 52px | Feedback of the human; reviewers: code, UI |
 
 ## Later: tips for the exam itself
 

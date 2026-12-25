@@ -1478,8 +1478,9 @@ Format for each entry: Context, Decision, Consequences, Date.
     | A deck, mixed deck, report, game | `decks.ts`, all decks in one file |
 
   - **The game must not bring the cards back to `/b1`:** `GameBox` imports `game-session.ts`, which imports `decks.ts` today. So the round holds its cards: `GameRound = { cards: Card[]; position; guesses }`, `startGame(cards: Card[])`. `gameCard` goes, and `b1-game.tsx` turns the ids of `chooseWords` into cards. `lastWords()` still returns ids, and the events do not change.
-  - **Loading in advance:** `/b1` renders `<PrefetchPageLinks page={`/${language}/b1/mixed`} />`. It is rendered only once the progress is known: the build would otherwise put its links into the prerendered HTML, where they hold up the page. All three pages share the file, so the next tap usually finds it. The same goes for `/b1/game` and one deck page, so that the small files of these pages are there too; one deck is enough, because all decks use the same files.
-  - **No new loading or error state.** If the file is not there yet, React Router keeps the old page until it is. If it cannot be loaded, React Router reloads the page the user is on (checked in its code). No rating can be lost, because none was made yet. Once loaded, the cards stay in memory, so decks work without a connection until the next reload, as long as the code of the page was loaded too.
+  - **Loading in advance:** once the progress is known, `/b1` imports `components/flashcards.tsx`, which brings the cards, and ignores a failure. After one, the first tap on a deck can reload `/b1` once, and the second tap opens it. A tap then needs only the small files of the page. The import is not in the prerendered HTML.
+  - **Why not `PrefetchPageLinks`:** it also loads the code of the page itself, and if a file fails, React Router reloads the page the user is on, without a tap and in a loop. If the connection drops, the browser shows its error page. Importing the route files instead was tried too: the build then makes four more files, gives warnings, and a tap still needs a request.
+  - **No new loading or error state.** If the file is not there yet, React Router keeps the old page until it is. If it cannot be loaded, React Router reloads the page the user is on once after the tap, and the next tap opens the deck if the connection is back (checked in its code and in Chromium). No rating can be lost, because none was made yet. Once loaded, the cards stay in memory, so decks work without a connection until the next reload, as long as the code of the page was loaded too.
   - **Not changed:** prerendering, titles, `findDeck`, unknown decks (D32), and components that are used only on card pages and import `decks.ts`.
   - **Why not one file per deck:** the mixed deck takes cards from all decks, so it would need all files anyway. Only a deck opened directly would gain, and it would need loading and error states, and care that its prerendered text stays.
   - **Limit:** look at this again when the file is over 200 KB compressed, about 1,100 cards. The lessons keep their own limit of 100 KB (D56).
@@ -1511,7 +1512,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   | 13 | `nebensaetze` | sentences | | 26 | `sprechen` | writing-speaking |
 
   - **Reasons:** separable verbs after the past, because of "angerufen"; the imperative before the polite Konjunktiv II; reflexive verbs after the cases ("mich", "mir") and before "sich freuen auf"; lassen and brauchen after the infinitive with "zu"; the genitive after the prepositions ("wegen", "trotz"). The existing lessons keep their order among themselves.
-  - **Wortbildung** goes to `cases`, because endings like "-ung" and "-keit" decide the article. A group of its own would have one lesson.
+  - **Wortbildung** goes to `cases`, because endings like "-ung" and "-keit" decide the article. A group of its own would have one lesson. So the heading of `cases` is now "Nouns, adjectives, prepositions" (TR "İsimler, sıfatlar, edatlar"); the key stays.
   - **Users with finished lessons** keep all of them, because they are saved by slug. The next lesson on the home and B1 pages is the first open one, so it can be a new one further up. Who has done all 20 sees "20 / 26" and "Trennbare Verben". No migration.
 - **Fixed numbers:** `src` and `scripts` have none for 9 decks, 360 cards, or 20 lessons. `validate-decks.ts` allows 30 to 50 cards per deck and any number of decks. `validate-tips.ts` allows any unique `order` from 1. Only these must be touched:
   - `deck-picture.tsx`: a color and a drawing per deck. `deck-picture.test.tsx` fails for every deck without one, so they come in the same commit as the deck, or before it with a changed test.
@@ -1528,3 +1529,15 @@ Format for each entry: Context, Decision, Consequences, Date.
   - `content-engineer`: `order` in 18 existing lessons as in the table (only `satzbau` and `vergangenheit` keep theirs), the new decks and lessons, nothing in `src`.
 - Consequences: Replaces "Loading" in D32 for `/b1`, the shape of the round in D61, and the meaning of `order` in D54. The first opening of `/b1` no longer grows with the number of cards, apart from their ids. A deck opened directly does grow, up to the limit above.
 - Date: 2026-12-25 (architect)
+
+## D68: Lower menu on phones
+
+- Context: The human finds the menu at the bottom too high since "Vatandaşlık testi" has two lines (72px).
+- Decision:
+  - All names have one line. The four tabs keep equal widths. "Vatandaşlık testi" may be a little wider than its tab, because the names beside it are short. Measured at 375px: 101px in a tab of 94px, 13px free on the left and 17px on the right.
+  - Height about 52px instead of 72px, tap area at least 44px. Below 360px the names are a little smaller (11px).
+  - The menu moves into the header below 20rem instead of 18rem, so with large text, before the names could touch.
+  - Only with wider letter spacing (WCAG 1.4.12) does the long name break into two lines, and the menu is then higher.
+  - Not chosen: a shorter name ("Test" and "Vatandaşlık" are unclear, D65), icons without names (hard to guess), tabs of different width (looks uneven), a menu that hides while scrolling (moves, and is harder to find).
+- Consequences: Replaces "Vatandaşlık testi has two lines" of D65 for phones. The rest of D65 stays.
+- Date: 2026-12-25 (request of the human; solution by the orchestrator)

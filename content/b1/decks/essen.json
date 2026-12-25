@@ -1,0 +1,789 @@
+{
+  "id": "essen",
+  "title": {
+    "tr": "Yemek ve mutfak",
+    "en": "Food and cooking",
+    "de": "Essen"
+  },
+  "description": {
+    "tr": "Mutfakta, sofrada ve restoranda lazım olacak kelimeler.",
+    "en": "Words for the kitchen, the table, and the restaurant."
+  },
+  "order": 12,
+  "cards": [
+    {
+      "id": "essen-001",
+      "deckId": "essen",
+      "de": "schmecken",
+      "pos": "verb",
+      "forms": "schmeckte, hat geschmeckt",
+      "tr": "tadı (güzel, kötü) olmak",
+      "en": "to taste (good, bad)",
+      "exampleDe": "Schmeckt dir die Suppe, oder fehlt Salz?",
+      "exampleMarked": "[Schmeckt] dir die Suppe, oder fehlt Salz?",
+      "exampleTr": "Çorbayı beğendin mi, yoksa tuzu mu eksik?",
+      "exampleEn": "Do you like the soup, or does it need salt?",
+      "second": {
+        "marked": "Der Kuchen hat allen sehr gut [geschmeckt].",
+        "tr": "Kekin tadını herkes çok beğendi.",
+        "en": "Everyone really liked the cake."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-002",
+      "deckId": "essen",
+      "de": "lecker",
+      "pos": "adj",
+      "tr": "lezzetli",
+      "en": "tasty, delicious",
+      "exampleDe": "Das riecht aber lecker, was gibt es heute?",
+      "exampleMarked": "Das riecht aber [lecker], was gibt es heute?",
+      "exampleTr": "Çok lezzetli kokuyor, bugün ne var?",
+      "exampleEn": "That smells delicious, what are we having today?",
+      "second": {
+        "marked": "Meine Tante macht sehr [leckere] Suppen.",
+        "tr": "Teyzem çok lezzetli çorbalar yapar.",
+        "en": "My aunt makes very tasty soups."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-003",
+      "deckId": "essen",
+      "de": "kochen",
+      "pos": "verb",
+      "forms": "kochte, hat gekocht",
+      "tr": "yemek yapmak, pişirmek",
+      "en": "to cook",
+      "exampleDe": "Bei uns kocht am Wochenende mein Mann.",
+      "exampleMarked": "Bei uns [kocht] am Wochenende mein Mann.",
+      "exampleTr": "Bizde hafta sonları yemeği eşim yapar.",
+      "exampleEn": "My husband does the cooking at weekends.",
+      "second": {
+        "marked": "Gestern habe ich einen großen Topf Suppe [gekocht].",
+        "tr": "Dün büyük bir tencere çorba pişirdim.",
+        "en": "I made a big pot of soup yesterday."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-004",
+      "deckId": "essen",
+      "de": "backen",
+      "pos": "verb",
+      "forms": "backte, hat gebacken",
+      "tr": "(kek, ekmek) yapmak, fırında pişirmek",
+      "en": "to bake",
+      "exampleDe": "Für das Schulfest backe ich zwei Kuchen.",
+      "exampleMarked": "Für das Schulfest [backe] ich zwei Kuchen.",
+      "exampleTr": "Okul şenliği için iki kek yapıyorum.",
+      "exampleEn": "I'm baking two cakes for the school party.",
+      "second": {
+        "marked": "Dieses Brot haben wir selbst [gebacken].",
+        "tr": "Bu ekmeği kendimiz yaptık.",
+        "en": "We baked this bread ourselves."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-005",
+      "deckId": "essen",
+      "de": "Zutat",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zutaten",
+      "tr": "malzeme (yemek için)",
+      "en": "ingredient",
+      "exampleDe": "Für die Soße fehlt mir noch eine Zutat.",
+      "exampleMarked": "Für die Soße fehlt mir noch eine [Zutat].",
+      "exampleTr": "Sos için bir malzemem daha eksik.",
+      "exampleEn": "I'm still missing one ingredient for the sauce.",
+      "second": {
+        "marked": "Alle [Zutaten] stehen hinten auf der Packung.",
+        "tr": "Bütün malzemeler paketin arkasında yazıyor.",
+        "en": "All the ingredients are on the back of the packet."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-006",
+      "deckId": "essen",
+      "de": "Gemüse",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "sebze",
+      "en": "vegetables",
+      "exampleDe": "Wasch bitte das Gemüse, bevor du es schneidest.",
+      "exampleMarked": "Wasch bitte das [Gemüse], bevor du es schneidest.",
+      "exampleTr": "Kesmeden önce sebzeleri yıka lütfen.",
+      "exampleEn": "Please wash the vegetables before you cut them.",
+      "second": {
+        "marked": "Im Winter kaufe ich oft gefrorenes [Gemüse].",
+        "tr": "Kışın çoğu zaman donmuş sebze alırım.",
+        "en": "In winter, I often buy frozen vegetables."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-007",
+      "deckId": "essen",
+      "de": "Obst",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "meyve",
+      "en": "fruit",
+      "exampleDe": "Zum Frühstück esse ich gern Joghurt mit Obst.",
+      "exampleMarked": "Zum Frühstück esse ich gern Joghurt mit [Obst].",
+      "exampleTr": "Kahvaltıda meyveli yoğurt yemeyi severim.",
+      "exampleEn": "I like eating yoghurt with fruit for breakfast.",
+      "second": {
+        "marked": "Nimm dir etwas [Obst] für die Pause mit.",
+        "tr": "Mola için yanına biraz meyve al.",
+        "en": "Take some fruit with you for the break."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-008",
+      "deckId": "essen",
+      "de": "Fleisch",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "et",
+      "en": "meat",
+      "exampleDe": "Das Fleisch muss noch zehn Minuten in den Ofen.",
+      "exampleMarked": "Das [Fleisch] muss noch zehn Minuten in den Ofen.",
+      "exampleTr": "Etin on dakika daha fırında kalması gerekiyor.",
+      "exampleEn": "The meat has to go in the oven for another ten minutes.",
+      "second": {
+        "marked": "Zu Hause essen wir nur selten [Fleisch].",
+        "tr": "Evde nadiren et yeriz.",
+        "en": "We rarely eat meat at home."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-009",
+      "deckId": "essen",
+      "de": "vegetarisch",
+      "pos": "adj",
+      "tr": "vejetaryen, etsiz",
+      "en": "vegetarian",
+      "exampleDe": "Haben Sie auch ein vegetarisches Gericht?",
+      "exampleMarked": "Haben Sie auch ein [vegetarisches] Gericht?",
+      "exampleTr": "Etsiz bir yemeğiniz de var mı?",
+      "exampleEn": "Do you have a vegetarian dish too?",
+      "second": {
+        "marked": "Meine Tochter lebt seit einem Jahr [vegetarisch].",
+        "tr": "Kızım bir yıldır vejetaryen besleniyor.",
+        "en": "My daughter has been a vegetarian for a year."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-010",
+      "deckId": "essen",
+      "de": "probieren",
+      "pos": "verb",
+      "forms": "probierte, hat probiert",
+      "tr": "tadına bakmak",
+      "en": "to try (food)",
+      "exampleDe": "Möchtest du ein Stück Käse probieren?",
+      "exampleMarked": "Möchtest du ein Stück Käse [probieren]?",
+      "exampleTr": "Bir parça peynirin tadına bakmak ister misin?",
+      "exampleEn": "Would you like to try a piece of cheese?",
+      "second": {
+        "marked": "Dieses Gericht habe ich noch nie [probiert].",
+        "tr": "Bu yemeği daha hiç denemedim.",
+        "en": "I've never tried this dish."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-011",
+      "deckId": "essen",
+      "de": "Gericht",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gerichte",
+      "tr": "yemek (menüdeki)",
+      "en": "dish",
+      "exampleDe": "Mein liebstes Gericht ist Linsensuppe.",
+      "exampleMarked": "Mein liebstes [Gericht] ist Linsensuppe.",
+      "exampleTr": "En sevdiğim yemek mercimek çorbası.",
+      "exampleEn": "My favourite dish is lentil soup.",
+      "second": {
+        "marked": "Auf der Karte stehen nur fünf [Gerichte].",
+        "tr": "Menüde sadece beş yemek var.",
+        "en": "There are only five dishes on the menu."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-012",
+      "deckId": "essen",
+      "de": "Mahlzeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mahlzeiten",
+      "tr": "öğün",
+      "en": "meal",
+      "exampleDe": "Das Frühstück ist für mich die wichtigste Mahlzeit.",
+      "exampleMarked": "Das Frühstück ist für mich die wichtigste [Mahlzeit].",
+      "exampleTr": "Benim için en önemli öğün kahvaltı.",
+      "exampleEn": "Breakfast is the most important meal for me.",
+      "second": {
+        "marked": "In der Klinik gibt es drei [Mahlzeiten] am Tag.",
+        "tr": "Klinikte günde üç öğün yemek veriliyor.",
+        "en": "There are three meals a day at the clinic."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-013",
+      "deckId": "essen",
+      "de": "schneiden",
+      "pos": "verb",
+      "forms": "schnitt, hat geschnitten",
+      "tr": "kesmek, doğramak",
+      "en": "to cut",
+      "exampleDe": "Schneide die Tomaten bitte in kleine Stücke.",
+      "exampleMarked": "[Schneide] die Tomaten bitte in kleine Stücke.",
+      "exampleTr": "Domatesleri küçük küçük doğra lütfen.",
+      "exampleEn": "Please cut the tomatoes into small pieces.",
+      "second": {
+        "marked": "Das Brot habe ich schon [geschnitten].",
+        "tr": "Ekmeği kestim bile.",
+        "en": "I've already cut the bread."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-014",
+      "deckId": "essen",
+      "de": "Messer",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Messer",
+      "tr": "bıçak",
+      "en": "knife",
+      "exampleDe": "Vorsicht, das Messer ist sehr scharf!",
+      "exampleMarked": "Vorsicht, das [Messer] ist sehr scharf!",
+      "exampleTr": "Dikkat, bıçak çok keskin!",
+      "exampleEn": "Careful, the knife is very sharp!",
+      "second": {
+        "marked": "Die [Messer] liegen in der oberen Schublade.",
+        "tr": "Bıçaklar üst çekmecede.",
+        "en": "The knives are in the top drawer."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-015",
+      "deckId": "essen",
+      "de": "Gabel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gabeln",
+      "tr": "çatal",
+      "en": "fork",
+      "exampleDe": "Mir ist die Gabel heruntergefallen.",
+      "exampleMarked": "Mir ist die [Gabel] heruntergefallen.",
+      "exampleTr": "Çatalım yere düştü.",
+      "exampleEn": "I've dropped my fork.",
+      "second": {
+        "marked": "Wir brauchen noch zwei [Gabeln] für den Salat.",
+        "tr": "Salata için iki çatal daha lazım.",
+        "en": "We need two more forks for the salad."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-016",
+      "deckId": "essen",
+      "de": "Löffel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Löffel",
+      "tr": "kaşık",
+      "en": "spoon",
+      "exampleDe": "Nimm einen großen Löffel für die Suppe.",
+      "exampleMarked": "Nimm einen großen [Löffel] für die Suppe.",
+      "exampleTr": "Çorba için büyük bir kaşık al.",
+      "exampleEn": "Take a big spoon for the soup.",
+      "second": {
+        "marked": "Die kleinen [Löffel] sind alle in der Spülmaschine.",
+        "tr": "Küçük kaşıkların hepsi bulaşık makinesinde.",
+        "en": "The small spoons are all in the dishwasher."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-017",
+      "deckId": "essen",
+      "de": "Topf",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Töpfe",
+      "tr": "tencere",
+      "en": "pot, saucepan",
+      "exampleDe": "Nimm den Topf vom Herd, das Wasser kocht.",
+      "exampleMarked": "Nimm den [Topf] vom Herd, das Wasser kocht.",
+      "exampleTr": "Tencereyi ocaktan al, su kaynıyor.",
+      "exampleEn": "Take the pot off the cooker, the water is boiling.",
+      "second": {
+        "marked": "Unsere alten [Töpfe] benutzen wir beim Camping.",
+        "tr": "Eski tencerelerimizi kampta kullanıyoruz.",
+        "en": "We use our old saucepans for camping."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-018",
+      "deckId": "essen",
+      "de": "Pfanne",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pfannen",
+      "tr": "tava",
+      "en": "frying pan",
+      "exampleDe": "Mach etwas Öl in die Pfanne.",
+      "exampleMarked": "Mach etwas Öl in die [Pfanne].",
+      "exampleTr": "Tavaya biraz yağ koy.",
+      "exampleEn": "Put some oil in the pan.",
+      "second": {
+        "marked": "Diese [Pfannen] darf man nicht in die Spülmaschine stellen.",
+        "tr": "Bu tavalar bulaşık makinesine konmaz.",
+        "en": "You mustn't put these pans in the dishwasher."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-019",
+      "deckId": "essen",
+      "de": "braten",
+      "pos": "verb",
+      "forms": "briet, hat gebraten",
+      "tr": "(yağda) kızartmak",
+      "en": "to fry",
+      "exampleDe": "Ich brate uns schnell ein paar Eier.",
+      "exampleMarked": "Ich [brate] uns schnell ein paar Eier.",
+      "exampleTr": "Bize hemen birkaç yumurta kırıyorum.",
+      "exampleEn": "I'll quickly fry us some eggs.",
+      "second": {
+        "marked": "Den Fisch habe ich in Butter [gebraten].",
+        "tr": "Balığı tereyağında kızarttım.",
+        "en": "I fried the fish in butter."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-020",
+      "deckId": "essen",
+      "de": "Herd",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Herde",
+      "tr": "ocak (yemek pişirilen)",
+      "en": "cooker, stove",
+      "exampleDe": "Hast du den Herd ausgemacht?",
+      "exampleMarked": "Hast du den [Herd] ausgemacht?",
+      "exampleTr": "Ocağı kapattın mı?",
+      "exampleEn": "Have you turned off the cooker?",
+      "second": {
+        "marked": "Moderne [Herde] werden sehr schnell heiß.",
+        "tr": "Modern ocaklar çok çabuk ısınıyor.",
+        "en": "Modern cookers get hot very quickly."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-021",
+      "deckId": "essen",
+      "de": "Backofen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Backöfen",
+      "tr": "fırın (mutfaktaki)",
+      "en": "oven",
+      "exampleDe": "Der Kuchen ist noch im Backofen.",
+      "exampleMarked": "Der Kuchen ist noch im [Backofen].",
+      "exampleTr": "Kek hâlâ fırında.",
+      "exampleEn": "The cake is still in the oven.",
+      "second": {
+        "marked": "In der Kochschule stehen sechs [Backöfen].",
+        "tr": "Aşçılık okulunda altı fırın var.",
+        "en": "There are six ovens at the cookery school."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-022",
+      "deckId": "essen",
+      "de": "Kühlschrank",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kühlschränke",
+      "tr": "buzdolabı",
+      "en": "fridge",
+      "exampleDe": "Im Kühlschrank ist noch Suppe von gestern.",
+      "exampleMarked": "Im [Kühlschrank] ist noch Suppe von gestern.",
+      "exampleTr": "Buzdolabında dünden kalan çorba var.",
+      "exampleEn": "There's still some soup from yesterday in the fridge.",
+      "second": {
+        "marked": "Neue [Kühlschränke] brauchen weniger Strom.",
+        "tr": "Yeni buzdolapları daha az elektrik harcar.",
+        "en": "New fridges use less electricity."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-023",
+      "deckId": "essen",
+      "de": "den Tisch decken",
+      "pos": "phrase",
+      "tr": "sofrayı kurmak",
+      "en": "to set the table",
+      "exampleDe": "Kannst du bitte schon mal den Tisch decken?",
+      "exampleMarked": "Kannst du bitte schon mal [den Tisch decken]?",
+      "exampleTr": "Sen sofrayı kurar mısın lütfen?",
+      "exampleEn": "Could you set the table, please?",
+      "second": {
+        "marked": "Die Kinder haben heute [den Tisch gedeckt].",
+        "tr": "Bugün sofrayı çocuklar kurdu.",
+        "en": "The children set the table today."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-024",
+      "deckId": "essen",
+      "de": "Guten Appetit!",
+      "pos": "phrase",
+      "tr": "Afiyet olsun!",
+      "en": "Enjoy your meal!",
+      "exampleDe": "Das Essen ist fertig. Guten Appetit!",
+      "exampleMarked": "Das Essen ist fertig. [Guten Appetit!]",
+      "exampleTr": "Yemek hazır. Afiyet olsun!",
+      "exampleEn": "The food is ready. Enjoy your meal!",
+      "second": {
+        "marked": "[Guten Appetit!] Danke, dir auch!",
+        "tr": "Afiyet olsun! Teşekkürler, sana da!",
+        "en": "Enjoy your meal! Thanks, you too!"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-025",
+      "deckId": "essen",
+      "de": "Getränk",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Getränke",
+      "tr": "içecek",
+      "en": "drink",
+      "exampleDe": "Welches Getränk möchten Sie zum Essen?",
+      "exampleMarked": "Welches [Getränk] möchten Sie zum Essen?",
+      "exampleTr": "Yemeğin yanında hangi içeceği istersiniz?",
+      "exampleEn": "Which drink would you like with your meal?",
+      "second": {
+        "marked": "Die [Getränke] bringen unsere Gäste mit.",
+        "tr": "İçecekleri misafirlerimiz getiriyor.",
+        "en": "Our guests are bringing the drinks."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-026",
+      "deckId": "essen",
+      "de": "Nachtisch",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "yemek üstü tatlısı",
+      "en": "dessert",
+      "exampleDe": "Zum Nachtisch gibt es Eis mit Erdbeeren.",
+      "exampleMarked": "Zum [Nachtisch] gibt es Eis mit Erdbeeren.",
+      "exampleTr": "Yemek üstüne çilekli dondurma var.",
+      "exampleEn": "There's ice cream with strawberries for dessert.",
+      "second": {
+        "marked": "Für einen [Nachtisch] habe ich immer Platz.",
+        "tr": "Tatlıya midemde her zaman yer var.",
+        "en": "I always have room for dessert."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-027",
+      "deckId": "essen",
+      "de": "einen Tisch reservieren",
+      "pos": "phrase",
+      "tr": "(restoranda) masa ayırtmak",
+      "en": "to book a table",
+      "exampleDe": "Ich möchte für heute Abend einen Tisch reservieren.",
+      "exampleMarked": "Ich möchte für heute Abend [einen Tisch reservieren].",
+      "exampleTr": "Bu akşam için bir masa ayırtmak istiyorum.",
+      "exampleEn": "I'd like to book a table for this evening.",
+      "second": {
+        "marked": "Wir [haben einen Tisch] für vier Personen [reserviert].",
+        "tr": "Dört kişilik bir masa ayırttık.",
+        "en": "We've booked a table for four."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-028",
+      "deckId": "essen",
+      "de": "Speisekarte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Speisekarten",
+      "tr": "menü, yemek listesi",
+      "en": "menu",
+      "exampleDe": "Könnten Sie uns bitte die Speisekarte bringen?",
+      "exampleMarked": "Könnten Sie uns bitte die [Speisekarte] bringen?",
+      "exampleTr": "Bize menüyü getirebilir misiniz lütfen?",
+      "exampleEn": "Could you bring us the menu, please?",
+      "second": {
+        "marked": "Es gibt auch [Speisekarten] auf Englisch.",
+        "tr": "İngilizce menüler de var.",
+        "en": "There are menus in English too."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-029",
+      "deckId": "essen",
+      "de": "Kellner",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kellner",
+      "feminine": "Kellnerin",
+      "tr": "garson",
+      "en": "waiter",
+      "exampleDe": "Der Kellner hat unsere Bestellung vergessen.",
+      "exampleMarked": "Der [Kellner] hat unsere Bestellung vergessen.",
+      "exampleTr": "Garson siparişimizi unuttu.",
+      "exampleEn": "The waiter forgot our order.",
+      "second": {
+        "marked": "Am Samstag arbeiten hier vier [Kellner].",
+        "tr": "Cumartesi günleri burada dört garson çalışıyor.",
+        "en": "Four waiters work here on Saturdays."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-030",
+      "deckId": "essen",
+      "de": "Trinkgeld",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Trinkgelder",
+      "tr": "bahşiş",
+      "en": "tip",
+      "exampleDe": "Wie viel Trinkgeld gibt man hier normalerweise?",
+      "exampleMarked": "Wie viel [Trinkgeld] gibt man hier normalerweise?",
+      "exampleTr": "Burada normalde ne kadar bahşiş verilir?",
+      "exampleEn": "How much do people usually tip here?",
+      "second": {
+        "marked": "Die [Trinkgelder] teilen wir am Ende des Abends.",
+        "tr": "Bahşişleri akşamın sonunda paylaşıyoruz.",
+        "en": "We share the tips at the end of the evening."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-031",
+      "deckId": "essen",
+      "de": "satt",
+      "pos": "adj",
+      "tr": "tok, doymuş",
+      "en": "full (after eating)",
+      "exampleDe": "Nein danke, ich bin schon satt.",
+      "exampleMarked": "Nein danke, ich bin schon [satt].",
+      "exampleTr": "Hayır, teşekkürler, doydum.",
+      "exampleEn": "No thanks, I'm full.",
+      "second": {
+        "marked": "Von einem Salat werde ich nicht [satt].",
+        "tr": "Bir salatayla doymam.",
+        "en": "A salad doesn't fill me up."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-032",
+      "deckId": "essen",
+      "de": "scharf",
+      "pos": "adj",
+      "tr": "acı (baharatlı), keskin",
+      "en": "spicy, sharp",
+      "exampleDe": "Ist die Soße sehr scharf?",
+      "exampleMarked": "Ist die Soße sehr [scharf]?",
+      "exampleTr": "Sos çok acı mı?",
+      "exampleEn": "Is the sauce very spicy?",
+      "second": {
+        "marked": "Für das Brot brauchst du ein [scharfes] Messer.",
+        "tr": "Ekmek kesmek için keskin bir bıçak lazım.",
+        "en": "You need a sharp knife to cut bread."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-033",
+      "deckId": "essen",
+      "de": "süß",
+      "pos": "adj",
+      "tr": "tatlı, şekerli",
+      "en": "sweet",
+      "exampleDe": "Der Tee ist mir viel zu süß.",
+      "exampleMarked": "Der Tee ist mir viel zu [süß].",
+      "exampleTr": "Çay bana fazla şekerli geldi.",
+      "exampleEn": "The tea is much too sweet for me.",
+      "second": {
+        "marked": "Diese [süßen] Trauben esse ich am liebsten.",
+        "tr": "En çok bu tatlı üzümleri severim.",
+        "en": "These sweet grapes are my favourite."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-034",
+      "deckId": "essen",
+      "de": "sauer",
+      "pos": "adj",
+      "tr": "ekşi",
+      "en": "sour",
+      "exampleDe": "Die Milch ist sauer, wirf sie weg.",
+      "exampleMarked": "Die Milch ist [sauer], wirf sie weg.",
+      "exampleTr": "Süt ekşimiş, dök onu.",
+      "exampleEn": "The milk has gone sour, throw it away.",
+      "second": {
+        "marked": "Im Sommer esse ich gern [saure] Äpfel.",
+        "tr": "Yazın ekşi elma yemeyi severim.",
+        "en": "I like eating sour apples in summer."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-035",
+      "deckId": "essen",
+      "de": "Gewürz",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gewürze",
+      "tr": "baharat",
+      "en": "spice",
+      "exampleDe": "Welches Gewürz ist in dieser Suppe?",
+      "exampleMarked": "Welches [Gewürz] ist in dieser Suppe?",
+      "exampleTr": "Bu çorbada hangi baharat var?",
+      "exampleEn": "Which spice is in this soup?",
+      "second": {
+        "marked": "Aus dem Urlaub bringen wir immer [Gewürze] mit.",
+        "tr": "Tatilden hep baharat getiririz.",
+        "en": "We always bring back spices from our holidays."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-036",
+      "deckId": "essen",
+      "de": "Zwiebel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zwiebeln",
+      "tr": "soğan",
+      "en": "onion",
+      "exampleDe": "Zuerst kommt eine Zwiebel in die Pfanne.",
+      "exampleMarked": "Zuerst kommt eine [Zwiebel] in die Pfanne.",
+      "exampleTr": "Tavaya önce bir soğan konur.",
+      "exampleEn": "First, an onion goes into the pan.",
+      "second": {
+        "marked": "Beim Schneiden von [Zwiebeln] muss ich immer weinen.",
+        "tr": "Soğan doğrarken gözlerim hep yaşarır.",
+        "en": "Cutting onions always makes me cry."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-037",
+      "deckId": "essen",
+      "de": "mischen",
+      "pos": "verb",
+      "forms": "mischte, hat gemischt",
+      "tr": "karıştırmak",
+      "en": "to mix",
+      "exampleDe": "Mischen Sie zuerst Mehl, Zucker und Salz.",
+      "exampleMarked": "[Mischen] Sie zuerst Mehl, Zucker und Salz.",
+      "exampleTr": "Önce unu, şekeri ve tuzu karıştırın.",
+      "exampleEn": "First, mix flour, sugar, and salt.",
+      "second": {
+        "marked": "Den Saft habe ich mit Wasser [gemischt].",
+        "tr": "Meyve suyunu suyla karıştırdım.",
+        "en": "I mixed the juice with water."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-038",
+      "deckId": "essen",
+      "de": "Teller",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Teller",
+      "tr": "tabak",
+      "en": "plate",
+      "exampleDe": "Auf deinem Teller ist noch Reis.",
+      "exampleMarked": "Auf deinem [Teller] ist noch Reis.",
+      "exampleTr": "Tabağında hâlâ pilav var.",
+      "exampleEn": "There's still some rice on your plate.",
+      "second": {
+        "marked": "Stellst du bitte die [Teller] auf den Tisch?",
+        "tr": "Tabakları masaya koyar mısın lütfen?",
+        "en": "Could you put the plates on the table, please?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-039",
+      "deckId": "essen",
+      "de": "haltbar",
+      "pos": "adj",
+      "tr": "(belli bir süre) bozulmayan",
+      "en": "keeps (for a certain time)",
+      "exampleDe": "Die Milch ist noch bis Freitag haltbar.",
+      "exampleMarked": "Die Milch ist noch bis Freitag [haltbar].",
+      "exampleTr": "Süt cumaya kadar bozulmaz.",
+      "exampleEn": "The milk will keep until Friday.",
+      "second": {
+        "marked": "Nudeln und Reis sind sehr lange [haltbar].",
+        "tr": "Makarna ve pirinç çok uzun süre bozulmaz.",
+        "en": "Pasta and rice keep for a very long time."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "essen-040",
+      "deckId": "essen",
+      "de": "Portion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Portionen",
+      "tr": "porsiyon",
+      "en": "portion",
+      "exampleDe": "Die Portion ist zu groß für mich allein.",
+      "exampleMarked": "Die [Portion] ist zu groß für mich allein.",
+      "exampleTr": "Porsiyon tek başıma bana fazla büyük.",
+      "exampleEn": "The portion is too big for me alone.",
+      "second": {
+        "marked": "Ich hätte gern zwei [Portionen] Pommes.",
+        "tr": "İki porsiyon patates kızartması alayım.",
+        "en": "I'd like two portions of chips, please."
+      },
+      "status": "draft"
+    }
+  ]
+}
