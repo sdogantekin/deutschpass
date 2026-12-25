@@ -136,9 +136,9 @@
       "title": { "tr": "Ev sahibini ararken", "en": "Calling the landlord" },
       "items": [
         {
-          "de": "Guten Tag, hier ist Demir aus dem zweiten Stock.",
-          "tr": "İyi günler, ben ikinci kattan Demir.",
-          "en": "Hello, this is Demir from the second floor."
+          "de": "Guten Tag, hier ist Schulz aus dem zweiten Stock.",
+          "tr": "İyi günler, ben ikinci kattan Schulz.",
+          "en": "Hello, this is Schulz from the second floor."
         },
         {
           "de": "In unserem Bad kommt nur noch kaltes Wasser.",

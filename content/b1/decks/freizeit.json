@@ -92,10 +92,10 @@
       "plural": "Vereine",
       "tr": "dernek, kulüp",
       "en": "club, association",
-      "exampleDe": "Mehmet spielt seit zehn Jahren in einem Verein Fußball.",
-      "exampleMarked": "Mehmet spielt seit zehn Jahren in einem [Verein] Fußball.",
-      "exampleTr": "Mehmet on yıldır bir kulüpte futbol oynuyor.",
-      "exampleEn": "Mehmet has been playing football in a club for ten years.",
+      "exampleDe": "Tobias spielt seit zehn Jahren in einem Verein Fußball.",
+      "exampleMarked": "Tobias spielt seit zehn Jahren in einem [Verein] Fußball.",
+      "exampleTr": "Tobias on yıldır bir kulüpte futbol oynuyor.",
+      "exampleEn": "Tobias has been playing football in a club for ten years.",
       "status": "draft"
     },
     {
@@ -248,10 +248,10 @@
       "forms": "unterhielt sich, hat sich unterhalten",
       "tr": "sohbet etmek",
       "en": "to chat, to have a conversation",
-      "exampleDe": "Auf der Party habe ich mich lange mit Ewa unterhalten.",
-      "exampleMarked": "Auf der Party habe ich mich lange mit Ewa [unterhalten].",
-      "exampleTr": "Partide Ewa ile uzun uzun sohbet ettim.",
-      "exampleEn": "I had a long chat with Ewa at the party.",
+      "exampleDe": "Auf der Party habe ich mich lange mit Claudia unterhalten.",
+      "exampleMarked": "Auf der Party habe ich mich lange mit Claudia [unterhalten].",
+      "exampleTr": "Partide Claudia ile uzun uzun sohbet ettim.",
+      "exampleEn": "I had a long chat with Claudia at the party.",
       "status": "draft"
     },
     {
@@ -524,10 +524,10 @@
       "plural": "Chöre",
       "tr": "koro",
       "en": "choir",
-      "exampleDe": "Marta singt jeden Dienstag in einem internationalen Chor.",
-      "exampleMarked": "Marta singt jeden Dienstag in einem internationalen [Chor].",
-      "exampleTr": "Marta her salı uluslararası bir koroda şarkı söylüyor.",
-      "exampleEn": "Marta sings in an international choir every Tuesday.",
+      "exampleDe": "Susanne singt jeden Dienstag in einem internationalen Chor.",
+      "exampleMarked": "Susanne singt jeden Dienstag in einem internationalen [Chor].",
+      "exampleTr": "Susanne her salı uluslararası bir koroda şarkı söylüyor.",
+      "exampleEn": "Susanne sings in an international choir every Tuesday.",
       "status": "draft"
     },
     {

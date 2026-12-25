@@ -64,10 +64,10 @@
       "plural": "Vorstellungsgespräche",
       "tr": "iş görüşmesi, mülakat",
       "en": "job interview",
-      "exampleDe": "Vor dem Vorstellungsgespräch war Amir ziemlich nervös.",
-      "exampleMarked": "Vor dem [Vorstellungsgespräch] war Amir ziemlich nervös.",
-      "exampleTr": "Amir iş görüşmesinden önce epey gergindi.",
-      "exampleEn": "Amir was quite nervous before the job interview.",
+      "exampleDe": "Vor dem Vorstellungsgespräch war Florian ziemlich nervös.",
+      "exampleMarked": "Vor dem [Vorstellungsgespräch] war Florian ziemlich nervös.",
+      "exampleTr": "Florian iş görüşmesinden önce epey gergindi.",
+      "exampleEn": "Florian was quite nervous before the job interview.",
       "status": "draft"
     },
     {
@@ -399,10 +399,10 @@
       "only": "singular",
       "tr": "sorumluluk",
       "en": "responsibility",
-      "exampleDe": "Als Teamleiterin trägt Aylin viel Verantwortung.",
-      "exampleMarked": "Als Teamleiterin trägt Aylin viel [Verantwortung].",
-      "exampleTr": "Aylin ekip lideri olarak büyük sorumluluk taşıyor.",
-      "exampleEn": "As team leader, Aylin has a lot of responsibility.",
+      "exampleDe": "Als Teamleiterin trägt Katharina viel Verantwortung.",
+      "exampleMarked": "Als Teamleiterin trägt Katharina viel [Verantwortung].",
+      "exampleTr": "Katharina ekip lideri olarak büyük sorumluluk taşıyor.",
+      "exampleEn": "As team leader, Katharina has a lot of responsibility.",
       "status": "draft"
     },
     {

@@ -209,10 +209,10 @@
       "forms": "packte, hat gepackt",
       "tr": "(bavul, çanta) hazırlamak",
       "en": "to pack",
-      "exampleDe": "Ali packt seine Tasche immer erst am letzten Abend.",
-      "exampleMarked": "Ali [packt] seine Tasche immer erst am letzten Abend.",
-      "exampleTr": "Ali çantasını hep son akşam hazırlar.",
-      "exampleEn": "Ali always leaves packing his bag until the last evening.",
+      "exampleDe": "Philipp packt seine Tasche immer erst am letzten Abend.",
+      "exampleMarked": "Philipp [packt] seine Tasche immer erst am letzten Abend.",
+      "exampleTr": "Philipp çantasını hep son akşam hazırlar.",
+      "exampleEn": "Philipp always leaves packing his bag until the last evening.",
       "status": "draft"
     },
     {
@@ -296,10 +296,10 @@
       "plural": "Führerscheine",
       "tr": "ehliyet",
       "en": "driving licence",
-      "exampleDe": "Zeynep macht gerade den Führerschein und übt jeden Samstag.",
-      "exampleMarked": "Zeynep macht gerade den [Führerschein] und übt jeden Samstag.",
-      "exampleTr": "Zeynep şu sıralar ehliyet alıyor, her cumartesi direksiyon çalışıyor.",
-      "exampleEn": "Zeynep is learning to drive and practises every Saturday.",
+      "exampleDe": "Marie macht gerade den Führerschein und übt jeden Samstag.",
+      "exampleMarked": "Marie macht gerade den [Führerschein] und übt jeden Samstag.",
+      "exampleTr": "Marie şu sıralar ehliyet alıyor, her cumartesi direksiyon çalışıyor.",
+      "exampleEn": "Marie is learning to drive and practises every Saturday.",
       "status": "draft"
     },
     {

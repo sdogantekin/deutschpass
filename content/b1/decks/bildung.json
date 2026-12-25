@@ -63,10 +63,10 @@
       "plural": "Ausbildungen",
       "tr": "meslek eğitimi",
       "en": "vocational training, apprenticeship",
-      "exampleDe": "Yusuf macht eine Ausbildung zum Elektriker.",
-      "exampleMarked": "Yusuf macht eine [Ausbildung] zum Elektriker.",
-      "exampleTr": "Yusuf elektrikçilik üzerine meslek eğitimi alıyor.",
-      "exampleEn": "Yusuf is doing an apprenticeship as an electrician.",
+      "exampleDe": "Niklas macht eine Ausbildung zum Elektriker.",
+      "exampleMarked": "Niklas macht eine [Ausbildung] zum Elektriker.",
+      "exampleTr": "Niklas elektrikçilik üzerine meslek eğitimi alıyor.",
+      "exampleEn": "Niklas is doing an apprenticeship as an electrician.",
       "status": "draft"
     },
     {
@@ -310,10 +310,10 @@
       "plural": "Praktika",
       "tr": "staj",
       "en": "internship, work placement",
-      "exampleDe": "Selin möchte im Sommer ein Praktikum im Krankenhaus machen.",
-      "exampleMarked": "Selin möchte im Sommer ein [Praktikum] im Krankenhaus machen.",
-      "exampleTr": "Selin yazın hastanede staj yapmak istiyor.",
-      "exampleEn": "Selin would like to do an internship at the hospital in the summer.",
+      "exampleDe": "Laura möchte im Sommer ein Praktikum im Krankenhaus machen.",
+      "exampleMarked": "Laura möchte im Sommer ein [Praktikum] im Krankenhaus machen.",
+      "exampleTr": "Laura yazın hastanede staj yapmak istiyor.",
+      "exampleEn": "Laura would like to do an internship at the hospital in the summer.",
       "status": "draft"
     },
     {
@@ -392,10 +392,10 @@
       "forms": "übersetzte, hat übersetzt",
       "tr": "(başka dile) çevirmek",
       "en": "to translate",
-      "exampleDe": "Deniz übersetzt für ihre Mutter oft Briefe ins Türkische.",
-      "exampleMarked": "Deniz [übersetzt] für ihre Mutter oft Briefe ins Türkische.",
-      "exampleTr": "Deniz, annesi için sık sık mektupları Türkçeye çeviriyor.",
-      "exampleEn": "Deniz often translates letters into Turkish for her mother.",
+      "exampleDe": "Sarah übersetzt für ihre Mutter oft Briefe ins Englische.",
+      "exampleMarked": "Sarah [übersetzt] für ihre Mutter oft Briefe ins Englische.",
+      "exampleTr": "Sarah, annesi için sık sık mektupları İngilizceye çeviriyor.",
+      "exampleEn": "Sarah often translates letters into English for her mother.",
       "status": "draft"
     },
     {
@@ -571,10 +571,10 @@
       "forms": "verbesserte, hat verbessert",
       "tr": "geliştirmek, iyileştirmek",
       "en": "to improve",
-      "exampleDe": "Mit Podcasts möchte Priya ihr Hörverstehen verbessern.",
-      "exampleMarked": "Mit Podcasts möchte Priya ihr Hörverstehen [verbessern].",
-      "exampleTr": "Priya dinlediğini anlama becerisini podcastlerle geliştirmek istiyor.",
-      "exampleEn": "Priya wants to improve her listening skills with podcasts.",
+      "exampleDe": "Mit Podcasts möchte Emma ihr Hörverstehen verbessern.",
+      "exampleMarked": "Mit Podcasts möchte Emma ihr Hörverstehen [verbessern].",
+      "exampleTr": "Emma dinlediğini anlama becerisini podcastlerle geliştirmek istiyor.",
+      "exampleEn": "Emma wants to improve her listening skills with podcasts.",
       "status": "draft"
     },
     {
@@ -586,10 +586,10 @@
       "plural": "Stipendien",
       "tr": "burs",
       "en": "scholarship",
-      "exampleDe": "Dank eines Stipendiums konnte Jamal ein Jahr in Wien studieren.",
-      "exampleMarked": "Dank eines [Stipendiums] konnte Jamal ein Jahr in Wien studieren.",
-      "exampleTr": "Jamal burs sayesinde bir yıl Viyana'da okuyabildi.",
-      "exampleEn": "Thanks to a scholarship, Jamal was able to study in Vienna for a year.",
+      "exampleDe": "Dank eines Stipendiums konnte Moritz ein Jahr in Wien studieren.",
+      "exampleMarked": "Dank eines [Stipendiums] konnte Moritz ein Jahr in Wien studieren.",
+      "exampleTr": "Moritz burs sayesinde bir yıl Viyana'da okuyabildi.",
+      "exampleEn": "Thanks to a scholarship, Moritz was able to study in Vienna for a year.",
       "status": "draft"
     }
   ]

@@ -64,10 +64,10 @@
       "forms": "füllte aus, hat ausgefüllt",
       "tr": "doldurmak",
       "en": "to fill in",
-      "exampleDe": "Murat hat das Formular schon zu Hause ausgefüllt.",
-      "exampleMarked": "Murat hat das Formular schon zu Hause [ausgefüllt].",
-      "exampleTr": "Murat formu daha evdeyken doldurmuş.",
-      "exampleEn": "Murat already filled in the form at home.",
+      "exampleDe": "Markus hat das Formular schon zu Hause ausgefüllt.",
+      "exampleMarked": "Markus hat das Formular schon zu Hause [ausgefüllt].",
+      "exampleTr": "Markus formu daha evdeyken doldurmuş.",
+      "exampleEn": "Markus already filled in the form at home.",
       "status": "draft"
     },
     {
@@ -122,10 +122,10 @@
       "forms": "beantragte, hat beantragt",
       "tr": "(bir şey için) başvurmak, talep etmek",
       "en": "to apply for",
-      "exampleDe": "Elif möchte für ihre Tochter einen neuen Pass beantragen.",
-      "exampleMarked": "Elif möchte für ihre Tochter einen neuen Pass [beantragen].",
-      "exampleTr": "Elif, kızı için yeni pasaport başvurusu yapmak istiyor.",
-      "exampleEn": "Elif would like to apply for a new passport for her daughter.",
+      "exampleDe": "Sandra möchte für ihre Tochter einen neuen Pass beantragen.",
+      "exampleMarked": "Sandra möchte für ihre Tochter einen neuen Pass [beantragen].",
+      "exampleTr": "Sandra, kızı için yeni pasaport başvurusu yapmak istiyor.",
+      "exampleEn": "Sandra would like to apply for a new passport for her daughter.",
       "status": "draft"
     },
     {
@@ -452,10 +452,10 @@
       "plural": "Widersprüche",
       "tr": "itiraz",
       "en": "objection, appeal",
-      "exampleDe": "Leyla hat gegen den Bescheid Widerspruch eingelegt.",
-      "exampleMarked": "Leyla hat gegen den Bescheid [Widerspruch] eingelegt.",
-      "exampleTr": "Leyla karara itiraz etti.",
-      "exampleEn": "Leyla has lodged an objection to the decision.",
+      "exampleDe": "Sabine hat gegen den Bescheid Widerspruch eingelegt.",
+      "exampleMarked": "Sabine hat gegen den Bescheid [Widerspruch] eingelegt.",
+      "exampleTr": "Sabine karara itiraz etti.",
+      "exampleEn": "Sabine has lodged an objection to the decision.",
       "status": "draft"
     },
     {

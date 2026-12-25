@@ -168,11 +168,11 @@
     {
       "id": "verben-mit-praepositionen-3",
       "kind": "mistake",
-      "wrong": "Leyla nimmt seit März [in] einem Deutschkurs teil.",
-      "right": "Leyla nimmt seit März [an] einem Deutschkurs teil.",
+      "wrong": "Julia nimmt seit März [in] einem Tanzkurs teil.",
+      "right": "Julia nimmt seit März [an] einem Tanzkurs teil.",
       "meaning": {
-        "tr": "Leyla marttan beri bir Almanca kursuna katılıyor.",
-        "en": "Leyla has been taking part in a German course since March."
+        "tr": "Julia marttan beri bir dans kursuna katılıyor.",
+        "en": "Julia has been taking part in a dance course since March."
       },
       "explanation": {
         "tr": "Paket [teilnehmen an +\u00a0Dat.] şeklindedir. Kursun içinde olsan bile [in] değil [an] denir.",

@@ -195,12 +195,12 @@
     {
       "id": "arbeit-und-bewerbung-2",
       "kind": "gap",
-      "de": "Nach der Schule möchte Ela eine Ausbildung ___.",
+      "de": "Nach der Schule möchte Lea eine Ausbildung ___.",
       "answer": "machen",
       "distractors": ["nehmen", "sammeln"],
       "meaning": {
-        "tr": "Ela okuldan sonra meslek eğitimi almak istiyor.",
-        "en": "After school, Ela wants to do vocational training."
+        "tr": "Lea okuldan sonra meslek eğitimi almak istiyor.",
+        "en": "After school, Lea wants to do vocational training."
       },
       "explanation": {
         "tr": "Türkçede eğitim alınır, Almancada yapılır: [eine Ausbildung machen]. [sammeln], [Erfahrung] ile kullanılır.",
