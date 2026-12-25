@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "validate:content": "node scripts/validate-content.ts",
-    "build": "npm run typecheck && react-router build && cp build/client/__spa-fallback.html build/client/404.html"
+    "build": "npm run typecheck && react-router build && cp build/client/__spa-fallback.html build/client/404.html && node scripts/check-build.ts"
   },
   "dependencies": {
     "@react-router/node": "^8.5.5",

@@ -114,7 +114,7 @@ test("every page of the route file has the decided menu, in both languages", () 
     expect(pages.sort()).toEqual(Object.keys(PAGES).sort());
     for (const page of pages) {
       const url = `/${language}${page}`
-        .replace(":deckId", FACTS.cardIds[0].replace(/-\d+$/, ""))
+        .replace(":deckId", FACTS.decks[0].id)
         .replace(":slug", FACTS.tips[0].slug)
         .replace("*", "no-such-page");
       openApp(url);

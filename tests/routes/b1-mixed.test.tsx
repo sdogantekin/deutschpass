@@ -19,6 +19,16 @@ vi.mock("../../src/b1/decks", () => ({
   },
   findDeck: (id: string) => decks.find((deck) => deck.id === id),
 }));
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks },
+    get CARD_IDS() {
+      return decks.flatMap(({ cards }) => cards);
+    },
+  };
+});
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
@@ -53,13 +63,13 @@ afterEach(() => {
 });
 
 /** Opens the page with a new copy of the app, like a real page load. */
-async function open(url: string) {
+async function open(url: string, slow?: { file: string; until: Promise<null> }) {
   cleanup();
   vi.resetModules();
   ({ track } = await import("../../src/analytics"));
   vi.mocked(track).mockClear();
   const { openApp } = await import("../app");
-  return openApp(url);
+  return openApp(url, slow);
 }
 
 const save = (progress: Partial<Progress>) =>
@@ -162,7 +172,7 @@ test.each<[string, Partial<Progress>, string[], number | null]>([
   [
     "all cards started, all done",
     { cards: later(...ALL), ...done(7) },
-    ["Today: 7 / 7 cards", "Done for today"],
+    ["Today: 7 / 7 cards", "You have finished today's cards!"],
     100,
   ],
   [
@@ -256,7 +266,7 @@ test("one press starts the session, and the events name the deck of each card", 
   wait();
   await user.click(screen.getByRole("link", { name: "See all decks" }));
   expect(router.state.location.pathname).toBe(LIST);
-  expect(box()).toEqual(["Today: 5 / 5 cards", "Done for today"]);
+  expect(box()).toEqual(["Today: 5 / 5 cards", "You have finished today's cards!"]);
 });
 
 test("the box offers extra cards after the goal, also after a finished session", async () => {
@@ -312,6 +322,55 @@ test("a press on the button stays on the list if no cards are left by then", asy
   await press("Start");
   expect(router.state.location.pathname).toBe(LIST);
   expect(track).not.toHaveBeenCalled();
+});
+
+function slowPage(file: string) {
+  let finish!: () => void;
+  const until = new Promise<null>((resolve) => (finish = () => resolve(null)));
+  return { slow: { file, until }, finish: () => act(async () => finish()) };
+}
+/** The texts of the box and of every deck. */
+const texts = () => [
+  box(),
+  ...[...document.querySelectorAll("li:has(h3)")].map((item) =>
+    [...item.querySelectorAll("a, p")].map(({ textContent }) => textContent),
+  ),
+];
+
+test("on a slow connection, only the tapped deck shows that it loads", async () => {
+  const { slow, finish } = slowPage("routes/b1-deck.tsx");
+  save({ cards: { "zwei-001": { box: 1, due: TODAY } } });
+  const router = await open(LIST, slow);
+  const before = texts();
+  expect(before[2]).toEqual(["Milk", "Words practiced: 1 / 2", "1 to repeat"]);
+  await user.click(screen.getByRole("link", { name: "Milk" }));
+  expect(router.state.location.pathname).toBe(LIST);
+  expect(texts()).toEqual([before[0], before[1], ["Milk Loading…", "Loading…", "1 to repeat"]]);
+  const link = screen.getByRole("link", { name: "Milk Loading…" }); // heard once
+  expect(document.activeElement).toBe(link);
+  expect(link.closest("li")!.querySelector("p")!.getAttribute("aria-hidden")).toBe("true");
+  await finish();
+  expect(router.state.location.pathname).toBe("/en/b1/cards/zwei");
+});
+
+test.each<[string, Partial<Progress>, string]>([
+  ["first", {}, "Start"],
+  ["later", { cards: later("eins-001"), ...done(1) }, "Continue"],
+  ["extra", { cardDay: GOAL_REACHED }, "Study 5 more new words"],
+])("on a slow connection, the button of the box shows that it loads: %s", async (_, progress, name) => {
+  const { slow, finish } = slowPage("routes/b1-mixed.tsx");
+  save(progress);
+  const router = await open(LIST, slow);
+  const before = texts();
+  expect(button(name).dataset.other).toBe("Loading…");
+  await press(name);
+  expect(texts()).toEqual([[...before[0].slice(0, -1), "Loading…"], ...before.slice(1)]);
+  expect(button("Loading…").dataset.other).toBe(name); // keeps the size
+  await press("Loading…"); // it takes long, so once more
+  expect(button("Loading…").dataset.other).toBe(name);
+  await finish();
+  expect(router.state.location.pathname).toBe(MIXED);
+  expect(events().map(([event]) => event)).toEqual([STARTED]);
 });
 
 test("/b1/mixed with the goal reached, and with nothing left", async () => {

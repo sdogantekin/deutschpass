@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { gameCard, wordState, type GameRound } from "../b1/game-session";
+import { wordState, type GameRound } from "../b1/game-session";
 import { useT } from "../i18n";
 import type { Language } from "../i18n/language";
 import { PageHeading } from "./page-heading";
@@ -19,8 +19,8 @@ export function GameResult({
   onAgain: () => void;
 }) {
   const t = useT();
-  const words = round.cardIds.map((id, index) => ({
-    card: gameCard(id),
+  const words = round.cards.map((card, index) => ({
+    card,
     isSolved: wordState(round, index).end === "solved",
   }));
   const total = words.length;

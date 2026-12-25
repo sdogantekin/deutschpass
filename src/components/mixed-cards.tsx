@@ -1,10 +1,11 @@
-import { useLocation, useNavigate } from "react-router";
+import { useState } from "react";
+import { useLocation, useNavigate, useNavigation } from "react-router";
 import { MIXED } from "../b1/card";
 import { useCardSession } from "../b1/card-session";
 import { EXTRA_NEW_CARDS } from "../b1/daily";
-import { ALL_CARDS, DECKS } from "../b1/decks";
 import { cardsForToday, MAX_DUE, mixDecks, todayBar } from "../b1/selection";
 import { startSession } from "../b1/start-session";
+import { CARD_IDS, FACTS } from "../content-facts";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
@@ -18,18 +19,24 @@ export function MixedCards() {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const navigate = useNavigate();
+  const path = `/${language}/b1/mixed`;
+  // On a slow connection, the page can take seconds.
+  const isLoading = useNavigation().location?.pathname === path;
+  const [wasRunning, setWasRunning] = useState(false);
   const session = useCardSession(MIXED);
   const progress = useProgress()?.progress;
   const today = useToday();
 
   const offer =
-    progress && today ? cardsForToday(ALL_CARDS, progress, today) : null;
-  const bar = progress && today ? todayBar(ALL_CARDS, progress, today) : null;
+    progress && today ? cardsForToday(CARD_IDS, progress, today) : null;
+  const bar = progress && today ? todayBar(CARD_IDS, progress, today) : null;
   // The button ends a practice round, so that it never hides due cards (D41).
-  const isRunning =
+  const hasSession =
     session !== null &&
     !session.practice &&
     session.position < session.cardIds.length;
+  // The click starts a session, but until the page is there, nothing else changes.
+  const isRunning = isLoading ? wasRunning : hasSession;
   const isDone = offer !== null && offer.due + offer.fresh === 0;
   const extra = offer ? extraCards(offer) : 0;
   // One line says it all (D53).
@@ -37,17 +44,18 @@ export function MixedCards() {
     !!offer && offer.due === 0 && offer.fresh > 0 && bar?.done === 0;
 
   function handleClick() {
-    if (!progress || !today || !offer) return;
+    if (!progress || !today || !offer || isLoading) return;
+    setWasRunning(isRunning);
     const started =
       isRunning ||
       startSession(
         MIXED,
-        mixDecks(DECKS, progress.cards),
+        mixDecks(FACTS.decks, progress.cards),
         progress,
         today,
         isDone ? EXTRA_NEW_CARDS : offer.fresh,
       );
-    if (started) void navigate(`/${language}/b1/mixed`);
+    if (started) void navigate(path);
   }
 
   function buttonText(): string {
@@ -93,9 +101,11 @@ export function MixedCards() {
           disabled={!offer}
           onClickCapture={ignoreSecondClick}
           onClick={handleClick}
-          className="mt-4 min-h-12 w-full rounded-xl border-2 border-link bg-link px-4 py-2 font-bold text-page sm:w-auto sm:px-6"
+          // The hidden second text keeps the size: there is room for both.
+          data-other={isLoading ? buttonText() : t("loading")}
+          className="mt-4 inline-grid min-h-12 w-full place-items-center rounded-xl border-2 border-link bg-link px-4 py-2 font-bold text-page *:[grid-area:1/1] after:invisible after:[grid-area:1/1] after:content-[attr(data-other)] sm:w-auto sm:px-6"
         >
-          {buttonText()}
+          <span>{isLoading ? t("loading") : buttonText()}</span>
         </button>
       )}
     </section>

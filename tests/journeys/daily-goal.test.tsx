@@ -29,9 +29,27 @@ afterEach(() => {
 });
 
 // The cards can change and grow in number, but these tests count on 9 decks: "9.1"
-// is followed by "1.2", and 11 cards of each deck are 99. A tenth deck needs new
-// numbers here.
-const SORTED = [...DECKS].sort((a, b) => a.order - b.order);
+// is followed by "1.2", and 11 cards of each deck are 99. So the app gets only the
+// first 9, no matter how many there are.
+vi.mock("../../src/b1/decks", async (original) => {
+  const all = await original<typeof import("../../src/b1/decks")>();
+  const nine = all.DECKS.slice(0, 9);
+  return {
+    DECKS: nine,
+    ALL_CARDS: nine.flatMap(({ cards }) => cards),
+    findDeck: (id: string) => nine.find((deck) => deck.id === id),
+  };
+});
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  const nine = facts.FACTS.decks.slice(0, 9);
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks: nine },
+    CARD_IDS: nine.flatMap(({ cards }) => cards),
+  };
+});
+const SORTED = [...DECKS].sort((a, b) => a.order - b.order).slice(0, 9);
 const TOTAL = SORTED.reduce((sum, { cards }) => sum + cards.length, 0);
 /** "3.1" is the first card of the third deck. */
 const ids = (...places: string[]) =>
@@ -419,11 +437,11 @@ test("the last new cards of all decks, then only repeats", async () => {
     ),
   );
   expect(tab.box()).toEqual({
-    status: "Done for today", button: undefined, hasMaxDue: false,
+    status: "You have finished today's cards!", button: undefined, hasMaxDue: false,
   });
   for (const url of ["/en/b1/mixed", `/en/b1/cards/${deckOf(1).id}`]) {
     await tab.goTo(url);
-    expect(tab.main().querySelector("h2")!.textContent).toBe("Done for today");
+    expect(tab.main().querySelector("h2")!.textContent).toBe("You have finished today's cards!");
     expect(tab.main().querySelector("button")).toBeNull();
   }
 

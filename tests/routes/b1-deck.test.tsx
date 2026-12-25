@@ -19,6 +19,16 @@ vi.mock("../../src/b1/decks", () => ({
   },
   findDeck: (id: string) => decks.find((deck) => deck.id === id),
 }));
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks },
+    get CARD_IDS() {
+      return decks.flatMap(({ cards }) => cards);
+    },
+  };
+});
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
@@ -237,7 +247,6 @@ test.each<[string, Partial<Card>, string[], string[]]>([
       ["adj", "Adjective"],
       ["adv", "Adverb"],
       ["phrase", "Phrase"],
-      ["other", "Other"],
     ] as const
   ).map(([pos, label]): [string, Partial<Card>, string[], string[]] => [
     `a card of the type ${pos}`,
@@ -245,6 +254,12 @@ test.each<[string, Partial<Card>, string[], string[]]>([
     ["testweise"],
     [label],
   ]),
+  [
+    "a card of another type, which has no label",
+    { pos: "other", article: undefined, plural: undefined, de: "obwohl" },
+    ["obwohl"],
+    [],
+  ],
 ])("the front of %s", async (_, card, german, notes) => {
   onlyCard(card);
   await open();
@@ -256,6 +271,7 @@ test.each<[string, Partial<Card>, string[], string[]]>([
     expect(within(heading()).getByText(note).closest("[lang=de]")).toBeNull();
   }
   expect(article().textContent).not.toMatch(/testete|getestet|Präteritum|Perfekt/);
+  if (card.pos === "other") expect(heading().textContent!.trim()).toBe(german[0]);
 
   await press("Show answer");
   if (card.forms) {
@@ -703,7 +719,7 @@ test("10 more new words, again and again, until the deck has none left", async (
     expect(heading().textContent).toBe("Session finished");
     await reopenDeck();
   }
-  expect(heading().textContent).toBe("Done for today");
+  expect(heading().textContent).toBe("You have finished today's cards!");
   expect(Object.keys(saved().cards)).toHaveLength(21);
   expect(saved().cardDay).toEqual({ day: TODAY, newCards: 31, streak: 1 });
   expect(saved().newCardLimit).toBe(10);

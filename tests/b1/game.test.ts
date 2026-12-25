@@ -27,10 +27,13 @@ test.each([
   expect(gameWord(de)).toBe(word);
 });
 
-test("316 of the 360 cards suit the game (D61)", () => {
-  expect(ALL_CARDS).toHaveLength(360);
-  expect(SUITABLE).toHaveLength(316);
-  expect(SUITABLE.filter(({ de }) => de.startsWith("sich "))).toHaveLength(22);
+test("most cards suit the game, the others are phrases, long, or short (D61)", () => {
+  expect(SUITABLE.length / ALL_CARDS.length).toBeGreaterThan(0.8);
+  expect(SUITABLE.some(({ de }) => de.startsWith("sich "))).toBe(true);
+  for (const { de } of ALL_CARDS.filter((card) => !SUITABLE.includes(card))) {
+    const word = de.replace(/^sich /, "");
+    expect(/[^\p{L}]/u.test(word) || word.length > 12 || word.length < 4, de).toBe(true);
+  }
 });
 
 test("every suitable card can be solved with the 30 letters, and is shown right", () => {

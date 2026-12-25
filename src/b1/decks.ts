@@ -1,5 +1,6 @@
-// The only module that imports from content/b1/decks. Only the B1 pages may
-// import it, so that no other page loads the cards (D32).
+// The only module that imports from content/b1/decks. Only the pages of a deck, the
+// mixed deck, and the game may import it, so that no other page loads the cards. The
+// page German B1 needs only FACTS.decks (D67).
 
 import type { DeckFile } from "./card";
 

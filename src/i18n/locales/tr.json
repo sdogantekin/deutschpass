@@ -123,7 +123,7 @@
         "test": "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
         "b1": "Kelimeleri kartlarla, kuralları mini derslerle öğren."
       },
-      "question": "Kendini dene: tek soru",
+      "question": "Bir soruyla bilgini ölç",
       "choose": "Nasıl devam etmek istersin?",
       "toTest": "Vatandaşlık testine hazırlan",
       "toB1": "B1 Almancaya hazırlan",
@@ -391,8 +391,7 @@
         "verb": "Fiil",
         "adj": "Sıfat",
         "adv": "Zarf",
-        "phrase": "Kalıp",
-        "other": "Diğer"
+        "phrase": "Kalıp"
       },
       "plural": "Çoğul",
       "only": {

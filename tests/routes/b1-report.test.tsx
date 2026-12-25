@@ -19,6 +19,16 @@ vi.mock("../../src/b1/decks", () => ({
   },
   findDeck: (id: string) => decks.find((deck) => deck.id === id),
 }));
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks },
+    get CARD_IDS() {
+      return decks.flatMap(({ cards }) => cards);
+    },
+  };
+});
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
@@ -222,17 +232,15 @@ test("the same line after a round, but not next to the practice button", async (
   ]);
 });
 
-test.each([
-  ["reached", 6, true],
-  ["not reached", 0, false],
-])("all cards started, goal %s: the step does not ask to come back for new cards", async (_, newCards, isReached) => {
+// With no new cards left, fewer than 10 are enough for the day (D67).
+test.each([10, 4])("all cards started, %i of them today: the day is done, and no line promises new cards", async (total) => {
   save({
     cards: later("zwei-001", "zwei-002"),
-    cardDay: { ...GOAL_REACHED, newCards },
+    cardDay: { ...GOAL_REACHED, newCards: total - 4 },
   });
   await open();
   await finish("2222");
-  expect(report().includes("You have finished today's cards!")).toBe(isReached);
+  expect(report()[0]).toBe("You have finished today's cards!");
   expect(report().slice(-3)).toEqual([
     "No cards to repeat tomorrow.",
     "You have started all cards. Each card comes back when it is time to repeat it.",

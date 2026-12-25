@@ -56,6 +56,42 @@ export const PICTURES: Record<string, { light: string; dark: string; path: strin
     dark: "#f0c75e",
     path: "M3 11.5 12 4l9 7.5M5.5 9.5v11h13v-11M10 20.5V14h4v6.5",
   },
+  // Two speech bubbles
+  meinung: {
+    light: "#7d597e",
+    dark: "#fdcef6",
+    path: "M3 4h12.5v8.5H9L5.5 16v-3.5H3zM18.5 9H21v8.5h-2.5V21L15 17.5h-4.5",
+  },
+  // A smiling face
+  menschen: {
+    light: "#6b3b42",
+    dark: "#c9a3b0",
+    path: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 14c1.8 2.7 6.2 2.7 8 0M9 9.5h.01M15 9.5h.01",
+  },
+  // A fork and a knife
+  essen: {
+    light: "#4b4d14",
+    dark: "#b9b37d",
+    path: "M4.5 3v5a3 3 0 0 0 6 0V3M7.5 3v18M17.5 3c-2.3 1.7-3 4.5-3 9h3zM17.5 12v9",
+  },
+  // A laptop
+  medien: {
+    light: "#393e80",
+    dark: "#8882f4",
+    path: "M4.5 5h15v11h-15zM2 19.5h20M10.5 8v5l4-2.5z",
+  },
+  // A leaf
+  umwelt: {
+    light: "#04533c",
+    dark: "#2cc6a0",
+    path: "M6.5 17.5C2.5 10 8.5 4 20 4c.5 11.5-6 17.5-13.5 13.5zM3.5 21c2-5 5.5-8.5 10-11",
+  },
+  // A building with columns
+  gesellschaft: {
+    light: "#6d5f55",
+    dark: "#ebd9cc",
+    path: "M3 9.5 12 4l9 5.5zM6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8M4.5 17.5h15M3 20.5h18",
+  },
 };
 
 /** Sets the color of a deck for the element with this style: "--light" and "--dark". */

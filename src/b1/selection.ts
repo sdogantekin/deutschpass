@@ -1,6 +1,5 @@
 import { shuffle } from "../lib/shuffle";
 import type { Progress } from "../progress/progress";
-import type { Card, DeckFile } from "./card";
 import { newCardsLeft } from "./daily";
 import { isDue } from "./srs";
 import { deckStats } from "./stats";
@@ -10,7 +9,7 @@ export const MAX_DUE = 40;
 
 /** What a start screen offers: due cards, new cards up to the goal, and all new cards. */
 export function cardsForToday(
-  cards: Pick<Card, "id">[],
+  cards: { id: string }[],
   progress: Pick<Progress, "cards" | "cardDay">,
   today: string,
 ): { due: number; fresh: number; unseen: number } {
@@ -19,16 +18,14 @@ export function cardsForToday(
   return { due, fresh: Math.min(unseen, left), unseen };
 }
 
-/** The goal is about new cards, so there can still be cards to repeat. */
+/** Nothing is left for today: no card to repeat, and no new one up to the goal (D67). */
 export function isDayDone(
-  cards: Pick<Card, "id">[],
+  cards: { id: string }[],
   progress: Pick<Progress, "cards" | "cardDay">,
   today: string,
 ): boolean {
-  return (
-    newCardsLeft(progress.cardDay, today) === 0 &&
-    cardsForToday(cards, progress, today).due === 0
-  );
+  const { due, fresh } = cardsForToday(cards, progress, today);
+  return due + fresh === 0;
 }
 
 /**
@@ -37,7 +34,7 @@ export function isDayDone(
  * it (D43).
  */
 export function todayBar(
-  cards: Pick<Card, "id">[],
+  cards: { id: string }[],
   progress: Pick<Progress, "cards" | "cardDay" | "cardsByDay">,
   today: string,
 ): { done: number; total: number } {
@@ -50,8 +47,11 @@ export function todayBar(
  * All cards of all decks. The new ones take turns, one of each deck, and the deck
  * with the fewest started cards comes first. So every deck gets its turn (D40).
  */
-export function mixDecks(decks: DeckFile[], saved: Progress["cards"]): Card[] {
-  const isNew = ({ id }: Card) => saved[id] === undefined;
+export function mixDecks<C extends { id: string }>(
+  decks: { order: number; cards: C[] }[],
+  saved: Progress["cards"],
+): C[] {
+  const isNew = ({ id }: C) => saved[id] === undefined;
   const started = decks
     .flatMap(({ cards }) => cards)
     .filter((card) => !isNew(card));
@@ -69,7 +69,7 @@ export function mixDecks(decks: DeckFile[], saved: Progress["cards"]): Card[] {
 
 /** Returns card ids. A session is `due` followed by `fresh`. */
 export function selectCards(
-  cards: Card[],
+  cards: { id: string }[],
   saved: Progress["cards"],
   newCount: number,
   today: string,

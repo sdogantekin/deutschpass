@@ -18,7 +18,7 @@ export type Table = { columns: Cell[]; rows: Cell[][] };
 export type Tip = {
   slug: string; // "satzbau", also the file name, never changed or reused
   group: TipGroup;
-  order: number; // the number of the topic sheet, unique over all tips
+  order: number; // the way to learn, unique over all tips (D67)
   status: (typeof TIP_STATUSES)[number];
   title: Text;
   description: Text; // one sentence, for the list and the meta description

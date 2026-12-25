@@ -1,7 +1,7 @@
-import { Link, useLocation } from "react-router";
-import type { DeckFile } from "../b1/card";
+import { Link, useLocation, useNavigation } from "react-router";
 import { closeOldSession } from "../b1/card-session";
 import { cardsForToday } from "../b1/selection";
+import type { DeckSummary } from "../content-facts";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
@@ -11,11 +11,14 @@ import { offerText } from "./offer-text";
 import { deckColors, DeckPicture } from "./deck-picture";
 
 /** A list item for one deck: its color, drawing, name, and started words. */
-export function DeckLink({ deck }: { deck: DeckFile }) {
+export function DeckLink({ deck }: { deck: DeckSummary }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const progress = useProgress()?.progress;
   const today = useToday();
+  const path = `/${language}/b1/cards/${deck.id}`;
+  // On a slow connection, the page can take seconds.
+  const isLoading = useNavigation().location?.pathname === path;
   const total = deck.cards.length;
   const offer =
     progress && today ? cardsForToday(deck.cards, progress, today) : null;
@@ -30,20 +33,33 @@ export function DeckLink({ deck }: { deck: DeckFile }) {
         <DeckPicture id={deck.id} />
       </span>
       <h3 className="mt-2 max-w-full leading-tight font-bold hyphens-auto">
-        {/* The link covers the whole box, but its name is only the title. */}
+        {/* The link covers the whole box, but its name is only the title,
+            and "Loading" for screen readers, as in main-link.tsx. */}
         <Link
-          to={`/${language}/b1/cards/${deck.id}`}
+          to={path}
           onClickCapture={ignoreSecondClick}
           // An old report would hide the cards that are due now (D41).
           onClick={closeOldSession}
           className="after:absolute after:inset-0 after:rounded-2xl"
         >
           {deck.title[language]}
+          {isLoading && (
+            <>
+              {" "}
+              <span className="sr-only">{t("loading")}</span>
+            </>
+          )}
         </Link>
       </h3>
-      <p className="mt-1 text-sm">
-        <span className="sr-only">{t("pages.b1.started")}</span> {started} / {total}
-      </p>
+      {isLoading ? (
+        <p aria-hidden="true" className="mt-1 text-sm">
+          {t("loading")}
+        </p>
+      ) : (
+        <p className="mt-1 text-sm">
+          <span className="sr-only">{t("pages.b1.started")}</span> {started} / {total}
+        </p>
+      )}
       {!!offer?.due && (
         <p className="text-sm font-bold">
           {offerText(t, { due: offer.due, fresh: 0 })}

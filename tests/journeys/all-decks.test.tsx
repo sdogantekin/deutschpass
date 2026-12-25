@@ -28,8 +28,8 @@ const NOTES = {
   tr: { singular: "Çoğulu yok", plural: "Yalnızca çoğul" },
 };
 const PARTS_OF_SPEECH = {
-  en: { noun: "Noun", verb: "Verb", adj: "Adjective", adv: "Adverb", phrase: "Phrase", other: "Other" },
-  tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "Diğer" },
+  en: { noun: "Noun", verb: "Verb", adj: "Adjective", adv: "Adverb", phrase: "Phrase", other: "" },
+  tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "" },
 };
 const RATING_TEXTS = {
   en: ["No", "Yes"],
@@ -64,6 +64,7 @@ function checkCard(tab: Tab, language: "tr" | "en"): Card {
     expect(around.includes(NOTES[language][only])).toBe(card.only === only);
   }
   expect(around.startsWith(PARTS_OF_SPEECH[language][card.pos])).toBe(true);
+  if (card.pos === "other") expect(around).not.toMatch(/Other|Diğer/);
   const labels = [...article.querySelectorAll("span")].map((span) => span.textContent);
   expect(labels.includes(PLURAL[language])).toBe(card.plural !== undefined);
   expect(textsIn(article, "de")).toEqual([

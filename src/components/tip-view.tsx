@@ -127,7 +127,7 @@ export function TipView({
                   onClick={closeOldSession}
                   className={`flex min-h-12 items-center px-5 py-2 font-bold focus-visible:-outline-offset-4 ${LINK}`}
                 >
-                  {FACTS.deckTitles[id][language]}
+                  {FACTS.decks.find((deck) => deck.id === id)!.title[language]}
                 </Link>
               </li>
             ))}

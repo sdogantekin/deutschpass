@@ -175,6 +175,17 @@ gen-072 and gen-073 depend on current politics, so the correct answer may differ
 - No official telc or Goethe word list, exam text, or task was used.
 - Articles, plurals, and verb forms were checked in DWDS (https://www.dwds.de) on 2026-12-23.
 
+## Deck `meinung` and lesson `trennbare-verben` (M3f)
+
+Both are original content, drafts by an agent. The sources were used only to check rules and forms. No sentence, table, or exercise comes from them.
+
+- Read on: 2026-12-25
+- DWDS (https://www.dwds.de): articles, plurals, verb forms, and kinds of words of 12 entries of the deck, and the forms of überweisen, umziehen, ankommen, and empfehlen in the lesson and the decks. Not every card was looked up in the review.
+- Duden (https://www.duden.de/suchen/dudenonline/wahrscheinlich): "wahrscheinlich" has an entry as an adverb and one as an adjective. The card uses the adverb.
+- German Wikipedia, https://de.wikipedia.org/wiki/Präfix-_und_Partikelverben_im_Deutschen: stressed parts separate, be, ent, er, ge, ver, and zer never do, and how the participle is formed. It does not list "emp".
+- German Wikipedia, https://de.wikipedia.org/wiki/Partikelverb: one word at the end of a subordinate clause, and "ge" after the prefix in the participle.
+- mein-deutschbuch.de, https://mein-deutschbuch.de/trennbare-verben/: the stress rule, the prefix at the end of a main clause, the separable prefixes, the inseparable ones with "emp", and that über and um can do both.
+
 ## Requirements for naturalization (home page and About page)
 
 For the text "You pass with 17 of 33" on the home page, and for the note "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt." with its link on the About page. The app gives no other information about naturalization.

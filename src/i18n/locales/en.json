@@ -391,8 +391,7 @@
         "verb": "Verb",
         "adj": "Adjective",
         "adv": "Adverb",
-        "phrase": "Phrase",
-        "other": "Other"
+        "phrase": "Phrase"
       },
       "plural": "Plural",
       "only": {

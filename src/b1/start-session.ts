@@ -4,7 +4,6 @@
 
 import { track } from "../analytics";
 import type { Progress } from "../progress";
-import type { Card } from "./card";
 import { startCardSession } from "./card-session";
 import { newCardsLeft } from "./daily";
 import { selectCards } from "./selection";
@@ -12,7 +11,7 @@ import { selectCards } from "./selection";
 /** False if there is nothing to practice. Then no session starts. */
 export function startSession(
   deckId: string,
-  cards: Card[],
+  cards: { id: string }[],
   progress: Progress,
   today: string,
   newCount: number,

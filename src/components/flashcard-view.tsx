@@ -42,10 +42,13 @@ export function FlashcardView({
         aria-describedby={progressId}
         className={`flex flex-col outline-none ${flipped ? "low-wide:flex-1" : "flex-1"}`}
       >
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-          <span className="rounded-full border border-muted px-2">
-            {t(`pages.deck.pos.${card.pos}`)}
-          </span>
+        <span className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted empty:hidden">
+          {/* "Other" would say nothing. */}
+          {card.pos !== "other" && (
+            <span className="rounded-full border border-muted px-2">
+              {t(`pages.deck.pos.${card.pos}`)}
+            </span>
+          )}
           {deckTitle && (
             <>
               {" "}
@@ -103,7 +106,7 @@ function GermanSide({
 
   return (
     <span
-      className={`flex flex-1 flex-col pt-2 ${flipped ? "" : "justify-center text-center"}`}
+      className={`flex flex-1 flex-col ${flipped ? "" : "justify-center text-center"}`}
     >
       <span
         lang="de"

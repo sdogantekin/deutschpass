@@ -14,6 +14,7 @@ const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
 const MIXED_PAGE = "routes/b1-mixed.tsx";
 const LESSONS = FACTS.tips.length;
+const WORDS = FACTS.decks.flatMap(({ cards }) => cards).length;
 const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
 /** The first lesson is done. */
 const tips = { [LESSON.slug]: "2026-03-09" };
@@ -130,7 +131,7 @@ const NEW_USER = {
     "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
     "Almanca B1",
     "Kelimeleri kartlarla, kuralları mini derslerle öğren.",
-    "Kendini dene: tek soru",
+    "Bir soruyla bilgini ölç",
     "Wie heißt die deutsche Verfassung?",
     "Alman anayasasının adı nedir?",
   ],
@@ -559,15 +560,15 @@ test("the time of an exam runs out while the page is open", async () => {
 });
 
 test.each([
-  ["/tr", "Alıştırma 120 / 310 soru", "Vatandaşlık testi", "Cevapladığın: 120 / 310 soru", "Kelime kartları 57 / 360 kelime", "10 yeni kelime, 4 tekrar", "14 kart", "Bugün: 14 kart"],
-  ["/en", "Practice 120 / 310 questions", "Citizenship test", "Answered: 120 of 310 questions", "Vocabulary flashcards 57 / 360 words", "10 new words, 4 to repeat", "14 cards", "Today: 14 cards"],
+  ["/tr", "Alıştırma 120 / 310 soru", "Vatandaşlık testi", "Cevapladığın: 120 / 310 soru", `Kelime kartları 57 / ${WORDS} kelime`, "10 yeni kelime, 4 tekrar", "14 kart", "Bugün: 14 kart"],
+  ["/en", "Practice 120 / 310 questions", "Citizenship test", "Answered: 120 of 310 questions", `Vocabulary flashcards 57 / ${WORDS} words`, "10 new words, 4 to repeat", "14 cards", "Today: 14 cards"],
 ])("on %s the numbers are those of the sections", async (url, practice, test, onTest, b1, offer, waiting, onB1) => {
   save(WAITING);
   const router = await open(url);
   expect(box()[2]).toBe(`${waiting}: ${offer}`);
   expect(link(practice)).toBeDefined();
   const widths = [...main().querySelectorAll<HTMLElement>("[style]")].map((bar) => parseFloat(bar.style.width));
-  expect(widths).toEqual([expect.closeTo((120 / 310) * 100), expect.closeTo((57 / 360) * 100), 0]);
+  expect(widths).toEqual([expect.closeTo((120 / 310) * 100), expect.closeTo((57 / WORDS) * 100), 0]);
 
   await user.click(link(test));
   await waitFor(() => expect(router.state.location.pathname).toBe(`${url}/test`));
@@ -592,17 +593,17 @@ test.each<[string, Partial<Progress>, string[]]>([
   [
     "/tr",
     { ...WAITING, results: { ...results(112), "gen-200": WRONG, "gen-201": WRONG }, attempts: [{ ...attempt, score: 16 }, { ...attempt, score: 17 }] },
-    ["Alıştırma 114 / 310 soru", "Yanlışların 2 soru", "Sınav simülasyonu Son: 17 / 33, geçtin", "Kelime kartları 57 / 360 kelime", `Mini dersler 0 / ${LESSONS}`],
+    ["Alıştırma 114 / 310 soru", "Yanlışların 2 soru", "Sınav simülasyonu Son: 17 / 33, geçtin", `Kelime kartları 57 / ${WORDS} kelime`, `Mini dersler 0 / ${LESSONS}`],
   ],
   [
     "/en",
     { results: { "gen-200": WRONG }, attempts: [{ ...attempt, score: 17 }, { ...attempt, score: 16 }] },
-    ["Practice 1 / 300 questions", "Your mistakes 1 question", "Exam simulation Last: 16 / 33, goal 17", "Vocabulary flashcards 0 / 360 words", `Mini lessons 0 / ${LESSONS}`],
+    ["Practice 1 / 300 questions", "Your mistakes 1 question", "Exam simulation Last: 16 / 33, goal 17", `Vocabulary flashcards 0 / ${WORDS} words`, `Mini lessons 0 / ${LESSONS}`],
   ],
   [
     "/en",
     { results: results(3) },
-    ["Practice 3 / 300 questions", "Exam simulation 33 questions, 60 min", "Vocabulary flashcards 0 / 360 words", `Mini lessons 0 / ${LESSONS}`],
+    ["Practice 3 / 300 questions", "Exam simulation 33 questions, 60 min", `Vocabulary flashcards 0 / ${WORDS} words`, `Mini lessons 0 / ${LESSONS}`],
   ],
 ])("on %s the sections show the last exam and their parts: %#", async (url, progress, texts) => {
   save(progress);
@@ -669,7 +670,7 @@ test("a card that no deck has any more does not count", async () => {
   save({ cards: { ...cards(2, 1), "gone-001": { box: 1, due: TODAY } }, cardDay: { ...yesterday, day: TODAY } });
   await open();
   expect(box()[2]).toBe("1 card: 1 to repeat");
-  expect(link("Vocabulary flashcards 2 / 360 words")).toBeDefined();
+  expect(link(`Vocabulary flashcards 2 / ${WORDS} words`)).toBeDefined();
 });
 
 test("a new user can open a section too, once per double click", async () => {

@@ -2,7 +2,7 @@ import type { Ref } from "react";
 import type { Card } from "../b1/card";
 import { EXTRA_NEW_CARDS } from "../b1/daily";
 import { ALL_CARDS } from "../b1/decks";
-import { cardsForToday } from "../b1/selection";
+import { cardsForToday, todayBar } from "../b1/selection";
 import { deckStats } from "../b1/stats";
 import { useT } from "../i18n";
 import type { Progress } from "../progress";
@@ -61,7 +61,12 @@ function StartOffer({
   const newCount = isDone ? EXTRA_NEW_CARDS : offer.fresh;
 
   function doneHeading() {
-    if (extra === 0) return "pages.deck.done.heading";
+    if (extra === 0) {
+      // Often only this deck is done, or the day has no cards at all.
+      const { done, total } = todayBar(ALL_CARDS, progress, today);
+      const isDayDone = done > 0 && done === total;
+      return isDayDone ? "pages.b1.done" : "pages.deck.done.heading";
+    }
     // The goal is reached, but cards of other decks can still be due.
     const { due } = deckStats(ALL_CARDS, progress.cards, today);
     return due > 0 ? "pages.deck.done.newHeading" : "pages.b1.done";

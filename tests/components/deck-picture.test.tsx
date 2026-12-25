@@ -18,9 +18,10 @@ function contrast(one: Rgb, two: Rgb) {
 }
 
 test("every deck has its own colors and its own drawing", () => {
-  expect(Object.keys(PICTURES).sort()).toEqual(DECKS.map(({ id }) => id).sort());
+  // Pictures can be there before their deck (D67).
+  expect(Object.keys(PICTURES)).toEqual(expect.arrayContaining(DECKS.map(({ id }) => id)));
   for (const part of ["light", "dark", "path"] as const) {
-    expect(new Set(Object.values(PICTURES).map((picture) => picture[part])).size).toBe(DECKS.length);
+    expect(new Set(Object.values(PICTURES).map((picture) => picture[part])).size).toBe(Object.keys(PICTURES).length);
   }
 });
 

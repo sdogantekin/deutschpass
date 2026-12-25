@@ -2,7 +2,7 @@ import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { FACTS } from "../../src/content-facts";
+import { CARD_IDS, FACTS } from "../../src/content-facts";
 import { addDays } from "../../src/lib/day";
 import { emptyProgress, type ExamAttempt, type Progress } from "../../src/progress/progress";
 
@@ -111,13 +111,13 @@ test("wrong questions of a state that is no longer chosen do not count", async (
 
 test("without a day in the last four weeks, there is no box for the days", async () => {
   const card = { box: 1, due: TODAY } as const;
-  await open({ cards: { [FACTS.cardIds[0]]: card }, cardsByDay: { "2026-02-15": 3 } }, "tr");
+  await open({ cards: { [CARD_IDS[0].id]: card }, cardsByDay: { "2026-02-15": 3 } }, "tr");
   expect(within(box("Almanca B1")).getByText("Öğreniyorsun: 1")).toBeDefined();
   expect(screen.queryByText("Almanca çalıştığın günler")).toBeNull();
 });
 
 test("words by stage, lessons, and the days of the last four weeks", async () => {
-  const [one, two, three] = FACTS.cardIds;
+  const [one, two, three] = CARD_IDS.map(({ id }) => id);
   await open({
     cards: {
       [one]: { box: 5, due: addDays(TODAY, 9) },
@@ -131,7 +131,7 @@ test("words by stage, lessons, and the days of the last four weeks", async () =>
     tips: { [FACTS.tips[0].slug]: "2026-02-20" },
   });
   const area = box("German B1");
-  expect(area.textContent).toContain(`3 / ${FACTS.cardIds.length}`);
+  expect(area.textContent).toContain(`3 / ${CARD_IDS.length}`);
   expect(within(area).getByText("You know: 1")).toBeDefined();
   expect(within(area).getByText("Learning: 2")).toBeDefined();
   expect(area.textContent).toContain(`1 / ${FACTS.tips.length}`);

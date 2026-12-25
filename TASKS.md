@@ -374,8 +374,8 @@ At the end of each package: commit, push, and upload to the preview address with
 | Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|------|-------|--------|--------|---------------------|-------|
 | M3f-01 | How decks load with 600 and later 1,000 cards, goal with few words left, place of new lessons | `architect` | DONE | 0 | D67 | |
-| M3f-02 | Build D67, colors and drawings for 6 decks, heading of the first question | `frontend-dev` | IN PROGRESS | 0 | D66, D67; pages load only what they need | Reviewers: code, UI |
-| M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | IN PROGRESS | 0 | D66 | Reviewer: `content-verifier`; then the human |
+| M3f-02 | Build D67, colors and drawings for 6 decks, heading of the first question | `frontend-dev` | DONE | 2 | D66, D67; pages load only what they need | Reviewers: code, UI |
+| M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | IN REVIEW | 2 | D66 | `content-verifier` APPROVE round 2; waits for the human |
 | M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | PLANNED | 0 | 200 cards | After the human read the pilot |
 | M3f-05 | Lessons 2 to 6 | `content-engineer` | PLANNED | 0 | 5 lessons | After the human read the pilot |
 | M3f-06 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | 600 cards, 26 lessons | |

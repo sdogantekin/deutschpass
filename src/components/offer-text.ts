@@ -42,8 +42,9 @@ export function todayText(
     // Before the first card, the same numbers explain the total.
     return done > 0 ? t("pages.b1.left", { cards }) : cards;
   }
-  if (extraCards(offer) > 0) return t("pages.b1.done");
-  return t(done > 0 ? "pages.deck.done.heading" : "pages.b1.nothingDue");
+  // Without new cards, a day can also have no cards at all.
+  const isDone = done > 0 || offer.unseen > 0;
+  return t(isDone ? "pages.b1.done" : "pages.b1.nothingDue");
 }
 
 /** New cards that the user can add once nothing is left for today. */

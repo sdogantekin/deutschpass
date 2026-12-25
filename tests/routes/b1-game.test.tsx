@@ -169,6 +169,20 @@ test("the end of a word shows the word, the example, and its translation", async
   expect(main().innerHTML).toBe(before);
 });
 
+test("the kind of word is shown, but no label for other kinds", async () => {
+  await open();
+  click("Start");
+  expect(main().textContent).toMatch(/Noun|Verb/);
+  const kinds = DECK.cards.map(({ pos }) => pos);
+  DECK.cards.forEach((each) => (each.pos = "other"));
+  await open();
+  click("Start");
+  expect(main().textContent).not.toMatch(/Noun|Verb|other/i); // nor the key of the text
+  const described = clue().getAttribute("aria-describedby")!.split(" ");
+  expect(described.filter((id) => document.getElementById(id))).toHaveLength(2);
+  DECK.cards.forEach((each, index) => (each.pos = kinds[index]));
+});
+
 test("a solved noun gets its article, and the ß stays small", async () => {
   await open();
   click("Start");

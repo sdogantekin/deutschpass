@@ -2,9 +2,11 @@ import { expect, test } from "vitest";
 import catalog from "../content/citizenship/questions.json";
 import { compareTips } from "../scripts/content-facts";
 import { ALL_CARDS, DECKS } from "../src/b1/decks";
+import { mixDecks, selectCards } from "../src/b1/selection";
 import { TIPS } from "../src/b1/tips";
 import { STATE_CODES } from "../src/citizenship/question";
-import { FACTS, questionTotal } from "../src/content-facts";
+import { CARD_IDS, FACTS, questionTotal } from "../src/content-facts";
+import { seededRandom } from "./fixtures/random";
 
 test("the facts are those of the content", () => {
   expect(FACTS.firstQuestion).toEqual(catalog.find(({ id }) => id === "gen-006"));
@@ -16,14 +18,30 @@ test("the facts are those of the content", () => {
       catalog.filter(({ state }) => state === code).length,
     );
   }
-  expect([...FACTS.cardIds].sort()).toEqual(ALL_CARDS.map(({ id }) => id).sort());
 });
 
-test("the facts have the title of every deck", () => {
-  expect(Object.keys(FACTS.deckTitles)).toHaveLength(DECKS.length);
-  for (const { id, title } of DECKS) {
-    expect(FACTS.deckTitles[id]).toEqual({ tr: title.tr, en: title.en });
-  }
+test("the facts have every deck with its cards, in the same order, but no texts of cards", () => {
+  expect(FACTS.decks.length).toBeGreaterThan(0);
+  expect(FACTS.decks).toEqual(
+    DECKS.map(({ id, order, title: { tr, en }, cards }) => ({
+      id, order, title: { tr, en }, cards: cards.map((card) => ({ id: card.id })),
+    })),
+  );
+  expect(CARD_IDS).toEqual(ALL_CARDS.map(({ id }) => ({ id })));
+});
+
+test("a mixed session has the same cards from the facts as from the decks", () => {
+  const saved = Object.fromEntries(
+    CARD_IDS.filter((_, index) => index % 7 === 0 || index < 9).map(({ id }, index) => [
+      id, { box: 1 as const, due: `2026-12-${10 + (index % 20)}` },
+    ]),
+  );
+  const session = (cards: { id: string }[]) =>
+    selectCards(cards, saved, 10, "2026-12-24", seededRandom(3));
+  const { due, fresh } = session(mixDecks(FACTS.decks, saved));
+  expect({ due, fresh }).toEqual(session(mixDecks(DECKS, saved)));
+  expect(due.length).toBeGreaterThan(5);
+  expect(fresh).toHaveLength(10);
 });
 
 test("the facts have a summary of every tip, sorted by group and order", () => {

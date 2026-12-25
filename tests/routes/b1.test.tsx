@@ -1,21 +1,33 @@
-import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ContextType } from "react";
 import { renderToString } from "react-dom/server";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import {
+  createMemoryRouter,
+  RouterProvider,
+  UNSAFE_FrameworkContext as FrameworkContext,
+} from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { FACTS } from "../../src/content-facts";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
-import { createDeck } from "../fixtures/cards";
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock("../../src/analytics", () => ({ track }));
 
-const DECKS = [createDeck("eins", 1, 5), createDeck("zwei", 2, 3)];
-DECKS[0].title = { tr: "Birinci deste", en: "Bread & butter", de: "Eins" };
+const DECKS = await vi.hoisted(async () => {
+  const { createDeck } = await import("../fixtures/cards");
+  const title = { tr: "Birinci deste", en: "Bread & butter", de: "Eins" };
+  return [{ ...createDeck("eins", 1, 5), title }, createDeck("zwei", 2, 3)];
+});
 
-vi.mock("../../src/b1/decks", () => ({
-  DECKS,
-  ALL_CARDS: DECKS.flatMap(({ cards }) => cards),
-}));
+// The page must work without the cards (D67).
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks: DECKS },
+    CARD_IDS: DECKS.flatMap(({ cards }) => cards),
+  };
+});
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10"; // a Tuesday
@@ -211,6 +223,46 @@ test("a streak of one day is singular", async () => {
   expect(streak()).toEqual(["1 day", "You practiced on 1 day"]);
 });
 
+test("the page works without the cards, and starts a mixed session (D67)", async () => {
+  save({ cards: { "eins-002": { box: 1, due: TODAY } } });
+  vi.resetModules();
+  vi.doMock("../../src/b1/decks", () => {
+    throw new Error("The page German B1 imports the decks");
+  });
+  const { default: B1 } = await import("../../src/routes/b1");
+  const { useCardSession } = await import("../../src/b1/card-session");
+  const Mixed = () => <p>{useCardSession("mixed")!.cardIds.join(" ")}</p>;
+  const router = createMemoryRouter(
+    [{ path: "/en/b1", Component: B1 }, { path: "/en/b1/mixed", Component: Mixed }],
+    { initialEntries: ["/en/b1"] },
+  );
+  const framework = { manifest: { routes: {} }, routeModules: {} } as unknown;
+  const { container } = render(
+    <FrameworkContext value={framework as ContextType<typeof FrameworkContext>}>
+      <RouterProvider router={router} />
+    </FrameworkContext>,
+  );
+  vi.doUnmock("../../src/b1/decks");
+  expect(deckTexts(container)).toEqual([
+    ["Bread & butter", "Words practiced: 1 / 5", "1 to repeat"],
+    ["Invented deck", "Words practiced: 0 / 3"],
+  ]);
+  expect(container.querySelector("section")!.textContent).toContain("Today: 8 cards");
+  fireEvent.click(screen.getByRole("button", { name: "Start" }));
+  // The due card, then the new ones in turns, from the deck without a started card.
+  expect((await screen.findByText(/^eins-002/)).textContent).toBe(
+    "eins-002 zwei-001 eins-001 zwei-002 eins-003 zwei-003 eins-004 eins-005",
+  );
+});
+
+test("the page fetches the cards in advance", async () => {
+  await open();
+  const links = [...document.querySelectorAll("link[rel=modulepreload]")];
+  expect(links.map((link) => link.getAttribute("href"))).toEqual(
+    expect.arrayContaining([/mixed/, /b1-deck/, /b1-game/].map((page) => expect.stringMatching(page))),
+  );
+});
+
 test("the prerendered page has titles and totals, but nothing from storage", async () => {
   save(STUDIED);
   const read = vi.spyOn(Storage.prototype, "getItem");
@@ -232,5 +284,6 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   expect(hidden.contains(deckItems(page)[0])).toBe(true);
   expect(hidden.querySelector("button")!.textContent).toBe("Start");
   expect(hidden.querySelector("div[style]")).toBeNull(); // no empty bars
+  expect(page.querySelector("link")).toBeNull(); // the cards do not hold it up
   expect(page.textContent).not.toMatch(/invented word|Monday|in a row/);
 });

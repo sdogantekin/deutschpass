@@ -80,6 +80,43 @@ test("the tenth new word, not the ninth or the eleventh, in three decks", async 
   }
 });
 
+test("with only 4 new words left, the last of them; later the last word to repeat", async () => {
+  const cards = DECKS.flatMap((deck) => deck.cards);
+  const last = DECKS[0].cards.slice(-4).map(({ id }) => id);
+  save({
+    cards: Object.fromEntries(
+      cards.filter(({ id }) => !last.includes(id))
+        .map(({ id }, index) => [id, { box: 4, due: index === 0 ? "2026-12-22" : "2027-01-20" }]),
+    ),
+  });
+  let tab = await openTab("/en/b1");
+  tab.press("Start");
+  await act(async () => {});
+  tab.rate("good", "good", "good", "good");
+  expect(pieces(tab)).toBe(0);
+  tab.rate("good");
+  expect(saved().cardDay!.newCards).toBe(4);
+  await expectOnce(tab, "/en/b1/mixed");
+
+  // A week later, there are only these 4 to repeat. Opening the page is no reason.
+  vi.setSystemTime(new Date("2026-12-29T12:00"));
+  tab = await reload("/en/b1");
+  expect(pieces(tab)).toBe(0);
+  tab.press("Start");
+  await act(async () => {});
+  tab.rate("good", "good", "good");
+  expect(pieces(tab)).toBe(0);
+  tab.rate("good");
+  expect(pieces(tab)).toBeGreaterThan(0);
+
+  // A day without any cards.
+  vi.setSystemTime(new Date("2026-12-30T12:00"));
+  tab = await reload("/en/b1");
+  expect(tab.box()).toMatchObject({ status: "You have no cards to repeat today.", button: undefined });
+  await tab.goTo("/en/b1/mixed");
+  expect(pieces(tab)).toBe(0);
+});
+
 test("no confetti while cards of today are left", async () => {
   const due = DECKS.flatMap(({ cards }) => cards.slice(0, 5)); // more than 40
   save({

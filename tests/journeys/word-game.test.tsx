@@ -250,7 +250,7 @@ test("every word of the game can be solved with the keys on the screen", async (
   const { startGame } = await import("../../src/b1/game-session");
   const cards = CARDS.filter(({ de }) => gameWord(de));
   expect(cards.length).toBeGreaterThan(300);
-  act(() => startGame(cards.map(({ id }) => id)));
+  act(() => startGame(cards));
   for (const card of cards) {
     expect(h2(tab)).toBe(card.en);
     play(tab, "en", true, card);

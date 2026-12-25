@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { deckStats } from "../b1/stats";
 import { tipProgress } from "../b1/tip-progress";
 import { countAnswered, countWrong } from "../citizenship/stats";
-import { FACTS, questionTotal } from "../content-facts";
+import { CARD_IDS, questionTotal } from "../content-facts";
 import { useT } from "../i18n";
 import type { Progress } from "../progress";
 import { ButtonLink } from "./button-link";
@@ -13,8 +13,6 @@ import { PracticeDays } from "./practice-days";
 import { ProgressBar } from "./progress-bar";
 import { ProgressBox } from "./progress-box";
 import { WordStages } from "./word-stages";
-
-const CARDS = FACTS.cardIds.map((id) => ({ id }));
 
 /** What a user has reached in both sections (D65). Loads no questions and no decks. */
 export function MyProgress({
@@ -118,7 +116,7 @@ function GermanBox({
   isStarted: boolean;
 }) {
   const t = useT();
-  const { known, learning } = deckStats(CARDS, progress.cards, today);
+  const { known, learning } = deckStats(CARD_IDS, progress.cards, today);
   const lessons = tipProgress(progress.tips);
 
   return (
@@ -127,10 +125,10 @@ function GermanBox({
       {isStarted ? (
         <>
           <Row name={t("pages.progress.words")}>
-            {known + learning} / {CARDS.length}
+            {known + learning} / {CARD_IDS.length}
           </Row>
           {known + learning > 0 && (
-            <WordStages known={known} learning={learning} total={CARDS.length} />
+            <WordStages known={known} learning={learning} total={CARD_IDS.length} />
           )}
           <Row name={t("pages.tips.heading")}>
             {lessons.number} / {lessons.total}

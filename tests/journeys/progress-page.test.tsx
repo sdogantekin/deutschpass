@@ -1,7 +1,7 @@
 import { act, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import catalog from "../../content/citizenship/questions.json";
-import { FACTS } from "../../src/content-facts";
+import { CARD_IDS, FACTS } from "../../src/content-facts";
 import { emptyProgress } from "../../src/progress/progress";
 import progressV1 from "../fixtures/progress-v1.json";
 import progressV2 from "../fixtures/progress-v2.json";
@@ -33,7 +33,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const WORDS = FACTS.cardIds.length;
+const WORDS = CARD_IDS.length;
 const LESSONS = FACTS.tips.length;
 const AVERAGE = /Average of your last .* correct\./;
 const numberIn = (text: string, pattern: RegExp) => Number(pattern.exec(text)?.[1] ?? 0);
