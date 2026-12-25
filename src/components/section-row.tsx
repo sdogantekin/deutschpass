@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import { track } from "../analytics";
 import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
+import { Chevron } from "./chevron";
 
 const MODULES = { test: "citizenship_test", b1: "b1" } as const;
 export type Section = keyof typeof MODULES;
@@ -31,15 +32,7 @@ export function SectionRow({
       className={`${ROW} group first:rounded-t-[0.875rem] last:rounded-b-[0.875rem] hover:bg-link/5 focus-visible:-outline-offset-4`}
     >
       <div className="min-w-0 flex-1">{children}</div>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 12 24"
-        className="h-5 w-2.5 shrink-0 fill-none stroke-muted stroke-[2.5] group-hover:stroke-link"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="m2 5 7 7-7 7" />
-      </svg>
+      <Chevron />
     </Link>
   );
 }

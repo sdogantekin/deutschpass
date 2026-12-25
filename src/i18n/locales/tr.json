@@ -453,6 +453,28 @@
       "heading": "Karışık deste",
       "intro": "Bütün konulardan karışık kelimeler."
     },
+    "game": {
+      "title": "Almanca kelime oyunu: B1 kelimelerini harf harf bul | Deutschpass",
+      "description": "B1 seviyesindeki Almanca kelimeleri anlamlarından harf harf bul. Her turda 5 kelime var, hepsi örnek cümlesi ve çevirisiyle.",
+      "heading": "Kelime oyunu",
+      "intro": "Anlamına bak, Almanca kelimeyi harf harf bul.",
+      "position": "Kelime {{number}} / {{total}}",
+      "length_one": "{{count}} harf",
+      "length_other": "{{count}} harf",
+      "word_one": "{{count}} harf: {{letters}}",
+      "word_other": "{{count}} harf: {{letters}}",
+      "blank": "boş",
+      "letters": "Harfler",
+      "left": "Kalan hak: {{number}}",
+      "rightLetter": "{{letter}}: doğru, yeri: {{places}}",
+      "wrongLetter": "{{letter}}: yanlış, kalan hak: {{number}}",
+      "lost": "Kelime buydu",
+      "score": "{{number}} / {{total}} kelime",
+      "all": "Harika, hepsini bildin!",
+      "most": "Güzel gidiyor, çoğunu bildin.",
+      "few": "Bu tur zordu. Bir daha dene, bu sefer olacak!",
+      "again": "Tekrar oyna"
+    },
     "tips": {
       "title": "Almanca B1 mini dersleri | Deutschpass",
       "description": "B1 Almancası için mini dersler: püf noktaları, kısa kurallar, örnek cümleler ve alıştırmalar, Türkçe anlatımla.",

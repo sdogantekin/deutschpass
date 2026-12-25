@@ -117,8 +117,8 @@ Exact rules and allowed values are in "M3 event details".
 ### B1 word game
 | Event | Fires when | Properties | Status |
 |-------|------------|------------|--------|
-| `word_game_started` | User guesses the first letter of a round | none | planned (M3b-02) |
-| `word_game_completed` | The last word of a round ends, solved or not | `cards`: ids of the words in the round, `wrong`: ids of those not solved | planned (M3b-02) |
+| `word_game_started` | User guesses the first letter of a round | none | implemented |
+| `word_game_completed` | The last word of a round ends, solved or not | `cards`: ids of the words in the round, `wrong`: ids of those not solved | implemented |
 
 Exact rules and allowed values are in "M3b event details".
 
@@ -489,7 +489,7 @@ type M3bEvents = {
 | Situation | Event |
 |-----------|-------|
 | User taps the row on Deutsch B1, or opens `/b1/game` directly | none |
-| The first word is shown, or a start button is tapped, if there is one | none |
+| User taps "Start", and the first word is shown | none |
 | First guessed letter of the first word, right or wrong | `word_game_started` |
 | Double tap on that letter | one `word_game_started` |
 | Every other letter, also the first one of words 2 to 5 | none |

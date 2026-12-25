@@ -160,6 +160,24 @@ html[data-saved] .until-known {
   }
 }
 
+/* Use them only with "motion-safe:". */
+@keyframes pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-3px);
+  }
+
+  50% {
+    transform: translateX(3px);
+  }
+}
+
 @layer base {
   /* The page behind an open dialog does not scroll. */
   html:has(dialog[open]) {
