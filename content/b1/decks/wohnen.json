@@ -24,6 +24,11 @@
       "exampleMarked": "Die [Miete] für diese Wohnung können wir uns nicht leisten.",
       "exampleTr": "Bu evin kirasını karşılayamayız.",
       "exampleEn": "We can't afford the rent for this flat.",
+      "second": {
+        "marked": "In den großen Städten steigen die [Mieten] jedes Jahr.",
+        "tr": "Büyük şehirlerde kiralar her yıl artıyor.",
+        "en": "Rents go up every year in the big cities."
+      },
       "status": "draft"
     },
     {
@@ -40,6 +45,11 @@
       "exampleMarked": "Der [Vermieter] wohnt im selben Haus, ganz oben.",
       "exampleTr": "Ev sahibi aynı binada, en üst katta oturuyor.",
       "exampleEn": "The landlord lives in the same building, right at the top.",
+      "second": {
+        "marked": "Nicht alle [Vermieter] erlauben Haustiere.",
+        "tr": "Her ev sahibi evcil hayvana izin vermiyor.",
+        "en": "Not all landlords allow pets."
+      },
       "status": "draft"
     },
     {
@@ -56,6 +66,11 @@
       "exampleMarked": "Die neuen [Mieter] haben sich gestern bei uns vorgestellt.",
       "exampleTr": "Yeni kiracılar dün gelip bizimle tanıştı.",
       "exampleEn": "The new tenants introduced themselves to us yesterday.",
+      "second": {
+        "marked": "Alle [Mieter] dürfen den Garten benutzen.",
+        "tr": "Bütün kiracılar bahçeyi kullanabilir.",
+        "en": "All tenants may use the garden."
+      },
       "status": "draft"
     },
     {
@@ -71,6 +86,11 @@
       "exampleMarked": "Ich finde meinen [Mietvertrag] nicht mehr, hast du eine Kopie?",
       "exampleTr": "Kira sözleşmemi bulamıyorum, sende kopyası var mı?",
       "exampleEn": "I can't find my rental contract any more. Do you have a copy?",
+      "second": {
+        "marked": "Viele [Mietverträge] sind schwer zu verstehen.",
+        "tr": "Birçok kira sözleşmesini anlamak zor.",
+        "en": "Many rental contracts are hard to understand."
+      },
       "status": "draft"
     },
     {
@@ -84,6 +104,11 @@
       "exampleMarked": "Wir [wohnen zur Miete], aber wir träumen von einem eigenen Haus.",
       "exampleTr": "Kirada oturuyoruz ama kendi evimizin hayalini kuruyoruz.",
       "exampleEn": "We live in rented accommodation, but we dream of having our own house.",
+      "second": {
+        "marked": "Meine Eltern haben ihr Leben lang [zur Miete gewohnt].",
+        "tr": "Annemle babam hayatları boyunca kirada oturdu.",
+        "en": "My parents rented their home all their lives."
+      },
       "status": "draft"
     },
     {
@@ -98,6 +123,11 @@
       "exampleMarked": "Weil das Baby bald kommt, [ziehen] wir in eine größere Wohnung [um].",
       "exampleTr": "Bebek yakında geleceği için daha büyük bir eve taşınıyoruz.",
       "exampleEn": "As the baby is coming soon, we are moving to a bigger flat.",
+      "second": {
+        "marked": "Wir sind in zwei Jahren schon dreimal [umgezogen].",
+        "tr": "İki yılda üç kez taşındık.",
+        "en": "We've moved three times in two years."
+      },
       "status": "draft"
     },
     {
@@ -113,6 +143,11 @@
       "exampleMarked": "Sind die [Nebenkosten] schon in der Miete enthalten?",
       "exampleTr": "Yan giderler kiraya dâhil mi?",
       "exampleEn": "Are the additional costs already included in the rent?",
+      "second": {
+        "marked": "Dieses Jahr sind die [Nebenkosten] stark gestiegen.",
+        "tr": "Yan giderler bu yıl çok arttı.",
+        "en": "The additional costs have gone up a lot this year."
+      },
       "status": "draft"
     },
     {
@@ -128,6 +163,11 @@
       "exampleMarked": "Nach dem Auszug hat Paul seine [Kaution] zurückbekommen.",
       "exampleTr": "Paul evden çıktıktan sonra depozitosunu geri aldı.",
       "exampleEn": "Paul got his deposit back after he moved out.",
+      "second": {
+        "marked": "[Kautionen] von drei Monatsmieten sind ganz normal.",
+        "tr": "Üç aylık kira tutarında depozito gayet normal.",
+        "en": "Deposits of three months' rent are quite normal."
+      },
       "status": "draft"
     },
     {
@@ -144,6 +184,11 @@
       "exampleMarked": "Unsere [Nachbarn] gießen die Blumen, wenn wir verreist sind.",
       "exampleTr": "Biz seyahatteyken çiçekleri komşularımız suluyor.",
       "exampleEn": "Our neighbours water the plants when we are away.",
+      "second": {
+        "marked": "Mit zwei [Nachbarn] trinke ich oft Kaffee im Hof.",
+        "tr": "İki komşumla sık sık avluda kahve içerim.",
+        "en": "I often have coffee in the courtyard with two neighbours."
+      },
       "status": "draft"
     },
     {
@@ -159,6 +204,11 @@
       "exampleMarked": "Zur [Besichtigung] kamen mehr als dreißig Leute.",
       "exampleTr": "Evi görmeye otuzdan fazla kişi geldi.",
       "exampleEn": "More than thirty people came to the viewing.",
+      "second": {
+        "marked": "Am Samstag habe ich drei [Besichtigungen].",
+        "tr": "Cumartesi üç ev gezeceğim.",
+        "en": "I have three flat viewings on Saturday."
+      },
       "status": "draft"
     },
     {
@@ -174,6 +224,11 @@
       "exampleMarked": "Die [Heizung] im Bad wird seit gestern nicht mehr warm.",
       "exampleTr": "Banyodaki kalorifer dünden beri ısınmıyor.",
       "exampleEn": "The radiator in the bathroom hasn't been getting warm since yesterday.",
+      "second": {
+        "marked": "Im Sommer sind alle [Heizungen] im Haus aus.",
+        "tr": "Yazın binadaki bütün kaloriferler kapalı.",
+        "en": "All the radiators in the building are off in summer."
+      },
       "status": "draft"
     },
     {
@@ -187,6 +242,11 @@
       "exampleMarked": "Der Kühlschrank ist [kaputt], wir brauchen einen neuen.",
       "exampleTr": "Buzdolabı bozuldu, yenisini almamız lazım.",
       "exampleEn": "The fridge is broken, we need a new one.",
+      "second": {
+        "marked": "Vorsicht, auf dem Boden liegt ein [kaputtes] Glas!",
+        "tr": "Dikkat, yerde kırık bir bardak var!",
+        "en": "Careful, there's a broken glass on the floor!"
+      },
       "status": "draft"
     },
     {
@@ -201,6 +261,11 @@
       "exampleMarked": "Meine Tante hat den alten Schrank selbst [repariert].",
       "exampleTr": "Teyzem eski dolabı kendisi tamir etti.",
       "exampleEn": "My aunt repaired the old wardrobe herself.",
+      "second": {
+        "marked": "Er hat das Fahrrad in zehn Minuten [repariert].",
+        "tr": "Bisikleti on dakikada tamir etti.",
+        "en": "He repaired the bike in ten minutes."
+      },
       "status": "draft"
     },
     {
@@ -216,6 +281,11 @@
       "exampleMarked": "Das Büro der Hausverwaltung ist im dritten [Stockwerk].",
       "exampleTr": "Bina yönetiminin ofisi üçüncü katta.",
       "exampleEn": "The property management office is on the third floor.",
+      "second": {
+        "marked": "Das neue Haus hat acht [Stockwerke].",
+        "tr": "Yeni bina sekiz katlı.",
+        "en": "The new building has eight floors."
+      },
       "status": "draft"
     },
     {
@@ -231,6 +301,11 @@
       "exampleMarked": "Für meine Großeltern wäre eine Wohnung im [Erdgeschoss] ideal.",
       "exampleTr": "Büyükannemle büyükbabam için zemin katta bir ev ideal olurdu.",
       "exampleEn": "A flat on the ground floor would be ideal for my grandparents.",
+      "second": {
+        "marked": "Der Supermarkt ist im [Erdgeschoss], wir wohnen darüber.",
+        "tr": "Süpermarket zemin katta, biz üstünde oturuyoruz.",
+        "en": "The supermarket is on the ground floor, we live above it."
+      },
       "status": "draft"
     },
     {
@@ -246,6 +321,11 @@
       "exampleMarked": "Der [Aufzug] ist außer Betrieb, nehmen Sie bitte die Treppe.",
       "exampleTr": "Asansör çalışmıyor, lütfen merdiveni kullanın.",
       "exampleEn": "The lift is out of order, please take the stairs.",
+      "second": {
+        "marked": "In diesem Kaufhaus gibt es drei [Aufzüge].",
+        "tr": "Bu mağazada üç asansör var.",
+        "en": "There are three lifts in this department store."
+      },
       "status": "draft"
     },
     {
@@ -261,6 +341,11 @@
       "exampleMarked": "Unsere Fahrräder stehen im Winter im [Keller].",
       "exampleTr": "Bisikletlerimiz kışın bodrumda duruyor.",
       "exampleEn": "Our bikes are in the cellar in winter.",
+      "second": {
+        "marked": "Nach dem Regen standen viele [Keller] unter Wasser.",
+        "tr": "Yağmurdan sonra birçok bodrumu su bastı.",
+        "en": "Many cellars were flooded after the rain."
+      },
       "status": "draft"
     },
     {
@@ -276,6 +361,11 @@
       "exampleMarked": "Wer bringt heute den [Müll] runter?",
       "exampleTr": "Bugün çöpü kim aşağı indirecek?",
       "exampleEn": "Who is taking the rubbish down today?",
+      "second": {
+        "marked": "Nach dem Fest lag überall [Müll] im Park.",
+        "tr": "Şenlikten sonra parkın her yerinde çöp vardı.",
+        "en": "There was rubbish everywhere in the park after the festival."
+      },
       "status": "draft"
     },
     {
@@ -290,6 +380,11 @@
       "exampleMarked": "Zeig deinen Gästen, wie man hier den Müll [trennt].",
       "exampleTr": "Misafirlerine burada çöpün nasıl ayrıştırıldığını göster.",
       "exampleEn": "Show your guests how to separate the rubbish here.",
+      "second": {
+        "marked": "Das Papier habe ich schon vom Plastik [getrennt].",
+        "tr": "Kâğıtları plastiklerden ayırdım bile.",
+        "en": "I've already separated the paper from the plastic."
+      },
       "status": "draft"
     },
     {
@@ -304,6 +399,11 @@
       "exampleMarked": "Wann können wir in die neue Wohnung [einziehen]?",
       "exampleTr": "Yeni eve ne zaman yerleşebiliriz?",
       "exampleEn": "When can we move into the new flat?",
+      "second": {
+        "marked": "Gestern ist über uns eine junge Familie [eingezogen].",
+        "tr": "Dün üst katımıza genç bir aile taşındı.",
+        "en": "A young family moved in above us yesterday."
+      },
       "status": "draft"
     },
     {
@@ -314,10 +414,15 @@
       "forms": "zog aus, ist ausgezogen",
       "tr": "(evden) çıkmak, ayrılmak",
       "en": "to move out",
-      "exampleDe": "Mit zwanzig ist Emre bei seinen Eltern ausgezogen.",
-      "exampleMarked": "Mit zwanzig ist Emre bei seinen Eltern [ausgezogen].",
-      "exampleTr": "Emre yirmi yaşında anne babasının evinden ayrıldı.",
-      "exampleEn": "Emre moved out of his parents' home at twenty.",
+      "exampleDe": "Mit zwanzig ist Simon bei seinen Eltern ausgezogen.",
+      "exampleMarked": "Mit zwanzig ist Simon bei seinen Eltern [ausgezogen].",
+      "exampleTr": "Simon yirmi yaşında anne babasının evinden ayrıldı.",
+      "exampleEn": "Simon moved out of his parents' home at twenty.",
+      "second": {
+        "marked": "Unsere Mitbewohnerin ist letzte Woche [ausgezogen].",
+        "tr": "Ev arkadaşımız geçen hafta evden ayrıldı.",
+        "en": "Our flatmate moved out last week."
+      },
       "status": "draft"
     },
     {
@@ -333,6 +438,11 @@
       "exampleMarked": "Könnt ihr uns am Samstag beim [Umzug] helfen?",
       "exampleTr": "Cumartesi günü taşınmamıza yardım edebilir misiniz?",
       "exampleEn": "Can you help us with the move on Saturday?",
+      "second": {
+        "marked": "Nach drei [Umzügen] kann ich keine Kisten mehr sehen.",
+        "tr": "Üç taşınmadan sonra artık koli görmek istemiyorum.",
+        "en": "After three moves, I can't stand the sight of boxes."
+      },
       "status": "draft"
     },
     {
@@ -348,6 +458,11 @@
       "exampleMarked": "Die meisten [Möbel] haben wir gebraucht gekauft.",
       "exampleTr": "Mobilyaların çoğunu ikinci el aldık.",
       "exampleEn": "We bought most of the furniture second-hand.",
+      "second": {
+        "marked": "Für die schweren [Möbel] brauchen wir vier Leute.",
+        "tr": "Ağır mobilyalar için dört kişi lazım.",
+        "en": "We need four people for the heavy furniture."
+      },
       "status": "draft"
     },
     {
@@ -358,10 +473,15 @@
       "forms": "richtete ein, hat eingerichtet",
       "tr": "(evi, odayı) döşemek",
       "en": "to furnish",
-      "exampleDe": "Carlos hat sein Zimmer mit wenig Geld schön eingerichtet.",
-      "exampleMarked": "Carlos hat sein Zimmer mit wenig Geld schön [eingerichtet].",
-      "exampleTr": "Carlos az parayla odasını güzelce döşedi.",
-      "exampleEn": "Carlos furnished his room nicely on a small budget.",
+      "exampleDe": "Daniel hat sein Zimmer mit wenig Geld schön eingerichtet.",
+      "exampleMarked": "Daniel hat sein Zimmer mit wenig Geld schön [eingerichtet].",
+      "exampleTr": "Daniel az parayla odasını güzelce döşedi.",
+      "exampleEn": "Daniel furnished his room nicely on a small budget.",
+      "second": {
+        "marked": "Unser Wohnzimmer haben wir ganz neu [eingerichtet].",
+        "tr": "Oturma odamızı baştan aşağı yeniden döşedik.",
+        "en": "We've completely refurnished our living room."
+      },
       "status": "draft"
     },
     {
@@ -375,6 +495,11 @@
       "exampleMarked": "Das Schlafzimmer geht zum Hof, deshalb ist es sehr [ruhig].",
       "exampleTr": "Yatak odası avluya bakıyor, bu yüzden çok sessiz.",
       "exampleEn": "The bedroom faces the courtyard, so it is very quiet.",
+      "second": {
+        "marked": "Bleib [ruhig], wir finden den Schlüssel schon.",
+        "tr": "Sakin ol, anahtarı buluruz.",
+        "en": "Stay calm, we'll find the key."
+      },
       "status": "draft"
     },
     {
@@ -390,6 +515,11 @@
       "exampleMarked": "Bei dem [Lärm] auf der Straße kann niemand schlafen.",
       "exampleTr": "Sokaktaki bu gürültüde kimse uyuyamaz.",
       "exampleEn": "Nobody can sleep with all that noise in the street.",
+      "second": {
+        "marked": "Die Baustelle macht schon ab sieben Uhr [Lärm].",
+        "tr": "İnşaattan sabah yediden itibaren gürültü geliyor.",
+        "en": "The building site is noisy from seven o'clock."
+      },
       "status": "draft"
     },
     {
@@ -404,6 +534,11 @@
       "exampleMarked": "Hast du die Haustür [abgeschlossen], bevor du gegangen bist?",
       "exampleTr": "Çıkmadan önce dış kapıyı kilitledin mi?",
       "exampleEn": "Did you lock the front door before you left?",
+      "second": {
+        "marked": "Ich glaube, ich habe das Auto nicht [abgeschlossen].",
+        "tr": "Galiba arabayı kilitlemedim.",
+        "en": "I don't think I locked the car."
+      },
       "status": "draft"
     },
     {
@@ -419,6 +554,11 @@
       "exampleMarked": "Nach dem Gewitter hatten wir zwei Stunden keinen [Strom].",
       "exampleTr": "Fırtınadan sonra elektrikler iki saat kesikti.",
       "exampleEn": "After the thunderstorm, we had no electricity for two hours.",
+      "second": {
+        "marked": "Die alte Waschmaschine braucht zu viel [Strom].",
+        "tr": "Eski çamaşır makinesi çok elektrik harcıyor.",
+        "en": "The old washing machine uses too much electricity."
+      },
       "status": "draft"
     },
     {
@@ -434,6 +574,11 @@
       "exampleMarked": "Neben dem Bett gibt es leider keine [Steckdose].",
       "exampleTr": "Maalesef yatağın yanında priz yok.",
       "exampleEn": "Unfortunately, there is no socket next to the bed.",
+      "second": {
+        "marked": "In der Küche brauchen wir mehr [Steckdosen].",
+        "tr": "Mutfakta daha fazla prize ihtiyacımız var.",
+        "en": "We need more sockets in the kitchen."
+      },
       "status": "draft"
     },
     {
@@ -449,6 +594,11 @@
       "exampleMarked": "Zum Glück war der [Schaden] in der Küche nicht groß.",
       "exampleTr": "Neyse ki mutfaktaki hasar büyük değildi.",
       "exampleEn": "Luckily, the damage in the kitchen wasn't serious.",
+      "second": {
+        "marked": "Nach dem Sturm hatte das Dach große [Schäden].",
+        "tr": "Fırtınadan sonra çatıda büyük hasar vardı.",
+        "en": "The roof was badly damaged after the storm."
+      },
       "status": "draft"
     },
     {
@@ -465,6 +615,11 @@
       "exampleMarked": "Der [Handwerker] kommt morgen zwischen acht und zwölf Uhr.",
       "exampleTr": "Usta yarın sekizle on iki arasında gelecek.",
       "exampleEn": "The repair person is coming between eight and twelve tomorrow.",
+      "second": {
+        "marked": "Gute [Handwerker] haben oft wochenlang keine Zeit.",
+        "tr": "İyi ustaların çoğu zaman haftalarca vakti olmuyor.",
+        "en": "Good tradespeople are often booked up for weeks."
+      },
       "status": "draft"
     },
     {
@@ -480,6 +635,11 @@
       "exampleMarked": "Ich habe der [Hausverwaltung] geschrieben, aber niemand hat geantwortet.",
       "exampleTr": "Bina yönetimine yazdım ama kimse cevap vermedi.",
       "exampleEn": "I wrote to the property management, but nobody replied.",
+      "second": {
+        "marked": "Manche [Hausverwaltungen] antworten nur per E-Mail.",
+        "tr": "Bazı bina yönetimleri sadece e-postayla cevap veriyor.",
+        "en": "Some property managers only reply by e-mail."
+      },
       "status": "draft"
     },
     {
@@ -495,6 +655,11 @@
       "exampleMarked": "Dreh bitte den [Wasserhahn] zu, das Wasser läuft noch.",
       "exampleTr": "Musluğu kapat lütfen, su hâlâ akıyor.",
       "exampleEn": "Please turn off the tap, the water is still running.",
+      "second": {
+        "marked": "Alle [Wasserhähne] im Haus sind ganz neu.",
+        "tr": "Evdeki bütün musluklar yepyeni.",
+        "en": "All the taps in the house are brand new."
+      },
       "status": "draft"
     },
     {
@@ -509,6 +674,11 @@
       "exampleMarked": "Es [tropft] von der Decke, ruf schnell die Nachbarn an!",
       "exampleTr": "Tavandan su damlıyor, hemen komşuları ara!",
       "exampleEn": "Water is dripping from the ceiling, call the neighbours quickly!",
+      "second": {
+        "marked": "Es hat die ganze Nacht im Bad [getropft].",
+        "tr": "Banyoda bütün gece su damladı.",
+        "en": "Something was dripping in the bathroom all night."
+      },
       "status": "draft"
     },
     {
@@ -523,6 +693,11 @@
       "exampleMarked": "Im Winter [lüfte] ich morgens nur ein paar Minuten.",
       "exampleTr": "Kışın sabahları evi yalnızca birkaç dakika havalandırıyorum.",
       "exampleEn": "In winter, I only air the flat for a few minutes in the morning.",
+      "second": {
+        "marked": "Hast du das Schlafzimmer heute schon [gelüftet]?",
+        "tr": "Bugün yatak odasını havalandırdın mı?",
+        "en": "Have you aired the bedroom today?"
+      },
       "status": "draft"
     },
     {
@@ -536,6 +711,11 @@
       "exampleMarked": "Mit den neuen Vorhängen sieht das Zimmer richtig [gemütlich] aus.",
       "exampleTr": "Oda yeni perdelerle çok sıcak ve rahat görünüyor.",
       "exampleEn": "The room looks really cosy with the new curtains.",
+      "second": {
+        "marked": "Wir haben den Abend [gemütlich] auf dem Sofa verbracht.",
+        "tr": "Akşamı kanepede rahat rahat geçirdik.",
+        "en": "We spent a cosy evening on the sofa."
+      },
       "status": "draft"
     },
     {
@@ -550,6 +730,11 @@
       "exampleMarked": "Bevor wir einziehen, wollen wir das Bad [renovieren].",
       "exampleTr": "Taşınmadan önce banyoyu yenilemek istiyoruz.",
       "exampleEn": "We want to renovate the bathroom before we move in.",
+      "second": {
+        "marked": "Letztes Jahr haben sie das ganze Haus [renoviert].",
+        "tr": "Geçen yıl bütün evi yenilediler.",
+        "en": "They renovated the whole house last year."
+      },
       "status": "draft"
     },
     {
@@ -565,6 +750,11 @@
       "exampleMarked": "In der [Umgebung] gibt es viele Parks und Spielplätze.",
       "exampleTr": "Çevrede birçok park ve oyun alanı var.",
       "exampleEn": "There are many parks and playgrounds in the area.",
+      "second": {
+        "marked": "In dieser [Umgebung] fühlen sich die Kinder wohl.",
+        "tr": "Çocuklar bu çevrede kendini iyi hissediyor.",
+        "en": "The children feel comfortable in these surroundings."
+      },
       "status": "draft"
     },
     {
@@ -578,6 +768,11 @@
       "exampleMarked": "Für die ersten Monate haben wir eine [möblierte] Wohnung gemietet.",
       "exampleTr": "İlk aylar için eşyalı bir ev kiraladık.",
       "exampleEn": "We rented a furnished flat for the first few months.",
+      "second": {
+        "marked": "Das Zimmer ist [möbliert], du brauchst nur deinen Koffer.",
+        "tr": "Oda eşyalı, sadece bavulunu getirmen yeterli.",
+        "en": "The room is furnished, you only need your suitcase."
+      },
       "status": "draft"
     },
     {
@@ -593,6 +788,11 @@
       "exampleMarked": "Als Studentin hat Nora in einer [Wohngemeinschaft] gewohnt.",
       "exampleTr": "Nora öğrenciyken ev arkadaşlarıyla aynı evi paylaşıyordu.",
       "exampleEn": "As a student, Nora lived in a shared flat.",
+      "second": {
+        "marked": "Auch ältere Menschen leben manchmal in [Wohngemeinschaften].",
+        "tr": "Yaşlılar da bazen aynı evi paylaşarak yaşıyor.",
+        "en": "Older people sometimes live in shared flats too."
+      },
       "status": "draft"
     }
   ]

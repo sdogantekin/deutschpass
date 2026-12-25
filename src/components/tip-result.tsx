@@ -1,11 +1,12 @@
 import type { Ref } from "react";
 import { Link } from "react-router";
 import type { Tip } from "../b1/tip";
-import { isRight } from "../b1/tip-answer";
+import { isRight, praiseFor } from "../b1/tip-answer";
 import { nextTip } from "../b1/tip-progress";
 import { useT } from "../i18n";
 import type { Language } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
+import { Celebration } from "./celebration";
 import { MainLink } from "./main-link";
 import { NextLesson } from "./next-lesson";
 import { PageHeading } from "./page-heading";
@@ -40,14 +41,15 @@ export function TipResult({
   const total = signs.length;
   const number = signs.filter(Boolean).length;
   const next = nextTip(done, tip);
-  const praise = number === total ? "all" : number > total / 2 ? "most" : "few";
-  const isFew = praise === "few"; // then the rules help more than the next tip
+  const praise = praiseFor(tip, answers);
+  const isFew = praise === "few";
 
   return (
     <div className="wrap-break-word">
       <PagePath section="b1" page="tips" />
       <PageHeading>{tip.title[language]}</PageHeading>
-      <div className="dark-box mt-5 rounded-2xl p-5 text-center">
+      <div className="dark-box relative mt-5 rounded-2xl p-5 text-center">
+        <Celebration occasion={`lesson ${tip.slug}`} />
         {/* The heading says the same. */}
         <div aria-hidden="true" className="flex flex-wrap justify-center gap-2">
           {signs.map((right, index) => (

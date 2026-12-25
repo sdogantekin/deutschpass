@@ -175,6 +175,34 @@ gen-072 and gen-073 depend on current politics, so the correct answer may differ
 - No official telc or Goethe word list, exam text, or task was used.
 - Articles, plurals, and verb forms were checked in DWDS (https://www.dwds.de) on 2026-12-23.
 
+## Deck `meinung` and lesson `trennbare-verben` (M3f)
+
+Both are original content, drafts by an agent. The sources were used only to check rules and forms. No sentence, table, or exercise comes from them.
+
+- Read on: 2026-12-25
+- DWDS (https://www.dwds.de): articles, plurals, verb forms, and kinds of words of 12 entries of the deck, and the forms of überweisen, umziehen, ankommen, and empfehlen in the lesson and the decks. Not every card was looked up in the review.
+- Duden (https://www.duden.de/suchen/dudenonline/wahrscheinlich): "wahrscheinlich" has an entry as an adverb and one as an adjective. The card uses the adverb.
+- German Wikipedia, https://de.wikipedia.org/wiki/Präfix-_und_Partikelverben_im_Deutschen: stressed parts separate, be, ent, er, ge, ver, and zer never do, and how the participle is formed. It does not list "emp".
+- German Wikipedia, https://de.wikipedia.org/wiki/Partikelverb: one word at the end of a subordinate clause, and "ge" after the prefix in the participle.
+- mein-deutschbuch.de, https://mein-deutschbuch.de/trennbare-verben/: the stress rule, the prefix at the end of a main clause, the separable prefixes, the inseparable ones with "emp", and that über and um can do both.
+
+## Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft`, and five lessons (M3f)
+
+The decks and the lessons `imperativ`, `reflexive-verben`, `lassen-und-brauchen`, `genitiv`, and `wortbildung` are original content, drafts by an agent. The sources were used only to check rules and forms. No sentence, table, or exercise comes from them. No word list of an exam was opened.
+
+- Read on: 2026-12-25
+- DWDS (https://www.dwds.de): the article and plural of every noun and the past forms of every verb in the five decks, compared by script. Some nouns have a plural in DWDS that is rare or changes the meaning in everyday German ("Nachtisch", "Werbung", "Natur", "Luft", "Klima", "Heimat"); their cards say singular only.
+- DWDS, https://www.dwds.de/wb/brauchen: "nicht brauchen" and "nur brauchen" with "zu"; without "zu" it is colloquial.
+- DWDS, https://www.dwds.de/wb/lassen: the meanings "have something done" and "allow", and "lassen" instead of the participle after another infinitive. Also German Wikipedia, https://de.wikipedia.org/wiki/Ersatzinfinitiv.
+- German Wikipedia, https://de.wikipedia.org/wiki/Imperativ_(Modus): the form for "ihr", "gib" with the changed vowel, "fahr" without the umlaut, "sei, seid, seien Sie".
+- mein-deutschbuch.de, https://mein-deutschbuch.de/reflexive-verben/: the forms of the pronoun, and the dative when there is another object in the accusative.
+- mein-deutschbuch.de, https://mein-deutschbuch.de/perfekt/: all reflexive verbs take "haben" in the perfect.
+- mein-deutschbuch.de, https://mein-deutschbuch.de/genitiv/: the endings, names with "-s" before the noun, and "von" with the dative.
+- German Wikipedia, https://de.wikipedia.org/wiki/Genitiv: "wegen", "trotz", and "während" with the genitive, and with the dative in spoken German.
+- mein-deutschbuch.de, https://mein-deutschbuch.de/komposita/: the last noun decides the article of a compound.
+- German Wikipedia, https://de.wikipedia.org/wiki/Genus and https://de.wikipedia.org/wiki/Fugenlaut: the articles of "-ung", "-heit", "-keit", "-schaft", "-in", and "-chen", and the "-s-" between two parts.
+- DWDS, https://www.dwds.de/wb/un-, https://www.dwds.de/wb/-los, and https://www.dwds.de/wb/-bar: the meanings of these parts.
+
 ## Requirements for naturalization (home page and About page)
 
 For the text "You pass with 17 of 33" on the home page, and for the note "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt." with its link on the About page. The app gives no other information about naturalization.

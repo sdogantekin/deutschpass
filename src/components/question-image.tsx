@@ -36,7 +36,7 @@ export function QuestionImage({ question }: { question: Question }) {
       <dialog
         ref={dialog}
         aria-label={name}
-        className="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col bg-page text-ink open:flex"
+        className="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col bg-page pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-ink open:flex"
       >
         <div className="p-3">
           <button

@@ -43,7 +43,7 @@ function renderAt(path: string) {
 test("switching by keyboard keeps the page and the focus, and saves the choice", async () => {
   const user = userEvent.setup();
   renderAt("/tr/about");
-  const english = screen.getByRole("link", { name: "English" });
+  const english = screen.getByRole("link", { name: "EN English" });
   expect(english.getAttribute("href")).toBe("/en/about");
   expect(english.getAttribute("aria-current")).toBeNull();
 
@@ -60,15 +60,15 @@ test("clicking the active language saves and tracks nothing", async () => {
   const user = userEvent.setup();
   renderAt("/en");
 
-  await user.click(screen.getByRole("link", { name: "English" }));
+  await user.click(screen.getByRole("link", { name: "EN English" }));
 
   expect(readSavedLanguage()).toBeUndefined();
   expect(track).not.toHaveBeenCalled();
 });
 
 test.each([
-  ["/tr/about", "English", { from: "tr", to: "en" }],
-  ["/en/about", "Türkçe", { from: "en", to: "tr" }],
+  ["/tr/about", "EN English", { from: "tr", to: "en" }],
+  ["/en/about", "TR Türkçe", { from: "en", to: "tr" }],
 ])("switching on %s to %s tracks once", async (path, name, properties) => {
   const user = userEvent.setup();
   renderAt(path);
@@ -89,7 +89,7 @@ test.each(["Control", "Meta", "Shift"])(
     renderAt("/tr/about");
 
     await user.keyboard(`{${key}>}`);
-    await user.click(screen.getByRole("link", { name: "English" }));
+    await user.click(screen.getByRole("link", { name: "EN English" }));
 
     expect(track).toHaveBeenCalledExactlyOnceWith("ui_language_changed", {
       from: "tr",
@@ -98,7 +98,7 @@ test.each(["Control", "Meta", "Shift"])(
     expect(readSavedLanguage()).toBe("en");
     expect(clicks).toHaveLength(1);
     expect(
-      screen.getByRole("link", { name: "Türkçe" }).getAttribute("aria-current"),
+      screen.getByRole("link", { name: "TR Türkçe" }).getAttribute("aria-current"),
     ).toBe("true");
   },
 );
@@ -110,7 +110,7 @@ test("a middle click on the other language is not tracked", async () => {
 
   await user.pointer({
     keys: "[MouseMiddle]",
-    target: screen.getByRole("link", { name: "English" }),
+    target: screen.getByRole("link", { name: "EN English" }),
   });
 
   expect(clicks).toHaveLength(1);

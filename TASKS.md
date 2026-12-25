@@ -199,6 +199,7 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size. At 320px with 200% text, pages are 4 to 5px too wide because of the header (and the Turkish home page cards).
 - M4, before import is built: `isAttempt` in `src/progress/progress.ts` must reject impossible values, such as a score of 99 or a negative duration (M1-20).
 - M4: when the service worker exists, remove `PrefetchPageLinks` from `src/routes/test-exam.tsx` (D22). Then check that an exam can be finished offline and that the results page opens. Consider preloading the question file: on slow 4G the first question appears after 2.5 s (M1-21).
+- M4, same place: a file that fails to load in advance reloads the page again and again (`PrefetchPageLinks` in `test-exam.tsx`; read in the code, not tested: `flashcard-summary.tsx` and `main-link.tsx`). `/b1` no longer uses it (D67, found in M3f-06).
 - M4: Vercel sends `max-age=0` for the files in `assets/`, so each visit asks for them again. Their names change with their content, so they can be cached for long (`headers` in `vercel.json`).
 - M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
 
@@ -340,6 +341,47 @@ Guess the German word of a flashcard letter by letter, from its meaning. Address
 | M3b-03 | Tests of the whole flow, metrics | `qa-tester` | DONE | 1 | All 316 real words can be solved; a round changes nothing in the saved data | 8 tests, no bugs. Not tested: Safari, a real phone, a screen reader. |
 | | **Checkpoint: the human tries it on the preview** | | DONE | | | 2026-12-25, "not bad", merge |
 
+## Feedback packages before M4 (approved 2026-12-25)
+
+At the end of each package: commit, push, and upload to the preview address without asking (human, 2026-12-25). Merges to `main` and production are not part of that.
+
+### M3c: Quick fixes
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3c-01 | Texts, card screens, card for the word game | `frontend-dev` | DONE | 2 | D62. No first three words, no keyboard note, no choice of the daily number; four rating buttons in one row; the word game as a card of the same size as the mini lessons; new home texts | Reviewers: code, UI, `product-analyst` |
+| M3c-02 | German names in examples | `content-engineer` | DONE | 1 | Common German names in cards and lessons; Mustermann only in sample forms and letters; marks, answers, and translations still fit | Reviewer: `content-verifier` |
+
+### M3d: Cards (mockup approved 2026-12-25, details left to the orchestrator)
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3d-01 | Field `second`, its validation, first 3 decks | `content-engineer` | DONE | 2 | D63; all 120 cards of `arbeit`, `alltag`, `behoerden` | Reviewers: `content-verifier`, code |
+| M3d-02 | Card screen: buttons, two examples, two past forms, turn | `frontend-dev` | DONE | 1 | D63; card and buttons in view at 375 x 629, usable at 320 x 568 | Reviewers: code, UI, `product-analyst` |
+| M3d-03 | Second examples for the other 6 decks, field required | `content-engineer` | DONE | 2 | 240 cards | Reviewer: `content-verifier` |
+| M3d-04 | Tests of the whole flow | `qa-tester` | DONE | 1 | All 360 cards show both examples; short run time | 7 tests, no bugs. Not tested: Safari, a real phone, a screen reader. |
+| M3d-05 | Two rating buttons, new rule for a new card | `frontend-dev` | DONE | 1 | D64; saved progress unchanged | Reviewers: code, UI, `product-analyst` |
+
+### M3e: Menu and "My progress" (mockups approved 2026-12-25)
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3e-01 | Menu, language, "Almanca B1", gold word | `frontend-dev` | DONE | 2 | D65; menu usable at 320px and with 200% text, covers nothing | Reviewers: code, UI, `product-analyst` |
+| M3e-02 | "My progress", deck colors, celebrations | `frontend-dev` | DONE | 2 | D65; right numbers from old and new saved data | Reviewers: code, UI, `product-analyst` |
+| M3e-03 | Tests of the whole flow | `qa-tester` | DONE | 1 | Menu on every page, numbers, empty state | No bugs. Not tested: a real iPhone, Safari, a screen reader. Open for M3f: with fewer than 10 new words left, the daily goal cannot be reached (`isDayDone`). |
+
+### M3f: Content (plan approved 2026-12-25)
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3f-01 | How decks load with 600 and later 1,000 cards, goal with few words left, place of new lessons | `architect` | DONE | 0 | D67 | |
+| M3f-02 | Build D67, colors and drawings for 6 decks, heading of the first question | `frontend-dev` | DONE | 2 | D66, D67; pages load only what they need | Reviewers: code, UI |
+| M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | DONE | 2 | D66 | `content-verifier` APPROVE round 2; merge approved by the human, content stays `draft` |
+| M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | DONE | 2 | 200 cards | `content-verifier` APPROVE round 2; merge approved by the human, content stays `draft` |
+| M3f-05 | Lessons 2 to 6 | `content-engineer` | DONE | 2 | 5 lessons | `content-verifier` APPROVE round 2; merge approved by the human, content stays `draft` |
+| M3f-06 | Tests of the whole flow | `qa-tester` | DONE | 1 | 600 cards, 26 lessons | |
+| M3f-07 | Lower menu at the bottom of phones | `frontend-dev` | DONE | 2 | D68; one line, about 52px | Feedback of the human; reviewers: code, UI |
+
 ## Later: tips for the exam itself
 
 The 20 topics are about language. Nothing covers Lesen, Hören, time management, or the day of the exam (requirements 5.2). They need the human's own experience.
@@ -362,3 +404,5 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M3 checkpoint 2: result with 20 lessons approved, merge to `main`; a finished lesson counts in the week (2026-12-24)
 - [x] M3b plan and P17 to P19 approved (2026-12-24)
 - [x] M3b result approved, merge to `main`. M4 does not start yet: the human gives feedback first (2026-12-25)
+- [x] M3c, M3d, M3e tried on the preview, M3f plan approved (2026-12-25). Not merged to `main` yet.
+- [x] M3c to M3f approved, merge to `main` (2026-12-25). Content stays `draft`. M4 waits for the human.

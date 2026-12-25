@@ -1,7 +1,7 @@
 // Checks the answers to the exercises of a tip. An answer is a text: the chosen
 // option, the index of the chosen word ("mistake"), or the placed parts ("build").
 
-import { inOrder, partsOf, type Exercise } from "./tip";
+import { inOrder, partsOf, type Exercise, type Tip } from "./tip";
 
 type Kind<K extends Exercise["kind"]> = Extract<Exercise, { kind: K }>;
 
@@ -89,4 +89,13 @@ function sentenceOf(order: string): string {
 
 function capitalized(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** What the result says. After "few", the rules help more than the next tip. */
+export function praiseFor(tip: Pick<Tip, "exercises">, answers: string[]) {
+  const total = tip.exercises.length;
+  const number = tip.exercises.filter((exercise, index) =>
+    isRight(exercise, answers[index]),
+  ).length;
+  return number === total ? "all" : number > total / 2 ? "most" : "few";
 }

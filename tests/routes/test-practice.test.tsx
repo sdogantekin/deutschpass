@@ -358,7 +358,7 @@ test("a session survives a language switch, but not another state or a reload", 
   await pick("As in the catalog");
   await press("Start");
   await answer("gen-001", true);
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   expect(heading().textContent).toContain("Soru 1 / 310");
   expect(screen.getByText("Cevabın doğru")).toBeDefined();
   expect(track).toHaveBeenCalledTimes(2); // the answer and the language
@@ -522,7 +522,7 @@ test("the translation can be hidden at the question, for all questions, until it
   await press("Hide translation");
   await press("Next");
   expect(article().querySelector('[lang="en"]')).toBeNull();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   await press("Çeviriyi göster");
   expect(article().querySelector('[lang="tr"]')).not.toBeNull();
   expect(saved().contentLanguage).toBe("de_tr");

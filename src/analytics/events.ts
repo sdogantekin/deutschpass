@@ -3,10 +3,13 @@ import type { StateCode } from "../citizenship/question";
 
 // Must match docs/tracking-plan.md. Add an event only when it is in use.
 export type AnalyticsEvents = {
-  module_selected: {
-    module: "citizenship_test" | "b1";
-    source: "section" | "continue" | "first_question"; // the element on the home page
-  };
+  module_selected:
+    | {
+        module: "citizenship_test" | "b1";
+        // The element on the home page, or a tab on every page with the menu.
+        source: "section" | "continue" | "first_question" | "menu";
+      }
+    | { module: "progress"; source: "menu" };
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
   state_selected: { state: StateCode };
   question_answered: {

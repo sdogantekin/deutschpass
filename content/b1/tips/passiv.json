@@ -1,7 +1,7 @@
 {
   "slug": "passiv",
   "group": "verbs",
-  "order": 6,
+  "order": 8,
   "status": "draft",
   "title": { "tr": "Passiv: edilgen cümle", "en": "Passiv: the passive" },
   "description": {

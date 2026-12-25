@@ -1,6 +1,5 @@
 import { shuffle } from "../lib/shuffle";
 import type { Progress } from "../progress/progress";
-import type { Card, DeckFile } from "./card";
 import { newCardsLeft } from "./daily";
 import { isDue } from "./srs";
 import { deckStats } from "./stats";
@@ -10,26 +9,33 @@ export const MAX_DUE = 40;
 
 /** What a start screen offers: due cards, new cards up to the goal, and all new cards. */
 export function cardsForToday(
-  cards: Pick<Card, "id">[],
-  progress: Pick<Progress, "cards" | "cardDay" | "newCardLimit">,
+  cards: { id: string }[],
+  progress: Pick<Progress, "cards" | "cardDay">,
   today: string,
 ): { due: number; fresh: number; unseen: number } {
   const { due, new: unseen } = deckStats(cards, progress.cards, today);
-  const left = newCardsLeft(progress.cardDay, progress.newCardLimit, today);
+  const left = newCardsLeft(progress.cardDay, today);
   return { due, fresh: Math.min(unseen, left), unseen };
+}
+
+/** Nothing is left for today: no card to repeat, and no new one up to the goal (D67). */
+export function isDayDone(
+  cards: { id: string }[],
+  progress: Pick<Progress, "cards" | "cardDay">,
+  today: string,
+): boolean {
+  const { due, fresh } = cardsForToday(cards, progress, today);
+  return due + fresh === 0;
 }
 
 /**
  * The bar of today. It never goes back: a rated card moves from the rest to
- * `done`, and an extra new card adds 1 to both. Only a new day or a higher goal
- * lowers it (D43).
+ * `done`, and an extra new card adds 1 to both. Only a new day lowers
+ * it (D43).
  */
 export function todayBar(
-  cards: Pick<Card, "id">[],
-  progress: Pick<
-    Progress,
-    "cards" | "cardDay" | "newCardLimit" | "cardsByDay"
-  >,
+  cards: { id: string }[],
+  progress: Pick<Progress, "cards" | "cardDay" | "cardsByDay">,
   today: string,
 ): { done: number; total: number } {
   const done = progress.cardsByDay[today] ?? 0;
@@ -41,8 +47,11 @@ export function todayBar(
  * All cards of all decks. The new ones take turns, one of each deck, and the deck
  * with the fewest started cards comes first. So every deck gets its turn (D40).
  */
-export function mixDecks(decks: DeckFile[], saved: Progress["cards"]): Card[] {
-  const isNew = ({ id }: Card) => saved[id] === undefined;
+export function mixDecks<C extends { id: string }>(
+  decks: { order: number; cards: C[] }[],
+  saved: Progress["cards"],
+): C[] {
+  const isNew = ({ id }: C) => saved[id] === undefined;
   const started = decks
     .flatMap(({ cards }) => cards)
     .filter((card) => !isNew(card));
@@ -60,7 +69,7 @@ export function mixDecks(decks: DeckFile[], saved: Progress["cards"]): Card[] {
 
 /** Returns card ids. A session is `due` followed by `fresh`. */
 export function selectCards(
-  cards: Card[],
+  cards: { id: string }[],
   saved: Progress["cards"],
   newCount: number,
   today: string,

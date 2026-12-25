@@ -1,0 +1,771 @@
+{
+  "id": "meinung",
+  "title": {
+    "tr": "Fikir ve tartışma",
+    "en": "Opinions and discussion",
+    "de": "Meinung"
+  },
+  "description": {
+    "tr": "Fikrini söylerken, karşı çıkarken ve nedenini anlatırken lazım olacak kelimeler.",
+    "en": "Words for saying what you think, disagreeing, and giving your reasons."
+  },
+  "order": 10,
+  "cards": [
+    {
+      "id": "meinung-001",
+      "deckId": "meinung",
+      "de": "Grund",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gründe",
+      "tr": "sebep, neden",
+      "en": "reason",
+      "exampleDe": "Aus welchem Grund möchtest du den Kurs wechseln?",
+      "exampleMarked": "Aus welchem [Grund] möchtest du den Kurs wechseln?",
+      "exampleTr": "Kursu hangi sebeple değiştirmek istiyorsun?",
+      "exampleEn": "What's your reason for wanting to change courses?",
+      "second": {
+        "marked": "Für unseren Umzug gab es mehrere [Gründe].",
+        "tr": "Taşınmamızın birkaç sebebi vardı.",
+        "en": "There were several reasons for our move."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-002",
+      "deckId": "meinung",
+      "de": "einverstanden",
+      "pos": "adj",
+      "tr": "razı, hemfikir",
+      "en": "in agreement, okay with it",
+      "exampleDe": "Bist du einverstanden, wenn wir erst morgen fahren?",
+      "exampleMarked": "Bist du [einverstanden], wenn wir erst morgen fahren?",
+      "exampleTr": "Yola ancak yarın çıksak senin için uygun mu?",
+      "exampleEn": "Is it okay with you if we don't leave until tomorrow?",
+      "second": {
+        "marked": "[Einverstanden], wir treffen uns um acht vor dem Kino.",
+        "tr": "Tamam, saat sekizde sinemanın önünde buluşuyoruz.",
+        "en": "All right, we'll meet outside the cinema at eight."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-003",
+      "deckId": "meinung",
+      "de": "zustimmen",
+      "pos": "verb",
+      "forms": "stimmte zu, hat zugestimmt",
+      "tr": "(bir fikre) katılmak, onay vermek",
+      "en": "to agree (with someone)",
+      "exampleDe": "In diesem Punkt stimme ich dir zu.",
+      "exampleMarked": "In diesem Punkt [stimme] ich dir [zu].",
+      "exampleTr": "Bu noktada sana katılıyorum.",
+      "exampleEn": "I agree with you on this point.",
+      "second": {
+        "marked": "Der Vermieter hat unserem Plan sofort [zugestimmt].",
+        "tr": "Ev sahibi planımızı hemen onayladı.",
+        "en": "The landlord agreed to our plan right away."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-004",
+      "deckId": "meinung",
+      "de": "deshalb",
+      "pos": "adv",
+      "tr": "bu yüzden, bu nedenle",
+      "en": "that's why, so",
+      "exampleDe": "Mein Fahrrad ist kaputt, deshalb nehme ich den Bus.",
+      "exampleMarked": "Mein Fahrrad ist kaputt, [deshalb] nehme ich den Bus.",
+      "exampleTr": "Bisikletim bozuk, bu yüzden otobüse biniyorum.",
+      "exampleEn": "My bike is broken, so I'm taking the bus.",
+      "second": {
+        "marked": "Genau [deshalb] habe ich dich angerufen.",
+        "tr": "Tam da bu yüzden seni aradım.",
+        "en": "That's exactly why I called you."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-005",
+      "deckId": "meinung",
+      "de": "Vorteil",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Vorteile",
+      "tr": "avantaj",
+      "en": "advantage",
+      "exampleDe": "Ein großer Vorteil der Wohnung ist der Balkon.",
+      "exampleMarked": "Ein großer [Vorteil] der Wohnung ist der Balkon.",
+      "exampleTr": "Dairenin büyük bir avantajı, balkonunun olması.",
+      "exampleEn": "One big advantage of the flat is the balcony.",
+      "second": {
+        "marked": "Das Leben auf dem Land hat viele [Vorteile].",
+        "tr": "Kırsalda yaşamanın birçok avantajı var.",
+        "en": "Living in the country has many advantages."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-006",
+      "deckId": "meinung",
+      "de": "Nachteil",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Nachteile",
+      "tr": "dezavantaj",
+      "en": "disadvantage",
+      "exampleDe": "Der einzige Nachteil ist der lange Weg zur Arbeit.",
+      "exampleMarked": "Der einzige [Nachteil] ist der lange Weg zur Arbeit.",
+      "exampleTr": "Tek dezavantajı, işe giden yolun uzun olması.",
+      "exampleEn": "The only disadvantage is the long journey to work.",
+      "second": {
+        "marked": "Auch ein eigenes Auto hat [Nachteile].",
+        "tr": "Araba sahibi olmanın da dezavantajları var.",
+        "en": "Having your own car has disadvantages too."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-007",
+      "deckId": "meinung",
+      "de": "recht haben",
+      "pos": "phrase",
+      "tr": "haklı olmak",
+      "en": "to be right",
+      "exampleDe": "Du hast recht, wir hätten früher losfahren sollen.",
+      "exampleMarked": "Du [hast recht], wir hätten früher losfahren sollen.",
+      "exampleTr": "Haklısın, daha erken yola çıkmalıydık.",
+      "exampleEn": "You're right, we should have left earlier.",
+      "second": {
+        "marked": "Beim Preis [hatte] mein Vater [recht].",
+        "tr": "Fiyat konusunda babam haklıydı.",
+        "en": "My father was right about the price."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-008",
+      "deckId": "meinung",
+      "de": "meinen",
+      "pos": "verb",
+      "forms": "meinte, hat gemeint",
+      "tr": "düşünmek, kastetmek",
+      "en": "to think, to mean",
+      "exampleDe": "Meinst du, dass Oma das Geschenk gefällt?",
+      "exampleMarked": "[Meinst] du, dass Oma das Geschenk gefällt?",
+      "exampleTr": "Sence büyükannem hediyeyi beğenir mi?",
+      "exampleEn": "Do you think Grandma will like the present?",
+      "second": {
+        "marked": "Entschuldigung, so habe ich das nicht [gemeint].",
+        "tr": "Özür dilerim, öyle demek istemedim.",
+        "en": "Sorry, I didn't mean it like that."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-009",
+      "deckId": "meinung",
+      "de": "Beispiel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Beispiele",
+      "tr": "örnek",
+      "en": "example",
+      "exampleDe": "Kannst du mir bitte ein Beispiel nennen?",
+      "exampleMarked": "Kannst du mir bitte ein [Beispiel] nennen?",
+      "exampleTr": "Bana bir örnek verebilir misin?",
+      "exampleEn": "Can you give me an example, please?",
+      "second": {
+        "marked": "Die [Beispiele] im Buch sind leicht zu verstehen.",
+        "tr": "Kitaptaki örnekler kolay anlaşılıyor.",
+        "en": "The examples in the book are easy to understand."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-010",
+      "deckId": "meinung",
+      "de": "außerdem",
+      "pos": "adv",
+      "tr": "ayrıca, üstelik",
+      "en": "also, besides",
+      "exampleDe": "Das Café ist günstig und außerdem sehr gemütlich.",
+      "exampleMarked": "Das Café ist günstig und [außerdem] sehr gemütlich.",
+      "exampleTr": "Kafe uygun fiyatlı, üstelik ortamı da çok hoş.",
+      "exampleEn": "The café is cheap and also very cosy.",
+      "second": {
+        "marked": "Ich habe keine Zeit, und [außerdem] bin ich müde.",
+        "tr": "Vaktim yok, ayrıca yorgunum.",
+        "en": "I don't have time, and besides, I'm tired."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-011",
+      "deckId": "meinung",
+      "de": "auf jeden Fall",
+      "pos": "phrase",
+      "tr": "kesinlikle, mutlaka",
+      "en": "definitely",
+      "exampleDe": "Den Film musst du dir auf jeden Fall ansehen.",
+      "exampleMarked": "Den Film musst du dir [auf jeden Fall] ansehen.",
+      "exampleTr": "Bu filmi mutlaka izlemelisin.",
+      "exampleEn": "You definitely have to see that film.",
+      "second": {
+        "marked": "Kommst du heute mit? Ja, [auf jeden Fall]!",
+        "tr": "Bugün sen de geliyor musun? Evet, kesinlikle!",
+        "en": "Are you coming along today? Yes, definitely!"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-012",
+      "deckId": "meinung",
+      "de": "Unterschied",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Unterschiede",
+      "tr": "fark",
+      "en": "difference",
+      "exampleDe": "Was ist der Unterschied zwischen den beiden Tarifen?",
+      "exampleMarked": "Was ist der [Unterschied] zwischen den beiden Tarifen?",
+      "exampleTr": "İki tarife arasındaki fark ne?",
+      "exampleEn": "What's the difference between the two plans?",
+      "second": {
+        "marked": "Zwischen Nord und Süd gibt es große [Unterschiede].",
+        "tr": "Kuzeyle güney arasında büyük farklar var.",
+        "en": "There are big differences between north and south."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-013",
+      "deckId": "meinung",
+      "de": "erklären",
+      "pos": "verb",
+      "forms": "erklärte, hat erklärt",
+      "tr": "açıklamak, anlatmak",
+      "en": "to explain",
+      "exampleDe": "Kannst du mir erklären, wie dieses Gerät funktioniert?",
+      "exampleMarked": "Kannst du mir [erklären], wie dieses Gerät funktioniert?",
+      "exampleTr": "Bu aletin nasıl çalıştığını bana anlatabilir misin?",
+      "exampleEn": "Can you explain to me how this device works?",
+      "second": {
+        "marked": "Die Lehrerin hat es uns zweimal [erklärt].",
+        "tr": "Öğretmen bunu bize iki kez açıkladı.",
+        "en": "The teacher explained it to us twice."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-014",
+      "deckId": "meinung",
+      "de": "obwohl",
+      "pos": "other",
+      "tr": "-dığı halde, -mesine rağmen",
+      "en": "although",
+      "exampleDe": "Obwohl die Sonne scheint, ist es kalt.",
+      "exampleMarked": "[Obwohl] die Sonne scheint, ist es kalt.",
+      "exampleTr": "Güneş açtığı halde hava soğuk.",
+      "exampleEn": "Although the sun is shining, it's cold.",
+      "second": {
+        "marked": "Er ist zur Arbeit gegangen, [obwohl] er krank war.",
+        "tr": "Hasta olduğu halde işe gitti.",
+        "en": "He went to work although he was ill."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-015",
+      "deckId": "meinung",
+      "de": "Thema",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Themen",
+      "tr": "konu",
+      "en": "topic",
+      "exampleDe": "Über dieses Thema möchte ich heute nicht sprechen.",
+      "exampleMarked": "Über dieses [Thema] möchte ich heute nicht sprechen.",
+      "exampleTr": "Bugün bu konu hakkında konuşmak istemiyorum.",
+      "exampleEn": "I don't want to talk about this topic today.",
+      "second": {
+        "marked": "Beim Abendessen vermeiden wir schwierige [Themen].",
+        "tr": "Akşam yemeğinde zor konulara girmeyiz.",
+        "en": "We avoid difficult subjects at dinner."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-016",
+      "deckId": "meinung",
+      "de": "diskutieren",
+      "pos": "verb",
+      "forms": "diskutierte, hat diskutiert",
+      "tr": "(bir konu üzerine) tartışmak",
+      "en": "to debate, to have a discussion",
+      "exampleDe": "Mit meinen Kollegen diskutiere ich gern über Fußball.",
+      "exampleMarked": "Mit meinen Kollegen [diskutiere] ich gern über Fußball.",
+      "exampleTr": "İş arkadaşlarımla futbol üzerine tartışmayı severim.",
+      "exampleEn": "I like discussing football with my colleagues.",
+      "second": {
+        "marked": "Gestern haben wir bis Mitternacht [diskutiert].",
+        "tr": "Dün, gece yarısına kadar tartıştık.",
+        "en": "Yesterday we debated until midnight."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-017",
+      "deckId": "meinung",
+      "de": "Diskussion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Diskussionen",
+      "tr": "tartışma",
+      "en": "discussion, debate",
+      "exampleDe": "Nach dem Film hatten wir eine lange Diskussion.",
+      "exampleMarked": "Nach dem Film hatten wir eine lange [Diskussion].",
+      "exampleTr": "Filmden sonra uzun uzun tartıştık.",
+      "exampleEn": "After the film, we had a long discussion.",
+      "second": {
+        "marked": "[Diskussionen] über Geld mag ich gar nicht.",
+        "tr": "Para konulu tartışmaları hiç sevmem.",
+        "en": "I really don't like discussions about money."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-018",
+      "deckId": "meinung",
+      "de": "sinnvoll",
+      "pos": "adj",
+      "tr": "mantıklı, yararlı",
+      "en": "useful, worthwhile",
+      "exampleDe": "Es ist sinnvoll, vor der Reise eine Liste zu machen.",
+      "exampleMarked": "Es ist [sinnvoll], vor der Reise eine Liste zu machen.",
+      "exampleTr": "Yolculuktan önce liste yapmak mantıklı.",
+      "exampleEn": "It makes sense to make a list before the trip.",
+      "second": {
+        "marked": "Kennst du ein [sinnvolles] Geschenk für ein Baby?",
+        "tr": "Bebek için işe yarar bir hediye biliyor musun?",
+        "en": "Do you know a useful present for a baby?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-019",
+      "deckId": "meinung",
+      "de": "trotzdem",
+      "pos": "adv",
+      "tr": "yine de, buna rağmen",
+      "en": "still, nevertheless",
+      "exampleDe": "Es war spät, trotzdem sind wir noch tanzen gegangen.",
+      "exampleMarked": "Es war spät, [trotzdem] sind wir noch tanzen gegangen.",
+      "exampleTr": "Geç olmuştu, yine de dansa gittik.",
+      "exampleEn": "It was late, but we still went dancing.",
+      "second": {
+        "marked": "Das Handy ist alt, funktioniert aber [trotzdem] gut.",
+        "tr": "Telefon eski ama yine de iyi çalışıyor.",
+        "en": "The phone is old, but it still works well."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-020",
+      "deckId": "meinung",
+      "de": "Lösung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Lösungen",
+      "tr": "çözüm",
+      "en": "solution",
+      "exampleDe": "Die Nachbarn haben eine Lösung für den Lärm gefunden.",
+      "exampleMarked": "Die Nachbarn haben eine [Lösung] für den Lärm gefunden.",
+      "exampleTr": "Komşular gürültü için bir çözüm buldu.",
+      "exampleEn": "The neighbours have found a solution to the noise problem.",
+      "second": {
+        "marked": "Einfache [Lösungen] sind oft die besten.",
+        "tr": "Basit çözümler çoğu zaman en iyisidir.",
+        "en": "Simple solutions are often the best."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-021",
+      "deckId": "meinung",
+      "de": "empfehlen",
+      "pos": "verb",
+      "forms": "empfahl, hat empfohlen",
+      "tr": "tavsiye etmek, önermek",
+      "en": "to recommend",
+      "exampleDe": "Zu diesem Gericht empfehle ich Ihnen einen Salat.",
+      "exampleMarked": "Zu diesem Gericht [empfehle] ich Ihnen einen Salat.",
+      "exampleTr": "Bu yemeğin yanına size salata tavsiye ederim.",
+      "exampleEn": "I recommend a salad with this dish.",
+      "second": {
+        "marked": "Eine Freundin hat mir dieses Buch [empfohlen].",
+        "tr": "Bu kitabı bana bir arkadaşım tavsiye etti.",
+        "en": "A friend recommended this book to me."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-022",
+      "deckId": "meinung",
+      "de": "Das kommt darauf an.",
+      "pos": "phrase",
+      "tr": "Duruma göre değişir.",
+      "en": "It depends.",
+      "exampleDe": "Wie lange dauert die Fahrt? Das kommt darauf an.",
+      "exampleMarked": "Wie lange dauert die Fahrt? [Das kommt darauf an.]",
+      "exampleTr": "Yol ne kadar sürüyor? Duruma göre değişir.",
+      "exampleEn": "How long does the journey take? It depends.",
+      "second": {
+        "marked": "[Das kommt darauf an], wie das Wetter morgen wird.",
+        "tr": "Bu, yarın havanın nasıl olacağına bağlı.",
+        "en": "It depends on what the weather is like tomorrow."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-023",
+      "deckId": "meinung",
+      "de": "überzeugen",
+      "pos": "verb",
+      "forms": "überzeugte, hat überzeugt",
+      "tr": "ikna etmek",
+      "en": "to convince",
+      "exampleDe": "Wie kann ich dich davon überzeugen?",
+      "exampleMarked": "Wie kann ich dich davon [überzeugen]?",
+      "exampleTr": "Seni buna nasıl ikna edebilirim?",
+      "exampleEn": "How can I convince you of that?",
+      "second": {
+        "marked": "Am Ende hat mich seine Idee [überzeugt].",
+        "tr": "Sonunda fikri beni ikna etti.",
+        "en": "In the end, his idea convinced me."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-024",
+      "deckId": "meinung",
+      "de": "Argument",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Argumente",
+      "tr": "argüman",
+      "en": "argument, point",
+      "exampleDe": "Das ist ein gutes Argument, daran habe ich nicht gedacht.",
+      "exampleMarked": "Das ist ein gutes [Argument], daran habe ich nicht gedacht.",
+      "exampleTr": "Bu iyi bir argüman, bunu düşünmemiştim.",
+      "exampleEn": "That's a good point, I hadn't thought of that.",
+      "second": {
+        "marked": "Sie hatte im Gespräch die besseren [Argumente].",
+        "tr": "Görüşmede onun argümanları daha iyiydi.",
+        "en": "She had the better arguments in the conversation."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-025",
+      "deckId": "meinung",
+      "de": "dagegen sein",
+      "pos": "phrase",
+      "tr": "karşı olmak (bir şeye)",
+      "en": "to be against it",
+      "exampleDe": "Wer ist für den Vorschlag, und wer ist dagegen?",
+      "exampleMarked": "Wer ist für den Vorschlag, und wer [ist dagegen]?",
+      "exampleTr": "Kim öneriden yana, kim karşı?",
+      "exampleEn": "Who is for the suggestion, and who is against it?",
+      "second": {
+        "marked": "Meine Eltern [waren] zuerst [dagegen].",
+        "tr": "Annemle babam başta buna karşıydı.",
+        "en": "My parents were against it at first."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-026",
+      "deckId": "meinung",
+      "de": "im Gegensatz zu",
+      "pos": "phrase",
+      "tr": "-in aksine, -den farklı olarak",
+      "en": "unlike, in contrast to",
+      "exampleDe": "Im Gegensatz zu mir steht mein Mann gern früh auf.",
+      "exampleMarked": "[Im Gegensatz zu] mir steht mein Mann gern früh auf.",
+      "exampleTr": "Benim aksime eşim erken kalkmayı sever.",
+      "exampleEn": "Unlike me, my husband likes getting up early.",
+      "second": {
+        "marked": "[Im Gegensatz zu] früher koche ich heute fast täglich.",
+        "tr": "Eskinin aksine bugün neredeyse her gün yemek yapıyorum.",
+        "en": "Unlike in the past, I cook almost every day now."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-027",
+      "deckId": "meinung",
+      "de": "sondern",
+      "pos": "other",
+      "tr": "(biri) değil de (öbürü)",
+      "en": "but (rather), after “not”",
+      "exampleDe": "Das ist kein Kaffee, sondern Tee.",
+      "exampleMarked": "Das ist kein Kaffee, [sondern] Tee.",
+      "exampleTr": "Bu kahve değil, çay.",
+      "exampleEn": "That's not coffee, it's tea.",
+      "second": {
+        "marked": "Wir fahren nicht im Juli, [sondern] erst im September.",
+        "tr": "Temmuzda değil, ancak eylülde gidiyoruz.",
+        "en": "We're not going in July, but in September."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-028",
+      "deckId": "meinung",
+      "de": "widersprechen",
+      "pos": "verb",
+      "forms": "widersprach, hat widersprochen",
+      "tr": "karşı çıkmak, itiraz etmek",
+      "en": "to disagree, to contradict",
+      "exampleDe": "Da muss ich dir leider widersprechen.",
+      "exampleMarked": "Da muss ich dir leider [widersprechen].",
+      "exampleTr": "Bu konuda maalesef sana karşı çıkmak zorundayım.",
+      "exampleEn": "I'm afraid I have to disagree with you there.",
+      "second": {
+        "marked": "In der Sitzung hat niemand dem Chef [widersprochen].",
+        "tr": "Toplantıda kimse patrona itiraz etmedi.",
+        "en": "Nobody contradicted the boss in the meeting."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-029",
+      "deckId": "meinung",
+      "de": "Meinung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Meinungen",
+      "tr": "fikir, görüş",
+      "en": "opinion",
+      "exampleDe": "Kannst du mir ehrlich deine Meinung sagen?",
+      "exampleMarked": "Kannst du mir ehrlich deine [Meinung] sagen?",
+      "exampleTr": "Bana fikrini dürüstçe söyleyebilir misin?",
+      "exampleEn": "Can you tell me your honest opinion?",
+      "second": {
+        "marked": "Zu diesem Thema gibt es viele [Meinungen].",
+        "tr": "Bu konuda birçok farklı görüş var.",
+        "en": "There are many opinions on this topic."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-030",
+      "deckId": "meinung",
+      "de": "einerseits ... andererseits",
+      "pos": "phrase",
+      "tr": "bir yandan ... öte yandan",
+      "en": "on the one hand ... on the other hand",
+      "exampleDe": "Einerseits möchte ich reisen, andererseits will ich sparen.",
+      "exampleMarked": "[Einerseits] möchte ich reisen, [andererseits] will ich sparen.",
+      "exampleTr": "Bir yandan gezmek, öte yandan para biriktirmek istiyorum.",
+      "exampleEn": "On the one hand I'd like to travel, on the other I want to save money.",
+      "second": {
+        "marked": "Der Job ist [einerseits] interessant, [andererseits] anstrengend.",
+        "tr": "İş bir yandan ilginç, öte yandan yorucu.",
+        "en": "The job is interesting on the one hand, but tiring on the other."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-031",
+      "deckId": "meinung",
+      "de": "begründen",
+      "pos": "verb",
+      "forms": "begründete, hat begründet",
+      "tr": "gerekçesini açıklamak",
+      "en": "to give reasons for",
+      "exampleDe": "Können Sie Ihre Entscheidung kurz begründen?",
+      "exampleMarked": "Können Sie Ihre Entscheidung kurz [begründen]?",
+      "exampleTr": "Kararınızın gerekçesini kısaca açıklayabilir misiniz?",
+      "exampleEn": "Can you briefly give reasons for your decision?",
+      "second": {
+        "marked": "Sie hat ihre Meinung gut [begründet].",
+        "tr": "Fikrinin gerekçesini iyi açıkladı.",
+        "en": "She gave good reasons for her opinion."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-032",
+      "deckId": "meinung",
+      "de": "vernünftig",
+      "pos": "adj",
+      "tr": "makul, aklı başında",
+      "en": "reasonable, sensible",
+      "exampleDe": "Der Preis ist vernünftig, wir nehmen den Tisch.",
+      "exampleMarked": "Der Preis ist [vernünftig], wir nehmen den Tisch.",
+      "exampleTr": "Fiyat makul, masayı alıyoruz.",
+      "exampleEn": "The price is reasonable, we'll take the table.",
+      "second": {
+        "marked": "Sei bitte [vernünftig] und fahr nicht so schnell.",
+        "tr": "Lütfen aklını kullan, o kadar hızlı sürme.",
+        "en": "Please be sensible and don't drive so fast."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-033",
+      "deckId": "meinung",
+      "de": "wahrscheinlich",
+      "pos": "adv",
+      "tr": "muhtemelen, büyük ihtimalle",
+      "en": "probably",
+      "exampleDe": "Wahrscheinlich regnet es am Nachmittag.",
+      "exampleMarked": "[Wahrscheinlich] regnet es am Nachmittag.",
+      "exampleTr": "Öğleden sonra büyük ihtimalle yağmur yağacak.",
+      "exampleEn": "It will probably rain in the afternoon.",
+      "second": {
+        "marked": "Der Brief kommt [wahrscheinlich] erst nächste Woche.",
+        "tr": "Mektup muhtemelen ancak gelecek hafta gelir.",
+        "en": "The letter probably won't come until next week."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-034",
+      "deckId": "meinung",
+      "de": "Zweifel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Zweifel",
+      "tr": "şüphe",
+      "en": "doubt",
+      "exampleDe": "Ohne Zweifel war das unser schönster Urlaub.",
+      "exampleMarked": "Ohne [Zweifel] war das unser schönster Urlaub.",
+      "exampleTr": "Bu, hiç şüphesiz en güzel tatilimizdi.",
+      "exampleEn": "Without a doubt, that was our best holiday.",
+      "second": {
+        "marked": "Am Anfang hatte ich [Zweifel], jetzt bin ich sicher.",
+        "tr": "Başta şüphelerim vardı, şimdi eminim.",
+        "en": "I had doubts at first, now I'm sure."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-035",
+      "deckId": "meinung",
+      "de": "behaupten",
+      "pos": "verb",
+      "forms": "behauptete, hat behauptet",
+      "tr": "iddia etmek",
+      "en": "to claim",
+      "exampleDe": "Mein Bruder behauptet, dass er nie zu spät kommt.",
+      "exampleMarked": "Mein Bruder [behauptet], dass er nie zu spät kommt.",
+      "exampleTr": "Erkek kardeşim hiç geç kalmadığını iddia ediyor.",
+      "exampleEn": "My brother claims that he is never late.",
+      "second": {
+        "marked": "Das habe ich doch nie [behauptet]!",
+        "tr": "Ben böyle bir şeyi hiç iddia etmedim ki!",
+        "en": "I never claimed that!"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-036",
+      "deckId": "meinung",
+      "de": "allerdings",
+      "pos": "adv",
+      "tr": "ancak, ne var ki",
+      "en": "though, however",
+      "exampleDe": "Das Hotel war schön, allerdings ziemlich laut.",
+      "exampleMarked": "Das Hotel war schön, [allerdings] ziemlich laut.",
+      "exampleTr": "Otel güzeldi, ancak epey gürültülüydü.",
+      "exampleEn": "The hotel was nice, though rather noisy.",
+      "second": {
+        "marked": "Ich komme gern, [allerdings] erst nach acht.",
+        "tr": "Seve seve gelirim ama sekizden önce gelemem.",
+        "en": "I'd love to come, though not until after eight."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-037",
+      "deckId": "meinung",
+      "de": "Kompromiss",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kompromisse",
+      "tr": "uzlaşma, orta yol",
+      "en": "compromise",
+      "exampleDe": "Machen wir einen Kompromiss: heute Kino, morgen Museum.",
+      "exampleMarked": "Machen wir einen [Kompromiss]: heute Kino, morgen Museum.",
+      "exampleTr": "Orta yolu bulalım: bugün sinema, yarın müze.",
+      "exampleEn": "Let's make a compromise: cinema today, museum tomorrow.",
+      "second": {
+        "marked": "In einer Familie muss man oft [Kompromisse] machen.",
+        "tr": "Ailede sık sık orta yolu bulmak gerekir.",
+        "en": "In a family, you often have to make compromises."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-038",
+      "deckId": "meinung",
+      "de": "sich einigen",
+      "pos": "verb",
+      "forms": "einigte sich, hat sich geeinigt",
+      "tr": "anlaşmak, uzlaşmak",
+      "en": "to agree (on something)",
+      "exampleDe": "Könnt ihr euch bitte auf einen Film einigen?",
+      "exampleMarked": "Könnt ihr euch bitte auf einen Film [einigen]?",
+      "exampleTr": "Lütfen bir filmde anlaşabilir misiniz?",
+      "exampleEn": "Can you please agree on a film?",
+      "second": {
+        "marked": "Wir haben uns auf einen niedrigeren Preis [geeinigt].",
+        "tr": "Daha düşük bir fiyatta anlaştık.",
+        "en": "We agreed on a lower price."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-039",
+      "deckId": "meinung",
+      "de": "Folge",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Folgen",
+      "tr": "sonuç",
+      "en": "consequence, result",
+      "exampleDe": "Viele Unfälle sind eine Folge von Müdigkeit.",
+      "exampleMarked": "Viele Unfälle sind eine [Folge] von Müdigkeit.",
+      "exampleTr": "Birçok kaza yorgunluğun sonucudur.",
+      "exampleEn": "Many accidents are a result of tiredness.",
+      "second": {
+        "marked": "Der kleine Fehler hatte große [Folgen].",
+        "tr": "Küçük hatanın büyük sonuçları oldu.",
+        "en": "The small mistake had big consequences."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "meinung-040",
+      "deckId": "meinung",
+      "de": "eine Rolle spielen",
+      "pos": "phrase",
+      "tr": "rol oynamak, önemli olmak",
+      "en": "to play a role, to matter",
+      "exampleDe": "Bei der Wohnungssuche spielt auch das Viertel eine Rolle.",
+      "exampleMarked": "Bei der Wohnungssuche [spielt] auch das Viertel [eine Rolle].",
+      "exampleTr": "Ev ararken semt de önemli.",
+      "exampleEn": "When you're looking for a flat, the area matters too.",
+      "second": {
+        "marked": "In unserem Verein [spielt] das Alter keine [Rolle].",
+        "tr": "Derneğimizde yaşın bir önemi yok.",
+        "en": "Age doesn't matter in our club."
+      },
+      "status": "draft"
+    }
+  ]
+}

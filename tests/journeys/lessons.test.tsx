@@ -36,16 +36,16 @@ const [FIRST, SECOND, THIRD] = LESSONS;
 
 const TEXTS = {
   en: {
-    b1: /^Deutsch B1/, lessons: "Mini lessons", first: "Your first mini lesson", next: "Your next mini lesson",
+    b1: /^German B1/, lessons: "Mini lessons", first: "Your first mini lesson", next: "Your next mini lesson",
     open: "Start the lesson", start: "Try 5 questions", check: "Check", right: "Right!",
     result: "See the result", all: "5 / 5 right", allDone: "You have finished all mini lessons!",
-    list: "All mini lessons", done: "done", switch: "Türkçe",
+    list: "All mini lessons", done: "done", switch: "TR Türkçe",
   },
   tr: {
-    b1: /^Deutsch B1/, lessons: "Mini dersler", first: "İlk mini ders", next: "Sıradaki mini ders",
+    b1: /^Almanca B1/, lessons: "Mini dersler", first: "İlk mini ders", next: "Sıradaki mini ders",
     open: "Derse başla", start: "5 soruyla dene", check: "Kontrol et", right: "Doğru!",
     result: "Sonucu gör", all: "5 / 5 doğru", allDone: "Bütün mini dersleri tamamladın!",
-    list: "Tüm mini dersler", done: "tamamlandı", switch: "English",
+    list: "Tüm mini dersler", done: "tamamlandı", switch: "EN English",
   },
 };
 const NEXT = /^(Next|Devam)$/;
@@ -148,7 +148,7 @@ test.each<[Language, Language]>([["tr", "en"], ["en", "tr"]])(
       tips: Object.fromEntries(lessons.map(({ slug }) => [slug, DAY])),
     });
 
-    // The list, Deutsch B1, and the home page say the same, also after a reload.
+    // The list, German B1, and the home page say the same, also after a reload.
     const count = `${lessons.length} / ${LESSONS.length}`;
     tab = await reload(base);
     expect(tab.text()).toContain(`${count} ${texts.done}`);
@@ -231,7 +231,7 @@ test("lessons in two tabs and cards in a third lose nothing, and the first day s
   const [first, second] = firstCards("arbeit", 2);
   const all = {
     ...emptyProgress(),
-    cards: { [first]: { box: 2, due: "2026-12-26" }, [second]: { box: 2, due: "2026-12-26" } },
+    cards: { [first]: { box: 3, due: "2026-12-30" }, [second]: { box: 3, due: "2026-12-30" } },
     cardDay: { day: DAY, newCards: 2, streak: 1 },
     cardsByDay: { [DAY]: 2 },
     tips: { [FIRST.slug]: DAY, [SECOND.slug]: DAY },

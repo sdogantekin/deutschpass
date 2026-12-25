@@ -24,6 +24,11 @@
       "exampleMarked": "Die [Praxis] ist mittwochs nur am Vormittag geöffnet.",
       "exampleTr": "Muayenehane çarşambaları yalnızca öğleden önce açık.",
       "exampleEn": "On Wednesdays, the practice is only open in the morning.",
+      "second": {
+        "marked": "Im August machen viele [Praxen] Urlaub.",
+        "tr": "Ağustosta birçok muayenehane tatile giriyor.",
+        "en": "Many practices close for a holiday in August."
+      },
       "status": "draft"
     },
     {
@@ -40,6 +45,11 @@
       "exampleMarked": "Mein [Hausarzt] kennt unsere ganze Familie seit Jahren.",
       "exampleTr": "Aile hekimim bütün ailemizi yıllardır tanıyor.",
       "exampleEn": "My GP has known our whole family for years.",
+      "second": {
+        "marked": "Auf dem Land fehlen zurzeit viele [Hausärzte].",
+        "tr": "Kırsal bölgelerde şu an aile hekimi sayısı yetersiz.",
+        "en": "There aren't enough family doctors in the countryside at the moment."
+      },
       "status": "draft"
     },
     {
@@ -55,6 +65,11 @@
       "exampleMarked": "Seit wann haben Sie diese [Schmerzen] im Rücken?",
       "exampleTr": "Sırtınızdaki bu ağrı ne zamandan beri var?",
       "exampleEn": "How long have you had this pain in your back?",
+      "second": {
+        "marked": "Nach zwei Tagen waren die [Schmerzen] ganz weg.",
+        "tr": "İki gün sonra ağrılar tamamen geçti.",
+        "en": "The pain was completely gone after two days."
+      },
       "status": "draft"
     },
     {
@@ -69,6 +84,11 @@
       "exampleMarked": "Wenn ich lange am Computer sitze, [tut] mir der Nacken [weh].",
       "exampleTr": "Bilgisayar başında uzun süre oturunca ensem ağrıyor.",
       "exampleEn": "When I sit at the computer for a long time, my neck hurts.",
+      "second": {
+        "marked": "Nach der langen Wanderung haben mir die Füße [wehgetan].",
+        "tr": "Uzun yürüyüşten sonra ayaklarım ağrıdı.",
+        "en": "My feet hurt after the long hike."
+      },
       "status": "draft"
     },
     {
@@ -84,6 +104,11 @@
       "exampleMarked": "Für dieses Medikament brauchen Sie ein [Rezept] vom Arzt.",
       "exampleTr": "Bu ilaç için doktordan reçete almanız gerekiyor.",
       "exampleEn": "You need a prescription from the doctor for this medicine.",
+      "second": {
+        "marked": "Die [Rezepte] können Sie vorne am Empfang abholen.",
+        "tr": "Reçeteleri öndeki danışmadan alabilirsiniz.",
+        "en": "You can pick up the prescriptions at the front desk."
+      },
       "status": "draft"
     },
     {
@@ -99,6 +124,11 @@
       "exampleMarked": "Dieses [Medikament] bekommt man nur in der Apotheke.",
       "exampleTr": "Bu ilaç yalnızca eczanede bulunuyor.",
       "exampleEn": "You can only get this medicine at the chemist's.",
+      "second": {
+        "marked": "[Medikamente] gehören nicht in Kinderhände.",
+        "tr": "İlaçlar çocukların eline geçmemeli.",
+        "en": "Medicines should be kept away from children."
+      },
       "status": "draft"
     },
     {
@@ -114,6 +144,11 @@
       "exampleMarked": "Welche [Krankenkasse] kannst du mir empfehlen?",
       "exampleTr": "Bana hangi sağlık sigortası kurumunu tavsiye edersin?",
       "exampleEn": "Which health insurance company would you recommend?",
+      "second": {
+        "marked": "Nicht alle [Krankenkassen] kosten gleich viel.",
+        "tr": "Bütün sağlık sigortası kurumları aynı ücreti almıyor.",
+        "en": "Not all health insurers cost the same."
+      },
       "status": "draft"
     },
     {
@@ -129,6 +164,11 @@
       "exampleMarked": "Guten Morgen, haben Sie Ihre [Gesundheitskarte] dabei?",
       "exampleTr": "Günaydın, sağlık sigortası kartınız yanınızda mı?",
       "exampleEn": "Good morning, do you have your health insurance card with you?",
+      "second": {
+        "marked": "Wir haben heute unsere neuen [Gesundheitskarten] bekommen.",
+        "tr": "Bugün yeni sağlık sigortası kartlarımızı aldık.",
+        "en": "We got our new health insurance cards today."
+      },
       "status": "draft"
     },
     {
@@ -143,6 +183,11 @@
       "exampleMarked": "Heute [fühle] ich mich schon viel besser als gestern.",
       "exampleTr": "Bugün kendimi düne göre çok daha iyi hissediyorum.",
       "exampleEn": "I already feel much better today than yesterday.",
+      "second": {
+        "marked": "In der neuen Stadt [fühlte] sie sich schnell zu Hause.",
+        "tr": "Yeni şehirde kendini çabucak evinde hissetti.",
+        "en": "She soon felt at home in the new city."
+      },
       "status": "draft"
     },
     {
@@ -158,6 +203,11 @@
       "exampleMarked": "Wegen einer starken [Erkältung] konnte Lena nicht zum Training kommen.",
       "exampleTr": "Lena ağır bir soğuk algınlığı yüzünden antrenmana gelemedi.",
       "exampleEn": "Lena couldn't come to training because of a bad cold.",
+      "second": {
+        "marked": "Im Winter habe ich oft zwei oder drei [Erkältungen].",
+        "tr": "Kışın genelde iki üç kez soğuk algınlığı geçiririm.",
+        "en": "I often have two or three colds in winter."
+      },
       "status": "draft"
     },
     {
@@ -172,6 +222,11 @@
       "exampleMarked": "Zieh dir eine Jacke an, sonst [erkältest] du dich.",
       "exampleTr": "Üstüne bir ceket al, yoksa üşütürsün.",
       "exampleEn": "Put a jacket on or you'll catch a cold.",
+      "second": {
+        "marked": "Beim Spaziergang im Regen habe ich mich [erkältet].",
+        "tr": "Yağmurda yürüyüş yaparken üşüttüm.",
+        "en": "I caught a cold on a walk in the rain."
+      },
       "status": "draft"
     },
     {
@@ -187,6 +242,11 @@
       "exampleMarked": "Das Kind hat [Fieber] und will nichts essen.",
       "exampleTr": "Çocuğun ateşi var, hiçbir şey yemek istemiyor.",
       "exampleEn": "The child has a fever and doesn't want to eat anything.",
+      "second": {
+        "marked": "Bei hohem [Fieber] sollte man viel trinken.",
+        "tr": "Ateş yüksekse bol sıvı almak gerekir.",
+        "en": "You should drink a lot when you have a high temperature."
+      },
       "status": "draft"
     },
     {
@@ -200,6 +260,11 @@
       "exampleMarked": "Ich habe gehört, dass du krank bist. [Gute Besserung!]",
       "exampleTr": "Hasta olduğunu duydum. Geçmiş olsun!",
       "exampleEn": "I heard you're ill. Get well soon!",
+      "second": {
+        "marked": "[Gute Besserung!] Bleib am besten im Bett.",
+        "tr": "Geçmiş olsun! En iyisi yataktan çıkma.",
+        "en": "Get well soon! It's best to stay in bed."
+      },
       "status": "draft"
     },
     {
@@ -215,6 +280,11 @@
       "exampleMarked": "Keine Sorge, die [Untersuchung] dauert nur zehn Minuten.",
       "exampleTr": "Merak etmeyin, muayene yalnızca on dakika sürüyor.",
       "exampleEn": "Don't worry, the examination only takes ten minutes.",
+      "second": {
+        "marked": "Vor der Operation sind einige [Untersuchungen] nötig.",
+        "tr": "Ameliyattan önce bazı tetkikler gerekiyor.",
+        "en": "Some tests are necessary before the operation."
+      },
       "status": "draft"
     },
     {
@@ -229,6 +299,11 @@
       "exampleMarked": "Die Ärztin hat mein Knie gründlich [untersucht].",
       "exampleTr": "Doktor dizimi iyice muayene etti.",
       "exampleEn": "The doctor examined my knee thoroughly.",
+      "second": {
+        "marked": "Der Tierarzt hat unsere Katze [untersucht].",
+        "tr": "Veteriner kedimizi muayene etti.",
+        "en": "The vet examined our cat."
+      },
       "status": "draft"
     },
     {
@@ -243,6 +318,11 @@
       "exampleMarked": "Der Arzt hat mir Tropfen gegen den Husten [verschrieben].",
       "exampleTr": "Doktor bana öksürük için damla yazdı.",
       "exampleEn": "The doctor prescribed me drops for my cough.",
+      "second": {
+        "marked": "Gegen die Allergie hat sie mir ein Spray [verschrieben].",
+        "tr": "Alerji için bana bir sprey yazdı.",
+        "en": "She prescribed me a spray for my allergy."
+      },
       "status": "draft"
     },
     {
@@ -257,6 +337,11 @@
       "exampleMarked": "Vergiss nicht, am Abend deine Tabletten [einzunehmen].",
       "exampleTr": "Akşam ilaçlarını almayı unutma.",
       "exampleEn": "Don't forget to take your tablets in the evening.",
+      "second": {
+        "marked": "Hast du die Tropfen heute schon [eingenommen]?",
+        "tr": "Bugün damlanı aldın mı?",
+        "en": "Have you taken your drops today?"
+      },
       "status": "draft"
     },
     {
@@ -272,6 +357,11 @@
       "exampleMarked": "Die [Krankschreibung] ist nur bis Freitag gültig.",
       "exampleTr": "Hastalık raporu yalnızca cumaya kadar geçerli.",
       "exampleEn": "The sick note is only valid until Friday.",
+      "second": {
+        "marked": "Im Februar gibt es besonders viele [Krankschreibungen].",
+        "tr": "Şubatta çok fazla hastalık raporu veriliyor.",
+        "en": "Doctors write a lot of sick notes in February."
+      },
       "status": "draft"
     },
     {
@@ -287,6 +377,11 @@
       "exampleMarked": "Meine Hausärztin hat mir eine [Überweisung] zum Hautarzt gegeben.",
       "exampleTr": "Aile hekimim bana cilt doktoru için sevk kâğıdı verdi.",
       "exampleEn": "My GP gave me a referral to the dermatologist.",
+      "second": {
+        "marked": "Ich brauche zwei [Überweisungen], eine davon zum Augenarzt.",
+        "tr": "Bana iki sevk lazım, biri göz doktoruna.",
+        "en": "I need two referrals, one of them to an eye doctor."
+      },
       "status": "draft"
     },
     {
@@ -303,6 +398,11 @@
       "exampleMarked": "Auf den Termin beim [Facharzt] haben wir zwei Monate gewartet.",
       "exampleTr": "Uzman doktor randevusu için iki ay bekledik.",
       "exampleEn": "We waited two months for the appointment with the specialist.",
+      "second": {
+        "marked": "In dem neuen Zentrum arbeiten zehn [Fachärzte].",
+        "tr": "Yeni merkezde on uzman doktor çalışıyor.",
+        "en": "Ten specialists work at the new centre."
+      },
       "status": "draft"
     },
     {
@@ -318,6 +418,11 @@
       "exampleMarked": "Heute ist keine [Sprechstunde], weil die Ärztin krank ist.",
       "exampleTr": "Doktor rahatsız olduğu için bugün hasta kabul edilmiyor.",
       "exampleEn": "There are no consultation hours today because the doctor is ill.",
+      "second": {
+        "marked": "Die [Sprechstunden] stehen auf dem Schild an der Tür.",
+        "tr": "Muayene saatleri kapıdaki tabelada yazıyor.",
+        "en": "The consultation hours are on the sign on the door."
+      },
       "status": "draft"
     },
     {
@@ -333,6 +438,11 @@
       "exampleMarked": "Im [Notfall] können Sie mich auch nachts anrufen.",
       "exampleTr": "Acil bir durumda beni gece de arayabilirsiniz.",
       "exampleEn": "In an emergency, you can call me at night too.",
+      "second": {
+        "marked": "[Notfälle] kommen immer zuerst dran.",
+        "tr": "Acil durumlara her zaman öncelik verilir.",
+        "en": "Emergencies are always seen first."
+      },
       "status": "draft"
     },
     {
@@ -348,6 +458,11 @@
       "exampleMarked": "In der [Notaufnahme] mussten wir drei Stunden warten.",
       "exampleTr": "Acil serviste üç saat beklemek zorunda kaldık.",
       "exampleEn": "We had to wait three hours in A&E.",
+      "second": {
+        "marked": "Am Wochenende sind die [Notaufnahmen] oft voll.",
+        "tr": "Hafta sonları acil servisler genelde kalabalık.",
+        "en": "Emergency departments are often crowded at weekends."
+      },
       "status": "draft"
     },
     {
@@ -358,10 +473,15 @@
       "forms": "verletzte sich, hat sich verletzt",
       "tr": "yaralanmak, sakatlanmak",
       "en": "to injure oneself",
-      "exampleDe": "Beim Fußballspielen hat sich Karim am Fuß verletzt.",
-      "exampleMarked": "Beim Fußballspielen hat sich Karim am Fuß [verletzt].",
-      "exampleTr": "Karim futbol oynarken ayağından sakatlandı.",
-      "exampleEn": "Karim injured his foot playing football.",
+      "exampleDe": "Beim Fußballspielen hat sich Leon am Fuß verletzt.",
+      "exampleMarked": "Beim Fußballspielen hat sich Leon am Fuß [verletzt].",
+      "exampleTr": "Leon futbol oynarken ayağından sakatlandı.",
+      "exampleEn": "Leon injured his foot playing football.",
+      "second": {
+        "marked": "Beim Kochen habe ich mich mit dem Messer [verletzt].",
+        "tr": "Yemek yaparken bıçakla elimi yaraladım.",
+        "en": "I hurt myself with a knife while cooking."
+      },
       "status": "draft"
     },
     {
@@ -377,6 +497,11 @@
       "exampleMarked": "Mit dieser [Verletzung] kann sie einige Wochen nicht Tennis spielen.",
       "exampleTr": "Bu sakatlık yüzünden birkaç hafta tenis oynayamayacak.",
       "exampleEn": "With this injury, she can't play tennis for a few weeks.",
+      "second": {
+        "marked": "Bei dem Unfall gab es zum Glück keine schweren [Verletzungen].",
+        "tr": "Neyse ki kazada ağır yaralanma olmadı.",
+        "en": "Luckily, there were no serious injuries in the accident."
+      },
       "status": "draft"
     },
     {
@@ -391,6 +516,11 @@
       "exampleMarked": "Im Krankenhaus wurde die Wunde sofort [behandelt].",
       "exampleTr": "Yara hastanede hemen tedavi edildi.",
       "exampleEn": "The wound was treated immediately at the hospital.",
+      "second": {
+        "marked": "Zwei Ärzte haben ihn über ein Jahr lang [behandelt].",
+        "tr": "İki doktor onu bir yıldan fazla tedavi etti.",
+        "en": "Two doctors treated him for more than a year."
+      },
       "status": "draft"
     },
     {
@@ -406,6 +536,11 @@
       "exampleMarked": "Nach der [Behandlung] ging es meinem Großvater deutlich besser.",
       "exampleTr": "Tedaviden sonra dedem kendini çok daha iyi hissediyordu.",
       "exampleEn": "After the treatment, my grandfather was feeling much better.",
+      "second": {
+        "marked": "Nach sechs [Behandlungen] war mein Rücken wieder gut.",
+        "tr": "Altı tedavi seansından sonra sırtım düzeldi.",
+        "en": "After six treatments, my back was fine again."
+      },
       "status": "draft"
     },
     {
@@ -422,6 +557,11 @@
       "exampleMarked": "Der Arzt nimmt sich für jeden [Patienten] viel Zeit.",
       "exampleTr": "Doktor her hastaya bol bol zaman ayırıyor.",
       "exampleEn": "The doctor takes plenty of time for every patient.",
+      "second": {
+        "marked": "Im Wartezimmer sitzen noch fünf [Patienten].",
+        "tr": "Bekleme odasında beş hasta daha var.",
+        "en": "There are still five patients in the waiting room."
+      },
       "status": "draft"
     },
     {
@@ -436,6 +576,11 @@
       "exampleMarked": "Setz dich hin und [ruh] dich erst einmal [aus].",
       "exampleTr": "Otur da önce biraz dinlen.",
       "exampleEn": "Sit down and have a rest first.",
+      "second": {
+        "marked": "Am Sonntag haben wir uns den ganzen Tag [ausgeruht].",
+        "tr": "Pazar günü bütün gün dinlendik.",
+        "en": "We rested all day on Sunday."
+      },
       "status": "draft"
     },
     {
@@ -449,6 +594,11 @@
       "exampleMarked": "Leider bin ich [allergisch] gegen Katzen.",
       "exampleTr": "Ne yazık ki kedilere alerjim var.",
       "exampleEn": "Unfortunately, I'm allergic to cats.",
+      "second": {
+        "marked": "Auf Nüsse reagiert unser Sohn [allergisch].",
+        "tr": "Oğlumuzun kuruyemişe alerjisi var.",
+        "en": "Our son is allergic to nuts."
+      },
       "status": "draft"
     },
     {
@@ -464,6 +614,11 @@
       "exampleMarked": "Vor der Reise hat Sofia nach den nötigen [Impfungen] gefragt.",
       "exampleTr": "Sofia seyahatten önce hangi aşıların gerektiğini sordu.",
       "exampleEn": "Before the trip, Sofia asked about the necessary vaccinations.",
+      "second": {
+        "marked": "Alle [Impfungen] stehen in diesem gelben Heft.",
+        "tr": "Bütün aşılar bu sarı defterde yazıyor.",
+        "en": "All the vaccinations are listed in this yellow booklet."
+      },
       "status": "draft"
     },
     {
@@ -478,6 +633,11 @@
       "exampleMarked": "Wir haben unseren Hund beim Tierarzt [impfen] lassen.",
       "exampleTr": "Köpeğimizi veterinerde aşılattık.",
       "exampleEn": "We had our dog vaccinated at the vet's.",
+      "second": {
+        "marked": "Meine Hausärztin hat mich gegen Grippe [geimpft].",
+        "tr": "Aile hekimim bana grip aşısı yaptı.",
+        "en": "My family doctor vaccinated me against flu."
+      },
       "status": "draft"
     },
     {
@@ -493,6 +653,11 @@
       "exampleMarked": "Ich wollte fragen, ob dieses Medikament [Nebenwirkungen] hat.",
       "exampleTr": "Bu ilacın yan etkisi olup olmadığını sormak istemiştim.",
       "exampleEn": "I wanted to ask whether this medicine has any side effects.",
+      "second": {
+        "marked": "Die häufigsten [Nebenwirkungen] sind Müdigkeit und Übelkeit.",
+        "tr": "En sık görülen yan etkiler yorgunluk ve mide bulantısı.",
+        "en": "The most common side effects are tiredness and nausea."
+      },
       "status": "draft"
     },
     {
@@ -506,6 +671,11 @@
       "exampleMarked": "Meine Cousine ist im fünften Monat [schwanger].",
       "exampleTr": "Kuzenim hamileliğinin beşinci ayında.",
       "exampleEn": "My cousin is in her fifth month of pregnancy.",
+      "second": {
+        "marked": "Im Bus stehe ich für [schwangere] Frauen immer auf.",
+        "tr": "Otobüste hamile kadınlara hep yer veririm.",
+        "en": "I always give up my seat on the bus for pregnant women."
+      },
       "status": "draft"
     },
     {
@@ -519,6 +689,11 @@
       "exampleMarked": "Ist die Krankheit noch [ansteckend], oder darf Mia wieder in die Kita?",
       "exampleTr": "Hastalık hâlâ bulaşıcı mı, yoksa Mia artık kreşe gidebilir mi?",
       "exampleEn": "Is the illness still contagious, or can Mia go back to nursery?",
+      "second": {
+        "marked": "Das Lachen von Anna ist richtig [ansteckend].",
+        "tr": "Anna'nın gülüşü gerçekten bulaşıcı.",
+        "en": "Anna's laugh is really contagious."
+      },
       "status": "draft"
     },
     {
@@ -532,6 +707,11 @@
       "exampleMarked": "Als ich schnell aufgestanden bin, wurde mir [schwindelig].",
       "exampleTr": "Hızla ayağa kalkınca başım döndü.",
       "exampleEn": "When I stood up quickly, I felt dizzy.",
+      "second": {
+        "marked": "Auf hohen Türmen wird mir schnell [schwindelig].",
+        "tr": "Yüksek kulelerde hemen başım döner.",
+        "en": "I quickly get dizzy on high towers."
+      },
       "status": "draft"
     },
     {
@@ -545,6 +725,11 @@
       "exampleMarked": "Kommen Sie morgen bitte [nüchtern] zur Blutabnahme.",
       "exampleTr": "Yarın kan aldırmaya lütfen aç karnına gelin.",
       "exampleEn": "Please come to your blood test tomorrow with an empty stomach.",
+      "second": {
+        "marked": "Die Tablette nimmt man [nüchtern], also vor dem Frühstück.",
+        "tr": "Bu hap aç karnına, yani kahvaltıdan önce alınır.",
+        "en": "You take this pill on an empty stomach, that is, before breakfast."
+      },
       "status": "draft"
     },
     {
@@ -560,6 +745,11 @@
       "exampleMarked": "Eine gesunde [Ernährung] ist meiner Frau sehr wichtig.",
       "exampleTr": "Sağlıklı beslenme eşim için çok önemli.",
       "exampleEn": "A healthy diet is very important to my wife.",
+      "second": {
+        "marked": "Zu einer guten [Ernährung] gehört viel Gemüse.",
+        "tr": "İyi beslenmede bol sebze olmalı.",
+        "en": "A good diet includes plenty of vegetables."
+      },
       "status": "draft"
     },
     {
@@ -574,6 +764,11 @@
       "exampleMarked": "Seit er mehr Sport macht, hat Thomas fünf Kilo [abgenommen].",
       "exampleTr": "Thomas daha çok spor yapmaya başladığından beri beş kilo verdi.",
       "exampleEn": "Thomas has lost five kilos since he started doing more exercise.",
+      "second": {
+        "marked": "Im Sommer habe ich ohne Diät zwei Kilo [abgenommen].",
+        "tr": "Yazın diyet yapmadan iki kilo verdim.",
+        "en": "I lost two kilos in summer without a diet."
+      },
       "status": "draft"
     },
     {
@@ -589,6 +784,11 @@
       "exampleMarked": "Der Zahnarzt hat eine [Entzündung] am Zahnfleisch festgestellt.",
       "exampleTr": "Diş hekimi diş etinde iltihap tespit etti.",
       "exampleEn": "The dentist found an inflammation of the gums.",
+      "second": {
+        "marked": "Diese Salbe hilft gut gegen [Entzündungen].",
+        "tr": "Bu merhem iltihaplara iyi geliyor.",
+        "en": "This ointment works well against inflammation."
+      },
       "status": "draft"
     }
   ]

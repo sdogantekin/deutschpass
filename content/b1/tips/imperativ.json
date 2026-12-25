@@ -1,0 +1,198 @@
+{
+  "slug": "imperativ",
+  "group": "verbs",
+  "order": 6,
+  "status": "draft",
+  "title": { "tr": "Imperativ: rica ve talimat", "en": "Imperativ: requests and instructions" },
+  "description": {
+    "tr": "komm, kommt, kommen Sie: birinden bir şey isterken doğru biçimi seç.",
+    "en": "komm, kommt, kommen Sie: the right form when you ask someone to do something."
+  },
+  "trick": {
+    "tr": "[du] biçiminden [du] ile [-st] kısmını at: [du kommst], [komm]! [Sie] dediğin kişide ise [Sie] kalır: [kommen Sie]!",
+    "en": "Take [du kommst] and drop [du] and [-st]: [komm]! With people you call [Sie], the word [Sie] stays: [kommen Sie]!"
+  },
+  "rules": [
+    {
+      "title": { "tr": "Üç kişi, üç biçim", "en": "Three forms" },
+      "text": {
+        "tr": "[ihr] için fiil aynı kalır, [ihr] söylenmez. [Sie] fiilin arkasında durur. Kök [-t, -d] ile bitiyorsa [-e] gelir: [warte]. Kök [-s, -ß, -z] ile bitiyorsa sadece [-t] düşer: [du liest, lies].",
+        "en": "For [ihr], the verb stays the same and [ihr] disappears. [Sie] follows the verb. Stems in [-t, -d] take [-e]: [warte]. Stems in [-s, -ß, -z] only lose [-t]: [du liest, lies]."
+      },
+      "table": {
+        "columns": ["", "du", "ihr", "Sie"],
+        "rows": [
+          ["kommen", "komm", "kommt", "kommen Sie"],
+          ["warten", "warte", "wartet", "warten Sie"],
+          ["nehmen", "nimm", "nehmt", "nehmen Sie"],
+          ["helfen", "hilf", "helft", "helfen Sie"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Komm] bitte kurz in die Küche!",
+          "tr": "Bir dakika mutfağa gel lütfen!",
+          "en": "Please come into the kitchen for a moment!"
+        },
+        {
+          "de": "[Wartet] bitte vor der Schule auf mich!",
+          "tr": "Beni okulun önünde bekleyin lütfen!",
+          "en": "Please wait for me outside the school!"
+        },
+        {
+          "de": "[Nehmen Sie] bitte die Treppe.",
+          "tr": "Lütfen merdiveni kullanın.",
+          "en": "Please take the stairs."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[nimm], ama [fahr]", "en": "[nimm], but [fahr]" },
+      "text": {
+        "tr": "[e] harfi [i] ya da [ie] olan fiillerde bu değişim kalır: [nimm, gib, lies]. [ä] ise noktalarını kaybeder: [du fährst], ama [fahr]. [sein] özeldir: [sei, seid, seien Sie].",
+        "en": "If [e] changes to [i] or [ie], the change stays: [nimm, gib, lies]. But [ä] loses its dots: [du fährst], but [fahr]. [sein] is special: [sei, seid, seien Sie]."
+      },
+      "examples": [
+        {
+          "de": "[Gib] mir bitte das Salz!",
+          "tr": "Tuzu ver lütfen!",
+          "en": "Pass me the salt, please!"
+        },
+        {
+          "de": "[Fahr] vorsichtig, die Straße ist nass!",
+          "tr": "Dikkatli sür, yol ıslak!",
+          "en": "Drive carefully, the road is wet!"
+        },
+        {
+          "de": "[Seien Sie] bitte um neun Uhr hier.",
+          "tr": "Lütfen saat dokuzda burada olun.",
+          "en": "Please be here at nine."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Fiil başta, ön ek sonda", "en": "Verb first, prefix last" },
+      "text": {
+        "tr": "Fiil cümlenin başında durur, [bitte] önüne geçebilir. Ayrılan fiillerde ön ek sona gider, [sich] ise kişiye göre değişir.",
+        "en": "The verb comes first, but [bitte] can stand before it. The prefix of separable verbs goes to the end, and [sich] changes with the person."
+      },
+      "examples": [
+        {
+          "de": "[Mach] bitte das Licht [aus]!",
+          "tr": "Işığı kapat lütfen!",
+          "en": "Please turn off the light!"
+        },
+        {
+          "de": "Bitte [füllen Sie] dieses Formular [aus].",
+          "tr": "Lütfen bu formu doldurun.",
+          "en": "Please fill in this form."
+        },
+        {
+          "de": "[Setz dich] zu uns!",
+          "tr": "Yanımıza otur!",
+          "en": "Come and sit with us!"
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Daha nazik: [bitte], [mal], [doch]",
+        "en": "Friendlier: [bitte], [mal], [doch]"
+      },
+      "text": {
+        "tr": "Tek başına emir sert gelebilir. [bitte] kibarlaştırır, [mal] küçük bir ricaya çevirir, [doch] ise davet ya da öneri havası verir.",
+        "en": "A bare command can sound harsh. [bitte] makes it polite, [mal] turns it into a small request, and [doch] sounds like an invitation or a suggestion."
+      },
+      "examples": [
+        {
+          "de": "[Hilf] mir [bitte mal] mit dem Koffer!",
+          "tr": "Bavul için bana bir yardım et lütfen!",
+          "en": "Give me a hand with the suitcase, please!"
+        },
+        {
+          "de": "[Kommt doch] am Sonntag zum Kaffee!",
+          "tr": "Pazar günü kahveye gelsenize!",
+          "en": "Why don't you come for coffee on Sunday?"
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "[Nehm] bitte einen Schirm mit!",
+    "right": "[Nimm] bitte einen Schirm mit!",
+    "why": {
+      "tr": "[du nimmst] biçiminden [-st] düşer, [i] kalır: [nimm]. [nehmt] ise [ihr] içindir.",
+      "en": "Drop [-st] from [du nimmst], and [i] stays: [nimm]. The form [nehmt] is for [ihr]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "imperativ-1",
+      "kind": "gap",
+      "de": "Paul, ___ bitte etwas lauter!",
+      "hint": "sprechen",
+      "answer": "sprich",
+      "distractors": ["sprech", "sprichst"],
+      "meaning": {
+        "tr": "Paul, biraz daha yüksek sesle konuş lütfen!",
+        "en": "Paul, please speak a little louder!"
+      },
+      "explanation": {
+        "tr": "[du sprichst] biçiminden [-st] düşer, [i] kalır: [sprich].",
+        "en": "Drop [-st] from [du sprichst], and [i] stays: [sprich]."
+      }
+    },
+    {
+      "id": "imperativ-2",
+      "kind": "gap",
+      "de": "Kinder, ___ bitte leise, das Baby schläft!",
+      "hint": "sein",
+      "answer": "seid",
+      "distractors": ["sei", "seien"],
+      "meaning": {
+        "tr": "Çocuklar, sessiz olun lütfen, bebek uyuyor!",
+        "en": "Children, please be quiet, the baby is asleep!"
+      },
+      "explanation": {
+        "tr": "Birden fazla çocuk var, yani [ihr]: [seid]. Tek bir çocuğa [sei] dersin.",
+        "en": "There is more than one child, so it is [ihr]: [seid]. To one child, you say [sei]."
+      }
+    },
+    {
+      "id": "imperativ-3",
+      "kind": "mistake",
+      "wrong": "Frau Krüger, [unterschreib] Sie bitte hier!",
+      "right": "Frau Krüger, [unterschreiben] Sie bitte hier!",
+      "meaning": {
+        "tr": "Bayan Krüger, lütfen burayı imzalayın!",
+        "en": "Ms Krüger, please sign here!"
+      },
+      "explanation": {
+        "tr": "[Sie] ile fiil [-en] ile biter: [unterschreiben Sie]. [unterschreib] ise [du] dediğin biri içindir.",
+        "en": "With [Sie], the verb ends in [-en]: [unterschreiben Sie]. The form [unterschreib] is for someone you call [du]."
+      }
+    },
+    {
+      "id": "imperativ-4",
+      "kind": "build",
+      "right": ["zieh | bitte | die Schuhe | aus!", "zieh | die Schuhe | bitte | aus!", "bitte | zieh | die Schuhe | aus!"],
+      "meaning": { "tr": "Ayakkabılarını çıkar lütfen!", "en": "Please take off your shoes!" },
+      "explanation": {
+        "tr": "[ausziehen] ayrılan bir fiildir: [zieh] başta, [aus] sonda durur. [bitte] fiilin önüne de geçebilir.",
+        "en": "[ausziehen] is separable: [zieh] comes first, [aus] goes to the end. [bitte] can also stand before the verb."
+      }
+    },
+    {
+      "id": "imperativ-5",
+      "kind": "reply",
+      "de": "Darf ich mich hier hinsetzen?",
+      "answer": "Ja, setzen Sie sich bitte!",
+      "distractors": ["Ja, setzen sich bitte!", "Ja, Sie sich bitte setzen!"],
+      "meaning": { "tr": "Buraya oturabilir miyim?", "en": "May I sit down here?" },
+      "explanation": {
+        "tr": "[Sie] biçiminde [Sie] söylenir ve fiilin hemen arkasında durur: [setzen Sie sich].",
+        "en": "In the polite form, you keep [Sie], and it stands right after the verb: [setzen Sie sich]."
+      }
+    }
+  ]
+}

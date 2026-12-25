@@ -38,7 +38,7 @@ export function ButtonLink({
       className={`mt-3 inline-flex items-center wrap-anywhere text-link ${
         quiet
           ? "min-h-11 underline underline-offset-4"
-          : "min-h-12 justify-center rounded-xl border-2 border-link px-6 py-2 font-bold"
+          : "min-h-12 justify-center rounded-xl border-2 border-link px-6 py-2 text-center font-bold text-balance"
       }`}
     >
       {children}

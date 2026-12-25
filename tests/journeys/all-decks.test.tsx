@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { RATINGS, type Card, type Rating } from "../../src/b1/card";
+import type { Card } from "../../src/b1/card";
 import { emptyProgress } from "../../src/progress/progress";
 import { seededRandom } from "../fixtures/random";
-import { DECKS, frontOf, KEY, reload, saved, type Tab } from "./cards";
+import { backOf, DECKS, frontOf, KEY, reload, saved, type Tab } from "./cards";
 
 // Every real card, on the real page. These tests must not name a card or a
 // word, so that a correction of the content never breaks them.
@@ -28,14 +28,18 @@ const NOTES = {
   tr: { singular: "Çoğulu yok", plural: "Yalnızca çoğul" },
 };
 const PARTS_OF_SPEECH = {
-  en: { noun: "Noun", verb: "Verb", adj: "Adjective", adv: "Adverb", phrase: "Phrase", other: "Other" },
-  tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "Diğer" },
+  en: { noun: "Noun", verb: "Verb", adj: "Adjective", adv: "Adverb", phrase: "Phrase", other: "" },
+  tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "" },
 };
-/** Before the plural and before the past forms of a verb. */
-const LABELS = { en: ["Plural", "Past tense"], tr: ["Çoğul", "Geçmiş zaman"] };
+const RATING_TEXTS = {
+  en: ["No", "Yes"],
+  tr: ["Hayır", "Evet"],
+};
+const PLURAL = { en: "Plural", tr: "Çoğul" };
 
-const textsIn = (element: Element, language: string) =>
-  [...element.querySelectorAll(`[lang=${language}]`)].map((part) => part.textContent);
+const textsOf = (element: Element, selector: string) =>
+  [...element.querySelectorAll(selector)].map((part) => part.textContent);
+const textsIn = (element: Element, language: string) => textsOf(element, `[lang=${language}]`);
 
 /** The text of the app around the content. The content may have any word, also "null". */
 function textAroundContent(article: Element): string {
@@ -60,18 +64,28 @@ function checkCard(tab: Tab, language: "tr" | "en"): Card {
     expect(around.includes(NOTES[language][only])).toBe(card.only === only);
   }
   expect(around.startsWith(PARTS_OF_SPEECH[language][card.pos])).toBe(true);
-  const [plural, past] = LABELS[language];
+  if (card.pos === "other") expect(around).not.toMatch(/Other|Diğer/);
   const labels = [...article.querySelectorAll("span")].map((span) => span.textContent);
-  expect(labels.includes(plural)).toBe(card.plural !== undefined);
-  expect(labels.includes(past)).toBe(card.forms !== undefined);
+  expect(labels.includes(PLURAL[language])).toBe(card.plural !== undefined);
   expect(textsIn(article, "de")).toEqual([
-    ...front,
-    ...(card.forms ? [card.forms] : []),
+    ...backOf(card),
     card.exampleDe,
+    card.second.marked.replace(/[[\]]/g, ""),
   ]);
   expect(textsIn(article, language)).toEqual(
-    language === "tr" ? [card.tr, card.exampleTr] : [card.en, card.exampleEn],
+    language === "tr"
+      ? [card.tr, card.exampleTr, card.second.tr]
+      : [card.en, card.exampleEn, card.second.en],
   );
+  // The marked words of both examples are bold, and no bracket is left on the card.
+  const marked = [card.exampleMarked, card.second.marked].map((text) =>
+    [...text.matchAll(/\[(.+?)\]/g)].map(([, word]) => word),
+  );
+  const examples = [...article.querySelectorAll("p[lang=de]")];
+  expect(examples.map((example) => textsOf(example, "b"))).toEqual(marked);
+  expect(article.textContent).not.toMatch(/[[\]]/);
+  // Only the answer, for every box: no days any more (D63).
+  expect(tab.ratingButtons().map((button) => button.textContent)).toEqual(RATING_TEXTS[language]);
   expect(around).not.toMatch(/\b(undefined|null)\b|\{\{|pages\./);
   return card;
 }
@@ -84,7 +98,6 @@ const all = DECKS.flatMap(({ id }) => [
 test.each(all)("$id in $language: every card can be shown and rated", async ({ id, language }) => {
   const deck = DECKS.find((deck) => deck.id === id)!;
   const url = `/${language}/b1/cards/${id}`;
-  const goal = 30;
   // In one language all cards are due, in the other all are new.
   const isNew = language === "tr";
   const before = isNew
@@ -92,7 +105,7 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     : Object.fromEntries(deck.cards.map(({ id }) => [id, { box: 2, due: "2026-12-23" }]));
   localStorage.setItem(
     KEY,
-    JSON.stringify({ ...emptyProgress(), newCardLimit: goal, cards: before }),
+    JSON.stringify({ ...emptyProgress(), cards: before }),
   );
 
   const shown: string[] = [];
@@ -101,13 +114,10 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     expect(tab.main().querySelector("h1")!.textContent).toBe(deck.title[language]);
     tab.click(tab.main().querySelector(".sticky-bar button")!);
     const left = deck.cards.length - shown.length;
-    const count = Math.min(isNew ? goal : 40, left); // at most 40 due cards (D40)
+    const count = Math.min(isNew ? 10 : 40, left); // at most 40 due cards (D40)
     for (let index = 0; index < count; index++) {
       const { id } = checkCard(tab, language);
-      // Not Again, which brings the card back, and Hard only for due cards: a
-      // new card would be due on the next day.
-      const ratings: Rating[] = isNew ? ["good", "easy"] : ["hard", "good", "easy"];
-      tab.click(tab.ratingButtons()[RATINGS.indexOf(ratings[index % ratings.length])]);
+      tab.click(tab.ratingButtons()[1]); // Yes, because No brings the card back
       shown.push(id);
     }
     expect(tab.main().querySelector("article")).toBeNull();

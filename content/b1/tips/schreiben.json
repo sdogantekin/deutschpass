@@ -1,7 +1,7 @@
 {
   "slug": "schreiben",
   "group": "writing-speaking",
-  "order": 19,
+  "order": 25,
   "status": "draft",
   "title": { "tr": "Schreiben: e\u2011posta ve mesaj", "en": "Schreiben: e-mails and messages" },
   "description": {
@@ -23,21 +23,21 @@
         "columns": [{"tr": "Bölüm", "en": "Part"}, {"tr": "Örnek", "en": "Example"}],
         "rows": [
           [{"tr": "Konu", "en": "Subject"}, "Betreff: Frage zur Rechnung"],
-          [{"tr": "Hitap", "en": "Greeting"}, "Sehr geehrte Frau Kaya,"],
+          [{"tr": "Hitap", "en": "Greeting"}, "Sehr geehrte Frau Weber,"],
           [
             { "tr": "Neden yazıyorsun?", "en": "Why do you write?" },
             "ich habe Ihre Rechnung bekommen und ..."
           ],
           [{"tr": "Ne istiyorsun?", "en": "What do you want?"}, "Könnten Sie mir bitte ...?"],
           [{"tr": "Kapanış", "en": "Closing"}, "Mit freundlichen Grüßen"],
-          [{"tr": "Ad", "en": "Name"}, "Can Aydın"]
+          [{"tr": "Ad", "en": "Name"}, "Max Mustermann"]
         ]
       },
       "examples": [
         {
-          "de": "Sehr geehrte Frau Kaya, [ich] habe eine Frage zur Rechnung.",
-          "tr": "Sayın Kaya, faturayla ilgili bir sorum var.",
-          "en": "Dear Ms Kaya, I have a question about the bill."
+          "de": "Sehr geehrte Frau Weber, [ich] habe eine Frage zur Rechnung.",
+          "tr": "Sayın Weber, faturayla ilgili bir sorum var.",
+          "en": "Dear Ms Weber, I have a question about the bill."
         }
       ]
     },
@@ -50,8 +50,8 @@
       "table": {
         "columns": ["Sie", "du"],
         "rows": [
-          ["Sehr geehrte Frau Kaya,", "Liebe Mina,"],
-          ["Sehr geehrter Herr Kaya,", "Lieber Tom,"],
+          ["Sehr geehrte Frau Weber,", "Liebe Anna,"],
+          ["Sehr geehrter Herr Weber,", "Lieber Tom,"],
           ["Sehr geehrte Damen und Herren,", "Hallo zusammen,"],
           ["Mit freundlichen Grüßen", "Liebe Grüße"]
         ]
@@ -232,9 +232,9 @@
       "title": { "tr": "Arkadaşına yazarken", "en": "Writing to a friend" },
       "items": [
         {
-          "de": "Liebe Mina,",
-          "tr": "Sevgili Mina,",
-          "en": "Dear Mina,"
+          "de": "Liebe Anna,",
+          "tr": "Sevgili Anna,",
+          "en": "Dear Anna,"
         },
         {
           "de": "danke für deine Einladung, ich habe mich sehr gefreut!",
@@ -278,11 +278,11 @@
     {
       "id": "schreiben-2",
       "kind": "mistake",
-      "wrong": "Sehr geehrte Frau Arslan, [Leider] bin ich am Montag krank geworden.",
-      "right": "Sehr geehrte Frau Arslan, [leider] bin ich am Montag krank geworden.",
+      "wrong": "Sehr geehrte Frau Hoffmann, [Leider] bin ich am Montag krank geworden.",
+      "right": "Sehr geehrte Frau Hoffmann, [leider] bin ich am Montag krank geworden.",
       "meaning": {
-        "tr": "Sayın Arslan, maalesef pazartesi günü hastalandım.",
-        "en": "Dear Ms Arslan, unfortunately I fell ill on Monday."
+        "tr": "Sayın Hoffmann, maalesef pazartesi günü hastalandım.",
+        "en": "Dear Ms Hoffmann, unfortunately I fell ill on Monday."
       },
       "explanation": {
         "tr": "Hitaptan sonra virgül var, yani cümle devam ediyor: küçük harf. [leider] bir isim de değildir.",
@@ -294,7 +294,7 @@
       "kind": "reply",
       "de": "Wie endet eine E-Mail an die Hausverwaltung?",
       "answer": "Mit freundlichen Grüßen",
-      "distractors": ["Liebe Grüße, dein Can", "Bis bald, ich umarme dich"],
+      "distractors": ["Liebe Grüße, dein Max", "Bis bald, ich umarme dich"],
       "meaning": {
         "tr": "Bina yönetimine yazılan bir e-posta nasıl biter?",
         "en": "How does an e-mail to the property management end?"

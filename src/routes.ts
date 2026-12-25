@@ -33,6 +33,7 @@ function pages(language: "tr" | "en") {
       route("lessons", "routes/b1-tips.tsx", { id: `${language}-b1-tips` }),
       route("lessons/:slug", "routes/b1-tip.tsx", { id: `${language}-b1-tip` }),
     ]),
+    route("progress", "routes/progress.tsx", { id: `${language}-progress` }),
     route("about", "routes/about.tsx", { id: `${language}-about` }),
     route("impressum", "routes/impressum.tsx", { id: `${language}-impressum` }),
     route("datenschutz", "routes/datenschutz.tsx", {

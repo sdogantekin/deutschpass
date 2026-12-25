@@ -7,11 +7,12 @@ import { leaveTipExercises } from "../b1/tip-session";
 import { isPassed, PASS_SCORE } from "../citizenship/exam";
 import { countAnswered, countWrong } from "../citizenship/stats";
 import { useRemainingSeconds } from "../citizenship/use-remaining-seconds";
-import { FACTS, questionTotal } from "../content-facts";
+import { CARD_IDS, questionTotal } from "../content-facts";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import type { ExamAttempt, Progress, RunningExam } from "../progress";
 import { MainLink, type MainPage } from "./main-link";
+import { MarkedText } from "./marked-text";
 import { offerText } from "./offer-text";
 import { ProgressBar } from "./progress-bar";
 import { SectionBox } from "./section-box";
@@ -20,7 +21,6 @@ import { Streak } from "./streak";
 import { Week } from "./week";
 
 const FIRST_STEPS = 30; // answers
-const CARDS = FACTS.cardIds.map((id) => ({ id }));
 
 /** For returning users: the week, one thing to go on with, and the parts of both sections (D51). */
 export function HomeToday({
@@ -35,10 +35,10 @@ export function HomeToday({
     number: countAnswered(progress),
     total: questionTotal(progress.state),
   };
-  const offer = cardsForToday(CARDS, progress, today);
+  const offer = cardsForToday(CARD_IDS, progress, today);
   const words = {
-    number: CARDS.length - offer.unseen,
-    total: CARDS.length,
+    number: CARD_IDS.length - offer.unseen,
+    total: CARD_IDS.length,
   };
   const lessons = tipProgress(progress.tips);
   const mistakes = countWrong(progress);
@@ -65,7 +65,7 @@ export function HomeToday({
       <NextStep
         progress={progress}
         offer={words.number > 0 ? offer : null}
-        done={todayBar(CARDS, progress, today).done}
+        done={todayBar(CARD_IDS, progress, today).done}
         questions={questions}
         mistakes={mistakes}
         lessons={lessons}
@@ -167,7 +167,7 @@ function NextStep({
       <DarkBox
         label={label(t("pages.tips.next"))}
         name={next.title[language]}
-        text={next.description[language]}
+        text={<MarkedText>{next.description[language]}</MarkedText>}
         to={`b1/lessons/${next.slug}`}
         button={t("pages.tips.start")}
       />
@@ -245,7 +245,7 @@ function DarkBox({
 }: {
   label: string;
   name: string;
-  text: string;
+  text: ReactNode;
   to: MainPage;
   button: string;
 }) {

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { DeckFile } from "../src/b1/card.ts";
 import { TIP_GROUPS, type Tip } from "../src/b1/tip.ts";
 import type { Question } from "../src/citizenship/question.ts";
-import type { ContentFacts, TipSummary } from "../src/content-facts.ts";
+import type { ContentFacts, DeckSummary, TipSummary } from "../src/content-facts.ts";
 
 const QUESTIONS_FILE = "content/citizenship/questions.json";
 const DECKS_FOLDER = "content/b1/decks";
@@ -27,6 +27,10 @@ function summaryOf({ slug, group, order, title, description }: Tip): TipSummary 
   return { slug, group, order, title, description };
 }
 
+function deckSummaryOf({ id, order, title: { tr, en }, cards }: DeckFile): DeckSummary {
+  return { id, order, title: { tr, en }, cards: cards.map(({ id }) => ({ id })) };
+}
+
 /** Sorts by group, then by order. */
 export function compareTips(
   a: Pick<Tip, "group" | "order">,
@@ -41,13 +45,13 @@ function readContentFacts(): ContentFacts {
   if (!firstQuestion) {
     throw new Error(`${QUESTIONS_FILE} has no question ${FIRST_QUESTION}`);
   }
-  const decks = readFolder<DeckFile>(DECKS_FOLDER);
   return {
     firstQuestion,
     generalCount: questions.filter(({ scope }) => scope === "general").length,
     stateCount: questions.filter(({ state }) => state === ANY_STATE).length,
-    cardIds: decks.flatMap(({ cards }) => cards).map(({ id }) => id),
-    deckTitles: Object.fromEntries(decks.map(({ id, title: { tr, en } }) => [id, { tr, en }])),
+    decks: readFolder<DeckFile>(DECKS_FOLDER)
+      .map(deckSummaryOf)
+      .sort((a, b) => a.order - b.order),
     tips: readFolder<Tip>(TIPS_FOLDER)
       .map(summaryOf)
       .sort(compareTips),

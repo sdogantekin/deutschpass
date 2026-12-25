@@ -57,7 +57,7 @@ export function GameWord({
     >
       <PageHeading hidden>{t("pages.game.heading")}</PageHeading>
       <div className="flex items-center gap-3">
-        <BackLink to="b1" arrow />
+        <BackLink />
         <div className="-mt-2 flex-1">
           <ProgressBar value={position + (end ? 1 : 0)} max={total} isNeutral />
         </div>
@@ -69,13 +69,15 @@ export function GameWord({
         </p>
       </div>
       <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4">
-        <p
-          id={`${id}pos`}
-          className="rounded-full border border-muted px-2 text-sm text-muted"
-        >
-          {t(`pages.deck.pos.${card.pos}`)}
-        </p>
-        <p>
+        {card.pos !== "other" && (
+          <p
+            id={`${id}pos`}
+            className="rounded-full border border-muted px-2 text-sm text-muted"
+          >
+            {t(`pages.deck.pos.${card.pos}`)}
+          </p>
+        )}
+        <p className="ml-auto">
           <span className="sr-only">{t("pages.game.left", { number: left })}</span>
           <Hearts left={left} />
         </p>
@@ -83,7 +85,7 @@ export function GameWord({
       <h2
         ref={headingRef}
         tabIndex={-1}
-        aria-describedby={`${id}position ${id}pos ${id}word`}
+        aria-describedby={`${id}position ${card.pos === "other" ? "" : `${id}pos`} ${id}word`}
         className="my-auto py-2 text-center text-xl/7 font-bold text-balance outline-none"
       >
         {card[language]}

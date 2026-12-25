@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light dark;
+  --menu-height: 3.25rem;
   --page: #fdfcf9;
   --card: #ffffff;
   --ink: #211f1c;
@@ -13,9 +14,6 @@
   --gold-ink: #7a5600;
   --correct: #1d6b3c;
   --wrong: #b3261e;
-  --orange: #8a4300;
-  --orange-edge: #d9700a;
-  --blue: #1f4f94;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,19 +29,39 @@
     --gold-ink: #f3c04b;
     --correct: #7fd19b;
     --wrong: #ff9a90;
-    --orange: #ffb26b;
-    --orange-edge: #ffb26b;
-    --blue: #9dc3ff;
   }
 }
 
-/* A phone held sideways: low, but wide enough for four rating buttons in a row.
-   Needs an element with "@container" around it. */
+/* A phone held sideways: low, but wide enough for two columns. Needs an
+   element with "@container" around it. */
 @custom-variant low-wide {
   @media (height < 30rem) {
     @container (width >= 36rem) {
       @slot;
     }
+  }
+}
+
+/* Where the menu is (D65): at the bottom of a phone, or as one row in the header,
+   from "md" on next to the logo. Else, with very large text, two by two in the
+   header and without icons, before the names could touch. The widths grow with the
+   text size of the browser. */
+@custom-variant tabs-bottom {
+  @media (20rem <= width < 48rem) and (height >= 30rem) {
+    @slot;
+  }
+}
+
+@custom-variant tabs-row {
+  @media (width >= 48rem), (width >= 30rem) and (height < 30rem) {
+    @slot;
+  }
+}
+
+/* With icons, the row does not fit on every phone held sideways. */
+@custom-variant tabs-row-tall {
+  @media (width >= 48rem) and (height >= 30rem) {
+    @slot;
   }
 }
 
@@ -59,9 +77,6 @@
   --color-gold-ink: var(--gold-ink);
   --color-correct: var(--correct);
   --color-wrong: var(--wrong);
-  --color-orange: var(--orange);
-  --color-orange-edge: var(--orange-edge);
-  --color-blue: var(--blue);
 }
 
 /* The box for the most important thing on the home page: dark in both modes, so
@@ -98,6 +113,27 @@
 
   html:has(.sticky-bar) {
     scroll-padding-bottom: 8rem;
+  }
+}
+
+/* The page goes up to the edges of the screen (viewport-fit=cover), so nothing may
+   be under the line at the bottom of an iPhone or the camera at the side. */
+.sticky-bar {
+  border-bottom: env(safe-area-inset-bottom) solid var(--page);
+}
+
+body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Room for the menu at the bottom, also when an element gets the focus. */
+@media (20rem <= width < 48rem) and (height >= 30rem) {
+  .with-menu {
+    padding-bottom: calc(var(--menu-height) + env(safe-area-inset-bottom));
+  }
+
+  html:has(.with-menu) {
+    scroll-padding-bottom: calc(var(--menu-height) + env(safe-area-inset-bottom) + 0.5rem);
   }
 }
 
@@ -161,6 +197,17 @@ html[data-saved] .until-known {
 }
 
 /* Use them only with "motion-safe:". */
+@keyframes confetti {
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8rem) rotate(400deg);
+  }
+}
+
 @keyframes pop {
   50% {
     transform: scale(1.18);

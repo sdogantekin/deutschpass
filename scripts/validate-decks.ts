@@ -37,6 +37,7 @@ const CARD_FIELDS: string[] = [
   "exampleMarked",
   "exampleTr",
   "exampleEn",
+  "second",
   "tags",
   "status",
 ] satisfies (keyof Card)[];
@@ -50,6 +51,8 @@ const REQUIRED_TEXTS = [
   "exampleTr",
   "exampleEn",
 ] satisfies (keyof Card)[];
+
+const SECOND_FIELDS: string[] = ["marked", "tr", "en"] satisfies (keyof Card["second"])[];
 
 export type Fields = Record<string, unknown>;
 
@@ -175,7 +178,8 @@ function cardProblems(card: Fields, deckId: string | undefined): string[] {
   }
   for (const field of REQUIRED_TEXTS) problems.push(...textProblems(field, card[field]));
   problems.push(...wordProblems(card));
-  problems.push(...markProblems(card));
+  problems.push(...firstExampleProblems(card));
+  problems.push(...secondExampleProblems(card));
   if (tags !== undefined && !(Array.isArray(tags) && tags.every(isText))) {
     problems.push("tags must be a list of texts that are not empty and have no spaces around them");
   }
@@ -205,6 +209,9 @@ function wordProblems({ de, pos, article, plural, only, feminine, forms }: Field
   }
 
   if (forms !== undefined && pos !== "verb") problems.push("only verbs can have forms");
+  else if (isText(forms) && !/^[^\s,][^,]*, [^\s,][^,]*$/.test(forms)) {
+    problems.push('forms must be "Präteritum, Perfekt" with one comma'); // two lines on the card (D63)
+  }
   if (pos !== "noun") {
     for (const [field, value] of Object.entries({ article, plural, only, feminine })) {
       if (value !== undefined) problems.push(`only nouns can have the field "${field}"`);
@@ -230,28 +237,45 @@ function wordProblems({ de, pos, article, plural, only, feminine, forms }: Field
   return problems;
 }
 
-/** Checks the brackets around the word in the example (D44). */
-function markProblems(card: Fields): string[] {
+function firstExampleProblems(card: Fields): string[] {
   const { exampleDe, exampleMarked } = card;
   if (!isText(exampleDe) || !isText(exampleMarked)) return [];
   if (withoutBrackets(exampleMarked) !== exampleDe) {
     return ["exampleMarked without the brackets must be exactly exampleDe"];
   }
-  const { marks, problems } = readMarks("exampleMarked", exampleMarked);
+  return markProblems("exampleMarked", exampleMarked, card);
+}
+
+/** Checks the second example (D63). */
+function secondExampleProblems(card: Fields): string[] {
+  const second = fieldsOf(card.second);
+  const problems = SECOND_FIELDS.flatMap((field) => textProblems(`second ${field}`, second[field]));
+  problems.push(...unknownFieldProblems(second, SECOND_FIELDS, "second "));
+  if (!isText(second.marked)) return problems;
+  if (withoutBrackets(second.marked) === card.exampleDe) {
+    problems.push("second marked is the same sentence as the first example");
+  }
+  return [...problems, ...markProblems("second marked", second.marked, card)];
+}
+
+/** Checks the brackets around the word in an example (D44). */
+function markProblems(label: string, marked: string, card: Fields): string[] {
+  const { marks, problems } = readMarks(label, marked);
   if (marks.length === 0 && problems.length === 0) {
-    return ["exampleMarked must have at least one word in brackets"];
+    return [`${label} must have at least one word in brackets`];
   }
   if (marks.length === 0) return problems;
 
+  const sentence = withoutBrackets(marked);
   const found = knownForms(card).flatMap((form) =>
-    positionsOf(form, exampleDe).map((start) => ({ form, start, end: start + form.length })),
+    positionsOf(form, sentence).map((start) => ({ form, start, end: start + form.length })),
   );
   const isCovered = found.some((word) =>
     marks.some((mark) => mark.start <= word.start && word.end <= mark.end),
   );
   if (found.length > 0 && !isCovered) {
     const forms = [...new Set(found.map(({ form }) => `"${form}"`))].join(" or ");
-    problems.push(`exampleMarked must mark ${forms}`);
+    problems.push(`${label} must mark ${forms}`);
   }
   return problems;
 }

@@ -2,9 +2,8 @@ import type { Ref } from "react";
 import { PrefetchPageLinks, useLocation } from "react-router";
 import type { Card } from "../b1/card";
 import type { CardSession } from "../b1/card-session";
-import { newCardsLeft } from "../b1/daily";
 import { ALL_CARDS } from "../b1/decks";
-import { cardsForToday } from "../b1/selection";
+import { cardsForToday, isDayDone } from "../b1/selection";
 import { nextStep, sessionReport } from "../b1/session-view";
 import { deckStats } from "../b1/stats";
 import { useT } from "../i18n";
@@ -12,6 +11,7 @@ import { languageFromPath } from "../i18n/language";
 import { addDays } from "../lib/day";
 import type { Progress } from "../progress";
 import { ButtonLink } from "./button-link";
+import { Celebration } from "./celebration";
 import { DeckProgress } from "./deck-progress";
 import { offerText } from "./offer-text";
 
@@ -42,16 +42,14 @@ export function FlashcardSummary({
   const offer = cardsForToday(ALL_CARDS, progress, today);
   // A round never leads to another one.
   const step = nextStep(practice ? 0 : report.hardIds.length, offer);
-  // The goal is about new cards, so there can still be cards to repeat.
-  const isDayDone =
-    offer.due === 0 &&
-    newCardsLeft(progress.cardDay, progress.newCardLimit, today) === 0;
+  const isGoalReached = !practice && isDayDone(ALL_CARDS, progress, today);
   const dueTomorrow = deckStats(ALL_CARDS, progress.cards, addDays(today, 1)).due;
   const isOnlyNewTomorrow =
     step === "tomorrow" && dueTomorrow === 0 && offer.unseen > 0;
 
   return (
-    <div className="@container wrap-break-word">
+    <div className="@container relative wrap-break-word">
+      {isGoalReached && <Celebration occasion={`goal ${today}`} />}
       <h2
         ref={headingRef}
         tabIndex={-1}
@@ -60,7 +58,7 @@ export function FlashcardSummary({
         {t(practice ? "pages.deck.practice.done" : "pages.deck.report.heading")}
       </h2>
       {/* A result, so it is here, whatever the next step is. */}
-      {isDayDone && !practice && (
+      {isGoalReached && (
         <p className="mt-1 font-bold">{t("pages.b1.done")}</p>
       )}
       {practice ? (
@@ -95,7 +93,7 @@ export function FlashcardSummary({
             : t(
                 offer.unseen > 0
                   ? "pages.deck.report.comeBack"
-                  : "dailyGoal.allStarted",
+                  : "pages.mixed.allStarted",
               )}
         </p>
       )}
@@ -117,7 +115,7 @@ export function FlashcardSummary({
                 ? onPractice(report.hardIds)
                 : onMoreCards(offer.fresh)
             }
-            className="min-h-12 w-full rounded-xl border-2 border-link bg-link px-6 py-2 font-bold text-page sm:w-auto"
+            className="min-h-12 w-full rounded-xl border-2 border-link bg-link px-6 py-2 font-bold text-balance text-page sm:w-auto"
           >
             {step === "practice"
               ? t("pages.deck.practice.start", { count: report.hardIds.length })
@@ -156,9 +154,9 @@ function SessionResult({
       <p className="mt-1 text-muted">
         {t("pages.deck.report.cards", { deck: title, count: report.cards })}
       </p>
-      {/* One below the other with large text. No word is broken. */}
-      <dl className="mt-3 grid gap-2 @min-[17rem]:grid-cols-[repeat(3,minmax(min-content,1fr))]">
-        {(["remembered", "hard", "again"] as const).map((result) => (
+      {/* One below the other with large text. */}
+      <dl className="mt-3 grid gap-2 @min-[12rem]:grid-cols-2">
+        {(["remembered", "again"] as const).map((result) => (
           <div
             key={result}
             className="flex flex-col-reverse justify-end rounded-xl border-2 border-line bg-card px-1 py-2 text-center"

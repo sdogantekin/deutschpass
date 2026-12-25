@@ -1,22 +1,33 @@
-import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ContextType } from "react";
 import { renderToString } from "react-dom/server";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import {
+  createMemoryRouter,
+  RouterProvider,
+  UNSAFE_FrameworkContext as FrameworkContext,
+} from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { FACTS } from "../../src/content-facts";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
-import { createDeck } from "../fixtures/cards";
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock("../../src/analytics", () => ({ track }));
 
-const DECKS = [createDeck("eins", 1, 5), createDeck("zwei", 2, 3)];
-DECKS[0].title = { tr: "Birinci deste", en: "Bread & butter", de: "Eins" };
+const DECKS = await vi.hoisted(async () => {
+  const { createDeck } = await import("../fixtures/cards");
+  const title = { tr: "Birinci deste", en: "Bread & butter", de: "Eins" };
+  return [{ ...createDeck("eins", 1, 5), title }, createDeck("zwei", 2, 3)];
+});
 
-vi.mock("../../src/b1/decks", () => ({
-  DECKS,
-  ALL_CARDS: DECKS.flatMap(({ cards }) => cards),
-}));
+// The page must work without the cards (D67).
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks: DECKS },
+    CARD_IDS: DECKS.flatMap(({ cards }) => cards),
+  };
+});
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10"; // a Tuesday
@@ -43,7 +54,6 @@ async function open(url = "/en/b1") {
 
 const save = (progress: Partial<Progress>) =>
   localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
-const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 const goTo = (time: string) => {
   vi.setSystemTime(new Date(time));
   act(() => {
@@ -51,16 +61,11 @@ const goTo = (time: string) => {
   });
 };
 const main = () => screen.getByRole("main");
-const goalSelect = () => screen.getByRole<HTMLSelectElement>("combobox", { hidden: true });
 const deckItems = (page: Element = main()) => [...page.querySelectorAll("li:has(h3)")];
 /** The texts of each deck, in the order of the page. */
 const deckTexts = (page?: Element) =>
   deckItems(page).map((item) =>
     [...item.querySelectorAll("h3, p")].map((element) => element.textContent),
-  );
-const barWidths = () =>
-  deckItems().map(
-    (item) => item.querySelector<HTMLElement>("[aria-hidden] > [style]")?.style.width,
   );
 
 const STUDIED: Partial<Progress> = {
@@ -78,29 +83,24 @@ test.each([
     "/tr/b1",
     [
       ["Birinci deste", "Çalıştığın kelime: 3 / 5", "2 tekrar"],
-      ["Uydurma deste", "3 kelime"],
+      ["Uydurma deste", "Çalıştığın kelime: 0 / 3"],
     ],
-    "Her gün 10 yeni kelime",
   ],
   [
     "/en/b1",
     [
       ["Bread & butter", "Words practiced: 3 / 5", "2 to repeat"],
-      ["Invented deck", "3 words"],
+      ["Invented deck", "Words practiced: 0 / 3"],
     ],
-    "10 new words a day",
   ],
-])("%s lists the decks in order with their progress, then the goal", async (...args) => {
-  const [url, decks, goal] = args;
+])("%s lists the decks in order with their progress, and nothing after them", async (...args) => {
+  const [url, decks] = args;
   save(STUDIED);
   await open(url);
   expect(deckTexts()).toEqual(decks);
-  // No bar before the first card (D53).
-  expect(barWidths()).toEqual(["60%", undefined]);
-  const details = main().querySelector("details")!;
-  expect(details.open).toBe(false);
-  expect(details.querySelector("summary")!.textContent).toBe(goal);
-  expect(main().lastElementChild!.contains(details)).toBe(true); // no note below it (D51)
+  // No note (D51) and no choice of the goal (D62).
+  expect(main().querySelector("details, select")).toBeNull();
+  expect([...main().querySelectorAll("*")].at(-1)!.closest("li")).toBe(deckItems().at(-1));
   expect(track).not.toHaveBeenCalled();
 });
 
@@ -119,47 +119,24 @@ test("each deck is one link, named by its title, and ignores a second click", as
   expect(router.state.location.pathname).toBe("/en/b1/cards/eins");
 });
 
-test("a changed goal applies at once and survives a reload", async () => {
-  save(STUDIED);
-  await open();
-  const user = userEvent.setup();
-  await user.click(screen.getByText("10 new words a day"));
-  const select = screen.getByRole<HTMLSelectElement>("combobox", {
-    name: "Number of new words",
-    description: "Cards to repeat come on top.",
-  });
-  expect(select.value).toBe("10");
-  expect([...select.options].map(({ text }) => text)).toEqual(["5", "10", "20", "30"]);
-  expect(screen.getByText("5 new words, 2 to repeat")).toBeDefined();
-
-  await user.selectOptions(select, "5");
-  expect(screen.getByText("5 new words a day")).toBeDefined();
-  expect(screen.getByText("2 new words, 2 to repeat")).toBeDefined();
-  expect(saved()).toEqual({ ...emptyProgress(), ...STUDIED, newCardLimit: 5 });
-
+test("the word game has a box with its picture, after the mini lessons", async () => {
   await open("/tr/b1");
-  expect(goalSelect().value).toBe("5");
-  expect(screen.getByText("Her gün 5 yeni kelime")).toBeDefined();
-});
-
-test("there is no goal when no deck has a new card", async () => {
-  const ids = DECKS.flatMap(({ cards }) => cards.map(({ id }) => id));
-  const started = (some: string[]) =>
-    Object.fromEntries(some.map((id) => [id, { box: 2 as const, due: "2026-03-13" }]));
-  save({ cards: started(ids.slice(1)) });
-  await open();
-  expect(goalSelect()).toBeDefined();
-
-  save({ cards: started(ids) });
-  await open();
-  expect(main().querySelector("details")).toBeNull();
-  expect(barWidths()).toEqual(["100%", "100%"]);
+  const headings = screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent);
+  expect(headings).toEqual(["Karışık deste", "Mini dersler", "Kelime oyunu", "Kelime desteleri"]);
+  const box = screen.getByRole("heading", { name: "Kelime oyunu" }).closest("section")!;
+  expect(within(box).getByText("Anlamından kelimeyi bul")).toBeDefined();
+  expect(box.querySelector(".dark-box [aria-hidden]")!.textContent).toBe("WOT");
+  expect(within(box).getByRole("link").textContent).toBe("Oyna");
+  expect(within(box).getByRole("link").getAttribute("href")).toBe("/tr/b1/game");
+  // jsdom has no layout: the area of the only link covers the box by these classes.
+  expect([...box.classList]).toEqual(
+    expect.arrayContaining(["relative", "[&_a]:after:absolute", "[&_a]:after:inset-0"]),
+  );
 });
 
 test("progress from another tab shows up", async () => {
   await open();
-  expect(deckTexts()[0]).toEqual(["Bread & butter", "5 words"]);
-  expect(barWidths()).toEqual([undefined, undefined]);
+  expect(deckTexts()[0]).toEqual(["Bread & butter", "Words practiced: 0 / 5"]);
   save(STUDIED);
   act(() => {
     window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
@@ -168,20 +145,6 @@ test("progress from another tab shows up", async () => {
   expect(document.querySelector(".until-known")).toBeNull();
 });
 
-test("a notice appears when the goal cannot be saved", async () => {
-  await open();
-  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-    throw new Error("full");
-  });
-  fireEvent.change(goalSelect(), { target: { value: "5" } });
-  expect(screen.getByText(/^Your progress cannot be saved/)).toBeDefined();
-  expect(goalSelect().value).toBe("5");
-});
-
-const week = () =>
-  within(screen.getByRole("list", { name: /^(This week|Bu hafta)$/ }))
-    .getAllByRole("listitem")
-    .map((day) => day.querySelector(".sr-only")!.textContent);
 /** What is on screen, and what a screen reader reads instead. */
 const streak = () => {
   const line = main().querySelector("p:has(svg)");
@@ -189,42 +152,13 @@ const streak = () => {
 };
 
 test.each([
-  [
-    "/tr/b1",
-    ["3 gün üst üste", "Üst üste 3 gün çalıştın"],
-    ["Pazartesi, çalıştın", "Salı, bugün, çalıştın", "Çarşamba, boş", "Perşembe, boş", "Cuma, boş", "Cumartesi, boş", "Pazar, boş"],
-    ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
-  ],
-  [
-    "/en/b1",
-    ["3 days in a row", "You practiced 3 days in a row"],
-    ["Monday, practiced", "Tuesday, today, practiced", "Wednesday, no cards or lessons", "Thursday, no cards or lessons", "Friday, no cards or lessons", "Saturday, no cards or lessons", "Sunday, no cards or lessons"],
-    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-  ],
-])("%s shows the streak and this week", async (url, streakTexts, days, names) => {
+  ["/tr/b1", ["3 gün üst üste", "Üst üste 3 gün çalıştın"]],
+  ["/en/b1", ["3 days in a row", "You practiced 3 days in a row"]],
+])("%s shows the streak, and no week", async (url, streakTexts) => {
   save({ ...STUDIED, cardDay: { day: TODAY, newCards: 0, streak: 3 } });
   await open(url);
   expect(streak()).toEqual(streakTexts);
-  expect(week()).toEqual(days);
-  expect(
-    [...main().querySelectorAll("ul:first-of-type li > [aria-hidden]:first-child")]
-      .slice(0, 7)
-      .map((name) => name.textContent),
-  ).toEqual(names);
-});
-
-const signs = () =>
-  [...main().querySelector("ul")!.querySelectorAll("li svg")].map((sign) =>
-    sign.querySelector("path") ? "check" : sign.querySelector("circle") ? "dot" : "",
-  );
-
-test("the day names are right west of UTC too", async () => {
-  vi.stubEnv("TZ", "America/Los_Angeles");
-  vi.setSystemTime(new Date("2026-03-10T23:30"));
-  await open();
-  expect(week()[0]).toBe("Monday, no cards or lessons");
-  expect(week()[1]).toBe("Tuesday, today");
-  expect(main().querySelector("ul li [aria-hidden]")!.textContent).toBe("Mon");
+  expect(main().querySelectorAll("ul")).toHaveLength(1); // the decks
 });
 
 const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
@@ -260,44 +194,12 @@ test("the link to a lesson opens the lesson, not its running exercises", async (
   expect(screen.getByRole("button", { name: "Go on with question 1" })).toBeDefined();
 });
 
-test("done, today, and open have different signs, and a missed day looks open", async () => {
-  save({ cardsByDay: { "2026-03-09": 4 }, cardDay: { day: "2026-03-09", newCards: 4, streak: 1 } });
+test("the streak goes on until the next day is over", async () => {
+  save({ ...STUDIED, cardDay: { day: TODAY, newCards: 0, streak: 2 } });
   await open();
-  expect(signs()).toEqual(["check", "dot", "", "", "", "", ""]);
-  // Practiced today, in another tab.
-  save({
-    cardsByDay: { "2026-03-09": 4, [TODAY]: 1 },
-    cardDay: { day: TODAY, newCards: 1, streak: 2 },
-  });
-  act(() => {
-    window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
-  });
-  expect(signs()).toEqual(["check", "check", "", "", "", "", ""]);
-  goTo("2026-03-12T12:00");
-  expect(signs()).toEqual(["check", "check", "", "dot", "", "", ""]);
-  expect(week().slice(1, 4)).toEqual(["Tuesday, practiced", "Wednesday, no cards or lessons", "Thursday, today"]);
-  expect(streak()).toBeNull();
-});
-
-test("the week changes on Monday, over a new month and a new year", async () => {
-  vi.setSystemTime(new Date("2027-01-03T23:59"));
-  save({
-    // Practiced before a missed Friday, and since then for two days.
-    cardsByDay: { "2026-12-29": 3, "2027-01-02": 2, "2027-01-03": 1 },
-    cardDay: { day: "2027-01-03", newCards: 0, streak: 2 },
-  });
-  await open();
-  expect(week()).toEqual([
-    "Monday, no cards or lessons", "Tuesday, practiced", "Wednesday, no cards or lessons", "Thursday, no cards or lessons",
-    "Friday, no cards or lessons", "Saturday, practiced", "Sunday, today, practiced",
-  ]);
+  goTo("2026-03-11T23:59");
   expect(streak()![0]).toBe("2 days in a row");
-
-  goTo("2027-01-04T00:00");
-  expect(week()[0]).toBe("Monday, today");
-  expect(week().slice(1).every((day) => day!.endsWith(", no cards or lessons"))).toBe(true);
-  expect(streak()![0]).toBe("2 days in a row"); // until this day is over
-  goTo("2027-01-05T00:00");
+  goTo("2026-03-12T00:00");
   expect(streak()).toBeNull();
 });
 
@@ -308,15 +210,10 @@ test("at midnight, the cards of the new day show up in the open page", async () 
   goTo("2026-03-11T00:00");
   expect(deckTexts()[0]).toContain("3 to repeat");
   expect(screen.getByText("Today: 8 cards")).toBeDefined(); // 5 of them new
-  expect(week()[2]).toBe("Wednesday, today");
 });
 
-test("a new user has an empty week, no streak, and no blame", async () => {
+test("a new user has no streak", async () => {
   await open();
-  expect(week()).toEqual([
-    "Monday, no cards or lessons", "Tuesday, today", "Wednesday, no cards or lessons", "Thursday, no cards or lessons",
-    "Friday, no cards or lessons", "Saturday, no cards or lessons", "Sunday, no cards or lessons",
-  ]);
   expect(streak()).toBeNull();
 });
 
@@ -324,6 +221,73 @@ test("a streak of one day is singular", async () => {
   save(STUDIED);
   await open();
   expect(streak()).toEqual(["1 day", "You practiced on 1 day"]);
+});
+
+test("the page works without the cards, and starts a mixed session (D67)", async () => {
+  save({ cards: { "eins-002": { box: 1, due: TODAY } } });
+  vi.resetModules();
+  vi.doMock("../../src/b1/decks", () => {
+    throw new Error("The page German B1 imports the decks");
+  });
+  const { default: B1 } = await import("../../src/routes/b1");
+  const { useCardSession } = await import("../../src/b1/card-session");
+  const Mixed = () => <p>{useCardSession("mixed")!.cardIds.join(" ")}</p>;
+  const router = createMemoryRouter(
+    [{ path: "/en/b1", Component: B1 }, { path: "/en/b1/mixed", Component: Mixed }],
+    { initialEntries: ["/en/b1"] },
+  );
+  const framework = { manifest: { routes: {} }, routeModules: {} } as unknown;
+  const { container } = render(
+    <FrameworkContext value={framework as ContextType<typeof FrameworkContext>}>
+      <RouterProvider router={router} />
+    </FrameworkContext>,
+  );
+  vi.doUnmock("../../src/b1/decks");
+  expect(deckTexts(container)).toEqual([
+    ["Bread & butter", "Words practiced: 1 / 5", "1 to repeat"],
+    ["Invented deck", "Words practiced: 0 / 3"],
+  ]);
+  expect(container.querySelector("section")!.textContent).toContain("Today: 8 cards");
+  fireEvent.click(screen.getByRole("button", { name: "Start" }));
+  // The due card, then the new ones in turns, from the deck without a started card.
+  expect((await screen.findByText(/^eins-002/)).textContent).toBe(
+    "eins-002 zwei-001 eins-001 zwei-002 eins-003 zwei-003 eins-004 eins-005",
+  );
+});
+
+/**
+ * Without the framework around it, so PrefetchPageLinks would throw here: it reloads
+ * the page if a file fails (D67).
+ */
+async function renderAlone(cards: () => object) {
+  vi.resetModules();
+  const load = vi.fn(cards);
+  vi.doMock("../../src/components/flashcards", load);
+  const { default: B1 } = await import("../../src/routes/b1");
+  const router = createMemoryRouter([{ path: "/en/b1", Component: B1 }], {
+    initialEntries: ["/en/b1"],
+  });
+  render(<RouterProvider router={router} />);
+  await vi.waitFor(() => expect(load).toHaveBeenCalled());
+  await act(async () => {});
+  vi.doUnmock("../../src/components/flashcards");
+  return load;
+}
+
+test("the page loads the cards in advance, once", async () => {
+  const load = await renderAlone(() => ({ Flashcards: () => null }));
+  goTo("2026-03-11T00:01");
+  expect(load).toHaveBeenCalledTimes(1);
+});
+
+// An unhandled rejection would fail the run.
+test("if the cards cannot be loaded, the page stays as it is", async () => {
+  await renderAlone(() => {
+    throw new Error("No connection");
+  });
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("German B1");
+  expect(deckTexts(document.body)).toHaveLength(2);
+  expect(screen.getByRole("button", { name: "Start" })).toBeDefined();
 });
 
 test("the prerendered page has titles and totals, but nothing from storage", async () => {
@@ -341,15 +305,12 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   );
 
   expect(read).not.toHaveBeenCalledWith(KEY); // the router reads its own key
-  expect(page.querySelector("select")!.disabled).toBe(true);
-  expect(page.querySelector("select")!.selectedOptions[0].text).toBe("…");
-  expect(page.querySelector("summary")!.textContent).toBe("… new words a day");
-  expect(page.querySelectorAll("ul:first-of-type li:not(:has(h3)) svg")).toHaveLength(7);
-  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "5 words"]);
+  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "Words practiced: 0 / 5"]);
   // app.css hides this from users with saved progress.
   const hidden = page.querySelector(".until-known")!;
   expect(hidden.contains(deckItems(page)[0])).toBe(true);
   expect(hidden.querySelector("button")!.textContent).toBe("Start");
-  expect(hidden.querySelector("[style]")).toBeNull(); // no empty bars
+  expect(hidden.querySelector("div[style]")).toBeNull(); // no empty bars
+  expect(page.querySelector("link")).toBeNull(); // the cards do not hold it up
   expect(page.textContent).not.toMatch(/invented word|Monday|in a row/);
 });

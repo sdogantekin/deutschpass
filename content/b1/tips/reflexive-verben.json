@@ -1,0 +1,192 @@
+{
+  "slug": "reflexive-verben",
+  "group": "verbs",
+  "order": 10,
+  "status": "draft",
+  "title": { "tr": "Reflexive Verben: sich ile fiiller", "en": "Reflexive Verben: verbs with sich" },
+  "description": {
+    "tr": "sich freuen, sich waschen: mich mi, mir mi, cümlede nerede durur?",
+    "en": "sich freuen, sich waschen: mich or mir, and where does it go?"
+  },
+  "trick": {
+    "tr": "Fiili [sich] ile birlikte öğren: [freuen] değil, [sich freuen]. Yıkanmak, giyinmek gibi birçok fiil Almancada [sich] ister.",
+    "en": "Learn the verb together with [sich]: not [freuen], but [sich freuen]. English just says “I hurry”, German says [ich beeile mich]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[sich] kişiye göre değişir", "en": "[sich] changes with the person" },
+      "text": {
+        "tr": "Türkçede bunu çoğu zaman fiildeki ek anlatır, Almancada ayrı bir kelime. Çoğu fiil Akkusativ alır: [ich freue mich].",
+        "en": "The little word matches the person who does it. Most verbs take the Akkusativ: [ich freue mich]."
+      },
+      "table": {
+        "columns": [{"tr": "Kişi", "en": "Person"}, "Akk.", "Dat."],
+        "rows": [
+          ["ich", "mich", "mir"],
+          ["du", "dich", "dir"],
+          ["er/sie", "sich", "sich"],
+          ["wir", "uns", "uns"],
+          ["ihr", "euch", "euch"],
+          ["sie/Sie", "sich", "sich"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich [freue mich] sehr über deinen Besuch.",
+          "tr": "Ziyaretine çok sevindim.",
+          "en": "I'm very happy about your visit."
+        },
+        {
+          "de": "Wo [treffen] wir [uns] morgen?",
+          "tr": "Yarın nerede buluşuyoruz?",
+          "en": "Where are we meeting tomorrow?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Ne zaman [mir] ve [dir]?", "en": "When is it [mir] or [dir]?" },
+      "text": {
+        "tr": "Cümlede edatsız bir nesne daha varsa (ellerimi, ceketi), [mir, dir] gelir. [über, auf, für] gibi edatlarla [mich, dich] kalır. Vücut için genelde artikel kullanılır: [die Hände].",
+        "en": "If there is also an object without a preposition (hands, a jacket), use [mir, dir]. With [über, auf, für], it stays [mich, dich]. Parts of the body usually take the article: [die Hände]."
+      },
+      "examples": [
+        {
+          "de": "Ich [wasche mich] morgens kalt.",
+          "tr": "Sabahları soğuk suyla yıkanırım.",
+          "en": "I wash with cold water in the morning."
+        },
+        {
+          "de": "Ich [wasche mir] noch schnell [die Hände].",
+          "tr": "Hemen ellerimi yıkayayım.",
+          "en": "I'll just quickly wash my hands."
+        },
+        {
+          "de": "[Merk dir] bitte die neue Adresse!",
+          "tr": "Yeni adresi aklında tut lütfen!",
+          "en": "Please remember the new address!"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[sich] cümlede nerede?", "en": "Where does [sich] go?" },
+      "text": {
+        "tr": "Çekimli fiilin hemen arkasında durur. [ich, du, wir] fiilden sonra geliyorsa önce onlar, sonra [mich, dich, uns] gelir. [weil] ve [dass] ile de aynı sıra geçerlidir.",
+        "en": "It stands right after the verb that changes with the person. If [ich, du, wir] come after the verb, they go first. After [weil] and [dass], the order is the same."
+      },
+      "examples": [
+        {
+          "de": "Nach der Arbeit [ruhe] ich [mich] kurz [aus].",
+          "tr": "İşten sonra biraz dinlenirim.",
+          "en": "After work, I rest for a while."
+        },
+        {
+          "de": "Schön, [dass] du [dich] so gut [fühlst]!",
+          "tr": "Kendini bu kadar iyi hissetmen ne güzel!",
+          "en": "It's great that you feel so well!"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Perfekt her zaman [haben] ile", "en": "The Perfekt always takes [haben]" },
+      "text": {
+        "tr": "[sich] ile kurulan fiiller geçmişte [haben] alır, bir değişim ya da hareket anlatsalar da: [er hat sich hingesetzt].",
+        "en": "Verbs with [sich] take [haben] in the past, even if they describe a change or a movement: [er hat sich hingesetzt]."
+      },
+      "examples": [
+        {
+          "de": "Wir [haben uns] am See gut [erholt].",
+          "tr": "Göl kenarında iyice dinlendik.",
+          "en": "We had a good rest by the lake."
+        },
+        {
+          "de": "Sie [hat sich] auf dem Weg [verlaufen].",
+          "tr": "Yolda kayboldu.",
+          "en": "She got lost on the way."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich putze [mich] die Zähne.",
+    "right": "Ich putze [mir] die Zähne.",
+    "why": {
+      "tr": "Fırçaladığın şey söyleniyor: [die Zähne]. Bu yüzden [mich] değil [mir] gelir.",
+      "en": "The sentence names what you brush: [die Zähne]. So it is [mir], not [mich]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "reflexive-verben-1",
+      "kind": "gap",
+      "de": "Beeil ___, der Bus kommt gleich!",
+      "answer": "dich",
+      "distractors": ["dir", "sich"],
+      "meaning": {
+        "tr": "Acele et, otobüs birazdan geliyor!",
+        "en": "Hurry up, the bus is about to come!"
+      },
+      "explanation": {
+        "tr": "[du] ile [dich] ya da [dir] gelir. Cümlede başka bir şey yok, o yüzden [dich].",
+        "en": "With [du], it is [dich] or [dir]. There is no other thing in the sentence, so it is [dich]."
+      }
+    },
+    {
+      "id": "reflexive-verben-2",
+      "kind": "gap",
+      "de": "Zieh ___ bitte warme Schuhe an!",
+      "answer": "dir",
+      "distractors": ["dich", "sich"],
+      "meaning": { "tr": "Sıcak tutan ayakkabılar giy lütfen!", "en": "Please put on warm shoes!" },
+      "explanation": {
+        "tr": "Giydiğin şey söyleniyor: [warme Schuhe]. Bu yüzden [dich] değil [dir].",
+        "en": "The sentence names what you put on: [warme Schuhe]. So it is [dir], not [dich]."
+      }
+    },
+    {
+      "id": "reflexive-verben-3",
+      "kind": "mistake",
+      "wrong": "Meine Eltern haben [ihnen] über die Blumen gefreut.",
+      "right": "Meine Eltern haben [sich] über die Blumen gefreut.",
+      "meaning": {
+        "tr": "Annemle babam çiçeklere sevindi.",
+        "en": "My parents were happy about the flowers."
+      },
+      "explanation": {
+        "tr": "[er, sie] ve çoğul [sie] için bu kelime hep [sich] olur. [ihnen] “onlara” demektir.",
+        "en": "For [er, sie], and the plural [sie], the word is always [sich]. [ihnen] means “to them”."
+      }
+    },
+    {
+      "id": "reflexive-verben-4",
+      "kind": "build",
+      "right": [
+        "wir | treffen | uns | morgen | vor dem Kino.",
+        "morgen | treffen | wir | uns | vor dem Kino.",
+        "vor dem Kino | treffen | wir | uns | morgen."
+      ],
+      "meaning": {
+        "tr": "Yarın sinemanın önünde buluşuyoruz.",
+        "en": "We are meeting outside the cinema tomorrow."
+      },
+      "explanation": {
+        "tr": "[wir] başta ise [uns] fiilin hemen arkasındadır. Başta [morgen] varsa önce [wir], sonra [uns] gelir.",
+        "en": "If [wir] comes first, [uns] stands right after the verb. If [morgen] comes first, [wir] goes before [uns]."
+      }
+    },
+    {
+      "id": "reflexive-verben-5",
+      "kind": "reply",
+      "de": "Wie geht es deinem Sohn nach der Operation?",
+      "answer": "Gut, er hat sich schnell erholt.",
+      "distractors": ["Gut, er ist sich schnell erholt.", "Gut, er hat ihn schnell erholt."],
+      "meaning": {
+        "tr": "Oğlun ameliyattan sonra nasıl?",
+        "en": "How is your son after the operation?"
+      },
+      "explanation": {
+        "tr": "[er] ile [sich] gelir, [ihn] değil. Perfekt de [ist] ile değil, [hat] ile kurulur.",
+        "en": "With [er], it is [sich], not [ihn]. And the Perfekt takes [hat], not [ist]."
+      }
+    }
+  ]
+}

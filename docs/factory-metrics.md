@@ -162,3 +162,23 @@ Filled in before the human tried the result.
 - Changes to make before the next milestone: (for the human)
 
 ---
+
+### Milestone: M3c to M3f Feedback packages
+
+Filled in after the human approved the merge.
+
+- Approach: agent factory
+- Start and end time: 2026-12-25 (see the commits)
+- Number of tasks: 17 (M3c 2, M3d 5, M3e 3, M3f 7)
+- Tasks done without any rework, review rounds: see the table of each package in `TASKS.md`; no task needed more than 2 rounds
+- Blocking findings in M3f: 23. Content 22 (4 in the pilot, 9 in 200 cards, 9 in five lessons), UI 1. For M3c to M3e see `reviews/`.
+- Bugs found by `qa-tester`: 1 in M3f (a failed download reloaded the German B1 page again and again), 0 in M3d and M3e
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): approval of the plans and mockups; four rating buttons were confusing (now two); names of the menu; the language button; height of the menu at the bottom.
+- Gate failures: 0 in the orchestrator's runs before commits
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: uploading each package at once, so that the human could try it on the phone; a real browser test with failing downloads, which no unit test could replace.
+- What did not: (for the human) Orchestrator's note: the bug with the failed download was in the uploaded pilot, because loading was tested only at the end. The two-line menu name solved the meaning but cost height, which nobody named before the human did.
+- Changes to make before the next milestone: (for the human)
+
+---

@@ -2,6 +2,7 @@ import { Link, useLocation, type MetaArgs } from "react-router";
 import { TIP_GROUPS } from "../b1/tip";
 import { tipProgress } from "../b1/tip-progress";
 import { leaveTipExercises } from "../b1/tip-session";
+import { MarkedText } from "../components/marked-text";
 import { PageHeading } from "../components/page-heading";
 import { PagePath } from "../components/page-path";
 import { ProgressBar } from "../components/progress-bar";
@@ -67,7 +68,9 @@ export default function B1Tips() {
                       </p>
                     )}
                   </div>
-                  <p className="mt-1">{description[language]}</p>
+                  <p className="mt-1">
+                    <MarkedText>{description[language]}</MarkedText>
+                  </p>
                 </li>
               ))}
             </ul>

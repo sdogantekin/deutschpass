@@ -14,6 +14,7 @@ const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
 const MIXED_PAGE = "routes/b1-mixed.tsx";
 const LESSONS = FACTS.tips.length;
+const WORDS = FACTS.decks.flatMap(({ cards }) => cards).length;
 const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
 /** The first lesson is done. */
 const tips = { [LESSON.slug]: "2026-03-09" };
@@ -109,11 +110,11 @@ const WAITING = { state: "be", results: results(120), cards: cards(57, 4), cardD
 test.each([
   ["a returning user", WAITING, "Home page"],
   ["a new user", {}, "Prepare for German citizenship in English"],
-])("the link back from the About page gives %s the focus on the heading", async (_, progress, title) => {
+])("the menu on the About page gives %s the focus on the heading", async (_, progress, title) => {
   save(progress);
   await open("/en/about"); // a page that needs neither the progress nor the day
   expect(document.activeElement).toBe(document.body);
-  await user.click(link("Back to the home page"));
+  await user.click(screen.getByRole("link", { name: "Home" }));
   expect(h1()).toBe(title);
   expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
 });
@@ -124,23 +125,23 @@ test.each([
 const NEW_USER = {
   tr: [
     "Alman vatandaşlığına kendi dilinde hazırlan",
-    "Testin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
-    "Ücretsiz. Üyelik yok.",
+    "Vatandaşlık testinin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
+    "Ücretsiz. Üyelik gerekmez.",
     "Vatandaşlık testi",
     "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
-    "Deutsch B1",
+    "Almanca B1",
     "Kelimeleri kartlarla, kuralları mini derslerle öğren.",
-    "Kendini dene: tek soru",
+    "Bir soruyla bilgini ölç",
     "Wie heißt die deutsche Verfassung?",
     "Alman anayasasının adı nedir?",
   ],
   en: [
     "Prepare for German citizenship in English",
-    "Practice the official test questions with explanations in English, and improve your B1 German.",
-    "Free. No account.",
+    "Practice the official citizenship test questions with explanations in English, and improve your B1 German.",
+    "Free. No sign-up needed.",
     "Citizenship test",
     "Official questions, explained in English. You pass with 17 of 33.",
-    "Deutsch B1",
+    "German B1",
     "Learn words with cards, and rules with mini lessons.",
     "Try a question",
     "Wie heißt die deutsche Verfassung?",
@@ -289,7 +290,7 @@ test("a hidden translation stays hidden, and the event says so", async () => {
 test("after the answer, a language switch and a reload show the open question again", async () => {
   await open();
   await user.click(answers()[3]);
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   await waitFor(() => expect(h1()).toBe(NEW_USER.tr[0]));
   expect(answers()).toHaveLength(4);
   await open();
@@ -323,14 +324,14 @@ test("after the answer, the citizenship test starts at 0", async () => {
 
 test("without an answer, a language switch keeps the question", async () => {
   await open();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   await waitFor(() => expect(h1()).toBe(NEW_USER.tr[0]));
   expect(answers()).toHaveLength(4);
 });
 
 test.each([
   ["Prepare for the citizenship test", "/en/test", "citizenship_test", "Citizenship test"],
-  ["Prepare for German B1", "/en/b1", "b1", "Deutsch B1"],
+  ["Prepare for German B1", "/en/b1", "b1", "German B1"],
 ])("after the answer, %s leads to %s, and nothing starts by itself", async (name, url, module, title) => {
   const router = await open();
   expect(within(main()).queryByRole("link", { name })).toBeNull();
@@ -559,15 +560,15 @@ test("the time of an exam runs out while the page is open", async () => {
 });
 
 test.each([
-  ["/tr", "Alıştırma 120 / 310 soru", "Vatandaşlık testi", "Cevapladığın: 120 / 310 soru", "Kelime kartları 57 / 360 kelime", "10 yeni kelime, 4 tekrar", "14 kart", "Bugün: 14 kart"],
-  ["/en", "Practice 120 / 310 questions", "Citizenship test", "Answered: 120 of 310 questions", "Vocabulary flashcards 57 / 360 words", "10 new words, 4 to repeat", "14 cards", "Today: 14 cards"],
+  ["/tr", "Alıştırma 120 / 310 soru", "Vatandaşlık testi", "Cevapladığın: 120 / 310 soru", `Kelime kartları 57 / ${WORDS} kelime`, "10 yeni kelime, 4 tekrar", "14 kart", "Bugün: 14 kart"],
+  ["/en", "Practice 120 / 310 questions", "Citizenship test", "Answered: 120 of 310 questions", `Vocabulary flashcards 57 / ${WORDS} words`, "10 new words, 4 to repeat", "14 cards", "Today: 14 cards"],
 ])("on %s the numbers are those of the sections", async (url, practice, test, onTest, b1, offer, waiting, onB1) => {
   save(WAITING);
   const router = await open(url);
   expect(box()[2]).toBe(`${waiting}: ${offer}`);
   expect(link(practice)).toBeDefined();
   const widths = [...main().querySelectorAll<HTMLElement>("[style]")].map((bar) => parseFloat(bar.style.width));
-  expect(widths).toEqual([expect.closeTo((120 / 310) * 100), expect.closeTo((57 / 360) * 100), 0]);
+  expect(widths).toEqual([expect.closeTo((120 / 310) * 100), expect.closeTo((57 / WORDS) * 100), 0]);
 
   await user.click(link(test));
   await waitFor(() => expect(router.state.location.pathname).toBe(`${url}/test`));
@@ -592,17 +593,17 @@ test.each<[string, Partial<Progress>, string[]]>([
   [
     "/tr",
     { ...WAITING, results: { ...results(112), "gen-200": WRONG, "gen-201": WRONG }, attempts: [{ ...attempt, score: 16 }, { ...attempt, score: 17 }] },
-    ["Alıştırma 114 / 310 soru", "Yanlışların 2 soru", "Sınav simülasyonu Son: 17 / 33, geçtin", "Kelime kartları 57 / 360 kelime", `Mini dersler 0 / ${LESSONS}`],
+    ["Alıştırma 114 / 310 soru", "Yanlışların 2 soru", "Sınav simülasyonu Son: 17 / 33, geçtin", `Kelime kartları 57 / ${WORDS} kelime`, `Mini dersler 0 / ${LESSONS}`],
   ],
   [
     "/en",
     { results: { "gen-200": WRONG }, attempts: [{ ...attempt, score: 17 }, { ...attempt, score: 16 }] },
-    ["Practice 1 / 300 questions", "Your mistakes 1 question", "Exam simulation Last: 16 / 33, goal 17", "Vocabulary flashcards 0 / 360 words", `Mini lessons 0 / ${LESSONS}`],
+    ["Practice 1 / 300 questions", "Your mistakes 1 question", "Exam simulation Last: 16 / 33, goal 17", `Vocabulary flashcards 0 / ${WORDS} words`, `Mini lessons 0 / ${LESSONS}`],
   ],
   [
     "/en",
     { results: results(3) },
-    ["Practice 3 / 300 questions", "Exam simulation 33 questions, 60 min", "Vocabulary flashcards 0 / 360 words", `Mini lessons 0 / ${LESSONS}`],
+    ["Practice 3 / 300 questions", "Exam simulation 33 questions, 60 min", `Vocabulary flashcards 0 / ${WORDS} words`, `Mini lessons 0 / ${LESSONS}`],
   ],
 ])("on %s the sections show the last exam and their parts: %#", async (url, progress, texts) => {
   save(progress);
@@ -611,7 +612,7 @@ test.each<[string, Partial<Progress>, string[]]>([
   expect(within(main()).getAllByRole("link").slice(1).map((element) => element.textContent)).toEqual([
     url === "/tr" ? "Vatandaşlık testi" : "Citizenship test",
     ...texts.slice(0, -2),
-    "Deutsch B1",
+    url === "/tr" ? "Almanca B1" : "German B1",
     ...texts.slice(-2),
   ]);
 });
@@ -621,7 +622,7 @@ test.each([
   [/^Practice/, "/en/test/practice", "citizenship_test"],
   [/^Your mistakes/, "/en/test/review", "citizenship_test"],
   [/^Exam simulation/, "/en/test/exam", "citizenship_test"],
-  ["Deutsch B1", "/en/b1", "b1"],
+  ["German B1", "/en/b1", "b1"],
   [/^Vocabulary flashcards/, "/en/b1", "b1"],
   [/^Mini lessons/, "/en/b1/lessons", "b1"],
 ] as const)("%s leads to %s, with one event", async (name, url, module) => {
@@ -669,15 +670,15 @@ test("a card that no deck has any more does not count", async () => {
   save({ cards: { ...cards(2, 1), "gone-001": { box: 1, due: TODAY } }, cardDay: { ...yesterday, day: TODAY } });
   await open();
   expect(box()[2]).toBe("1 card: 1 to repeat");
-  expect(link("Vocabulary flashcards 2 / 360 words")).toBeDefined();
+  expect(link(`Vocabulary flashcards 2 / ${WORDS} words`)).toBeDefined();
 });
 
 test("a new user can open a section too, once per double click", async () => {
   const { slow, finish } = slowPage("routes/b1.tsx");
   await open("/en", slow);
-  await user.dblClick(link(/^Deutsch B1/));
+  await user.dblClick(link(/^German B1/));
   await finish();
-  await waitFor(() => expect(h1()).toBe("Deutsch B1"));
+  await waitFor(() => expect(h1()).toBe("German B1"));
   expect(events()).toEqual([["module_selected", { module: "b1", source: "section" }]]);
 });
 
@@ -798,7 +799,7 @@ test("on a slow connection, the cards start when the page is ready", async () =>
 
 test.each([
   [/^Citizenship test/, "Citizenship test"],
-  [/^Deutsch B1/, "Deutsch B1"],
+  [/^German B1/, "German B1"],
 ])("a start is forgotten if the user goes to %s first", async (name, heading) => {
   save(WAITING);
   const { slow, finish } = slowPage(MIXED_PAGE);

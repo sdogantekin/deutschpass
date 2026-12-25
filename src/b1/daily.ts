@@ -1,6 +1,8 @@
 import { addDays } from "../lib/day";
 import type { CardDay, Progress } from "../progress/progress";
-import type { NewCardGoal } from "./card";
+
+/** The goal, for all decks together. The same for everybody (D62). */
+export const NEW_CARDS_A_DAY = 10;
 
 /** New cards that the user can add at once after the goal. */
 export const EXTRA_NEW_CARDS = 10;
@@ -25,12 +27,8 @@ export function newCardsOn(last: CardDay | null, today: string): number {
 }
 
 /** Up to the goal, which blocks nothing (D39). */
-export function newCardsLeft(
-  last: CardDay | null,
-  goal: NewCardGoal,
-  today: string,
-): number {
-  return Math.max(goal - newCardsOn(last, today), 0);
+export function newCardsLeft(last: CardDay | null, today: string): number {
+  return Math.max(NEW_CARDS_A_DAY - newCardsOn(last, today), 0);
 }
 
 /** The saved streak, only of days with cards. It ends once a whole day is missed. */

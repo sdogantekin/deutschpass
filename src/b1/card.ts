@@ -3,9 +3,8 @@
 export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv", "phrase", "other"] as const;
 export const ARTICLES = ["der", "die", "das"] as const;
 export const CARD_STATUSES = ["draft", "reviewed"] as const;
-export const RATINGS = ["again", "hard", "good", "easy"] as const;
-/** In a practice round, where the due date does not matter (D41). */
-export const PRACTICE_RATINGS = ["again", "good"] as const satisfies Rating[];
+export const RATINGS = ["again", "good"] as const; // No and Yes (D64)
+/** Saved by older versions of the app. The value is no longer used (D62). */
 export const NEW_CARD_GOALS = [5, 10, 20, 30] as const;
 
 /** Instead of a deck id, for a session with cards of all decks (D40). */
@@ -23,13 +22,14 @@ export type Card = {
   plural?: string; // nouns: full form without article, "Anträge"
   only?: "singular" | "plural"; // nouns: exists only in this number
   feminine?: string; // nouns for people, with "der": singular without article, "Kollegin" (D37)
-  forms?: string; // verbs: "ging, ist gegangen"
+  forms?: string; // verbs: Präteritum, Perfekt: "ging, ist gegangen"
   tr: string;
   en: string;
   exampleDe: string;
   exampleMarked: string; // exampleDe with the word in brackets: "[tut] mir der Nacken [weh]" (D44)
   exampleTr: string;
   exampleEn: string;
+  second: { marked: string; tr: string; en: string }; // second example, German = marked without brackets (D63)
   tags?: string[];
   status: (typeof CARD_STATUSES)[number];
 };

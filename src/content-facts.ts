@@ -7,12 +7,19 @@ export type TipSummary = Pick<
   "slug" | "group" | "order" | "title" | "description"
 >;
 
+/** A deck without its texts, enough for lists, counts, and choosing cards (D67). */
+export type DeckSummary = {
+  id: string;
+  order: number;
+  title: Text;
+  cards: { id: string }[];
+};
+
 export type ContentFacts = {
   firstQuestion: Question;
   generalCount: number;
   stateCount: number; // the same for every state
-  cardIds: string[]; // of all decks
-  deckTitles: Record<string, Text>; // by deck id
+  decks: DeckSummary[]; // sorted by order
   tips: TipSummary[]; // sorted by group and order
 };
 
@@ -20,6 +27,9 @@ export type ContentFacts = {
 declare const __CONTENT_FACTS__: ContentFacts;
 
 export const FACTS = __CONTENT_FACTS__;
+
+/** Of all decks. */
+export const CARD_IDS = FACTS.decks.flatMap(({ cards }) => cards);
 
 /** How many questions the user can answer: general ones, and those of the state. */
 export function questionTotal(state: StateCode | null): number {

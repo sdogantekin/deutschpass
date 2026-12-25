@@ -5,6 +5,7 @@ import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { formatDate, formatTime } from "../lib/format-time";
 import type { ExamAttempt } from "../progress";
+import { Celebration } from "./celebration";
 
 export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
   const t = useT();
@@ -30,7 +31,8 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
   ];
 
   return (
-    <section>
+    <section className="relative">
+      <Celebration occasion={`exam ${startedAt}`} />
       {isTimeOver(attempt) && (
         <p className="mb-3">{t("pages.results.timeOver")}</p>
       )}

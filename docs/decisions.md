@@ -1362,3 +1362,182 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Files for M3b-02:** new: `b1/game.ts`, `b1/game-session.ts`, `routes/b1-game.tsx`, `components/game-word.tsx` (word, keys, end), `components/game-result.tsx`, `components/new-screen-guard.tsx` (moved out of `b1-tip.tsx`, because both pages need it), and tests. Changed: `routes.ts`, `routes/b1-tip.tsx`, `routes/b1.tsx` (the row below the cards and lessons), `tr.json`, `en.json`, `analytics/events.ts`. The example uses the existing `MarkedText`. `rateCard`, `updateProgress`, and `src/progress/` are not touched.
 - Consequences: Card sessions, lesson exercises, and a game round are independent, so one can wait while another is open. New cards join the game without code changes if their word suits.
 - Date: 2026-12-24 (rules: human, details: architect)
+
+## D62: Less on the card screens, 10 new words a day for everyone
+
+- Context: Feedback of the human after M3b. The first three words on the start of a deck had no clear meaning, the keyboard note helped nobody, and the choice of the daily number was not needed.
+- Decision:
+  - The three words, both keyboard notes, and the choice of the daily number go. The keys keep working.
+  - Everybody gets 10 new words a day, and can add 10 more after them as before. The app ignores the saved `newCardLimit`. The field stays in the saved data, so no new version is needed.
+  - The four rating buttons stand in one row with short names, from "not known" to "easy". The rules of the repeat days stay.
+  - The word game becomes a card with its small picture, as visible as the mini lessons.
+- Consequences: Replaces the choice of the goal in D39 and the three words in D53. The daily goal part of the page is removed. No event changes, because the goal was never sent.
+- Date: 2026-12-25 (human, details: orchestrator)
+
+## D63: The card screen with a second example
+
+- Context: Package M3d. The human approved the mockup, found the rating buttons unequal, doubted the texts under them and the colors of the articles, and left the decision to the orchestrator (2026-12-25).
+- Decision:
+  - **Rating buttons:** the question is "Bildin mi?" / "Did you know it?", and the buttons answer it: "Hayır, Zor, Evet, Kolay" / "No, Hard, Yes, Easy". All four have exactly the same width and height. The practice round has "Hayır" and "Evet".
+  - **No time under the buttons**, also not for screen readers. The user should answer whether the word was known, not plan the repeats. The rules in D34 and D36 stay.
+  - **No colors for der, die, das.** There is no common standard, colors need an explanation, and red, green, and blue already mean something on the buttons. The article has the same size and color as the noun.
+  - **Second example** on every card, a new field in the content:
+
+    ```ts
+    second?: { marked: string; tr: string; en: string };   // "Diese Woche sind alle [Termine] vergeben."
+    ```
+
+    The German sentence is `marked` without the brackets. Nouns with a plural: the plural. Verbs: Präteritum or Perfekt, whichever people really say. Nouns without a plural, plural-only nouns, and all others: another common use. The field is optional in the type until all decks have it, then the validation requires it on every card.
+  - **Präteritum and Perfekt** on two lines with these German labels. `forms` stays as it is, because all 100 values are "Präteritum, Perfekt" with one comma; the validation checks that from now on.
+  - **Turn of the card:** a short real turn, off with `prefers-reduced-motion`.
+- Consequences: Replaces the button texts in D62 and D38. Saved data and events do not change.
+- Date: 2026-12-25 (mockup: human, details: orchestrator)
+
+## D64: Two rating buttons, No and Yes
+
+- Context: The human tried D63 and found that "Hard" and "Easy" do not answer "Did you know it?". Four buttons mixed two questions: known or not, and how hard. Quizlet sorts with two, and the Anki manual allows using only two of its four. There is no solid proof that two buttons teach better; the reason is that they are clear.
+- Decision (human, 2026-12-25):
+  - Every card has two buttons: "Hayır, Evet" / "No, Yes" under "Bildin mi?" / "Did you know it?", as in a practice round. Keys 1 and 2.
+  - `Rating` is `"again" | "good"`. `hard` and `easy` are removed.
+  - **A new card with "Yes" goes to box 3** (back in 7 days instead of 3), because the user knew the word before. This replaces "Easy". "Yes" on a card that was rated before goes up one box, "No" goes to box 1, as in D34. A new card with "No" that is known when it comes back in the same session was not known before, so it keeps the result of "No".
+  - The report has two lines, "Bildim, Bilemedim" / "Knew it, Didn't know". A practice round takes the words with "No", which are now called "Bilemediğin kelimeler" / "Words you didn't know". The note that a round does not change the days (D41) is gone, because the buttons show no days.
+- Consequences: Replaces the ratings in D29, D34, D38, and D63. Boxes, intervals, and the saved data (version 4) do not change; nothing needs a migration. The event `flashcard_rated` keeps its name and sends only `again` or `good`.
+- Date: 2026-12-25
+
+## D65: Menu, "My progress", deck colors, celebrations
+
+- Context: Package M3e. The human approved mockups for phone and desktop on 2026-12-25 and decided the names.
+- Decision:
+  - **Menu with four tabs:** "Ana sayfa, Vatandaşlık testi, Almanca, İlerlemem" / "Home, Citizenship test, German, Progress". "Test" alone could mean a German test, "Citizenship" alone could mean applications and documents.
+    - Phone: fixed at the bottom, four columns of equal width, icon above the name, all names start at the same height. "Vatandaşlık testi" has two lines.
+    - From the width where it fits: in the header, between logo and language, one line, icon beside the name. Nothing at the bottom.
+    - It is one `<nav>` in the page, moved by CSS, not two.
+    - Not shown where the user works through something: deck, mixed deck, game, a single lesson, exam, practice, reading the questions. The route decides, not the state, so nothing jumps. These pages keep their way back.
+    - All pages with the menu lose "Back to home", also About and the legal pages.
+    - Low screens (sideways phones): a row in the header, names without icons. Very large text: two columns, names only.
+  - **Language:** both languages are always visible as "TR | EN", the current one filled. One tap changes. Screen readers hear "Türkçe" and "English". A single "TR" button would hide from English speakers that there is another language.
+  - **Name:** "Almanca B1" / "German B1" instead of "Deutsch B1" in all UI texts. Addresses stay.
+  - **Marked word** in both examples: bold and gold (`gold-ink` in the light theme). Bold stays, so color is not the only sign.
+  - **Page "İlerlemem" / "My progress"** at `/progress`, only from saved data, version 4 stays:
+    - Citizenship test: the last exams (at most 8) as bars with the line at 17, the average of the last three as before, number of wrong questions with a link to the review, link to all results.
+    - B1: known and learning words of all words (stages of D36), lessons done.
+    - "Almanca çalıştığın günler" / "Days you practiced German" in the last 4 weeks, with the same rule as the week on the home page. No box without such days.
+    - No "weak topics": the official catalog has no topics (D19).
+    - Two columns on wide screens. Without data, a short invitation with a way to start, no empty charts.
+    - The week leaves the B1 page and stays on the home page.
+  - **Deck colors:** each of the 9 decks has its own color and a small drawing, in `src`, not in `content`. Names stay readable in both themes; the color never carries meaning alone.
+  - **Celebrations:** only when the daily goal is reached, a lesson is finished for the first time with at least 3 of 5 right, or an exam is passed. Short, no sound, does not block anything, a still picture with `prefers-reduced-motion`, not read by screen readers.
+- Consequences: No new dependency and no change of the saved data. Replaces the header of earlier milestones and the week on the B1 page.
+- Date: 2026-12-25 (human; details by the orchestrator)
+
+## D66: Six more decks, six more lessons
+
+- Context: Package M3f. The human approved the plan on 2026-12-25: 600 words now, 1,000 later. Lessons about Lesen, Hören, and the day of the exam wait for the human's own experience.
+- Decision:
+  - **Decks**, 40 cards each, same model and rules as before (D63), order 10 to 15:
+
+    | Id | TR | EN |
+    |---|---|---|
+    | `meinung` | Fikir ve tartışma | Opinions and discussion |
+    | `menschen` | İnsanlar ve duygular | People and feelings |
+    | `essen` | Yemek ve mutfak | Food and cooking |
+    | `medien` | Medya ve teknoloji | Media and technology |
+    | `umwelt` | Doğa ve çevre | Nature and environment |
+    | `gesellschaft` | Toplum ve siyaset | Society and politics |
+
+  - **Lessons:** Trennbare Verben, Reflexive Verben, Imperativ, Genitiv, lassen und brauchen, Wortbildung. Same model as the other 20 (D56 and following). Rules checked with a grammar source, examples and exercises are our own.
+  - **Pilot first:** the deck `meinung` and the lesson about separable verbs go to the preview. The human reads them before the other 5 and 5 are written.
+  - **No word twice** in all decks. The list from telcwords.com only shows gaps; no translation or sentence comes from it.
+  - **First question on the home page:** heading "Bir soruyla bilgini ölç", because "Kendini dene" sounds translated and "Bilgini kontrol et" could mean checking personal data.
+- Consequences: Loading of the decks and the daily goal with few words left are decided in D67.
+- Date: 2026-12-25 (human; details by the orchestrator)
+
+## D67: Loading 600 to 1,000 cards, the end of the new words, order of the lessons
+
+- Context: The file with all decks is 64 KB compressed with 360 cards, about 107 KB with 600, and 180 KB with 1,000. `/b1` loads it before its buttons and numbers work, although it shows only titles and counts. At 200 KB per second (a slow phone connection) that is 0.3, 0.5, and 0.9 seconds, at 50 KB per second 1.3, 2.1, and 3.6 seconds (calculated, not measured). `isDayDone` needs 10 new cards, which nobody can reach once fewer are left. The lessons get six new ones.
+- Decision 1, loading: **`/b1` no longer loads the cards. The deck page, the mixed deck, and the game still load one file with all decks.**
+  - **`FACTS.decks`** replaces `cardIds` and `deckTitles`. It is made from the deck files at every build (D46), so nothing is kept in step by hand. It has the shape of a deck, so the same functions work with both:
+
+    ```ts
+    // content-facts.ts
+    export type DeckSummary = { id: string; order: number; title: Text; cards: { id: string }[] };
+    FACTS.decks: DeckSummary[];                                   // sorted by order
+    export const CARD_IDS = FACTS.decks.flatMap(({ cards }) => cards);   // { id }[], for all counts over all decks
+
+    // selection.ts: works with ids alone
+    mixDecks<C extends { id: string }>(decks: { order: number; cards: C[] }[], saved): C[]
+    selectCards(cards: { id: string }[], ...)      startSession(deckId, cards: { id: string }[], ...)
+    ```
+
+  - **What each page needs:**
+
+    | Page | Loads |
+    |------|-------|
+    | Home, "My progress", lessons | `FACTS` only, as before |
+    | `/b1`: list, box of today, start of a mixed session | `FACTS` only. This is new |
+    | A deck, mixed deck, report, game | `decks.ts`, all decks in one file |
+
+  - **The game must not bring the cards back to `/b1`:** `GameBox` imports `game-session.ts`, which imports `decks.ts` today. So the round holds its cards: `GameRound = { cards: Card[]; position; guesses }`, `startGame(cards: Card[])`. `gameCard` goes, and `b1-game.tsx` turns the ids of `chooseWords` into cards. `lastWords()` still returns ids, and the events do not change.
+  - **Loading in advance:** once the progress is known, `/b1` imports `components/flashcards.tsx`, which brings the cards, and ignores a failure. After one, the first tap on a deck can reload `/b1` once, and the second tap opens it. A tap then needs only the small files of the page. The import is not in the prerendered HTML.
+  - **Why not `PrefetchPageLinks`:** it also loads the code of the page itself, and if a file fails, React Router reloads the page the user is on, without a tap and in a loop. If the connection drops, the browser shows its error page. Importing the route files instead was tried too: the build then makes four more files, gives warnings, and a tap still needs a request.
+  - **No new loading or error state.** If the file is not there yet, React Router keeps the old page until it is. If it cannot be loaded, React Router reloads the page the user is on once after the tap, and the next tap opens the deck if the connection is back (checked in its code and in Chromium). No rating can be lost, because none was made yet. Once loaded, the cards stay in memory, so decks work without a connection until the next reload, as long as the code of the page was loaded too.
+  - **Not changed:** prerendering, titles, `findDeck`, unknown decks (D32), and components that are used only on card pages and import `decks.ts`.
+  - **Why not one file per deck:** the mixed deck takes cards from all decks, so it would need all files anyway. Only a deck opened directly would gain, and it would need loading and error states, and care that its prerendered text stays.
+  - **Limit:** look at this again when the file is over 200 KB compressed, about 1,100 cards. The lessons keep their own limit of 100 KB (D56).
+- Decision 2, daily goal: **a day is done when nothing is left for today:** `isDayDone` is `due + fresh === 0` from `cardsForToday`, over all decks. `fresh` is already the smaller of "left to the goal" and "never rated".
+
+  | New cards left in all decks | Done when |
+  |---|---|
+  | 10 or more | 10 new cards are rated and none is due, as before |
+  | 4, none rated today | these 4 are rated and none is due |
+  | 0 | the last due card is rated |
+
+  Confetti still comes only when a rating changes the day from open to done, so a day without any cards has none. Extra cards after the goal give no second one. The saved data and the texts stay.
+- Decision 3, lessons: **`order` is the way to learn, 1 to 26, and no longer the number of the topic sheet.** The existing files get new numbers, once, together with the pilot. The other five then only take their free number; gaps are allowed until then.
+
+  | Order | Slug | Group | | Order | Slug | Group |
+  |---|---|---|---|---|---|---|
+  | 1 | `satzbau` | sentences | | 14 | `infinitiv-mit-zu` | sentences |
+  | 2 | `vergangenheit` | verbs | | 15 | **`lassen-und-brauchen`** | verbs |
+  | 3 | **`trennbare-verben`** | verbs | | 16 | `saetze-verbinden` | sentences |
+  | 4 | `zukunft` | verbs | | 17 | `praepositionen` | cases |
+  | 5 | `modalverben` | verbs | | 18 | **`genitiv`** | cases |
+  | 6 | **`imperativ`** | verbs | | 19 | `verben-mit-praepositionen` | verbs |
+  | 7 | `konjunktiv-ii` | verbs | | 20 | **`wortbildung`** | cases |
+  | 8 | `passiv` | verbs | | 21 | `arbeit-und-bewerbung` | topics |
+  | 9 | `faelle-und-pronomen` | cases | | 22 | `gesundheit-und-alltag` | topics |
+  | 10 | **`reflexive-verben`** | verbs | | 23 | `wohnen-umwelt-verkehr` | topics |
+  | 11 | `adjektive` | cases | | 24 | `reisen-medien-beziehungen` | topics |
+  | 12 | `relativsaetze` | sentences | | 25 | `schreiben` | writing-speaking |
+  | 13 | `nebensaetze` | sentences | | 26 | `sprechen` | writing-speaking |
+
+  - **Reasons:** separable verbs after the past, because of "angerufen"; the imperative before the polite Konjunktiv II; reflexive verbs after the cases ("mich", "mir") and before "sich freuen auf"; lassen and brauchen after the infinitive with "zu"; the genitive after the prepositions ("wegen", "trotz"). The existing lessons keep their order among themselves.
+  - **Wortbildung** goes to `cases`, because endings like "-ung" and "-keit" decide the article. A group of its own would have one lesson. So the heading of `cases` is now "Nouns, adjectives, prepositions" (TR "İsimler, sıfatlar, edatlar"); the key stays.
+  - **Users with finished lessons** keep all of them, because they are saved by slug. The next lesson on the home and B1 pages is the first open one, so it can be a new one further up. Who has done all 20 sees "20 / 26" and "Trennbare Verben". No migration.
+- **Fixed numbers:** `src` and `scripts` have none for 9 decks, 360 cards, or 20 lessons. `validate-decks.ts` allows 30 to 50 cards per deck and any number of decks. `validate-tips.ts` allows any unique `order` from 1. Only these must be touched:
+  - `deck-picture.tsx`: a color and a drawing per deck. `deck-picture.test.tsx` fails for every deck without one, so they come in the same commit as the deck, or before it with a changed test.
+  - Tests: `game.test.ts` (360, 316, 22), `home.test.tsx` ("/ 360" and the width), `daily-goal.test.tsx` (counts on 9 decks). They should calculate from the content, because the number changes with the pilot and again with the last decks.
+  - `game.test.ts` also fails if two words of the game share meaning, kind of word, and length. With 600 cards that is more likely. Then the meaning gets a short addition in brackets, the test stays.
+- **Tests must prove:**
+  1. `/b1` works while `decks.ts` throws on import, like the test for the home page, including the list, the box, and starting a mixed session.
+  2. In the build, neither `b1/index.html` in both languages nor any file it loads at the start contains a card's example sentence.
+  3. `FACTS.decks` equals `DECKS` in ids, order, titles, and card ids, and a mixed session chosen from either has the same cards.
+  4. `isDayDone` with 10, 4, and 0 new cards left, with and without due cards; confetti once, and none for extra cards or for opening the page.
+  5. The next lesson for nobody done, some done, and the old 20 done; `order` unique.
+- Files:
+  - `frontend-dev`: `scripts/content-facts.ts`; `src/content-facts.ts`; `src/b1/`: `selection.ts`, `start-session.ts`, `game-session.ts`, `decks.ts` (comment), `tip.ts` (comment on `order`); `src/components/`: `mixed-cards.tsx`, `deck-link.tsx`, `game-result.tsx`, `home-today.tsx`, `my-progress.tsx`, `tip-view.tsx`, `deck-picture.tsx`; `src/routes/`: `b1.tsx`, `b1-game.tsx`; the tests that this breaks.
+  - `content-engineer`: `order` in 18 existing lessons as in the table (only `satzbau` and `vergangenheit` keep theirs), the new decks and lessons, nothing in `src`.
+- Consequences: Replaces "Loading" in D32 for `/b1`, the shape of the round in D61, and the meaning of `order` in D54. The first opening of `/b1` no longer grows with the number of cards, apart from their ids. A deck opened directly does grow, up to the limit above.
+- Date: 2026-12-25 (architect)
+
+## D68: Lower menu on phones
+
+- Context: The human finds the menu at the bottom too high since "Vatandaşlık testi" has two lines (72px).
+- Decision:
+  - All names have one line. The four tabs keep equal widths. "Vatandaşlık testi" may be a little wider than its tab, because the names beside it are short. Measured at 375px: 101px in a tab of 94px, 13px free on the left and 17px on the right.
+  - Height about 52px instead of 72px, tap area at least 44px. Below 360px the names are a little smaller (11px).
+  - The menu moves into the header below 20rem instead of 18rem, so with large text, before the names could touch.
+  - Only with wider letter spacing (WCAG 1.4.12) does the long name break into two lines, and the menu is then higher.
+  - Not chosen: a shorter name ("Test" and "Vatandaşlık" are unclear, D65), icons without names (hard to guess), tabs of different width (looks uneven), a menu that hides while scrolling (moves, and is harder to find).
+- Consequences: Replaces "Vatandaşlık testi has two lines" of D65 for phones. The rest of D65 stays.
+- Date: 2026-12-25 (request of the human; solution by the orchestrator)

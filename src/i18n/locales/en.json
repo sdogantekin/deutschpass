@@ -4,12 +4,18 @@
   "loading": "Loading…",
   "start": "Start",
   "backLink": {
-    "home": "Back to the home page",
-    "b1": "Back to Deutsch B1"
+    "b1": "Back to German B1"
   },
   "path": {
     "label": "Page path",
     "home": "Home"
+  },
+  "menu": {
+    "label": "Main menu",
+    "home": "Home",
+    "test": "Citizenship test",
+    "b1": "German",
+    "progress": "Progress"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -70,12 +76,6 @@
     "new_one": "{{count}} new word",
     "new_other": "{{count}} new words"
   },
-  "dailyGoal": {
-    "perDay": "{{goal}} new words a day",
-    "label": "Number of new words",
-    "hint": "Cards to repeat come on top.",
-    "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
-  },
   "streak_one": "You practiced on {{count}} day",
   "streak_other": "You practiced {{count}} days in a row",
   "states": {
@@ -117,8 +117,8 @@
       "title": "Deutschpass: prepare for German citizenship",
       "description": "Free practice for the German citizenship test (Einbürgerungstest) and the German B1 exam, with support in English. No sign-up.",
       "heading": "Prepare for German citizenship in English",
-      "text": "Practice the official test questions with explanations in English, and improve your B1 German.",
-      "free": "Free. No account.",
+      "text": "Practice the official citizenship test questions with explanations in English, and improve your B1 German.",
+      "free": "Free. No sign-up needed.",
       "sections": {
         "test": "Official questions, explained in English. You pass with 17 of 33.",
         "b1": "Learn words with cards, and rules with mini lessons."
@@ -331,9 +331,9 @@
       "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "Deutsch B1: flashcards and mini lessons | Deutschpass",
+      "title": "German B1: flashcards and mini lessons | Deutschpass",
       "description": "Vocabulary flashcards by topic and mini lessons for the German B1 exam, explained in English.",
-      "heading": "Deutsch B1",
+      "heading": "German B1",
       "streak_one": "{{count}} day",
       "streak_other": "{{count}} days in a row",
       "week": {
@@ -357,9 +357,6 @@
     "deck": {
       "title": "{{deck}}: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
-      "words_one": "{{count}} word",
-      "words_other": "{{count}} words",
-      "firstWords": "Your first words",
       "progress": {
         "started": "{{number}} / {{total}} words",
         "startedSpoken": "You have started {{number}} of {{total}} words.",
@@ -389,14 +386,12 @@
       "finished": "Cards finished: {{number}} of {{total}}.",
       "repeat": "You are repeating this card.",
       "flip": "Show answer",
-      "keys": "With a keyboard: the space key shows the answer, and the keys 1 to 4 rate the card.",
       "pos": {
         "noun": "Noun",
         "verb": "Verb",
         "adj": "Adjective",
         "adv": "Adverb",
-        "phrase": "Phrase",
-        "other": "Other"
+        "phrase": "Phrase"
       },
       "plural": "Plural",
       "only": {
@@ -404,27 +399,22 @@
         "plural": "Plural only"
       },
       "meaning": "Meaning",
-      "past": "Past tense",
-      "question": "Did you remember the meaning?",
-      "ratings": {
-        "again": "Not remembered",
-        "hard": "Hard",
-        "good": "Remembered",
-        "easy": "Very easy"
+      "forms": {
+        "preterite": "Präteritum",
+        "perfect": "Perfekt"
       },
-      "back": {
-        "session": "again in this session",
-        "tomorrow": "again tomorrow",
-        "days": "again in {{number}} days"
+      "question": "Did you know it?",
+      "ratings": {
+        "again": "No",
+        "good": "Yes"
       },
       "report": {
         "heading": "Session finished",
         "cards_one": "{{deck}}: {{count}} card",
         "cards_other": "{{deck}}: {{count}} cards",
-        "remembered": "Remembered",
-        "hard": "Hard",
-        "again": "Not remembered",
-        "hardWords": "Words that were hard for you",
+        "remembered": "Knew it",
+        "again": "Didn't know",
+        "hardWords": "Words you didn't know",
         "tomorrow_zero": "No cards to repeat tomorrow.",
         "tomorrow_one": "{{count}} card to repeat tomorrow.",
         "tomorrow_other": "{{count}} cards to repeat tomorrow.",
@@ -434,15 +424,11 @@
         "toMixed": "Continue with the mixed deck"
       },
       "practice": {
-        "start_one": "Practice the hard word again",
-        "start_other": "Practice the {{count}} hard words again",
-        "note": "This is only practice. It does not change when your cards come back.",
-        "again": "again in this round",
-        "good": "done for this round",
-        "keys": "With a keyboard: the space key shows the answer, and the keys 1 and 2 rate the card.",
+        "start_one": "Practice the word you didn't know",
+        "start_other": "Practice the {{count}} words you didn't know",
         "done": "Practice finished",
-        "words_one": "You practiced the hard word again. Its repeat day did not change.",
-        "words_other": "You practiced the {{count}} hard words again. Their repeat days did not change.",
+        "words_one": "You practiced the word you didn't know.",
+        "words_other": "You practiced the {{count}} words you didn't know.",
         "tomorrow_one": "{{count}} card is waiting tomorrow.",
         "tomorrow_other": "{{count}} cards are waiting tomorrow."
       }
@@ -451,12 +437,15 @@
       "title": "Mixed deck: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards from all topics, mixed. With English translations and example sentences.",
       "heading": "Mixed deck",
-      "intro": "Words from all topics, mixed."
+      "intro": "Words from all topics, mixed.",
+      "allStarted": "You have started all cards. Each card comes back when it is time to repeat it."
     },
     "game": {
       "title": "German word game: guess B1 words letter by letter | Deutschpass",
       "description": "Guess German words for B1 letter by letter from their meaning. 5 words in each round, all with an example sentence and its translation.",
       "heading": "Word game",
+      "short": "Find the word from its meaning",
+      "play": "Play",
       "intro": "Look at the meaning and find the German word, letter by letter.",
       "position": "Word {{number}} of {{total}}",
       "length_one": "{{count}} letter",
@@ -483,7 +472,7 @@
       "groups": {
         "sentences": "Building sentences",
         "verbs": "Verbs and tenses",
-        "cases": "Cases, adjectives, prepositions",
+        "cases": "Nouns, adjectives, prepositions",
         "topics": "Everyday topics",
         "writing-speaking": "Writing and speaking"
       },
@@ -493,7 +482,7 @@
       "start": "Start the lesson"
     },
     "tip": {
-      "title": "{{tip}} | Deutsch B1 | Deutschpass",
+      "title": "{{tip}} | German B1 | Deutschpass",
       "description": "{{description}}",
       "trick": "Key trick",
       "mistake": "Common mistake",
@@ -541,12 +530,31 @@
         "again": "Try again"
       }
     },
+    "progress": {
+      "title": "My progress | Deutschpass",
+      "description": "Your progress in the German citizenship test and in German B1: exam results, words, mini lessons, and days.",
+      "heading": "My progress",
+      "empty": "Your results will appear here. Where would you like to start?",
+      "exams": "Your last exams",
+      "pass": "Pass",
+      "exam": "{{date}}: {{score}}, {{result}}",
+      "wrong_one": "Review {{count}} wrong question",
+      "wrong_other": "Review {{count}} wrong questions",
+      "results": "All results",
+      "words": "Words",
+      "known": "You know: {{number}}",
+      "learning": "Learning: {{number}}",
+      "days": "Days you practiced German",
+      "practiced_one": "{{count}} day in the last 4 weeks",
+      "practiced_other": "{{count}} days in the last 4 weeks",
+      "daysSpoken": "You practiced on: {{days}}"
+    },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
       "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
-      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards and mini lessons for Deutsch B1.",
+      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards and mini lessons for German B1.",
       "requirementsHeading": "Requirements for citizenship",
       "requirements": "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.",
       "bamf": "Official information: BAMF (in German)",

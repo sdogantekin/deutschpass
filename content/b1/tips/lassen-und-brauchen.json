@@ -1,0 +1,192 @@
+{
+  "slug": "lassen-und-brauchen",
+  "group": "verbs",
+  "order": 15,
+  "status": "draft",
+  "title": {
+    "tr": "lassen ve brauchen: iki pratik fiil",
+    "en": "lassen and brauchen: two useful verbs"
+  },
+  "description": {
+    "tr": "Bir işi yaptırmak, izin vermek ve “gerek yok” demek.",
+    "en": "Having something done, letting someone do something, and saying “no need”."
+  },
+  "trick": {
+    "tr": "Bir işi başkasına yaptırırken “-tır” ekinin işini Almancada [lassen] yapar: kestirmek [schneiden lassen], tamir ettirmek [reparieren lassen].",
+    "en": "English says “I get my hair cut”. In German, [lassen] does this job: [Ich lasse mir die Haare schneiden]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Bir işi yaptırmak", "en": "Having something done" },
+      "text": {
+        "tr": "İşi sen değil, başkası yapıyorsa [lassen] kullan. [lassen] çekilir ([du lässt, er lässt]), asıl fiil yalın haliyle sona gider, [zu] almaz.",
+        "en": "If someone else does the job for you, use [lassen]. It changes with the person ([du lässt, er lässt]), and the main verb goes to the end in its basic form, without [zu]."
+      },
+      "examples": [
+        {
+          "de": "Wir [lassen] das Auto in der Werkstatt [prüfen].",
+          "tr": "Arabayı serviste kontrol ettiriyoruz.",
+          "en": "We're having the car checked at the garage."
+        },
+        {
+          "de": "Ich [lasse] mir morgen die Haare [schneiden].",
+          "tr": "Yarın saçımı kestiriyorum.",
+          "en": "I'm getting my hair cut tomorrow."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "İzin vermek ve bırakmak", "en": "Letting and leaving" },
+      "text": {
+        "tr": "[lassen] iki şey daha anlatır: birinin bir şey yapmasına izin vermek ve bir şeyi olduğu yerde ya da olduğu gibi bırakmak.",
+        "en": "[lassen] has two more meanings: to let someone do something, and to leave something where it is or as it is."
+      },
+      "table": {
+        "columns": ["Deutsch", {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["schlafen lassen", {"tr": "uyumasına izin vermek", "en": "to let someone sleep"}],
+          ["zu Hause lassen", {"tr": "evde bırakmak", "en": "to leave at home"}],
+          ["in Ruhe lassen", {"tr": "rahat bırakmak", "en": "to leave alone"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Sie [lässt] ihren Sohn allein zur Schule [gehen].",
+          "tr": "Oğlunun okula tek başına gitmesine izin veriyor.",
+          "en": "She lets her son go to school on his own."
+        },
+        {
+          "de": "[Lass] das Fenster bitte [offen]!",
+          "tr": "Pencereyi açık bırak lütfen!",
+          "en": "Please leave the window open!"
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Perfekt: [lassen] mi, [gelassen] mi?",
+        "en": "Perfekt: [lassen] or [gelassen]?"
+      },
+      "text": {
+        "tr": "Yanında başka bir fiil varsa [lassen] değişmeden sonda kalır. Tek başınaysa, yani “bırakmak” demekse, [gelassen] olur.",
+        "en": "With another verb, [lassen] stays as it is at the end. On its own, when it means “to leave”, it becomes [gelassen]."
+      },
+      "examples": [
+        {
+          "de": "Ich [habe] mein Fahrrad [reparieren lassen].",
+          "tr": "Bisikletimi tamir ettirdim.",
+          "en": "I had my bike repaired."
+        },
+        {
+          "de": "Ich [habe] meinen Schirm im Büro [gelassen].",
+          "tr": "Şemsiyemi ofiste bıraktım.",
+          "en": "I left my umbrella at the office."
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "“Gerek yok”: [nicht brauchen] + [zu]",
+        "en": "“No need”: [nicht brauchen] + [zu]"
+      },
+      "text": {
+        "tr": "[nicht brauchen] ile [zu], [nicht müssen] ile aynı anlama gelir. Bir de [nur] ile kullanılır: “-mesi yeterli”. “Gerekiyor” derken ise [müssen] kullanılır.",
+        "en": "[nicht brauchen] with [zu] means the same as [nicht müssen]. It also works with [nur]: “you only need to”. To say that something is necessary, use [müssen]."
+      },
+      "examples": [
+        {
+          "de": "Du [brauchst] heute [nicht zu kochen].",
+          "tr": "Bugün yemek yapmana gerek yok.",
+          "en": "You don't need to cook today."
+        },
+        {
+          "de": "Sie [brauchen nur] hier [zu unterschreiben].",
+          "tr": "Burayı imzalamanız yeterli.",
+          "en": "You only need to sign here."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Morgen lasse ich die Waschmaschine [zu reparieren].",
+    "right": "Morgen lasse ich die Waschmaschine [reparieren].",
+    "why": {
+      "tr": "[lassen] ile ikinci fiil [zu] almaz, [müssen] ve [können] ile olduğu gibi. [zu], [nicht brauchen] ile gelir.",
+      "en": "After [lassen], the second verb has no [zu], just as after [müssen] and [können]. You need [zu] with [nicht brauchen]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "lassen-und-brauchen-1",
+      "kind": "gap",
+      "de": "Meine Mutter ___ ihre Brille reparieren.",
+      "answer": "lässt",
+      "distractors": ["lasst", "lasse"],
+      "meaning": {
+        "tr": "Annem gözlüğünü tamir ettiriyor.",
+        "en": "My mother is having her glasses repaired."
+      },
+      "explanation": {
+        "tr": "[meine Mutter] = [sie], biçimi [lässt] olur. [lasst] ise [ihr] içindir.",
+        "en": "[meine Mutter] is [sie], so the form is [lässt]. The form [lasst] is for [ihr]."
+      }
+    },
+    {
+      "id": "lassen-und-brauchen-2",
+      "kind": "gap",
+      "de": "Du brauchst mich nicht ___, ich nehme den Bus.",
+      "hint": "abholen",
+      "answer": "abzuholen",
+      "distractors": ["zu abholen", "abgeholt"],
+      "meaning": {
+        "tr": "Beni almana gerek yok, otobüse bineceğim.",
+        "en": "You don't need to pick me up, I'll take the bus."
+      },
+      "explanation": {
+        "tr": "[nicht brauchen] ile [zu] gelir. [abholen] ayrılan bir fiildir, [zu] araya girer: [abzuholen].",
+        "en": "With [nicht brauchen], you need [zu]. [abholen] is separable, so [zu] goes in the middle: [abzuholen]."
+      }
+    },
+    {
+      "id": "lassen-und-brauchen-3",
+      "kind": "mistake",
+      "wrong": "Ich habe mir gestern die Haare schneiden [gelassen].",
+      "right": "Ich habe mir gestern die Haare schneiden [lassen].",
+      "meaning": { "tr": "Dün saçımı kestirdim.", "en": "I got my hair cut yesterday." },
+      "explanation": {
+        "tr": "Yanında ikinci bir fiil var: [schneiden]. O zaman [lassen] Perfekt'te de değişmez.",
+        "en": "There is a second verb: [schneiden]. Then [lassen] does not change, not even in the Perfekt."
+      }
+    },
+    {
+      "id": "lassen-und-brauchen-4",
+      "kind": "build",
+      "right": [
+        "wir | lassen | die Heizung | morgen | prüfen.",
+        "wir | lassen | morgen | die Heizung | prüfen.",
+        "morgen | lassen | wir | die Heizung | prüfen.",
+        "die Heizung | lassen | wir | morgen | prüfen."
+      ],
+      "meaning": {
+        "tr": "Yarın kaloriferi kontrol ettiriyoruz.",
+        "en": "We are having the heating checked tomorrow."
+      },
+      "explanation": {
+        "tr": "[lassen] 2. sırada durur, [prüfen] yalın haliyle en sona gider.",
+        "en": "[lassen] stands in second place, and [prüfen] goes to the very end in its basic form."
+      }
+    },
+    {
+      "id": "lassen-und-brauchen-5",
+      "kind": "reply",
+      "de": "Soll ich etwas zu essen mitbringen?",
+      "answer": "Nein, du brauchst nichts mitzubringen.",
+      "distractors": ["Nein, du brauchst nichts zu mitbringen.", "Nein, du brauchst nichts mitgebracht."],
+      "meaning": { "tr": "Yiyecek bir şey getireyim mi?", "en": "Should I bring something to eat?" },
+      "explanation": {
+        "tr": "[nichts brauchen] burada “gerek yok” demektir ve [zu] ister. [mitbringen] fiilinde [zu] araya girer: [mitzubringen].",
+        "en": "With [nichts], [brauchen] means “no need”, and it takes [zu]. In [mitbringen], [zu] goes in the middle: [mitzubringen]."
+      }
+    }
+  ]
+}

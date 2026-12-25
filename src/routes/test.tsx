@@ -2,7 +2,6 @@ import type { MouseEvent, ReactNode } from "react";
 import { Link, useLocation, type MetaArgs } from "react-router";
 import { closePracticeSession } from "../citizenship/practice-session";
 import { countAnswered, countWrong } from "../citizenship/stats";
-import { BackLink } from "../components/back-link";
 import { ButtonLink } from "../components/button-link";
 import { MainLink } from "../components/main-link";
 import { PageHeading } from "../components/page-heading";
@@ -28,7 +27,6 @@ export default function Test() {
 
   return (
     <>
-      <BackLink to="home" />
       <PageHeading>{t("pages.test.heading")}</PageHeading>
       <p lang="de" className="mt-1 text-muted">
         {t("pages.test.german")}

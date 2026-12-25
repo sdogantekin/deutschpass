@@ -19,6 +19,16 @@ vi.mock("../../src/b1/decks", () => ({
   },
   findDeck: (id: string) => decks.find((deck) => deck.id === id),
 }));
+vi.mock("../../src/content-facts", async (original) => {
+  const facts = await original<typeof import("../../src/content-facts")>();
+  return {
+    ...facts,
+    FACTS: { ...facts.FACTS, decks },
+    get CARD_IDS() {
+      return decks.flatMap(({ cards }) => cards);
+    },
+  };
+});
 
 const KEY = "deutschpass.progress";
 const TODAY = "2026-03-10";
@@ -53,13 +63,13 @@ afterEach(() => {
 });
 
 /** Opens the page with a new copy of the app, like a real page load. */
-async function open(url: string) {
+async function open(url: string, slow?: { file: string; until: Promise<null> }) {
   cleanup();
   vi.resetModules();
   ({ track } = await import("../../src/analytics"));
   vi.mocked(track).mockClear();
   const { openApp } = await import("../app");
-  return openApp(url);
+  return openApp(url, slow);
 }
 
 const save = (progress: Partial<Progress>) =>
@@ -107,7 +117,7 @@ test.each([
   expect(box()).toEqual(texts);
   expect(
     screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent),
-  ).toEqual([title, url === "/tr/b1" ? "Mini dersler" : "Mini lessons", choose]);
+  ).toEqual([title, ...(url === "/tr/b1" ? ["Mini dersler", "Kelime oyunu"] : ["Mini lessons", "Word game"]), choose]);
   expect(track).not.toHaveBeenCalled();
 });
 
@@ -131,8 +141,7 @@ test.each<[string, Partial<Progress>, string[], number | null]>([
     "some done",
     {
       cards: { ...later("eins-001"), "zwei-001": { box: 1, due: TODAY } },
-      cardDay: { day: TODAY, newCards: 3, streak: 1 },
-      newCardLimit: 5,
+      cardDay: { day: TODAY, newCards: 8, streak: 1 },
       ...done(3),
     },
     ["Today: 3 / 6 cards", "Left: 2 new words, 1 to repeat", "Continue"],
@@ -163,7 +172,7 @@ test.each<[string, Partial<Progress>, string[], number | null]>([
   [
     "all cards started, all done",
     { cards: later(...ALL), ...done(7) },
-    ["Today: 7 / 7 cards", "Done for today"],
+    ["Today: 7 / 7 cards", "You have finished today's cards!"],
     100,
   ],
   [
@@ -190,7 +199,10 @@ test("in Turkish, only new words of today are one line, with a due card there ar
 
 test("the bar moves on with each card, also beyond the goal", async () => {
   decks[0] = deck("eins", 1, 20, "Ekmek", "Bread");
-  save({ newCardLimit: 5, cards: { "zwei-001": { box: 1, due: TODAY } } });
+  save({
+    cards: { "zwei-001": { box: 1, due: TODAY } },
+    cardDay: { day: TODAY, newCards: 5, streak: 1 },
+  });
   const router = await open(LIST);
   const todayAfter = async (keys: string) => {
     if (keys) {
@@ -203,11 +215,11 @@ test("the bar moves on with each card, also beyond the goal", async () => {
   expect(await todayAfter("")).toBe("Today: 6 cards");
   await press("Start");
   expect(await todayAfter(" 1")).toBe("Today: 1 / 6 cards");
-  expect(await todayAfter(" 3 3 3 3 3")).toBe("Today: 6 / 6 cards");
+  expect(await todayAfter(" 2 2 2 2 2")).toBe("Today: 6 / 6 cards");
   expect(box().slice(1)).toEqual(["You have finished today's cards!", "Continue"]);
-  expect(await todayAfter(" 4")).toBe("Today: 6 / 6 cards"); // the first card again
+  expect(await todayAfter(" 2")).toBe("Today: 6 / 6 cards"); // the first card again
   await press("Study 10 more new words");
-  expect(await todayAfter(" 3 3")).toBe("Today: 8 / 8 cards");
+  expect(await todayAfter(" 2 2")).toBe("Today: 8 / 8 cards");
   expect(box().slice(1)).toEqual(["You have finished today's cards!", "Continue"]);
 });
 
@@ -220,7 +232,7 @@ test("a double click on the link to this page does not start a session", async (
 });
 
 test("one press starts the session, and the events name the deck of each card", async () => {
-  save({ cards: { "zwei-001": { box: 1, due: TODAY } }, newCardLimit: 5 });
+  save({ cards: { "zwei-001": { box: 1, due: TODAY } } });
   const router = await open(LIST);
   await press("Start");
   expect(router.state.location.pathname).toBe(MIXED);
@@ -235,7 +247,7 @@ test("one press starts the session, and the events name the deck of each card", 
     const title = id.startsWith("eins") ? "Bread" : "Milk";
     expect(heading().textContent).toMatch(new RegExp(`^Noun ${title} das Wort ${id}`));
     const sent = events().length;
-    await user.keyboard(" 3");
+    await user.keyboard(" 2");
     expect(events()[sent]).toEqual([
       "flashcard_rated",
       { deck_id: id.slice(0, 4), rating: "good", is_new: id !== "zwei-001" },
@@ -254,7 +266,7 @@ test("one press starts the session, and the events name the deck of each card", 
   wait();
   await user.click(screen.getByRole("link", { name: "See all decks" }));
   expect(router.state.location.pathname).toBe(LIST);
-  expect(box()).toEqual(["Today: 5 / 5 cards", "Done for today"]);
+  expect(box()).toEqual(["Today: 5 / 5 cards", "You have finished today's cards!"]);
 });
 
 test("the box offers extra cards after the goal, also after a finished session", async () => {
@@ -268,7 +280,7 @@ test("the box offers extra cards after the goal, also after a finished session",
       [STARTED, { deck_id: "mixed", due_count: 0, new_count: count, beyond_goal: true }],
     ]);
     expect(screen.getByText(`Cards finished: 0 of ${count}.`)).toBeDefined();
-    await user.keyboard(" 3".repeat(count));
+    await user.keyboard(" 2".repeat(count));
     expect(heading().textContent).toBe("Session finished");
     await act(() => router.navigate(LIST));
   }
@@ -282,7 +294,6 @@ test("/b1/mixed never starts by itself, and has the same start as a deck", async
   for (const text of ["Words from all topics, mixed.", "1 / 5 words", "You have started 1 of 5 words."]) {
     expect(screen.getByText(text)).toBeDefined();
   }
-  expect(screen.queryByText("Your first words")).toBeNull();
   expect(track).not.toHaveBeenCalled();
   await press("Study today's 5 cards");
   expect(events()).toEqual([
@@ -293,17 +304,12 @@ test("/b1/mixed never starts by itself, and has the same start as a deck", async
 
 test("a start on /b1/mixed also takes its new cards from different decks", async () => {
   await open(MIXED);
-  // The first words are those of the session.
-  expect(heading().textContent).toBe("Your first words");
-  expect(
-    [...document.querySelectorAll("main li[lang=de]")].map((word) => word.textContent),
-  ).toEqual(["das Wort eins-001", "das Wort zwei-001", "das Wort eins-002"]);
   expect(screen.getByRole("main").textContent).not.toMatch(/\d+ \/ \d+/);
   expect(screen.queryByText(/^5 words/)).toBeNull();
   await press("Start with the first 5 words");
   for (const id of ["eins-001", "zwei-001", "eins-002"]) {
     expect(heading().textContent).toContain(id);
-    await user.keyboard(" 3");
+    await user.keyboard(" 2");
   }
 });
 
@@ -316,6 +322,55 @@ test("a press on the button stays on the list if no cards are left by then", asy
   await press("Start");
   expect(router.state.location.pathname).toBe(LIST);
   expect(track).not.toHaveBeenCalled();
+});
+
+function slowPage(file: string) {
+  let finish!: () => void;
+  const until = new Promise<null>((resolve) => (finish = () => resolve(null)));
+  return { slow: { file, until }, finish: () => act(async () => finish()) };
+}
+/** The texts of the box and of every deck. */
+const texts = () => [
+  box(),
+  ...[...document.querySelectorAll("li:has(h3)")].map((item) =>
+    [...item.querySelectorAll("a, p")].map(({ textContent }) => textContent),
+  ),
+];
+
+test("on a slow connection, only the tapped deck shows that it loads", async () => {
+  const { slow, finish } = slowPage("routes/b1-deck.tsx");
+  save({ cards: { "zwei-001": { box: 1, due: TODAY } } });
+  const router = await open(LIST, slow);
+  const before = texts();
+  expect(before[2]).toEqual(["Milk", "Words practiced: 1 / 2", "1 to repeat"]);
+  await user.click(screen.getByRole("link", { name: "Milk" }));
+  expect(router.state.location.pathname).toBe(LIST);
+  expect(texts()).toEqual([before[0], before[1], ["Milk Loading…", "Loading…", "1 to repeat"]]);
+  const link = screen.getByRole("link", { name: "Milk Loading…" }); // heard once
+  expect(document.activeElement).toBe(link);
+  expect(link.closest("li")!.querySelector("p")!.getAttribute("aria-hidden")).toBe("true");
+  await finish();
+  expect(router.state.location.pathname).toBe("/en/b1/cards/zwei");
+});
+
+test.each<[string, Partial<Progress>, string]>([
+  ["first", {}, "Start"],
+  ["later", { cards: later("eins-001"), ...done(1) }, "Continue"],
+  ["extra", { cardDay: GOAL_REACHED }, "Study 5 more new words"],
+])("on a slow connection, the button of the box shows that it loads: %s", async (_, progress, name) => {
+  const { slow, finish } = slowPage("routes/b1-mixed.tsx");
+  save(progress);
+  const router = await open(LIST, slow);
+  const before = texts();
+  expect(button(name).dataset.other).toBe("Loading…");
+  await press(name);
+  expect(texts()).toEqual([[...before[0].slice(0, -1), "Loading…"], ...before.slice(1)]);
+  expect(button("Loading…").dataset.other).toBe(name); // keeps the size
+  await press("Loading…"); // it takes long, so once more
+  expect(button("Loading…").dataset.other).toBe(name);
+  await finish();
+  expect(router.state.location.pathname).toBe(MIXED);
+  expect(events().map(([event]) => event)).toEqual([STARTED]);
 });
 
 test("/b1/mixed with the goal reached, and with nothing left", async () => {
@@ -334,7 +389,7 @@ test("/b1/mixed with the goal reached, and with nothing left", async () => {
 test("a running session goes on from the box, without a new event", async () => {
   const router = await open(LIST);
   await press("Start");
-  await user.keyboard(" 3 ");
+  await user.keyboard(" 2 ");
   await act(() => router.navigate(LIST));
   expect(box()).toEqual([
     "Today: 1 / 5 cards",
@@ -352,7 +407,7 @@ test("a deck session replaces the mixed one, and the other way round", async () 
   const router = await open(LIST);
   await press("Start");
   await act(() => router.navigate("/en/b1/cards/zwei"));
-  expect(heading().textContent).toBe("Your first words");
+  expect(button("Start with the first 2 words")).toBeDefined();
   await press(START);
   expect(heading().textContent).toMatch(/^Noun das Wort zwei-001/); // no deck title
 
@@ -360,7 +415,7 @@ test("a deck session replaces the mixed one, and the other way round", async () 
   expect(button("Start")).toBeDefined();
   await press("Start");
   await act(() => router.navigate("/en/b1/cards/zwei"));
-  expect(heading().textContent).toBe("Your first words");
+  expect(button("Start with the first 2 words")).toBeDefined();
   expect(events().map(([, properties]) => (properties as { deck_id: string }).deck_id)).toEqual([
     "mixed", "zwei", "mixed",
   ]);
@@ -369,7 +424,7 @@ test("a deck session replaces the mixed one, and the other way round", async () 
 test("a reload ends the session, but the ratings are saved", async () => {
   await open(LIST);
   await press("Start");
-  await user.keyboard(" 3 3");
+  await user.keyboard(" 2 2");
   await open(MIXED);
   expect(button("Study 3 new words")).toBeDefined();
   expect(Object.keys(saved().cards)).toEqual(["eins-001", "zwei-001"]);
@@ -379,9 +434,9 @@ test("a reload ends the session, but the ratings are saved", async () => {
 test("a language switch keeps the session and changes the deck title", async () => {
   const router = await open(LIST);
   await press("Start");
-  await user.keyboard(" 3 ");
+  await user.keyboard(" 2 ");
   wait();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   expect(router.state.location.pathname).toBe("/tr/b1/mixed");
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Karışık deste");
   expect(screen.getByText("Tamamlanan kart: 1 / 5.")).toBeDefined();
@@ -392,13 +447,13 @@ test("a language switch keeps the session and changes the deck title", async () 
 test("the cards stay after midnight, and each rating counts for its day", async () => {
   await open(LIST);
   await press("Start");
-  await user.keyboard(" 3");
+  await user.keyboard(" 2");
   goToTime("2026-03-11T00:01");
   expect(screen.getByText("Cards finished: 1 of 5.")).toBeDefined();
-  await user.keyboard(" 3");
+  await user.keyboard(" 2");
   expect(saved().cards).toEqual({
-    "eins-001": { box: 2, due: "2026-03-13" },
-    "zwei-001": { box: 2, due: "2026-03-14" },
+    "eins-001": { box: 3, due: "2026-03-17" },
+    "zwei-001": { box: 3, due: "2026-03-18" },
   });
   expect(saved().cardDay).toEqual({ day: "2026-03-11", newCards: 1, streak: 2 });
 });
@@ -411,7 +466,7 @@ test("a card that another tab has rated counts once", async () => {
     cardDay: { day: TODAY, newCards: 1, streak: 1 },
   });
   expect(heading().textContent).toContain("eins-001");
-  await user.keyboard(" 4");
+  await user.keyboard(" 2");
   expect(saved().cards).toEqual(later("eins-001"));
   expect(saved().cardDay!.newCards).toBe(1);
 });

@@ -1,0 +1,204 @@
+{
+  "slug": "trennbare-verben",
+  "group": "verbs",
+  "order": 3,
+  "status": "draft",
+  "title": { "tr": "Trennbare Verben: ayrılan fiiller", "en": "Trennbare Verben: separable verbs" },
+  "description": {
+    "tr": "anrufen, aufstehen gibi fiiller ne zaman ikiye ayrılır, ne zaman tek kelime kalır?",
+    "en": "When verbs like anrufen and aufstehen split in two, and when they stay one word."
+  },
+  "trick": {
+    "tr": "Fiili sesli söyle. [ankommen] derken [an] vurgulanır, bu fiil ayrılır. [bekommen] derken [be] vurgulanmaz, bu fiil ayrılmaz.",
+    "en": "Say the verb out loud. In [ankommen], you stress [an], so it separates. In [bekommen], you do not stress [be], so it stays one word."
+  },
+  "rules": [
+    {
+      "title": { "tr": "Ön ek cümlenin sonuna gider", "en": "The prefix goes to the end" },
+      "text": {
+        "tr": "Çekimli fiil yerinde kalır, baştaki ek cümlenin en sonuna gider. Sorularda ve “getir!” gibi isteklerde de öyle. Ek, fiilin anlamını değiştirir.",
+        "en": "The verb that changes with the person keeps its place, the prefix goes to the very end. Questions and requests work the same way. The prefix changes the meaning."
+      },
+      "table": {
+        "columns": [{"tr": "Ek", "en": "Prefix"}, {"tr": "Fiil", "en": "Verb"}, {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["ab", "abholen", {"tr": "gidip almak", "en": "to pick up"}],
+          ["an", "anrufen", {"tr": "telefonla aramak", "en": "to call"}],
+          ["auf", "aufstehen", {"tr": "kalkmak", "en": "to get up"}],
+          ["aus", "ausmachen", {"tr": "kapatmak (ışık)", "en": "to turn off"}],
+          ["ein", "einkaufen", {"tr": "alışveriş yapmak", "en": "to go shopping"}],
+          ["mit", "mitbringen", {"tr": "yanında getirmek", "en": "to bring along"}],
+          ["zu", "zumachen", {"tr": "kapatmak (kapı)", "en": "to close"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Ich [hole] die Kinder um vier von der Kita [ab].",
+          "tr": "Çocukları saat dörtte kreşten alıyorum.",
+          "en": "I pick up the children from nursery at four."
+        },
+        {
+          "de": "[Kaufst] du heute nach der Arbeit [ein]?",
+          "tr": "Bugün işten sonra alışveriş yapacak mısın?",
+          "en": "Are you going shopping after work today?"
+        },
+        {
+          "de": "[Bring] bitte eine Flasche Wasser [mit]!",
+          "tr": "Lütfen yanında bir şişe su getir!",
+          "en": "Please bring a bottle of water!"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Fiil sondaysa tek kelime", "en": "At the end, it is one word" },
+      "text": {
+        "tr": "[müssen] ya da [können] varsa fiil en sonda yalın haliyle durur ve ayrılmaz. [weil], [dass] ve [wenn] ile de ayrılmaz, ama kişiye göre çekilir.",
+        "en": "With [müssen] or [können], the verb stands at the end in its basic form and does not split. After [weil], [dass], and [wenn], it does not split either, but it changes with the person."
+      },
+      "examples": [
+        {
+          "de": "Morgen [muss] ich um fünf Uhr [aufstehen].",
+          "tr": "Yarın saat beşte kalkmam gerekiyor.",
+          "en": "I have to get up at five tomorrow."
+        },
+        {
+          "de": "Ich bin müde, [weil] ich immer so früh [aufstehe].",
+          "tr": "Hep çok erken kalktığım için yorgunum.",
+          "en": "I'm tired because I always get up so early."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Perfekt'te [ge] araya girer", "en": "In the Perfekt, [ge] goes inside" },
+      "text": {
+        "tr": "[ge], ek ile fiilin arasına girer ve hepsi tek kelime yazılır: [angerufen], [eingekauft]. [haben] mi [sein] mi sorusunun yanıtı öbür fiillerdeki gibidir.",
+        "en": "[ge] goes between the prefix and the verb, and you write it all as one word: [angerufen], [eingekauft]. For [haben] or [sein], the usual rule applies."
+      },
+      "examples": [
+        {
+          "de": "Ich [habe] dich gestern zweimal [angerufen].",
+          "tr": "Dün seni iki kez aradım.",
+          "en": "I called you twice yesterday."
+        },
+        {
+          "de": "Der Zug [ist] pünktlich in Bremen [angekommen].",
+          "tr": "Tren Bremen'e zamanında vardı.",
+          "en": "The train arrived in Bremen on time."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Bu ekler hiç ayrılmaz", "en": "These prefixes never separate" },
+      "text": {
+        "tr": "[be, emp, ent, er, ge, ver, zer] hep fiile yapışık kalır, Perfekt'te de [ge] gelmez. [über] ve [um] iki türlü olabilir: [ich überweise], ama [ich ziehe um].",
+        "en": "[be, emp, ent, er, ge, ver, zer] always stay on the verb, and the Perfekt has no extra [ge]. [über] and [um] can do both: [ich überweise], but [ich ziehe um]."
+      },
+      "table": {
+        "columns": [{"tr": "Fiil", "en": "Verb"}, {"tr": "Şimdi", "en": "Now"}, "Perfekt"],
+        "rows": [
+          ["bezahlen", "ich bezahle", "ich habe bezahlt"],
+          ["erzählen", "ich erzähle", "ich habe erzählt"],
+          ["verstehen", "ich verstehe", "ich habe verstanden"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Am Montag [bekommen] wir die Schlüssel.",
+          "tr": "Pazartesi günü anahtarları alıyoruz.",
+          "en": "We're getting the keys on Monday."
+        },
+        {
+          "de": "Diesen Brief [habe] ich nicht [verstanden].",
+          "tr": "Bu mektubu anlamadım.",
+          "en": "I didn't understand this letter."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Ich [anrufe] dich morgen.",
+    "right": "Ich [rufe] dich morgen [an].",
+    "why": {
+      "tr": "[anrufen] ayrılan bir fiildir. [rufe] 2. sırada durur, [an] en sona gider.",
+      "en": "[anrufen] is separable. [rufe] stands in second place, and [an] goes to the very end."
+    }
+  },
+  "exercises": [
+    {
+      "id": "trennbare-verben-1",
+      "kind": "gap",
+      "de": "Mir ist kalt. Machst du bitte das Fenster ___?",
+      "answer": "zu",
+      "distractors": ["auf", "aus"],
+      "meaning": {
+        "tr": "Üşüyorum. Pencereyi kapatır mısın lütfen?",
+        "en": "I'm cold. Could you close the window, please?"
+      },
+      "explanation": {
+        "tr": "Pencereyi kapatmak [zumachen] demektir, [zu] cümlenin sonuna gider. [aufmachen] açmaktır, [ausmachen] ise ışığı ya da cihazı kapatmaktır.",
+        "en": "To close a window is [zumachen], and [zu] goes to the end. [aufmachen] means to open, and [ausmachen] is for lights and devices."
+      }
+    },
+    {
+      "id": "trennbare-verben-2",
+      "kind": "mistake",
+      "wrong": "Kannst du mich am Bahnhof [abholst]?",
+      "right": "Kannst du mich am Bahnhof [abholen]?",
+      "meaning": {
+        "tr": "Beni gardan alabilir misin?",
+        "en": "Can you pick me up from the station?"
+      },
+      "explanation": {
+        "tr": "Burada çekilen fiil [kannst]. [abholen] sonda yalın haliyle durur ve ayrılmaz.",
+        "en": "Here [kannst] changes with the person. [abholen] stands at the end in its basic form and does not split."
+      }
+    },
+    {
+      "id": "trennbare-verben-3",
+      "kind": "gap",
+      "de": "Am Samstag haben wir die ganze Wohnung ___.",
+      "hint": "aufräumen",
+      "answer": "aufgeräumt",
+      "distractors": ["geaufräumt", "aufräumt"],
+      "meaning": {
+        "tr": "Cumartesi günü bütün evi topladık.",
+        "en": "On Saturday, we tidied up the whole flat."
+      },
+      "explanation": {
+        "tr": "[aufräumen] ayrılan bir fiildir, bu yüzden [ge] araya girer: [auf] + [ge] + [räumt].",
+        "en": "[aufräumen] is separable, so [ge] goes in the middle: [auf] + [ge] + [räumt]."
+      }
+    },
+    {
+      "id": "trennbare-verben-4",
+      "kind": "build",
+      "right": [
+        "ruf mich an, | wenn | du | zu Hause | ankommst.",
+        "wenn | du | zu Hause | ankommst, | ruf mich an."
+      ],
+      "meaning": {
+        "tr": "Eve varınca beni ara.",
+        "en": "Call me when you get home."
+      },
+      "explanation": {
+        "tr": "[ruf mich an] bölümünde fiil ayrılır. [wenn] fiili sona gönderir, orada tek kelimedir: [ankommst].",
+        "en": "In [ruf mich an], the verb splits. [wenn] sends its verb to the end, and there it is one word: [ankommst]."
+      }
+    },
+    {
+      "id": "trennbare-verben-5",
+      "kind": "reply",
+      "de": "Hallo? Verstehst du mich?",
+      "answer": "Ja, ich verstehe dich gut.",
+      "distractors": ["Ja, ich stehe dich gut ver.", "Ja, ich dich gut verstehe."],
+      "meaning": {
+        "tr": "Alo? Beni anlıyor musun?",
+        "en": "Hello? Can you understand me?"
+      },
+      "explanation": {
+        "tr": "[ver] hiç ayrılmaz, bu yüzden [verstehe] tek kelime kalır. Normal cümlede yeri 2. sıradır.",
+        "en": "[ver] never separates, so [verstehe] stays one word. In a normal sentence, it stands in second place."
+      }
+    }
+  ]
+}

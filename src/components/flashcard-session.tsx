@@ -2,12 +2,7 @@ import { useEffect, useEffectEvent, useId, useRef, type RefObject } from "react"
 import { flushSync } from "react-dom";
 import { track } from "../analytics";
 import { rateCard } from "../b1/actions";
-import {
-  PRACTICE_RATINGS,
-  RATINGS,
-  type Card,
-  type Rating,
-} from "../b1/card";
+import { RATINGS, type Card, type Rating } from "../b1/card";
 import {
   flipCard,
   isRepeat,
@@ -15,16 +10,17 @@ import {
   type CardSession,
 } from "../b1/card-session";
 import { ALL_CARDS } from "../b1/decks";
-import { cardsForToday } from "../b1/selection";
+import { cardsForToday, isDayDone } from "../b1/selection";
 import {
-  daysUntilBack,
   nextStep,
   sessionProgress,
   sessionReport,
 } from "../b1/session-view";
 import { useT } from "../i18n";
+import { celebrate } from "../lib/celebration";
 import { changeAndFocus } from "../lib/change-and-focus";
-import type { CardProgress, Progress } from "../progress";
+import { startTurn } from "../lib/turn";
+import { useProgress, type CardProgress, type Progress } from "../progress";
 import { BackLink } from "./back-link";
 import { FlashcardView } from "./flashcard-view";
 import { ProgressBar } from "./progress-bar";
@@ -53,14 +49,14 @@ export function FlashcardSession({
   const t = useT();
   const back = useRef<HTMLHeadingElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const id = useId();
-  const progressId = `${id}-progress`;
-  const practiceId = `${id}-practice`;
+  const progressId = useId();
   const { practice } = session;
+  const before = useProgress()?.progress;
   const repeat = isRepeat(session);
   const progress = sessionProgress(session);
 
   function handleFlip() {
+    const turn = startTurn(heading.current!.closest("article")!);
     // Focus on the back makes screen readers read it.
     flushSync(flipCard);
     back.current!.focus({ preventScroll: true });
@@ -71,6 +67,7 @@ export function FlashcardSession({
     const hidden = cardEnd + 8 - Math.min(barTop, window.innerHeight);
     const room = back.current!.getBoundingClientRect().top - 8;
     if (hidden > 0 && room > 0) window.scrollBy(0, Math.min(hidden, room));
+    turn?.(); // last, because a turning card has another size
   }
 
   function handleCardClick() {
@@ -91,6 +88,13 @@ export function FlashcardSession({
     changeAndFocus(
       () => {
         after = rateCard(card.id, repeat ? "again" : rating);
+        if (
+          before &&
+          !isDayDone(ALL_CARDS, before, today) &&
+          isDayDone(ALL_CARDS, after, today)
+        ) {
+          celebrate(`goal ${today}`); // the report shows it
+        }
         nextCard(rating);
       },
       heading,
@@ -130,8 +134,7 @@ export function FlashcardSession({
       if (!event.repeat && !session.flipped) handleFlip();
       return;
     }
-    const ratings = practice ? PRACTICE_RATINGS : RATINGS;
-    const rating = ratings.find((_, index) => event.key === `${index + 1}`);
+    const rating = RATINGS.find((_, index) => event.key === `${index + 1}`);
     if (rating && !event.repeat) handleRate(rating);
   });
 
@@ -145,7 +148,7 @@ export function FlashcardSession({
   return (
     <div className="@container flex flex-1 flex-col">
       <div className="mb-1 flex items-center gap-3">
-        <BackLink to="b1" arrow />
+        <BackLink />
         <div className="-mt-2 flex-1">
           <ProgressBar value={progress.finished} max={progress.total} />
         </div>
@@ -160,20 +163,11 @@ export function FlashcardSession({
           {repeat && ` ${t("pages.deck.repeat")}`}
         </p>
       </div>
-      {practice && (
-        <p id={practiceId} className="mb-2 text-sm">
-          {t("pages.deck.practice.note")}
-        </p>
-      )}
       <FlashcardView
+        key={session.position} // a card that still turns must not become the next one
         card={card}
         deckTitle={deckTitle}
-        // The note is read out only once.
-        progressId={
-          practice && session.position === 0
-            ? `${practiceId} ${progressId}`
-            : progressId
-        }
+        progressId={progressId}
         isRepeat={repeat}
         flipped={session.flipped}
         onClick={handleCardClick}
@@ -187,13 +181,7 @@ export function FlashcardSession({
         className="sticky-bar mt-3 bg-page pb-3 low-wide:sticky low-wide:bottom-0 @max-[15.5rem]:static!"
       >
         {session.flipped ? (
-          <RatingButtons
-            practice={practice}
-            daysUntilBack={(rating) =>
-              daysUntilBack(saved, rating, repeat, today)
-            }
-            onRate={handleRate}
-          />
+          <RatingButtons onRate={handleRate} />
         ) : (
           <button
             type="button"
@@ -204,10 +192,6 @@ export function FlashcardSession({
           </button>
         )}
       </div>
-      {/* Only with a mouse or touchpad, so probably with a keyboard. */}
-      <p className="hidden text-sm text-muted pointer-fine:block">
-        {t(practice ? "pages.deck.practice.keys" : "pages.deck.keys")}
-      </p>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { MainLink } from "./main-link";
 import { NextLesson } from "./next-lesson";
 import { ProgressBar } from "./progress-bar";
 
-/** The mini lessons on the page Deutsch B1, with the next one to do. */
+/** The mini lessons on the page German B1, with the next one to do. */
 export function LessonsBox() {
   const t = useT();
   const { number, total, next } = tipProgress(useProgress()?.progress.tips);

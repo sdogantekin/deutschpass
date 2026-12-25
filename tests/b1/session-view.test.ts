@@ -1,15 +1,11 @@
 import { expect, test } from "vitest";
 import type { CardSession } from "../../src/b1/card-session";
-import { RATINGS } from "../../src/b1/card";
 import {
-  daysUntilBack,
   nextStep,
   sessionProgress,
   sessionReport,
 } from "../../src/b1/session-view";
-import type { CardProgress } from "../../src/progress/progress";
 
-const TODAY = "2026-03-10";
 const SESSION: CardSession = {
   deckId: "x",
   startedAt: 0,
@@ -32,19 +28,18 @@ test.each([
   expect(sessionProgress({ ...SESSION, cardIds, position })).toEqual({ finished, total });
 });
 
-test("the report counts each card once, and very easy as remembered", () => {
+test("the report counts each card once, by its first rating", () => {
   const session: CardSession = {
     ...SESSION,
-    cardIds: ["a", "b", "c", "d", "e", "b", "b"],
+    cardIds: ["a", "b", "c", "d", "b", "d", "b"],
     position: 7,
-    ratings: { a: "good", b: "again", c: "easy", d: "hard", e: "again" },
+    ratings: { a: "good", b: "again", c: "good", d: "again" },
   };
   expect(sessionReport(session)).toEqual({
-    cards: 5,
+    cards: 4,
     remembered: 2,
-    hard: 1,
     again: 2,
-    hardIds: ["b", "d", "e"],
+    hardIds: ["b", "d"],
   });
 });
 
@@ -57,17 +52,4 @@ test.each([
   [0, 0, 0, "tomorrow"],
 ])("%i hard words, %i due, %i new: %s", (hard, due, fresh, step) => {
   expect(nextStep(hard, { due, fresh })).toBe(step);
-});
-
-const box = (value: CardProgress["box"]) => ({ box: value, due: TODAY });
-
-test.each([
-  ["a new card", undefined, false, [0, 1, 3, 7]],
-  ["a card in box 3", box(3), false, [0, 7, 14, 30]],
-  ["a card in box 5", box(5), false, [0, 30, 30, 30]],
-  ["a repeat", box(1), true, [0, 1, 1, 1]],
-])("days until %s comes back, by rating", (_, card, isRepeat, days) => {
-  expect(
-    RATINGS.map((rating) => daysUntilBack(card, rating, isRepeat, TODAY)),
-  ).toEqual(days);
 });

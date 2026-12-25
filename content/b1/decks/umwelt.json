@@ -1,0 +1,797 @@
+{
+  "id": "umwelt",
+  "title": {
+    "tr": "Doğa ve çevre",
+    "en": "Nature and environment",
+    "de": "Umwelt"
+  },
+  "description": {
+    "tr": "Hava durumu, doğa ve çevreyi korumak hakkında konuşurken lazım olacak kelimeler.",
+    "en": "Words for the weather, nature, and protecting the environment."
+  },
+  "order": 14,
+  "cards": [
+    {
+      "id": "umwelt-001",
+      "deckId": "umwelt",
+      "de": "Umwelt",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "çevre (doğa)",
+      "en": "environment",
+      "exampleDe": "Radfahren ist gut für die Umwelt.",
+      "exampleMarked": "Radfahren ist gut für die [Umwelt].",
+      "exampleTr": "Bisiklete binmek çevre için iyidir.",
+      "exampleEn": "Cycling is good for the environment.",
+      "second": {
+        "marked": "In der Schule lernen die Kinder viel über die [Umwelt].",
+        "tr": "Okulda çocuklar çevre hakkında çok şey öğreniyor.",
+        "en": "The children learn a lot about the environment at school."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-002",
+      "deckId": "umwelt",
+      "de": "Natur",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "doğa",
+      "en": "nature",
+      "exampleDe": "Am Wochenende sind wir gern in der Natur.",
+      "exampleMarked": "Am Wochenende sind wir gern in der [Natur].",
+      "exampleTr": "Hafta sonları doğada olmayı severiz.",
+      "exampleEn": "We like being out in nature at weekends.",
+      "second": {
+        "marked": "Lass nichts liegen, wir wollen die [Natur] sauber halten.",
+        "tr": "Yerde bir şey bırakma, doğayı temiz tutmak istiyoruz.",
+        "en": "Don't leave anything behind, we want to keep nature clean."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-003",
+      "deckId": "umwelt",
+      "de": "Wetter",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "hava (hava durumu)",
+      "en": "weather",
+      "exampleDe": "Wie wird das Wetter am Sonntag?",
+      "exampleMarked": "Wie wird das [Wetter] am Sonntag?",
+      "exampleTr": "Pazar günü hava nasıl olacak?",
+      "exampleEn": "What will the weather be like on Sunday?",
+      "second": {
+        "marked": "Bei schlechtem [Wetter] gehen wir ins Museum.",
+        "tr": "Hava kötü olursa müzeye gideriz.",
+        "en": "If the weather is bad, we'll go to the museum."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-004",
+      "deckId": "umwelt",
+      "de": "Tier",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Tiere",
+      "tr": "hayvan",
+      "en": "animal",
+      "exampleDe": "Welches Tier magst du am liebsten?",
+      "exampleMarked": "Welches [Tier] magst du am liebsten?",
+      "exampleTr": "En çok hangi hayvanı seversin?",
+      "exampleEn": "Which animal do you like best?",
+      "second": {
+        "marked": "Im Wald muss man leise sein, sonst bekommen die [Tiere] Angst.",
+        "tr": "Ormanda sessiz olmak gerekir, yoksa hayvanlar korkar.",
+        "en": "You have to be quiet in the forest, or the animals get scared."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-005",
+      "deckId": "umwelt",
+      "de": "Haustier",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Haustiere",
+      "tr": "evcil hayvan",
+      "en": "pet",
+      "exampleDe": "Unser Haustier ist eine alte Schildkröte.",
+      "exampleMarked": "Unser [Haustier] ist eine alte Schildkröte.",
+      "exampleTr": "Evcil hayvanımız yaşlı bir kaplumbağa.",
+      "exampleEn": "Our pet is an old tortoise.",
+      "second": {
+        "marked": "Sind in der Wohnung [Haustiere] erlaubt?",
+        "tr": "Evde evcil hayvana izin var mı?",
+        "en": "Are pets allowed in the flat?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-006",
+      "deckId": "umwelt",
+      "de": "Vogel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Vögel",
+      "tr": "kuş",
+      "en": "bird",
+      "exampleDe": "Auf unserem Balkon sitzt jeden Morgen ein Vogel.",
+      "exampleMarked": "Auf unserem Balkon sitzt jeden Morgen ein [Vogel].",
+      "exampleTr": "Balkonumuza her sabah bir kuş konuyor.",
+      "exampleEn": "A bird sits on our balcony every morning.",
+      "second": {
+        "marked": "Im Herbst fliegen viele [Vögel] in den Süden.",
+        "tr": "Sonbaharda birçok kuş güneye uçar.",
+        "en": "Many birds fly south in autumn."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-007",
+      "deckId": "umwelt",
+      "de": "füttern",
+      "pos": "verb",
+      "forms": "fütterte, hat gefüttert",
+      "tr": "(hayvanı, bebeği) beslemek",
+      "en": "to feed",
+      "exampleDe": "Kannst du am Wochenende unsere Katze füttern?",
+      "exampleMarked": "Kannst du am Wochenende unsere Katze [füttern]?",
+      "exampleTr": "Hafta sonu kedimize mama verebilir misin?",
+      "exampleEn": "Can you feed our cat at the weekend?",
+      "second": {
+        "marked": "Im Park haben die Kinder die Enten [gefüttert].",
+        "tr": "Çocuklar parkta ördeklere yem verdi.",
+        "en": "The children fed the ducks in the park."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-008",
+      "deckId": "umwelt",
+      "de": "Baum",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bäume",
+      "tr": "ağaç",
+      "en": "tree",
+      "exampleDe": "Unter diesem Baum ist es schön kühl.",
+      "exampleMarked": "Unter diesem [Baum] ist es schön kühl.",
+      "exampleTr": "Bu ağacın altı güzelce serin.",
+      "exampleEn": "It's nice and cool under this tree.",
+      "second": {
+        "marked": "In unserer Straße stehen viele alte [Bäume].",
+        "tr": "Sokağımızda birçok yaşlı ağaç var.",
+        "en": "There are lots of old trees in our street."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-009",
+      "deckId": "umwelt",
+      "de": "Pflanze",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pflanzen",
+      "tr": "bitki",
+      "en": "plant",
+      "exampleDe": "Diese Pflanze braucht nur wenig Wasser.",
+      "exampleMarked": "Diese [Pflanze] braucht nur wenig Wasser.",
+      "exampleTr": "Bu bitkiye az su yeter.",
+      "exampleEn": "This plant only needs a little water.",
+      "second": {
+        "marked": "Auf meinem Balkon habe ich zwanzig [Pflanzen].",
+        "tr": "Balkonumda yirmi bitkim var.",
+        "en": "I have twenty plants on my balcony."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-010",
+      "deckId": "umwelt",
+      "de": "Blume",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Blumen",
+      "tr": "çiçek",
+      "en": "flower",
+      "exampleDe": "Diese gelbe Blume habe ich noch nie gesehen.",
+      "exampleMarked": "Diese gelbe [Blume] habe ich noch nie gesehen.",
+      "exampleTr": "Bu sarı çiçeği daha önce hiç görmemiştim.",
+      "exampleEn": "I've never seen this yellow flower before.",
+      "second": {
+        "marked": "Zum Muttertag schenke ich meiner Mutter [Blumen].",
+        "tr": "Anneler Günü'nde anneme çiçek veririm.",
+        "en": "I give my mother flowers on Mother's Day."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-011",
+      "deckId": "umwelt",
+      "de": "gießen",
+      "pos": "verb",
+      "forms": "goss, hat gegossen",
+      "tr": "(çiçekleri) sulamak",
+      "en": "to water",
+      "exampleDe": "Im Sommer muss man die Pflanzen täglich gießen.",
+      "exampleMarked": "Im Sommer muss man die Pflanzen täglich [gießen].",
+      "exampleTr": "Yazın bitkileri her gün sulamak gerekir.",
+      "exampleEn": "In summer, you have to water the plants every day.",
+      "second": {
+        "marked": "Hast du heute schon die Tomaten [gegossen]?",
+        "tr": "Bugün domatesleri suladın mı?",
+        "en": "Have you watered the tomatoes today?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-012",
+      "deckId": "umwelt",
+      "de": "wachsen",
+      "pos": "verb",
+      "forms": "wuchs, ist gewachsen",
+      "tr": "büyümek, yetişmek",
+      "en": "to grow",
+      "exampleDe": "In diesem Garten wachsen sogar Bananen.",
+      "exampleMarked": "In diesem Garten [wachsen] sogar Bananen.",
+      "exampleTr": "Bu bahçede muz bile yetişiyor.",
+      "exampleEn": "Even bananas grow in this garden.",
+      "second": {
+        "marked": "Der kleine Baum ist schnell [gewachsen].",
+        "tr": "Küçük ağaç hızlı büyüdü.",
+        "en": "The little tree has grown quickly."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-013",
+      "deckId": "umwelt",
+      "de": "Wald",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wälder",
+      "tr": "orman",
+      "en": "forest, woods",
+      "exampleDe": "Hinter unserem Haus beginnt gleich der Wald.",
+      "exampleMarked": "Hinter unserem Haus beginnt gleich der [Wald].",
+      "exampleTr": "Evimizin hemen arkasında orman başlıyor.",
+      "exampleEn": "The woods start right behind our house.",
+      "second": {
+        "marked": "In den [Wäldern] findet man im Herbst viele Pilze.",
+        "tr": "Sonbaharda ormanlarda bol bol mantar bulunur.",
+        "en": "You can find lots of mushrooms in the woods in autumn."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-014",
+      "deckId": "umwelt",
+      "de": "Fluss",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Flüsse",
+      "tr": "nehir, ırmak",
+      "en": "river",
+      "exampleDe": "Abends gehen wir oft am Fluss entlang.",
+      "exampleMarked": "Abends gehen wir oft am [Fluss] entlang.",
+      "exampleTr": "Akşamları sık sık nehir kenarında yürürüz.",
+      "exampleEn": "We often walk along the river in the evening.",
+      "second": {
+        "marked": "Nach dem vielen Regen sind die [Flüsse] voll.",
+        "tr": "Bol yağmurdan sonra nehirler dolu.",
+        "en": "The rivers are full after all the rain."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-015",
+      "deckId": "umwelt",
+      "de": "See",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Seen",
+      "tr": "göl",
+      "en": "lake",
+      "exampleDe": "Im Winter kann man auf dem See Schlittschuh laufen.",
+      "exampleMarked": "Im Winter kann man auf dem [See] Schlittschuh laufen.",
+      "exampleTr": "Kışın gölün üstünde buz pateni yapılabilir.",
+      "exampleEn": "In winter, you can go ice skating on the lake.",
+      "second": {
+        "marked": "Rund um München gibt es viele schöne [Seen].",
+        "tr": "Münih'in çevresinde birçok güzel göl var.",
+        "en": "There are lots of beautiful lakes around Munich."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-016",
+      "deckId": "umwelt",
+      "de": "Meer",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Meere",
+      "tr": "deniz",
+      "en": "sea",
+      "exampleDe": "Unser Hotel liegt direkt am Meer.",
+      "exampleMarked": "Unser Hotel liegt direkt am [Meer].",
+      "exampleTr": "Otelimiz tam deniz kenarında.",
+      "exampleEn": "Our hotel is right by the sea.",
+      "second": {
+        "marked": "In den [Meeren] schwimmt zu viel Plastik.",
+        "tr": "Denizlerde çok fazla plastik yüzüyor.",
+        "en": "There is too much plastic floating in the seas."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-017",
+      "deckId": "umwelt",
+      "de": "Landschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Landschaften",
+      "tr": "doğa manzarası",
+      "en": "landscape, scenery",
+      "exampleDe": "Vom Zug aus sieht man eine schöne Landschaft.",
+      "exampleMarked": "Vom Zug aus sieht man eine schöne [Landschaft].",
+      "exampleTr": "Trenden güzel bir manzara görünüyor.",
+      "exampleEn": "You can see beautiful scenery from the train.",
+      "second": {
+        "marked": "Er malt am liebsten [Landschaften].",
+        "tr": "En çok manzara resmi yapmayı sever.",
+        "en": "He likes painting landscapes best."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-018",
+      "deckId": "umwelt",
+      "de": "Luft",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "hava (soluduğumuz)",
+      "en": "air",
+      "exampleDe": "Mach bitte das Fenster auf, die Luft ist schlecht.",
+      "exampleMarked": "Mach bitte das Fenster auf, die [Luft] ist schlecht.",
+      "exampleTr": "Pencereyi aç lütfen, içerisi havasız.",
+      "exampleEn": "Please open the window, the air is stuffy.",
+      "second": {
+        "marked": "Ich brauche kurz frische [Luft].",
+        "tr": "Biraz temiz hava almam lazım.",
+        "en": "I need some fresh air for a moment."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-019",
+      "deckId": "umwelt",
+      "de": "Jahreszeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Jahreszeiten",
+      "tr": "mevsim",
+      "en": "season",
+      "exampleDe": "Der Frühling ist meine liebste Jahreszeit.",
+      "exampleMarked": "Der Frühling ist meine liebste [Jahreszeit].",
+      "exampleTr": "En sevdiğim mevsim ilkbahar.",
+      "exampleEn": "Spring is my favourite season.",
+      "second": {
+        "marked": "Der Park ist zu allen [Jahreszeiten] schön.",
+        "tr": "Park her mevsim güzel.",
+        "en": "The park is beautiful in all seasons."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-020",
+      "deckId": "umwelt",
+      "de": "Temperatur",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Temperaturen",
+      "tr": "sıcaklık (derece)",
+      "en": "temperature",
+      "exampleDe": "Nachts sinkt die Temperatur unter null.",
+      "exampleMarked": "Nachts sinkt die [Temperatur] unter null.",
+      "exampleTr": "Gece sıcaklık sıfırın altına düşüyor.",
+      "exampleEn": "The temperature drops below zero at night.",
+      "second": {
+        "marked": "Bei diesen [Temperaturen] bleibe ich lieber drinnen.",
+        "tr": "Bu sıcaklıklarda içeride kalmayı tercih ederim.",
+        "en": "I'd rather stay inside in these temperatures."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-021",
+      "deckId": "umwelt",
+      "de": "regnen",
+      "pos": "verb",
+      "forms": "regnete, hat geregnet",
+      "tr": "yağmur yağmak",
+      "en": "to rain",
+      "exampleDe": "Nimm eine Jacke mit, es regnet bestimmt gleich.",
+      "exampleMarked": "Nimm eine Jacke mit, es [regnet] bestimmt gleich.",
+      "exampleTr": "Yanına ceket al, birazdan kesin yağmur yağar.",
+      "exampleEn": "Take a jacket, it's sure to rain soon.",
+      "second": {
+        "marked": "Im Urlaub hat es leider jeden Tag [geregnet].",
+        "tr": "Tatilde maalesef her gün yağmur yağdı.",
+        "en": "Unfortunately, it rained every day on our holiday."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-022",
+      "deckId": "umwelt",
+      "de": "Schnee",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "kar",
+      "en": "snow",
+      "exampleDe": "Auf den Bergen liegt noch Schnee.",
+      "exampleMarked": "Auf den Bergen liegt noch [Schnee].",
+      "exampleTr": "Dağlarda hâlâ kar var.",
+      "exampleEn": "There's still snow on the mountains.",
+      "second": {
+        "marked": "Bei [Schnee] fährt der Bus hier nicht.",
+        "tr": "Kar yağınca otobüs buradan geçmiyor.",
+        "en": "The bus doesn't run here when it snows."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-023",
+      "deckId": "umwelt",
+      "de": "Hitze",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "aşırı sıcak",
+      "en": "heat",
+      "exampleDe": "Bei dieser Hitze kann ich nicht schlafen.",
+      "exampleMarked": "Bei dieser [Hitze] kann ich nicht schlafen.",
+      "exampleTr": "Bu sıcakta uyuyamıyorum.",
+      "exampleEn": "I can't sleep in this heat.",
+      "second": {
+        "marked": "Ältere Menschen leiden oft unter der [Hitze].",
+        "tr": "Yaşlılar sıcaktan çoğu zaman çok etkilenir.",
+        "en": "Older people often suffer in the heat."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-024",
+      "deckId": "umwelt",
+      "de": "Sturm",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stürme",
+      "tr": "fırtına",
+      "en": "storm",
+      "exampleDe": "Der Sturm hat zwei Bäume umgeworfen.",
+      "exampleMarked": "Der [Sturm] hat zwei Bäume umgeworfen.",
+      "exampleTr": "Fırtına iki ağacı devirdi.",
+      "exampleEn": "The storm knocked over two trees.",
+      "second": {
+        "marked": "Im Herbst gibt es an der Küste oft [Stürme].",
+        "tr": "Sonbaharda kıyıda sık sık fırtına çıkar.",
+        "en": "There are often storms on the coast in autumn."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-025",
+      "deckId": "umwelt",
+      "de": "Überschwemmung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Überschwemmungen",
+      "tr": "sel, su baskını",
+      "en": "flood",
+      "exampleDe": "Nach der Überschwemmung war die Straße gesperrt.",
+      "exampleMarked": "Nach der [Überschwemmung] war die Straße gesperrt.",
+      "exampleTr": "Selden sonra yol kapalıydı.",
+      "exampleEn": "The road was closed after the flood.",
+      "second": {
+        "marked": "Starker Regen führt hier oft zu [Überschwemmungen].",
+        "tr": "Şiddetli yağmur burada sık sık su baskınına yol açıyor.",
+        "en": "Heavy rain often leads to floods here."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-026",
+      "deckId": "umwelt",
+      "de": "bewölkt",
+      "pos": "adj",
+      "tr": "bulutlu",
+      "en": "cloudy",
+      "exampleDe": "Morgen bleibt es den ganzen Tag bewölkt.",
+      "exampleMarked": "Morgen bleibt es den ganzen Tag [bewölkt].",
+      "exampleTr": "Yarın hava bütün gün bulutlu olacak.",
+      "exampleEn": "It will stay cloudy all day tomorrow.",
+      "second": {
+        "marked": "Bei [bewölktem] Himmel sieht man keine Sterne.",
+        "tr": "Gökyüzü bulutluyken yıldızlar görünmez.",
+        "en": "You can't see any stars when the sky is cloudy."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-027",
+      "deckId": "umwelt",
+      "de": "trocken",
+      "pos": "adj",
+      "tr": "kuru",
+      "en": "dry",
+      "exampleDe": "Die Erde ist ganz trocken, es fehlt Regen.",
+      "exampleMarked": "Die Erde ist ganz [trocken], es fehlt Regen.",
+      "exampleTr": "Toprak kupkuru, yağmur lazım.",
+      "exampleEn": "The soil is completely dry, it needs rain.",
+      "second": {
+        "marked": "Hast du ein [trockenes] Handtuch für mich?",
+        "tr": "Benim için kuru bir havlun var mı?",
+        "en": "Do you have a dry towel for me?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-028",
+      "deckId": "umwelt",
+      "de": "Klima",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "iklim",
+      "en": "climate",
+      "exampleDe": "Das Klima am Mittelmeer ist sehr mild.",
+      "exampleMarked": "Das [Klima] am Mittelmeer ist sehr mild.",
+      "exampleTr": "Akdeniz'de iklim çok yumuşak.",
+      "exampleEn": "The climate on the Mediterranean is very mild.",
+      "second": {
+        "marked": "Für Orangenbäume ist das [Klima] hier zu kalt.",
+        "tr": "Buranın iklimi portakal ağaçları için fazla soğuk.",
+        "en": "The climate here is too cold for orange trees."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-029",
+      "deckId": "umwelt",
+      "de": "Klimawandel",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "iklim değişikliği",
+      "en": "climate change",
+      "exampleDe": "Heute sprechen wir im Kurs über den Klimawandel.",
+      "exampleMarked": "Heute sprechen wir im Kurs über den [Klimawandel].",
+      "exampleTr": "Bugün kursta iklim değişikliği hakkında konuşuyoruz.",
+      "exampleEn": "We're talking about climate change in class today.",
+      "second": {
+        "marked": "Wegen des [Klimawandels] pflanzt die Stadt neue Bäume.",
+        "tr": "Belediye, iklim değişikliği nedeniyle yeni ağaçlar dikiyor.",
+        "en": "The city is planting new trees because of climate change."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-030",
+      "deckId": "umwelt",
+      "de": "schützen",
+      "pos": "verb",
+      "forms": "schützte, hat geschützt",
+      "tr": "korumak",
+      "en": "to protect",
+      "exampleDe": "Wie können wir die Bienen besser schützen?",
+      "exampleMarked": "Wie können wir die Bienen besser [schützen]?",
+      "exampleTr": "Arıları nasıl daha iyi koruyabiliriz?",
+      "exampleEn": "How can we protect bees better?",
+      "second": {
+        "marked": "Das Dach hat uns vor dem Regen [geschützt].",
+        "tr": "Çatı bizi yağmurdan korudu.",
+        "en": "The roof protected us from the rain."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-031",
+      "deckId": "umwelt",
+      "de": "umweltfreundlich",
+      "pos": "adj",
+      "tr": "çevre dostu",
+      "en": "environmentally friendly",
+      "exampleDe": "Ist dieses Waschmittel wirklich umweltfreundlich?",
+      "exampleMarked": "Ist dieses Waschmittel wirklich [umweltfreundlich]?",
+      "exampleTr": "Bu deterjan gerçekten çevre dostu mu?",
+      "exampleEn": "Is this detergent really environmentally friendly?",
+      "second": {
+        "marked": "Wir suchen eine [umweltfreundliche] Heizung.",
+        "tr": "Çevre dostu bir ısıtma sistemi arıyoruz.",
+        "en": "We're looking for an environmentally friendly heating system."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-032",
+      "deckId": "umwelt",
+      "de": "Energie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Energien",
+      "tr": "enerji",
+      "en": "energy",
+      "exampleDe": "Mit dem neuen Fenster sparen wir viel Energie.",
+      "exampleMarked": "Mit dem neuen Fenster sparen wir viel [Energie].",
+      "exampleTr": "Yeni pencereyle çok enerji tasarruf ediyoruz.",
+      "exampleEn": "We save a lot of energy with the new window.",
+      "second": {
+        "marked": "Unser Dorf nutzt nur noch erneuerbare [Energien].",
+        "tr": "Köyümüz artık sadece yenilenebilir enerji kullanıyor.",
+        "en": "Our village now only uses renewable energy."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-033",
+      "deckId": "umwelt",
+      "de": "verbrauchen",
+      "pos": "verb",
+      "forms": "verbrauchte, hat verbraucht",
+      "tr": "tüketmek, harcamak",
+      "en": "to use, to consume",
+      "exampleDe": "Der alte Kühlschrank verbraucht zu viel Strom.",
+      "exampleMarked": "Der alte Kühlschrank [verbraucht] zu viel Strom.",
+      "exampleTr": "Eski buzdolabı çok fazla elektrik harcıyor.",
+      "exampleEn": "The old fridge uses too much electricity.",
+      "second": {
+        "marked": "Letztes Jahr haben wir weniger Wasser [verbraucht].",
+        "tr": "Geçen yıl daha az su tükettik.",
+        "en": "We used less water last year."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-034",
+      "deckId": "umwelt",
+      "de": "erneuerbar",
+      "pos": "adj",
+      "tr": "yenilenebilir",
+      "en": "renewable",
+      "exampleDe": "Wind ist erneuerbar, Öl und Gas sind es nicht.",
+      "exampleMarked": "Wind ist [erneuerbar], Öl und Gas sind es nicht.",
+      "exampleTr": "Rüzgâr yenilenebilir, petrol ve gaz ise değil.",
+      "exampleEn": "Wind is renewable, oil and gas are not.",
+      "second": {
+        "marked": "Unser Strom kommt aus [erneuerbaren] Quellen.",
+        "tr": "Elektriğimiz yenilenebilir kaynaklardan geliyor.",
+        "en": "Our electricity comes from renewable sources."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-035",
+      "deckId": "umwelt",
+      "de": "wegwerfen",
+      "pos": "verb",
+      "forms": "warf weg, hat weggeworfen",
+      "tr": "(çöpe) atmak",
+      "en": "to throw away",
+      "exampleDe": "Das alte Brot musst du nicht wegwerfen.",
+      "exampleMarked": "Das alte Brot musst du nicht [wegwerfen].",
+      "exampleTr": "Bayat ekmeği atmana gerek yok.",
+      "exampleEn": "You don't have to throw away the old bread.",
+      "second": {
+        "marked": "Aus Versehen habe ich den Brief [weggeworfen].",
+        "tr": "Mektubu yanlışlıkla çöpe attım.",
+        "en": "I threw the letter away by mistake."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-036",
+      "deckId": "umwelt",
+      "de": "Mülltonne",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mülltonnen",
+      "tr": "çöp konteyneri",
+      "en": "bin (outside)",
+      "exampleDe": "Die Mülltonne ist schon wieder voll.",
+      "exampleMarked": "Die [Mülltonne] ist schon wieder voll.",
+      "exampleTr": "Çöp konteyneri yine dolmuş.",
+      "exampleEn": "The bin is full again.",
+      "second": {
+        "marked": "Im Hof stehen vier [Mülltonnen].",
+        "tr": "Avluda dört çöp konteyneri var.",
+        "en": "There are four bins in the courtyard."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-037",
+      "deckId": "umwelt",
+      "de": "vermeiden",
+      "pos": "verb",
+      "forms": "vermied, hat vermieden",
+      "tr": "önlemek, kaçınmak",
+      "en": "to avoid",
+      "exampleDe": "Mit einer Trinkflasche vermeide ich viel Plastik.",
+      "exampleMarked": "Mit einer Trinkflasche [vermeide] ich viel Plastik.",
+      "exampleTr": "Matara kullanarak bir sürü plastikten kaçınıyorum.",
+      "exampleEn": "I avoid a lot of plastic by using a water bottle.",
+      "second": {
+        "marked": "So haben wir einen Streit [vermieden].",
+        "tr": "Böylece bir kavgayı önledik.",
+        "en": "That way, we avoided an argument."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-038",
+      "deckId": "umwelt",
+      "de": "verschwenden",
+      "pos": "verb",
+      "forms": "verschwendete, hat verschwendet",
+      "tr": "israf etmek",
+      "en": "to waste",
+      "exampleDe": "Dreh das Wasser ab, du verschwendest zu viel!",
+      "exampleMarked": "Dreh das Wasser ab, du [verschwendest] zu viel!",
+      "exampleTr": "Suyu kapat, çok israf ediyorsun!",
+      "exampleEn": "Turn off the water, you're wasting too much!",
+      "second": {
+        "marked": "Mit dem Spiel habe ich viel Zeit [verschwendet].",
+        "tr": "O oyunla çok zaman israf ettim.",
+        "en": "I wasted a lot of time on that game."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-039",
+      "deckId": "umwelt",
+      "de": "verschmutzen",
+      "pos": "verb",
+      "forms": "verschmutzte, hat verschmutzt",
+      "tr": "(havayı, suyu) kirletmek",
+      "en": "to pollute",
+      "exampleDe": "Zu viele Autos verschmutzen die Luft in der Stadt.",
+      "exampleMarked": "Zu viele Autos [verschmutzen] die Luft in der Stadt.",
+      "exampleTr": "Çok fazla araba şehrin havasını kirletiyor.",
+      "exampleEn": "Too many cars pollute the air in the city.",
+      "second": {
+        "marked": "Früher hat eine Fabrik den Fluss [verschmutzt].",
+        "tr": "Eskiden nehri bir fabrika kirletiyordu.",
+        "en": "A factory used to pollute the river."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "umwelt-040",
+      "deckId": "umwelt",
+      "de": "Umweltschutz",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "çevre koruma",
+      "en": "environmental protection",
+      "exampleDe": "Umweltschutz beginnt schon in der Küche.",
+      "exampleMarked": "[Umweltschutz] beginnt schon in der Küche.",
+      "exampleTr": "Çevre koruma daha mutfakta başlar.",
+      "exampleEn": "Environmental protection starts in the kitchen.",
+      "second": {
+        "marked": "Was machst du im Alltag für den [Umweltschutz]?",
+        "tr": "Günlük hayatta çevre koruma için ne yapıyorsun?",
+        "en": "What do you do for environmental protection in everyday life?"
+      },
+      "status": "draft"
+    }
+  ]
+}

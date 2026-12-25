@@ -5,17 +5,19 @@ import type { CardProgress } from "../progress/progress";
 import type { Rating } from "./card";
 
 /** Days until a card is due again, for box 1 to 5. */
-export const INTERVALS = [1, 3, 7, 14, 30] as const;
+const INTERVALS = [1, 3, 7, 14, 30] as const;
+
+/** For a new card with Yes: the user knew the word before (D64). */
+const KNEW_IT_BOX = 3;
 
 const KNOWN_FROM_BOX = 4;
 
-/** A new card is rated as if it were in box 1. */
 export function rate(
   card: CardProgress | undefined,
   rating: Rating,
   today: string,
 ): CardProgress {
-  const box = nextBox(card?.box ?? 1, rating);
+  const box = nextBox(card, rating);
   return { box, due: addDays(today, INTERVALS[box - 1]) };
 }
 
@@ -31,15 +33,11 @@ export function stageOf(
   return card.box < KNOWN_FROM_BOX ? "learning" : "known";
 }
 
-function nextBox(box: CardProgress["box"], rating: Rating): CardProgress["box"] {
-  switch (rating) {
-    case "again":
-      return 1;
-    case "hard":
-      return box;
-    case "good":
-      return Math.min(box + 1, 5) as CardProgress["box"];
-    case "easy":
-      return Math.min(box + 2, 5) as CardProgress["box"];
-  }
+function nextBox(
+  card: CardProgress | undefined,
+  rating: Rating,
+): CardProgress["box"] {
+  if (rating === "again") return 1;
+  if (!card) return KNEW_IT_BOX;
+  return Math.min(card.box + 1, 5) as CardProgress["box"];
 }

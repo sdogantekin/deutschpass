@@ -50,7 +50,6 @@ test.each([
   );
 });
 
-const BACK = { tr: "Ana sayfaya dön", en: "Back to the home page" };
 const NOTICE = {
   tr: [
     "Bu sayfa henüz hazır değil",
@@ -111,7 +110,6 @@ test.each([
     openApp(`/${language}/${page}`);
     const main = screen.getByRole("main");
     const expected = [
-      BACK[language],
       title,
       ...NOTICE[language],
       ...sections.flatMap((section) => [section, PLACEHOLDER[language]]),

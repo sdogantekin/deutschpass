@@ -1,9 +1,10 @@
 // The only file in this module that changes the progress (D36). It sends no
 // events: the components that call these functions do.
 
+import { celebrate } from "../lib/celebration";
 import { localDay } from "../lib/day";
 import { updateProgress, type Progress } from "../progress";
-import type { NewCardGoal, Rating } from "./card";
+import type { Rating } from "./card";
 import { afterRating } from "./daily";
 import { isDue, rate } from "./srs";
 
@@ -35,22 +36,17 @@ export function rateCard(cardId: string, rating: Rating): Progress {
   return after;
 }
 
-export function chooseNewCardGoal(goal: NewCardGoal): void {
-  updateProgress((progress) =>
-    progress.newCardLimit === goal
-      ? progress
-      : { ...progress, newCardLimit: goal },
-  );
-}
-
-/** All exercises of a tip are answered. A repeated round keeps the first day (D57). */
-export function completeTip(slug: string): void {
-  updateProgress((progress) =>
-    progress.tips[slug]
-      ? progress
-      : {
-          ...progress,
-          tips: { ...progress.tips, [slug]: localDay(Date.now()) },
-        },
-  );
+/**
+ * All exercises of a tip are answered. A repeated round keeps the first day (D57)
+ * and is no reason to celebrate, and neither is a first one with few right answers.
+ */
+export function completeTip(slug: string, isFew: boolean): void {
+  updateProgress((progress) => {
+    if (progress.tips[slug]) return progress;
+    if (!isFew) celebrate(`lesson ${slug}`);
+    return {
+      ...progress,
+      tips: { ...progress.tips, [slug]: localDay(Date.now()) },
+    };
+  });
 }

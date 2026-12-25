@@ -21,8 +21,8 @@ function setBrowserLanguage(language: string) {
 }
 
 const HOME_TEXT = {
-  tr: "Ücretsiz. Üyelik yok.",
-  en: "Free. No account.",
+  tr: "Ücretsiz. Üyelik gerekmez.",
+  en: "Free. No sign-up needed.",
 };
 
 test.each([

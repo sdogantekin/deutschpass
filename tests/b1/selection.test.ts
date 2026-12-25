@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cardsForToday, MAX_DUE, mixDecks, selectCards, todayBar } from "../../src/b1/selection";
+import { cardsForToday, isDayDone, MAX_DUE, mixDecks, selectCards, todayBar } from "../../src/b1/selection";
 import { emptyProgress, type Progress } from "../../src/progress/progress";
 import { createDeck } from "../fixtures/cards";
 import { seededRandom } from "../fixtures/random";
@@ -72,8 +72,6 @@ test("today offers the new cards left for the goal, but knows all others", () =>
   const cardDay = { day: TODAY, newCards: 7, streak: 1 };
   expect(offer({})).toEqual({ due: 0, fresh: 10, unseen: 30 });
   expect(offer({ cardDay })).toEqual({ due: 0, fresh: 3, unseen: 30 });
-  expect(offer({ cardDay, newCardLimit: 5 }).fresh).toBe(0);
-  expect(offer({ cardDay, newCardLimit: 20 }).fresh).toBe(13);
   const yesterday = { ...cardDay, day: "2026-12-22" };
   expect(offer({ cardDay: yesterday }).fresh).toBe(10);
 });
@@ -94,6 +92,28 @@ test("today counts the due cards, and never more new cards than there are", () =
     fresh: 0,
     unseen: 0,
   });
+});
+
+const rated = (newCards: number, day = TODAY) => ({ day, newCards, streak: 1 });
+
+test.each([
+  // new cards left in all decks, the day, is a card due, is the day done
+  [10, null, false, false],
+  [10, rated(9), false, false],
+  [10, rated(10), false, true],
+  [10, rated(10), true, false],
+  [10, rated(10, "2026-12-22"), false, false],
+  [4, null, false, false],
+  [0, rated(4), false, true], // the last 4 were rated today
+  [0, rated(4), true, false],
+  [0, null, false, true],
+  [0, null, true, false],
+])("the day is done when nothing is left (D67): %i new, %j, due: %s", (left, cardDay, hasDue, isDone) => {
+  const saved: Progress["cards"] = Object.fromEntries(
+    ids(1, cards.length - left).map((cardId) => [cardId, { box: 3, due: "2026-12-30" }]),
+  );
+  if (hasDue) saved[id(1)] = { box: 1, due: TODAY };
+  expect(isDayDone(cards, { cards: saved, cardDay }, TODAY)).toBe(isDone);
 });
 
 test("the bar of today has what is done and what is left", () => {

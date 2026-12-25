@@ -213,8 +213,19 @@ describe("cards", () => {
     expect(cardProblems({ ...verb, forms: "" })).toEqual([`eins.json: eins-001: forms ${missing}`]);
     expect(cardProblems({ ...verb, forms: "a \u2014 b" })).toEqual([
       "eins.json: eins-001: forms contains an em dash",
+      "eins.json: eins-001: forms must be \"Präteritum, Perfekt\" with one comma",
     ]);
+    expect(cardProblems({ ...verb, forms: "ging, ist gegangen" })).toEqual([]);
   });
+
+  test.each(["ging", "ging,ist gegangen", "ging, ist gegangen, x", ", ging", "a,  b"])(
+    "the forms %j",
+    (forms) => {
+      expect(cardProblems({ ...verb, forms })).toContain(
+        'eins.json: eins-001: forms must be "Präteritum, Perfekt" with one comma',
+      );
+    },
+  );
 
   test.each(["Noun", "", undefined, null])("the part of speech %j", (pos) => {
     expect(cardProblems({ pos })).toEqual([
@@ -276,7 +287,7 @@ describe("nouns and verbs", () => {
   });
 
   test.each(["de", "plural"])("an article in %s", (field) => {
-    for (const text of ["die Wörter", "Der Antrag"]) {
+    for (const text of ["die Ämter", "Der Antrag"]) {
       expect(cardProblems({ [field]: text })).toEqual([
         `eins.json: eins-001: ${field} must not start with the article`,
       ]);
@@ -525,8 +536,8 @@ describe("malformed data", () => {
     const cards: unknown[] = createDeck("eins", 1).cards;
     cards[0] = card;
     const problems = deckProblems({ cards });
-    // id, deckId, 7 texts, pos, and status
-    expect(problems).toHaveLength(11);
+    // id, deckId, 7 texts, pos, 3 texts of the second example, and status
+    expect(problems).toHaveLength(14);
     for (const problem of problems) expect(problem).toMatch(/^eins\.json: card at index 0: /);
   });
 
@@ -541,6 +552,60 @@ describe("malformed data", () => {
       "eins.json: is not a deck object",
       "zwei.json: order must be a positive whole number",
       `zwei.json: zwei-005: tr ${missing}`,
+    ]);
+  });
+});
+
+describe("the second example", () => {
+  const second = { marked: "Die [Wörter] sind neu.", tr: "Kelimeler yeni.", en: "The words are new." };
+
+  function secondProblems(changes: object, cardChanges: object = {}): string[] {
+    return cardProblems({ ...cardChanges, second: { ...second, ...changes } }).map((problem) =>
+      problem.replace("eins.json: eins-001: ", ""),
+    );
+  }
+
+  test("a complete one", () => {
+    expect(secondProblems({})).toEqual([]);
+  });
+
+  test.each([undefined, null, "x", [], {}])("the value %j", (value) => {
+    expect(cardProblems({ second: value })).toEqual(
+      ["marked", "tr", "en"].map((field) => `eins.json: eins-001: second ${field} ${missing}`),
+    );
+  });
+
+  test.each(["marked", "tr", "en"])("the text %s", (field) => {
+    for (const text of [undefined, null, 1, "", " ", " x", "x\n"]) {
+      expect(secondProblems({ [field]: text })).toEqual([`second ${field} ${missing}`]);
+    }
+    expect(secondProblems({ [field]: "[a] \u2014 b" })).toEqual([
+      `second ${field} contains an em dash`,
+    ]);
+  });
+
+  test("an unknown field", () => {
+    expect(secondProblems({ de: "x" })).toEqual(['second has the unknown field "de"']);
+  });
+
+  test("the same sentence as the first example", () => {
+    expect(secondProblems({ marked: "Das ist ein erfundenes [Wort]." })).toEqual([
+      "second marked is the same sentence as the first example",
+    ]);
+  });
+
+  test("wrong marks", () => {
+    expect(secondProblems({ marked: "Die Wörter sind neu." })).toEqual([
+      "second marked must have at least one word in brackets",
+    ]);
+    expect(secondProblems({ marked: "Die [Wörter sind neu." })).toEqual([
+      "second marked must have its brackets in pairs, not nested",
+    ]);
+    expect(secondProblems({ marked: "Die [Wört]er sind neu." })).toEqual([
+      'second marked has the mark "[Wört]", which is only a part of a word',
+    ]);
+    expect(secondProblems({ marked: "Die Ämter sind [neu]." }, { plural: "Ämter" })).toEqual([
+      'second marked must mark "Ämter"',
     ]);
   });
 });

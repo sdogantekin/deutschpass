@@ -1,0 +1,182 @@
+{
+  "slug": "genitiv",
+  "group": "cases",
+  "order": 18,
+  "status": "draft",
+  "title": { "tr": "Genitiv: kimin, neyin?", "en": "Genitiv: whose?" },
+  "description": {
+    "tr": "des ve der ile “-in” demek, von ile kısa yol; wegen, trotz, während.",
+    "en": "Saying “of” with des and der, the short way with von; wegen, trotz, während."
+  },
+  "trick": {
+    "tr": "Türkçede sahip önce gelir: şehrin merkezi. Almancada sonra gelir: [das Zentrum der Stadt]. Sadece Anna ya da Berlin gibi adlar öne geçer: [Annas Auto].",
+    "en": "Turn “the city’s centre” around: [das Zentrum der Stadt]. Only names come first, as in English, but without an apostrophe: [Annas Auto]."
+  },
+  "rules": [
+    {
+      "title": { "tr": "[des] ya da [der]", "en": "[des] or [der]" },
+      "text": {
+        "tr": "[der] ve [das] burada [des] olur, isim [-s, -es] alır. [Kollege] gibi isimler [-n, -en] alır. [die] ve çoğul [der] olur, isim değişmez. [mein] ve [ein] de böyledir: [meines, meiner].",
+        "en": "[der] and [das] become [des]. The noun takes [-s, -es], but nouns like [Kollege] take [-n, -en]. [die] and the plural become [der], the noun stays the same. [mein] and [ein] work the same way: [meines, meiner]."
+      },
+      "table": {
+        "columns": ["Nominativ", "Genitiv"],
+        "rows": [
+          ["der Chef", "des Chefs"],
+          ["der Kollege", "des Kollegen"],
+          ["das Kind", "des Kindes"],
+          ["die Stadt", "der Stadt"],
+          ["die Kinder", "der Kinder"]
+        ]
+      },
+      "examples": [
+        {
+          "de": "Hast du die Nummer [des Arztes]?",
+          "tr": "Doktorun numarası sende var mı?",
+          "en": "Do you have the doctor's number?"
+        },
+        {
+          "de": "Die Lehrerin [meiner Tochter] ist sehr nett.",
+          "tr": "Kızımın öğretmeni çok iyi biri.",
+          "en": "My daughter's teacher is very nice."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Adlara sadece [-s]", "en": "Names just take [-s]" },
+      "text": {
+        "tr": "Ad öne gelir, kesme işareti olmadan [-s] alır. Arkasından artikel gelmez: [Lenas Bruder]. Ad [-s, -ß, -x, -z] ile bitiyorsa [von] kullan: [der Bruder von Max].",
+        "en": "The name comes first and takes [-s] without an apostrophe. No article follows: [Lenas Bruder]. If the name ends in [-s, -ß, -x, -z], use [von]: [der Bruder von Max]."
+      },
+      "examples": [
+        {
+          "de": "[Lenas] Bruder wohnt in Bremen.",
+          "tr": "Lena'nın erkek kardeşi Bremen'de oturuyor.",
+          "en": "Lena's brother lives in Bremen."
+        },
+        {
+          "de": "Ist das [Tims] Fahrrad?",
+          "tr": "Bu Tim'in bisikleti mi?",
+          "en": "Is that Tim's bike?"
+        }
+      ]
+    },
+    {
+      "title": { "tr": "Konuşurken: [von]", "en": "When you speak: [von]" },
+      "text": {
+        "tr": "Günlük konuşmada çoğu kişi Genitiv yerine [von] ve Dativ kullanır. “Bir arkadaşım” derken de [von] gelir: [ein Freund von mir].",
+        "en": "In everyday conversation, many people use [von] and the Dativ instead. You also need [von] for “a friend of mine”: [ein Freund von mir]."
+      },
+      "examples": [
+        {
+          "de": "Das ist das Auto [von meinem Bruder].",
+          "tr": "Bu erkek kardeşimin arabası.",
+          "en": "That's my brother's car."
+        },
+        {
+          "de": "Eine Freundin [von mir] arbeitet dort.",
+          "tr": "Bir arkadaşım orada çalışıyor.",
+          "en": "A friend of mine works there."
+        }
+      ]
+    },
+    {
+      "title": { "tr": "[wegen], [trotz], [während]", "en": "[wegen], [trotz], [während]" },
+      "text": {
+        "tr": "Bu kelimelerden sonra yazarken Genitiv gelir. Konuşurken Dativ de duyarsın: [wegen dem Regen].",
+        "en": "In writing, these words take the Genitiv. When people speak, you also hear the Dativ: [wegen dem Regen]."
+      },
+      "table": {
+        "columns": ["Deutsch", {"tr": "Anlamı", "en": "Meaning"}],
+        "rows": [
+          ["wegen", {"tr": "-den dolayı, yüzünden", "en": "because of"}],
+          ["trotz", {"tr": "-e rağmen", "en": "despite"}],
+          ["während", {"tr": "sırasında", "en": "during"}]
+        ]
+      },
+      "examples": [
+        {
+          "de": "[Wegen des Regens] bleiben wir zu Hause.",
+          "tr": "Yağmur yüzünden evde kalıyoruz.",
+          "en": "We're staying at home because of the rain."
+        },
+        {
+          "de": "[Während der Fahrt] habe ich geschlafen.",
+          "tr": "Yolculuk sırasında uyudum.",
+          "en": "I slept during the journey."
+        }
+      ]
+    }
+  ],
+  "mistake": {
+    "wrong": "Am Ende [der] Monats bekomme ich mein Gehalt.",
+    "right": "Am Ende [des] Monats bekomme ich mein Gehalt.",
+    "why": {
+      "tr": "[der Monat], Genitiv'de [des Monats] olur. İsmin sonundaki [-s] sana ipucu verir: önünde [des] olmalı.",
+      "en": "[der Monat] becomes [des Monats] in the Genitiv. The [-s] on the noun is a clue: it goes with [des]."
+    }
+  },
+  "exercises": [
+    {
+      "id": "genitiv-1",
+      "kind": "gap",
+      "de": "Die Farbe ___ Hauses gefällt mir.",
+      "answer": "des",
+      "distractors": ["der", "dem"],
+      "meaning": { "tr": "Evin rengi hoşuma gidiyor.", "en": "I like the colour of the house." },
+      "explanation": {
+        "tr": "[das Haus], Genitiv'de [des Hauses] olur. Sondaki [-es] de bunu gösterir.",
+        "en": "[das Haus] becomes [des Hauses] in the Genitiv. The ending [-es] shows it too."
+      }
+    },
+    {
+      "id": "genitiv-2",
+      "kind": "gap",
+      "de": "___ Mutter kommt aus Polen.",
+      "hint": "David",
+      "answer": "Davids",
+      "distractors": ["David", "Davides"],
+      "meaning": { "tr": "David'in annesi Polonyalı.", "en": "David's mother comes from Poland." },
+      "explanation": {
+        "tr": "Kişi adı öne gelir ve sadece [-s] alır: [Davids Mutter]. [-es] kişi adlarına değil, [Haus] gibi kelimelere gelir.",
+        "en": "The name comes first and just takes [-s]: [Davids Mutter]. The ending [-es] is for words like [Haus], not for names."
+      }
+    },
+    {
+      "id": "genitiv-3",
+      "kind": "mistake",
+      "wrong": "Trotz [der] Lärms habe ich gut geschlafen.",
+      "right": "Trotz [des] Lärms habe ich gut geschlafen.",
+      "meaning": { "tr": "Gürültüye rağmen iyi uyudum.", "en": "I slept well despite the noise." },
+      "explanation": {
+        "tr": "[Lärms] kelimesindeki [-s] Genitiv'i gösterir, önüne [des] gelir: [trotz des Lärms].",
+        "en": "The [-s] in [Lärms] shows the Genitiv, so it needs [des]: [trotz des Lärms]."
+      }
+    },
+    {
+      "id": "genitiv-4",
+      "kind": "build",
+      "right": ["die Wohnung | meiner Eltern | liegt | am Rand | der Stadt.", "am Rand | der Stadt | liegt | die Wohnung | meiner Eltern."],
+      "meaning": {
+        "tr": "Annemle babamın evi şehrin kenarında.",
+        "en": "My parents' flat is on the edge of the city."
+      },
+      "explanation": {
+        "tr": "Almancada sahip arkadan gelir: önce [die Wohnung], sonra [meiner Eltern]; önce [am Rand], sonra [der Stadt].",
+        "en": "The owner comes second: first [die Wohnung], then [meiner Eltern]; first [am Rand], then [der Stadt]."
+      }
+    },
+    {
+      "id": "genitiv-5",
+      "kind": "reply",
+      "de": "Wem gehört dieser Schlüssel?",
+      "answer": "Das ist der Schlüssel meines Bruders.",
+      "distractors": ["Das ist der Schlüssel meines Bruder.", "Das ist der Schlüssel meiner Bruders."],
+      "meaning": { "tr": "Bu anahtar kimin?", "en": "Whose key is this?" },
+      "explanation": {
+        "tr": "[mein Bruder], Genitiv'de iki yerde değişir: [meines] ve sonda [-s]: [meines Bruders].",
+        "en": "[mein Bruder] changes in two places in the Genitiv: [meines], and [-s] at the end: [meines Bruders]."
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import { Footer } from "./components/footer";
 import { Header } from "./components/header";
 import { getT, useT } from "./i18n";
 import { languageFromPath } from "./i18n/language";
+import { hasMenu } from "./lib/menu";
 import { useStartRequestExpiry } from "./lib/start-request";
 import { usePageFocus } from "./lib/use-page-focus";
 import { MARK_SAVED_PROGRESS } from "./progress/storage";
@@ -33,7 +34,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <html lang={language} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <script dangerouslySetInnerHTML={{ __html: MARK_SAVED_PROGRESS }} />
         <Meta />
         <Links />
@@ -56,12 +57,14 @@ export default function Root() {
   usePageFocus();
   useStartRequestExpiry();
   const t = useT();
-  const language = languageFromPath(useLocation().pathname);
+  const { pathname } = useLocation();
+  const language = languageFromPath(pathname);
 
   if (!language) return <Outlet />;
+  const withMenu = hasMenu(pathname);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex min-h-dvh flex-col ${withMenu ? "with-menu" : ""}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-page focus:px-4 focus:py-3 focus:underline"
@@ -72,7 +75,7 @@ export default function Root() {
           Before and after them too, so that the footer does not move while the
           progress is loading. */}
       <div className="flex flex-1 flex-col has-[.first-screen]:min-h-dvh sm:has-[.first-screen]:min-h-[min(100dvh,38rem)]">
-        <Header language={language} />
+        <Header language={language} withMenu={withMenu} />
         <main
           id="main"
           tabIndex={-1}

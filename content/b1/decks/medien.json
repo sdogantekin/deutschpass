@@ -1,0 +1,795 @@
+{
+  "id": "medien",
+  "title": {
+    "tr": "Medya ve teknoloji",
+    "en": "Media and technology",
+    "de": "Medien"
+  },
+  "description": {
+    "tr": "Telefon, bilgisayar, haber ve internet hakkında konuşurken işine yarayacak kelimeler.",
+    "en": "Words for phones, computers, the news, and the internet."
+  },
+  "order": 13,
+  "cards": [
+    {
+      "id": "medien-001",
+      "deckId": "medien",
+      "de": "Handy",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Handys",
+      "tr": "cep telefonu",
+      "en": "mobile phone",
+      "exampleDe": "Mein Handy liegt noch zu Hause auf dem Tisch.",
+      "exampleMarked": "Mein [Handy] liegt noch zu Hause auf dem Tisch.",
+      "exampleTr": "Cep telefonum hâlâ evde, masanın üstünde.",
+      "exampleEn": "My mobile is still on the table at home.",
+      "second": {
+        "marked": "Bitte machen Sie im Kino Ihre [Handys] aus.",
+        "tr": "Lütfen sinemada cep telefonlarınızı kapatın.",
+        "en": "Please switch off your mobile phones in the cinema."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-002",
+      "deckId": "medien",
+      "de": "Internet",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "internet",
+      "en": "internet",
+      "exampleDe": "Im Internet findest du viele einfache Rezepte.",
+      "exampleMarked": "Im [Internet] findest du viele einfache Rezepte.",
+      "exampleTr": "İnternette bir sürü kolay tarif bulursun.",
+      "exampleEn": "You'll find lots of easy recipes on the internet.",
+      "second": {
+        "marked": "Das [Internet] ist heute wieder sehr langsam.",
+        "tr": "İnternet bugün yine çok yavaş.",
+        "en": "The internet is very slow again today."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-003",
+      "deckId": "medien",
+      "de": "Fernseher",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fernseher",
+      "tr": "televizyon (cihaz)",
+      "en": "TV set",
+      "exampleDe": "Mach bitte den Fernseher leiser!",
+      "exampleMarked": "Mach bitte den [Fernseher] leiser!",
+      "exampleTr": "Televizyonun sesini biraz kıs lütfen!",
+      "exampleEn": "Please turn the TV down!",
+      "second": {
+        "marked": "Im Hotel gibt es in allen Zimmern [Fernseher].",
+        "tr": "Otelde bütün odalarda televizyon var.",
+        "en": "There are TVs in all the hotel rooms."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-004",
+      "deckId": "medien",
+      "de": "Zeitung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zeitungen",
+      "tr": "gazete",
+      "en": "newspaper",
+      "exampleDe": "Mein Opa liest jeden Morgen die Zeitung.",
+      "exampleMarked": "Mein Opa liest jeden Morgen die [Zeitung].",
+      "exampleTr": "Büyükbabam her sabah gazete okur.",
+      "exampleEn": "My grandpa reads the newspaper every morning.",
+      "second": {
+        "marked": "In der Bibliothek kann man [Zeitungen] aus aller Welt lesen.",
+        "tr": "Kütüphanede dünyanın her yerinden gazeteler okunabilir.",
+        "en": "You can read newspapers from all over the world in the library."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-005",
+      "deckId": "medien",
+      "de": "Gerät",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Geräte",
+      "tr": "cihaz, alet",
+      "en": "device",
+      "exampleDe": "Dieses Gerät ist kleiner, aber viel schneller.",
+      "exampleMarked": "Dieses [Gerät] ist kleiner, aber viel schneller.",
+      "exampleTr": "Bu cihaz daha küçük ama çok daha hızlı.",
+      "exampleEn": "This device is smaller, but much faster.",
+      "second": {
+        "marked": "Alte [Geräte] kann man im Laden zurückgeben.",
+        "tr": "Eski cihazlar mağazaya geri verilebilir.",
+        "en": "You can take old devices back to the shop."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-006",
+      "deckId": "medien",
+      "de": "Bildschirm",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bildschirme",
+      "tr": "ekran",
+      "en": "screen",
+      "exampleDe": "Der Bildschirm ist schwarz, was soll ich tun?",
+      "exampleMarked": "Der [Bildschirm] ist schwarz, was soll ich tun?",
+      "exampleTr": "Ekran simsiyah, ne yapayım?",
+      "exampleEn": "The screen is black, what should I do?",
+      "second": {
+        "marked": "In unserem Büro hat jeder zwei [Bildschirme].",
+        "tr": "Ofisimizde herkesin iki ekranı var.",
+        "en": "Everyone in our office has two screens."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-007",
+      "deckId": "medien",
+      "de": "einschalten",
+      "pos": "verb",
+      "forms": "schaltete ein, hat eingeschaltet",
+      "tr": "(cihazı, ışığı) açmak",
+      "en": "to switch on",
+      "exampleDe": "Schalten Sie den Drucker bitte zuerst ein.",
+      "exampleMarked": "[Schalten] Sie den Drucker bitte zuerst [ein].",
+      "exampleTr": "Lütfen önce yazıcıyı açın.",
+      "exampleEn": "Please switch the printer on first.",
+      "second": {
+        "marked": "Wer hat das Licht im Keller [eingeschaltet]?",
+        "tr": "Bodrumun ışığını kim açtı?",
+        "en": "Who switched on the light in the cellar?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-008",
+      "deckId": "medien",
+      "de": "ausschalten",
+      "pos": "verb",
+      "forms": "schaltete aus, hat ausgeschaltet",
+      "tr": "(cihazı, ışığı) kapatmak",
+      "en": "to switch off",
+      "exampleDe": "Vor dem Schlafen schalte ich mein Handy aus.",
+      "exampleMarked": "Vor dem Schlafen [schalte] ich mein Handy [aus].",
+      "exampleTr": "Uyumadan önce telefonumu kapatırım.",
+      "exampleEn": "I switch off my phone before I go to sleep.",
+      "second": {
+        "marked": "Hast du den Computer im Büro [ausgeschaltet]?",
+        "tr": "Ofisteki bilgisayarı kapattın mı?",
+        "en": "Did you switch off the computer at the office?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-009",
+      "deckId": "medien",
+      "de": "funktionieren",
+      "pos": "verb",
+      "forms": "funktionierte, hat funktioniert",
+      "tr": "(cihaz, plan) çalışmak, işe yaramak",
+      "en": "to work, to function",
+      "exampleDe": "Warum funktioniert der Kopierer nicht?",
+      "exampleMarked": "Warum [funktioniert] der Kopierer nicht?",
+      "exampleTr": "Fotokopi makinesi neden çalışmıyor?",
+      "exampleEn": "Why isn't the photocopier working?",
+      "second": {
+        "marked": "Dein Trick mit der App hat sofort [funktioniert].",
+        "tr": "Uygulamayla ilgili püf noktan hemen işe yaradı.",
+        "en": "Your trick with the app worked right away."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-010",
+      "deckId": "medien",
+      "de": "Passwort",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Passwörter",
+      "tr": "şifre, parola",
+      "en": "password",
+      "exampleDe": "Ich habe schon wieder mein Passwort vergessen.",
+      "exampleMarked": "Ich habe schon wieder mein [Passwort] vergessen.",
+      "exampleTr": "Şifremi yine unuttum.",
+      "exampleEn": "I've forgotten my password again.",
+      "second": {
+        "marked": "Meine [Passwörter] schreibe ich nie auf.",
+        "tr": "Şifrelerimi hiçbir yere yazmam.",
+        "en": "I never write down my passwords."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-011",
+      "deckId": "medien",
+      "de": "herunterladen",
+      "pos": "verb",
+      "forms": "lud herunter, hat heruntergeladen",
+      "tr": "(internetten) indirmek",
+      "en": "to download",
+      "exampleDe": "Das Formular können Sie hier herunterladen.",
+      "exampleMarked": "Das Formular können Sie hier [herunterladen].",
+      "exampleTr": "Formu buradan indirebilirsiniz.",
+      "exampleEn": "You can download the form here.",
+      "second": {
+        "marked": "Für die Fahrt habe ich drei Filme [heruntergeladen].",
+        "tr": "Yolculuk için üç film indirdim.",
+        "en": "I've downloaded three films for the journey."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-012",
+      "deckId": "medien",
+      "de": "speichern",
+      "pos": "verb",
+      "forms": "speicherte, hat gespeichert",
+      "tr": "(dosyayı, numarayı) kaydetmek",
+      "en": "to save (a file, a number)",
+      "exampleDe": "Speichere den Text, bevor du das Fenster schließt.",
+      "exampleMarked": "[Speichere] den Text, bevor du das Fenster schließt.",
+      "exampleTr": "Pencereyi kapatmadan önce metni kaydet.",
+      "exampleEn": "Save the text before you close the window.",
+      "second": {
+        "marked": "Deine neue Nummer habe ich schon [gespeichert].",
+        "tr": "Yeni numaranı kaydettim bile.",
+        "en": "I've already saved your new number."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-013",
+      "deckId": "medien",
+      "de": "löschen",
+      "pos": "verb",
+      "forms": "löschte, hat gelöscht",
+      "tr": "silmek",
+      "en": "to delete",
+      "exampleDe": "Diese alten Fotos kannst du ruhig löschen.",
+      "exampleMarked": "Diese alten Fotos kannst du ruhig [löschen].",
+      "exampleTr": "Bu eski fotoğrafları silebilirsin.",
+      "exampleEn": "You can delete these old photos.",
+      "second": {
+        "marked": "Aus Versehen habe ich deine E-Mail [gelöscht].",
+        "tr": "E-postanı yanlışlıkla sildim.",
+        "en": "I deleted your e-mail by mistake."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-014",
+      "deckId": "medien",
+      "de": "Datei",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Dateien",
+      "tr": "dosya (bilgisayarda)",
+      "en": "file",
+      "exampleDe": "Die Datei ist zu groß für eine E-Mail.",
+      "exampleMarked": "Die [Datei] ist zu groß für eine E-Mail.",
+      "exampleTr": "Dosya e-posta için fazla büyük.",
+      "exampleEn": "The file is too big for an e-mail.",
+      "second": {
+        "marked": "Alle [Dateien] sind in diesem Ordner.",
+        "tr": "Bütün dosyalar bu klasörde.",
+        "en": "All the files are in this folder."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-015",
+      "deckId": "medien",
+      "de": "Daten",
+      "pos": "noun",
+      "article": "die",
+      "only": "plural",
+      "tr": "veriler, bilgiler",
+      "en": "data, details",
+      "exampleDe": "Bitte prüfen Sie noch einmal Ihre Daten.",
+      "exampleMarked": "Bitte prüfen Sie noch einmal Ihre [Daten].",
+      "exampleTr": "Lütfen bilgilerinizi bir kez daha kontrol edin.",
+      "exampleEn": "Please check your details again.",
+      "second": {
+        "marked": "Zum Glück waren alle [Daten] noch auf dem alten Computer.",
+        "tr": "Neyse ki bütün veriler hâlâ eski bilgisayardaydı.",
+        "en": "Luckily, all the data was still on the old computer."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-016",
+      "deckId": "medien",
+      "de": "ausdrucken",
+      "pos": "verb",
+      "forms": "druckte aus, hat ausgedruckt",
+      "tr": "(yazıcıdan) çıktı almak",
+      "en": "to print out",
+      "exampleDe": "Kannst du mir die Fahrkarte ausdrucken?",
+      "exampleMarked": "Kannst du mir die Fahrkarte [ausdrucken]?",
+      "exampleTr": "Bana biletin çıktısını alabilir misin?",
+      "exampleEn": "Can you print out the ticket for me?",
+      "second": {
+        "marked": "Den Brief habe ich zweimal [ausgedruckt].",
+        "tr": "Mektubun iki kez çıktısını aldım.",
+        "en": "I printed the letter out twice."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-017",
+      "deckId": "medien",
+      "de": "Drucker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Drucker",
+      "tr": "yazıcı",
+      "en": "printer",
+      "exampleDe": "Im Drucker ist kein Papier mehr.",
+      "exampleMarked": "Im [Drucker] ist kein Papier mehr.",
+      "exampleTr": "Yazıcıda kâğıt kalmamış.",
+      "exampleEn": "There's no paper left in the printer.",
+      "second": {
+        "marked": "Beide [Drucker] im Büro sind kaputt.",
+        "tr": "Ofisteki iki yazıcı da bozuk.",
+        "en": "Both printers in the office are broken."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-018",
+      "deckId": "medien",
+      "de": "Akku",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Akkus",
+      "tr": "batarya, şarjlı pil",
+      "en": "(rechargeable) battery",
+      "exampleDe": "Mein Akku ist fast leer, ich rufe später an.",
+      "exampleMarked": "Mein [Akku] ist fast leer, ich rufe später an.",
+      "exampleTr": "Bataryam bitmek üzere, sonra ararım.",
+      "exampleEn": "My battery is almost flat, I'll call later.",
+      "second": {
+        "marked": "Bei Kälte sind [Akkus] schneller leer.",
+        "tr": "Soğukta bataryalar daha çabuk biter.",
+        "en": "Batteries run down faster in the cold."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-019",
+      "deckId": "medien",
+      "de": "aufladen",
+      "pos": "verb",
+      "forms": "lud auf, hat aufgeladen",
+      "tr": "şarj etmek",
+      "en": "to charge",
+      "exampleDe": "Kann ich hier kurz mein Handy aufladen?",
+      "exampleMarked": "Kann ich hier kurz mein Handy [aufladen]?",
+      "exampleTr": "Burada telefonumu biraz şarj edebilir miyim?",
+      "exampleEn": "Can I charge my phone here for a moment?",
+      "second": {
+        "marked": "Das E-Bike habe ich über Nacht [aufgeladen].",
+        "tr": "Elektrikli bisikleti gece şarj ettim.",
+        "en": "I charged the e-bike overnight."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-020",
+      "deckId": "medien",
+      "de": "Verbindung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Verbindungen",
+      "tr": "bağlantı",
+      "en": "connection (phone, internet, train)",
+      "exampleDe": "Die Verbindung ist schlecht, ich höre dich kaum.",
+      "exampleMarked": "Die [Verbindung] ist schlecht, ich höre dich kaum.",
+      "exampleTr": "Bağlantı kötü, seni zor duyuyorum.",
+      "exampleEn": "The connection is bad, I can hardly hear you.",
+      "second": {
+        "marked": "Die App zeigt alle [Verbindungen] nach Ulm.",
+        "tr": "Uygulama Ulm'a giden bütün bağlantıları gösteriyor.",
+        "en": "The app shows all connections to Ulm."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-021",
+      "deckId": "medien",
+      "de": "soziale Medien",
+      "pos": "phrase",
+      "tr": "sosyal medya",
+      "en": "social media",
+      "exampleDe": "Ohne soziale Medien habe ich mehr Zeit.",
+      "exampleMarked": "Ohne [soziale Medien] habe ich mehr Zeit.",
+      "exampleTr": "Sosyal medya olmadan daha çok vaktim oluyor.",
+      "exampleEn": "I have more time without social media.",
+      "second": {
+        "marked": "In den [sozialen Medien] folgen ihr viele Leute.",
+        "tr": "Sosyal medyada onu birçok kişi takip ediyor.",
+        "en": "A lot of people follow her on social media."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-022",
+      "deckId": "medien",
+      "de": "teilen",
+      "pos": "verb",
+      "forms": "teilte, hat geteilt",
+      "tr": "paylaşmak",
+      "en": "to share",
+      "exampleDe": "Bitte teile dieses Foto nicht im Internet.",
+      "exampleMarked": "Bitte [teile] dieses Foto nicht im Internet.",
+      "exampleTr": "Lütfen bu fotoğrafı internette paylaşma.",
+      "exampleEn": "Please don't share this photo online.",
+      "second": {
+        "marked": "Wir haben uns im Café ein Stück Kuchen [geteilt].",
+        "tr": "Kafede bir dilim keki paylaştık.",
+        "en": "We shared a piece of cake at the café."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-023",
+      "deckId": "medien",
+      "de": "sich informieren",
+      "pos": "verb",
+      "forms": "informierte sich, hat sich informiert",
+      "tr": "bilgi edinmek",
+      "en": "to find out (about something)",
+      "exampleDe": "Wo kann ich mich über den Kurs informieren?",
+      "exampleMarked": "Wo kann ich mich über den Kurs [informieren]?",
+      "exampleTr": "Kurs hakkında nereden bilgi alabilirim?",
+      "exampleEn": "Where can I find out about the course?",
+      "second": {
+        "marked": "Vor dem Kauf hat sie sich gut [informiert].",
+        "tr": "Satın almadan önce iyice bilgi edindi.",
+        "en": "She found out all about it before buying."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-024",
+      "deckId": "medien",
+      "de": "Artikel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Artikel",
+      "tr": "makale, haber yazısı",
+      "en": "article",
+      "exampleDe": "Der Artikel über unsere Schule steht auf Seite drei.",
+      "exampleMarked": "Der [Artikel] über unsere Schule steht auf Seite drei.",
+      "exampleTr": "Okulumuz hakkındaki yazı üçüncü sayfada.",
+      "exampleEn": "The article about our school is on page three.",
+      "second": {
+        "marked": "Auf dieser Seite sind alle [Artikel] kostenlos.",
+        "tr": "Bu sitede bütün makaleler ücretsiz.",
+        "en": "All the articles on this site are free."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-025",
+      "deckId": "medien",
+      "de": "Werbung",
+      "pos": "noun",
+      "article": "die",
+      "only": "singular",
+      "tr": "reklam",
+      "en": "advertising, adverts",
+      "exampleDe": "Vor dem Film kommt immer viel Werbung.",
+      "exampleMarked": "Vor dem Film kommt immer viel [Werbung].",
+      "exampleTr": "Filmden önce hep bir sürü reklam çıkar.",
+      "exampleEn": "There are always a lot of adverts before the film.",
+      "second": {
+        "marked": "Bitte keine [Werbung] in den Briefkasten werfen!",
+        "tr": "Lütfen posta kutusuna reklam atmayın!",
+        "en": "Please don't put any adverts in the letterbox!"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-026",
+      "deckId": "medien",
+      "de": "aktuell",
+      "pos": "adj",
+      "tr": "güncel",
+      "en": "current, up to date",
+      "exampleDe": "Die aktuellen Preise stehen auf der Webseite.",
+      "exampleMarked": "Die [aktuellen] Preise stehen auf der Webseite.",
+      "exampleTr": "Güncel fiyatlar internet sitesinde.",
+      "exampleEn": "The current prices are on the website.",
+      "second": {
+        "marked": "Ist dieser Fahrplan noch [aktuell]?",
+        "tr": "Bu sefer tarifesi hâlâ güncel mi?",
+        "en": "Is this timetable still up to date?"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-027",
+      "deckId": "medien",
+      "de": "berichten",
+      "pos": "verb",
+      "forms": "berichtete, hat berichtet",
+      "tr": "aktarmak, (olanları) anlatmak",
+      "en": "to report",
+      "exampleDe": "Das Radio berichtet jede Stunde über das Wetter.",
+      "exampleMarked": "Das Radio [berichtet] jede Stunde über das Wetter.",
+      "exampleTr": "Radyo her saat başı hava durumunu aktarıyor.",
+      "exampleEn": "The radio reports on the weather every hour.",
+      "second": {
+        "marked": "Von ihrer Reise hat sie uns viel [berichtet].",
+        "tr": "Bize yolculuğunu uzun uzun anlattı.",
+        "en": "She told us a lot about her trip."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-028",
+      "deckId": "medien",
+      "de": "Zeitschrift",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zeitschriften",
+      "tr": "dergi",
+      "en": "magazine",
+      "exampleDe": "Diese Zeitschrift kommt einmal im Monat.",
+      "exampleMarked": "Diese [Zeitschrift] kommt einmal im Monat.",
+      "exampleTr": "Bu dergi ayda bir çıkıyor.",
+      "exampleEn": "This magazine comes out once a month.",
+      "second": {
+        "marked": "Beim Friseur lese ich gern [Zeitschriften].",
+        "tr": "Kuaförde dergi okumayı severim.",
+        "en": "I like reading magazines at the hairdresser's."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-029",
+      "deckId": "medien",
+      "de": "Interview",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Interviews",
+      "tr": "röportaj",
+      "en": "interview",
+      "exampleDe": "Das Interview mit der Sängerin war sehr lustig.",
+      "exampleMarked": "Das [Interview] mit der Sängerin war sehr lustig.",
+      "exampleTr": "Şarkıcıyla yapılan röportaj çok eğlenceliydi.",
+      "exampleEn": "The interview with the singer was very funny.",
+      "second": {
+        "marked": "Der Trainer gibt nicht gern [Interviews].",
+        "tr": "Antrenör röportaj vermeyi sevmez.",
+        "en": "The coach doesn't like giving interviews."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-030",
+      "deckId": "medien",
+      "de": "Umfrage",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Umfragen",
+      "tr": "anket",
+      "en": "survey",
+      "exampleDe": "Unsere Schule macht eine Umfrage zum Mittagessen.",
+      "exampleMarked": "Unsere Schule macht eine [Umfrage] zum Mittagessen.",
+      "exampleTr": "Okulumuz öğle yemeği hakkında bir anket yapıyor.",
+      "exampleEn": "Our school is doing a survey about lunch.",
+      "second": {
+        "marked": "Bei [Umfragen] am Telefon mache ich nie mit.",
+        "tr": "Telefonda yapılan anketlere hiç katılmam.",
+        "en": "I never take part in telephone surveys."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-031",
+      "deckId": "medien",
+      "de": "Anhang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Anhänge",
+      "tr": "(e-postadaki) ek dosya",
+      "en": "attachment",
+      "exampleDe": "Die Rechnung finden Sie im Anhang.",
+      "exampleMarked": "Die Rechnung finden Sie im [Anhang].",
+      "exampleTr": "Faturayı ekte bulabilirsiniz.",
+      "exampleEn": "You'll find the invoice in the attachment.",
+      "second": {
+        "marked": "Öffne keine [Anhänge] von fremden Leuten!",
+        "tr": "Tanımadığın kişilerden gelen ekleri açma!",
+        "en": "Don't open attachments from strangers!"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-032",
+      "deckId": "medien",
+      "de": "Tastatur",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Tastaturen",
+      "tr": "klavye",
+      "en": "keyboard",
+      "exampleDe": "Auf meiner Tastatur fehlen die Umlaute.",
+      "exampleMarked": "Auf meiner [Tastatur] fehlen die Umlaute.",
+      "exampleTr": "Klavyemde ä, ö, ü harfleri yok.",
+      "exampleEn": "There are no umlauts on my keyboard.",
+      "second": {
+        "marked": "Türkische [Tastaturen] haben andere Buchstaben.",
+        "tr": "Türkçe klavyelerde başka harfler var.",
+        "en": "Turkish keyboards have different letters."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-033",
+      "deckId": "medien",
+      "de": "Kopfhörer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kopfhörer",
+      "tr": "kulaklık",
+      "en": "headphones",
+      "exampleDe": "Mein Kopfhörer ist leider schon wieder kaputt.",
+      "exampleMarked": "Mein [Kopfhörer] ist leider schon wieder kaputt.",
+      "exampleTr": "Kulaklığım maalesef yine bozuldu.",
+      "exampleEn": "Unfortunately, my headphones are broken again.",
+      "second": {
+        "marked": "Im Zug höre ich mit [Kopfhörern] Musik.",
+        "tr": "Trende kulaklıkla müzik dinlerim.",
+        "en": "I listen to music with headphones on the train."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-034",
+      "deckId": "medien",
+      "de": "anklicken",
+      "pos": "verb",
+      "forms": "klickte an, hat angeklickt",
+      "tr": "(fareyle) tıklamak",
+      "en": "to click on",
+      "exampleDe": "Klicken Sie bitte das grüne Feld an.",
+      "exampleMarked": "[Klicken] Sie bitte das grüne Feld [an].",
+      "exampleTr": "Lütfen yeşil alana tıklayın.",
+      "exampleEn": "Please click on the green box.",
+      "second": {
+        "marked": "Diesen Link habe ich nicht [angeklickt].",
+        "tr": "Bu bağlantıya tıklamadım.",
+        "en": "I didn't click on this link."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-035",
+      "deckId": "medien",
+      "de": "veröffentlichen",
+      "pos": "verb",
+      "forms": "veröffentlichte, hat veröffentlicht",
+      "tr": "yayımlamak",
+      "en": "to publish",
+      "exampleDe": "Die Zeitung veröffentlicht morgen das ganze Interview.",
+      "exampleMarked": "Die Zeitung [veröffentlicht] morgen das ganze Interview.",
+      "exampleTr": "Gazete yarın röportajın tamamını yayımlıyor.",
+      "exampleEn": "The newspaper is publishing the whole interview tomorrow.",
+      "second": {
+        "marked": "Eine Bekannte von mir hat ein Buch [veröffentlicht].",
+        "tr": "Bir tanıdığım kitap yayımladı.",
+        "en": "A woman I know has published a book."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-036",
+      "deckId": "medien",
+      "de": "Überschrift",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Überschriften",
+      "tr": "başlık",
+      "en": "headline, heading",
+      "exampleDe": "Die Überschrift macht mich neugierig.",
+      "exampleMarked": "Die [Überschrift] macht mich neugierig.",
+      "exampleTr": "Başlık merakımı uyandırıyor.",
+      "exampleEn": "The headline makes me curious.",
+      "second": {
+        "marked": "Morgens lese ich nur schnell die [Überschriften].",
+        "tr": "Sabahları sadece başlıklara göz atarım.",
+        "en": "In the morning, I just quickly read the headlines."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-037",
+      "deckId": "medien",
+      "de": "Quelle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Quellen",
+      "tr": "kaynak",
+      "en": "source",
+      "exampleDe": "Aus welcher Quelle hast du diese Information?",
+      "exampleMarked": "Aus welcher [Quelle] hast du diese Information?",
+      "exampleTr": "Bu bilgiyi hangi kaynaktan aldın?",
+      "exampleEn": "What source did you get this information from?",
+      "second": {
+        "marked": "Für das Referat braucht ihr mindestens drei [Quellen].",
+        "tr": "Sunum için en az üç kaynağa ihtiyacınız var.",
+        "en": "You need at least three sources for the presentation."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-038",
+      "deckId": "medien",
+      "de": "Datenschutz",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "kişisel verilerin korunması",
+      "en": "data protection, privacy",
+      "exampleDe": "Der Datenschutz ist unseren Kunden sehr wichtig.",
+      "exampleMarked": "Der [Datenschutz] ist unseren Kunden sehr wichtig.",
+      "exampleTr": "Müşterilerimiz için kişisel verilerin korunması çok önemli.",
+      "exampleEn": "Data protection is very important to our customers.",
+      "second": {
+        "marked": "Zum [Datenschutz] habe ich noch eine Frage.",
+        "tr": "Kişisel verilerin korunması hakkında bir sorum daha var.",
+        "en": "I have another question about data protection."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-039",
+      "deckId": "medien",
+      "de": "digital",
+      "pos": "adj",
+      "tr": "dijital",
+      "en": "digital",
+      "exampleDe": "Das Ticket gibt es auch digital auf dem Handy.",
+      "exampleMarked": "Das Ticket gibt es auch [digital] auf dem Handy.",
+      "exampleTr": "Bilet telefonda dijital olarak da var.",
+      "exampleEn": "The ticket is also available digitally on your phone.",
+      "second": {
+        "marked": "Mein Vater mag seine neue [digitale] Uhr.",
+        "tr": "Babam yeni dijital saatini seviyor.",
+        "en": "My father likes his new digital watch."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "medien-040",
+      "deckId": "medien",
+      "de": "abonnieren",
+      "pos": "verb",
+      "forms": "abonnierte, hat abonniert",
+      "tr": "abone olmak",
+      "en": "to subscribe to",
+      "exampleDe": "Möchten Sie unseren Newsletter abonnieren?",
+      "exampleMarked": "Möchten Sie unseren Newsletter [abonnieren]?",
+      "exampleTr": "Bültenimize abone olmak ister misiniz?",
+      "exampleEn": "Would you like to subscribe to our newsletter?",
+      "second": {
+        "marked": "Ich habe einen Podcast über Geschichte [abonniert].",
+        "tr": "Tarih hakkında bir podcast'e abone oldum.",
+        "en": "I've subscribed to a podcast about history."
+      },
+      "status": "draft"
+    }
+  ]
+}
