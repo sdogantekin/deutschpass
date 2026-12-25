@@ -8,7 +8,8 @@
   },
   "path": {
     "label": "Sayfa yolu",
-    "home": "Ana sayfa"
+    "home": "Ana sayfa",
+    "back": "Geri:"
   },
   "menu": {
     "label": "Ana menü",

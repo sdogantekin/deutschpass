@@ -14,6 +14,11 @@ vi.mock("../src/lib/visit", () => ({ useVisitStarted: () => {} }));
 // jsdom has no layout. Here, pages are never scrolled, so the h1 is in view.
 document.elementFromPoint = () => document.querySelector("h1");
 window.scrollTo = vi.fn();
+// Without the CSS of the app, so this one rule for the wide layout: there, the way back
+// has no "Back:" for screen readers, because the whole path is shown.
+document.head.append(
+  Object.assign(document.createElement("style"), { textContent: ".md\\:hidden { display: none }" }),
+);
 window.scrollBy = vi.fn();
 window.ResizeObserver = class {
   observe() {}

@@ -152,7 +152,7 @@ test.each<[Language, Language]>([["tr", "en"], ["en", "tr"]])(
     const count = `${lessons.length} / ${LESSONS.length}`;
     tab = await reload(base);
     expect(tab.text()).toContain(`${count} ${texts.done}`);
-    const done = [...tab.main().querySelectorAll("li:has(svg) a")].map((link) => link.textContent);
+    const done = [...tab.main().querySelectorAll("ul li:has(svg) a")].map((link) => link.textContent);
     expect([...done].sort()).toEqual(lessons.map(({ title }) => title[language]).sort());
     await tab.goTo(`/${language}/b1`);
     expect(tab.text()).toContain(`${count} ${texts.done}`);
