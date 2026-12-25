@@ -22,7 +22,7 @@ export default function B1() {
   const today = useToday();
   const isReady = !!progress && !!today;
 
-  // The cards for the next tap, once this page works. Not with PrefetchPageLinks: it
+  // The cards for the next tap, once this page works. Not through the router: it
   // reloads this page if a file fails, again and again (D67). Here a failure leaves
   // the page alone; at most the first tap on a deck then reloads it once. Never on a
   // server, and saying so avoids a warning of the build.

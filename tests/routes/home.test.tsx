@@ -356,15 +356,6 @@ test.each([
   expect(answers()).toHaveLength(4);
 });
 
-test("after the answer, the page of the cards with all decks loads only once it is touched", async () => {
-  await open();
-  await user.click(answers()[3]);
-  await waitFor(() => expect(inAdvance()).toContain("/en-test.js"));
-  expect(inAdvance().join()).not.toContain("b1");
-  fireEvent.touchStart(link("Prepare for German B1"));
-  await waitFor(() => expect(inAdvance()).toContain("/en-b1.js"));
-});
-
 // --- Returning users ---
 
 const attempt = {
@@ -708,25 +699,26 @@ test("a new day and another tab change the box in the open page", async () => {
   expect(box()[2]).toBe("5 questions answered, good start!");
 });
 
-/** The files that the page asks for in advance. */
-const inAdvance = () =>
-  [...document.querySelectorAll("link[href$='.js']")].map((file) => file.getAttribute("href"));
-
-test("the home page loads the page of the cards, with all decks, only once it is touched", async () => {
-  save(WAITING);
-  await open();
-  await new Promise((resolve) => setTimeout(resolve, 200)); // it may start a bit later
-  expect(inAdvance()).toEqual([]);
-  fireEvent.touchStart(link("Continue"));
-  await waitFor(() => expect(inAdvance()).toContain("/en-b1-mixed.js"));
-});
-
-test("the home page loads the page of the questions in advance, but no page with decks", async () => {
-  save({ results: results(5) });
-  await open();
-  await waitFor(() => expect(inAdvance()).toContain("/en-test-practice.js"));
-  expect(inAdvance().join()).not.toContain("b1");
-});
+// If such a file fails, React Router reloads the page, again and again (D69).
+test.each<[string, Partial<Progress> | null]>([
+  ["a new user", null],
+  ["cards", WAITING],
+  ["questions", { results: results(5) }],
+])(
+  "no page is loaded in advance, also not while a link is touched: %s",
+  async (_, progress) => {
+    if (progress) save(progress);
+    await open();
+    const links = within(main()).getAllByRole("link");
+    for (const one of links) {
+      fireEvent.touchStart(one);
+      fireEvent.mouseEnter(one);
+      fireEvent.focus(one);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200)); // it would start a bit later
+    expect(document.querySelectorAll("link[href$='.js']")).toHaveLength(0);
+  },
+);
 
 test("a double click on the main button counts once", async () => {
   save(WAITING);

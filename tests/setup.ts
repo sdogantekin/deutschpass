@@ -8,6 +8,9 @@ import { afterEach, vi } from "vitest";
 vi.setConfig({ testTimeout: 120_000 });
 configure({ asyncUtilTimeout: 10_000 });
 
+// It sends one event in the first test of each file. tests/lib/visit.test.ts tests it.
+vi.mock("../src/lib/visit", () => ({ useVisitStarted: () => {} }));
+
 // jsdom has no layout. Here, pages are never scrolled, so the h1 is in view.
 document.elementFromPoint = () => document.querySelector("h1");
 window.scrollTo = vi.fn();

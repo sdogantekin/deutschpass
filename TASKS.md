@@ -192,16 +192,10 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M1: the task that creates `validate:content` also adds it as a step in the CI workflow.
 - M1: check focus after going back to a long, scrolled page, because the focused `h1` is then outside the visible area.
 - M3: `tip_completed` fires at most once per tip opening.
-- M4: reconsider the title of `404.html` without JavaScript, and disclaimers and legal links on the bilingual pages (`/` and not-found).
 - M4, at launch: remove `git.deploymentEnabled` from `vercel.json`, the `exit 1` override in Vercel, and the "Production is off" text in the README.
 - M4, at launch: connect `deutschpass.serkandogantekin.com` (D15). Another product called "DeutschPass" (telc Deutsch B2 and C1) exists, so the human may want to check the name before launch.
 - M4: the legal page tests hold the exact placeholder text, so update them together with the real legal text.
-- M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size. At 320px with 200% text, pages are 4 to 5px too wide because of the header (and the Turkish home page cards).
-- M4, before import is built: `isAttempt` in `src/progress/progress.ts` must reject impossible values, such as a score of 99 or a negative duration (M1-20).
-- M4: when the service worker exists, remove `PrefetchPageLinks` from `src/routes/test-exam.tsx` (D22). Then check that an exam can be finished offline and that the results page opens. Consider preloading the question file: on slow 4G the first question appears after 2.5 s (M1-21).
-- M4, same place: a file that fails to load in advance reloads the page again and again (`PrefetchPageLinks` in `test-exam.tsx`; read in the code, not tested: `flashcard-summary.tsx` and `main-link.tsx`). `/b1` no longer uses it (D67, found in M3f-06).
-- M4: Vercel sends `max-age=0` for the files in `assets/`, so each visit asks for them again. Their names change with their content, so they can be cached for long (`headers` in `vercel.json`).
-- M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
+- M4: test with a real screen reader, Safari, Firefox, and a phone (Safari's "aA" at 200%: do the names in the lower menu overlap?).
 
 ## Assumptions
 
@@ -386,6 +380,35 @@ At the end of each package: commit, push, and upload to the preview address with
 
 The 20 topics are about language. Nothing covers Lesen, Hören, time management, or the day of the exam (requirements 5.2). They need the human's own experience.
 
+
+## M4: Polish and launch (plan approved 2026-12-25)
+
+Requirements 4.4, 7, 8, 10, 14. Nothing goes public before checkpoint 2. The notes "M4:" further up belong to these tasks.
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M4-01 | How offline, updates, backup, PostHog, and headers work | `architect` | DONE | 0 | Decisions with reasons; no new dependency if a small own solution is enough | D69 to D74. WebKit and PostHog checked with their own pages by the orchestrator |
+| M4-02 | Offline, installable, app icon | `frontend-dev` | DONE | 2 | Every page, deck, lesson, exam works without internet after the first visit; a new version arrives without breaking a session; no reload loops (removes `PrefetchPageLinks`) | Reviewers: code, UI |
+| M4-03 | Save progress as a file and load it again | `frontend-dev` | DONE | 2 | On "İlerlemem"; broken, foreign, and impossible files change nothing; old versions load; asks before replacing | Reviewers: code, UI |
+| M4-04 | Search engines and link preview | `frontend-dev` | DONE | 1 | Canonical, hreflang, sitemap, Open Graph with picture, `404.html`; preview stays `noindex` | Domain of D15. Reviewer: code |
+| M4-05 | Speed, accessibility, security headers | `frontend-dev` | DONE | 1 | Lighthouse and axe without serious findings; first load under 2 s on 4G; 200% text at 320px; long caching of `assets/` | Reviewers: code, UI |
+| | **Checkpoint 1: upload to the preview, the human tries offline, install, backup** | | | | | |
+| M4-06 | PostHog, still off | `product-analyst`, `frontend-dev` | DONE | 1 | EU, no cookies or storage, no IP, no person profiles; a failure never disturbs the app; `visit_started` if approved | Reviewers: code, `product-analyst`. Project and key come from the human |
+| M4-07 | Legal pages | human, `frontend-dev` | DONE | 1 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |
+| M4-08 | Tests of the whole flow | `qa-tester` | DONE | 1 | Offline, update, backup, exam without internet; Safari in the iPhone simulator | |
+| | **Checkpoint 2: go for launch** | | | | | |
+| M4-09 | Launch | orchestrator | PLANNED | 0 | Production on, domain connected, analytics on, live check, README, metrics | Each step only after the yes of the human |
+
+Questions to the human:
+
+| Id | Question | Proposal |
+|----|----------|----------|
+| P20 (yes, 2026-12-25) | Launch while questions, cards, and lessons are still `draft`? | Yes. The About page says that translations are unofficial. The human reads the most used parts first. |
+| P21 (yes, 2026-12-25) | One event per visit (`visit_started`), without recognizing anybody? | Yes. Without it, nobody knows how many visits there are. |
+| P22 (open, before launch) | Keep the name "Deutschpass", although a telc course product has the same name? | Decision of the human before launch. |
+
+Not in M4: 1,000 words, lessons on Lesen, Hören, and the exam day, accounts, audio.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
@@ -406,3 +429,5 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M3b result approved, merge to `main`. M4 does not start yet: the human gives feedback first (2026-12-25)
 - [x] M3c, M3d, M3e tried on the preview, M3f plan approved (2026-12-25). Not merged to `main` yet.
 - [x] M3c to M3f approved, merge to `main` (2026-12-25). Content stays `draft`. M4 waits for the human.
+- [x] M4 plan, P20, and P21 approved, part 1 starts (2026-12-25). The human decides on the name, legal texts, and each step of the launch.
+- [ ] M4 checkpoint 1: part 1 is on the preview (2026-12-25). The human tries it on the iPhone (icon, install, backup, offline) and said go for part 2 meanwhile. Open: line about the 7 days of Safari, name.

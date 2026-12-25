@@ -4,7 +4,8 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { getT } from "../src/i18n";
 import { LANGUAGES, saveLanguage } from "../src/i18n/language";
-import { HydrateFallback } from "../src/root";
+import { BilingualPage } from "../src/components/bilingual-page";
+import { HydrateFallback, meta as fallbackMeta } from "../src/root";
 import { pageMeta } from "../src/lib/page-meta";
 import { metaOf, openApp } from "./app";
 import { DISCLAIMER_PHRASES } from "./disclaimers";
@@ -79,13 +80,26 @@ test.each(LANGUAGES)("the not-found page in %s links to its home page", (languag
   ).toEqual([`/${language}`]);
 });
 
+function expectBilingualFooter() {
+  const footer = within(screen.getByRole("contentinfo"));
+  for (const language of LANGUAGES) {
+    const [independence] = DISCLAIMER_PHRASES[language];
+    expect(footer.getByText(independence).closest("[lang]")!.getAttribute("lang")).toBe(language);
+  }
+  expect(hrefs(footer.getAllByRole("link"))).toEqual(
+    LANGUAGES.flatMap((language) =>
+      ["about", "impressum", "datenschutz"].map((page) => `/${language}/${page}`),
+    ),
+  );
+}
+
 function expectBilingualNotFound() {
   expect(
     screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent),
   ).toEqual(["Sayfa bulunamadı", "Page not found"]);
-  expect(hrefs(screen.getAllByRole("link"))).toEqual(["/tr", "/en"]);
+  expect(hrefs(within(screen.getByRole("main")).getAllByRole("link"))).toEqual(["/tr", "/en"]);
   expect(screen.queryByRole("banner")).toBeNull();
-  expect(screen.queryByRole("contentinfo")).toBeNull();
+  expectBilingualFooter();
 }
 
 test.each(["/about", "/de", "/no/such/page"])(
@@ -101,9 +115,21 @@ test("/ has its own title and description", () => {
   expect(metaOf("/")).toEqual(pageMeta("/", "languageRedirect"));
 });
 
-test("the 404.html fallback shows not-found in both languages", () => {
+test("/ has the independence notice and the legal links in both languages", () => {
+  const { container } = render(<BilingualPage page="languageRedirect" />, { wrapper: MemoryRouter });
+  expectBilingualFooter();
+  // app.css hides it from returning users, who go on at once (D70).
+  expect(container.firstElementChild!.className).toBe("until-progress");
+});
+
+test("the 404.html fallback shows not-found in both languages, also in its title", () => {
   render(<HydrateFallback />, { wrapper: MemoryRouter });
   expectBilingualNotFound();
+  expect(document.querySelector(".until-progress")).toBeNull();
+  expect(fallbackMeta()).toEqual([
+    { title: "Sayfa bulunamadı | Page not found | Deutschpass" },
+    { name: "robots", content: "noindex" },
+  ]);
 });
 
 test.each(LANGUAGES)(

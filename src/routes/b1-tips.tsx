@@ -45,7 +45,7 @@ export default function B1Tips() {
         {groups.map(({ group, tips }) => (
           <section key={group} className="mt-8">
             <h2 className="text-xl font-bold">{t(`pages.tips.groups.${group}`)}</h2>
-            <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
+            <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card [&>:first-child_a]:after:rounded-t-[0.875rem] [&>:last-child_a]:after:rounded-b-[0.875rem]">
               {tips.map(({ slug, title, description }) => (
                 <li key={slug} className="relative px-5 py-3 wrap-break-word">
                   <div className="flex items-center justify-between gap-x-4">

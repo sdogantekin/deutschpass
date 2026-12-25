@@ -1,11 +1,10 @@
 import type { RouteConfigEntry } from "@react-router/dev/routes";
 import { render } from "@testing-library/react";
-import type { ComponentType, ContextType } from "react";
+import type { ComponentType } from "react";
 import {
   createMemoryRouter,
   matchRoutes,
   RouterProvider,
-  UNSAFE_FrameworkContext as FrameworkContext,
   type LoaderFunction,
   type MetaArgs,
   type MetaDescriptor,
@@ -46,18 +45,6 @@ function toRoutes(config: RouteConfigEntry[]): Route[] {
 
 const routes = toRoutes(routeConfig);
 
-// What PrefetchPageLinks needs: the built file of each route. They count as loaded.
-const ids = routes.flatMap(({ id, children = [] }) => [
-  id,
-  ...children.map((child) => child.id),
-]);
-const framework = {
-  manifest: {
-    routes: Object.fromEntries(ids.map((id) => [id, { id, module: `/${id}.js` }])),
-  },
-  routeModules: Object.fromEntries(ids.map((id) => [id, {}])),
-} as unknown as ContextType<typeof FrameworkContext>;
-
 /**
  * Opens a URL in the real app: the real Root with every route from src/routes.ts.
  * `slow` delays a page, like a slow connection: it opens when the promise ends.
@@ -76,11 +63,7 @@ export function openApp(
     [{ Component: Root, children }],
     { initialEntries: [path] },
   );
-  render(
-    <FrameworkContext value={framework}>
-      <RouterProvider router={router} />
-    </FrameworkContext>,
-  );
+  render(<RouterProvider router={router} />);
   return router;
 }
 

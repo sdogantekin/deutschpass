@@ -11,7 +11,7 @@ export function GameBox() {
   const t = useT();
 
   return (
-    <section className="@container relative rounded-2xl border-2 border-line bg-card p-5 wrap-break-word sm:col-span-2 sm:grid sm:grid-cols-[1fr_auto] sm:gap-x-6 [&_a]:after:absolute [&_a]:after:inset-0">
+    <section className="@container relative rounded-2xl border-2 border-line bg-card p-5 wrap-break-word sm:col-span-2 sm:grid sm:grid-cols-[1fr_auto] sm:gap-x-6 [&_a]:after:absolute [&_a]:after:inset-0 [&_a]:after:rounded-[0.875rem]">
       <div className="sm:self-end">
         <h2 className="text-xl font-bold">{t("pages.game.heading")}</h2>
         <p className="mt-1">{t("pages.game.short")}</p>

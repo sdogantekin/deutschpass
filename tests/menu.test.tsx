@@ -219,3 +219,22 @@ test("the logo, Back, and the second click of a double click send nothing", asyn
   expect(router.state.location.pathname).toBe("/en/b1");
   expect(track).not.toHaveBeenCalled();
 });
+
+test("on a slow connection, a tapped tab looks current at once, and is it when the page is there", async () => {
+  let finish = () => {};
+  const until = new Promise<null>((resolve) => (finish = () => resolve(null)));
+  openApp("/en/test", { file: "routes/b1.tsx", until });
+  const shown = () => menu()!.querySelector("[data-shown]")!.textContent;
+  const pending = () => [...document.querySelectorAll("[data-pending]")].map((link) => link.textContent);
+  expect([shown(), current(), pending()]).toEqual(["Citizenship test", ["Citizenship test"], []]);
+
+  fireEvent.click(tab("German"));
+  await waitFor(() => expect(shown()).toBe("German"));
+  expect(current()).toEqual(["Citizenship test"]);
+  expect(pending()).toEqual(["German"]); // app.css shows it
+
+  await act(async () => finish());
+  await waitFor(() => expect(current()).toEqual(["German"]));
+  expect(shown()).toBe("German");
+  expect(pending()).toEqual([]);
+});

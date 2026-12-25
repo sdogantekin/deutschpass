@@ -12,7 +12,7 @@ afterEach(() => {
 test.each([undefined, "", "false", "1", "TRUE"])(
   "track does nothing when the flag is %s",
   (flag) => {
-    vi.stubEnv("VITE_ANALYTICS_ENABLED", flag);
+    vi.stubEnv("ANALYTICS_ENABLED", flag);
 
     track("module_selected", { module: "b1", source: "section" });
 
@@ -21,7 +21,7 @@ test.each([undefined, "", "false", "1", "TRUE"])(
 );
 
 test("track sends the event and its properties when the flag is on", () => {
-  vi.stubEnv("VITE_ANALYTICS_ENABLED", "true");
+  vi.stubEnv("ANALYTICS_ENABLED", "true");
 
   track("ui_language_changed", { from: "tr", to: "en" });
 
@@ -32,7 +32,7 @@ test("track sends the event and its properties when the flag is on", () => {
 });
 
 test("track does not throw when sending fails", () => {
-  vi.stubEnv("VITE_ANALYTICS_ENABLED", "true");
+  vi.stubEnv("ANALYTICS_ENABLED", "true");
   vi.mocked(send).mockImplementation(() => {
     throw new Error("send failed");
   });

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { filesAtStart, filesWithCards } from "../../scripts/check-build";
+import { filesAtStart, filesWithCards, leftovers } from "../../scripts/check-build";
 
 const SENTENCE = "Ich habe eine Frage.";
 const files: Record<string, string> = {
@@ -23,4 +23,9 @@ test("the files at the start are those of the page and their imports, not what c
 test("a file with a card is found, also behind an import", () => {
   const broken: typeof files = { ...files, "/assets/b.js": SENTENCE };
   expect(filesWithCards("/page.html", ["Nein.", SENTENCE], (path) => broken[path])).toEqual(["/assets/b.js"]);
+});
+
+test("text that no visitor may see is found, but not code", () => {
+  expect(leftovers(`<script>const status="draft"</script><p class="placeholder:x">Ready</p>`)).toEqual([]);
+  expect(leftovers("<p>[Placeholder: later]</p><p>{{address}}</p>")).toEqual(["Placeholder", "{{address}"]);
 });

@@ -159,6 +159,22 @@ test("a double click on Start does not skip the first question", async () => {
   expect(heading().textContent).toContain("Question 3 of 300");
 });
 
+test("two choices in quick succession both count, but a double tap on Start is still safe", async () => {
+  await open();
+  wait();
+  const option = (name: string) => screen.getByRole<HTMLInputElement>("radio", { name });
+  const tap = (element: Element) => fireEvent.click(element, { detail: 1 });
+  tap(option("Only general questions").closest("label")!);
+  tap(option("As in the catalog").closest("label")!);
+  expect(option("Only general questions").checked).toBe(true);
+  expect(option("As in the catalog").checked).toBe(true);
+
+  wait();
+  tap(screen.getByRole("button", { name: "Start" }));
+  tap(screen.getByRole("button", { name: "Next" }));
+  expect(heading().textContent).toContain("Question 1 of 300");
+});
+
 test("a double click on Next does not finish the session", async () => {
   save({ bookmarks: ["gen-001", "gen-002"] });
   await open();

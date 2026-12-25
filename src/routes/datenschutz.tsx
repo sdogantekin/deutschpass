@@ -1,5 +1,5 @@
 import type { MetaArgs } from "react-router";
-import { LegalPlaceholder } from "../components/legal-placeholder";
+import { LegalSection } from "../components/legal-section";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
@@ -17,15 +17,17 @@ export default function Datenschutz() {
       <PageHeading>
         <MarkGerman>{t("pages.datenschutz.heading")}</MarkGerman>
       </PageHeading>
-      <LegalPlaceholder
-        sections={[
-          t("pages.datenschutz.sections.controller"),
-          t("pages.datenschutz.sections.hosting"),
-          t("pages.datenschutz.sections.browserStorage"),
-          t("pages.datenschutz.sections.analytics"),
-          t("pages.datenschutz.sections.rights"),
-        ]}
-      />
+      <p className="mt-4 text-muted">
+        {t("pages.datenschutz.updated")}{" "}
+        <time dateTime="2026-12-25">{t("pages.datenschutz.date")}</time>
+      </p>
+      <LegalSection name="datenschutz.sections.summary" />
+      <LegalSection name="datenschutz.sections.controller" />
+      <LegalSection name="datenschutz.sections.hosting" />
+      <LegalSection name="datenschutz.sections.storage" />
+      <LegalSection name="datenschutz.sections.analytics" />
+      <LegalSection name="datenschutz.sections.rights" />
+      <LegalSection name="datenschutz.sections.changes" />
     </>
   );
 }

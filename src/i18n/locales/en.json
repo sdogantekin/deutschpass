@@ -29,11 +29,6 @@
     "independence": "Deutschpass is an independent preparation platform. It is not affiliated with BAMF, any exam provider, or any government body.",
     "translations": "Translations and explanations are unofficial and for learning purposes. The official German text is the only binding version."
   },
-  "legalPlaceholder": {
-    "title": "This page is a placeholder",
-    "text": "The real text is missing. The site owner will add it before launch. The headings below are only a draft and may change.",
-    "section": "[Placeholder: to be completed before launch]"
-  },
   "storageNotice": {
     "unsaved": "Your progress cannot be saved in this browser. You can go on, but your latest changes will be lost when you close or reload the page.",
     "newer": "Your progress was saved by a newer version of Deutschpass. Reload the page to see it. Changes you make now are not saved."
@@ -547,7 +542,31 @@
       "days": "Days you practiced German",
       "practiced_one": "{{count}} day in the last 4 weeks",
       "practiced_other": "{{count}} days in the last 4 weeks",
-      "daysSpoken": "You practiced on: {{days}}"
+      "daysSpoken": "You practiced on: {{days}}",
+      "backup": {
+        "heading": "Backup",
+        "save": "Save to a file",
+        "load": "Load from a file",
+        "loadFirst": "Load a backup file",
+        "created": "Your backup is ready: {{name}}",
+        "loaded": "Your progress is loaded.",
+        "undo": "Undo",
+        "undone": "Your earlier progress is back.",
+        "invalid": "This file is not a valid Deutschpass backup.",
+        "newer": "This file is from a newer version of Deutschpass. Reload the page.",
+        "question": "Replace the progress on this device with the one in the file?",
+        "here": "On this device",
+        "inFile": "In the file",
+        "now": "Now",
+        "words_one": "word",
+        "words_other": "words",
+        "answered_one": "question",
+        "answered_other": "questions",
+        "exams_one": "exam",
+        "exams_other": "exams",
+        "keep": "Keep what is here",
+        "replace": "Use the file"
+      }
     },
     "about": {
       "title": "About | Deutschpass",
@@ -568,21 +587,59 @@
       "description": "The legal notice (Impressum) of Deutschpass.",
       "heading": "Legal notice (Impressum)",
       "sections": {
-        "nameAndAddress": "Name and address",
-        "contact": "Contact",
-        "responsible": "Responsible for the content"
+        "owner": {
+          "heading": "Site owner",
+          "text": "Serkan Doğantekin\nBerlin, Germany"
+        },
+        "contact": {
+          "heading": "Contact",
+          "text": "Email: info@serkandogantekin.com"
+        },
+        "responsible": {
+          "heading": "Responsible for the content",
+          "text": "Serkan Doğantekin"
+        },
+        "independent": {
+          "heading": "An independent site",
+          "text": "Deutschpass is a free, independent project. It has no connection to BAMF, any exam provider, or any government office."
+        }
       }
     },
     "datenschutz": {
       "title": "Privacy (Datenschutz) | Deutschpass",
       "description": "The privacy page (Datenschutz) of Deutschpass.",
       "heading": "Privacy (Datenschutz)",
+      "updated": "Last updated:",
+      "date": "25 December 2026",
       "sections": {
-        "controller": "Who is responsible",
-        "hosting": "Hosting",
-        "browserStorage": "Storage in the browser",
-        "analytics": "Analytics",
-        "rights": "Your rights"
+        "summary": {
+          "heading": "Summary",
+          "text": "Deutschpass is free and works without an account. Your progress is stored on your device. Anonymous usage data is collected to improve the app. There are no cookies, no ads, and no selling of data."
+        },
+        "controller": {
+          "heading": "Controller",
+          "text": "Serkan Doğantekin, Berlin, Germany. Email: info@serkandogantekin.com"
+        },
+        "hosting": {
+          "heading": "Hosting",
+          "text": "The site is hosted by Vercel (Vercel Inc., USA). When you open a page, your IP address, the requested address, and your browser details technically reach Vercel. Vercel may keep short-lived server logs for security and operation, and may process data outside the EU. Legal basis: legitimate interest (GDPR Art. 6(1)(f)), which is to provide the site securely."
+        },
+        "storage": {
+          "heading": "Stored on your device",
+          "text": "Your browser stores: your progress (your state, answers, saved questions, exams, cards, lessons, and the days you practiced), your translation and language choice, your place on the page, and a copy of the app for use without internet. The app needs this to work. The saved progress itself is not sent to us.\n\nYou can delete this data at any time in your browser settings. Safari may delete it by itself if you do not touch the site for 7 days. This does not happen in the app you added to your home screen. On \"My progress\" you can also save your progress to a file. This file does not come to us."
+        },
+        "analytics": {
+          "heading": "Usage analytics",
+          "text": "We use PostHog (servers in the EU) to see which parts are used and where people struggle. We send events of this kind: the section opened, the language, whether the app is installed, the selected state, the number of a question and whether it was answered correctly, the card deck and your \"Yes\" or \"No\", the result of the word game, the score and duration of an exam, the lesson opened, and saving progress to a file or loading it.\n\nYour name, email, or the letters you type are not sent. No cookies are used, and nothing is stored on your device for analytics. A new random number is created each time the page loads, so you are not recognized on your next visit. Your IP address and browser details technically reach PostHog with every request, but the IP address is not stored. Legal basis: legitimate interest (GDPR Art. 6(1)(f)), which is to improve the app."
+        },
+        "rights": {
+          "heading": "Your rights",
+          "text": "Under the GDPR you have the right to access, correct, delete, restrict, object to, and take with you your data. Write to the email address above. We cannot link anonymous usage data to a person. You can also complain to a data protection authority, in Berlin: Berliner Beauftragte für Datenschutz und Informationsfreiheit."
+        },
+        "changes": {
+          "heading": "Changes",
+          "text": "If this text changes, it is updated on this page and the date at the top changes."
+        }
       }
     },
     "notFound": {

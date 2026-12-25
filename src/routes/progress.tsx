@@ -1,4 +1,5 @@
 import type { MetaArgs } from "react-router";
+import { BackupBox } from "../components/backup-box";
 import { MyProgress, NoProgress } from "../components/my-progress";
 import { PageHeading } from "../components/page-heading";
 import { StorageNotice } from "../components/storage-notice";
@@ -31,6 +32,7 @@ export default function ProgressPage() {
           <NoProgress />
         </div>
       )}
+      <BackupBox />
     </>
   );
 }

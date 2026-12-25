@@ -36,7 +36,7 @@ export default function Test() {
       <div className="mt-4">
         <StateLine />
       </div>
-      <ul className="mt-4 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
+      <ul className="mt-4 divide-y-2 divide-line rounded-2xl *:first:*:rounded-t-[0.875rem] *:last:*:rounded-b-[0.875rem] border-2 border-line bg-card">
         <Row page="exam" name={t("pages.test.exam.name")}>
           <span className="block text-muted">{t("pages.test.exam.text")}</span>
           <RunningExamNote />

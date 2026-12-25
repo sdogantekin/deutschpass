@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigation } from "react-router";
 import { track } from "../analytics";
 import { useT } from "../i18n";
 import type { Language } from "../i18n/language";
@@ -13,7 +13,10 @@ import { SectionIcon } from "./section-icon";
  */
 export function Menu({ language }: { language: Language }) {
   const t = useT();
-  const current = currentTab(useLocation().pathname);
+  const { pathname } = useLocation();
+  const current = currentTab(pathname);
+  // On a slow connection, a tapped tab looks current before its page is there.
+  const shown = currentTab(useNavigation().location?.pathname ?? pathname);
 
   function handleClick(tab: Tab) {
     if (tab === current || tab === "home") return;
@@ -36,12 +39,13 @@ export function Menu({ language }: { language: Language }) {
             <Link
               to={`/${language}${TABS[tab]}`}
               aria-current={tab === current ? "page" : undefined}
+              data-shown={tab === shown || undefined}
               onClickCapture={ignoreSecondClick}
               onClick={() => handleClick(tab)}
               // A line marks the current tab too, not only its color. At the bottom, a
               // long name makes its link wider than the tab, equally on both sides and in
               // front of the next tab. It breaks only with wider letter spacing.
-              className="group relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-xs font-bold text-muted after:absolute after:inset-x-1 tabs-bottom:after:inset-x-3 after:bottom-0 after:border-link hover:text-ink aria-[current]:text-link aria-[current]:after:border-b-3 tabs-bottom:min-h-(--menu-height) tabs-bottom:min-w-full tabs-bottom:shrink-0 tabs-bottom:pb-1 tabs-bottom:outline-none tabs-bottom:max-[22.5rem]:text-[0.6875rem]/4 tabs-bottom:max-[22.5rem]:tracking-[-0.01em] tabs-bottom:after:top-0 tabs-bottom:after:bottom-auto tabs-row:min-h-11 tabs-row:flex-row tabs-row:gap-1 tabs-row:px-1.5 tabs-row:text-sm tabs-row:after:inset-x-1.5"
+              className="group relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-xs font-bold text-muted after:absolute after:inset-x-1 tabs-bottom:after:inset-x-3 after:bottom-0 after:border-link hover:text-ink data-shown:text-link data-shown:after:border-b-3 tabs-bottom:min-h-(--menu-height) tabs-bottom:min-w-full tabs-bottom:shrink-0 tabs-bottom:pb-1 tabs-bottom:outline-none tabs-bottom:max-[22.5rem]:text-[0.6875rem]/4 tabs-bottom:max-[22.5rem]:tracking-[-0.01em] tabs-bottom:after:top-0 tabs-bottom:after:bottom-auto tabs-row:min-h-11 tabs-row:flex-row tabs-row:gap-1 tabs-row:px-1.5 tabs-row:text-sm tabs-row:after:inset-x-1.5"
             >
               {/* At the bottom, the focus ring is here, so that it does not cross the
                   long name of the next tab. */}

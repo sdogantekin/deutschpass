@@ -3,6 +3,11 @@ import type { StateCode } from "../citizenship/question";
 
 // Must match docs/tracking-plan.md. Add an event only when it is in use.
 export type AnalyticsEvents = {
+  visit_started: {
+    language: "tr" | "en";
+    page: "home" | "test" | "b1" | "deck" | "lesson" | "other"; // the first one
+    installed: boolean;
+  };
   module_selected:
     | {
         module: "citizenship_test" | "b1";
@@ -10,6 +15,8 @@ export type AnalyticsEvents = {
         source: "section" | "continue" | "first_question" | "menu";
       }
     | { module: "progress"; source: "menu" };
+  progress_exported: Record<string, never>; // no properties
+  progress_imported: Record<string, never>; // no properties
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
   state_selected: { state: StateCode };
   question_answered: {

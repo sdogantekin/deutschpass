@@ -29,11 +29,6 @@
     "independence": "Deutschpass bağımsız bir hazırlık platformudur. BAMF ile veya herhangi bir sınav kurumu ya da devlet kurumuyla bağlantısı yoktur.",
     "translations": "Çeviriler ve açıklamalar resmî değildir, öğrenme amaçlıdır. Yalnızca resmî Almanca metin bağlayıcıdır."
   },
-  "legalPlaceholder": {
-    "title": "Bu sayfa henüz hazır değil",
-    "text": "Asıl metin henüz eklenmedi. Site sahibi metni yayından önce ekleyecek. Aşağıdaki başlıklar yalnızca taslaktır ve değişebilir.",
-    "section": "[Yayından önce doldurulacak]"
-  },
   "storageNotice": {
     "unsaved": "İlerlemen bu tarayıcıda kaydedilemiyor. Devam edebilirsin, ama sayfayı kapatınca veya yenileyince son değişikliklerin kaybolur.",
     "newer": "İlerlemen Deutschpass'ın daha yeni bir sürümüyle kaydedilmiş. Onu görmek için sayfayı yenile. Şu an yaptığın değişiklikler kaydedilmiyor."
@@ -547,7 +542,31 @@
       "days": "Almanca çalıştığın günler",
       "practiced_one": "Son 4 haftada {{count}} gün",
       "practiced_other": "Son 4 haftada {{count}} gün",
-      "daysSpoken": "Çalıştığın günler: {{days}}"
+      "daysSpoken": "Çalıştığın günler: {{days}}",
+      "backup": {
+        "heading": "Yedekleme",
+        "save": "Dosyaya kaydet",
+        "load": "Dosyadan yükle",
+        "loadFirst": "Yedek dosyasından yükle",
+        "created": "Yedeğin hazır: {{name}}",
+        "loaded": "İlerlemen yüklendi.",
+        "undo": "Geri al",
+        "undone": "Önceki ilerlemen geri geldi.",
+        "invalid": "Bu dosya geçerli bir Deutschpass yedeği değil.",
+        "newer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Sayfayı yenile.",
+        "question": "Bu cihazdaki ilerlemenin yerine dosyadaki gelsin mi?",
+        "here": "Bu cihazda",
+        "inFile": "Dosyada",
+        "now": "Şu an",
+        "words_one": "kelime",
+        "words_other": "kelime",
+        "answered_one": "soru",
+        "answered_other": "soru",
+        "exams_one": "sınav",
+        "exams_other": "sınav",
+        "keep": "Buradaki kalsın",
+        "replace": "Dosyadaki gelsin"
+      }
     },
     "about": {
       "title": "Hakkında | Deutschpass",
@@ -568,21 +587,59 @@
       "description": "Deutschpass künye (Impressum) sayfası.",
       "heading": "Künye (Impressum)",
       "sections": {
-        "nameAndAddress": "Ad ve adres",
-        "contact": "İletişim",
-        "responsible": "İçerikten sorumlu kişi"
+        "owner": {
+          "heading": "Site sahibi",
+          "text": "Serkan Doğantekin\nBerlin, Almanya"
+        },
+        "contact": {
+          "heading": "İletişim",
+          "text": "E-posta: info@serkandogantekin.com"
+        },
+        "responsible": {
+          "heading": "İçerikten sorumlu",
+          "text": "Serkan Doğantekin"
+        },
+        "independent": {
+          "heading": "Bağımsız bir site",
+          "text": "Deutschpass ücretsiz ve bağımsız bir projedir. BAMF ile veya herhangi bir sınav kurumu ya da devlet kurumuyla bağlantısı yoktur."
+        }
       }
     },
     "datenschutz": {
       "title": "Gizlilik (Datenschutz) | Deutschpass",
       "description": "Deutschpass gizlilik (Datenschutz) sayfası.",
       "heading": "Gizlilik (Datenschutz)",
+      "updated": "Son güncelleme:",
+      "date": "25 Aralık 2026",
       "sections": {
-        "controller": "Sorumlu kişi",
-        "hosting": "Barındırma (hosting)",
-        "browserStorage": "Tarayıcıda saklama",
-        "analytics": "Kullanım analizi",
-        "rights": "Hakların"
+        "summary": {
+          "heading": "Özet",
+          "text": "Deutschpass ücretsizdir ve hesap açmadan kullanılır. İlerlemen senin cihazında saklanır. Uygulamayı geliştirmek için anonim kullanım verisi toplanır. Çerez, reklam ve veri satışı yoktur."
+        },
+        "controller": {
+          "heading": "Sorumlu kişi",
+          "text": "Serkan Doğantekin, Berlin, Almanya. E-posta: info@serkandogantekin.com"
+        },
+        "hosting": {
+          "heading": "Barındırma (hosting)",
+          "text": "Site Vercel'de (Vercel Inc., ABD) barınır. Bir sayfa açtığında IP adresin, istenen adres ve tarayıcı bilgin teknik olarak Vercel'e ulaşır. Vercel, güvenlik ve işletim için kısa süreli sunucu kayıtları tutabilir ve verileri AB dışında da işleyebilir. Hukuki dayanak: meşru menfaat (GDPR md. 6(1)(f)), yani siteyi güvenli biçimde sunmak."
+        },
+        "storage": {
+          "heading": "Cihazında saklananlar",
+          "text": "Tarayıcında şunlar saklanır: ilerlemen (eyaletin, cevapların, kaydettiğin sorular, sınavların, kartların, derslerin ve çalıştığın günler), çeviri ve dil seçimin, sayfadaki yerin ve internetsiz kullanım için uygulamanın bir kopyası. Bunlar uygulamanın çalışması için gereklidir. Kayıtlı ilerlemenin kendisi bize gönderilmez.\n\nBu verileri istediğin zaman tarayıcının ayarlarından silebilirsin. Safari, siteye 7 gün boyunca hiç dokunmazsan verileri kendisi silebilir. Ana ekrana eklediğin uygulamada bu olmaz. \"İlerlemem\" sayfasında ilerlemeni bir dosyaya da kaydedebilirsin. Bu dosya bize gelmez."
+        },
+        "analytics": {
+          "heading": "Kullanım analizi",
+          "text": "Hangi bölümlerin kullanıldığını ve nerede zorlanıldığını görmek için PostHog kullanıyoruz (sunucular AB'de). Gönderilenler şu tür olaylardır: açılan bölüm, dil, uygulamanın kurulu olup olmadığı, seçilen eyalet, bir sorunun numarası ve doğru cevaplanıp cevaplanmadığı, kart destesi ve \"Evet\" ya da \"Hayır\" cevabın, kelime oyununun sonucu, sınav puanı ve süresi, açılan ders, ilerlemenin dosyaya kaydedilmesi veya dosyadan yüklenmesi.\n\nAd, e-posta veya yazdığın harfler gönderilmez. Çerez kullanılmaz ve analiz için cihazına bir şey kaydedilmez. Sayfa her yüklendiğinde yeni bir rastgele numara üretilir, bu yüzden bir sonraki ziyaretinde tanınmazsın. IP adresin ve tarayıcı bilgin her istekte teknik olarak PostHog'a ulaşır, ama IP adresi saklanmaz. Hukuki dayanak: meşru menfaat (GDPR md. 6(1)(f)), yani uygulamayı geliştirmek."
+        },
+        "rights": {
+          "heading": "Hakların",
+          "text": "GDPR'ye göre verilerine erişme, düzeltme, silme, işlemeyi kısıtlama, itiraz etme ve taşıma hakların var. Bunun için yukarıdaki e-posta adresine yazabilirsin. Anonim kullanım verisini bir kişiyle eşleştiremeyiz. Ayrıca bir veri koruma kurumuna şikâyette bulunabilirsin, Berlin'de: Berliner Beauftragte für Datenschutz und Informationsfreiheit."
+        },
+        "changes": {
+          "heading": "Değişiklikler",
+          "text": "Bu metin değişirse bu sayfada güncellenir ve üstteki tarih değişir."
+        }
       }
     },
     "notFound": {
