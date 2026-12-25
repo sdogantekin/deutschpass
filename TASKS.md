@@ -359,6 +359,7 @@ At the end of each package: commit, push, and upload to the preview address with
 | M3d-02 | Card screen: buttons, two examples, two past forms, turn | `frontend-dev` | DONE | 1 | D63; card and buttons in view at 375 x 629, usable at 320 x 568 | Reviewers: code, UI, `product-analyst` |
 | M3d-03 | Second examples for the other 6 decks, field required | `content-engineer` | DONE | 2 | 240 cards | Reviewer: `content-verifier` |
 | M3d-04 | Tests of the whole flow | `qa-tester` | DONE | 1 | All 360 cards show both examples; short run time | 7 tests, no bugs. Not tested: Safari, a real phone, a screen reader. |
+| M3d-05 | Two rating buttons, new rule for a new card | `frontend-dev` | IN PROGRESS | 0 | D64; saved progress unchanged | Reviewers: code, UI, `product-analyst` |
 
 ### M3e: Menu and "My progress" (mockup of the menu first)
 

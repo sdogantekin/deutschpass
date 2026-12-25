@@ -1392,3 +1392,14 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Turn of the card:** a short real turn, off with `prefers-reduced-motion`.
 - Consequences: Replaces the button texts in D62 and D38. Saved data and events do not change.
 - Date: 2026-12-25 (mockup: human, details: orchestrator)
+
+## D64: Two rating buttons, No and Yes
+
+- Context: The human tried D63 and found that "Hard" and "Easy" do not answer "Did you know it?". Four buttons mixed two questions: known or not, and how hard. Quizlet sorts with two, and the Anki manual allows using only two of its four. There is no solid proof that two buttons teach better; the reason is that they are clear.
+- Decision (human, 2026-12-25):
+  - Every card has two buttons: "Hayır, Evet" / "No, Yes" under "Bildin mi?" / "Did you know it?", as in a practice round. Keys 1 and 2.
+  - `Rating` is `"again" | "good"`. `hard` and `easy` are removed.
+  - **A new card with "Yes" goes to box 3** (back in 7 days instead of 3), because the user knew the word before. This replaces "Easy". "Yes" on a card that was rated before goes up one box, "No" goes to box 1, as in D34. A new card with "No" that is known when it comes back in the same session was not known before, so it keeps the result of "No".
+  - The report has two lines, "Bildim, Bilemedim" / "Knew it, Didn't know". A practice round takes the words with "No".
+- Consequences: Replaces the ratings in D29, D34, D38, and D63. Boxes, intervals, and the saved data (version 4) do not change; nothing needs a migration. The event `flashcard_rated` keeps its name and sends only `again` or `good`.
+- Date: 2026-12-25
