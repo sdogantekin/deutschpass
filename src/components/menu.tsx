@@ -35,7 +35,8 @@ export function Menu({ language }: { language: Language }) {
     >
       <ul className="grid grid-cols-[auto_auto] tabs-bottom:mx-auto tabs-bottom:max-w-lg tabs-bottom:grid-cols-4 tabs-row:flex tabs-row:justify-between">
         {(Object.keys(TABS) as Tab[]).map((tab) => (
-          <li key={tab} className="tabs-bottom:nth-2:z-1 tabs-bottom:flex tabs-bottom:justify-center">
+          // On narrow phones, the third name needs a little room beside the long one.
+          <li key={tab} className="tabs-bottom:nth-2:z-1 tabs-bottom:max-[23rem]:nth-3:translate-x-1 tabs-bottom:flex tabs-bottom:justify-center">
             <Link
               to={`/${language}${TABS[tab]}`}
               aria-current={tab === current ? "page" : undefined}
