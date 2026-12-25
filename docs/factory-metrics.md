@@ -182,3 +182,21 @@ Filled in after the human approved the merge.
 - Changes to make before the next milestone: (for the human)
 
 ---
+
+### Milestone: M4 Launch
+
+- Approach: agent factory
+- Start and end time: 2026-12-25 (see the commits)
+- Number of tasks: 9
+- Tasks done without any rework, review rounds: M4-04, M4-06, M4-07, M4-08 in one round; M4-02 and M4-03 needed two, M4-05 one with small fixes after it
+- Blocking findings: 4. Code 3 (two deploys in a row left the offline copy incomplete; an error of the browser's storage stopped all scripts; a backup made with a wrong clock could never be loaded), UI 1 (message below the visible part)
+- Bugs found by `qa-tester`: 2, both low (fast choices lost, undo dropped later work of another tab), both fixed
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): 4. Approval of the plan; go for part 2; decisions on name, address, and legal texts; go for the launch
+- Gate failures: 0 in the orchestrator's runs before commits
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: checking headers on the real server found that a missing file could be kept for a year, which no local test could show for certain.
+- What did not: (for the human) Orchestrator's note: the legal texts were treated as something only the human can deliver, although an earlier project had a usable text. Looking there first would have saved a round.
+- Changes to make before the next milestone: (for the human)
+
+---
