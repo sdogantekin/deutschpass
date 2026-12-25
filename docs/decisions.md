@@ -1362,3 +1362,14 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Files for M3b-02:** new: `b1/game.ts`, `b1/game-session.ts`, `routes/b1-game.tsx`, `components/game-word.tsx` (word, keys, end), `components/game-result.tsx`, `components/new-screen-guard.tsx` (moved out of `b1-tip.tsx`, because both pages need it), and tests. Changed: `routes.ts`, `routes/b1-tip.tsx`, `routes/b1.tsx` (the row below the cards and lessons), `tr.json`, `en.json`, `analytics/events.ts`. The example uses the existing `MarkedText`. `rateCard`, `updateProgress`, and `src/progress/` are not touched.
 - Consequences: Card sessions, lesson exercises, and a game round are independent, so one can wait while another is open. New cards join the game without code changes if their word suits.
 - Date: 2026-12-24 (rules: human, details: architect)
+
+## D62: Less on the card screens, 10 new words a day for everyone
+
+- Context: Feedback of the human after M3b. The first three words on the start of a deck had no clear meaning, the keyboard note helped nobody, and the choice of the daily number was not needed.
+- Decision:
+  - The three words, both keyboard notes, and the choice of the daily number go. The keys keep working.
+  - Everybody gets 10 new words a day, and can add 10 more after them as before. The app ignores the saved `newCardLimit`. The field stays in the saved data, so no new version is needed.
+  - The four rating buttons stand in one row with short names, from "not known" to "easy". The rules of the repeat days stay.
+  - The word game becomes a card with its small picture, as visible as the mini lessons.
+- Consequences: Replaces the choice of the goal in D39 and the three words in D53. The daily goal page part and its event are removed.
+- Date: 2026-12-25 (human, details: orchestrator)

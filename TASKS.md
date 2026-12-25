@@ -340,6 +340,29 @@ Guess the German word of a flashcard letter by letter, from its meaning. Address
 | M3b-03 | Tests of the whole flow, metrics | `qa-tester` | DONE | 1 | All 316 real words can be solved; a round changes nothing in the saved data | 8 tests, no bugs. Not tested: Safari, a real phone, a screen reader. |
 | | **Checkpoint: the human tries it on the preview** | | DONE | | | 2026-12-25, "not bad", merge |
 
+## Feedback packages before M4 (approved 2026-12-25)
+
+At the end of each package: commit, push, and upload to the preview address without asking (human, 2026-12-25). Merges to `main` and production are not part of that.
+
+### M3c: Quick fixes
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3c-01 | Texts, card screens, card for the word game | `frontend-dev` | IN PROGRESS | 0 | D62. No first three words, no keyboard note, no choice of the daily number; four rating buttons in one row; the word game as a card of the same size as the mini lessons; new home texts | Reviewers: code, UI, `product-analyst` |
+| M3c-02 | German names in examples | `content-engineer` | IN PROGRESS | 0 | Common German names in cards and lessons; Mustermann only in sample forms and letters; marks, answers, and translations still fit | Reviewer: `content-verifier` |
+
+### M3d: Cards (mockup of the card first)
+
+A second example on each card (noun: plural, verb: past, others: a common use), Präteritum and Perfekt on two lines, fixed colors for der, die, das, a real turn of the card. Adds fields to the content of the cards; saved progress stays.
+
+### M3e: Menu and "My progress" (mockup of the menu first)
+
+Bottom tabs (home, test, German, progress), hidden in cards, lessons, game, and exam; small language button; page "My progress" with exam scores against the pass line, weak topics, days of practice, words, lessons; small celebrations; colors and drawings for the decks. From saved data that exists.
+
+### M3f: Content
+
+240 new cards (600 in all; 1,000 later) and six lessons: separable verbs, reflexive verbs, imperative, genitive, lassen and brauchen, word formation. The list from telcwords.com only shows which words are missing. Translations and sentences are our own.
+
 ## Later: tips for the exam itself
 
 The 20 topics are about language. Nothing covers Lesen, Hören, time management, or the day of the exam (requirements 5.2). They need the human's own experience.
