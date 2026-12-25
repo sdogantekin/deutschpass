@@ -8,7 +8,8 @@
   },
   "path": {
     "label": "Page path",
-    "home": "Home"
+    "home": "Home",
+    "back": "Back:"
   },
   "menu": {
     "label": "Main menu",

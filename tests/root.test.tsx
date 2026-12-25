@@ -335,15 +335,12 @@ test.each(
   const path = main.getByRole("navigation", { name: { tr: "Sayfa yolu", en: "Page path" }[language] });
   const items = within(within(path).getByRole("list")).getAllByRole("listitem");
   expect(items).toHaveLength(2);
+  const names = [HOME[language], section];
   expect(
-    items.map((item) => {
-      const link = within(item).getByRole("link");
-      return [link.textContent, link.getAttribute("href")];
-    }),
-  ).toEqual([
-    [HOME[language], `/${language}`],
-    [section, sectionUrl],
-  ]);
+    items.map((item, index) =>
+      within(item).getByRole("link", { name: names[index] }).getAttribute("href"),
+    ),
+  ).toEqual([`/${language}`, sectionUrl]);
   expect(path.contains(heading())).toBe(false);
   expect(main.queryByRole("link", { name: /^Back to|dön$/ })).toBeNull();
 });
