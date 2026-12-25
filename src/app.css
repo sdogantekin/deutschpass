@@ -13,9 +13,6 @@
   --gold-ink: #7a5600;
   --correct: #1d6b3c;
   --wrong: #b3261e;
-  --orange: #8a4300;
-  --orange-edge: #d9700a;
-  --blue: #1f4f94;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,14 +28,11 @@
     --gold-ink: #f3c04b;
     --correct: #7fd19b;
     --wrong: #ff9a90;
-    --orange: #ffb26b;
-    --orange-edge: #ffb26b;
-    --blue: #9dc3ff;
   }
 }
 
-/* A phone held sideways: low, but wide enough for four rating buttons in a row.
-   Needs an element with "@container" around it. */
+/* A phone held sideways: low, but wide enough for two columns. Needs an
+   element with "@container" around it. */
 @custom-variant low-wide {
   @media (height < 30rem) {
     @container (width >= 36rem) {
@@ -59,9 +53,6 @@
   --color-gold-ink: var(--gold-ink);
   --color-correct: var(--correct);
   --color-wrong: var(--wrong);
-  --color-orange: var(--orange);
-  --color-orange-edge: var(--orange-edge);
-  --color-blue: var(--blue);
 }
 
 /* The box for the most important thing on the home page: dark in both modes, so

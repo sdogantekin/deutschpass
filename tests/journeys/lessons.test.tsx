@@ -231,7 +231,7 @@ test("lessons in two tabs and cards in a third lose nothing, and the first day s
   const [first, second] = firstCards("arbeit", 2);
   const all = {
     ...emptyProgress(),
-    cards: { [first]: { box: 2, due: "2026-12-26" }, [second]: { box: 2, due: "2026-12-26" } },
+    cards: { [first]: { box: 3, due: "2026-12-30" }, [second]: { box: 3, due: "2026-12-30" } },
     cardDay: { day: DAY, newCards: 2, streak: 1 },
     cardsByDay: { [DAY]: 2 },
     tips: { [FIRST.slug]: DAY, [SECOND.slug]: DAY },

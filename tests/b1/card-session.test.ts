@@ -65,20 +65,17 @@ test("there is one session, and another deck does not see it", () => {
   expect(current("wohnen")?.cardIds).toEqual(["w"]);
 });
 
-test.each(["hard", "good", "easy"] as const)(
-  "after %s, the card does not come back",
-  (rating) => {
-    startCardSession("alltag", ["a", "b"]);
-    flipAndRate(rating);
-    expect(current()).toMatchObject({
-      cardIds: ["a", "b"],
-      position: 1,
-      flipped: false,
-    });
-  },
-);
+test("after Good, the card does not come back", () => {
+  startCardSession("alltag", ["a", "b"]);
+  flipAndRate("good");
+  expect(current()).toMatchObject({
+    cardIds: ["a", "b"],
+    position: 1,
+    flipped: false,
+  });
+});
 
-test("after Again, the card comes back at the end until it is rated otherwise", () => {
+test("after Again, the card comes back at the end until it is rated Good", () => {
   const given = ["a", "b"];
   startCardSession("alltag", given);
   expect(isRepeat(current()!)).toBe(false);
@@ -89,7 +86,7 @@ test("after Again, the card comes back at the end until it is rated otherwise", 
   expect(isRepeat(current()!)).toBe(true);
   flipAndRate("again");
   expect(isRepeat(current()!)).toBe(true);
-  flipAndRate("hard");
+  flipAndRate("good");
   expect(current()).toMatchObject({
     cardIds: ["a", "b", "a", "a"],
     position: 4,
@@ -128,11 +125,11 @@ test("after the last card, only closing or a new start changes the session", () 
 
 test("the first rating of a card counts, not the ones after it came back", () => {
   startCardSession("alltag", ["a", "b", "c"]);
-  for (const rating of ["again", "hard", "easy", "again", "good"] as const) {
+  for (const rating of ["again", "good", "again", "good", "again", "good"] as const) {
     flipAndRate(rating);
   }
   expect(current()!.position).toBe(current()!.cardIds.length);
-  expect(current()!.ratings).toEqual({ a: "again", b: "hard", c: "easy" });
+  expect(current()!.ratings).toEqual({ a: "again", b: "good", c: "again" });
 });
 
 test("a rating before the flip is not stored", () => {

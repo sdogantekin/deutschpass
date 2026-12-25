@@ -403,18 +403,15 @@
       "question": "Did you know it?",
       "ratings": {
         "again": "No",
-        "hard": "Hard",
-        "good": "Yes",
-        "easy": "Easy"
+        "good": "Yes"
       },
       "report": {
         "heading": "Session finished",
         "cards_one": "{{deck}}: {{count}} card",
         "cards_other": "{{deck}}: {{count}} cards",
         "remembered": "Knew it",
-        "hard": "Hard",
         "again": "Didn't know",
-        "hardWords": "Words that were hard for you",
+        "hardWords": "Words you didn't know",
         "tomorrow_zero": "No cards to repeat tomorrow.",
         "tomorrow_one": "{{count}} card to repeat tomorrow.",
         "tomorrow_other": "{{count}} cards to repeat tomorrow.",
@@ -424,12 +421,11 @@
         "toMixed": "Continue with the mixed deck"
       },
       "practice": {
-        "start_one": "Practice the hard word again",
-        "start_other": "Practice the {{count}} hard words again",
-        "note": "This is only practice. It does not change when your cards come back.",
+        "start_one": "Practice the word you didn't know",
+        "start_other": "Practice the {{count}} words you didn't know",
         "done": "Practice finished",
-        "words_one": "You practiced the hard word again. Its repeat day did not change.",
-        "words_other": "You practiced the {{count}} hard words again. Their repeat days did not change.",
+        "words_one": "You practiced the word you didn't know.",
+        "words_other": "You practiced the {{count}} words you didn't know.",
         "tomorrow_one": "{{count}} card is waiting tomorrow.",
         "tomorrow_other": "{{count}} cards are waiting tomorrow."
       }

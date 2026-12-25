@@ -28,19 +28,18 @@ test.each([
   expect(sessionProgress({ ...SESSION, cardIds, position })).toEqual({ finished, total });
 });
 
-test("the report counts each card once, and very easy as remembered", () => {
+test("the report counts each card once, by its first rating", () => {
   const session: CardSession = {
     ...SESSION,
-    cardIds: ["a", "b", "c", "d", "e", "b", "b"],
+    cardIds: ["a", "b", "c", "d", "b", "d", "b"],
     position: 7,
-    ratings: { a: "good", b: "again", c: "easy", d: "hard", e: "again" },
+    ratings: { a: "good", b: "again", c: "good", d: "again" },
   };
   expect(sessionReport(session)).toEqual({
-    cards: 5,
+    cards: 4,
     remembered: 2,
-    hard: 1,
     again: 2,
-    hardIds: ["b", "d", "e"],
+    hardIds: ["b", "d"],
   });
 });
 

@@ -227,6 +227,18 @@ test("a full version 3 with cards, a streak, and test results is migrated withou
   });
 });
 
+// Also from the four ratings before D64.
+test.each([2, 3, 4])("cards in all boxes of version %i load unchanged", (version) => {
+  const cards = Object.fromEntries(
+    [1, 2, 3, 4, 5].map((box) => [`alltag-00${box}`, { box, due: `2026-12-2${box}` }]),
+  );
+  expect(parse({ ...emptyProgress(), version, cards })).toEqual({
+    status: "ok",
+    progress: { ...emptyProgress(), cards },
+    damaged: false,
+  });
+});
+
 test("a field of version 3 in data of version 2 is not trusted", () => {
   expect(parse({ ...progressV2, cardsByDay: { "2026-12-23": 99 } })).toEqual(
     parse(progressV2),

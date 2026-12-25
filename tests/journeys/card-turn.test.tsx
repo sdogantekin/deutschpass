@@ -55,15 +55,15 @@ test("quick keys during the turn rate each card once and skip none", async () =>
   expect(isOpen(tab)).toBe(true); // the answer is there before the turn ends
   expect(pictures()).toHaveLength(1);
   expect(pictures()[0].textContent).not.toContain("Meaning");
-  type(" ", "3", "3", "1"); // the last two come before the next answer is shown
+  type(" ", "2", "2", "1"); // the last two come before the next answer is shown
   expect(cards(tab)).toHaveLength(1);
   expect(isOpen(tab)).toBe(false);
   expect(Object.keys(saved().cards)).toEqual([IDS[0]]);
 
-  type(" ", "4", " ", "2", " ");
+  type(" ", "2", " ", "1", " ");
   expect(tab.cardId()).toBe(IDS[3]);
   expect(saved().cards).toEqual({
-    [IDS[0]]: { box: 2, due: "2026-12-26" },
+    [IDS[0]]: { box: 3, due: "2026-12-30" },
     [IDS[1]]: { box: 3, due: "2026-12-30" },
     [IDS[2]]: { box: 1, due: "2026-12-24" },
   });
@@ -86,7 +86,7 @@ test("quick taps during the turn do nothing, and a slower one rates once", async
   expect(localStorage.getItem(KEY)).toBeNull();
   expect(running).toHaveLength(2); // one turn: the front away and the back in
 
-  tab.click(tab.ratingButtons()[2]); // the turn still runs
+  tab.click(tab.ratingButtons()[1]); // the turn still runs
   expect(Object.keys(saved().cards)).toEqual([IDS[0]]);
   expect(isOpen(tab)).toBe(false);
   endTurns();

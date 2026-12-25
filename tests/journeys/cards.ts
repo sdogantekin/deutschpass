@@ -142,12 +142,19 @@ export async function openTab(url: string) {
     expect(router.state.location.pathname).toBe(next);
   }
 
+  let inPractice = false; // a round after a report, which does not count
+
   /** A click of a pointer, one second after the last one, so no double click. */
   function click(element: Element) {
     vi.setSystemTime(Date.now() + 1000);
-    // A practice round has only two buttons and does not count.
-    if (ratingButtons().length === 4 && ratingButtons().includes(element)) {
+    // The word game has more buttons.
+    const isRating = ratingButtons().length === 2 && ratingButtons().includes(element);
+    if (isRating && !inPractice) {
       (rated[localDay(Date.now())] ??= new Set()).add(cardId());
+    }
+    // Every other button starts something, except the one for the answer.
+    if (!isRating && !/^(Show answer|Cevabı göster)$/.test(element.textContent!)) {
+      inPractice = /^(Practice the|Bilemediğin) /.test(element.textContent!);
     }
     fireEvent.click(element, { detail: 1 });
   }

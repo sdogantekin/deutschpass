@@ -1,23 +1,15 @@
 import { useId } from "react";
-import { PRACTICE_RATINGS, RATINGS, type Rating } from "../b1/card";
+import { RATINGS, type Rating } from "../b1/card";
 import { useT } from "../i18n";
 
 // The words say the same, so nobody needs to see the color (D51).
 const COLORS: Record<Rating, string> = {
   again: "border-wrong bg-wrong/10 text-wrong",
-  hard: "border-orange-edge bg-orange-edge/10 text-orange",
   good: "border-correct bg-correct/10 text-correct",
-  easy: "border-blue bg-blue/10 text-blue",
 };
 
-/** All buttons have the same size (D63). A practice round has only two. */
-export function RatingButtons({
-  practice,
-  onRate,
-}: {
-  practice: boolean;
-  onRate: (rating: Rating) => void;
-}) {
+/** No and Yes, both of the same size (D64). */
+export function RatingButtons({ onRate }: { onRate: (rating: Rating) => void }) {
   const t = useT();
   const id = useId();
 
@@ -26,11 +18,8 @@ export function RatingButtons({
       <p id={id} className="font-bold low-wide:sr-only">
         {t("pages.deck.question")}
       </p>
-      {/* Two rows with large text. */}
-      <div
-        className={`mt-2 grid auto-rows-fr grid-cols-2 gap-1.5 low-wide:mt-0 ${practice ? "" : "@min-[15rem]:grid-cols-4"}`}
-      >
-        {(practice ? PRACTICE_RATINGS : RATINGS).map((rating, index) => (
+      <div className="mt-2 grid grid-cols-2 gap-2 low-wide:mt-0">
+        {RATINGS.map((rating, index) => (
           <button
             key={rating}
             type="button"

@@ -18,19 +18,16 @@ export function sessionProgress({ cardIds, position }: CardSession): {
 export function sessionReport({ cardIds, ratings }: CardSession): {
   cards: number;
   remembered: number;
-  hard: number;
   again: number;
-  hardIds: string[]; // hard and again, in the order of the session
+  hardIds: string[]; // the ones with Again, in the order of the session
 } {
   const ids = [...new Set(cardIds)];
-  const hard = ids.filter((id) => ratings[id] === "hard").length;
-  const again = ids.filter((id) => ratings[id] === "again").length;
+  const hardIds = ids.filter((id) => ratings[id] === "again");
   return {
     cards: ids.length,
-    remembered: ids.length - hard - again,
-    hard,
-    again,
-    hardIds: ids.filter((id) => ratings[id] === "hard" || ratings[id] === "again"),
+    remembered: ids.length - hardIds.length,
+    again: hardIds.length,
+    hardIds,
   };
 }
 

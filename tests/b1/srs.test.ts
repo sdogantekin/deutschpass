@@ -4,31 +4,19 @@ import { isDue, rate, stageOf } from "../../src/b1/srs";
 const TODAY = "2026-12-23";
 
 test.each([
-  // The same table as in D34. A new card counts as box 1.
+  // The table of D34 without Hard and Easy. A new card with Yes was known before (D64).
   [undefined, "again", 1, "2026-12-24"],
-  [undefined, "hard", 1, "2026-12-24"],
-  [undefined, "good", 2, "2026-12-26"],
-  [undefined, "easy", 3, "2026-12-30"],
+  [undefined, "good", 3, "2026-12-30"],
   [1, "again", 1, "2026-12-24"],
-  [1, "hard", 1, "2026-12-24"],
   [1, "good", 2, "2026-12-26"],
-  [1, "easy", 3, "2026-12-30"],
   [2, "again", 1, "2026-12-24"],
-  [2, "hard", 2, "2026-12-26"],
   [2, "good", 3, "2026-12-30"],
-  [2, "easy", 4, "2027-01-06"],
   [3, "again", 1, "2026-12-24"],
-  [3, "hard", 3, "2026-12-30"],
   [3, "good", 4, "2027-01-06"],
-  [3, "easy", 5, "2027-01-22"],
   [4, "again", 1, "2026-12-24"],
-  [4, "hard", 4, "2027-01-06"],
   [4, "good", 5, "2027-01-22"],
-  [4, "easy", 5, "2027-01-22"],
   [5, "again", 1, "2026-12-24"],
-  [5, "hard", 5, "2027-01-22"],
   [5, "good", 5, "2027-01-22"],
-  [5, "easy", 5, "2027-01-22"],
 ] as const)("box %s rated %s goes to box %i, due %s", (box, rating, next, due) => {
   // Overdue, because the interval counts from today, not from the old due date.
   const card = box && { box, due: "2026-12-01" };
@@ -37,9 +25,9 @@ test.each([
 
 test("the change to and from summer time does not move a due date", () => {
   expect(rate(undefined, "again", "2026-03-28").due).toBe("2026-03-29");
-  expect(rate(undefined, "good", "2026-03-28").due).toBe("2026-03-31");
+  expect(rate(undefined, "good", "2026-03-28").due).toBe("2026-04-04");
   expect(rate(undefined, "again", "2026-10-24").due).toBe("2026-10-25");
-  expect(rate(undefined, "good", "2026-10-24").due).toBe("2026-10-27");
+  expect(rate(undefined, "good", "2026-10-24").due).toBe("2026-10-31");
 });
 
 test("a card is due from its due date on, and a new card is not due", () => {

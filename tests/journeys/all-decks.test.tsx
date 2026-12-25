@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { RATINGS, type Card, type Rating } from "../../src/b1/card";
+import type { Card } from "../../src/b1/card";
 import { emptyProgress } from "../../src/progress/progress";
 import { seededRandom } from "../fixtures/random";
 import { backOf, DECKS, frontOf, KEY, reload, saved, type Tab } from "./cards";
@@ -32,8 +32,8 @@ const PARTS_OF_SPEECH = {
   tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "Diğer" },
 };
 const RATING_TEXTS = {
-  en: ["No", "Hard", "Yes", "Easy"],
-  tr: ["Hayır", "Zor", "Evet", "Kolay"],
+  en: ["No", "Yes"],
+  tr: ["Hayır", "Evet"],
 };
 const PLURAL = { en: "Plural", tr: "Çoğul" };
 
@@ -116,10 +116,7 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     const count = Math.min(isNew ? 10 : 40, left); // at most 40 due cards (D40)
     for (let index = 0; index < count; index++) {
       const { id } = checkCard(tab, language);
-      // Not Again, which brings the card back. New cards must not be due again
-      // before the last day, so they are all Easy.
-      const ratings: Rating[] = isNew ? ["easy"] : ["hard", "good", "easy"];
-      tab.click(tab.ratingButtons()[RATINGS.indexOf(ratings[index % ratings.length])]);
+      tab.click(tab.ratingButtons()[1]); // Yes, because No brings the card back
       shown.push(id);
     }
     expect(tab.main().querySelector("article")).toBeNull();

@@ -403,18 +403,15 @@
       "question": "Bildin mi?",
       "ratings": {
         "again": "Hayır",
-        "hard": "Zor",
-        "good": "Evet",
-        "easy": "Kolay"
+        "good": "Evet"
       },
       "report": {
         "heading": "Çalışma bitti",
         "cards_one": "{{deck}}: {{count}} kart",
         "cards_other": "{{deck}}: {{count}} kart",
         "remembered": "Bildim",
-        "hard": "Zor",
         "again": "Bilemedim",
-        "hardWords": "Zorlandığın kelimeler",
+        "hardWords": "Bilemediğin kelimeler",
         "tomorrow_zero": "Yarın tekrar edilecek kart yok.",
         "tomorrow_one": "Yarın {{count}} kart tekrar edilecek.",
         "tomorrow_other": "Yarın {{count}} kart tekrar edilecek.",
@@ -424,12 +421,11 @@
         "toMixed": "Karışık desteyle devam et"
       },
       "practice": {
-        "start_one": "Zorlandığın kelimeyi tekrar et",
-        "start_other": "Zorlandığın {{count}} kelimeyi tekrar et",
-        "note": "Bu sadece alıştırma. Kartların tekrar günleri değişmez.",
+        "start_one": "Bilemediğin kelimeyi tekrar et",
+        "start_other": "Bilemediğin {{count}} kelimeyi tekrar et",
         "done": "Alıştırma bitti",
-        "words_one": "Zorlandığın kelimeyi tekrar ettin. Tekrar günü değişmedi.",
-        "words_other": "Zorlandığın {{count}} kelimeyi tekrar ettin. Tekrar günleri değişmedi.",
+        "words_one": "Bilemediğin kelimeyi tekrar ettin.",
+        "words_other": "Bilemediğin {{count}} kelimeyi tekrar ettin.",
         "tomorrow_one": "Yarın {{count}} kart seni bekliyor.",
         "tomorrow_other": "Yarın {{count}} kart seni bekliyor."
       }

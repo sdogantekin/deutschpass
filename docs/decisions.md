@@ -1400,6 +1400,6 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Every card has two buttons: "Hayır, Evet" / "No, Yes" under "Bildin mi?" / "Did you know it?", as in a practice round. Keys 1 and 2.
   - `Rating` is `"again" | "good"`. `hard` and `easy` are removed.
   - **A new card with "Yes" goes to box 3** (back in 7 days instead of 3), because the user knew the word before. This replaces "Easy". "Yes" on a card that was rated before goes up one box, "No" goes to box 1, as in D34. A new card with "No" that is known when it comes back in the same session was not known before, so it keeps the result of "No".
-  - The report has two lines, "Bildim, Bilemedim" / "Knew it, Didn't know". A practice round takes the words with "No".
+  - The report has two lines, "Bildim, Bilemedim" / "Knew it, Didn't know". A practice round takes the words with "No", which are now called "Bilemediğin kelimeler" / "Words you didn't know". The note that a round does not change the days (D41) is gone, because the buttons show no days.
 - Consequences: Replaces the ratings in D29, D34, D38, and D63. Boxes, intervals, and the saved data (version 4) do not change; nothing needs a migration. The event `flashcard_rated` keeps its name and sends only `again` or `good`.
 - Date: 2026-12-25

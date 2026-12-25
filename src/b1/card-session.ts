@@ -10,7 +10,7 @@ export type CardSession = {
   flipped: boolean;
   // By card id: the first rating in this session, as the user chose it.
   ratings: Partial<Record<string, Rating>>;
-  practice: boolean; // a round with the hard words, which saves nothing (D41)
+  practice: boolean; // a round with the words with "No", which saves nothing (D41)
 };
 
 // In memory: survives navigation and a language switch, but not a reload (D35).
@@ -63,7 +63,7 @@ export function nextCard(rating: Rating): void {
   });
 }
 
-/** True if the card on screen came back after Again. Save it as Again then (D34). */
+/** True if the card on screen came back after Again. Save it as Again then (D34, D64). */
 export function isRepeat({ cardIds, position }: CardSession): boolean {
   return cardIds.slice(0, position).includes(cardIds[position]);
 }

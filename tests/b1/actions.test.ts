@@ -110,7 +110,7 @@ test("a rating saves the card and the day in one write, and nothing else", async
     ...fullProgress(),
     cards: {
       ...fullProgress().cards,
-      "alltag-001": { box: 2, due: "2026-12-26" },
+      "alltag-001": { box: 3, due: "2026-12-30" },
     },
     cardDay: { day: "2026-12-23", newCards: 3, streak: 3 },
     cardsByDay: { "2026-12-22": 14, "2026-12-23": 6 },
@@ -140,7 +140,7 @@ test("each card counts once a day: no repeat and no second tab", async () => {
   setTime("2026-12-24T00:00");
   actions.rateCard("alltag-001", "again");
   actions.rateCard("alltag-001", "again");
-  actions.rateCard("alltag-020", "easy");
+  actions.rateCard("alltag-020", "good");
   expect(saved().cardsByDay).toEqual({ "2026-12-23": 2, "2026-12-24": 2 });
 });
 
@@ -151,17 +151,17 @@ test("the bar of today never goes back, whatever the ratings are", async () => {
       alltag.slice(0, 4).map(({ id }) => [id, { box: 2, due: "2026-12-20" }]),
     ),
   });
-  const ratings = ["again", "hard", "good", "easy"] as const;
+  const ratings = ["again", "good"] as const;
   expect(bar(alltag)).toBe("0 / 14");
   alltag.slice(0, 14).forEach(({ id }, index) => {
-    actions.rateCard(id, ratings[index % 4]);
+    actions.rateCard(id, ratings[index % 2]);
     expect(bar(alltag)).toBe(`${index + 1} / 14`);
     actions.rateCard(id, "again");
     expect(bar(alltag)).toBe(`${index + 1} / 14`);
   });
   // Beyond the goal, up to the last card.
   alltag.slice(14).forEach(({ id }, index) => {
-    actions.rateCard(id, ratings[index % 4]);
+    actions.rateCard(id, ratings[index % 2]);
     expect(bar(alltag)).toBe(`${index + 15} / ${index + 15}`);
   });
 
@@ -169,7 +169,7 @@ test("the bar of today never goes back, whatever the ratings are", async () => {
   expect(bar(all)).toBe("30 / 30");
 
   setTime("2026-12-24T00:00");
-  // 14 repeats and 8 other cards rated again or hard, and 10 new ones.
+  // 14 repeats and 8 other cards rated Again, and 10 new ones.
   expect(bar(all)).toBe("0 / 32");
 });
 
@@ -188,7 +188,7 @@ test("cards rated before the update are missing in the bar, not made up", async 
 
 test("a rating returns the progress after it, also if it changed nothing", () => {
   expect(actions.rateCard("alltag-001", "good")).toEqual(saved());
-  expect(actions.rateCard("alltag-001", "easy")).toEqual(saved());
+  expect(actions.rateCard("alltag-001", "good")).toEqual(saved());
 });
 
 test("a due card moves on from its box and is not a new card", async () => {
@@ -205,13 +205,10 @@ test("a due card moves on from its box and is not a new card", async () => {
   });
 });
 
-test.each(["hard", "good", "easy"] as const)(
-  "rating a card %s that is no longer due changes nothing",
-  (rating) => {
-    actions.rateCard("alltag-001", "good");
-    expectNoWrite(() => actions.rateCard("alltag-001", rating));
-  },
-);
+test("rating a card Good that is no longer due changes nothing", () => {
+  actions.rateCard("alltag-001", "good");
+  expectNoWrite(() => actions.rateCard("alltag-001", "good"));
+});
 
 test("a card that another tab has just rated is not moved up twice", () => {
   snapshot();
@@ -226,19 +223,24 @@ test("a card that another tab has just rated is not moved up twice", () => {
 });
 
 test("Again counts for a card that is not due, but not as a new card", () => {
-  actions.rateCard("alltag-001", "easy");
+  actions.rateCard("alltag-001", "good");
   actions.rateCard("alltag-001", "again");
   expect(saved().cards["alltag-001"]).toEqual({ box: 1, due: "2026-12-24" });
   expect(saved().cardDay?.newCards).toBe(1);
 });
 
-test("a repeat after Again stays due tomorrow, whatever its rating", () => {
-  study(alltag.slice(0, 2), ["again", "good", "again", "easy"]);
+test("a new card with Again was not known before, also if it comes back with Good (D64)", () => {
+  study(alltag.slice(0, 2), ["again", "good", "again", "good"]);
   expect(saved().cards).toEqual({
     "alltag-001": { box: 1, due: "2026-12-24" },
-    "alltag-002": { box: 2, due: "2026-12-26" },
+    "alltag-002": { box: 3, due: "2026-12-30" },
   });
   expect(saved().cardDay?.newCards).toBe(2);
+
+  // The next day it goes up one box, like every card that was rated before.
+  setTime("2026-12-24T12:00");
+  actions.rateCard("alltag-001", "good");
+  expect(saved().cards["alltag-001"]).toEqual({ box: 2, due: "2026-12-27" });
 });
 
 test("the daily goal counts over several sessions, decks, and a reload", async () => {
@@ -274,8 +276,8 @@ test("at midnight, a rating counts for the new day", () => {
   actions.rateCard("alltag-002", "good");
   expect(saved()).toMatchObject({
     cards: {
-      "alltag-001": { due: "2026-12-26" },
-      "alltag-002": { due: "2026-12-27" },
+      "alltag-001": { due: "2026-12-30" },
+      "alltag-002": { due: "2026-12-31" },
     },
     cardDay: { day: "2026-12-24", newCards: 1, streak: 2 },
   });
@@ -300,15 +302,15 @@ test.each([
   ["2026-10-24", "2026-10-25", "2026-10-26"],
 ])("the time change after %s moves no day", (first, second, third) => {
   setTime(`${first}T23:59`);
-  actions.rateCard("alltag-001", "hard");
+  actions.rateCard("alltag-001", "again");
   setTime(`${second}T00:00`);
   expect(select(alltag).due).toEqual(["alltag-001"]);
-  actions.rateCard("alltag-001", "hard");
+  actions.rateCard("alltag-001", "again");
   setTime(`${second}T23:59`);
   expect(select(alltag).due).toEqual([]);
   setTime(`${third}T00:00`);
   expect(select(alltag).due).toEqual(["alltag-001"]);
-  actions.rateCard("alltag-001", "hard");
+  actions.rateCard("alltag-001", "again");
   expect(saved().cardDay).toEqual({ day: third, newCards: 0, streak: 3 });
 });
 
@@ -321,7 +323,7 @@ test("with the clock set back, the streak and the due dates stay", () => {
   expect(saved()).toMatchObject({
     cards: {
       "alltag-001": { due: "2026-12-24" },
-      "alltag-002": { due: "2026-12-25" },
+      "alltag-002": { due: "2026-12-29" },
     },
     cardDay: { day: "2026-12-22", newCards: 1, streak: 1 },
   });
@@ -354,7 +356,7 @@ test("with full storage, ratings and the goal still count in memory", () => {
   expect(Object.keys(snapshot().progress.cards)).toHaveLength(10);
   expect(select(wohnen).fresh).toEqual([]);
   const before = snapshot().progress;
-  actions.rateCard("alltag-001", "easy");
+  actions.rateCard("alltag-001", "good");
   expect(snapshot().progress).toBe(before);
   expect(saved()).toEqual(emptyProgress());
 });

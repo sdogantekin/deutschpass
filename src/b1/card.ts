@@ -3,9 +3,7 @@
 export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv", "phrase", "other"] as const;
 export const ARTICLES = ["der", "die", "das"] as const;
 export const CARD_STATUSES = ["draft", "reviewed"] as const;
-export const RATINGS = ["again", "hard", "good", "easy"] as const;
-/** In a practice round, where the due date does not matter (D41). */
-export const PRACTICE_RATINGS = ["again", "good"] as const satisfies Rating[];
+export const RATINGS = ["again", "good"] as const; // No and Yes (D64)
 /** Saved by older versions of the app. The value is no longer used (D62). */
 export const NEW_CARD_GOALS = [5, 10, 20, 30] as const;
 

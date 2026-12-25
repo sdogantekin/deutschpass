@@ -116,7 +116,7 @@ export function FlashcardSummary({
                 ? onPractice(report.hardIds)
                 : onMoreCards(offer.fresh)
             }
-            className="min-h-12 w-full rounded-xl border-2 border-link bg-link px-6 py-2 font-bold text-page sm:w-auto"
+            className="min-h-12 w-full rounded-xl border-2 border-link bg-link px-6 py-2 font-bold text-balance text-page sm:w-auto"
           >
             {step === "practice"
               ? t("pages.deck.practice.start", { count: report.hardIds.length })
@@ -155,9 +155,9 @@ function SessionResult({
       <p className="mt-1 text-muted">
         {t("pages.deck.report.cards", { deck: title, count: report.cards })}
       </p>
-      {/* One below the other with large text. No word is broken. */}
-      <dl className="mt-3 grid gap-2 @min-[17rem]:grid-cols-[repeat(3,minmax(min-content,1fr))]">
-        {(["remembered", "hard", "again"] as const).map((result) => (
+      {/* One below the other with large text. */}
+      <dl className="mt-3 grid gap-2 @min-[12rem]:grid-cols-2">
+        {(["remembered", "again"] as const).map((result) => (
           <div
             key={result}
             className="flex flex-col-reverse justify-end rounded-xl border-2 border-line bg-card px-1 py-2 text-center"

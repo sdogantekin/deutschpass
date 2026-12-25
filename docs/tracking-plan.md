@@ -47,7 +47,7 @@ Limits of the measurable metrics:
 - **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. From M2e on, the section page comes between the answer and the first practice question. So report two steps: visits with `source = "home"` that go on to any `module_selected`, split by `module`, and then this rate. In the first step, count `section` as well as `first_question`, because the boxes of the sections stay on the page after the answer. The answer is not saved (D53), so one person can answer in several visits, and also more than once in a visit. Count each visit once, and never read the number of home answers as a number of new users. How many new users saw the question without answering is unknown, because nothing is sent on page load.
 - **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, an `exam_completed`, or a `tip_exercises_started`. Report it per `module`: the button shows an exam or questions (`citizenship_test`), or cards or a mini lesson (`b1`), depending on the case (D47, M3-08).
 - **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
-- Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "Again". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
+- Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "No". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
 - The rate is a lower bound for finished study. A reload ends a session without an event, and a user who finishes the rest in a new session sends two starts and one completion. Sessions that were left or replaced also have a start without an end.
 - Sessions differ in size (1 to 50 cards), and long ones are easier to leave. Always report mixed sessions (`deck_id = "mixed"`) separately. Compare decks or weeks only together with the average of `due_count` + `new_count`. The rate does not show how often one person studies.
 - **Studied-before share:** a card is due one day after its rating at the earliest, so a session with due cards means that this browser was used for flashcards on an earlier day. It does not show how many people come back, how often, or after how long, and it misses people who come back when nothing is due. One person with many visits counts many times.
@@ -96,11 +96,11 @@ Exact rules and allowed values are in "M1 event details".
 |-------|------------|------------|--------|
 | `flashcard_session_started` | User starts a session with at least one card, for one deck or mixed, not a practice round | `deck_id`, `due_count`, `new_count` | implemented |
 | | Changes (M2b) | `deck_id` can be `mixed`; new property `beyond_goal` | implemented |
-| `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "Again" and not in a practice round | `deck_id`, `rating`: `again`, `hard`, `good`, `easy`, `is_new` | implemented |
+| `flashcard_rated` | User rates a card for the first time in a session, not when it comes back after "No" and not in a practice round | `deck_id`, `rating`: `again` or `good`, `is_new` | implemented |
 | | Change (M2b) | in a mixed session, `deck_id` is the deck of the card | implemented |
 | `flashcard_session_completed` | The last card of a session is rated and does not come back | `deck_id`, `cards_reviewed`, `duration_sec` | implemented |
 | | Changes (M2b) | `deck_id` can be `mixed`; new property `next_step`: `practice`, `more_cards`, `tomorrow` | implemented |
-| `flashcard_practice_started` | User starts a practice round with the hard words of a session | `deck_id` | implemented |
+| `flashcard_practice_started` | User starts a practice round with the words of a session that got "No" | `deck_id` | implemented |
 
 Exact rules and allowed values are in "M2 event details".
 
@@ -277,7 +277,7 @@ If two tabs act at the same moment, an event can be sent twice (accepted in D21)
 
 ## M2 event details
 
-All properties are required, and no others are allowed. Numbers are whole numbers. `Rating` is the type in `src/b1/card.ts`. The session is defined in D35, the rating rules in D34 and D36. For M2b: the goal in D39, the mixed session in D40, the report and the practice round in D41. For M2c: D43, D46, D47, and D49. For M3c: D62, the same goal of 10 new cards a day for everybody.
+All properties are required, and no others are allowed. Numbers are whole numbers. `Rating` is the type in `src/b1/card.ts`. The session is defined in D35, the rating rules in D34 and D36. For M2b: the goal in D39, the mixed session in D40, the report and the practice round in D41. For M2c: D43, D46, D47, and D49. For M3c: D62, the same goal of 10 new cards a day for everybody. For M3d: D64, two ratings instead of four.
 
 ```ts
 type M2Events = {
@@ -289,7 +289,7 @@ type M2Events = {
   }; // due_count + new_count is at least 1 and at most 50, also mixed
   flashcard_rated: {
     deck_id: string; // always the deck of the card, never "mixed"
-    rating: Rating; // "again" | "hard" | "good" | "easy", the button the user chose
+    rating: Rating; // "again" for the button "No", "good" for "Yes"
     is_new: boolean; // the card had never been rated before
   };
   flashcard_session_completed: {
@@ -314,7 +314,7 @@ type M2Events = {
 - Never send the word, the translation, the due date, the streak, the saved `newCardLimit` of older versions, the cards per day or the week (M2c), or `startedAt`.
 
 ### One session: one start, at most one completion
-"Again", "Hard", "Good", and "Easy" stand for the values of `rating`. The names on the buttons are in the i18n files. Since D63, "again" is the answer "No" and "good" is "Yes" to the question whether the user knew the word. The values did not change.
+"No" and "Yes" are the two buttons under "Did you know it?" (D64). They send the `rating` `again` and `good`. The values `hard` and `easy` are gone. Analytics have never been on in production, so there are no older numbers with them.
 
 | Situation | Event |
 |-----------|-------|
@@ -327,9 +327,9 @@ type M2Events = {
 | M2b: user takes 10 more new cards after the goal, on a start screen or in the box | a normal `flashcard_session_started` with `beyond_goal = true`, each time |
 | User clicks start, but another tab has just rated the last available cards, so the selection is empty | none, no session starts |
 | First rating of a card in this session | `flashcard_rated` with the chosen rating |
-| Rating of a card that came back after "Again" | none, whatever the user chooses |
-| The last card is rated Hard, Good, or Easy, first time or repeat | `flashcard_session_completed`, after `flashcard_rated` if that fires |
-| The last card is rated "Again" | no completion, the card comes back |
+| Rating of a card that came back after "No" | none, whatever the user chooses |
+| The last card is rated "Yes", first time or repeat | `flashcard_session_completed`, after `flashcard_rated` if that fires |
+| The last card is rated "No" | no completion, the card comes back |
 | Reload during a session | none. The session is gone. A new start on the same day is a new `flashcard_session_started` |
 | Language switch, or leaving and coming back to the same deck | none, the session goes on |
 | User leaves the deck or closes the tab | none, there is no clear moment for it (D35) |
@@ -358,19 +358,19 @@ There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and 
 - **Must not fire:** when the deck page is opened, when an open session is shown again, or when a session for this deck is still running.
 
 ### `flashcard_rated`
-- **Decision it supports:** which decks are too hard or too easy and need work, from the ratings of new cards. Whether the Leitner intervals fit, from the ratings of due cards: many "Again" means that they are too long, almost only "Easy" that they are too short. It also feeds the home activation rate.
+- **Decision it supports:** which decks are too hard or too easy and need work, from the ratings of new cards: "Yes" on a new card means that the user knew the word before (D64). Whether the Leitner intervals fit, from the ratings of due cards: many "No" means that they are too long, almost only "Yes" that they may be too short. It also feeds the home activation rate.
 - **Fires:** once per card and session, when the user rates a flipped card and `isRepeat(session)` is `false`. `rating` is the button the user chose. `is_new` is `true` if the card had no entry in `progress.cards` just before the rating, so read it before `rateCard`.
 - **Mixed session (M2b):** `deck_id` is the deck of the card, not `mixed`. The decision is about the cards of a deck, and `mixed` would hide which deck needs work.
-- **Must not fire:** when a card is shown, flipped, or skipped by leaving, for a repeat, or in a practice round (M2b). A practice round saves no ratings and comes minutes after the first answer, so it would distort the share of "Again" like a repeat.
-- **Why repeats are not sent:** the page saves every repeat as `again` (D35), whatever the user chose. Sending that value would report failures that did not happen. Sending the chosen value would mix an answer from a few minutes ago with real recall after days. Either way, the share of "Again" would be distorted.
+- **Must not fire:** when a card is shown, flipped, or skipped by leaving, for a repeat, or in a practice round (M2b). A practice round saves no ratings and comes minutes after the first answer, so it would distort the share of "No" like a repeat.
+- **Why repeats are not sent:** the page saves every repeat as `again` (D35), whatever the user chose. Sending that value would report failures that did not happen. Sending the chosen value would mix an answer from a few minutes ago with real recall after days. Either way, the share of "No" would be distorted.
 - **Card already rated in another tab:** the event still fires, because the user rated the card here, even if `rateCard` changes nothing. `is_new` is then `false`. The card counts once in each tab (accepted as rare).
 - **No `card_id`:** 360 cards would rarely reach 30 ratings each, and a hard word is not the same as a bad card. The deck level is enough for the decisions above.
-- **Limit:** users rate themselves. The event shows how hard a card felt, not whether the answer was right. Do not compare it with `correct` in `question_answered`.
+- **Limit:** users rate themselves. The event shows whether they think they knew the word, not whether the answer was right, and not how hard it was. Do not compare it with `correct` in `question_answered`.
 
 ### `flashcard_session_completed`
 - **Decision it supports:** whether sessions have a good length, and so whether the goal of 10 new cards should change or due cards need a limit (M2b: whether the maximum of 40 fits). It is the numerator of the flashcard session completion rate.
 - **Fires:** once in the rating handler, when the rating is not `again` and the card is the last one in `cardIds`. Check this before `nextCard` changes the session.
-- **`next_step` (M2b):** the one step the report suggests when the session ends: `practice` (practice the hard words), `more_cards` (go on with a mixed session, because due cards or new cards up to the goal are left, also if only due cards are left), or `tomorrow` (come back tomorrow, because nothing is due and the goal is reached or all cards are started). There is always exactly one. Compute it with `nextStep` from the progress that `rateCard` returns for the last rating (D41). If the report changes later, for example after midnight, nothing is sent again. It is what the app suggests, not what the user does. **Question:** does the report lead to practice? It is the denominator of the practice follow rate. Without it, a low number of practice rounds could also mean that there were few hard words.
+- **`next_step` (M2b):** the one step the report suggests when the session ends: `practice` (practice the words that got "No"), `more_cards` (go on with a mixed session, because due cards or new cards up to the goal are left, also if only due cards are left), or `tomorrow` (come back tomorrow, because nothing is due and the goal is reached or all cards are started). There is always exactly one. Compute it with `nextStep` from the progress that `rateCard` returns for the last rating (D41). If the report changes later, for example after midnight, nothing is sent again. It is what the app suggests, not what the user does. **Question:** does the report lead to practice? It is the denominator of the practice follow rate. Without it, a low number of practice rounds could also mean that few words got "No".
 - **Going on** needs no property: after `more_cards`, it is a `flashcard_session_started` with `deck_id = "mixed"` after the completion in the same visit. It can also come from the box, which is accepted. "Come back tomorrow" cannot be followed up, because the next day is a new visit.
 - **Must not fire:** when the summary is shown, shown again after a language switch, or closed, or at the end of a practice round (M2b).
 - **`cards_reviewed`** counts different cards, not ratings: the number of different ids in `cardIds`, the same number as in the summary (D35, M2b: the report). A card that came back three times counts once. In a completed session it equals `due_count` + `new_count` of its start.

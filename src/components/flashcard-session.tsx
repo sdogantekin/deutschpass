@@ -2,12 +2,7 @@ import { useEffect, useEffectEvent, useId, useRef, type RefObject } from "react"
 import { flushSync } from "react-dom";
 import { track } from "../analytics";
 import { rateCard } from "../b1/actions";
-import {
-  PRACTICE_RATINGS,
-  RATINGS,
-  type Card,
-  type Rating,
-} from "../b1/card";
+import { RATINGS, type Card, type Rating } from "../b1/card";
 import {
   flipCard,
   isRepeat,
@@ -53,9 +48,7 @@ export function FlashcardSession({
   const t = useT();
   const back = useRef<HTMLHeadingElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const id = useId();
-  const progressId = `${id}-progress`;
-  const practiceId = `${id}-practice`;
+  const progressId = useId();
   const { practice } = session;
   const repeat = isRepeat(session);
   const progress = sessionProgress(session);
@@ -132,8 +125,7 @@ export function FlashcardSession({
       if (!event.repeat && !session.flipped) handleFlip();
       return;
     }
-    const ratings = practice ? PRACTICE_RATINGS : RATINGS;
-    const rating = ratings.find((_, index) => event.key === `${index + 1}`);
+    const rating = RATINGS.find((_, index) => event.key === `${index + 1}`);
     if (rating && !event.repeat) handleRate(rating);
   });
 
@@ -162,21 +154,11 @@ export function FlashcardSession({
           {repeat && ` ${t("pages.deck.repeat")}`}
         </p>
       </div>
-      {practice && (
-        <p id={practiceId} className="mb-2 text-sm">
-          {t("pages.deck.practice.note")}
-        </p>
-      )}
       <FlashcardView
         key={session.position} // a card that still turns must not become the next one
         card={card}
         deckTitle={deckTitle}
-        // The note is read out only once.
-        progressId={
-          practice && session.position === 0
-            ? `${practiceId} ${progressId}`
-            : progressId
-        }
+        progressId={progressId}
         isRepeat={repeat}
         flipped={session.flipped}
         onClick={handleCardClick}
@@ -190,7 +172,7 @@ export function FlashcardSession({
         className="sticky-bar mt-3 bg-page pb-3 low-wide:sticky low-wide:bottom-0 @max-[15.5rem]:static!"
       >
         {session.flipped ? (
-          <RatingButtons practice={practice} onRate={handleRate} />
+          <RatingButtons onRate={handleRate} />
         ) : (
           <button
             type="button"

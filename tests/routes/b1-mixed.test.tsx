@@ -205,11 +205,11 @@ test("the bar moves on with each card, also beyond the goal", async () => {
   expect(await todayAfter("")).toBe("Today: 6 cards");
   await press("Start");
   expect(await todayAfter(" 1")).toBe("Today: 1 / 6 cards");
-  expect(await todayAfter(" 3 3 3 3 3")).toBe("Today: 6 / 6 cards");
+  expect(await todayAfter(" 2 2 2 2 2")).toBe("Today: 6 / 6 cards");
   expect(box().slice(1)).toEqual(["You have finished today's cards!", "Continue"]);
-  expect(await todayAfter(" 4")).toBe("Today: 6 / 6 cards"); // the first card again
+  expect(await todayAfter(" 2")).toBe("Today: 6 / 6 cards"); // the first card again
   await press("Study 10 more new words");
-  expect(await todayAfter(" 3 3")).toBe("Today: 8 / 8 cards");
+  expect(await todayAfter(" 2 2")).toBe("Today: 8 / 8 cards");
   expect(box().slice(1)).toEqual(["You have finished today's cards!", "Continue"]);
 });
 
@@ -237,7 +237,7 @@ test("one press starts the session, and the events name the deck of each card", 
     const title = id.startsWith("eins") ? "Bread" : "Milk";
     expect(heading().textContent).toMatch(new RegExp(`^Noun ${title} das Wort ${id}`));
     const sent = events().length;
-    await user.keyboard(" 3");
+    await user.keyboard(" 2");
     expect(events()[sent]).toEqual([
       "flashcard_rated",
       { deck_id: id.slice(0, 4), rating: "good", is_new: id !== "zwei-001" },
@@ -270,7 +270,7 @@ test("the box offers extra cards after the goal, also after a finished session",
       [STARTED, { deck_id: "mixed", due_count: 0, new_count: count, beyond_goal: true }],
     ]);
     expect(screen.getByText(`Cards finished: 0 of ${count}.`)).toBeDefined();
-    await user.keyboard(" 3".repeat(count));
+    await user.keyboard(" 2".repeat(count));
     expect(heading().textContent).toBe("Session finished");
     await act(() => router.navigate(LIST));
   }
@@ -299,7 +299,7 @@ test("a start on /b1/mixed also takes its new cards from different decks", async
   await press("Start with the first 5 words");
   for (const id of ["eins-001", "zwei-001", "eins-002"]) {
     expect(heading().textContent).toContain(id);
-    await user.keyboard(" 3");
+    await user.keyboard(" 2");
   }
 });
 
@@ -330,7 +330,7 @@ test("/b1/mixed with the goal reached, and with nothing left", async () => {
 test("a running session goes on from the box, without a new event", async () => {
   const router = await open(LIST);
   await press("Start");
-  await user.keyboard(" 3 ");
+  await user.keyboard(" 2 ");
   await act(() => router.navigate(LIST));
   expect(box()).toEqual([
     "Today: 1 / 5 cards",
@@ -365,7 +365,7 @@ test("a deck session replaces the mixed one, and the other way round", async () 
 test("a reload ends the session, but the ratings are saved", async () => {
   await open(LIST);
   await press("Start");
-  await user.keyboard(" 3 3");
+  await user.keyboard(" 2 2");
   await open(MIXED);
   expect(button("Study 3 new words")).toBeDefined();
   expect(Object.keys(saved().cards)).toEqual(["eins-001", "zwei-001"]);
@@ -375,7 +375,7 @@ test("a reload ends the session, but the ratings are saved", async () => {
 test("a language switch keeps the session and changes the deck title", async () => {
   const router = await open(LIST);
   await press("Start");
-  await user.keyboard(" 3 ");
+  await user.keyboard(" 2 ");
   wait();
   await user.click(screen.getByRole("link", { name: "Türkçe" }));
   expect(router.state.location.pathname).toBe("/tr/b1/mixed");
@@ -388,13 +388,13 @@ test("a language switch keeps the session and changes the deck title", async () 
 test("the cards stay after midnight, and each rating counts for its day", async () => {
   await open(LIST);
   await press("Start");
-  await user.keyboard(" 3");
+  await user.keyboard(" 2");
   goToTime("2026-03-11T00:01");
   expect(screen.getByText("Cards finished: 1 of 5.")).toBeDefined();
-  await user.keyboard(" 3");
+  await user.keyboard(" 2");
   expect(saved().cards).toEqual({
-    "eins-001": { box: 2, due: "2026-03-13" },
-    "zwei-001": { box: 2, due: "2026-03-14" },
+    "eins-001": { box: 3, due: "2026-03-17" },
+    "zwei-001": { box: 3, due: "2026-03-18" },
   });
   expect(saved().cardDay).toEqual({ day: "2026-03-11", newCards: 1, streak: 2 });
 });
@@ -407,7 +407,7 @@ test("a card that another tab has rated counts once", async () => {
     cardDay: { day: TODAY, newCards: 1, streak: 1 },
   });
   expect(heading().textContent).toContain("eins-001");
-  await user.keyboard(" 4");
+  await user.keyboard(" 2");
   expect(saved().cards).toEqual(later("eins-001"));
   expect(saved().cardDay!.newCards).toBe(1);
 });
