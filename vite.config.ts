@@ -5,5 +5,7 @@ import { defineContentFacts } from "./scripts/content-facts.ts";
 
 export default defineConfig({
   define: defineContentFacts(),
+  // Only these variables get into the public site. Vercel does not like "VITE_" (D73).
+  envPrefix: ["ANALYTICS_ENABLED", "POSTHOG_KEY"],
   plugins: [tailwindcss(), reactRouter()],
 });

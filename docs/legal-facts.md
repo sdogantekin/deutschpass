@@ -52,7 +52,7 @@ Impressum ve gizlilik sayfasının (Datenschutzerklärung) metnini yazacak kişi
 - **Gönderilmeyen:** ad, e-posta, yazılan harfler, saklanan ilerleme, tam sayfa adresi, gelinen site, ekran boyutu, cihaz saati. Ekran kaydı yok, çerez yok, analiz için cihazda saklama yok.
 - **IP adresi ve tarayıcı bilgisi** her istekte teknik olarak PostHog'a ulaşır. Kod, yer bulmayı ve kişi profili oluşturmayı kapatan ayarları gönderir.
 - **[KONTROL] PostHog projesinde:** bölge AB mi; "Discard client IP data" açık mı; deneme olayında IP, yer, kişi veya PostHog'un kendi eklediği başka bir bilgi görünüyor mu; olaylar ne kadar saklanıyor?
-- **Kapatma:** site sahibi `VITE_ANALYTICS_ENABLED` ayarını değiştirip siteyi yeniden yükler. **Kullanıcı için kapatma düğmesi planda yok.** Gerekli olup olmadığı hukuki bir karardır.
+- **Kapatma:** site sahibi `ANALYTICS_ENABLED` ayarını değiştirip siteyi yeniden yükler. **Kullanıcı için kapatma düğmesi planda yok.** Gerekli olup olmadığı hukuki bir karardır.
 
 ## 3. Senden gerekenler
 

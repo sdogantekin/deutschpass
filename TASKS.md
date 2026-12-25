@@ -394,7 +394,7 @@ Requirements 4.4, 7, 8, 10, 14. Nothing goes public before checkpoint 2. The not
 | M4-05 | Speed, accessibility, security headers | `frontend-dev` | DONE | 1 | Lighthouse and axe without serious findings; first load under 2 s on 4G; 200% text at 320px; long caching of `assets/` | Reviewers: code, UI |
 | | **Checkpoint 1: upload to the preview, the human tries offline, install, backup** | | | | | |
 | M4-06 | PostHog, still off | `product-analyst`, `frontend-dev` | DONE | 1 | EU, no cookies or storage, no IP, no person profiles; a failure never disturbs the app; `visit_started` if approved | Reviewers: code, `product-analyst`. Project and key come from the human |
-| M4-07 | Legal pages | human, `frontend-dev` | IN PROGRESS | 0 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |
+| M4-07 | Legal pages | human, `frontend-dev` | DONE | 1 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |
 | M4-08 | Tests of the whole flow | `qa-tester` | DONE | 1 | Offline, update, backup, exam without internet; Safari in the iPhone simulator | |
 | | **Checkpoint 2: go for launch** | | | | | |
 | M4-09 | Launch | orchestrator | PLANNED | 0 | Production on, domain connected, analytics on, live check, README, metrics | Each step only after the yes of the human |

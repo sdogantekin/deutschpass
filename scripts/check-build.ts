@@ -55,6 +55,12 @@ export function offlineProblems(worker: string, files: string[]): string[] {
   ];
 }
 
+/** Words in the visible text of a page that no visitor may see. */
+export function leftovers(html: string): string[] {
+  const text = html.replace(/<(script|style)\b.*?<\/\1>|<[^>]+>/gs, " ");
+  return text.match(/\b(draft|placeholder|todo|taslak)\b|\{\{?\w+\}|vercel\.app/gi) ?? [];
+}
+
 if (import.meta.main) {
   const sentences = readdirSync(DECKS)
     .filter((name) => name.endsWith(".json"))
@@ -71,6 +77,13 @@ if (import.meta.main) {
     if (files.length > 0) throw new Error(`${page} loads the cards: ${files.join(", ")}`);
   }
   console.log("German B1 starts without the cards.");
+
+  for (const file of readdirSync(CLIENT, { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".html")) continue;
+    const words = leftovers(read(`/${file}`));
+    if (words.length > 0) throw new Error(`${file} still says: ${words.join(", ")}`);
+  }
+  console.log("No page has a placeholder.");
 
   const worker = read("/sw.js");
   if (!worker.includes("unregister()")) {

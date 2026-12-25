@@ -1,5 +1,5 @@
 import type { MetaArgs } from "react-router";
-import { LegalPlaceholder } from "../components/legal-placeholder";
+import { LegalSection } from "../components/legal-section";
 import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
@@ -17,13 +17,10 @@ export default function Impressum() {
       <PageHeading>
         <MarkGerman>{t("pages.impressum.heading")}</MarkGerman>
       </PageHeading>
-      <LegalPlaceholder
-        sections={[
-          t("pages.impressum.sections.nameAndAddress"),
-          t("pages.impressum.sections.contact"),
-          t("pages.impressum.sections.responsible"),
-        ]}
-      />
+      <LegalSection name="impressum.sections.owner" />
+      <LegalSection name="impressum.sections.contact" />
+      <LegalSection name="impressum.sections.responsible" />
+      <LegalSection name="impressum.sections.independent" />
     </>
   );
 }

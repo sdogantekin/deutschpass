@@ -8,8 +8,8 @@ const onRejection = vi.fn<() => void>();
 
 beforeEach(() => {
   vi.resetModules(); // each test is a new page load
-  vi.stubEnv("VITE_ANALYTICS_ENABLED", "true");
-  vi.stubEnv("VITE_POSTHOG_KEY", "test-key");
+  vi.stubEnv("ANALYTICS_ENABLED", "true");
+  vi.stubEnv("POSTHOG_KEY", "test-key");
   vi.stubGlobal("fetch", fetch.mockReset().mockResolvedValue(new Response()));
   debug.mockClear();
   onRejection.mockClear();
@@ -111,14 +111,14 @@ test.each([
 });
 
 test.each([undefined, "", "false"])("with the flag %j, nothing happens, also with a key", async (flag) => {
-  vi.stubEnv("VITE_ANALYTICS_ENABLED", flag);
+  vi.stubEnv("ANALYTICS_ENABLED", flag);
   (await load())();
   expect(fetch).not.toHaveBeenCalled();
   expect(debug).not.toHaveBeenCalled();
 });
 
 test.each([undefined, ""])("without a key (%j), the event goes only to the console", async (key) => {
-  vi.stubEnv("VITE_POSTHOG_KEY", key);
+  vi.stubEnv("POSTHOG_KEY", key);
   (await load())();
   expect(fetch).not.toHaveBeenCalled();
   expect(debug).toHaveBeenCalledExactlyOnceWith("[analytics]", "state_selected", { state: "be" });

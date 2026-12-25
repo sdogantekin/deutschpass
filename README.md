@@ -86,7 +86,7 @@ The code and the content call them tips. Each one is a file, `content/b1/tips/<s
 
 ## Environment variables
 
-Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which only logs events to the browser console. With `VITE_POSTHOG_KEY` too, they go to PostHog in the EU, without cookies or storage (D73). Use both only for production, never on your machine or for previews. See `.env.example`.
+Analytics are off by default. `ANALYTICS_ENABLED=true` turns them on, which only logs events to the browser console. With `POSTHOG_KEY` too, they go to PostHog in the EU, without cookies or storage (D73). Use both only for production, never on your machine or for previews. See `.env.example`.
 
 ## Offline use
 
@@ -115,14 +115,23 @@ curl -sI https://deutschpass-onizleme.vercel.app/tr | grep -i x-robots-tag
 
 The last command must print `x-robots-tag: noindex`. If it does not, remove the address with `npx vercel alias rm deutschpass-onizleme.vercel.app --scope yoshi-f34b` until the rule works. Use the fixed address for trying things out: the browser stores progress per address, so there it survives new previews.
 
-Anyone with a preview link can open it. Search engines should not list previews: Vercel sends `X-Robots-Tag: noindex` on the generated URLs, but not on the fixed address, so a rule in `vercel.json` sends it there. The rule is only for this host and does not affect a production domain. Do not set `VITE_ANALYTICS_ENABLED` or `VITE_POSTHOG_KEY` for previews in Vercel.
+Anyone with a preview link can open it. Search engines should not list previews: Vercel sends `X-Robots-Tag: noindex` on the generated URLs, but not on the fixed address, so a rule in `vercel.json` sends it there. The rule is only for this host and does not affect a production domain. Do not set `ANALYTICS_ENABLED` or `POSTHOG_KEY` for previews in Vercel.
 
-Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`, in case the GitHub repository is connected later. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
+## Production
 
-Vercel always treats a project's first deployment as production, so two things in the dashboard are intentional:
+The public address is https://deutschpass.serkandogantekin.com. Upload only from a clean `main`, after the check with `--dry` above:
 
-- The Build Command override is `exit 1`, which makes that first deployment fail. Keep it until launch. `buildCommand` in `vercel.json` overrides it for branches that have the file.
-- Do not delete the failed first deployment. If no deployments are left, the next one counts as the first and goes to production.
+```
+git switch main && git pull && git status --short
+npx vercel deploy --prod
+```
+
+`git status` must print nothing. Uploads happen only by hand, as long as the GitHub repository is not connected in Vercel.
+
+- **Analytics:** `ANALYTICS_ENABLED=true` and `POSTHOG_KEY` belong in Vercel, only for the environment "Production". They are built into the site, so a change needs a new upload.
+- **Back to the version before:** `npx vercel ls --environment production` lists the uploads, and `npx vercel rollback <url of the older one>` makes it public again, without a new build. After that, a new upload can need `npx vercel promote <url>` to become public.
+- **Trouble with offline use:** the switch `OFFLINE`, see "Offline use".
+- **Build Command `exit 1` in the dashboard:** a leftover that stopped the first deployment. It does no harm, because `buildCommand` in `vercel.json` wins.
 
 ## More
 

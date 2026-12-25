@@ -6,7 +6,7 @@ export function track<E extends keyof AnalyticsEvents>(
   event: E,
   properties: AnalyticsEvents[E],
 ): void {
-  if (import.meta.env.VITE_ANALYTICS_ENABLED !== "true") return;
+  if (import.meta.env.ANALYTICS_ENABLED !== "true") return;
   try {
     send(event, properties);
   } catch {

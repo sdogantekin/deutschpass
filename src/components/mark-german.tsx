@@ -1,5 +1,5 @@
 const GERMAN_WORDS =
-  /\b(Einbürgerungstest|Impressum|Datenschutz)\b/;
+  /\b(Berliner Beauftragte für Datenschutz und Informationsfreiheit|Einbürgerungstest|Impressum|Datenschutz)\b/;
 
 /** Marks German words in Turkish or English text, so screen readers pronounce them in German. */
 export function MarkGerman({ children }: { children: string }) {

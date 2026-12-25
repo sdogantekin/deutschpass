@@ -12,7 +12,7 @@ export function send<E extends keyof AnalyticsEvents>(
   event: E,
   properties: AnalyticsEvents[E],
 ): void {
-  const key = import.meta.env.VITE_POSTHOG_KEY;
+  const key = import.meta.env.POSTHOG_KEY;
   if (!key) {
     console.debug("[analytics]", event, properties);
     return;

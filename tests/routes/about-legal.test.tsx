@@ -50,71 +50,52 @@ test.each([
   );
 });
 
-const NOTICE = {
-  tr: [
-    "Bu sayfa henüz hazır değil",
-    "Asıl metin henüz eklenmedi. Site sahibi metni yayından önce ekleyecek. Aşağıdaki başlıklar yalnızca taslaktır ve değişebilir.",
-  ],
-  en: [
-    "This page is a placeholder",
-    "The real text is missing. The site owner will add it before launch. The headings below are only a draft and may change.",
-  ],
+// The headings are written out on purpose, so that a part that gets lost fails here.
+const LEGAL = {
+  impressum: {
+    tr: ["Künye (Impressum)", "Site sahibi", "İletişim", "İçerikten sorumlu", "Bağımsız bir site"],
+    en: ["Legal notice (Impressum)", "Site owner", "Contact", "Responsible for the content", "An independent site"],
+  },
+  datenschutz: {
+    tr: ["Gizlilik (Datenschutz)", "Özet", "Sorumlu kişi", "Barındırma (hosting)", "Cihazında saklananlar", "Kullanım analizi", "Hakların", "Değişiklikler"],
+    en: ["Privacy (Datenschutz)", "Summary", "Controller", "Hosting", "Stored on your device", "Usage analytics", "Your rights", "Changes"],
+  },
 };
-const PLACEHOLDER = {
-  tr: "[Yayından önce doldurulacak]",
-  en: "[Placeholder: to be completed before launch]",
-};
-
-// The texts are written out on purpose: only the site owner may add legal content,
-// so any other text must fail here, even if it is added to the locale files.
-test.each([
-  {
-    language: "tr",
-    page: "impressum",
-    title: "Künye (Impressum)",
-    sections: ["Ad ve adres", "İletişim", "İçerikten sorumlu kişi"],
-  },
-  {
-    language: "en",
-    page: "impressum",
-    title: "Legal notice (Impressum)",
-    sections: ["Name and address", "Contact", "Responsible for the content"],
-  },
-  {
-    language: "tr",
-    page: "datenschutz",
-    title: "Gizlilik (Datenschutz)",
-    sections: [
-      "Sorumlu kişi",
-      "Barındırma (hosting)",
-      "Tarayıcıda saklama",
-      "Kullanım analizi",
-      "Hakların",
-    ],
-  },
-  {
-    language: "en",
-    page: "datenschutz",
-    title: "Privacy (Datenschutz)",
-    sections: [
-      "Who is responsible",
-      "Hosting",
-      "Storage in the browser",
-      "Analytics",
-      "Your rights",
-    ],
-  },
-] as const)(
-  "/$language/$page contains only a link back, the notice, headings and placeholders",
-  ({ language, page, title, sections }) => {
-    openApp(`/${language}/${page}`);
-    const main = screen.getByRole("main");
-    const expected = [
-      title,
-      ...NOTICE[language],
-      ...sections.flatMap((section) => [section, PLACEHOLDER[language]]),
-    ];
-
-    expect(main.textContent).toBe(expected.join(""));
-  },
+const LEGAL_PAGES = LANGUAGES.flatMap((language) =>
+  (["impressum", "datenschutz"] as const).map((page) => [language, page] as const),
 );
+
+test.each(LEGAL_PAGES)("/%s/%s has every part, and the email link works", (language, page) => {
+  openApp(`/${language}/${page}`);
+  const main = screen.getByRole("main");
+
+  const headings = within(main).getAllByRole("heading");
+  expect(headings.map((heading) => heading.textContent)).toEqual(LEGAL[page][language]);
+  for (const heading of headings.slice(1)) {
+    expect(heading.parentElement!.querySelector("p")!.textContent).toMatch(/\w{3}.*\.?/);
+  }
+  const email = within(main).getByRole("link", { name: "info@serkandogantekin.com" });
+  expect(email.getAttribute("href")).toBe("mailto:info@serkandogantekin.com");
+  // Marks for links, places to fill, and old placeholders.
+  expect(main.textContent).not.toMatch(/[[\]{}]|\(link\)|placeholder|draft|taslak|yayından önce/i);
+});
+
+test.each(LANGUAGES)("the privacy page in %s has its date and a German name", (language) => {
+  openApp(`/${language}/datenschutz`);
+  const main = screen.getByRole("main");
+
+  expect(main.querySelector("time")!.dateTime).toBe("2026-12-25");
+  expect(
+    within(main).getByText("Berliner Beauftragte für Datenschutz und Informationsfreiheit").lang,
+  ).toBe("de");
+});
+
+test.each([
+  ["tr", "Site sahibi", "Serkan Doğantekin\nBerlin, Almanya"],
+  ["en", "Site owner", "Serkan Doğantekin\nBerlin, Germany"],
+])("the Impressum in %s names the owner and the city", (language, name, text) => {
+  openApp(`/${language}/impressum`);
+  const section = screen.getByRole("heading", { name }).parentElement!;
+  expect(section.querySelector("p")!.textContent).toBe(text);
+  expect(screen.getByRole("main").textContent).not.toMatch(/yukarıdaki gibi|as above/);
+});

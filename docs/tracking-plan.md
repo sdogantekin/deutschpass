@@ -641,7 +641,7 @@ Only the human switches analytics on. Nothing of this has been tried with the re
 **Before**
 1. The privacy page is filled in and live, and describes the analytics (`docs/legal-facts.md`).
 2. PostHog project: region EU; "Discard client IP data" on; session recording, autocapture, heatmaps, and surveys off. Write down how long events are kept.
-3. Vercel, only for production: `VITE_ANALYTICS_ENABLED=true` and `VITE_POSTHOG_KEY` (the project key, never a personal one). Then build and upload again, because the values are built into the site.
+3. Vercel, only for production: `ANALYTICS_ENABLED=true` and `POSTHOG_KEY` (the project key, never a personal one). Then build and upload again, because the values are built into the site.
 
 **Test, on the live site in a normal browser without a blocker**
 1. Open the home page: exactly one `visit_started` with `language`, `page = "home"`, `installed = false`.
