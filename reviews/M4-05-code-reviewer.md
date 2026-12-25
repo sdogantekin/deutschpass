@@ -17,3 +17,13 @@
 - **In my copy:** lint, content check, build, and all 1974 tests pass.
 
 Not tried: Vercel, Safari, Lighthouse, axe, the copy button with the CSP.
+
+# After round 1
+
+**Verdict: APPROVE**
+
+- **`vercel.json`:** the header for `/assets/` is gone, so a 404 is no longer kept for a year. The worker keeps the files, so repeated visits stay fast. A new test proves that it never stores a 404.
+- **`double-click-guard.tsx`:** only a tap from one option (`label`) to another now counts. Tabs, "Start", "Next", and links are guarded as before, and a double tap on "Start" still does not skip the first question. The exam and the review do not use this time limit at all. In the cards and in the practice questions, answers and ratings are buttons, so nothing changes there.
+- **`app.css`, `b1-tips.tsx`:** the rule removes the tint only from the link itself and keeps the one that covers the card. The corners compile correctly. Read in the code and the built CSS, not looked at in a browser.
+- **In my copy:** lint, build, and all 1976 tests pass.
+- **D74:** updated, with the reason.

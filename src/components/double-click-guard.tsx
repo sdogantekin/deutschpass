@@ -16,7 +16,8 @@ import { isFirstClick } from "../lib/double-click";
  * for phones that report both taps of a double tap as single clicks. The first
  * tap can also be on the link that opened the page, and the second one on a link
  * in the header or footer that moves under the finger. So it watches the whole
- * page, not only the children.
+ * page, not only the children. Two different options within this time both count:
+ * a tap on an option moves nothing under the finger.
  */
 export function DoubleClickGuard({
   minGapMs = 0,
@@ -34,7 +35,9 @@ export function DoubleClickGuard({
     const isSecond =
       !isFirstClick(event) ||
       // Keyboard clicks have `detail` 0.
-      (event.detail > 0 && event.timeStamp - lastTime.current < minGapMs);
+      (event.detail > 0 &&
+        event.timeStamp - lastTime.current < minGapMs &&
+        !(control?.matches("label") && lastControl.current?.matches("label")));
     if (isSecond && control !== lastControl.current) {
       event.preventDefault();
       event.stopPropagation();

@@ -192,15 +192,10 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M1: the task that creates `validate:content` also adds it as a step in the CI workflow.
 - M1: check focus after going back to a long, scrolled page, because the focused `h1` is then outside the visible area.
 - M3: `tip_completed` fires at most once per tip opening.
-- M4: reconsider the title of `404.html` without JavaScript, and disclaimers and legal links on the bilingual pages (`/` and not-found).
 - M4, at launch: remove `git.deploymentEnabled` from `vercel.json`, the `exit 1` override in Vercel, and the "Production is off" text in the README.
 - M4, at launch: connect `deutschpass.serkandogantekin.com` (D15). Another product called "DeutschPass" (telc Deutsch B2 and C1) exists, so the human may want to check the name before launch.
 - M4: the legal page tests hold the exact placeholder text, so update them together with the real legal text.
-- M4: test with a real screen reader, Safari, Firefox, a phone, and 200% text size. At 320px with 200% text, pages are 4 to 5px too wide because of the header (and the Turkish home page cards).
-- M4, before import is built: `isAttempt` in `src/progress/progress.ts` must reject impossible values, such as a score of 99 or a negative duration (M1-20).
-- M4: when the service worker exists, remove `PrefetchPageLinks` from `src/routes/test-exam.tsx` (D22). Then check that an exam can be finished offline and that the results page opens. Consider preloading the question file: on slow 4G the first question appears after 2.5 s (M1-21).
-- M4, same place: a file that fails to load in advance reloads the page again and again (`PrefetchPageLinks` in `test-exam.tsx`; read in the code, not tested: `flashcard-summary.tsx` and `main-link.tsx`). `/b1` no longer uses it (D67, found in M3f-06).
-- M4: Vercel sends `max-age=0` for the files in `assets/`, so each visit asks for them again. Their names change with their content, so they can be cached for long (`headers` in `vercel.json`).
+- M4: test with a real screen reader, Safari, Firefox, and a phone (Safari's "aA" at 200%: do the names in the lower menu overlap?).
 - M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
 
 ## Assumptions

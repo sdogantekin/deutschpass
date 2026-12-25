@@ -1673,7 +1673,6 @@ Format for each entry: Context, Decision, Consequences, Date.
 
   | For | Header |
   |---|---|
-  | `/assets/(.*)` | `Cache-Control: public, max-age=31536000, immutable` |
   | `/sw.js` | `Cache-Control: no-cache` |
   | `/(.*)` | `Content-Security-Policy` (below), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()` |
 
@@ -1686,7 +1685,8 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Question pictures and pages keep `max-age=0`: their names do not change with their content.
   - No own HSTS header: Vercel sends one **[check: M4-05, on the preview]**, and a wider rule would touch the other sites of the human's domain.
   - The rule `noindex` for the preview stays as it is.
-- Tests must prove: `npm run preview` with these headers shows no CSP message in the console on every kind of page, with the copy button, the backup, and the service worker; `assets/` has the long time, `sw.js` and pages do not, also not for a missing file in `assets/` on the preview. After the upload: `curl -sI` for one page, one asset, `/sw.js`, and `404`.
+- **No long cache time for `/assets/`:** Vercel sends the header with a missing file too, so a browser could keep a 404 for a year (seen on the preview, 2026-12-25). Vercel's default `max-age=0, must-revalidate` stays, and the service worker keeps the files anyway.
+- Tests must prove: `npm run preview` with these headers shows no CSP message in the console on every kind of page, with the copy button, the backup, and the service worker; no address has a long cache time. After the upload: `curl -sI` for one page, one asset, `/sw.js`, and `404`.
 - Consequences: The toolbar of Vercel is blocked on previews. A new outside service needs a change here.
 - Date: 2026-12-25 (architect)
 

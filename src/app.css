@@ -204,6 +204,12 @@ a[data-pending]:not([data-shown])::after {
   animation: tint 0s 150ms forwards;
 }
 
+/* If "::after" covers the card, the link in it would get the tint twice. The class is
+   on the link or, for the word game, on the box. */
+a:is([class*="after:inset-0"], [class*="after:inset-0"] *)[data-pending] {
+  animation: none;
+}
+
 @keyframes tint {
   to {
     box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 14%, transparent);

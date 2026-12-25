@@ -128,6 +128,17 @@ test.each([
   expect(keys()).toEqual(ALL_KEYS);
 });
 
+test("a missing file is never stored, neither by the download nor by a page", async () => {
+  network.delete("/assets/b.js");
+  await expect(startWorker().run("install")).rejects.toThrow("/assets/b.js: 404");
+  const worker = startWorker();
+  expect((await worker.ask("/assets/b.js")!).status).toBe(404);
+  expect((await worker.ask("/assets/none.js")!).status).toBe(404);
+  expect((await worker.ask("/none", { mode: "navigate" })!).status).toBe(404);
+  await vi.waitFor(() => expect(stored.size).toBe(ALL_KEYS.length - 1));
+  expect(keys()).toEqual(ALL_KEYS.filter((key) => !key.startsWith("/assets/b")));
+});
+
 test("an update loads only what changed, and removes old files only when it becomes active", async () => {
   const old = startWorker();
   await old.run("install");

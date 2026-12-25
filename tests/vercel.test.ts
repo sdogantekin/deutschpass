@@ -19,10 +19,11 @@ const headersOf = (path: string) =>
       .flatMap(({ headers }) => headers.map(({ key, value }) => [key, value])),
   );
 
-test("only files whose names change with their content are kept for long (D74)", () => {
-  expect(headersOf("/assets/home-1.js")["Cache-Control"]).toBe("public, max-age=31536000, immutable");
+// Vercel would send a long time with a missing file in assets/ too, and a browser would
+// then keep the 404. The service worker keeps the files anyway.
+test("nothing has a long time in the cache of the browser (D74)", () => {
   expect(headersOf("/sw.js")["Cache-Control"]).toBe("no-cache");
-  for (const path of ["/", "/tr/test", "/images/questions/gen-021.webp", "/tr.webmanifest"]) {
+  for (const path of ["/", "/tr/test", "/assets/home-1.js", "/images/questions/gen-021.webp", "/tr.webmanifest"]) {
     expect(headersOf(path), path).not.toHaveProperty("Cache-Control");
   }
 });
