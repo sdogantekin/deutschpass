@@ -394,10 +394,10 @@ Requirements 4.4, 7, 8, 10, 14. Nothing goes public before checkpoint 2. The not
 | Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|------|-------|--------|--------|---------------------|-------|
 | M4-01 | How offline, updates, backup, PostHog, and headers work | `architect` | DONE | 0 | Decisions with reasons; no new dependency if a small own solution is enough | D69 to D74. WebKit and PostHog checked with their own pages by the orchestrator |
-| M4-02 | Offline, installable, app icon | `frontend-dev` | IN PROGRESS | 0 | Every page, deck, lesson, exam works without internet after the first visit; a new version arrives without breaking a session; no reload loops (removes `PrefetchPageLinks`) | Reviewers: code, UI |
-| M4-03 | Save progress as a file and load it again | `frontend-dev` | IN PROGRESS | 0 | On "İlerlemem"; broken, foreign, and impossible files change nothing; old versions load; asks before replacing | Reviewers: code, UI |
-| M4-04 | Search engines and link preview | `frontend-dev` | IN REVIEW | 1 | Canonical, hreflang, sitemap, Open Graph with picture, `404.html`; preview stays `noindex` | Domain of D15. Reviewer: code |
-| M4-05 | Speed, accessibility, security headers | `frontend-dev` | PLANNED | 0 | Lighthouse and axe without serious findings; first load under 2 s on 4G; 200% text at 320px; long caching of `assets/` | Reviewers: code, UI |
+| M4-02 | Offline, installable, app icon | `frontend-dev` | DONE | 2 | Every page, deck, lesson, exam works without internet after the first visit; a new version arrives without breaking a session; no reload loops (removes `PrefetchPageLinks`) | Reviewers: code, UI |
+| M4-03 | Save progress as a file and load it again | `frontend-dev` | DONE | 2 | On "İlerlemem"; broken, foreign, and impossible files change nothing; old versions load; asks before replacing | Reviewers: code, UI |
+| M4-04 | Search engines and link preview | `frontend-dev` | DONE | 1 | Canonical, hreflang, sitemap, Open Graph with picture, `404.html`; preview stays `noindex` | Domain of D15. Reviewer: code |
+| M4-05 | Speed, accessibility, security headers | `frontend-dev` | DONE | 1 | Lighthouse and axe without serious findings; first load under 2 s on 4G; 200% text at 320px; long caching of `assets/` | Reviewers: code, UI |
 | | **Checkpoint 1: upload to the preview, the human tries offline, install, backup** | | | | | |
 | M4-06 | PostHog, still off | `product-analyst`, `frontend-dev` | PLANNED | 0 | EU, no cookies or storage, no IP, no person profiles; a failure never disturbs the app; `visit_started` if approved | Reviewers: code, `product-analyst`. Project and key come from the human |
 | M4-07 | Legal pages | human, `frontend-dev` | PLANNED | 0 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |

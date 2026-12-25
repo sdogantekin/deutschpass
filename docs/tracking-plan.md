@@ -12,11 +12,13 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 - Status values: `planned`, `implemented`, `verified`, `retired`.
 
 ## Core metrics (define precisely before reporting)
-**What the setup can count.** Analytics identity lives in memory only, so it is lost on every full page load. PostHog will count each page load as a new visitor. In this plan, a **visit** is one page load, up to the next reload or close. We can count events and visits, but not people.
+**What the setup can count.** Every page load gets a new random id that lives in memory only (D73), so PostHog counts each page load as a new visitor. In this plan, a **visit** is one page load, up to the next reload or close. From M4 on, each visit sends one `visit_started`. We can count events and visits, but not people. An installed app or an open tab can stay in memory for days and is then still one visit.
+
+**Without internet, nothing is counted (M4).** An event that cannot be sent is dropped and not sent later (D73), so practice offline is missing, and the numbers are too low mostly for people who use the app a lot or have installed it. A start can arrive without its end, or the other way round, so completion rates are estimates, and a rate per visit counts only visits whose `visit_started` arrived.
 
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
-| Home activation rate | Visits with `module_selected` followed by at least one `question_answered` with `source = "practice"`, `flashcard_rated`, or `tip_exercises_started`, divided by visits with `module_selected`, per week. The question on the home page does not count (M2c) | `module_selected`, `question_answered`, `flashcard_rated`, `tip_exercises_started` | Yes, per visit |
+| Activation rate (M4, replaces the home activation rate) | Visits with at least one `question_answered` with `source = "practice"`, `exam_started`, `flashcard_rated`, or `tip_exercises_started`, divided by all visits with `visit_started`, per week. The question on the home page and the word game do not count | `visit_started`, `question_answered`, `exam_started`, `flashcard_rated`, `tip_exercises_started` | Yes, per visit |
 | First question follow rate (M2c) | Visits with `question_answered` with `source = "home"` that is followed by at least one `question_answered` with `source = "practice"`, `exam_started`, `flashcard_session_started`, or `tip_exercises_started`, divided by all visits with `question_answered` with `source = "home"`, per week | `question_answered`, `exam_started`, `flashcard_session_started`, `tip_exercises_started` | Yes, per visit |
 | Main button share (M2c) | Visits with `module_selected` with `source = "continue"`, divided by visits with any `module_selected`, per week | `module_selected` | Only as a lower bound, because new users do not see the button |
 | Hidden translation share (M2c) | `question_answered` with `translation = "hidden"`, divided by all `question_answered`, both with `source = "practice"`, per week | `question_answered` | Yes, per answer |
@@ -30,12 +32,15 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Exercise completion rate (M3) | `tip_completed` divided by `tip_exercises_started`, per week | `tip_exercises_started`, `tip_completed` | Yes, per round of exercises |
 | Word game share (M3b) | Visits with at least one `word_game_started`, divided by visits with at least one `word_game_started`, `flashcard_session_started`, or `tip_exercises_started`, per week | `word_game_started`, `flashcard_session_started`, `tip_exercises_started` | Yes, per visit |
 | Word game completion rate (M3b) | `word_game_completed` divided by `word_game_started`, per week | `word_game_started`, `word_game_completed` | Yes, per round |
-| Menu share (M3e) | Visits with `module_selected` with `source = "menu"`, divided by visits with any `module_selected`, per week | `module_selected` | Yes, per visit |
-| Progress page share (M3e) | Visits with `module_selected` with `module = "progress"`, divided by visits with any `module_selected`, per week | `module_selected` | Yes, per visit, but only for openings with the menu |
+| Menu share (M3e) | Visits with `module_selected` with `source = "menu"`, divided by all visits with `visit_started`, per week | `module_selected`, `visit_started` | Yes, per visit |
+| Progress page share (M3e) | Visits with `module_selected` with `module = "progress"`, divided by all visits with `visit_started`, per week | `module_selected`, `visit_started` | Yes, per visit, but only for openings with the menu |
+| Installed share (M4) | Visits with `visit_started` with `installed = true`, divided by all visits with `visit_started`, per week | `visit_started` | Yes, per visit, but not as a number of installations |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
 
 Replaced on 2026-12-22 (approved by the human): "Activation" and "Weekly flashcard sessions per active visitor", because both needed to recognize people across page loads.
+
+Replaced on 2026-12-25 (M4): "Home activation rate" (visits with `module_selected` that go on to practice). It missed everyone who starts on another page, for example from a search engine, and everyone who leaves the home page without a tap. `visit_started` counts them.
 
 Replaced on 2026-12-24 (M3): "Tip read rate" (`tip_completed` divided by `tip_opened`). A tip is done after its exercises (D57), so the rate would not have shown reading. It also mixed two problems with different solutions: people do not start the exercises, or they do not finish them.
 
@@ -44,9 +49,8 @@ Limits of the measurable metrics:
 - Exam completion rate uses event totals from the same time window. Do not join the events by visitor, because a reload during an exam breaks the link. Do not calculate it from `exam_abandoned`, which misses everyone who leaves without cancelling. An exam that expires while the app is closed is counted when the user comes back, possibly in a later week, or never.
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
-- Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
-- **Home activation rate from M2c on:** the links in the section boxes and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because German B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing. From M2d on, a row leads directly to the exam simulation. Such visits do not count as activated either, so report the visits with `exam_started` next to the rate.
-- **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. From M2e on, the section page comes between the answer and the first practice question. So report two steps: visits with `source = "home"` that go on to any `module_selected`, split by `module`, and then this rate. In the first step, count `section` as well as `first_question`, because the boxes of the sections stay on the page after the answer. The answer is not saved (D53), so one person can answer in several visits, and also more than once in a visit. Count each visit once, and never read the number of home answers as a number of new users. How many new users saw the question without answering is unknown, because nothing is sent on page load.
+- **Activation rate:** visits with only study mode or only the progress page do not count as activated, because they send no practice event. The same holds for going on with a running exam. A reload in the middle of practice starts a new visit, which can stay without practice. Report it split by `page` of `visit_started`, because people who come from a search engine for one lesson behave differently from people on the home page. Report the visits with `word_game_started` next to it.
+- **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. From M2e on, the section page comes between the answer and the first practice question. So report two steps: visits with `source = "home"` that go on to any `module_selected`, split by `module`, and then this rate. In the first step, count `section` as well as `first_question`, because the boxes of the sections stay on the page after the answer. The answer is not saved (D53), so one person can answer in several visits, and also more than once in a visit. Count each visit once, and never read the number of home answers as a number of new users. How many new users saw the question without answering is unknown: `visit_started` with `page = "home"` counts new and returning users together.
 - **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, an `exam_completed`, or a `tip_exercises_started`. Report it per `module`: the button shows an exam or questions (`citizenship_test`), or cards or a mini lesson (`b1`), depending on the case (D47, M3-08).
 - **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
 - Flashcard session completion rate: "completed" means that every card of the session was rated and none is waiting to come back after "No". Use event totals from the same time window. Do not join the events by visitor, for the same reason as with exams.
@@ -57,17 +61,17 @@ Limits of the measurable metrics:
 - **Beyond-goal share:** the goal is 10 new cards a day for everybody (D62), so the share means the same for all visits. It misses people who would like more than 10 but stop at the goal.
 - **Practice follow rate** counts who started a round, not who finished it or learned from it. All steps happen in one visit, because a reload ends the session, so joining by visit is safe here.
 
-- **Since M3,** `tip_exercises_started` also counts for the home activation rate and for the first question follow rate, like `flashcard_rated` and `flashcard_session_started`. Otherwise people who use only the tips would look inactive.
-- **Exercise start rate** is a lower bound. A reload counts as a new opening, and people who only read are not a failure: the tip can have helped them. Whether somebody read a tip cannot be measured. Search engines that run the page can add openings.
+- **Since M3,** `tip_exercises_started` also counts for the activation rate and for the first question follow rate, like `flashcard_rated` and `flashcard_session_started`. Otherwise people who use only the tips would look inactive.
+- **Exercise start rate** is a lower bound. A reload counts as a new opening, and people who only read are not a failure: the tip can have helped them. Whether somebody read a tip cannot be measured. Known robots send nothing (D73), others can add openings.
 - **Exercise completion rate:** every round counts, also a repeated one. Use event totals from the same time window. A reload ends a round without an event.
 - **Tips:** 20 tips share the events, so most tips will have fewer than 30 for a long time. Compare single tips only above that number, and until then groups of tips. The group is in the content file of the tip.
 - **Word game share** shows how many of the visits with B1 practice include the game. It does not show how many people saw the box on German B1, or opened the game without guessing a letter.
 - **Word game completion rate:** use event totals from the same time window. A reload ends a round without an event, so the rate is a lower bound.
-- **The game does not count for the home activation rate or the first question follow rate.** It is an extra (P17), like the practice round. Report the visits with `word_game_started` next to these rates.
+- **The game does not count for the activation rate or the first question follow rate.** It is an extra (P17), like the practice round.
 - **Changes to older metrics with the menu (M3e):**
-  - **Home activation rate:** leave out `module = "progress"`, because looking at the progress is not a start. `source = "menu"` counts, also when the tap was not on the home page, so the rate then covers every way into a section. Report it per `source` as well. Leave out visits that already practiced before their first `module_selected`, for example after opening a deck from a search engine.
   - **First question follow rate:** in its first step, count `menu` like `section`, but leave out `module = "progress"`. The rate itself does not change.
   - **Main button share:** divide only by visits with a `module_selected` whose `source` is not `menu`. So it still compares the elements of the home page with each other.
+- **Installed share** does not show how many people installed the app, because one person can have many visits, and an installed app can stay open for days. Use it as a trend.
 - **Menu share** shows how much the menu is used, not that it changed how people move. That would need numbers from before the menu, and analytics have never been on. The Home tab is missing.
 - **Progress page share** does not show how many people looked at the page for long, or whether it was empty for them.
 
@@ -82,9 +86,10 @@ Limits of the measurable metrics:
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
-| `progress_exported` | User exports progress | none | planned |
-| `progress_imported` | User imports progress | none | planned |
-| `pwa_installed` | App is installed to the home screen | none | planned |
+| `visit_started` | Once per page load, on the first page with a language (see M4 event details) | `language`: `tr` or `en`, `page`: kind of the first page, `installed`: true or false | planned (M4-06) |
+| `progress_exported` | The backup file was shared, or its download started (see M4 event details) | none | planned (M4-03) |
+| `progress_imported` | A backup file was loaded and saved (see M4 event details) | none | planned (M4-03) |
+| `pwa_installed` | App is installed to the home screen | none | retired (M4, never built) |
 
 ### Einbürgerungstest
 | Event | Fires when | Properties | Status |
@@ -250,7 +255,7 @@ type M1Events = {
 - **No event for "Hide translation" / "Çeviriyi gizle".** Clicks would count people who try it out, and miss everyone whose choice is saved, including a saved "German only".
 
 ### `question_answered`
-- **Decision it supports:** which questions need a better explanation or translation (low share of `correct`), and it feeds the home activation rate.
+- **Decision it supports:** which questions need a better explanation or translation (low share of `correct`), and it feeds the activation rate.
 - **Fires:** once when the user answers a question in a session on `/test/practice`, including sessions started from the review page. Only the first answer to that question in that session counts. The same question in a later session counts again.
 - **Must not fire:**
   - in study mode. It shows the correct answer from the start, so there is no answer to record, and D23 does not count reading as seen. An event per viewed question would be noisy and would distort `correct`.
@@ -390,7 +395,7 @@ There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and 
 - **Must not fire:** when the deck page is opened, when an open session is shown again, or when a session for this deck is still running.
 
 ### `flashcard_rated`
-- **Decision it supports:** which decks are too hard or too easy and need work, from the ratings of new cards: "Yes" on a new card means that the user knew the word before (D64). Whether the Leitner intervals fit, from the ratings of due cards: many "No" means that they are too long, almost only "Yes" that they may be too short. It also feeds the home activation rate.
+- **Decision it supports:** which decks are too hard or too easy and need work, from the ratings of new cards: "Yes" on a new card means that the user knew the word before (D64). Whether the Leitner intervals fit, from the ratings of due cards: many "No" means that they are too long, almost only "Yes" that they may be too short. It also feeds the activation rate.
 - **Fires:** once per card and session, when the user rates a flipped card and `isRepeat(session)` is `false`. `rating` is the button the user chose. `is_new` is `true` if the card had no entry in `progress.cards` just before the rating, so read it before `rateCard`.
 - **Mixed session (M2b):** `deck_id` is the deck of the card, not `mixed`. The decision is about the cards of a deck, and `mixed` would hide which deck needs work.
 - **Must not fire:** when a card is shown, flipped, or skipped by leaving, for a repeat, or in a practice round (M2b). A practice round saves no ratings and comes minutes after the first answer, so it would distort the share of "No" like a repeat.
@@ -465,7 +470,7 @@ type M3Events = {
 - **Decision it supports:** which topics get more tips or a better place in the list. With `tip_exercises_started`, it separates two problems: few people find the tips, or the tip page does not lead to the exercises.
 - **Fires:** in an effect of the tip page after hydration, once per `slug` and visit. A set of slugs in memory, outside the component, remembers what was sent: check it, add the slug, then call `track()`. This also covers the double effects of React StrictMode, a language switch, and a page that is mounted again. Do not use a ref or a state for it, because a new mount forgets them.
 - **Must not fire:** for `NotFoundMessage`, or when a link is only shown, touched, or loaded in advance.
-- **Look at it again in M4:** if page views are switched on, they can replace this event.
+- **It stays in M4:** `visit_started` knows only the first page of a visit, and not which lesson it was. Page views of PostHog are not used (D73).
 
 ### `phrase_copied` (M3-03)
 - **Decision it supports:** whether more tips get ready phrases.
@@ -555,3 +560,68 @@ type M3bEvents = {
 - **The page "My progress":** no event when it is shown, and none for its links. What people do next shows in the existing events, for example `review_session_started`. No scores, averages, numbers of words, or days practiced are ever sent, because they describe the saved history of the user.
 - **Celebrations:** they only follow from `exam_completed` with `passed = true`, `tip_completed`, or the daily goal. No decision depends on them.
 - **Deck colors and the marked word:** nothing to tap.
+
+## M4 event details
+
+```ts
+type M4Events = {
+  visit_started: {
+    language: "tr" | "en"; // of the first page, from its address
+    page: "home" | "test" | "b1" | "deck" | "lesson" | "other"; // kind of the first page
+    installed: boolean; // started as an installed app
+  };
+  progress_exported: Record<string, never>; // no properties
+  progress_imported: Record<string, never>; // no properties
+};
+```
+
+### `visit_started` (M4-06)
+- **Decisions it supports:** which kind of page brings people in and gets more work (`page`), whether Turkish or English gets it first (`language`), and whether a hint to install is worth building (`installed`, D70). It is the denominator of the activation rate.
+- **Fires:** once per page load, from an effect in `root.tsx`, as soon as the address has a language. A variable in memory, outside the component, remembers that it was sent. Set it before calling `track()`, because React StrictMode runs effects twice.
+- **It is the one event besides `tip_opened` and an expired exam that is sent without a tap.** The rules "nothing fires on page load" of the older events stay valid for those events.
+
+| Situation | Event |
+|-----------|-------|
+| First page has a language, whichever page it is | one, with that page |
+| `/`, which leads on to `/tr` or `/en`, also with `?lang=` | one, with `page = "home"`, after it has led on |
+| A not-found page without a language | none, until the user goes to a page with a language |
+| Every other page in the same page load, a language switch, back and forward | none |
+| Reload, or a link opened in a new tab | a new one, because it is a new visit |
+| The browser brings the page back from its memory, or the user returns to an open tab or app | none |
+| Prerendering during the build, and known robots (D73) | none |
+| No internet at that moment | dropped, not sent later |
+
+| `page` | Address after the language |
+|--------|----------------------------|
+| `home` | nothing |
+| `test` | `/test` and everything below it |
+| `deck` | `/b1/cards/` and a deck |
+| `lesson` | `/b1/lessons/` and a lesson |
+| `b1` | `/b1`, `/b1/lessons`, `/b1/mixed`, `/b1/game` |
+| `other` | everything else, for example `/progress` and `/about` |
+
+Only the form of the address decides, so `root.tsx` needs no list of decks or lessons. An address with an unknown deck counts as `deck`, which is accepted as rare.
+
+- **`installed`** is `true` if `matchMedia("(display-mode: standalone)")` matches or `navigator.standalone` is `true` (iPhone).
+- **Order:** `tip_opened` can be sent before it, because React runs the effects of a page before those of `root.tsx`. No metric uses the order of the two.
+- **Never send** the address, the deck or lesson, where the user came from, the browser, the device, the screen, the place, the time, or whether the user is new. No decision needs the technical ones, and "new or returning" would describe the saved history of the user.
+
+### `progress_exported` and `progress_imported` (M4-03, D72)
+- **Decision they support:** whether the backup file is enough, or accounts become necessary. If almost nobody saves a file, the backup protects nobody from the loss described in D71, and needs a better place or another solution. `progress_imported` in a visit with `installed = true` shows that people take their progress into the installed app.
+
+| Situation | Event |
+|-----------|-------|
+| The share sheet reports success, or the download starts | one `progress_exported` |
+| User closes the share sheet | none |
+| Sharing fails and the download starts instead | one `progress_exported` |
+| File chosen, but it is broken, foreign, too large, or from a newer version | none |
+| The question before replacing is shown, or cancelled | none |
+| The progress was loaded and saved | one `progress_imported` |
+| The progress was loaded, but could not be saved | none, because the next page load would not have it |
+| Undo, also after loading | none |
+
+- **Never send** the name, size, date, or content of the file, or any number from the question before replacing.
+- **Limit:** a started download can still fail or be deleted, so `progress_exported` counts attempts to save, not safe copies.
+
+### Retired before it was built: `pwa_installed`
+The browser event behind it exists only in some browsers and never on iPhones, so it would mostly count Android and desktop. `installed` in `visit_started` works on both, and shows whether people really use the installed app.

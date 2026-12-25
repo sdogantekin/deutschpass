@@ -187,19 +187,6 @@ test.each([
   expect(track).not.toHaveBeenCalled();
 });
 
-test("the code of the results page is loaded early, to finish without internet", async () => {
-  save({ state: "be" });
-  const router = await open();
-  const preloaded = () =>
-    [...document.querySelectorAll("link[rel=modulepreload]")].map((link) =>
-      link.getAttribute("href"),
-    );
-  expect(preloaded()).toEqual(["/en-test-results.js"]);
-
-  await act(() => router.navigate("/tr/test/exam"));
-  expect(preloaded()).toContain("/tr-test-results.js");
-});
-
 test("the timer counts down, and is announced only at 10, 5, and 1 minutes", async () => {
   save({ state: "be", exam: runningExam(0) });
   await open();

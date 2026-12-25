@@ -10,6 +10,8 @@ export type AnalyticsEvents = {
         source: "section" | "continue" | "first_question" | "menu";
       }
     | { module: "progress"; source: "menu" };
+  progress_exported: Record<string, never>; // no properties
+  progress_imported: Record<string, never>; // no properties
   ui_language_changed: { from: "tr"; to: "en" } | { from: "en"; to: "tr" };
   state_selected: { state: StateCode };
   question_answered: {

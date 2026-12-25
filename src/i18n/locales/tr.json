@@ -547,7 +547,31 @@
       "days": "Almanca çalıştığın günler",
       "practiced_one": "Son 4 haftada {{count}} gün",
       "practiced_other": "Son 4 haftada {{count}} gün",
-      "daysSpoken": "Çalıştığın günler: {{days}}"
+      "daysSpoken": "Çalıştığın günler: {{days}}",
+      "backup": {
+        "heading": "Yedekleme",
+        "save": "Dosyaya kaydet",
+        "load": "Dosyadan yükle",
+        "loadFirst": "Yedek dosyasından yükle",
+        "created": "Yedeğin hazır: {{name}}",
+        "loaded": "İlerlemen yüklendi.",
+        "undo": "Geri al",
+        "undone": "Önceki ilerlemen geri geldi.",
+        "invalid": "Bu dosya geçerli bir Deutschpass yedeği değil.",
+        "newer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Sayfayı yenile.",
+        "question": "Bu cihazdaki ilerlemenin yerine dosyadaki gelsin mi?",
+        "here": "Bu cihazda",
+        "inFile": "Dosyada",
+        "now": "Şu an",
+        "words_one": "kelime",
+        "words_other": "kelime",
+        "answered_one": "soru",
+        "answered_other": "soru",
+        "exams_one": "sınav",
+        "exams_other": "sınav",
+        "keep": "Buradaki kalsın",
+        "replace": "Dosyadaki gelsin"
+      }
     },
     "about": {
       "title": "Hakkında | Deutschpass",

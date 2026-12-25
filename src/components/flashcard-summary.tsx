@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { PrefetchPageLinks, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import type { Card } from "../b1/card";
 import type { CardSession } from "../b1/card-session";
 import { ALL_CARDS } from "../b1/decks";
@@ -36,7 +36,6 @@ export function FlashcardSummary({
   onMoreCards: (newCount: number) => void;
 }) {
   const t = useT();
-  const language = languageFromPath(useLocation().pathname) ?? "en";
   const { practice } = session;
   const report = sessionReport(session);
   const offer = cardsForToday(ALL_CARDS, progress, today);
@@ -98,12 +97,9 @@ export function FlashcardSummary({
         </p>
       )}
       {step === "more_cards" && (
-        <>
-          <p className="mt-4">
-            {t("pages.deck.report.moreCards", { cards: offerText(t, offer) })}
-          </p>
-          <PrefetchPageLinks page={`/${language}/b1/mixed`} />
-        </>
+        <p className="mt-4">
+          {t("pages.deck.report.moreCards", { cards: offerText(t, offer) })}
+        </p>
       )}
       {step !== "tomorrow" && (
         // Always in view on a phone, also with a long list of words.

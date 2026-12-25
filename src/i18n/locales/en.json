@@ -547,7 +547,31 @@
       "days": "Days you practiced German",
       "practiced_one": "{{count}} day in the last 4 weeks",
       "practiced_other": "{{count}} days in the last 4 weeks",
-      "daysSpoken": "You practiced on: {{days}}"
+      "daysSpoken": "You practiced on: {{days}}",
+      "backup": {
+        "heading": "Backup",
+        "save": "Save to a file",
+        "load": "Load from a file",
+        "loadFirst": "Load a backup file",
+        "created": "Your backup is ready: {{name}}",
+        "loaded": "Your progress is loaded.",
+        "undo": "Undo",
+        "undone": "Your earlier progress is back.",
+        "invalid": "This file is not a valid Deutschpass backup.",
+        "newer": "This file is from a newer version of Deutschpass. Reload the page.",
+        "question": "Replace the progress on this device with the one in the file?",
+        "here": "On this device",
+        "inFile": "In the file",
+        "now": "Now",
+        "words_one": "word",
+        "words_other": "words",
+        "answered_one": "question",
+        "answered_other": "questions",
+        "exams_one": "exam",
+        "exams_other": "exams",
+        "keep": "Keep what is here",
+        "replace": "Use the file"
+      }
     },
     "about": {
       "title": "About | Deutschpass",

@@ -27,6 +27,11 @@ test("good pages have no problems", () => {
   expect(problemsIn(GOOD)).toEqual([]);
 });
 
+test("a build without the start page is a problem, also an empty one", () => {
+  expect(problemsIn([])).toEqual(["The start page is missing."]);
+  expect(problemsIn(GOOD.slice(1))).toEqual(["The start page is missing."]);
+});
+
 test("the sitemap has every page without noindex, with its languages, and no other", () => {
   const xml = new DOMParser().parseFromString(sitemap(GOOD), "application/xml");
   expect(xml.querySelector("parsererror")).toBeNull();

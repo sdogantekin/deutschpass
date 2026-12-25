@@ -20,6 +20,7 @@ npm ci
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
 | `npm run validate:content` | Checks the question catalog, the flashcard decks, and the tips in `content/` and lists every problem |
+| `npm run preview` | Serves the finished build at http://localhost:4173 with the redirects and headers of `vercel.json`. Run `npm run build` first. For things that `npm run dev` does not have, such as offline use |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
 | `npm run build` | Checks types, then writes the static site to `build/client` |
 
@@ -39,6 +40,7 @@ Always run `compare-ordinance.ts` after the parser. The parser checks the struct
 | `node scripts/merge-answers.ts` | Adds the correct answers to the parsed questions and writes `content/citizenship/questions.json`. Stops if the file already has images or translations |
 | `node scripts/extract-images.ts` | Cuts the pictures of the 43 image questions out of the PDF, writes them to `public/images/questions/`, and sets `image` in `questions.json`. Keeps translations. Also needs `cwebp` (`brew install webp`) |
 | `node scripts/preview-image.ts` | Makes `public/preview-tr.png` and `public/preview-en.png`, the pictures for shared links, from the texts in the locale files. Needs Google Chrome, but no source files |
+| `node scripts/make-icons.ts` | Makes the app icons in `public/icons/` from `scripts/icon.svg` and `scripts/tab-icon.svg`. Needs Google Chrome, but no source files |
 | `node scripts/merge-translations.ts <batch file> [--replace]` | Adds draft translations from a batch file in `.sources/translations/` to `questions.json`. Never changes German text or correct answers, and stops at reviewed questions. Also stops at questions that already have a draft, unless `--replace` is given. Needs no source files |
 
 ## Flashcard decks
@@ -85,6 +87,12 @@ The code and the content call them tips. Each one is a file, `content/b1/tips/<s
 ## Environment variables
 
 Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which for now only logs events to the browser console. See `.env.example`.
+
+## Offline use
+
+The build writes `build/client/sw.js`, a service worker that stores the whole app in the browser (D69). A new version replaces the stored one after all tabs of the app are closed.
+
+If it ever causes trouble, set `OFFLINE = false` in `scripts/build-service-worker.ts` and deploy. The next visit then removes the worker and its files from the browser. Saved progress stays. Never remove `sw.js` itself, or old workers stay in place. To try offline use, run `npm run preview`, open the app once, wait a few seconds, and stop the server.
 
 ## Preview
 

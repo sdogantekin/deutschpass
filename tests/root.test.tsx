@@ -116,13 +116,16 @@ test("/ has its own title and description", () => {
 });
 
 test("/ has the independence notice and the legal links in both languages", () => {
-  render(<BilingualPage page="languageRedirect" />, { wrapper: MemoryRouter });
+  const { container } = render(<BilingualPage page="languageRedirect" />, { wrapper: MemoryRouter });
   expectBilingualFooter();
+  // app.css hides it from returning users, who go on at once (D70).
+  expect(container.firstElementChild!.className).toBe("until-progress");
 });
 
 test("the 404.html fallback shows not-found in both languages, also in its title", () => {
   render(<HydrateFallback />, { wrapper: MemoryRouter });
   expectBilingualNotFound();
+  expect(document.querySelector(".until-progress")).toBeNull();
   expect(fallbackMeta()).toEqual([
     { title: "Sayfa bulunamadı | Page not found | Deutschpass" },
     { name: "robots", content: "noindex" },

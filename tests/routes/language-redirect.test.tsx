@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { track } from "../../src/analytics";
@@ -50,6 +51,20 @@ test.each([
     expect(track).not.toHaveBeenCalled();
   },
 );
+
+test.each(["tr", "en"] as const)("the installed app starts in %s on a German phone", async (language) => {
+  setBrowserLanguage("de-DE");
+  const { start_url } = JSON.parse(readFileSync(`public/${language}.webmanifest`, "utf8"));
+  const router = openApp(start_url);
+  expect(await screen.findByText(HOME_TEXT[language])).toBeDefined();
+  expect(router.state.location.search).toBe("");
+});
+
+test("the installed app starts in the saved language, if it is another one", async () => {
+  localStorage.setItem(STORAGE_KEY, "en");
+  openApp("/?lang=tr");
+  expect(await screen.findByText(HOME_TEXT.en)).toBeDefined();
+});
 
 test("/ uses the browser language when storage is blocked", async () => {
   vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {

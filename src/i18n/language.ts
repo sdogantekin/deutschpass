@@ -17,11 +17,18 @@ export function switchLanguagePath(pathname: string, to: Language): string {
   return normalizePath(pathname).replace(/^\/[^/]+/, `/${to}`);
 }
 
+/** `search` can have the language in which the app was installed, "?lang=tr" (D70). */
 export function detectLanguage(
   saved: Language | undefined,
+  search: string,
   browserLanguage: string,
 ): Language {
-  return saved ?? (browserLanguage.startsWith("tr") ? "tr" : "en");
+  const installed = new URLSearchParams(search).get("lang");
+  return (
+    saved ??
+    LANGUAGES.find((language) => language === installed) ??
+    (browserLanguage.startsWith("tr") ? "tr" : "en")
+  );
 }
 
 export function readSavedLanguage(): Language | undefined {

@@ -1,5 +1,6 @@
-// Runs after the build: the first load of German B1 must not contain the cards. They
-// are one large file for the pages of a deck, the mixed deck, and the game (D67).
+// Runs after the build. The first load of German B1 must not contain the cards. They
+// are one large file for the pages of a deck, the mixed deck, and the game (D67). And
+// the service worker must store the whole app (D69).
 import { readdirSync, readFileSync } from "node:fs";
 import type { DeckFile } from "../src/b1/card.ts";
 
@@ -39,6 +40,21 @@ export function filesWithCards(page: string, sentences: string[], readFile = rea
   });
 }
 
+/** What the list in sw.js has too few or too many, by the files of the build. */
+export function offlineProblems(worker: string, files: string[]): string[] {
+  const list = /const FILES = (\{.*\});/.exec(worker)?.[1];
+  if (!list) return ["sw.js has no list of files"];
+  const listed = Object.keys(JSON.parse(list) as Record<string, string>);
+  const wanted = files
+    .map((file) => `/${file}`)
+    .filter((path) => /^\/(assets|images)\/|\/index\.html$/.test(path))
+    .map((path) => path.replace(/\/index\.html$/, "") || "/");
+  return [
+    ...wanted.filter((path) => !listed.includes(path)).map((path) => `sw.js misses ${path}`),
+    ...listed.filter((path) => !wanted.includes(path)).map((path) => `sw.js has ${path}`),
+  ];
+}
+
 if (import.meta.main) {
   const sentences = readdirSync(DECKS)
     .filter((name) => name.endsWith(".json"))
@@ -55,4 +71,14 @@ if (import.meta.main) {
     if (files.length > 0) throw new Error(`${page} loads the cards: ${files.join(", ")}`);
   }
   console.log("German B1 starts without the cards.");
+
+  const worker = read("/sw.js");
+  if (!worker.includes("unregister()")) {
+    const files = readdirSync(CLIENT, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map(({ parentPath, name }) => `${parentPath}/${name}`.slice(CLIENT.length + 1));
+    const problems = offlineProblems(worker, files);
+    if (problems.length > 0) throw new Error(problems.join("\n"));
+    console.log("The whole app is in the list for offline use.");
+  }
 }

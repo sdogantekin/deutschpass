@@ -25,14 +25,17 @@ export function pageMeta(
   page: Page,
   values: { deck?: string; tip?: string; description?: string } = {},
 ): MetaDescriptor[] {
-  const language = languageFromPath(pathname) ?? "en";
+  const pathLanguage = languageFromPath(pathname);
+  const language = pathLanguage ?? "en";
   const t = getT(language);
   const title = t(`pages.${page}.title`, values);
   const description = t(`pages.${page}.description`, values);
   const texts = [{ title }, { name: "description", content: description }];
   if (page === "notFound") return [...texts, NO_INDEX];
 
-  const url = SITE_URL + normalizePath(pathname);
+  // React Router also opens "/TR", but the address of the page is "/tr".
+  const path = pathLanguage ? switchLanguagePath(pathname, pathLanguage) : normalizePath(pathname);
+  const url = SITE_URL + path;
   const english = switchLanguagePath(pathname, "en");
   // For all other languages. Only the start page has a version for everybody.
   const fallback = english === "/en" ? "/" : english;

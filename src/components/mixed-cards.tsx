@@ -74,7 +74,7 @@ export function MixedCards() {
   }
 
   return (
-    <section className="rounded-2xl border-2 border-line bg-card p-5 wrap-break-word">
+    <section className="rounded-2xl border-2 border-line bg-card p-5 wrap-anywhere">
       <h2 className="text-xl font-bold">{t("pages.mixed.heading")}</h2>
       {/* No cards at all: all are started and none is due, or the goal was reached
           before the days were counted (D43). */}

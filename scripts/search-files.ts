@@ -37,6 +37,8 @@ export function readPage(path: string, html: string): SearchPage {
 /** What is wrong with the prerendered pages, in words. */
 export function problemsIn(pages: SearchPage[]): string[] {
   const byUrl = new Map(pages.map((page) => [SITE_URL + page.path, page]));
+  // Without it, this check has not found the pages of the build.
+  if (!byUrl.has(`${SITE_URL}/`)) return ["The start page is missing."];
   return pages.flatMap(({ path, canonicals, alternates, isHidden }) => {
     const problems: string[] = [];
     const url = SITE_URL + path;

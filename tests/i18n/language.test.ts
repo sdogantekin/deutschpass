@@ -36,14 +36,19 @@ test.each([
 });
 
 test.each([
-  [undefined, "tr", "tr"],
-  [undefined, "tr-TR", "tr"],
-  [undefined, "en-US", "en"],
-  [undefined, "de-DE", "en"],
-  ["en", "tr-TR", "en"],
-  ["tr", "en-US", "tr"],
-] as const)("detectLanguage(%s, %s) is %s", (saved, browser, expected) => {
-  expect(detectLanguage(saved, browser)).toBe(expected);
+  [undefined, "", "tr", "tr"],
+  [undefined, "", "tr-TR", "tr"],
+  [undefined, "", "en-US", "en"],
+  [undefined, "", "de-DE", "en"],
+  ["en", "", "tr-TR", "en"],
+  ["tr", "", "en-US", "tr"],
+  // The language in which the app was installed (D70).
+  [undefined, "?lang=tr", "de-DE", "tr"],
+  [undefined, "?lang=en", "tr-TR", "en"],
+  ["en", "?lang=tr", "tr-TR", "en"],
+  [undefined, "?lang=de", "tr-TR", "tr"],
+] as const)("detectLanguage(%s, %j, %s) is %s", (saved, search, browser, expected) => {
+  expect(detectLanguage(saved, search, browser)).toBe(expected);
 });
 
 test("a saved language can be read again", () => {

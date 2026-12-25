@@ -196,6 +196,20 @@ html[data-saved] .until-known {
   }
 }
 
+/* A tapped link while its page is loading: a tint of its own color. Later than a fast
+   page, so that nothing flickers. "::after" for links that fill a whole card. Not the
+   tab of the menu, which already looks current. */
+a[data-pending]:not([data-shown]),
+a[data-pending]:not([data-shown])::after {
+  animation: tint 0s 150ms forwards;
+}
+
+@keyframes tint {
+  to {
+    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 14%, transparent);
+  }
+}
+
 /* Use them only with "motion-safe:". */
 @keyframes confetti {
   60% {

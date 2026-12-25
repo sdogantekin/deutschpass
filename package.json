@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "react-router dev",
+    "preview": "node scripts/serve-build.ts",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "validate:content": "node scripts/validate-content.ts",
-    "build": "npm run typecheck && react-router build && cp build/client/__spa-fallback.html build/client/404.html && node scripts/check-build.ts && node scripts/search-files.ts"
+    "build": "npm run typecheck && react-router build && cp build/client/__spa-fallback.html build/client/404.html && node scripts/build-service-worker.ts && node scripts/check-build.ts && node scripts/search-files.ts"
   },
   "dependencies": {
     "@react-router/node": "^8.5.5",

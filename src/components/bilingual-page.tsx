@@ -12,7 +12,9 @@ export function BilingualPage({
   page: "languageRedirect" | "notFound";
 }) {
   return (
-    <>
+    // app.css hides the choice from returning users: "/" leads them on, for example at
+    // each start of the installed app (D70).
+    <div className={page === "languageRedirect" ? "until-progress" : ""}>
       <main className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8">
         <PageHeading>{getT("en")("appName")}</PageHeading>
         {LANGUAGES.map((language) => {
@@ -34,6 +36,6 @@ export function BilingualPage({
         })}
       </main>
       <Footer languages={LANGUAGES} />
-    </>
+    </div>
   );
 }

@@ -14,9 +14,13 @@ import { Header } from "./components/header";
 import { useT } from "./i18n";
 import { languageFromPath } from "./i18n/language";
 import { hasMenu } from "./lib/menu";
+import { keepSavedData, startOffline } from "./lib/offline";
 import { fallbackMeta } from "./lib/page-meta";
 import { useStartRequestExpiry } from "./lib/start-request";
 import { usePageFocus } from "./lib/use-page-focus";
+import { usePendingLinks } from "./lib/use-pending-links";
+import { useProgress } from "./progress";
+import { isReturning } from "./progress/progress";
 import { MARK_SAVED_PROGRESS } from "./progress/storage";
 
 // Only for 404.html. Every page has its own.
@@ -38,14 +42,35 @@ export function Layout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: MARK_SAVED_PROGRESS }} />
         <Meta />
         <Links />
+        {/* The colors of the page in app.css. */}
+        <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)" />
+        {/* In 404.html, the language can be wrong. */}
+        <link rel="manifest" href={`/${language}.webmanifest`} suppressHydrationWarning />
+        <link rel="icon" href="/icons/tab.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="bg-page text-ink">
         {children}
+        <Background />
         <ScrollRestoration />
         <Scripts />
       </body>
     </html>
   );
+}
+
+/** What the app does without showing anything (D69). */
+function Background() {
+  const progress = useProgress()?.progress;
+  const hasProgress = !!progress && isReturning(progress);
+
+  useEffect(startOffline, []);
+  useEffect(() => {
+    if (hasProgress) keepSavedData();
+  }, [hasProgress]);
+
+  return null;
 }
 
 // Shown only from 404.html, before the app knows the URL (D10).
@@ -55,6 +80,7 @@ export function HydrateFallback() {
 
 export default function Root() {
   usePageFocus();
+  usePendingLinks();
   useStartRequestExpiry();
   const t = useT();
   const { pathname } = useLocation();

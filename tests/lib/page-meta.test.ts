@@ -29,7 +29,7 @@ test.each([
   expect(contentOf(all, "og:description")).toEqual([description]);
 });
 
-test.each(["/tr/about/", "/tr/about"])("the addresses of %s have no slash at the end", (pathname) => {
+test.each(["/tr/about/", "/tr/about", "/TR/about"])("the addresses of %s are clean", (pathname) => {
   const all = tags(pathname, "about");
   expect(links(all)).toEqual([
     ["canonical", "/tr/about"],
