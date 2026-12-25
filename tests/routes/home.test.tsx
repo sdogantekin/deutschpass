@@ -124,8 +124,8 @@ test.each([
 const NEW_USER = {
   tr: [
     "Alman vatandaşlığına kendi dilinde hazırlan",
-    "Testin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
-    "Ücretsiz. Üyelik yok.",
+    "Vatandaşlık testinin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
+    "Ücretsiz. Üyelik gerekmez.",
     "Vatandaşlık testi",
     "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
     "Deutsch B1",
@@ -136,8 +136,8 @@ const NEW_USER = {
   ],
   en: [
     "Prepare for German citizenship in English",
-    "Practice the official test questions with explanations in English, and improve your B1 German.",
-    "Free. No account.",
+    "Practice the official citizenship test questions with explanations in English, and improve your B1 German.",
+    "Free. No sign-up needed.",
     "Citizenship test",
     "Official questions, explained in English. You pass with 17 of 33.",
     "Deutsch B1",

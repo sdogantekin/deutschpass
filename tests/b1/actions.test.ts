@@ -76,8 +76,8 @@ function expectNoWrite(action: () => void): void {
 /** With new cards up to the goal, if no other number is asked for. */
 function select(cards: Card[], newCount?: number) {
   const today = localDay(Date.now());
-  const { cards: saved, cardDay, newCardLimit } = snapshot().progress;
-  const count = newCount ?? newCardsLeft(cardDay, newCardLimit, today);
+  const { cards: saved, cardDay } = snapshot().progress;
+  const count = newCount ?? newCardsLeft(cardDay, today);
   return selectCards(cards, saved, count, today, seededRandom(1));
 }
 
@@ -147,36 +147,30 @@ test("each card counts once a day: no repeat and no second tab", async () => {
 test("the bar of today never goes back, whatever the ratings are", async () => {
   await load({
     ...emptyProgress(),
-    newCardLimit: 5,
     cards: Object.fromEntries(
       alltag.slice(0, 4).map(({ id }) => [id, { box: 2, due: "2026-12-20" }]),
     ),
   });
   const ratings = ["again", "hard", "good", "easy"] as const;
-  expect(bar(alltag)).toBe("0 / 9");
-  alltag.slice(0, 9).forEach(({ id }, index) => {
+  expect(bar(alltag)).toBe("0 / 14");
+  alltag.slice(0, 14).forEach(({ id }, index) => {
     actions.rateCard(id, ratings[index % 4]);
-    expect(bar(alltag)).toBe(`${index + 1} / 9`);
+    expect(bar(alltag)).toBe(`${index + 1} / 14`);
     actions.rateCard(id, "again");
-    expect(bar(alltag)).toBe(`${index + 1} / 9`);
+    expect(bar(alltag)).toBe(`${index + 1} / 14`);
   });
   // Beyond the goal, up to the last card.
-  alltag.slice(9).forEach(({ id }, index) => {
+  alltag.slice(14).forEach(({ id }, index) => {
     actions.rateCard(id, ratings[index % 4]);
-    expect(bar(alltag)).toBe(`${index + 10} / ${index + 10}`);
+    expect(bar(alltag)).toBe(`${index + 15} / ${index + 15}`);
   });
 
-  // The user can lower it with a higher goal, and a lower one changes nothing.
   const all = [...alltag, ...wohnen];
-  expect(bar(all)).toBe("30 / 30");
-  actions.chooseNewCardGoal(30);
-  expect(bar(all)).toBe("30 / 34");
-  actions.chooseNewCardGoal(5);
   expect(bar(all)).toBe("30 / 30");
 
   setTime("2026-12-24T00:00");
-  // 9 repeats and 11 other cards rated again or hard, and 5 new ones.
-  expect(bar(all)).toBe("0 / 25");
+  // 14 repeats and 8 other cards rated again or hard, and 10 new ones.
+  expect(bar(all)).toBe("0 / 32");
 });
 
 test("cards rated before the update are missing in the bar, not made up", async () => {
@@ -254,13 +248,8 @@ test("the daily goal counts over several sessions, decks, and a reload", async (
   expect(study(alltag)).toBe(3);
   expect(select(wohnen)).toEqual({ due: [], fresh: [] });
 
-  actions.chooseNewCardGoal(20);
-  expect(study(wohnen)).toBe(10);
-  actions.chooseNewCardGoal(5);
-  expect(select(wohnen).fresh).toEqual([]);
-
   setTime("2026-12-24T00:00");
-  expect(study(wohnen)).toBe(5);
+  expect(study(wohnen)).toBe(10);
   expect(study(alltag)).toBe(0);
 });
 
@@ -348,11 +337,11 @@ test("the streak starts again after a day without cards", () => {
   expect(saved().cardDay?.streak).toBe(1);
 });
 
-test("the goal is saved, and choosing it again changes nothing", async () => {
-  await load(fullProgress());
-  actions.chooseNewCardGoal(30);
-  expect(saved()).toEqual({ ...fullProgress(), newCardLimit: 30 });
-  expectNoWrite(() => actions.chooseNewCardGoal(30));
+test.each([5, 10, 20, 30] as const)("a saved number of %i a day is kept, but the goal is 10", async (newCardLimit) => {
+  await load({ ...emptyProgress(), newCardLimit });
+  expect(study(alltag)).toBe(10);
+  expect(select(wohnen).fresh).toEqual([]);
+  expect(saved().newCardLimit).toBe(newCardLimit);
 });
 
 test("with full storage, ratings and the goal still count in memory", () => {

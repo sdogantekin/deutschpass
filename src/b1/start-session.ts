@@ -30,8 +30,7 @@ export function startSession(
     deck_id: deckId,
     due_count: due.length,
     new_count: fresh.length,
-    beyond_goal:
-      fresh.length > newCardsLeft(progress.cardDay, progress.newCardLimit, today),
+    beyond_goal: fresh.length > newCardsLeft(progress.cardDay, today),
   });
   return true;
 }

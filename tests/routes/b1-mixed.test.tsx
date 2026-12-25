@@ -107,7 +107,7 @@ test.each([
   expect(box()).toEqual(texts);
   expect(
     screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent),
-  ).toEqual([title, url === "/tr/b1" ? "Mini dersler" : "Mini lessons", choose]);
+  ).toEqual([title, ...(url === "/tr/b1" ? ["Mini dersler", "Kelime oyunu"] : ["Mini lessons", "Word game"]), choose]);
   expect(track).not.toHaveBeenCalled();
 });
 
@@ -131,8 +131,7 @@ test.each<[string, Partial<Progress>, string[], number | null]>([
     "some done",
     {
       cards: { ...later("eins-001"), "zwei-001": { box: 1, due: TODAY } },
-      cardDay: { day: TODAY, newCards: 3, streak: 1 },
-      newCardLimit: 5,
+      cardDay: { day: TODAY, newCards: 8, streak: 1 },
       ...done(3),
     },
     ["Today: 3 / 6 cards", "Left: 2 new words, 1 to repeat", "Continue"],
@@ -190,7 +189,10 @@ test("in Turkish, only new words of today are one line, with a due card there ar
 
 test("the bar moves on with each card, also beyond the goal", async () => {
   decks[0] = deck("eins", 1, 20, "Ekmek", "Bread");
-  save({ newCardLimit: 5, cards: { "zwei-001": { box: 1, due: TODAY } } });
+  save({
+    cards: { "zwei-001": { box: 1, due: TODAY } },
+    cardDay: { day: TODAY, newCards: 5, streak: 1 },
+  });
   const router = await open(LIST);
   const todayAfter = async (keys: string) => {
     if (keys) {
@@ -220,7 +222,7 @@ test("a double click on the link to this page does not start a session", async (
 });
 
 test("one press starts the session, and the events name the deck of each card", async () => {
-  save({ cards: { "zwei-001": { box: 1, due: TODAY } }, newCardLimit: 5 });
+  save({ cards: { "zwei-001": { box: 1, due: TODAY } } });
   const router = await open(LIST);
   await press("Start");
   expect(router.state.location.pathname).toBe(MIXED);
@@ -282,7 +284,6 @@ test("/b1/mixed never starts by itself, and has the same start as a deck", async
   for (const text of ["Words from all topics, mixed.", "1 / 5 words", "You have started 1 of 5 words."]) {
     expect(screen.getByText(text)).toBeDefined();
   }
-  expect(screen.queryByText("Your first words")).toBeNull();
   expect(track).not.toHaveBeenCalled();
   await press("Study today's 5 cards");
   expect(events()).toEqual([
@@ -293,11 +294,6 @@ test("/b1/mixed never starts by itself, and has the same start as a deck", async
 
 test("a start on /b1/mixed also takes its new cards from different decks", async () => {
   await open(MIXED);
-  // The first words are those of the session.
-  expect(heading().textContent).toBe("Your first words");
-  expect(
-    [...document.querySelectorAll("main li[lang=de]")].map((word) => word.textContent),
-  ).toEqual(["das Wort eins-001", "das Wort zwei-001", "das Wort eins-002"]);
   expect(screen.getByRole("main").textContent).not.toMatch(/\d+ \/ \d+/);
   expect(screen.queryByText(/^5 words/)).toBeNull();
   await press("Start with the first 5 words");
@@ -352,7 +348,7 @@ test("a deck session replaces the mixed one, and the other way round", async () 
   const router = await open(LIST);
   await press("Start");
   await act(() => router.navigate("/en/b1/cards/zwei"));
-  expect(heading().textContent).toBe("Your first words");
+  expect(button("Start with the first 2 words")).toBeDefined();
   await press(START);
   expect(heading().textContent).toMatch(/^Noun das Wort zwei-001/); // no deck title
 
@@ -360,7 +356,7 @@ test("a deck session replaces the mixed one, and the other way round", async () 
   expect(button("Start")).toBeDefined();
   await press("Start");
   await act(() => router.navigate("/en/b1/cards/zwei"));
-  expect(heading().textContent).toBe("Your first words");
+  expect(button("Start with the first 2 words")).toBeDefined();
   expect(events().map(([, properties]) => (properties as { deck_id: string }).deck_id)).toEqual([
     "mixed", "zwei", "mixed",
   ]);

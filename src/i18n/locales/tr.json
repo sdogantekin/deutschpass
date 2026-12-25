@@ -70,12 +70,6 @@
     "new_one": "{{count}} yeni kelime",
     "new_other": "{{count}} yeni kelime"
   },
-  "dailyGoal": {
-    "perDay": "Her gün {{goal}} yeni kelime",
-    "label": "Yeni kelime sayısı",
-    "hint": "Tekrarlar buna eklenir.",
-    "allStarted": "Bütün kartlara başladın. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
-  },
   "streak_one": "{{count}} gün çalıştın",
   "streak_other": "Üst üste {{count}} gün çalıştın",
   "states": {
@@ -117,8 +111,8 @@
       "title": "Deutschpass: Alman vatandaşlığına hazırlan",
       "description": "Almanya vatandaşlık testi (Einbürgerungstest) ve Almanca B1 sınavı için Türkçe destekli ücretsiz alıştırmalar. Üyelik gerekmez.",
       "heading": "Alman vatandaşlığına kendi dilinde hazırlan",
-      "text": "Testin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
-      "free": "Ücretsiz. Üyelik yok.",
+      "text": "Vatandaşlık testinin resmî sorularını Türkçe açıklamalarıyla çöz, B1 Almancanı güçlendir.",
+      "free": "Ücretsiz. Üyelik gerekmez.",
       "sections": {
         "test": "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
         "b1": "Kelimeleri kartlarla, kuralları mini derslerle öğren."
@@ -359,7 +353,6 @@
       "description": "Almanca B1 sınavı için kelime kartlarıyla çalış. Konu: {{deck}}. Türkçe çeviriler ve örnek cümleler içerir.",
       "words_one": "{{count}} kelime",
       "words_other": "{{count}} kelime",
-      "firstWords": "İlk kelimelerin",
       "progress": {
         "started": "{{number}} / {{total}} kelime",
         "startedSpoken": "{{total}} kelimeden {{number}} tanesine başladın.",
@@ -389,7 +382,6 @@
       "finished": "Tamamlanan kart: {{number}} / {{total}}.",
       "repeat": "Bu kartı tekrar ediyorsun.",
       "flip": "Cevabı göster",
-      "keys": "Klavyeyle: boşluk tuşu cevabı gösterir, 1 ile 4 arasındaki tuşlar kartı değerlendirir.",
       "pos": {
         "noun": "İsim",
         "verb": "Fiil",
@@ -405,25 +397,30 @@
       },
       "meaning": "Anlamı",
       "past": "Geçmiş zaman",
-      "question": "Anlamını hatırladın mı?",
+      "question": "Anlamını bildin mi?",
       "ratings": {
-        "again": "Hatırlamadım",
-        "hard": "Zor hatırladım",
-        "good": "Hatırladım",
-        "easy": "Çok kolaydı"
+        "again": "Bilemedim",
+        "hard": "Zor",
+        "good": "Bildim",
+        "easy": "Kolay"
       },
       "back": {
-        "session": "bu çalışmada tekrar",
+        "session": "birazdan tekrar",
         "tomorrow": "yarın tekrar",
-        "days": "{{number}} gün sonra tekrar"
+        "days": "{{number}} gün sonra tekrar",
+        "short": {
+          "session": "birazdan",
+          "tomorrow": "yarın",
+          "days": "{{number}} gün"
+        }
       },
       "report": {
         "heading": "Çalışma bitti",
         "cards_one": "{{deck}}: {{count}} kart",
         "cards_other": "{{deck}}: {{count}} kart",
-        "remembered": "Hatırladın",
-        "hard": "Zor hatırladın",
-        "again": "Hatırlamadın",
+        "remembered": "Bildim",
+        "hard": "Zor",
+        "again": "Bilemedim",
         "hardWords": "Zorlandığın kelimeler",
         "tomorrow_zero": "Yarın tekrar edilecek kart yok.",
         "tomorrow_one": "Yarın {{count}} kart tekrar edilecek.",
@@ -439,7 +436,6 @@
         "note": "Bu sadece alıştırma. Kartların tekrar günleri değişmez.",
         "again": "bu turda tekrar",
         "good": "bu tur için tamam",
-        "keys": "Klavyeyle: boşluk tuşu cevabı gösterir, 1 ve 2 tuşları kartı değerlendirir.",
         "done": "Alıştırma bitti",
         "words_one": "Zorlandığın kelimeyi tekrar ettin. Tekrar günü değişmedi.",
         "words_other": "Zorlandığın {{count}} kelimeyi tekrar ettin. Tekrar günleri değişmedi.",
@@ -451,12 +447,15 @@
       "title": "Karışık deste: B1 için Almanca kelime kartları | Deutschpass",
       "description": "Almanca B1 sınavı için bütün konulardan karışık kelime kartlarıyla çalış. Türkçe çeviriler ve örnek cümleler içerir.",
       "heading": "Karışık deste",
-      "intro": "Bütün konulardan karışık kelimeler."
+      "intro": "Bütün konulardan karışık kelimeler.",
+      "allStarted": "Bütün kartlara başladın. Her kart, tekrar zamanı gelince yeniden karşına çıkar."
     },
     "game": {
       "title": "Almanca kelime oyunu: B1 kelimelerini harf harf bul | Deutschpass",
       "description": "B1 seviyesindeki Almanca kelimeleri anlamlarından harf harf bul. Her turda 5 kelime var, hepsi örnek cümlesi ve çevirisiyle.",
       "heading": "Kelime oyunu",
+      "short": "Anlamından kelimeyi bul",
+      "play": "Oyna",
       "intro": "Anlamına bak, Almanca kelimeyi harf harf bul.",
       "position": "Kelime {{number}} / {{total}}",
       "length_one": "{{count}} harf",

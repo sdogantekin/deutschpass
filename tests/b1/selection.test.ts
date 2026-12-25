@@ -72,8 +72,6 @@ test("today offers the new cards left for the goal, but knows all others", () =>
   const cardDay = { day: TODAY, newCards: 7, streak: 1 };
   expect(offer({})).toEqual({ due: 0, fresh: 10, unseen: 30 });
   expect(offer({ cardDay })).toEqual({ due: 0, fresh: 3, unseen: 30 });
-  expect(offer({ cardDay, newCardLimit: 5 }).fresh).toBe(0);
-  expect(offer({ cardDay, newCardLimit: 20 }).fresh).toBe(13);
   const yesterday = { ...cardDay, day: "2026-12-22" };
   expect(offer({ cardDay: yesterday }).fresh).toBe(10);
 });

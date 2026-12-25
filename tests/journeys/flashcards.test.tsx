@@ -88,44 +88,42 @@ test("five weeks: goal over all decks, due cards, streak, a gap, midnight, and s
     streak: 2, keepStreak: false, practiced: 10, due: 0, goal: "0 / 10",
   });
 
-  // Friday: only new cards, and fewer of them.
+  // Friday: only new cards, and the session ends early.
   ({ tab, numbers } = await visit("2026-03-27T12:00"));
   expect(numbers).toMatchObject({ streak: 2, due: 0, goal: "0 / 10" });
-  fireEvent.change(within(tab.root).getByRole("combobox"), { target: { value: "5" } });
-  await startDeck(tab, "gesundheit", 0, 5);
+  await startDeck(tab, "gesundheit", 0, 10);
   tab.rate(...times(5, "easy"));
   expect(await tab.numbers()).toMatchObject({
-    streak: 3, practiced: 15, goal: "5 / 5", decks: { gesundheit: [5, 0, 0] },
+    streak: 3, practiced: 15, goal: "5 / 10", decks: { gesundheit: [5, 0] },
   });
 
   // Saturday night. The session goes on after midnight, on the day with 23 hours.
   ({ tab, numbers } = await visit("2026-03-28T23:58"));
-  expect(numbers).toMatchObject({ streak: 3, keepStreak: true, due: 7, goal: "0 / 5" });
-  await startDeck(tab, "arbeit", 3, 5);
+  expect(numbers).toMatchObject({ streak: 3, keepStreak: true, due: 7, goal: "0 / 10" });
+  await startDeck(tab, "arbeit", 3, 10);
   const [saturday] = tab.rate("good", "good");
   setTime("2026-03-29T00:00:30");
-  expect(tab.text()).toContain("Cards finished: 2 of 8.");
+  expect(tab.text()).toContain("Cards finished: 2 of 13.");
   const [sunday] = tab.rate("good");
   expect(saved().cards[saturday].due).toBe("2026-04-04");
   expect(saved().cards[sunday].due).toBe("2026-04-05");
   expect(tab.rate(...times(5, "good"))).toEqual(firstCards("arbeit", 11).slice(6));
-  expect(tab.text()).toMatch(/: 8 cards/);
   // The new cards count for Sunday, and two more cards are due.
   expect(await tab.numbers()).toEqual({
-    streak: 5, keepStreak: false, practiced: 20, due: 6, goal: "5 / 5",
-    decks: { arbeit: [11, 0, 2], wohnen: [4, 0, 4], gesundheit: [5, 0, 0] },
+    streak: 5, keepStreak: false, practiced: 20, due: 6, goal: "5 / 10",
+    decks: { arbeit: [11, 2], wohnen: [4, 0, 4], gesundheit: [5, 0, 0] },
   });
 
   // Monday: only a look. The streak ends when the day is over, not before.
   ({ tab, numbers } = await visit("2026-03-30T10:00"));
-  expect(numbers).toMatchObject({ streak: 5, keepStreak: true, due: 6, goal: "0 / 5" });
+  expect(numbers).toMatchObject({ streak: 5, keepStreak: true, due: 6, goal: "0 / 10" });
   setTime("2026-03-30T23:59:59");
   expect(await tab.numbers()).toMatchObject({ streak: 5 });
   setTime("2026-03-31T00:00");
   expect(await tab.numbers()).toMatchObject({ streak: 0, keepStreak: false, due: 6 });
-  await startDeck(tab, "arbeit", 2, 5);
+  await startDeck(tab, "arbeit", 2, 10);
   const [forgotten] = tab.rate("again", "good");
-  expect(await tab.numbers()).toMatchObject({ streak: 1, due: 4, goal: "0 / 5" });
+  expect(await tab.numbers()).toMatchObject({ streak: 1, due: 4, goal: "0 / 10" });
 
   // The forgotten card is back on the next day, with the others for that day.
   ({ numbers } = await visit("2026-04-01T12:00"));
@@ -137,15 +135,15 @@ test("five weeks: goal over all decks, due cards, streak, a gap, midnight, and s
   // After a month away, everything is due, and the longest overdue cards come first.
   ({ tab, numbers } = await visit("2026-04-30T12:00"));
   expect(numbers).toEqual({
-    streak: 0, keepStreak: false, practiced: 20, due: 20, goal: "0 / 5",
+    streak: 0, keepStreak: false, practiced: 20, due: 20, goal: "0 / 10",
     decks: { arbeit: [11, 0, 11], wohnen: [4, 0, 4], gesundheit: [5, 0, 5] },
   });
   const before = saved().cards;
-  await startDeck(tab, "arbeit", 11, 5);
+  await startDeck(tab, "arbeit", 11, 10);
   const days = tab.rate(...times(11, "good")).map((id) => before[id].due);
   expect(days).toEqual([...days].sort());
   const after = {
-    streak: 1, keepStreak: false, practiced: 20, due: 9, goal: "0 / 5",
+    streak: 1, keepStreak: false, practiced: 20, due: 9, goal: "0 / 10",
     decks: { arbeit: [6, 5, 0], wohnen: [4, 0, 4], gesundheit: [5, 0, 5] },
   };
   // The session still has its new cards, so the deck page has no counts yet.
@@ -154,7 +152,7 @@ test("five weeks: goal over all decks, due cards, streak, a gap, midnight, and s
   expect(await tab.numbers()).toEqual(after);
 });
 
-test("after the goal: extra cards from several decks, the next day, and another goal", async () => {
+test("after the goal: extra cards from several decks, and the next day", async () => {
   let { tab } = await visit("2026-12-23T18:00");
   await startDeck(tab, "arbeit", 0, 10);
   tab.rate(...times(10, "good"));
@@ -175,31 +173,23 @@ test("after the goal: extra cards from several decks, the next day, and another 
   tab = await reload("/en");
   expect(await tab.numbers()).toEqual(numbers);
 
-  // A goal below the cards of today changes only the numbers.
-  const choose = (value: string) =>
-    fireEvent.change(within(tab.root).getByRole("combobox"), { target: { value } });
-  choose("30");
-  expect(await tab.numbers()).toMatchObject({ goal: "40 / 30" });
-
-  // The next day starts at 0, with the goal of yesterday.
+  // The next day starts at 0.
   ({ tab } = await visit("2026-12-24T08:00"));
-  expect(await tab.numbers()).toMatchObject({ streak: 1, keepStreak: true, goal: "0 / 30" });
-  choose("5");
-  await startDeck(tab, "wohnen", 0, 5);
+  expect(await tab.numbers()).toMatchObject({ streak: 1, keepStreak: true, goal: "0 / 10" });
+  await startDeck(tab, "wohnen", 0, 10);
   tab.rate(...times(5, "good"));
-  expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 45, goal: "5 / 5" });
+  expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 45, goal: "5 / 10" });
 
   // On the day of the first repeats, they come before extra cards.
   ({ tab } = await visit("2026-12-26T08:00"));
-  expect(await tab.numbers()).toMatchObject({ due: 40, goal: "0 / 5" });
-  await startDeck(tab, "arbeit", 20, 5);
-  tab.rate(...times(20, "good"), ...times(5, "good"));
+  expect(await tab.numbers()).toMatchObject({ due: 40, goal: "0 / 10" });
+  await startDeck(tab, "arbeit", 20, 10);
+  tab.rate(...times(30, "good"));
   await tab.goTo("/en/b1/cards/reisen");
   expect(tab.text()).toContain(startText("en", 20, 0));
 });
 
 test("the mixed session: every deck gets its turn, and due cards come first", async () => {
-  save({ newCardLimit: 5 });
   const start = async (time: string) => {
     const { tab } = await visit(time);
     tab.press("Start");
@@ -212,31 +202,30 @@ test("the mixed session: every deck gets its turn, and due cards come first", as
   let tab = await start("2026-12-23T18:00");
   const first = tab.rate(...times(5, "hard")); // due tomorrow
   expect(decksOf(first).size).toBe(5);
-  expect(await tab.numbers()).toMatchObject({ streak: 1, practiced: 5, due: 0, goal: "5 / 5" });
+  expect(await tab.numbers()).toMatchObject({ streak: 1, practiced: 5, due: 0, goal: "5 / 10" });
 
   tab = await start("2026-12-24T18:00");
   expect(tab.rate(...times(5, "good")).sort()).toEqual([...first].sort());
   const second = tab.rate(...times(5, "good"));
-  expect(tab.text()).toContain("Mixed deck: 10 cards");
   // The other decks first, then one deck for the second time.
   expect(decksOf([...first, ...second]).size).toBe(DECKS.length);
-  expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 5" });
+  expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 10" });
 });
 
 test("a card comes back on the day its button promised, from new to known", async () => {
   const [id] = firstCards("reisen", 1);
   // Over the end of summer time on 25 October and into the next year.
   const visits: [day: string, dayBefore: string | null, promise: string][] = [
-    ["2026-10-15", null, "Remembered again in 3 days"],
-    ["2026-10-18", "2026-10-17", "Remembered again in 7 days"],
-    ["2026-10-25", "2026-10-24", "Remembered again in 14 days"],
-    ["2026-11-08", "2026-11-07", "Remembered again in 30 days"],
-    ["2026-12-08", "2026-12-07", "Very easy again in 30 days"],
-    ["2027-01-07", "2027-01-06", "Hard again in 30 days"],
-    ["2027-02-06", "2027-02-05", "Not remembered again in this session"],
-    ["2027-02-07", "2027-02-06", "Hard again tomorrow"],
-    ["2027-02-08", "2027-02-07", "Very easy again in 7 days"],
-    ["2027-02-15", "2027-02-14", "Remembered again in 14 days"],
+    ["2026-10-15", null, "Knew it 3 days again in 3 days"],
+    ["2026-10-18", "2026-10-17", "Knew it 7 days again in 7 days"],
+    ["2026-10-25", "2026-10-24", "Knew it 14 days again in 14 days"],
+    ["2026-11-08", "2026-11-07", "Knew it 30 days again in 30 days"],
+    ["2026-12-08", "2026-12-07", "Easy 30 days again in 30 days"],
+    ["2027-01-07", "2027-01-06", "Hard 30 days again in 30 days"],
+    ["2027-02-06", "2027-02-05", "Not yet soon again soon"],
+    ["2027-02-07", "2027-02-06", "Hard tomorrow again tomorrow"],
+    ["2027-02-08", "2027-02-07", "Easy 7 days again in 7 days"],
+    ["2027-02-15", "2027-02-14", "Knew it 14 days again in 14 days"],
   ];
   for (const [day, dayBefore, promise] of visits) {
     if (dayBefore) {
@@ -249,7 +238,9 @@ test("a card comes back on the day its button promised, from new to known", asyn
     tab.showAnswer();
     expect(tab.cardId()).toBe(id);
     expect(tab.ratingButtons().map((button) => button.textContent)).toContain(promise);
-    tab.press(promise);
+    const [name] = /^(Knew it|Easy|Hard|Not yet)/.exec(promise)!;
+    // A screen reader hears only the full sentence.
+    tab.press(`${name} ${promise.slice(promise.indexOf("again"))}`);
     expect(Object.keys(saved().cards)).toEqual([id]);
   }
   expect((await visit("2027-02-15T23:45")).numbers).toMatchObject({
@@ -264,7 +255,7 @@ test("a reload at any moment loses no rating and starts nothing by itself", asyn
   let tab = await reload(url);
   tab.press(START);
   tab = await reload(url);
-  expect(h2(tab)).toBe("Your first words");
+  expect(tab.text()).toContain("Start with the first 10 words");
   tab.press(START);
   tab.press("Show answer");
   tab = await reload(url);
@@ -440,7 +431,7 @@ const FULL: Partial<Progress> = {
   cardDay: { day: "2026-12-22", newCards: 7, streak: 6 },
 };
 const SEEN = {
-  streak: 6, keepStreak: true, practiced: 2, due: 1, goal: "0 / 20",
+  streak: 6, keepStreak: true, practiced: 2, due: 1, goal: "0 / 10",
   decks: { arbeit: [0, 1, 1], wohnen: [1, 0, 0] },
 };
 
@@ -450,7 +441,7 @@ test.each<[string, unknown, Partial<Omit<typeof SEEN, "decks">> & { decks?: obje
   ["study", { scope: "general", positions: { general: -1, state: 4 } }, {}],
   ["cards", { ...FULL.cards, other: { box: 6, due: "2026-12-24" } }, NO_CARDS],
   ["cards", { ...FULL.cards, other: { box: 1, due: "2026-02-30" } }, NO_CARDS],
-  ["newCardLimit", 1000, { goal: "0 / 10" }],
+  ["newCardLimit", 1000, {}],
   ["cardDay", { day: "2026-12-22", newCards: 7, streak: "6" }, { streak: 0, keepStreak: false }],
   ["cardsByDay", { "2026-12-22": 7, "2026-12-32": 1 }, {}],
 ])("a damaged field %s (%j) falls back alone, and a card can be rated", async (key, value, seen) => {

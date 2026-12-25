@@ -1,5 +1,4 @@
 import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -43,7 +42,6 @@ async function open(url = "/en/b1") {
 
 const save = (progress: Partial<Progress>) =>
   localStorage.setItem(KEY, JSON.stringify({ ...emptyProgress(), ...progress }));
-const saved = (): Progress => JSON.parse(localStorage.getItem(KEY)!);
 const goTo = (time: string) => {
   vi.setSystemTime(new Date(time));
   act(() => {
@@ -51,7 +49,6 @@ const goTo = (time: string) => {
   });
 };
 const main = () => screen.getByRole("main");
-const goalSelect = () => screen.getByRole<HTMLSelectElement>("combobox", { hidden: true });
 const deckItems = (page: Element = main()) => [...page.querySelectorAll("li:has(h3)")];
 /** The texts of each deck, in the order of the page. */
 const deckTexts = (page?: Element) =>
@@ -80,7 +77,6 @@ test.each([
       ["Birinci deste", "Çalıştığın kelime: 3 / 5", "2 tekrar"],
       ["Uydurma deste", "3 kelime"],
     ],
-    "Her gün 10 yeni kelime",
   ],
   [
     "/en/b1",
@@ -88,19 +84,17 @@ test.each([
       ["Bread & butter", "Words practiced: 3 / 5", "2 to repeat"],
       ["Invented deck", "3 words"],
     ],
-    "10 new words a day",
   ],
-])("%s lists the decks in order with their progress, then the goal", async (...args) => {
-  const [url, decks, goal] = args;
+])("%s lists the decks in order with their progress, and nothing after them", async (...args) => {
+  const [url, decks] = args;
   save(STUDIED);
   await open(url);
   expect(deckTexts()).toEqual(decks);
   // No bar before the first card (D53).
   expect(barWidths()).toEqual(["60%", undefined]);
-  const details = main().querySelector("details")!;
-  expect(details.open).toBe(false);
-  expect(details.querySelector("summary")!.textContent).toBe(goal);
-  expect(main().lastElementChild!.contains(details)).toBe(true); // no note below it (D51)
+  // No note (D51) and no choice of the goal (D62).
+  expect(main().querySelector("details, select")).toBeNull();
+  expect([...main().querySelectorAll("*")].at(-1)!.closest("li")).toBe(deckItems().at(-1));
   expect(track).not.toHaveBeenCalled();
 });
 
@@ -119,41 +113,19 @@ test("each deck is one link, named by its title, and ignores a second click", as
   expect(router.state.location.pathname).toBe("/en/b1/cards/eins");
 });
 
-test("a changed goal applies at once and survives a reload", async () => {
-  save(STUDIED);
-  await open();
-  const user = userEvent.setup();
-  await user.click(screen.getByText("10 new words a day"));
-  const select = screen.getByRole<HTMLSelectElement>("combobox", {
-    name: "Number of new words",
-    description: "Cards to repeat come on top.",
-  });
-  expect(select.value).toBe("10");
-  expect([...select.options].map(({ text }) => text)).toEqual(["5", "10", "20", "30"]);
-  expect(screen.getByText("5 new words, 2 to repeat")).toBeDefined();
-
-  await user.selectOptions(select, "5");
-  expect(screen.getByText("5 new words a day")).toBeDefined();
-  expect(screen.getByText("2 new words, 2 to repeat")).toBeDefined();
-  expect(saved()).toEqual({ ...emptyProgress(), ...STUDIED, newCardLimit: 5 });
-
+test("the word game has a box with its picture, after the mini lessons", async () => {
   await open("/tr/b1");
-  expect(goalSelect().value).toBe("5");
-  expect(screen.getByText("Her gün 5 yeni kelime")).toBeDefined();
-});
-
-test("there is no goal when no deck has a new card", async () => {
-  const ids = DECKS.flatMap(({ cards }) => cards.map(({ id }) => id));
-  const started = (some: string[]) =>
-    Object.fromEntries(some.map((id) => [id, { box: 2 as const, due: "2026-03-13" }]));
-  save({ cards: started(ids.slice(1)) });
-  await open();
-  expect(goalSelect()).toBeDefined();
-
-  save({ cards: started(ids) });
-  await open();
-  expect(main().querySelector("details")).toBeNull();
-  expect(barWidths()).toEqual(["100%", "100%"]);
+  const headings = screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent);
+  expect(headings).toEqual(["Karışık deste", "Mini dersler", "Kelime oyunu", "Kelime desteleri"]);
+  const box = screen.getByRole("heading", { name: "Kelime oyunu" }).closest("section")!;
+  expect(within(box).getByText("Anlamından kelimeyi bul")).toBeDefined();
+  expect(box.querySelector(".dark-box [aria-hidden]")!.textContent).toBe("WOT");
+  expect(within(box).getByRole("link").textContent).toBe("Oyna");
+  expect(within(box).getByRole("link").getAttribute("href")).toBe("/tr/b1/game");
+  // jsdom has no layout: the area of the only link covers the box by these classes.
+  expect([...box.classList]).toEqual(
+    expect.arrayContaining(["relative", "[&_a]:after:absolute", "[&_a]:after:inset-0"]),
+  );
 });
 
 test("progress from another tab shows up", async () => {
@@ -166,16 +138,6 @@ test("progress from another tab shows up", async () => {
   });
   expect(deckTexts()[0]).toContain("Words practiced: 3 / 5");
   expect(document.querySelector(".until-known")).toBeNull();
-});
-
-test("a notice appears when the goal cannot be saved", async () => {
-  await open();
-  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-    throw new Error("full");
-  });
-  fireEvent.change(goalSelect(), { target: { value: "5" } });
-  expect(screen.getByText(/^Your progress cannot be saved/)).toBeDefined();
-  expect(goalSelect().value).toBe("5");
 });
 
 const week = () =>
@@ -341,9 +303,6 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   );
 
   expect(read).not.toHaveBeenCalledWith(KEY); // the router reads its own key
-  expect(page.querySelector("select")!.disabled).toBe(true);
-  expect(page.querySelector("select")!.selectedOptions[0].text).toBe("…");
-  expect(page.querySelector("summary")!.textContent).toBe("… new words a day");
   expect(page.querySelectorAll("ul:first-of-type li:not(:has(h3)) svg")).toHaveLength(7);
   expect(deckTexts(page)[0]).toEqual(["Bread & butter", "5 words"]);
   // app.css hides this from users with saved progress.

@@ -11,7 +11,7 @@ export function Header({ language }: { language: Language }) {
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
         <Link
           to={`/${language}`}
-          className="flex min-h-11 items-center gap-2 text-lg font-bold"
+          className="flex min-h-11 items-center gap-[min(0.5rem,3vw)] text-lg font-bold"
         >
           <span aria-hidden="true" className="flex gap-0.5">
             <span className="size-2 rounded-full bg-ink" />

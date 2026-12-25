@@ -52,7 +52,7 @@ export type Progress = {
   study: StudyPlace;
   cards: Record<string, CardProgress>; // by card id; no entry: new card
   // The daily goal. Named after the limit it was at first, so that saved data stays valid (D39).
-  newCardLimit: NewCardGoal;
+  newCardLimit: NewCardGoal; // no longer used, everybody gets 10 (D62)
   cardDay: CardDay | null; // null: no card rated yet
   // By day, how many different cards were rated. No entry: none, or not known (D43).
   cardsByDay: Record<string, number>;

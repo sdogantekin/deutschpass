@@ -31,8 +31,8 @@ afterEach(() => {
 });
 
 const TEXTS = {
-  en: { game: "Word game", start: "Start", right: "Right!", lost: "This was the word", score: "4 / 5 words", again: "Play again", switch: "Türkçe", toLesson: "Try 5 questions" },
-  tr: { game: "Kelime oyunu", start: "Başla", right: "Doğru!", lost: "Kelime buydu", score: "4 / 5 kelime", again: "Tekrar oyna", switch: "English", toLesson: "5 soruyla dene" },
+  en: { game: "Play", start: "Start", right: "Right!", lost: "This was the word", score: "4 / 5 words", again: "Play again", switch: "Türkçe", toLesson: "Try 5 questions" },
+  tr: { game: "Oyna", start: "Başla", right: "Doğru!", lost: "Kelime buydu", score: "4 / 5 kelime", again: "Tekrar oyna", switch: "English", toLesson: "5 soruyla dene" },
 };
 const NEXT = /^(Next|See the result|Devam|Sonucu gör)$/;
 

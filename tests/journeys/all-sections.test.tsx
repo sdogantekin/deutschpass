@@ -244,12 +244,19 @@ test.each<[string, Partial<Record<keyof Progress, unknown>>, boolean]>([
   await openAllPages(tab);
   expect(localStorage.getItem(KEY)).toBe(raw);
 
-  await open(tab, "/en/b1");
-  fireEvent.change(within(tab.root).getByRole("combobox"), { target: { value: "20" } });
+  await open(tab, "/en/test");
+  tab.click(link(tab, /^(Start|Continue) practicing$/));
+  await seesHeading(tab, /^Question 1 of/);
+  const id = answer(tab, true);
   const defaults = Object.fromEntries(
     Object.keys(fields).map((key) => [key, emptyProgress()[key as keyof Progress]]),
   );
-  expect(saved()).toEqual({ ...FULL, ...(isDamaged ? defaults : fields), newCardLimit: 20 });
+  const kept = { ...FULL, ...(isDamaged ? defaults : fields) } as Progress;
+  expect(kept.results).not.toHaveProperty(id);
+  expect(saved()).toEqual({
+    ...kept,
+    results: { ...kept.results, [id]: { correct: 1, wrong: 0, streak: 1 } },
+  });
   expect(localStorage.getItem(`${KEY}.backup`)).toBe(isDamaged ? raw : null);
 });
 

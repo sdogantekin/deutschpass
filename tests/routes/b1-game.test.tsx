@@ -223,7 +223,7 @@ test("the round goes on in the other language, and after leaving the page", asyn
   expect(screen.getByRole("group", { name: "Harfler" })).toBeDefined();
 
   await act(() => router.navigate("/en/b1"));
-  fireEvent.click(within(main()).getByRole("link", { name: "Word game" }));
+  fireEvent.click(within(main()).getByRole("link", { name: "Play" }));
   await waitFor(() => expect(router.state.location.pathname).toBe(URL));
   expect(clue().textContent).toBe(en);
   expect(card().id).toBe(id);
@@ -272,7 +272,7 @@ test("an old result does not come back, but the next round knows its words", asy
   expect(clue().textContent).toBe("5 / 5 kelime");
 
   await act(() => router.navigate("/tr/b1"));
-  fireEvent.click(within(main()).getByRole("link", { name: "Kelime oyunu" }));
+  fireEvent.click(within(main()).getByRole("link", { name: "Oyna" }));
   await waitFor(() => expect(router.state.location.pathname).toBe("/tr/b1/game"));
   expect(events()).toHaveLength(2);
   click("Başla");
@@ -341,9 +341,9 @@ test("double taps skip nothing and send nothing twice, but quick taps on keys co
   expect(card().id).not.toBe(id);
 });
 
-test("the row on Deutsch B1 sends no event, and the home page has none", async () => {
+test("the box on Deutsch B1 sends no event, and the home page has none", async () => {
   await open("/en/b1");
-  const link = within(main()).getByRole("link", { name: "Word game" });
+  const link = within(main()).getByRole("link", { name: "Play" });
   expect(link.getAttribute("href")).toBe(URL);
   fireEvent.click(link);
   expect(events()).toEqual([]);

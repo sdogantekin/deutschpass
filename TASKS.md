@@ -348,7 +348,7 @@ At the end of each package: commit, push, and upload to the preview address with
 
 | Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|------|-------|--------|--------|---------------------|-------|
-| M3c-01 | Texts, card screens, card for the word game | `frontend-dev` | IN PROGRESS | 0 | D62. No first three words, no keyboard note, no choice of the daily number; four rating buttons in one row; the word game as a card of the same size as the mini lessons; new home texts | Reviewers: code, UI, `product-analyst` |
+| M3c-01 | Texts, card screens, card for the word game | `frontend-dev` | DONE | 2 | D62. No first three words, no keyboard note, no choice of the daily number; four rating buttons in one row; the word game as a card of the same size as the mini lessons; new home texts | Reviewers: code, UI, `product-analyst` |
 | M3c-02 | German names in examples | `content-engineer` | DONE | 1 | Common German names in cards and lessons; Mustermann only in sample forms and letters; marks, answers, and translations still fit | Reviewer: `content-verifier` |
 
 ### M3d: Cards (mockup of the card first)

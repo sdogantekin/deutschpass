@@ -84,7 +84,6 @@ const all = DECKS.flatMap(({ id }) => [
 test.each(all)("$id in $language: every card can be shown and rated", async ({ id, language }) => {
   const deck = DECKS.find((deck) => deck.id === id)!;
   const url = `/${language}/b1/cards/${id}`;
-  const goal = 30;
   // In one language all cards are due, in the other all are new.
   const isNew = language === "tr";
   const before = isNew
@@ -92,7 +91,7 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     : Object.fromEntries(deck.cards.map(({ id }) => [id, { box: 2, due: "2026-12-23" }]));
   localStorage.setItem(
     KEY,
-    JSON.stringify({ ...emptyProgress(), newCardLimit: goal, cards: before }),
+    JSON.stringify({ ...emptyProgress(), cards: before }),
   );
 
   const shown: string[] = [];
@@ -101,12 +100,12 @@ test.each(all)("$id in $language: every card can be shown and rated", async ({ i
     expect(tab.main().querySelector("h1")!.textContent).toBe(deck.title[language]);
     tab.click(tab.main().querySelector(".sticky-bar button")!);
     const left = deck.cards.length - shown.length;
-    const count = Math.min(isNew ? goal : 40, left); // at most 40 due cards (D40)
+    const count = Math.min(isNew ? 10 : 40, left); // at most 40 due cards (D40)
     for (let index = 0; index < count; index++) {
       const { id } = checkCard(tab, language);
-      // Not Again, which brings the card back, and Hard only for due cards: a
-      // new card would be due on the next day.
-      const ratings: Rating[] = isNew ? ["good", "easy"] : ["hard", "good", "easy"];
+      // Not Again, which brings the card back. New cards must not be due again
+      // before the last day, so they are all Easy.
+      const ratings: Rating[] = isNew ? ["easy"] : ["hard", "good", "easy"];
       tab.click(tab.ratingButtons()[RATINGS.indexOf(ratings[index % ratings.length])]);
       shown.push(id);
     }

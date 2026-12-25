@@ -6,6 +6,7 @@ export const CARD_STATUSES = ["draft", "reviewed"] as const;
 export const RATINGS = ["again", "hard", "good", "easy"] as const;
 /** In a practice round, where the due date does not matter (D41). */
 export const PRACTICE_RATINGS = ["again", "good"] as const satisfies Rating[];
+/** Saved by older versions of the app. The value is no longer used (D62). */
 export const NEW_CARD_GOALS = [5, 10, 20, 30] as const;
 
 /** Instead of a deck id, for a session with cards of all decks (D40). */

@@ -46,19 +46,17 @@ test("the new cards of a day are counted beyond the goal, and only for that day"
 });
 
 test("the goal of new cards counts for one day", () => {
-  expect(newCardsLeft(null, 10, TODAY)).toBe(10);
-  expect(newCardsLeft(on(TODAY), 10, TODAY)).toBe(6);
-  expect(newCardsLeft(on("2026-12-22"), 10, TODAY)).toBe(10);
+  expect(newCardsLeft(null, TODAY)).toBe(10);
+  expect(newCardsLeft(on(TODAY), TODAY)).toBe(6);
+  expect(newCardsLeft(on("2026-12-22"), TODAY)).toBe(10);
   // The clock was set back.
-  expect(newCardsLeft(on("2026-12-24"), 10, TODAY)).toBe(10);
+  expect(newCardsLeft(on("2026-12-24"), TODAY)).toBe(10);
 });
 
-test("a changed goal applies on the same day and never goes below 0", () => {
+test("extra cards never make the rest of the goal negative", () => {
   const last = { day: TODAY, newCards: 10, streak: 1 };
-  expect(newCardsLeft(last, 10, TODAY)).toBe(0);
-  expect(newCardsLeft(last, 20, TODAY)).toBe(10);
-  expect(newCardsLeft(last, 5, TODAY)).toBe(0);
-  expect(newCardsLeft({ ...last, newCards: 25 }, 20, TODAY)).toBe(0);
+  expect(newCardsLeft(last, TODAY)).toBe(0);
+  expect(newCardsLeft({ ...last, newCards: 25 }, TODAY)).toBe(0);
 });
 
 /** Progress with cards and lessons on these days. */

@@ -1,9 +1,8 @@
 import type { MetaArgs } from "react-router";
 import { DECKS } from "../b1/decks";
 import { BackLink } from "../components/back-link";
-import { DailyGoal } from "../components/daily-goal";
 import { DeckLink } from "../components/deck-link";
-import { GameLink } from "../components/game-link";
+import { GameBox } from "../components/game-box";
 import { LessonsBox } from "../components/lessons-box";
 import { MarkGerman } from "../components/mark-german";
 import { MixedCards } from "../components/mixed-cards";
@@ -41,8 +40,8 @@ export default function B1() {
         <div className="grid gap-5 sm:grid-cols-2">
           <MixedCards />
           <LessonsBox />
+          <GameBox />
         </div>
-        <GameLink />
         <section className="mt-8">
           <h2 className="text-xl font-bold">{t("pages.b1.decks")}</h2>
           <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">
@@ -51,7 +50,6 @@ export default function B1() {
             ))}
           </ul>
         </section>
-        <DailyGoal />
       </div>
     </>
   );

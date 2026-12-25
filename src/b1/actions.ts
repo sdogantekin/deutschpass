@@ -3,7 +3,7 @@
 
 import { localDay } from "../lib/day";
 import { updateProgress, type Progress } from "../progress";
-import type { NewCardGoal, Rating } from "./card";
+import type { Rating } from "./card";
 import { afterRating } from "./daily";
 import { isDue, rate } from "./srs";
 
@@ -33,14 +33,6 @@ export function rateCard(cardId: string, rating: Rating): Progress {
     return after;
   });
   return after;
-}
-
-export function chooseNewCardGoal(goal: NewCardGoal): void {
-  updateProgress((progress) =>
-    progress.newCardLimit === goal
-      ? progress
-      : { ...progress, newCardLimit: goal },
-  );
 }
 
 /** All exercises of a tip are answered. A repeated round keeps the first day (D57). */

@@ -204,10 +204,6 @@ export function FlashcardSession({
           </button>
         )}
       </div>
-      {/* Only with a mouse or touchpad, so probably with a keyboard. */}
-      <p className="hidden text-sm text-muted pointer-fine:block">
-        {t(practice ? "pages.deck.practice.keys" : "pages.deck.keys")}
-      </p>
     </div>
   );
 }

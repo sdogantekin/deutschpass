@@ -13,6 +13,7 @@ const PATHS = {
   b1: "b1",
   cards: "b1/mixed",
   lessons: "b1/lessons",
+  game: "b1/game",
 };
 
 /** One of the pages above, or a single mini lesson. */

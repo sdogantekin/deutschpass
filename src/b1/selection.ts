@@ -11,25 +11,22 @@ export const MAX_DUE = 40;
 /** What a start screen offers: due cards, new cards up to the goal, and all new cards. */
 export function cardsForToday(
   cards: Pick<Card, "id">[],
-  progress: Pick<Progress, "cards" | "cardDay" | "newCardLimit">,
+  progress: Pick<Progress, "cards" | "cardDay">,
   today: string,
 ): { due: number; fresh: number; unseen: number } {
   const { due, new: unseen } = deckStats(cards, progress.cards, today);
-  const left = newCardsLeft(progress.cardDay, progress.newCardLimit, today);
+  const left = newCardsLeft(progress.cardDay, today);
   return { due, fresh: Math.min(unseen, left), unseen };
 }
 
 /**
  * The bar of today. It never goes back: a rated card moves from the rest to
- * `done`, and an extra new card adds 1 to both. Only a new day or a higher goal
- * lowers it (D43).
+ * `done`, and an extra new card adds 1 to both. Only a new day lowers
+ * it (D43).
  */
 export function todayBar(
   cards: Pick<Card, "id">[],
-  progress: Pick<
-    Progress,
-    "cards" | "cardDay" | "newCardLimit" | "cardsByDay"
-  >,
+  progress: Pick<Progress, "cards" | "cardDay" | "cardsByDay">,
   today: string,
 ): { done: number; total: number } {
   const done = progress.cardsByDay[today] ?? 0;

@@ -69,26 +69,7 @@ function StartOffer({
 
   return (
     <>
-      {isFirst ? (
-        <>
-          <h2 className="mt-5 text-lg font-bold">
-            {t("pages.deck.firstWords")}
-          </h2>
-          <ul className="mt-1 divide-y divide-line">
-            {cards.slice(0, Math.min(newCount, 3)).map((card) => (
-              <li
-                key={card.id}
-                lang="de"
-                className="py-2 text-lg font-bold wrap-break-word hyphens-auto"
-              >
-                {card.article ? `${card.article} ${card.de}` : card.de}
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <DeckProgress cards={cards} progress={progress} today={today} />
-      )}
+      {!isFirst && <DeckProgress cards={cards} progress={progress} today={today} />}
       {isDone && (
         <>
           <h2
@@ -101,7 +82,7 @@ function StartOffer({
           <p className="mt-2">
             {extra > 0 && t("pages.deck.done.goal")}
             {extra === 0 &&
-              t(isMixed ? "dailyGoal.allStarted" : "pages.deck.done.nothingDue")}
+              t(isMixed ? "pages.mixed.allStarted" : "pages.deck.done.nothingDue")}
           </p>
         </>
       )}

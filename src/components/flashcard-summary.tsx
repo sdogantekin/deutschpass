@@ -44,8 +44,7 @@ export function FlashcardSummary({
   const step = nextStep(practice ? 0 : report.hardIds.length, offer);
   // The goal is about new cards, so there can still be cards to repeat.
   const isDayDone =
-    offer.due === 0 &&
-    newCardsLeft(progress.cardDay, progress.newCardLimit, today) === 0;
+    offer.due === 0 && newCardsLeft(progress.cardDay, today) === 0;
   const dueTomorrow = deckStats(ALL_CARDS, progress.cards, addDays(today, 1)).due;
   const isOnlyNewTomorrow =
     step === "tomorrow" && dueTomorrow === 0 && offer.unseen > 0;
@@ -95,7 +94,7 @@ export function FlashcardSummary({
             : t(
                 offer.unseen > 0
                   ? "pages.deck.report.comeBack"
-                  : "dailyGoal.allStarted",
+                  : "pages.mixed.allStarted",
               )}
         </p>
       )}

@@ -22,6 +22,9 @@ export const firstCards = (deckId: string, count: number) =>
 
 export type Language = "en" | "tr";
 
+/** The goal of new cards, the same for everybody (D62). */
+const GOAL = 10;
+
 // How the numbers are labelled on the pages.
 const LABELS = {
   en: {
@@ -33,7 +36,6 @@ const LABELS = {
     known: /words and learned (\d+)/,
     due: /(\d+) to repeat/,
     today: /Today: (?:(\d+) \/ )?(\d+) (?:cards?|new words?)/,
-    goal: /(\d+) new words a day/,
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     week: { today: "today", done: "practiced", open: "no cards or lessons" },
   },
@@ -46,7 +48,6 @@ const LABELS = {
     known: /, (\d+) tanesini öğrendin/,
     due: /(\d+) tekrar/,
     today: /Bugün: (?:(\d+) \/ )?(\d+) (?:kart|yeni kelime)/,
-    goal: /Her gün (\d+) yeni kelime/,
     days: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
     week: { today: "bugün", done: "çalıştın", open: "boş" },
   },
@@ -232,14 +233,13 @@ export async function openTab(url: string) {
     const page = spokenText(main());
     const streak = numberIn(page, labels.streak);
     if (isReturning) expect(streakOnHome).toBe(streak);
-    const perDay = labels.goal.exec(page)?.[1];
     const today = localDay(Date.now());
     // From the app, because the page does not show the new cards of today alone.
     const { result, unmount } = renderHook(() => useProgress());
     unmount();
     const { cardDay, tips } = result.current!.progress;
     const newToday = cardDay?.day === today ? cardDay.newCards : 0;
-    const goal = perDay && `${newToday} / ${perDay}`;
+    const goal = `${newToday} / ${GOAL}`;
 
     const items = [...main().querySelectorAll("li:has(a)")].map((item) => {
       const text = spokenText(item);
@@ -260,7 +260,7 @@ export async function openTab(url: string) {
 
     const done = rated[today]?.size ?? 0;
     const unseen = items.reduce((sum, { started, total }) => sum + total - started, 0);
-    const fresh = Math.min(unseen, Math.max(Number(perDay ?? 0) - newToday, 0));
+    const fresh = Math.min(unseen, Math.max(GOAL - newToday, 0));
     expect(practiced).toBe(items.reduce((sum, { started }) => sum + started, 0));
     if (practiced > 0 && !result.current!.progress.exam) {
       expect(Number(waiting)).toBe(due + fresh);
@@ -315,7 +315,7 @@ export async function openTab(url: string) {
         expect(numberIn(text, labels.started)).toBe(item.started);
         const bar = main().querySelector<HTMLElement>("[aria-hidden] > [style]")!;
         expect(parseFloat(bar.style.width)).toBeCloseTo((item.started / item.total) * 100);
-        const left = Math.min(item.total - item.started, Math.max(Number(perDay ?? 0) - newToday, 0));
+        const left = Math.min(item.total - item.started, Math.max(GOAL - newToday, 0));
         if (item.due + left > 0) {
           expect(main().querySelector(".sticky-bar button")!.textContent).toBe(
             startText(language, item.due, left),
