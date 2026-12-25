@@ -1539,6 +1539,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   - The menu moves into the header below 20rem instead of 18rem, so with large text, before the names could touch.
   - Only with wider letter spacing (WCAG 1.4.12) does the long name break into two lines, and the menu is then higher.
   - Not chosen: a shorter name ("Test" and "Vatandaşlık" are unclear, D65), icons without names (hard to guess), tabs of different width (looks uneven), a menu that hides while scrolling (moves, and is harder to find).
+  - **"Almanca B1" / "German B1"** instead of "Almanca" / "German" (request of the human, 2026-12-25): the same name as the page heading and the card on the home page. Names start with a capital letter only in the first word, as everywhere in the app. Free space between "Vatandaşlık testi" and "Almanca B1" at 375px: 8px (before: 17px). Below 23rem the third tab stands 4px further right.
 - Consequences: Replaces "Vatandaşlık testi has two lines" of D65 for phones. The rest of D65 stays.
 - Date: 2026-12-25 (request of the human; solution by the orchestrator)
 

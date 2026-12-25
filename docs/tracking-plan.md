@@ -185,9 +185,9 @@ type M0Events = {
   | Situation | Event |
   |-----------|-------|
   | Tap on the tab "Citizenship test", from a page outside `/test` | `module_selected` with `citizenship_test`, `menu` |
-  | Tap on the tab "German", from a page outside `/b1` | `module_selected` with `b1`, `menu` |
+  | Tap on the tab "German B1", from a page outside `/b1` | `module_selected` with `b1`, `menu` |
   | Tap on the tab "Progress", from another page | `module_selected` with `progress`, `menu` |
-  | Tap on a tab while the user is already in that section, for example "German" on the list of mini lessons | none |
+  | Tap on a tab while the user is already in that section, for example "German B1" on the list of mini lessons | none |
   | Tap on the tab "Home", or on the logo | none |
   | The menu is shown, moves with the width of the window, or is hidden on a page | none |
   | `/progress` is opened directly, by reload, with back and forward, or with a link that is not the menu | none |
@@ -645,7 +645,7 @@ Only the human switches analytics on. Nothing of this has been tried with the re
 
 **Test, on the live site in a normal browser without a blocker**
 1. Open the home page: exactly one `visit_started` with `language`, `page = "home"`, `installed = false`.
-2. Tap "German" in the menu, start a deck, rate one card: `module_selected`, `flashcard_session_started`, `flashcard_rated`, all with the same `distinct_id`.
+2. Tap "German B1" in the menu, start a deck, rate one card: `module_selected`, `flashcard_session_started`, `flashcard_rated`, all with the same `distinct_id`.
 3. Reload: a new `visit_started` with another `distinct_id`.
 4. Look at every property of one event in PostHog: no IP address, no place, no person profile, and nothing that is not in this plan. If PostHog adds something itself, for example about the browser, decide whether it is acceptable and whether the privacy page says it.
 5. Browser tools: the requests go only to `eu.i.posthog.com` and succeed, there is no message about the Content-Security-Policy, no cookie, and nothing new in the storage.

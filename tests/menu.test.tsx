@@ -11,8 +11,8 @@ import { openApp } from "./app";
 vi.mock("../src/analytics");
 
 const NAMES = {
-  tr: { menu: "Ana menü", tabs: ["Ana sayfa", "Vatandaşlık testi", "Almanca", "İlerlemem"] },
-  en: { menu: "Main menu", tabs: ["Home", "Citizenship test", "German", "Progress"] },
+  tr: { menu: "Ana menü", tabs: ["Ana sayfa", "Vatandaşlık testi", "Almanca B1", "İlerlemem"] },
+  en: { menu: "Main menu", tabs: ["Home", "Citizenship test", "German B1", "Progress"] },
 };
 
 beforeEach(() => {
@@ -50,9 +50,9 @@ test.each([
   ["/test", "Citizenship test"],
   ["/test/results", "Citizenship test"],
   ["/test/review", "Citizenship test"],
-  ["/b1", "German"],
-  ["/b1/lessons", "German"],
-  ["/b1/lessons/", "German"],
+  ["/b1", "German B1"],
+  ["/b1/lessons", "German B1"],
+  ["/b1/lessons/", "German B1"],
   ["/progress", "Progress"],
   ["/about", undefined],
   ["/impressum", undefined],
@@ -84,11 +84,11 @@ const PAGES: Record<string, string> = {
   "/test/exam": "no menu",
   "/test/results": "Citizenship test",
   "/test/review": "Citizenship test",
-  "/b1": "German",
+  "/b1": "German B1",
   "/b1/cards/:deckId": "no menu",
   "/b1/mixed": "no menu",
   "/b1/game": "no menu",
-  "/b1/lessons": "German",
+  "/b1/lessons": "German B1",
   "/b1/lessons/:slug": "no menu",
   "/progress": "Progress",
   "/about": "none",
@@ -169,10 +169,10 @@ test.each([["tr", "en"], ["en", "tr"]] as const)(
 
 test("a tab opens its page, moves the focus to the heading, and becomes the current one", async () => {
   const router = openApp("/en");
-  await userEvent.click(tab("German"));
+  await userEvent.click(tab("German B1"));
   expect(router.state.location.pathname).toBe("/en/b1");
   expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
-  expect(current()).toEqual(["German"]);
+  expect(current()).toEqual(["German B1"]);
 });
 
 const TEST = { module: "citizenship_test", source: "menu" };
@@ -181,12 +181,12 @@ const PROGRESS = { module: "progress", source: "menu" };
 
 test.each([
   ["/en", "Citizenship test", TEST],
-  ["/en", "German", B1],
+  ["/en", "German B1", B1],
   ["/en", "Progress", PROGRESS],
-  ["/en/about", "German", B1],
+  ["/en/about", "German B1", B1],
   ["/en/b1/lessons", "Citizenship test", TEST],
   ["/en/test/results", "Progress", PROGRESS],
-  ["/en/progress", "German", B1],
+  ["/en/progress", "German B1", B1],
 ])("on %s, the tab %s sends one event", async (url, name, properties) => {
   openApp(url);
   expect(track).not.toHaveBeenCalled(); // nothing on showing the page
@@ -197,7 +197,7 @@ test.each([
 test.each([
   ["/en/test", "Citizenship test"],
   ["/en/test/review", "Citizenship test"],
-  ["/en/b1/lessons", "German"],
+  ["/en/b1/lessons", "German B1"],
   ["/en/progress", "Progress"],
   ["/en/b1", "Home"],
   ["/en", "Home"],
@@ -228,13 +228,13 @@ test("on a slow connection, a tapped tab looks current at once, and is it when t
   const pending = () => [...document.querySelectorAll("[data-pending]")].map((link) => link.textContent);
   expect([shown(), current(), pending()]).toEqual(["Citizenship test", ["Citizenship test"], []]);
 
-  fireEvent.click(tab("German"));
-  await waitFor(() => expect(shown()).toBe("German"));
+  fireEvent.click(tab("German B1"));
+  await waitFor(() => expect(shown()).toBe("German B1"));
   expect(current()).toEqual(["Citizenship test"]);
-  expect(pending()).toEqual(["German"]); // app.css shows it
+  expect(pending()).toEqual(["German B1"]); // app.css shows it
 
   await act(async () => finish());
-  await waitFor(() => expect(current()).toEqual(["German"]));
-  expect(shown()).toBe("German");
+  await waitFor(() => expect(current()).toEqual(["German B1"]));
+  expect(shown()).toBe("German B1");
   expect(pending()).toEqual([]);
 });
