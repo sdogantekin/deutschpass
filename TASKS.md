@@ -351,9 +351,14 @@ At the end of each package: commit, push, and upload to the preview address with
 | M3c-01 | Texts, card screens, card for the word game | `frontend-dev` | DONE | 2 | D62. No first three words, no keyboard note, no choice of the daily number; four rating buttons in one row; the word game as a card of the same size as the mini lessons; new home texts | Reviewers: code, UI, `product-analyst` |
 | M3c-02 | German names in examples | `content-engineer` | DONE | 1 | Common German names in cards and lessons; Mustermann only in sample forms and letters; marks, answers, and translations still fit | Reviewer: `content-verifier` |
 
-### M3d: Cards (mockup of the card first)
+### M3d: Cards (mockup approved 2026-12-25, details left to the orchestrator)
 
-A second example on each card (noun: plural, verb: past, others: a common use), Präteritum and Perfekt on two lines, fixed colors for der, die, das, a real turn of the card. Adds fields to the content of the cards; saved progress stays.
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3d-01 | Field `second`, its validation, first 3 decks | `content-engineer` | IN PROGRESS | 0 | D63; all 120 cards of `arbeit`, `alltag`, `behoerden` | Reviewers: `content-verifier`, code |
+| M3d-02 | Card screen: buttons, two examples, two past forms, turn | `frontend-dev` | IN PROGRESS | 0 | D63; card and buttons in view at 375 x 629, usable at 320 x 568 | Reviewers: code, UI, `product-analyst` |
+| M3d-03 | Second examples for the other 6 decks, field required | `content-engineer` | PLANNED | 0 | 240 cards | Reviewer: `content-verifier` |
+| M3d-04 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | All 360 cards show both examples; short run time | |
 
 ### M3e: Menu and "My progress" (mockup of the menu first)
 

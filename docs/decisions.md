@@ -1373,3 +1373,22 @@ Format for each entry: Context, Decision, Consequences, Date.
   - The word game becomes a card with its small picture, as visible as the mini lessons.
 - Consequences: Replaces the choice of the goal in D39 and the three words in D53. The daily goal part of the page is removed. No event changes, because the goal was never sent.
 - Date: 2026-12-25 (human, details: orchestrator)
+
+## D63: The card screen with a second example
+
+- Context: Package M3d. The human approved the mockup, found the rating buttons unequal, doubted the texts under them and the colors of the articles, and left the decision to the orchestrator (2026-12-25).
+- Decision:
+  - **Rating buttons:** the question is "Bildin mi?" / "Did you know it?", and the buttons answer it: "Hayır, Zor, Evet, Kolay" / "No, Hard, Yes, Easy". All four have exactly the same width and height. The practice round has "Hayır" and "Evet".
+  - **No time under the buttons**, also not for screen readers. The user should answer whether the word was known, not plan the repeats. The rules in D34 and D36 stay.
+  - **No colors for der, die, das.** There is no common standard, colors need an explanation, and red, green, and blue already mean something on the buttons. The article has the same size and color as the noun.
+  - **Second example** on every card, a new field in the content:
+
+    ```ts
+    second?: { marked: string; tr: string; en: string };   // "Diese Woche sind alle [Termine] vergeben."
+    ```
+
+    The German sentence is `marked` without the brackets. Nouns with a plural: the plural. Verbs: Präteritum or Perfekt, whichever people really say. Nouns without a plural, plural-only nouns, and all others: another common use. The field is optional in the type until all decks have it, then the validation requires it on every card.
+  - **Präteritum and Perfekt** on two lines with these German labels. `forms` stays as it is, because all 100 values are "Präteritum, Perfekt" with one comma; the validation checks that from now on.
+  - **Turn of the card:** a short real turn, off with `prefers-reduced-motion`.
+- Consequences: Replaces the button texts in D62 and D38. Saved data and events do not change.
+- Date: 2026-12-25 (mockup: human, details: orchestrator)
