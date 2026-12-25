@@ -1371,5 +1371,5 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Everybody gets 10 new words a day, and can add 10 more after them as before. The app ignores the saved `newCardLimit`. The field stays in the saved data, so no new version is needed.
   - The four rating buttons stand in one row with short names, from "not known" to "easy". The rules of the repeat days stay.
   - The word game becomes a card with its small picture, as visible as the mini lessons.
-- Consequences: Replaces the choice of the goal in D39 and the three words in D53. The daily goal page part and its event are removed.
+- Consequences: Replaces the choice of the goal in D39 and the three words in D53. The daily goal part of the page is removed. No event changes, because the goal was never sent.
 - Date: 2026-12-25 (human, details: orchestrator)
