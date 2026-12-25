@@ -355,10 +355,10 @@ At the end of each package: commit, push, and upload to the preview address with
 
 | Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|------|-------|--------|--------|---------------------|-------|
-| M3d-01 | Field `second`, its validation, first 3 decks | `content-engineer` | IN PROGRESS | 0 | D63; all 120 cards of `arbeit`, `alltag`, `behoerden` | Reviewers: `content-verifier`, code |
-| M3d-02 | Card screen: buttons, two examples, two past forms, turn | `frontend-dev` | IN PROGRESS | 0 | D63; card and buttons in view at 375 x 629, usable at 320 x 568 | Reviewers: code, UI, `product-analyst` |
-| M3d-03 | Second examples for the other 6 decks, field required | `content-engineer` | PLANNED | 0 | 240 cards | Reviewer: `content-verifier` |
-| M3d-04 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | All 360 cards show both examples; short run time | |
+| M3d-01 | Field `second`, its validation, first 3 decks | `content-engineer` | DONE | 2 | D63; all 120 cards of `arbeit`, `alltag`, `behoerden` | Reviewers: `content-verifier`, code |
+| M3d-02 | Card screen: buttons, two examples, two past forms, turn | `frontend-dev` | DONE | 1 | D63; card and buttons in view at 375 x 629, usable at 320 x 568 | Reviewers: code, UI, `product-analyst` |
+| M3d-03 | Second examples for the other 6 decks, field required | `content-engineer` | DONE | 2 | 240 cards | Reviewer: `content-verifier` |
+| M3d-04 | Tests of the whole flow | `qa-tester` | DONE | 1 | All 360 cards show both examples; short run time | 7 tests, no bugs. Not tested: Safari, a real phone, a screen reader. |
 
 ### M3e: Menu and "My progress" (mockup of the menu first)
 
@@ -366,7 +366,7 @@ Bottom tabs (home, test, German, progress), hidden in cards, lessons, game, and 
 
 ### M3f: Content
 
-240 new cards (600 in all; 1,000 later) and six lessons: separable verbs, reflexive verbs, imperative, genitive, lassen and brauchen, word formation. The list from telcwords.com only shows which words are missing. Translations and sentences are our own.
+First plan how the decks load: 64 KB compressed with 360 cards, about 107 KB with 600 and 180 KB with 1,000 (D32). 240 new cards (600 in all; 1,000 later) and six lessons: separable verbs, reflexive verbs, imperative, genitive, lassen and brauchen, word formation. The list from telcwords.com only shows which words are missing. Translations and sentences are our own.
 
 ## Later: tips for the exam itself
 

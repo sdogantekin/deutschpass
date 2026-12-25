@@ -24,6 +24,11 @@
       "exampleMarked": "Ich habe gehört, dass bei euch eine [Stelle] frei ist.",
       "exampleTr": "Sizin şirkette boş bir pozisyon olduğunu duydum.",
       "exampleEn": "I heard there is a job open at your company.",
+      "second": {
+        "marked": "Auf dieser Webseite findest du viele offene [Stellen].",
+        "tr": "Bu sitede birçok açık pozisyon bulursun.",
+        "en": "You'll find a lot of open positions on this website."
+      },
       "status": "draft"
     },
     {
@@ -38,6 +43,11 @@
       "exampleMarked": "Warum haben Sie sich um diese Stelle [beworben]?",
       "exampleTr": "Bu pozisyona neden başvurdunuz?",
       "exampleEn": "Why did you apply for this position?",
+      "second": {
+        "marked": "Ich habe mich bei drei Firmen gleichzeitig [beworben].",
+        "tr": "Aynı anda üç şirkete başvurdum.",
+        "en": "I applied to three companies at the same time."
+      },
       "status": "draft"
     },
     {
@@ -53,6 +63,11 @@
       "exampleMarked": "Schicken Sie uns Ihre [Bewerbung] bitte per E-Mail.",
       "exampleTr": "Lütfen iş başvurunuzu bize e-postayla gönderin.",
       "exampleEn": "Please send us your application by email.",
+      "second": {
+        "marked": "Auf die Anzeige kamen über hundert [Bewerbungen].",
+        "tr": "İlana yüzden fazla başvuru geldi.",
+        "en": "The ad got more than a hundred applications."
+      },
       "status": "draft"
     },
     {
@@ -68,6 +83,11 @@
       "exampleMarked": "Vor dem [Vorstellungsgespräch] war Florian ziemlich nervös.",
       "exampleTr": "Florian iş görüşmesinden önce epey gergindi.",
       "exampleEn": "Florian was quite nervous before the job interview.",
+      "second": {
+        "marked": "Diese Woche habe ich gleich zwei [Vorstellungsgespräche].",
+        "tr": "Bu hafta tam iki iş görüşmem var.",
+        "en": "I have two job interviews this week."
+      },
       "status": "draft"
     },
     {
@@ -83,6 +103,11 @@
       "exampleMarked": "Könntest du dir meinen [Lebenslauf] kurz ansehen?",
       "exampleTr": "Özgeçmişime kısaca bakabilir misin?",
       "exampleEn": "Could you have a quick look at my CV?",
+      "second": {
+        "marked": "Die Personalchefin liest jeden Tag viele [Lebensläufe].",
+        "tr": "İnsan kaynakları müdürü her gün bir sürü özgeçmiş okuyor.",
+        "en": "The HR manager reads a lot of CVs every day."
+      },
       "status": "draft"
     },
     {
@@ -99,6 +124,11 @@
       "exampleMarked": "Mit meinen neuen [Kollegen] verstehe ich mich sehr gut.",
       "exampleTr": "Yeni iş arkadaşlarımla çok iyi anlaşıyorum.",
       "exampleEn": "I get on very well with my new colleagues.",
+      "second": {
+        "marked": "In der Mittagspause gehe ich mit zwei [Kollegen] spazieren.",
+        "tr": "Öğle arasında iki iş arkadaşımla yürüyüşe çıkıyorum.",
+        "en": "I go for a walk with two colleagues in my lunch break."
+      },
       "status": "draft"
     },
     {
@@ -115,6 +145,11 @@
       "exampleMarked": "Ich bin mit meinem jetzigen [Arbeitgeber] zufrieden.",
       "exampleTr": "Şu anki işverenimden memnunum.",
       "exampleEn": "I'm happy with my current employer.",
+      "second": {
+        "marked": "Viele [Arbeitgeber] bezahlen das Ticket für Bus und Bahn.",
+        "tr": "Birçok işveren otobüs ve tren biletini ödüyor.",
+        "en": "Many employers pay for bus and train tickets."
+      },
       "status": "draft"
     },
     {
@@ -130,6 +165,11 @@
       "exampleMarked": "Das [Gehalt] ist nicht hoch, aber die Arbeit macht Spaß.",
       "exampleTr": "Maaş yüksek değil ama iş keyifli.",
       "exampleEn": "The salary isn't high, but the work is fun.",
+      "second": {
+        "marked": "In großen Firmen sind die [Gehälter] oft höher.",
+        "tr": "Büyük şirketlerde maaşlar genelde daha yüksek.",
+        "en": "Salaries are often higher in big companies."
+      },
       "status": "draft"
     },
     {
@@ -144,6 +184,11 @@
       "exampleMarked": "In meinem neuen Beruf [verdiene] ich mehr als früher.",
       "exampleTr": "Yeni mesleğimde eskisinden daha çok kazanıyorum.",
       "exampleEn": "I earn more in my new profession than I used to.",
+      "second": {
+        "marked": "Als Kellner habe ich früher nicht viel [verdient].",
+        "tr": "Eskiden garson olarak pek para kazanmıyordum.",
+        "en": "I didn't earn much when I was a waiter."
+      },
       "status": "draft"
     },
     {
@@ -159,6 +204,11 @@
       "exampleMarked": "Lesen Sie den [Vertrag] in Ruhe durch, bevor Sie ihn unterschreiben.",
       "exampleTr": "Sözleşmeyi imzalamadan önce baştan sona, sakince okuyun.",
       "exampleEn": "Take your time to read through the contract before you sign it.",
+      "second": {
+        "marked": "Die [Verträge] liegen fertig auf Ihrem Schreibtisch.",
+        "tr": "Sözleşmeler hazır, masanızın üstünde duruyor.",
+        "en": "The contracts are ready on your desk."
+      },
       "status": "draft"
     },
     {
@@ -174,6 +224,11 @@
       "exampleMarked": "Haben Sie schon [Erfahrung] in der Pflege?",
       "exampleTr": "Bakım alanında deneyiminiz var mı?",
       "exampleEn": "Do you already have experience in care work?",
+      "second": {
+        "marked": "Im Praktikum habe ich viele gute [Erfahrungen] gemacht.",
+        "tr": "Stajda çok güzel deneyimler edindim.",
+        "en": "I had many good experiences during my internship."
+      },
       "status": "draft"
     },
     {
@@ -189,6 +244,11 @@
       "exampleMarked": "Meine [Arbeitszeiten] sind flexibel, deshalb kann ich die Kinder abholen.",
       "exampleTr": "Çalışma saatlerim esnek, bu yüzden çocukları ben alabiliyorum.",
       "exampleEn": "My working hours are flexible, so I can pick up the children.",
+      "second": {
+        "marked": "Im Krankenhaus sind die [Arbeitszeiten] oft anstrengend.",
+        "tr": "Hastanede çalışma saatleri çoğu zaman yorucu.",
+        "en": "Working hours at the hospital are often exhausting."
+      },
       "status": "draft"
     },
     {
@@ -204,6 +264,11 @@
       "exampleMarked": "Die [Besprechung] dauert heute länger als geplant.",
       "exampleTr": "Toplantı bugün planlanandan uzun sürüyor.",
       "exampleEn": "The meeting is taking longer than planned today.",
+      "second": {
+        "marked": "Montags haben wir meistens zwei [Besprechungen].",
+        "tr": "Pazartesileri genelde iki toplantımız oluyor.",
+        "en": "We usually have two meetings on Mondays."
+      },
       "status": "draft"
     },
     {
@@ -217,6 +282,11 @@
       "exampleMarked": "Unsere Chefin möchte, dass alle [pünktlich] anfangen.",
       "exampleTr": "Patronumuz herkesin vaktinde başlamasını istiyor.",
       "exampleEn": "Our boss wants everyone to start on time.",
+      "second": {
+        "marked": "Das Geld kommt immer [pünktlich] am Monatsende.",
+        "tr": "Para her ay sonunda tam vaktinde geliyor.",
+        "en": "The money always arrives on time at the end of the month."
+      },
       "status": "draft"
     },
     {
@@ -231,6 +301,11 @@
       "exampleMarked": "Lukas hat sich heute Morgen telefonisch [krankgemeldet].",
       "exampleTr": "Lukas bu sabah telefonla hasta olduğunu bildirdi.",
       "exampleEn": "Lukas phoned this morning to call in sick.",
+      "second": {
+        "marked": "Weil ich Fieber hatte, habe ich mich [krankgemeldet].",
+        "tr": "Ateşim olduğu için işe gelemeyeceğimi bildirdim.",
+        "en": "I called in sick because I had a fever."
+      },
       "status": "draft"
     },
     {
@@ -244,6 +319,11 @@
       "exampleMarked": "Am Mittwoch [habe] ich [frei], da können wir uns treffen.",
       "exampleTr": "Çarşamba günü izinliyim, o zaman buluşabiliriz.",
       "exampleEn": "I have Wednesday off, so we can meet then.",
+      "second": {
+        "marked": "Zwischen Weihnachten und Neujahr [haben] wir alle [frei].",
+        "tr": "Noel ile yılbaşı arasında hepimiz izinliyiz.",
+        "en": "We all have time off between Christmas and New Year."
+      },
       "status": "draft"
     },
     {
@@ -259,6 +339,11 @@
       "exampleMarked": "Im Dezember mussten wir alle viele [Überstunden] machen.",
       "exampleTr": "Aralık ayında hepimiz epey fazla mesai yapmak zorunda kaldık.",
       "exampleEn": "We all had to work a lot of overtime in December.",
+      "second": {
+        "marked": "Für meine [Überstunden] bekomme ich zwei freie Tage.",
+        "tr": "Fazla mesailerim için iki gün izin alıyorum.",
+        "en": "I'm getting two days off for my overtime."
+      },
       "status": "draft"
     },
     {
@@ -274,6 +359,11 @@
       "exampleMarked": "Seit der Geburt ihres Sohnes arbeitet Maria in [Teilzeit].",
       "exampleTr": "Maria, oğlu doğduğundan beri yarı zamanlı çalışıyor.",
       "exampleEn": "Maria has been working part-time since her son was born.",
+      "second": {
+        "marked": "[Teilzeit] passt im Moment gut zu meinem Studium.",
+        "tr": "Yarı zamanlı çalışmak şu an üniversiteyle iyi gidiyor.",
+        "en": "Part-time work fits in well with my studies at the moment."
+      },
       "status": "draft"
     },
     {
@@ -289,6 +379,11 @@
       "exampleMarked": "Meine [Schicht] beginnt um sechs, also muss ich früh ins Bett.",
       "exampleTr": "Vardiyam altıda başlıyor, bu yüzden erken yatmam lazım.",
       "exampleEn": "My shift starts at six, so I have to go to bed early.",
+      "second": {
+        "marked": "In der Fabrik arbeiten wir in drei [Schichten].",
+        "tr": "Fabrikada üç vardiya halinde çalışıyoruz.",
+        "en": "We work in three shifts at the factory."
+      },
       "status": "draft"
     },
     {
@@ -305,6 +400,11 @@
       "exampleMarked": "Die Firma sucht neue [Mitarbeiter] für das Lager.",
       "exampleTr": "Şirket depoda çalışacak yeni elemanlar arıyor.",
       "exampleEn": "The company is looking for new staff for the warehouse.",
+      "second": {
+        "marked": "Die meisten [Mitarbeiter] essen mittags in der Kantine.",
+        "tr": "Çalışanların çoğu öğlen yemekhanede yiyor.",
+        "en": "Most of the staff have lunch in the canteen."
+      },
       "status": "draft"
     },
     {
@@ -319,6 +419,11 @@
       "exampleMarked": "Sie hat [gekündigt], weil der Weg zur Arbeit zu lang war.",
       "exampleTr": "İşe gidip gelmek çok uzun sürdüğü için istifa etti.",
       "exampleEn": "She handed in her notice because the journey to work was too long.",
+      "second": {
+        "marked": "Wir haben den Vertrag mit dem Fitnessstudio [gekündigt].",
+        "tr": "Spor salonuyla olan sözleşmemizi feshettik.",
+        "en": "We cancelled our contract with the gym."
+      },
       "status": "draft"
     },
     {
@@ -332,6 +437,11 @@
       "exampleMarked": "Nachdem die Fabrik geschlossen hatte, war Stefan ein Jahr [arbeitslos].",
       "exampleTr": "Fabrika kapandıktan sonra Stefan bir yıl işsiz kaldı.",
       "exampleEn": "After the factory closed, Stefan was unemployed for a year.",
+      "second": {
+        "marked": "Meine Schwester ist zum Glück nicht mehr [arbeitslos].",
+        "tr": "Neyse ki kız kardeşim artık işsiz değil.",
+        "en": "Luckily, my sister is no longer unemployed."
+      },
       "status": "draft"
     },
     {
@@ -347,6 +457,11 @@
       "exampleMarked": "In welcher [Abteilung] arbeitet dein Bruder eigentlich?",
       "exampleTr": "Sahi, erkek kardeşin hangi bölümde çalışıyor?",
       "exampleEn": "Which department does your brother work in, by the way?",
+      "second": {
+        "marked": "Die beiden [Abteilungen] arbeiten eng zusammen.",
+        "tr": "İki bölüm birbiriyle yakın çalışıyor.",
+        "en": "The two departments work closely together."
+      },
       "status": "draft"
     },
     {
@@ -361,6 +476,11 @@
       "exampleMarked": "Das Restaurant möchte im Sommer zwei Kellner [einstellen].",
       "exampleTr": "Restoran yazın iki garson işe almak istiyor.",
       "exampleEn": "The restaurant wants to hire two waiters in the summer.",
+      "second": {
+        "marked": "Die Bäckerei hat gestern eine neue Verkäuferin [eingestellt].",
+        "tr": "Fırın dün yeni bir satış görevlisi işe aldı.",
+        "en": "The bakery hired a new shop assistant yesterday."
+      },
       "status": "draft"
     },
     {
@@ -375,6 +495,11 @@
       "exampleMarked": "Das sollten wir lieber in Ruhe mit dem Chef [besprechen].",
       "exampleTr": "Bunu patronla sakin sakin konuşsak daha iyi olur.",
       "exampleEn": "We should take the time to talk this through with the boss.",
+      "second": {
+        "marked": "Den Plan für morgen haben wir schon [besprochen].",
+        "tr": "Yarının planını konuştuk bile.",
+        "en": "We have already discussed the plan for tomorrow."
+      },
       "status": "draft"
     },
     {
@@ -388,6 +513,11 @@
       "exampleMarked": "Wir suchen einen [zuverlässigen] Fahrer mit guten Deutschkenntnissen.",
       "exampleTr": "Almancası iyi, güvenilir bir şoför arıyoruz.",
       "exampleEn": "We are looking for a reliable driver with good German.",
+      "second": {
+        "marked": "Mein altes Auto ist immer noch sehr [zuverlässig].",
+        "tr": "Eski arabam hâlâ çok güvenilir.",
+        "en": "My old car is still very reliable."
+      },
       "status": "draft"
     },
     {
@@ -403,6 +533,11 @@
       "exampleMarked": "Als Teamleiterin trägt Katharina viel [Verantwortung].",
       "exampleTr": "Katharina ekip lideri olarak büyük sorumluluk taşıyor.",
       "exampleEn": "As team leader, Katharina has a lot of responsibility.",
+      "second": {
+        "marked": "Wer übernimmt die [Verantwortung] für diesen Fehler?",
+        "tr": "Bu hatanın sorumluluğunu kim üstleniyor?",
+        "en": "Who is taking responsibility for this mistake?"
+      },
       "status": "draft"
     },
     {
@@ -418,6 +553,11 @@
       "exampleMarked": "Während der [Probezeit] habe ich sehr viel gelernt.",
       "exampleTr": "Deneme süresinde çok şey öğrendim.",
       "exampleEn": "I learned a great deal during my probation period.",
+      "second": {
+        "marked": "Manche Firmen haben sehr lange [Probezeiten].",
+        "tr": "Bazı şirketlerde deneme süreleri çok uzun.",
+        "en": "Some companies have very long probation periods."
+      },
       "status": "draft"
     },
     {
@@ -432,6 +572,11 @@
       "exampleMarked": "Wer kann am Samstag meine Aufgaben [übernehmen]?",
       "exampleTr": "Cumartesi günü benim işlerimi kim üstlenebilir?",
       "exampleEn": "Who can take over my tasks on Saturday?",
+      "second": {
+        "marked": "Der Sohn hat das Geschäft von seinem Vater [übernommen].",
+        "tr": "Dükkânı babasından oğlu devraldı.",
+        "en": "The son took over the shop from his father."
+      },
       "status": "draft"
     },
     {
@@ -445,6 +590,11 @@
       "exampleMarked": "Freitags [arbeite] ich meistens [im Homeoffice].",
       "exampleTr": "Cumaları genellikle evden çalışıyorum.",
       "exampleEn": "On Fridays I usually work from home.",
+      "second": {
+        "marked": "Wenn mein Kind krank ist, [arbeite] ich [im Homeoffice].",
+        "tr": "Çocuğum hasta olduğunda evden çalışıyorum.",
+        "en": "When my child is ill, I work from home."
+      },
       "status": "draft"
     },
     {
@@ -458,6 +608,11 @@
       "exampleMarked": "Mein Onkel ist [selbstständig] und hat ein kleines Café.",
       "exampleTr": "Amcam kendi işini yapıyor, küçük bir kafesi var.",
       "exampleEn": "My uncle is self-employed and has a small café.",
+      "second": {
+        "marked": "Sie möchte sich als Friseurin [selbstständig] machen.",
+        "tr": "Kuaför olarak kendi işini kurmak istiyor.",
+        "en": "She wants to start her own business as a hairdresser."
+      },
       "status": "draft"
     },
     {
@@ -473,6 +628,11 @@
       "exampleMarked": "Für diese Stelle braucht man gute [Kenntnisse] in Mathematik.",
       "exampleTr": "Bu iş için iyi matematik bilgisi gerekiyor.",
       "exampleEn": "You need a good knowledge of maths for this job.",
+      "second": {
+        "marked": "Im Abendkurs möchte ich meine [Kenntnisse] in Excel verbessern.",
+        "tr": "Akşam kursunda Excel bilgimi geliştirmek istiyorum.",
+        "en": "I want to improve my Excel skills at an evening class."
+      },
       "status": "draft"
     },
     {
@@ -488,6 +648,11 @@
       "exampleMarked": "Nach [Feierabend] gehe ich oft noch eine Runde spazieren.",
       "exampleTr": "İş çıkışı çoğu zaman biraz yürüyüş yapıyorum.",
       "exampleEn": "After work I often go for a walk.",
+      "second": {
+        "marked": "Im Sommer verbringen wir viele [Feierabende] am See.",
+        "tr": "Yazın iş çıkışlarının çoğunu göl kenarında geçiriyoruz.",
+        "en": "In summer, we spend many evenings after work at the lake."
+      },
       "status": "draft"
     },
     {
@@ -503,6 +668,11 @@
       "exampleMarked": "In unserem [Betrieb] arbeiten Menschen aus zwölf Ländern.",
       "exampleTr": "İşletmemizde on iki ülkeden insan çalışıyor.",
       "exampleEn": "People from twelve countries work in our company.",
+      "second": {
+        "marked": "In unserer Stadt gibt es viele kleine [Betriebe].",
+        "tr": "Şehrimizde çok sayıda küçük işletme var.",
+        "en": "There are many small businesses in our town."
+      },
       "status": "draft"
     },
     {
@@ -517,6 +687,11 @@
       "exampleMarked": "Können Sie mich [vertreten], solange ich im Urlaub bin?",
       "exampleTr": "Ben izindeyken yerime bakabilir misiniz?",
       "exampleEn": "Can you cover for me while I'm on holiday?",
+      "second": {
+        "marked": "Letzte Woche habe ich unsere Chefin [vertreten].",
+        "tr": "Geçen hafta müdürümüzün yerine ben baktım.",
+        "en": "I stood in for our boss last week."
+      },
       "status": "draft"
     },
     {
@@ -533,6 +708,11 @@
       "exampleMarked": "Sprechen Sie zuerst mit Ihrem [Vorgesetzten] über das Problem.",
       "exampleTr": "Sorunu önce amirinizle konuşun.",
       "exampleEn": "Speak to your line manager about the problem first.",
+      "second": {
+        "marked": "Meine [Vorgesetzten] waren mit dem Ergebnis sehr zufrieden.",
+        "tr": "Amirlerim sonuçtan çok memnun kaldı.",
+        "en": "My managers were very happy with the result."
+      },
       "status": "draft"
     },
     {
@@ -547,6 +727,11 @@
       "exampleMarked": "Seit Januar [leitet] eine junge Ingenieurin das Projekt.",
       "exampleTr": "Projeyi ocak ayından beri genç bir mühendis yönetiyor.",
       "exampleEn": "A young engineer has been leading the project since January.",
+      "second": {
+        "marked": "Frau Weber hat die Schule zehn Jahre lang [geleitet].",
+        "tr": "Bayan Weber okulu on yıl boyunca yönetti.",
+        "en": "Ms Weber ran the school for ten years."
+      },
       "status": "draft"
     },
     {
@@ -560,6 +745,11 @@
       "exampleMarked": "Mein Vertrag ist bis Ende September [befristet].",
       "exampleTr": "Sözleşmem süreli, eylül sonunda bitiyor.",
       "exampleEn": "My contract is fixed-term and runs until the end of September.",
+      "second": {
+        "marked": "Ich suche keine [befristete] Stelle, sondern etwas Festes.",
+        "tr": "Süreli bir iş değil, kalıcı bir şey arıyorum.",
+        "en": "I'm not looking for a temporary job but for something permanent."
+      },
       "status": "draft"
     },
     {
@@ -575,6 +765,11 @@
       "exampleMarked": "Mein Vater freut sich darauf, bald in [Rente] zu gehen.",
       "exampleTr": "Babam yakında emekli olmayı dört gözle bekliyor.",
       "exampleEn": "My father is looking forward to retiring soon.",
+      "second": {
+        "marked": "Ab Juli steigen die [Renten] um drei Prozent.",
+        "tr": "Temmuzdan itibaren emekli maaşları yüzde üç artıyor.",
+        "en": "Pensions are going up by three per cent from July."
+      },
       "status": "draft"
     },
     {
@@ -590,6 +785,11 @@
       "exampleMarked": "Viele meiner Kolleginnen in der Fabrik sind in der [Gewerkschaft].",
       "exampleTr": "Fabrikadaki iş arkadaşlarımın birçoğu sendika üyesi.",
       "exampleEn": "Many of my colleagues at the factory are in the union.",
+      "second": {
+        "marked": "Die [Gewerkschaften] fordern mehr Geld für die Busfahrer.",
+        "tr": "Sendikalar otobüs şoförleri için daha fazla para istiyor.",
+        "en": "The unions are demanding more money for bus drivers."
+      },
       "status": "draft"
     }
   ]

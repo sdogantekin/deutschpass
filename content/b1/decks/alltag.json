@@ -24,6 +24,11 @@
       "exampleMarked": "In meinem [Alltag] spreche ich fast nur Deutsch.",
       "exampleTr": "Günlük hayatımda neredeyse sadece Almanca konuşuyorum.",
       "exampleEn": "In my everyday life, I speak almost nothing but German.",
+      "second": {
+        "marked": "Kochen gehört für mich einfach zum [Alltag].",
+        "tr": "Yemek yapmak benim için günlük hayatın bir parçası.",
+        "en": "Cooking is simply part of everyday life for me."
+      },
       "status": "draft"
     },
     {
@@ -38,6 +43,11 @@
       "exampleMarked": "Ich muss nach der Arbeit noch ein paar Sachen [erledigen].",
       "exampleTr": "İşten sonra halletmem gereken birkaç şey daha var.",
       "exampleEn": "I still have to get a few things done after work.",
+      "second": {
+        "marked": "Den Einkauf habe ich heute früh [erledigt].",
+        "tr": "Alışverişi bu sabah hallettim.",
+        "en": "I got the shopping done this morning."
+      },
       "status": "draft"
     },
     {
@@ -53,6 +63,11 @@
       "exampleMarked": "Ich habe dir gestern Abend eine [Nachricht] geschickt.",
       "exampleTr": "Dün akşam sana mesaj attım.",
       "exampleEn": "I sent you a message last night.",
+      "second": {
+        "marked": "Um acht Uhr schaue ich immer die [Nachrichten].",
+        "tr": "Saat sekizde hep haberleri izlerim.",
+        "en": "I always watch the news at eight o'clock."
+      },
       "status": "draft"
     },
     {
@@ -67,6 +82,11 @@
       "exampleMarked": "Kannst du heute die Kinder von der Schule [abholen]?",
       "exampleTr": "Bugün çocukları okuldan alabilir misin?",
       "exampleEn": "Can you pick the children up from school today?",
+      "second": {
+        "marked": "Mein Vater hat mich gestern vom Bahnhof [abgeholt].",
+        "tr": "Dün babam beni gardan aldı.",
+        "en": "My father picked me up from the station yesterday."
+      },
       "status": "draft"
     },
     {
@@ -81,6 +101,11 @@
       "exampleMarked": "Am Wochenende [kümmert] sich mein Mann um das Essen.",
       "exampleTr": "Hafta sonu yemek işiyle eşim ilgileniyor.",
       "exampleEn": "At the weekend, my husband takes care of the food.",
+      "second": {
+        "marked": "Im Urlaub hat sich Jonas um unsere Katze [gekümmert].",
+        "tr": "Biz tatildeyken kedimize Jonas baktı.",
+        "en": "Jonas looked after our cat while we were on holiday."
+      },
       "status": "draft"
     },
     {
@@ -96,6 +121,11 @@
       "exampleMarked": "Bei uns machen alle etwas im [Haushalt].",
       "exampleTr": "Bizde herkes ev işlerinin bir ucundan tutar.",
       "exampleEn": "In our family, everyone does some of the housework.",
+      "second": {
+        "marked": "Fast alle [Haushalte] haben heute eine Waschmaschine.",
+        "tr": "Bugün neredeyse her evde çamaşır makinesi var.",
+        "en": "Almost all households have a washing machine today."
+      },
       "status": "draft"
     },
     {
@@ -110,6 +140,11 @@
       "exampleMarked": "Bevor die Gäste kommen, müssen wir noch [aufräumen].",
       "exampleTr": "Misafirler gelmeden önce ortalığı toplamamız lazım.",
       "exampleEn": "We still have to tidy up before the guests arrive.",
+      "second": {
+        "marked": "Die Kinder haben ihr Zimmer endlich selbst [aufgeräumt].",
+        "tr": "Çocuklar sonunda odalarını kendileri topladı.",
+        "en": "The children have finally tidied their room themselves."
+      },
       "status": "draft"
     },
     {
@@ -123,6 +158,11 @@
       "exampleMarked": "[Sag] mir bitte [Bescheid], wenn du zu Hause bist.",
       "exampleTr": "Eve varınca bana haber ver lütfen.",
       "exampleEn": "Please let me know when you're home.",
+      "second": {
+        "marked": "Hast du der Lehrerin schon [Bescheid gesagt]?",
+        "tr": "Öğretmene haber verdin mi?",
+        "en": "Have you let the teacher know yet?"
+      },
       "status": "draft"
     },
     {
@@ -137,6 +177,11 @@
       "exampleMarked": "[Beeil] dich, der Bus kommt in drei Minuten!",
       "exampleTr": "Acele et, otobüs üç dakika sonra geliyor!",
       "exampleEn": "Hurry up, the bus is coming in three minutes!",
+      "second": {
+        "marked": "Wir haben uns [beeilt], aber der Zug war schon weg.",
+        "tr": "Acele ettik ama tren çoktan gitmişti.",
+        "en": "We hurried, but the train had already left."
+      },
       "status": "draft"
     },
     {
@@ -152,6 +197,11 @@
       "exampleMarked": "Das Geld ist noch nicht auf meinem [Konto].",
       "exampleTr": "Para hâlâ hesabıma geçmedi.",
       "exampleEn": "The money isn't in my account yet.",
+      "second": {
+        "marked": "Wir haben zwei [Konten] bei verschiedenen Banken.",
+        "tr": "Farklı bankalarda iki hesabımız var.",
+        "en": "We have two accounts at different banks."
+      },
       "status": "draft"
     },
     {
@@ -166,6 +216,11 @@
       "exampleMarked": "[Überweisen] Sie den Betrag bitte bis zum Monatsende.",
       "exampleTr": "Lütfen tutarı ay sonuna kadar havale edin.",
       "exampleEn": "Please transfer the amount by the end of the month.",
+      "second": {
+        "marked": "Die Miete habe ich schon gestern [überwiesen].",
+        "tr": "Kirayı daha dün havale ettim.",
+        "en": "I already transferred the rent yesterday."
+      },
       "status": "draft"
     },
     {
@@ -181,6 +236,11 @@
       "exampleMarked": "Die Nachbarin hat das [Paket] für uns angenommen.",
       "exampleTr": "Komşumuz paketi bizim yerimize teslim aldı.",
       "exampleEn": "Our neighbour accepted the parcel for us.",
+      "second": {
+        "marked": "Vor Weihnachten bringt die Post jeden Tag [Pakete].",
+        "tr": "Noel'den önce posta her gün paket getiriyor.",
+        "en": "Before Christmas, the post brings parcels every day."
+      },
       "status": "draft"
     },
     {
@@ -194,6 +254,11 @@
       "exampleMarked": "Ich bin schon [unterwegs] und in zehn Minuten da.",
       "exampleTr": "Yola çıktım bile, on dakikaya oradayım.",
       "exampleEn": "I'm already on my way and will be there in ten minutes.",
+      "second": {
+        "marked": "Am Wochenende sind wir viel mit dem Rad [unterwegs].",
+        "tr": "Hafta sonları sık sık bisikletle dolaşırız.",
+        "en": "At weekends, we're out and about on our bikes a lot."
+      },
       "status": "draft"
     },
     {
@@ -208,6 +273,11 @@
       "exampleMarked": "Ich kann mich nicht zwischen den beiden Farben [entscheiden].",
       "exampleTr": "Bu iki renk arasında karar veremiyorum.",
       "exampleEn": "I can't decide between the two colours.",
+      "second": {
+        "marked": "Sie hat sich für eine Ausbildung zur Köchin [entschieden].",
+        "tr": "Aşçılık eğitimi almaya karar verdi.",
+        "en": "She decided to train as a cook."
+      },
       "status": "draft"
     },
     {
@@ -221,6 +291,11 @@
       "exampleMarked": "Ruf mich bitte zurück, es ist [dringend].",
       "exampleTr": "Beni geri ara lütfen, acil.",
       "exampleEn": "Please call me back, it's urgent.",
+      "second": {
+        "marked": "Ich brauche [dringend] einen neuen Kühlschrank.",
+        "tr": "Acilen yeni bir buzdolabına ihtiyacım var.",
+        "en": "I urgently need a new fridge."
+      },
       "status": "draft"
     },
     {
@@ -236,6 +311,11 @@
       "exampleMarked": "Heute Abend habe ich eine [Verabredung] mit einer alten Freundin.",
       "exampleTr": "Bu akşam eski bir arkadaşımla buluşacağım.",
       "exampleEn": "I'm meeting up with an old friend this evening.",
+      "second": {
+        "marked": "Diese Woche habe ich schon drei [Verabredungen].",
+        "tr": "Bu hafta şimdiden üç buluşmam var.",
+        "en": "I'm already meeting friends three times this week."
+      },
       "status": "draft"
     },
     {
@@ -250,6 +330,11 @@
       "exampleMarked": "Leider muss ich unser Treffen morgen [absagen].",
       "exampleTr": "Maalesef yarınki buluşmamızı iptal etmem gerekiyor.",
       "exampleEn": "Unfortunately, I have to cancel our meeting tomorrow.",
+      "second": {
+        "marked": "Wegen des Regens haben wir das Picknick [abgesagt].",
+        "tr": "Yağmur yüzünden pikniği iptal ettik.",
+        "en": "We cancelled the picnic because of the rain."
+      },
       "status": "draft"
     },
     {
@@ -263,6 +348,11 @@
       "exampleMarked": "[Meiner Meinung nach] ist das keine gute Idee.",
       "exampleTr": "Bence bu iyi bir fikir değil.",
       "exampleEn": "In my opinion, that isn't a good idea.",
+      "second": {
+        "marked": "[Meiner Meinung nach] sollte das Museum kostenlos sein.",
+        "tr": "Bence müze ücretsiz olmalı.",
+        "en": "In my opinion, the museum should be free."
+      },
       "status": "draft"
     },
     {
@@ -278,6 +368,11 @@
       "exampleMarked": "Hat jemand einen [Vorschlag] für das Abendessen?",
       "exampleTr": "Akşam yemeği için önerisi olan var mı?",
       "exampleEn": "Does anyone have a suggestion for dinner?",
+      "second": {
+        "marked": "Deine [Vorschläge] für das Fest gefallen mir gut.",
+        "tr": "Kutlama için önerilerin hoşuma gitti.",
+        "en": "I like your suggestions for the party."
+      },
       "status": "draft"
     },
     {
@@ -293,6 +388,11 @@
       "exampleMarked": "Häng bitte die [Wäsche] auf, bevor du gehst.",
       "exampleTr": "Çıkmadan önce çamaşırları as lütfen.",
       "exampleEn": "Please hang up the washing before you go.",
+      "second": {
+        "marked": "Bei diesem Wetter trocknet die [Wäsche] sehr schnell.",
+        "tr": "Bu havada çamaşırlar çok çabuk kuruyor.",
+        "en": "Laundry dries very quickly in this weather."
+      },
       "status": "draft"
     },
     {
@@ -308,6 +408,11 @@
       "exampleMarked": "Nach der Party stand überall schmutziges [Geschirr].",
       "exampleTr": "Partiden sonra her yer bulaşık doluydu.",
       "exampleEn": "After the party, there were dirty dishes everywhere.",
+      "second": {
+        "marked": "Stell das saubere [Geschirr] bitte in den Schrank.",
+        "tr": "Temiz tabakları dolaba koy lütfen.",
+        "en": "Please put the clean dishes in the cupboard."
+      },
       "status": "draft"
     },
     {
@@ -321,6 +426,11 @@
       "exampleMarked": "Wir telefonieren [regelmäßig] mit unseren Verwandten in Polen.",
       "exampleTr": "Polonya'daki akrabalarımızla düzenli olarak telefonda konuşuyoruz.",
       "exampleEn": "We regularly talk to our relatives in Poland on the phone.",
+      "second": {
+        "marked": "Wer [regelmäßig] übt, macht weniger Fehler.",
+        "tr": "Düzenli alıştırma yapan daha az hata yapar.",
+        "en": "If you practise regularly, you make fewer mistakes."
+      },
       "status": "draft"
     },
     {
@@ -336,6 +446,11 @@
       "exampleMarked": "Zum Glück hat die [Versicherung] das neue Fenster bezahlt.",
       "exampleTr": "Neyse ki yeni pencerenin parasını sigorta ödedi.",
       "exampleEn": "Luckily, the insurance paid for the new window.",
+      "second": {
+        "marked": "Welche [Versicherungen] braucht man in Deutschland wirklich?",
+        "tr": "Almanya'da hangi sigortalar gerçekten gerekli?",
+        "en": "Which insurance policies do you really need in Germany?"
+      },
       "status": "draft"
     },
     {
@@ -350,6 +465,11 @@
       "exampleMarked": "An das Wetter hier habe ich mich langsam [gewöhnt].",
       "exampleTr": "Buranın havasına yavaş yavaş alıştım.",
       "exampleEn": "I have slowly got used to the weather here.",
+      "second": {
+        "marked": "Unsere Tochter hat sich schnell an die Kita [gewöhnt].",
+        "tr": "Kızımız kreşe çabuk alıştı.",
+        "en": "Our daughter got used to nursery quickly."
+      },
       "status": "draft"
     },
     {
@@ -365,6 +485,11 @@
       "exampleMarked": "Tee vor dem Frühstück ist eine alte [Gewohnheit] von mir.",
       "exampleTr": "Kahvaltıdan önce çay içmek eski bir alışkanlığım.",
       "exampleEn": "Tea before breakfast is an old habit of mine.",
+      "second": {
+        "marked": "Alte [Gewohnheiten] kann man nur langsam ändern.",
+        "tr": "Eski alışkanlıklar ancak yavaş yavaş değişir.",
+        "en": "Old habits only change slowly."
+      },
       "status": "draft"
     },
     {
@@ -381,6 +506,11 @@
       "exampleMarked": "Zur Hochzeit kamen [Verwandte] aus der ganzen Welt.",
       "exampleTr": "Düğüne dünyanın her yerinden akrabalar geldi.",
       "exampleEn": "Relatives from all over the world came to the wedding.",
+      "second": {
+        "marked": "An den Feiertagen besuchen wir unsere [Verwandten].",
+        "tr": "Bayramlarda akrabalarımızı ziyaret ederiz.",
+        "en": "We visit our relatives on public holidays."
+      },
       "status": "draft"
     },
     {
@@ -395,6 +525,11 @@
       "exampleMarked": "Kann ich mir bis morgen deine Bohrmaschine [ausleihen]?",
       "exampleTr": "Matkabını yarına kadar ödünç alabilir miyim?",
       "exampleEn": "Can I borrow your drill until tomorrow?",
+      "second": {
+        "marked": "Das Buch habe ich in der Bibliothek [ausgeliehen].",
+        "tr": "Kitabı kütüphaneden ödünç aldım.",
+        "en": "I borrowed the book from the library."
+      },
       "status": "draft"
     },
     {
@@ -410,6 +545,11 @@
       "exampleMarked": "Gibt es hier in der Nähe einen [Geldautomaten]?",
       "exampleTr": "Buralarda bir bankamatik var mı?",
       "exampleEn": "Is there a cash machine near here?",
+      "second": {
+        "marked": "Am Bahnhof stehen drei [Geldautomaten] neben dem Eingang.",
+        "tr": "Garda girişin yanında üç bankamatik var.",
+        "en": "There are three cash machines next to the station entrance."
+      },
       "status": "draft"
     },
     {
@@ -424,6 +564,11 @@
       "exampleMarked": "Tut mir leid, dass ich zu spät komme, ich habe [verschlafen].",
       "exampleTr": "Geç kaldığım için özür dilerim, uyuyakalmışım.",
       "exampleEn": "Sorry I'm late, I overslept.",
+      "second": {
+        "marked": "Am Montag hat die ganze Familie [verschlafen].",
+        "tr": "Pazartesi günü bütün aile uyuyakaldı.",
+        "en": "The whole family overslept on Monday."
+      },
       "status": "draft"
     },
     {
@@ -439,6 +584,11 @@
       "exampleMarked": "Stell den [Wecker] lieber auf halb sieben.",
       "exampleTr": "Saati altı buçuğa kursan daha iyi olur.",
       "exampleEn": "You'd better set the alarm clock for half past six.",
+      "second": {
+        "marked": "Vor einer Reise stelle ich immer zwei [Wecker].",
+        "tr": "Yolculuktan önce hep iki çalar saat kurarım.",
+        "en": "I always set two alarm clocks before a trip."
+      },
       "status": "draft"
     },
     {
@@ -452,6 +602,11 @@
       "exampleMarked": "[Mach] dir keine [Sorgen], wir finden eine Lösung.",
       "exampleTr": "Merak etme, bir çözüm buluruz.",
       "exampleEn": "Don't worry, we'll find a solution.",
+      "second": {
+        "marked": "Meine Mutter [macht] sich immer zu viele [Sorgen].",
+        "tr": "Annem hep fazla endişeleniyor.",
+        "en": "My mother always worries too much."
+      },
       "status": "draft"
     },
     {
@@ -466,6 +621,11 @@
       "exampleMarked": "Meine Kinder [streiten] sich jeden Tag um das Tablet.",
       "exampleTr": "Çocuklarım her gün tablet yüzünden kavga ediyor.",
       "exampleEn": "My children argue over the tablet every day.",
+      "second": {
+        "marked": "Früher haben wir uns oft über Geld [gestritten].",
+        "tr": "Eskiden para yüzünden sık sık tartışırdık.",
+        "en": "We used to argue about money a lot."
+      },
       "status": "draft"
     },
     {
@@ -481,6 +641,11 @@
       "exampleMarked": "Zu meiner großen Schwester habe ich eine enge [Beziehung].",
       "exampleTr": "Ablamla aramızda yakın bir ilişki var.",
       "exampleEn": "I have a close relationship with my older sister.",
+      "second": {
+        "marked": "Gute [Beziehungen] zu den Nachbarn sind mir wichtig.",
+        "tr": "Komşularla iyi ilişkiler benim için önemli.",
+        "en": "Good relationships with the neighbours are important to me."
+      },
       "status": "draft"
     },
     {
@@ -494,6 +659,11 @@
       "exampleMarked": "[Inzwischen] kennt Monika fast alle Leute im Viertel.",
       "exampleTr": "Monika artık mahalledeki neredeyse herkesi tanıyor.",
       "exampleEn": "By now, Monika knows almost everyone in the neighbourhood.",
+      "second": {
+        "marked": "Ich koche, und du deckst [inzwischen] den Tisch.",
+        "tr": "Ben yemek yapayım, sen de bu arada sofrayı kur.",
+        "en": "I'll cook, and you set the table in the meantime."
+      },
       "status": "draft"
     },
     {
@@ -509,6 +679,11 @@
       "exampleMarked": "Mit kleinen Kindern braucht man viel [Geduld].",
       "exampleTr": "Küçük çocuklarla çok sabırlı olmak gerekiyor.",
       "exampleEn": "You need a lot of patience with small children.",
+      "second": {
+        "marked": "Nach einer Stunde im Stau verlor er die [Geduld].",
+        "tr": "Trafikte bir saat bekleyince sabrı tükendi.",
+        "en": "After an hour in the traffic jam, he lost his patience."
+      },
       "status": "draft"
     },
     {
@@ -524,6 +699,11 @@
       "exampleMarked": "Der Schlüssel lag die ganze Zeit im [Briefkasten].",
       "exampleTr": "Anahtar başından beri posta kutusundaymış.",
       "exampleEn": "The key was in the letterbox the whole time.",
+      "second": {
+        "marked": "In Deutschland sind die [Briefkästen] der Post gelb.",
+        "tr": "Almanya'da postanenin posta kutuları sarıdır.",
+        "en": "In Germany, public postboxes are yellow."
+      },
       "status": "draft"
     },
     {
@@ -539,6 +719,11 @@
       "exampleMarked": "Nimm lieber einen [Regenschirm] mit, es soll regnen.",
       "exampleTr": "Yanına şemsiye alsan iyi olur, yağmur yağacakmış.",
       "exampleEn": "You'd better take an umbrella, it's supposed to rain.",
+      "second": {
+        "marked": "Im Bus bleiben oft [Regenschirme] liegen.",
+        "tr": "Otobüste sık sık şemsiye unutuluyor.",
+        "en": "Umbrellas often get left behind on the bus."
+      },
       "status": "draft"
     },
     {
@@ -554,6 +739,11 @@
       "exampleMarked": "Wegen des [Gewitters] sind wir den ganzen Abend zu Hause geblieben.",
       "exampleTr": "Fırtına yüzünden bütün akşam evde kaldık.",
       "exampleEn": "We stayed at home all evening because of the thunderstorm.",
+      "second": {
+        "marked": "Im Sommer gibt es hier oft starke [Gewitter].",
+        "tr": "Yazın burada sık sık şiddetli gök gürültülü fırtınalar olur.",
+        "en": "There are often heavy thunderstorms here in summer."
+      },
       "status": "draft"
     },
     {
@@ -569,6 +759,11 @@
       "exampleMarked": "Das war nur ein [Missverständnis], niemand ist dir böse.",
       "exampleTr": "Sadece bir yanlış anlaşılma oldu, kimse sana kızgın değil.",
       "exampleEn": "It was just a misunderstanding, nobody is angry with you.",
+      "second": {
+        "marked": "Am Telefon gibt es leicht [Missverständnisse].",
+        "tr": "Telefonda kolayca yanlış anlaşılmalar olur.",
+        "en": "Misunderstandings happen easily on the phone."
+      },
       "status": "draft"
     },
     {
@@ -582,6 +777,11 @@
       "exampleMarked": "Heute dürft ihr [ausnahmsweise] bis zehn Uhr fernsehen.",
       "exampleTr": "Bugün bir seferlik saat ona kadar televizyon izleyebilirsiniz.",
       "exampleEn": "Just this once, you can watch TV until ten today.",
+      "second": {
+        "marked": "Darf ich heute [ausnahmsweise] früher gehen?",
+        "tr": "Bugün bir seferlik daha erken çıkabilir miyim?",
+        "en": "May I leave early today, just this once?"
+      },
       "status": "draft"
     }
   ]

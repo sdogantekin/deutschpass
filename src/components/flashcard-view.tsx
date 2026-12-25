@@ -1,12 +1,12 @@
-import type { ReactNode, Ref } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { useLocation } from "react-router";
 import type { Card } from "../b1/card";
 import { useT } from "../i18n";
-import { languageFromPath } from "../i18n/language";
+import { languageFromPath, type Language } from "../i18n/language";
 
 const EXAMPLES = { tr: "exampleTr", en: "exampleEn" } as const;
 
-/** One card (D38). The back also shows the German side. */
+/** One card (D38, D63). The back also shows the German side. */
 export function FlashcardView({
   card,
   deckTitle,
@@ -28,6 +28,7 @@ export function FlashcardView({
 }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
+  const formsId = useId();
 
   return (
     // As high as the screen allows, so that the buttons stay in place.
@@ -57,43 +58,52 @@ export function FlashcardView({
             </span>
           )}
         </span>{" "}
-        <GermanSide card={card} centered={!flipped} />
+        <GermanSide card={card} flipped={flipped} formsId={formsId} />
       </h2>
       {flipped && (
         <div className="mt-3 border-t border-line pt-3 low-wide:mt-0 low-wide:flex-1 low-wide:border-t-0 low-wide:border-l low-wide:pt-0 low-wide:pl-4">
           <h3
             ref={backRef}
             tabIndex={-1}
+            // The focus skips the past forms, which are new on the back.
+            aria-describedby={card.forms && formsId}
             className="text-xl font-bold outline-none"
           >
             <span className="sr-only">{t("pages.deck.meaning")}:</span>{" "}
             <span lang={language}>{card[language]}</span>
           </h3>
-          {card.forms && (
-            <p className="mt-1">
-              <WordForm label={t("pages.deck.past")}>{card.forms}</WordForm>
-            </p>
-          )}
-          <p lang="de" className="mt-3">
-            <Example>{card.exampleMarked}</Example>
-          </p>
-          <p lang={language} className="mt-1 text-sm text-muted">
+          <Example marked={card.exampleMarked} language={language}>
             {card[EXAMPLES[language]]}
-          </p>
+          </Example>
+          <Example marked={card.second.marked} language={language}>
+            {card.second[language]}
+          </Example>
         </div>
       )}
     </article>
   );
 }
 
-/** Only spans, because it is part of a heading. */
-function GermanSide({ card, centered }: { card: Card; centered: boolean }) {
+/**
+ * Only spans, because it is part of a heading. The past forms are only on the back,
+ * with their German names.
+ */
+function GermanSide({
+  card,
+  flipped,
+  formsId,
+}: {
+  card: Card;
+  flipped: boolean;
+  formsId: string; // for the past forms
+}) {
   const t = useT();
-  const { article, de, plural, only, feminine } = card;
+  const { article, de, plural, only, feminine, forms } = card;
+  const [preterite, perfect] = forms?.split(", ") ?? [];
 
   return (
     <span
-      className={`flex flex-1 flex-col justify-center pt-2 ${centered ? "text-center" : ""}`}
+      className={`flex flex-1 flex-col pt-2 ${flipped ? "" : "justify-center text-center"}`}
     >
       <span
         lang="de"
@@ -110,35 +120,77 @@ function GermanSide({ card, centered }: { card: Card; centered: boolean }) {
         </span>
       )}{" "}
       {plural && (
-        <span className="mt-1">
+        <WordForms isTable={flipped}>
           <WordForm label={t("pages.deck.plural")}>{`die ${plural}`}</WordForm>
-        </span>
+        </WordForms>
       )}
       {only && (
         <span className="mt-1 text-sm text-muted">
           {t(`pages.deck.only.${only}`)}
         </span>
       )}
+      {flipped && forms && (
+        <WordForms isTable id={formsId}>
+          <WordForm label={<span lang="de">{t("pages.deck.forms.preterite")}</span>}>{preterite}</WordForm>{" "}
+          <WordForm label={<span lang="de">{t("pages.deck.forms.perfect")}</span>}>{perfect}</WordForm>
+        </WordForms>
+      )}
     </span>
   );
 }
 
-/** The word of the card stands in square brackets and is shown in bold (D44). */
-function Example({ children }: { children: string }) {
-  // split() with one capture group puts the marks at the odd positions.
-  return children
-    .split(/\[([^\]]*)\]/)
-    .map((part, index) => (index % 2 === 1 ? <b key={index}>{part}</b> : part));
+function WordForms({
+  isTable,
+  id,
+  children,
+}: {
+  isTable: boolean;
+  id?: string;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      id={id}
+      className={`mt-1 ${isTable ? "grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3" : ""}`}
+    >
+      {children}
+    </span>
+  );
 }
 
 /** Another German form of the word, after a small label. */
-function WordForm({ label, children }: { label: string; children: ReactNode }) {
+function WordForm({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <>
-      <span className="mr-1 text-sm text-muted">{label}</span>{" "}
+      <span className="text-sm text-muted">{label}</span>{" "}
       <span lang="de" className="hyphens-auto">
         {children}
       </span>
+    </>
+  );
+}
+
+/** The word of the card stands in square brackets and is shown in bold (D44). */
+function Example({
+  marked,
+  language,
+  children,
+}: {
+  marked: string;
+  language: Language;
+  children: string; // the translation
+}) {
+  return (
+    <>
+      <p lang="de" className="mt-3">
+        {/* split() with one capture group puts the marks at the odd positions. */}
+        {marked
+          .split(/\[([^\]]*)\]/)
+          .map((part, index) => (index % 2 === 1 ? <b key={index}>{part}</b> : part))}
+      </p>
+      <p lang={language} className="mt-0.5 text-sm text-muted">
+        {children}
+      </p>
     </>
   );
 }

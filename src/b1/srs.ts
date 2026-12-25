@@ -5,7 +5,7 @@ import type { CardProgress } from "../progress/progress";
 import type { Rating } from "./card";
 
 /** Days until a card is due again, for box 1 to 5. */
-export const INTERVALS = [1, 3, 7, 14, 30] as const;
+const INTERVALS = [1, 3, 7, 14, 30] as const;
 
 const KNOWN_FROM_BOX = 4;
 

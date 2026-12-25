@@ -115,7 +115,7 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
   );
   expect(article().textContent).not.toContain("Cards finished");
   expect(document.activeElement).toBe(heading());
-  expect(screen.queryByRole("button", { name: /^Not yet/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: "No" })).toBeNull();
   expect(document.querySelector("article")!.textContent).not.toMatch(
     /invented word|erfundenes/,
   );
@@ -129,17 +129,17 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
   );
   expect(screen.getByText("This is an invented word.").lang).toBe("en");
   expect(
-    within(screen.getByRole("group", { name: "Did you know the meaning?" }))
+    within(screen.getByRole("group", { name: "Did you know it?" }))
       .getAllByRole("button")
       .map(({ textContent }) => textContent),
   ).toEqual([
-    "Not yet soon again soon",
-    "Hard 7 days again in 7 days",
-    "Knew it 14 days again in 14 days",
-    "Easy 30 days again in 30 days",
+    "No",
+    "Hard",
+    "Yes",
+    "Easy",
   ]);
 
-  await press(/^Knew it/);
+  await press("Yes");
   expect(saved().cards["eins-002"]).toEqual({ box: 4, due: "2026-03-24" });
   expect(events().at(-1)).toEqual([
     "flashcard_rated",
@@ -149,7 +149,7 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
   expect(cardText()).toMatch(/^Cards finished: 1 of 3\. .*eins-001/);
 
   await press("Show answer");
-  await press(/^Not yet/);
+  await press("No");
   expect(saved().cards["eins-001"]).toEqual({ box: 1, due: "2026-03-11" });
   expect(events().at(-1)).toEqual([
     "flashcard_rated",
@@ -158,7 +158,7 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
   expect(cardText()).toMatch(/^Cards finished: 1 of 3\. .*eins-003/);
 
   await press("Show answer");
-  await press(/^Easy/);
+  await press("Easy");
   expect(events()).toHaveLength(4);
 
   // The repeat: no event for the rating, and it is saved as Again.
@@ -166,13 +166,12 @@ test("a whole session: events, saved ratings, focus, progress, and report", asyn
     /^Cards finished: 2 of 3\. You are repeating this card\. .*eins-001/,
   );
   await press("Show answer");
-  expect(button(/^Easy/).textContent).toBe("Easy tomorrow again tomorrow");
-  await press(/^Not yet/);
+  await press("No");
   expect(events()).toHaveLength(4);
   expect(cardText()).toMatch(/^Cards finished: 2 of 3\./);
   await press("Show answer");
   wait(500);
-  await press(/^Easy/);
+  await press("Easy");
   expect(saved().cards["eins-001"]).toEqual({ box: 1, due: "2026-03-11" });
   expect(saved().cardDay).toEqual({ day: TODAY, newCards: 2, streak: 1 });
   expect(events().slice(4)).toEqual([
@@ -258,13 +257,13 @@ test.each<[string, Partial<Card>, string[], string[]]>([
   for (const note of notes) {
     expect(within(heading()).getByText(note).closest("[lang=de]")).toBeNull();
   }
-  expect(screen.queryByText("testete, hat getestet")).toBeNull();
+  expect(article().textContent).not.toMatch(/testete|getestet|Präteritum|Perfekt/);
 
   await press("Show answer");
   if (card.forms) {
-    const forms = screen.getByText(card.forms);
-    expect(forms.lang).toBe("de");
-    expect(forms.parentElement!.textContent).toBe(`Past tense ${card.forms}`);
+    expect(
+      [...heading().querySelectorAll('[lang="de"]')].map((e) => e.textContent),
+    ).toEqual([...german, "Präteritum", "testete", "Perfekt", "hat getestet"]);
   }
   expect(heading().textContent).toContain(german[0]);
 });
@@ -295,7 +294,7 @@ test("while cards are shown, there is one row on top, and no note about the tran
   checkTop("0 / 3");
   await press("Show answer");
   checkTop("0 / 3");
-  await press(/^Knew it/);
+  await press("Yes");
   checkTop("1 / 3");
 
   // The report has its title again.
@@ -329,7 +328,7 @@ test.each([
   expect(vi.mocked(window.scrollBy).mock.calls).toEqual(scrolls);
 
   vi.mocked(window.scrollTo).mockClear();
-  await press(/^Knew it/);
+  await press("Yes");
   expect(vi.mocked(window.scrollTo).mock.calls).toEqual([[0, 0]]);
   expect(document.activeElement).toBe(heading());
 });
@@ -360,7 +359,7 @@ test("in a round of the hard words too, each card starts at the top", async () =
   await press(/hard word/i);
   expect(top.mock.calls).toEqual([[0, 0]]);
   await press("Show answer");
-  await press(/^Knew it/);
+  await press("Yes");
   expect(back()).toBeNull();
   expect(top.mock.calls).toEqual([[0, 0], [0, 0]]);
 });
@@ -463,7 +462,7 @@ test("a key acts once when a button has the focus", async () => {
   expect(back()).not.toBeNull();
 
   // Space on a focused rating button chooses this rating.
-  button(/^Hard/).focus();
+  button("Hard").focus();
   await user.keyboard(" ");
   expect(events().at(-1)![1]).toMatchObject({ rating: "hard" });
   expect(back()).toBeNull();
@@ -471,7 +470,7 @@ test("a key acts once when a button has the focus", async () => {
 
   button("Show answer").focus();
   await user.keyboard("{Enter}");
-  button(/^Hard/).focus();
+  button("Hard").focus();
   await user.keyboard("1");
   expect(events()).toHaveLength(3);
   expect(events().at(-1)![1]).toMatchObject({ rating: "again" });
@@ -500,7 +499,7 @@ test("a click on the card shows the answer, but never turns it back or rates it"
   expect(events()).toHaveLength(1);
 
   // The next card shows its front, and the click works again.
-  await press(/^Knew it/);
+  await press("Yes");
   expect(back()).toBeNull();
   wait();
   await user.click(article());
@@ -544,7 +543,7 @@ test.each([
   expect(localStorage.getItem(KEY)).toBeNull();
 
   wait();
-  fireEvent.click(button(/^Knew it/), { detail: 1 });
+  fireEvent.click(button("Yes"), { detail: 1 });
   second(article());
   expect(back()).toBeNull();
   expect(Object.keys(saved().cards)).toHaveLength(1);
@@ -584,13 +583,13 @@ test.each([
   }
   expect(localStorage.getItem(KEY)).toBeNull();
 
-  first(/^Not yet/);
+  first("No");
   fireEvent.click(button("Show answer"), { detail });
   expect(back()).toBeNull();
   expect(events()).toHaveLength(2);
 
   first("Show answer");
-  first(/^Knew it/);
+  first("Yes");
   fireEvent.click(button("Practice the hard word again"), { detail });
   // Also a link of the footer can be under the finger now.
   for (const name of ["See all decks", "About"]) {
@@ -601,12 +600,21 @@ test.each([
   expect(events()).toHaveLength(3);
 });
 
+test("the next card is a new element, so a turn that still runs ends with its card", async () => {
+  await open();
+  await press(START);
+  await press("Show answer");
+  const first = article();
+  await press("Yes");
+  expect(article()).not.toBe(first);
+});
+
 test("a double click on a rating rates only one card", async () => {
   await open();
   await press(START);
   await press("Show answer");
   wait();
-  await user.dblClick(button(/^Knew it/));
+  await user.dblClick(button("Yes"));
   expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
   expect(events()).toHaveLength(2);
   expect(back()).toBeNull();
@@ -859,7 +867,7 @@ test("a language switch keeps the flipped card, the session, and the focus", asy
   await open();
   await press(START);
   await press("Show answer");
-  await press(/^Knew it/);
+  await press("Yes");
   await press("Show answer");
   const sent = events().length;
   wait();
@@ -872,14 +880,14 @@ test("a language switch keeps the flipped card, the session, and the focus", asy
   expect(back()!.textContent).toBe("Anlamı: uydurma kelime");
   expect(screen.getByText("Bu uydurma bir kelime.").lang).toBe("tr");
   expect(
-    within(screen.getByRole("group", { name: "Anlamını bildin mi?" }))
+    within(screen.getByRole("group", { name: "Bildin mi?" }))
       .getAllByRole("button")
       .map(({ textContent }) => textContent),
   ).toEqual([
-    "Bilemedim birazdan birazdan tekrar",
-    "Zor yarın yarın tekrar",
-    "Bildim 3 gün 3 gün sonra tekrar",
-    "Kolay 7 gün 7 gün sonra tekrar",
+    "Hayır",
+    "Zor",
+    "Evet",
+    "Kolay",
   ]);
   expect(document.activeElement!.textContent).toBe("Türkçe");
   expect(events().slice(sent).map(([name]) => name)).toEqual([
@@ -889,7 +897,7 @@ test("a language switch keeps the flipped card, the session, and the focus", asy
   // The focus is not on the card.
   await user.keyboard("3");
   expect(Object.keys(saved().cards)).toEqual(["eins-001"]);
-  await press(/^Bildim/);
+  await press("Evet");
   expect(Object.keys(saved().cards)).toEqual(["eins-001", "eins-002"]);
 });
 
@@ -921,7 +929,7 @@ test("a double tap on the link to the deck does not rate its flipped card", asyn
   fireEvent.click(screen.getByRole("link", { name: "Bread & butter" }), {
     detail: 1,
   });
-  const good = await screen.findByRole("button", { name: /^Knew it/ });
+  const good = await screen.findByRole("button", { name: "Yes" });
   wait(150);
   fireEvent.click(good, { detail: 1 });
   expect(localStorage.getItem(KEY)).toBeNull();

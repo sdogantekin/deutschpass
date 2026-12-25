@@ -314,7 +314,7 @@ type M2Events = {
 - Never send the word, the translation, the due date, the streak, the saved `newCardLimit` of older versions, the cards per day or the week (M2c), or `startedAt`.
 
 ### One session: one start, at most one completion
-"Again", "Hard", "Good", and "Easy" stand for the values of `rating`. The names on the buttons are in the i18n files. They became shorter with D62, the values did not change.
+"Again", "Hard", "Good", and "Easy" stand for the values of `rating`. The names on the buttons are in the i18n files. Since D63, "again" is the answer "No" and "good" is "Yes" to the question whether the user knew the word. The values did not change.
 
 | Situation | Event |
 |-----------|-------|

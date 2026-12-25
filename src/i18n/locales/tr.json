@@ -396,23 +396,16 @@
         "plural": "Yalnızca çoğul"
       },
       "meaning": "Anlamı",
-      "past": "Geçmiş zaman",
-      "question": "Anlamını bildin mi?",
-      "ratings": {
-        "again": "Bilemedim",
-        "hard": "Zor",
-        "good": "Bildim",
-        "easy": "Kolay"
+      "forms": {
+        "preterite": "Präteritum",
+        "perfect": "Perfekt"
       },
-      "back": {
-        "session": "birazdan tekrar",
-        "tomorrow": "yarın tekrar",
-        "days": "{{number}} gün sonra tekrar",
-        "short": {
-          "session": "birazdan",
-          "tomorrow": "yarın",
-          "days": "{{number}} gün"
-        }
+      "question": "Bildin mi?",
+      "ratings": {
+        "again": "Hayır",
+        "hard": "Zor",
+        "good": "Evet",
+        "easy": "Kolay"
       },
       "report": {
         "heading": "Çalışma bitti",
@@ -434,8 +427,6 @@
         "start_one": "Zorlandığın kelimeyi tekrar et",
         "start_other": "Zorlandığın {{count}} kelimeyi tekrar et",
         "note": "Bu sadece alıştırma. Kartların tekrar günleri değişmez.",
-        "again": "bu turda tekrar",
-        "good": "bu tur için tamam",
         "done": "Alıştırma bitti",
         "words_one": "Zorlandığın kelimeyi tekrar ettin. Tekrar günü değişmedi.",
         "words_other": "Zorlandığın {{count}} kelimeyi tekrar ettin. Tekrar günleri değişmedi.",

@@ -17,13 +17,13 @@ import {
 import { ALL_CARDS } from "../b1/decks";
 import { cardsForToday } from "../b1/selection";
 import {
-  daysUntilBack,
   nextStep,
   sessionProgress,
   sessionReport,
 } from "../b1/session-view";
 import { useT } from "../i18n";
 import { changeAndFocus } from "../lib/change-and-focus";
+import { startTurn } from "../lib/turn";
 import type { CardProgress, Progress } from "../progress";
 import { BackLink } from "./back-link";
 import { FlashcardView } from "./flashcard-view";
@@ -61,6 +61,7 @@ export function FlashcardSession({
   const progress = sessionProgress(session);
 
   function handleFlip() {
+    const turn = startTurn(heading.current!.closest("article")!);
     // Focus on the back makes screen readers read it.
     flushSync(flipCard);
     back.current!.focus({ preventScroll: true });
@@ -71,6 +72,7 @@ export function FlashcardSession({
     const hidden = cardEnd + 8 - Math.min(barTop, window.innerHeight);
     const room = back.current!.getBoundingClientRect().top - 8;
     if (hidden > 0 && room > 0) window.scrollBy(0, Math.min(hidden, room));
+    turn?.(); // last, because a turning card has another size
   }
 
   function handleCardClick() {
@@ -166,6 +168,7 @@ export function FlashcardSession({
         </p>
       )}
       <FlashcardView
+        key={session.position} // a card that still turns must not become the next one
         card={card}
         deckTitle={deckTitle}
         // The note is read out only once.
@@ -187,13 +190,7 @@ export function FlashcardSession({
         className="sticky-bar mt-3 bg-page pb-3 low-wide:sticky low-wide:bottom-0 @max-[15.5rem]:static!"
       >
         {session.flipped ? (
-          <RatingButtons
-            practice={practice}
-            daysUntilBack={(rating) =>
-              daysUntilBack(saved, rating, repeat, today)
-            }
-            onRate={handleRate}
-          />
+          <RatingButtons practice={practice} onRate={handleRate} />
         ) : (
           <button
             type="button"

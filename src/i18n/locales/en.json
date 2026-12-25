@@ -396,23 +396,16 @@
         "plural": "Plural only"
       },
       "meaning": "Meaning",
-      "past": "Past tense",
-      "question": "Did you know the meaning?",
-      "ratings": {
-        "again": "Not yet",
-        "hard": "Hard",
-        "good": "Knew it",
-        "easy": "Easy"
+      "forms": {
+        "preterite": "Präteritum",
+        "perfect": "Perfekt"
       },
-      "back": {
-        "session": "again soon",
-        "tomorrow": "again tomorrow",
-        "days": "again in {{number}} days",
-        "short": {
-          "session": "soon",
-          "tomorrow": "tomorrow",
-          "days": "{{number}} days"
-        }
+      "question": "Did you know it?",
+      "ratings": {
+        "again": "No",
+        "hard": "Hard",
+        "good": "Yes",
+        "easy": "Easy"
       },
       "report": {
         "heading": "Session finished",
@@ -420,7 +413,7 @@
         "cards_other": "{{deck}}: {{count}} cards",
         "remembered": "Knew it",
         "hard": "Hard",
-        "again": "Not yet",
+        "again": "Didn't know",
         "hardWords": "Words that were hard for you",
         "tomorrow_zero": "No cards to repeat tomorrow.",
         "tomorrow_one": "{{count}} card to repeat tomorrow.",
@@ -434,8 +427,6 @@
         "start_one": "Practice the hard word again",
         "start_other": "Practice the {{count}} hard words again",
         "note": "This is only practice. It does not change when your cards come back.",
-        "again": "again in this round",
-        "good": "done for this round",
         "done": "Practice finished",
         "words_one": "You practiced the hard word again. Its repeat day did not change.",
         "words_other": "You practiced the {{count}} hard words again. Their repeat days did not change.",

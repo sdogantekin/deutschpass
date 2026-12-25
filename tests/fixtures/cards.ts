@@ -17,6 +17,7 @@ function createCard(deckId: string, number: number): Card {
     exampleMarked: "Das ist ein erfundenes [Wort].",
     exampleTr: "Bu uydurma bir kelime.",
     exampleEn: "This is an invented word.",
+    second: { marked: "Die [Wörter] sind neu.", tr: "Kelimeler yeni.", en: "The words are new." },
     status: "draft",
   };
 }

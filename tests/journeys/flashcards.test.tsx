@@ -212,22 +212,22 @@ test("the mixed session: every deck gets its turn, and due cards come first", as
   expect(await tab.numbers()).toMatchObject({ streak: 2, practiced: 10, due: 0, goal: "5 / 10" });
 });
 
-test("a card comes back on the day its button promised, from new to known", async () => {
+test("a card comes back after the days that belong to the rating, from new to known", async () => {
   const [id] = firstCards("reisen", 1);
   // Over the end of summer time on 25 October and into the next year.
-  const visits: [day: string, dayBefore: string | null, promise: string][] = [
-    ["2026-10-15", null, "Knew it 3 days again in 3 days"],
-    ["2026-10-18", "2026-10-17", "Knew it 7 days again in 7 days"],
-    ["2026-10-25", "2026-10-24", "Knew it 14 days again in 14 days"],
-    ["2026-11-08", "2026-11-07", "Knew it 30 days again in 30 days"],
-    ["2026-12-08", "2026-12-07", "Easy 30 days again in 30 days"],
-    ["2027-01-07", "2027-01-06", "Hard 30 days again in 30 days"],
-    ["2027-02-06", "2027-02-05", "Not yet soon again soon"],
-    ["2027-02-07", "2027-02-06", "Hard tomorrow again tomorrow"],
-    ["2027-02-08", "2027-02-07", "Easy 7 days again in 7 days"],
-    ["2027-02-15", "2027-02-14", "Knew it 14 days again in 14 days"],
+  const visits: [day: string, dayBefore: string | null, rating: Rating][] = [
+    ["2026-10-15", null, "good"],
+    ["2026-10-18", "2026-10-17", "good"],
+    ["2026-10-25", "2026-10-24", "good"],
+    ["2026-11-08", "2026-11-07", "good"],
+    ["2026-12-08", "2026-12-07", "easy"],
+    ["2027-01-07", "2027-01-06", "hard"],
+    ["2027-02-06", "2027-02-05", "again"],
+    ["2027-02-07", "2027-02-06", "hard"],
+    ["2027-02-08", "2027-02-07", "easy"],
+    ["2027-02-15", "2027-02-14", "good"],
   ];
-  for (const [day, dayBefore, promise] of visits) {
+  for (const [day, dayBefore, rating] of visits) {
     if (dayBefore) {
       expect((await visit(`${dayBefore}T23:59:59`)).numbers.due).toBe(0);
       expect((await visit(`${day}T00:00`)).numbers.due).toBe(1);
@@ -235,12 +235,7 @@ test("a card comes back on the day its button promised, from new to known", asyn
     // Late in the evening. The time of the day must not matter.
     const { tab } = await visit(`${day}T23:30`);
     await startDeck(tab, "reisen", dayBefore ? 1 : 0, 10);
-    tab.showAnswer();
-    expect(tab.cardId()).toBe(id);
-    expect(tab.ratingButtons().map((button) => button.textContent)).toContain(promise);
-    const [name] = /^(Knew it|Easy|Hard|Not yet)/.exec(promise)!;
-    // A screen reader hears only the full sentence.
-    tab.press(`${name} ${promise.slice(promise.indexOf("again"))}`);
+    expect(tab.rate(rating)).toEqual([id]);
     expect(Object.keys(saved().cards)).toEqual([id]);
   }
   expect((await visit("2027-02-15T23:45")).numbers).toMatchObject({

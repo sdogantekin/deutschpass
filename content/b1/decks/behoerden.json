@@ -24,6 +24,11 @@
       "exampleMarked": "Ich habe morgen um neun Uhr einen [Termin] beim Bürgeramt.",
       "exampleTr": "Yarın saat dokuzda Bürgeramt'ta randevum var.",
       "exampleEn": "I have an appointment at the citizens' office at nine tomorrow.",
+      "second": {
+        "marked": "Diese Woche sind alle [Termine] vergeben.",
+        "tr": "Bu hafta bütün randevular dolu.",
+        "en": "All appointments are taken this week."
+      },
       "status": "draft"
     },
     {
@@ -39,6 +44,11 @@
       "exampleMarked": "Wenn Sie den [Antrag] online stellen, sparen Sie viel Zeit.",
       "exampleTr": "Başvuruyu internetten yaparsanız çok zaman kazanırsınız.",
       "exampleEn": "If you submit the application online, you save a lot of time.",
+      "second": {
+        "marked": "Im Moment bekommen wir sehr viele [Anträge].",
+        "tr": "Şu an çok fazla başvuru alıyoruz.",
+        "en": "We are getting a lot of applications at the moment."
+      },
       "status": "draft"
     },
     {
@@ -54,6 +64,11 @@
       "exampleMarked": "Könnten Sie mir bitte dieses [Formular] erklären?",
       "exampleTr": "Bana bu formu açıklayabilir misiniz lütfen?",
       "exampleEn": "Could you please explain this form to me?",
+      "second": {
+        "marked": "Die [Formulare] liegen dort drüben auf dem Tisch.",
+        "tr": "Formlar şurada, masanın üstünde.",
+        "en": "The forms are over there on the table."
+      },
       "status": "draft"
     },
     {
@@ -68,6 +83,11 @@
       "exampleMarked": "Markus hat das Formular schon zu Hause [ausgefüllt].",
       "exampleTr": "Markus formu daha evdeyken doldurmuş.",
       "exampleEn": "Markus already filled in the form at home.",
+      "second": {
+        "marked": "Den Fragebogen habe ich in fünf Minuten [ausgefüllt].",
+        "tr": "Anketi beş dakikada doldurdum.",
+        "en": "I filled in the questionnaire in five minutes."
+      },
       "status": "draft"
     },
     {
@@ -83,6 +103,11 @@
       "exampleMarked": "Bringen Sie bitte alle [Unterlagen] zum Termin mit.",
       "exampleTr": "Lütfen bütün belgeleri randevuya getirin.",
       "exampleEn": "Please bring all the documents to your appointment.",
+      "second": {
+        "marked": "Ich sammle alle wichtigen [Unterlagen] in einem Ordner.",
+        "tr": "Bütün önemli belgeleri bir klasörde topluyorum.",
+        "en": "I keep all important documents in one folder."
+      },
       "status": "draft"
     },
     {
@@ -98,6 +123,11 @@
       "exampleMarked": "Am Eingang musste ich meinen [Ausweis] zeigen.",
       "exampleTr": "Girişte kimliğimi göstermem gerekti.",
       "exampleEn": "I had to show my ID at the entrance.",
+      "second": {
+        "marked": "Unsere neuen [Ausweise] sind nächste Woche fertig.",
+        "tr": "Yeni kimliklerimiz gelecek hafta hazır olacak.",
+        "en": "Our new ID cards will be ready next week."
+      },
       "status": "draft"
     },
     {
@@ -112,6 +142,11 @@
       "exampleMarked": "Vergessen Sie nicht, den Antrag auf der letzten Seite zu [unterschreiben].",
       "exampleTr": "Başvurunun son sayfasını imzalamayı unutmayın.",
       "exampleEn": "Don't forget to sign the application on the last page.",
+      "second": {
+        "marked": "Beide Eltern haben die Anmeldung [unterschrieben].",
+        "tr": "Kayıt formunu anne de baba da imzaladı.",
+        "en": "Both parents have signed the registration form."
+      },
       "status": "draft"
     },
     {
@@ -126,6 +161,11 @@
       "exampleMarked": "Sandra möchte für ihre Tochter einen neuen Pass [beantragen].",
       "exampleTr": "Sandra, kızı için yeni pasaport başvurusu yapmak istiyor.",
       "exampleEn": "Sandra would like to apply for a new passport for her daughter.",
+      "second": {
+        "marked": "Nach der Geburt haben wir Kindergeld [beantragt].",
+        "tr": "Doğumdan sonra çocuk parası için başvurduk.",
+        "en": "We applied for child benefit after the birth."
+      },
       "status": "draft"
     },
     {
@@ -139,6 +179,11 @@
       "exampleMarked": "Guten Tag, ich möchte gern [einen Termin vereinbaren].",
       "exampleTr": "İyi günler, randevu almak istiyorum.",
       "exampleEn": "Hello, I would like to make an appointment.",
+      "second": {
+        "marked": "Haben Sie mit Frau Schmidt [einen Termin vereinbart]?",
+        "tr": "Bayan Schmidt'ten randevu aldınız mı?",
+        "en": "Have you made an appointment with Ms Schmidt?"
+      },
       "status": "draft"
     },
     {
@@ -154,6 +199,11 @@
       "exampleMarked": "Nicht jede [Behörde] hat am Nachmittag geöffnet.",
       "exampleTr": "Her resmî daire öğleden sonra açık olmuyor.",
       "exampleEn": "Not every public office is open in the afternoon.",
+      "second": {
+        "marked": "Freitags schließen viele [Behörden] schon mittags.",
+        "tr": "Cumaları birçok resmî daire öğlen kapanıyor.",
+        "en": "Many public offices close at noon on Fridays."
+      },
       "status": "draft"
     },
     {
@@ -168,6 +218,11 @@
       "exampleMarked": "Hast du dich nach dem Umzug schon beim Bürgeramt [angemeldet]?",
       "exampleTr": "Taşındıktan sonra Bürgeramt'ta adres kaydını yaptırdın mı?",
       "exampleEn": "Have you registered at the citizens' office since you moved?",
+      "second": {
+        "marked": "Ich habe mich gestern für einen Schwimmkurs [angemeldet].",
+        "tr": "Dün bir yüzme kursuna kaydoldum.",
+        "en": "I signed up for a swimming course yesterday."
+      },
       "status": "draft"
     },
     {
@@ -183,6 +238,11 @@
       "exampleMarked": "Ich habe nicht gewusst, dass die [Frist] am Montag endet.",
       "exampleTr": "Sürenin pazartesi günü dolacağını bilmiyordum.",
       "exampleEn": "I didn't know that the deadline was on Monday.",
+      "second": {
+        "marked": "Achten Sie bitte genau auf die [Fristen].",
+        "tr": "Lütfen son tarihlere çok dikkat edin.",
+        "en": "Please pay close attention to the deadlines."
+      },
       "status": "draft"
     },
     {
@@ -198,6 +258,11 @@
       "exampleMarked": "Mein [Aufenthaltstitel] läuft im Herbst ab, deshalb brauche ich einen Termin.",
       "exampleTr": "Oturma iznimin süresi sonbaharda doluyor, bu yüzden randevu almam gerekiyor.",
       "exampleEn": "My residence permit expires in the autumn, so I need an appointment.",
+      "second": {
+        "marked": "In Deutschland gibt es verschiedene [Aufenthaltstitel].",
+        "tr": "Almanya'da farklı oturma izinleri var.",
+        "en": "There are different residence permits in Germany."
+      },
       "status": "draft"
     },
     {
@@ -212,6 +277,11 @@
       "exampleMarked": "Kann ich den Antrag auch bei Ihrer Kollegin [abgeben]?",
       "exampleTr": "Başvuruyu iş arkadaşınıza da teslim edebilir miyim?",
       "exampleEn": "Can I also hand the application in to your colleague?",
+      "second": {
+        "marked": "Den Schlüssel habe ich beim Hausmeister [abgegeben].",
+        "tr": "Anahtarı kapıcıya teslim ettim.",
+        "en": "I handed the key in to the caretaker."
+      },
       "status": "draft"
     },
     {
@@ -226,6 +296,11 @@
       "exampleMarked": "Kann man diese Frist um eine Woche [verlängern]?",
       "exampleTr": "Bu süre bir hafta uzatılabilir mi?",
       "exampleEn": "Can this deadline be extended by a week?",
+      "second": {
+        "marked": "Wir haben unseren Urlaub um drei Tage [verlängert].",
+        "tr": "Tatilimizi üç gün uzattık.",
+        "en": "We extended our holiday by three days."
+      },
       "status": "draft"
     },
     {
@@ -241,6 +316,11 @@
       "exampleMarked": "Die [Gebühr] für den neuen Ausweis können Sie mit Karte bezahlen.",
       "exampleTr": "Yeni kimliğin harcını kartla ödeyebilirsiniz.",
       "exampleEn": "You can pay the fee for the new ID by card.",
+      "second": {
+        "marked": "Seit Januar sind die [Gebühren] höher.",
+        "tr": "Ocaktan beri harçlar daha yüksek.",
+        "en": "The fees have been higher since January."
+      },
       "status": "draft"
     },
     {
@@ -254,6 +334,11 @@
       "exampleMarked": "Entschuldigung, wer ist hier für Führerscheine [zuständig]?",
       "exampleTr": "Affedersiniz, burada ehliyet işlerine kim bakıyor?",
       "exampleEn": "Excuse me, who is responsible for driving licences here?",
+      "second": {
+        "marked": "Für Reparaturen im Haus ist der Vermieter [zuständig].",
+        "tr": "Evdeki tamiratlardan ev sahibi sorumlu.",
+        "en": "The landlord is responsible for repairs in the building."
+      },
       "status": "draft"
     },
     {
@@ -267,6 +352,11 @@
       "exampleMarked": "Ihr Ausweis ist nur noch bis März [gültig].",
       "exampleTr": "Kimliğiniz yalnızca mart ayına kadar geçerli.",
       "exampleEn": "Your ID is only valid until March.",
+      "second": {
+        "marked": "Diese Fahrkarte ist den ganzen Tag [gültig].",
+        "tr": "Bu bilet bütün gün geçerli.",
+        "en": "This ticket is valid all day."
+      },
       "status": "draft"
     },
     {
@@ -282,6 +372,11 @@
       "exampleMarked": "Für die Krankenkasse brauche ich eine [Bescheinigung] von meinem Arbeitgeber.",
       "exampleTr": "Sağlık sigortası kurumu için işverenimden bir belge almam gerekiyor.",
       "exampleEn": "I need a certificate from my employer for my health insurance company.",
+      "second": {
+        "marked": "Für die Steuer brauche ich noch zwei [Bescheinigungen].",
+        "tr": "Vergi için iki belgeye daha ihtiyacım var.",
+        "en": "I still need two certificates for my tax return."
+      },
       "status": "draft"
     },
     {
@@ -297,6 +392,11 @@
       "exampleMarked": "Haben Sie einen [Nachweis] über Ihre Deutschkenntnisse dabei?",
       "exampleTr": "Yanınızda Almanca bilginizi gösteren bir belge var mı?",
       "exampleEn": "Do you have proof of your German skills with you?",
+      "second": {
+        "marked": "Ohne [Nachweise] können wir die Kosten nicht übernehmen.",
+        "tr": "Belge olmadan masrafları karşılayamayız.",
+        "en": "We can't cover the costs without proof."
+      },
       "status": "draft"
     },
     {
@@ -312,6 +412,11 @@
       "exampleMarked": "Nach der [Einbürgerung] haben wir mit Freunden gefeiert.",
       "exampleTr": "Vatandaşlığa geçtikten sonra arkadaşlarla kutlama yaptık.",
       "exampleEn": "After our naturalisation, we celebrated with friends.",
+      "second": {
+        "marked": "Letztes Jahr gab es in unserer Stadt viele [Einbürgerungen].",
+        "tr": "Geçen yıl şehrimizde birçok kişi vatandaşlığa geçti.",
+        "en": "There were many naturalisations in our city last year."
+      },
       "status": "draft"
     },
     {
@@ -327,6 +432,11 @@
       "exampleMarked": "Meine Kinder haben die deutsche und die türkische [Staatsangehörigkeit].",
       "exampleTr": "Çocuklarım hem Alman hem de Türk vatandaşı.",
       "exampleEn": "My children have both German and Turkish citizenship.",
+      "second": {
+        "marked": "Viele Menschen in Berlin haben zwei [Staatsangehörigkeiten].",
+        "tr": "Berlin'de birçok insanın iki vatandaşlığı var.",
+        "en": "Many people in Berlin have two citizenships."
+      },
       "status": "draft"
     },
     {
@@ -342,6 +452,11 @@
       "exampleMarked": "Heute habe ich einen Brief von der [Ausländerbehörde] bekommen.",
       "exampleTr": "Bugün yabancılar dairesinden bir mektup aldım.",
       "exampleEn": "I got a letter from the immigration office today.",
+      "second": {
+        "marked": "In großen Städten sind die [Ausländerbehörden] oft voll.",
+        "tr": "Büyük şehirlerde yabancılar daireleri genelde kalabalık.",
+        "en": "Immigration offices in big cities are often crowded."
+      },
       "status": "draft"
     },
     {
@@ -357,6 +472,11 @@
       "exampleMarked": "Auf der zweiten Seite fehlt noch Ihre [Unterschrift].",
       "exampleTr": "İkinci sayfada imzanız hâlâ eksik.",
       "exampleEn": "Your signature is still missing on the second page.",
+      "second": {
+        "marked": "Wir sammeln [Unterschriften] für einen neuen Spielplatz.",
+        "tr": "Yeni bir oyun parkı için imza topluyoruz.",
+        "en": "We're collecting signatures for a new playground."
+      },
       "status": "draft"
     },
     {
@@ -372,6 +492,11 @@
       "exampleMarked": "Gehen Sie bitte mit diesem Zettel zu [Schalter] drei.",
       "exampleTr": "Lütfen bu kâğıtla üç numaralı gişeye gidin.",
       "exampleEn": "Please take this slip to counter three.",
+      "second": {
+        "marked": "Heute sind leider nur zwei [Schalter] geöffnet.",
+        "tr": "Bugün maalesef sadece iki gişe açık.",
+        "en": "Unfortunately, only two counters are open today."
+      },
       "status": "draft"
     },
     {
@@ -386,6 +511,11 @@
       "exampleMarked": "Kann man die Unterlagen auch per Post [einreichen]?",
       "exampleTr": "Belgeler postayla da gönderilebiliyor mu?",
       "exampleEn": "Can you also submit the documents by post?",
+      "second": {
+        "marked": "Den Antrag auf Wohngeld haben wir online [eingereicht].",
+        "tr": "Kira yardımı başvurusunu internetten yaptık.",
+        "en": "We submitted the application for housing benefit online."
+      },
       "status": "draft"
     },
     {
@@ -399,6 +529,11 @@
       "exampleMarked": "Die Dokumente müssen [spätestens] am Freitag bei uns sein.",
       "exampleTr": "Belgelerin en geç cuma günü elimizde olması gerekiyor.",
       "exampleEn": "The documents must reach us by Friday at the latest.",
+      "second": {
+        "marked": "Ich bin [spätestens] um sechs wieder zu Hause.",
+        "tr": "En geç altıda eve dönmüş olurum.",
+        "en": "I'll be back home by six at the latest."
+      },
       "status": "draft"
     },
     {
@@ -414,6 +549,11 @@
       "exampleMarked": "Gestern kam der [Bescheid] über das Kindergeld mit der Post.",
       "exampleTr": "Çocuk parasıyla ilgili karar yazısı dün postayla geldi.",
       "exampleEn": "The decision about the child benefit came in the post yesterday.",
+      "second": {
+        "marked": "Ich hebe alle [Bescheide] vom Amt gut auf.",
+        "tr": "Resmî dairelerden gelen bütün kararları iyi saklarım.",
+        "en": "I keep all official notices in a safe place."
+      },
       "status": "draft"
     },
     {
@@ -427,6 +567,11 @@
       "exampleMarked": "Ihr Antrag ist noch [in Bearbeitung], bitte haben Sie etwas Geduld.",
       "exampleTr": "Başvurunuz hâlâ işlemde, lütfen biraz sabredin.",
       "exampleEn": "Your application is still being processed, please be patient.",
+      "second": {
+        "marked": "Meine Bestellung ist seit drei Tagen [in Bearbeitung].",
+        "tr": "Siparişim üç gündür işlemde.",
+        "en": "They have been working on my order for three days."
+      },
       "status": "draft"
     },
     {
@@ -441,6 +586,11 @@
       "exampleMarked": "Sein Antrag wurde [abgelehnt], weil wichtige Unterlagen gefehlt haben.",
       "exampleTr": "Önemli belgeler eksik olduğu için başvurusu reddedildi.",
       "exampleEn": "His application was rejected because important documents were missing.",
+      "second": {
+        "marked": "Das Angebot war gut, aber er hat es [abgelehnt].",
+        "tr": "Teklif iyiydi ama o reddetti.",
+        "en": "The offer was good, but he refused it."
+      },
       "status": "draft"
     },
     {
@@ -456,6 +606,11 @@
       "exampleMarked": "Sabine hat gegen den Bescheid [Widerspruch] eingelegt.",
       "exampleTr": "Sabine karara itiraz etti.",
       "exampleEn": "Sabine has lodged an objection to the decision.",
+      "second": {
+        "marked": "Gegen die neue Gebühr gab es viele [Widersprüche].",
+        "tr": "Yeni ücrete çok sayıda itiraz geldi.",
+        "en": "There were many objections to the new fee."
+      },
       "status": "draft"
     },
     {
@@ -472,6 +627,11 @@
       "exampleMarked": "Der [Sachbearbeiter] hat mir geduldig erklärt, welche Papiere noch fehlen.",
       "exampleTr": "Dosyama bakan memur hangi belgelerin eksik olduğunu bana sabırla açıkladı.",
       "exampleEn": "The case officer patiently explained to me which papers were still missing.",
+      "second": {
+        "marked": "Zwei [Sachbearbeiter] sind diese Woche krank.",
+        "tr": "Bu hafta iki memur hasta.",
+        "en": "Two case officers are off sick this week."
+      },
       "status": "draft"
     },
     {
@@ -485,6 +645,11 @@
       "exampleMarked": "Könnten Sie mir das bitte [schriftlich] geben?",
       "exampleTr": "Bunu bana yazılı olarak verebilir misiniz lütfen?",
       "exampleEn": "Could you please give me that in writing?",
+      "second": {
+        "marked": "Der [schriftliche] Test dauert ungefähr eine Stunde.",
+        "tr": "Yazılı test yaklaşık bir saat sürüyor.",
+        "en": "The written test takes about an hour."
+      },
       "status": "draft"
     },
     {
@@ -499,6 +664,11 @@
       "exampleMarked": "Ich wollte mich nach dem Stand meines Antrags [erkundigen].",
       "exampleTr": "Başvurumun ne durumda olduğunu sormak istemiştim.",
       "exampleEn": "I wanted to enquire about the status of my application.",
+      "second": {
+        "marked": "Ich habe mich am Telefon nach den Preisen [erkundigt].",
+        "tr": "Telefonda fiyatları sordum.",
+        "en": "I asked about the prices on the phone."
+      },
       "status": "draft"
     },
     {
@@ -514,6 +684,11 @@
       "exampleMarked": "Ziehen Sie bitte eine [Wartenummer] und nehmen Sie Platz.",
       "exampleTr": "Lütfen bir sıra numarası alın ve yerinize oturun.",
       "exampleEn": "Please take a queue number and have a seat.",
+      "second": {
+        "marked": "Die [Wartenummern] stehen dort oben auf dem Bildschirm.",
+        "tr": "Sıra numaraları yukarıdaki ekranda yazıyor.",
+        "en": "The queue numbers are up there on the screen."
+      },
       "status": "draft"
     },
     {
@@ -529,6 +704,11 @@
       "exampleMarked": "Anna hat ihre [Geburtsurkunde] ins Deutsche übersetzen lassen.",
       "exampleTr": "Anna doğum belgesini Almancaya çevirtti.",
       "exampleEn": "Anna had her birth certificate translated into German.",
+      "second": {
+        "marked": "Die [Geburtsurkunden] unserer Kinder liegen im Schrank.",
+        "tr": "Çocuklarımızın doğum belgeleri dolapta.",
+        "en": "Our children's birth certificates are in the cupboard."
+      },
       "status": "draft"
     },
     {
@@ -543,6 +723,11 @@
       "exampleMarked": "Der Mietvertrag fehlt noch, aber ich kann ihn nächste Woche [nachreichen].",
       "exampleTr": "Kira sözleşmesi hâlâ eksik ama haftaya teslim edebilirim.",
       "exampleEn": "The rental contract is still missing, but I can hand it in next week.",
+      "second": {
+        "marked": "Das fehlende Foto habe ich gestern [nachgereicht].",
+        "tr": "Eksik fotoğrafı dün teslim ettim.",
+        "en": "I handed in the missing photo yesterday."
+      },
       "status": "draft"
     },
     {
@@ -557,6 +742,11 @@
       "exampleMarked": "Wo kann ich diese Kopie [beglaubigen] lassen?",
       "exampleTr": "Bu fotokopiyi nerede onaylatabilirim?",
       "exampleEn": "Where can I get this copy certified?",
+      "second": {
+        "marked": "Eine Notarin hat die Unterschrift [beglaubigt].",
+        "tr": "İmzayı bir noter onayladı.",
+        "en": "A notary certified the signature."
+      },
       "status": "draft"
     },
     {
@@ -572,6 +762,11 @@
       "exampleMarked": "Seit letztem Jahr hat Jonas seinen [Wohnsitz] in Leipzig.",
       "exampleTr": "Jonas geçen yıldan beri Leipzig'de ikamet ediyor.",
       "exampleEn": "Jonas has been resident in Leipzig since last year.",
+      "second": {
+        "marked": "Wegen der Arbeit hat sie zwei [Wohnsitze].",
+        "tr": "İşi yüzünden iki ikametgâhı var.",
+        "en": "She has two places of residence because of her job."
+      },
       "status": "draft"
     },
     {
@@ -587,6 +782,11 @@
       "exampleMarked": "Mit einer [Vollmacht] kann meine Schwester die Papiere für mich abholen.",
       "exampleTr": "Kız kardeşim yetki belgesiyle evrakı benim yerime alabilir.",
       "exampleEn": "With an authorisation, my sister can collect the papers for me.",
+      "second": {
+        "marked": "Meine Eltern haben uns beiden [Vollmachten] gegeben.",
+        "tr": "Annemle babam ikimize de vekâletname verdi.",
+        "en": "My parents gave both of us power of attorney."
+      },
       "status": "draft"
     }
   ]

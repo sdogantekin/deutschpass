@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { RATINGS, type Card, type Rating } from "../../src/b1/card";
 import { emptyProgress } from "../../src/progress/progress";
 import { seededRandom } from "../fixtures/random";
-import { DECKS, frontOf, KEY, reload, saved, type Tab } from "./cards";
+import { backOf, DECKS, frontOf, KEY, reload, saved, type Tab } from "./cards";
 
 // Every real card, on the real page. These tests must not name a card or a
 // word, so that a correction of the content never breaks them.
@@ -31,11 +31,15 @@ const PARTS_OF_SPEECH = {
   en: { noun: "Noun", verb: "Verb", adj: "Adjective", adv: "Adverb", phrase: "Phrase", other: "Other" },
   tr: { noun: "İsim", verb: "Fiil", adj: "Sıfat", adv: "Zarf", phrase: "Kalıp", other: "Diğer" },
 };
-/** Before the plural and before the past forms of a verb. */
-const LABELS = { en: ["Plural", "Past tense"], tr: ["Çoğul", "Geçmiş zaman"] };
+const RATING_TEXTS = {
+  en: ["No", "Hard", "Yes", "Easy"],
+  tr: ["Hayır", "Zor", "Evet", "Kolay"],
+};
+const PLURAL = { en: "Plural", tr: "Çoğul" };
 
-const textsIn = (element: Element, language: string) =>
-  [...element.querySelectorAll(`[lang=${language}]`)].map((part) => part.textContent);
+const textsOf = (element: Element, selector: string) =>
+  [...element.querySelectorAll(selector)].map((part) => part.textContent);
+const textsIn = (element: Element, language: string) => textsOf(element, `[lang=${language}]`);
 
 /** The text of the app around the content. The content may have any word, also "null". */
 function textAroundContent(article: Element): string {
@@ -60,18 +64,27 @@ function checkCard(tab: Tab, language: "tr" | "en"): Card {
     expect(around.includes(NOTES[language][only])).toBe(card.only === only);
   }
   expect(around.startsWith(PARTS_OF_SPEECH[language][card.pos])).toBe(true);
-  const [plural, past] = LABELS[language];
   const labels = [...article.querySelectorAll("span")].map((span) => span.textContent);
-  expect(labels.includes(plural)).toBe(card.plural !== undefined);
-  expect(labels.includes(past)).toBe(card.forms !== undefined);
+  expect(labels.includes(PLURAL[language])).toBe(card.plural !== undefined);
   expect(textsIn(article, "de")).toEqual([
-    ...front,
-    ...(card.forms ? [card.forms] : []),
+    ...backOf(card),
     card.exampleDe,
+    card.second.marked.replace(/[[\]]/g, ""),
   ]);
   expect(textsIn(article, language)).toEqual(
-    language === "tr" ? [card.tr, card.exampleTr] : [card.en, card.exampleEn],
+    language === "tr"
+      ? [card.tr, card.exampleTr, card.second.tr]
+      : [card.en, card.exampleEn, card.second.en],
   );
+  // The marked words of both examples are bold, and no bracket is left on the card.
+  const marked = [card.exampleMarked, card.second.marked].map((text) =>
+    [...text.matchAll(/\[(.+?)\]/g)].map(([, word]) => word),
+  );
+  const examples = [...article.querySelectorAll("p[lang=de]")];
+  expect(examples.map((example) => textsOf(example, "b"))).toEqual(marked);
+  expect(article.textContent).not.toMatch(/[[\]]/);
+  // Only the answer, for every box: no days any more (D63).
+  expect(tab.ratingButtons().map((button) => button.textContent)).toEqual(RATING_TEXTS[language]);
   expect(around).not.toMatch(/\b(undefined|null)\b|\{\{|pages\./);
   return card;
 }

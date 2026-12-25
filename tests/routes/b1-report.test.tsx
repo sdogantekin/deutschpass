@@ -123,7 +123,7 @@ test("the report of a deck: first ratings, hard words, and one next step", async
     "Bread: 4 cards",
     "Knew it 2",
     "Hard 1",
-    "Not yet 1",
+    "Didn't know 1",
     "Words that were hard for you",
     "das Wort eins-001: invented word",
     "das Wort eins-002: invented word",
@@ -173,7 +173,7 @@ test("without hard words, other cards of today come next, from all decks", async
     "Bread: 4 cards",
     "Knew it 4",
     "Hard 0",
-    "Not yet 0",
+    "Didn't know 0",
     "4 / 4 words",
     "Cards left for today: 1 new word, 1 to repeat.",
     "Continue with the mixed deck",
@@ -337,7 +337,7 @@ test("the report of a mixed session has all decks, and its button starts the nex
     "Mixed deck: 40 cards",
     "Knew it 40",
     "Hard 0",
-    "Not yet 0",
+    "Didn't know 0",
     "41 / 47 words",
     "Cards left for today: 1 to repeat.",
     "Continue with the mixed deck",
@@ -389,12 +389,12 @@ test("a practice round saves nothing, and repeats words until they are remembere
 
   await press("Show answer");
   expect(buttons()).toEqual([
-    "Not yet again in this round",
-    "Knew it done for this round",
+    "No",
+    "Yes",
   ]);
   await user.keyboard("34");
   expect(screen.getByRole("heading", { level: 3 })).toBeDefined(); // same card, still flipped
-  await press(/^Not yet/);
+  await press("No");
   expect(document.activeElement).toBe(heading());
   expect(heading().textContent).toContain("eins-002");
   expect(described()).toEqual(["Cards finished: 0 of 2."]); // read out only once
@@ -516,12 +516,12 @@ test.each([1, 2])("a double tap on the last rating (detail %i) starts nothing", 
     fireEvent.click(screen.getByRole("button", { name: next }), { detail });
   };
   await user.keyboard(" ");
-  tapTwice(/^Hard/, "Practice the hard word again");
+  tapTwice(/^Hard$/, "Practice the hard word again");
   expect(heading().textContent).toBe("Session finished");
 
   await press("Practice the hard word again");
   await user.keyboard(" ");
-  tapTwice(/^Knew it/, "Continue with the mixed deck");
+  tapTwice(/^Yes$/, "Continue with the mixed deck");
   expect(heading().textContent).toBe("Practice finished");
   expect(router.state.location.pathname).toBe(DECK);
   expect(events().at(-1)![0]).toBe("flashcard_practice_started");

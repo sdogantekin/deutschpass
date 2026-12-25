@@ -88,7 +88,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, and a gap, i
     "Mixed deck: 10 cards",
     "Knew it: 8",
     "Hard: 1",
-    "Not yet: 1",
+    "Didn't know: 1",
     wordOf("1.1"),
     wordOf("2.1"),
     `You have started 10 of ${TOTAL} words.`,
@@ -98,7 +98,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, and a gap, i
   ]);
   const beforePractice = localStorage.getItem(KEY);
   tab.press("Practice the 2 hard words again");
-  for (const button of [/^Not yet/, /^Knew it/, /^Knew it/]) {
+  for (const button of ["No", "Yes", "Yes"]) {
     tab.showAnswer();
     tab.press(button);
   }
@@ -184,7 +184,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, and a gap, i
     "Mixed deck: 17 cards",
     "Knew it: 15",
     "Hard: 1",
-    "Not yet: 1",
+    "Didn't know: 1",
     wordOf("1.1"),
     wordOf(hard),
     `You have started 40 of ${TOTAL} words.`,
@@ -195,7 +195,7 @@ test("a week with everything: mixed, a deck, extra cards, practice, and a gap, i
   // Forgetting the hard word in the round must not bring it back earlier.
   const beforeRound = localStorage.getItem(KEY);
   tab.press("Practice the 2 hard words again");
-  for (const button of [/^Knew it/, /^Not yet/, /^Knew it/]) {
+  for (const button of ["Yes", "No", "Yes"]) {
     tab.showAnswer();
     tab.press(button);
   }
@@ -342,7 +342,7 @@ test("99 cards are due after a long break: sessions of 40 until nothing is left"
   await tab.goTo("/tr/b1/mixed");
   tab.press("Zorlandığın kelimeyi tekrar et");
   tab.showAnswer();
-  tab.press(/^Bildim/);
+  tab.press("Evet");
   expect(tab.report()).toContain("Bugün çalışabileceğin kartlar: 59 tekrar.");
   await tab.goTo("/tr/b1");
   expect(tab.box()).toEqual({ status: "Kalan: 59 tekrar", button: "Devam et", hasMaxDue: true });
@@ -461,7 +461,7 @@ test("the same mixed session in two tabs, with a practice round and extra cards 
   tellOtherTabs();
   const stored = localStorage.getItem(KEY);
   one.showAnswer();
-  one.press(/^Knew it/);
+  one.press("Yes");
   expect(localStorage.getItem(KEY)).toBe(stored);
   expect(one.report()).toContain("2 cards are waiting tomorrow.");
   expect(await one.numbers()).toMatchObject({ practiced: 20, due: 0, goal: "20 / 10" });

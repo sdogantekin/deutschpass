@@ -24,13 +24,14 @@ export type Card = {
   plural?: string; // nouns: full form without article, "Anträge"
   only?: "singular" | "plural"; // nouns: exists only in this number
   feminine?: string; // nouns for people, with "der": singular without article, "Kollegin" (D37)
-  forms?: string; // verbs: "ging, ist gegangen"
+  forms?: string; // verbs: Präteritum, Perfekt: "ging, ist gegangen"
   tr: string;
   en: string;
   exampleDe: string;
   exampleMarked: string; // exampleDe with the word in brackets: "[tut] mir der Nacken [weh]" (D44)
   exampleTr: string;
   exampleEn: string;
+  second: { marked: string; tr: string; en: string }; // second example, German = marked without brackets (D63)
   tags?: string[];
   status: (typeof CARD_STATUSES)[number];
 };

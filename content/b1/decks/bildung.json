@@ -24,6 +24,11 @@
       "exampleMarked": "Nach der [Prüfung] gehen wir alle zusammen etwas essen.",
       "exampleTr": "Sınavdan sonra hep birlikte yemeğe gidiyoruz.",
       "exampleEn": "After the exam, we are all going out for something to eat together.",
+      "second": {
+        "marked": "In diesem Jahr habe ich noch zwei [Prüfungen].",
+        "tr": "Bu yıl iki sınavım daha var.",
+        "en": "I still have two exams this year."
+      },
       "status": "draft"
     },
     {
@@ -38,6 +43,11 @@
       "exampleMarked": "Ich bin so froh, dass du den Test [bestanden] hast!",
       "exampleTr": "Sınavı geçtiğine çok sevindim!",
       "exampleEn": "I'm so glad that you passed the test!",
+      "second": {
+        "marked": "Meine Schwester hat die Führerscheinprüfung [bestanden].",
+        "tr": "Kız kardeşim ehliyet sınavını geçti.",
+        "en": "My sister passed her driving test."
+      },
       "status": "draft"
     },
     {
@@ -52,6 +62,11 @@
       "exampleMarked": "Wie lange hast du dich auf das Gespräch [vorbereitet]?",
       "exampleTr": "Görüşmeye ne kadar süre hazırlandın?",
       "exampleEn": "How long did you prepare for the interview?",
+      "second": {
+        "marked": "Auf den Marathon hat er sich ein Jahr lang [vorbereitet].",
+        "tr": "Maratona bir yıl boyunca hazırlandı.",
+        "en": "He prepared for the marathon for a year."
+      },
       "status": "draft"
     },
     {
@@ -67,6 +82,11 @@
       "exampleMarked": "Niklas macht eine [Ausbildung] zum Elektriker.",
       "exampleTr": "Niklas elektrikçilik üzerine meslek eğitimi alıyor.",
       "exampleEn": "Niklas is doing an apprenticeship as an electrician.",
+      "second": {
+        "marked": "Manche [Ausbildungen] dauern nur zwei Jahre.",
+        "tr": "Bazı meslek eğitimleri sadece iki yıl sürüyor.",
+        "en": "Some training programmes only take two years."
+      },
       "status": "draft"
     },
     {
@@ -82,6 +102,11 @@
       "exampleMarked": "Der [Unterricht] beginnt jeden Tag um Viertel nach acht.",
       "exampleTr": "Dersler her gün sekizi çeyrek geçe başlıyor.",
       "exampleEn": "Lessons start at a quarter past eight every day.",
+      "second": {
+        "marked": "Heute fällt der [Unterricht] aus, die Lehrerin ist krank.",
+        "tr": "Bugün ders yok, öğretmen hasta.",
+        "en": "There are no lessons today, the teacher is ill."
+      },
       "status": "draft"
     },
     {
@@ -96,6 +121,11 @@
       "exampleMarked": "Mit meiner Nachbarin [übe] ich jede Woche Deutsch.",
       "exampleTr": "Komşumla her hafta Almanca pratiği yapıyorum.",
       "exampleEn": "I practise German with my neighbour every week.",
+      "second": {
+        "marked": "Das Lied haben wir jeden Abend zusammen [geübt].",
+        "tr": "Şarkıyı her akşam birlikte çalıştık.",
+        "en": "We practised the song together every evening."
+      },
       "status": "draft"
     },
     {
@@ -111,6 +141,11 @@
       "exampleMarked": "Hab keine Angst, beim Sprechen [Fehler] zu machen.",
       "exampleTr": "Konuşurken hata yapmaktan korkma.",
       "exampleEn": "Don't be afraid of making mistakes when you speak.",
+      "second": {
+        "marked": "In meinem Brief waren nur drei kleine [Fehler].",
+        "tr": "Mektubumda sadece üç küçük hata vardı.",
+        "en": "There were only three small mistakes in my letter."
+      },
       "status": "draft"
     },
     {
@@ -125,6 +160,11 @@
       "exampleMarked": "Könnten Sie den letzten Satz bitte noch einmal [wiederholen]?",
       "exampleTr": "Son cümleyi bir kez daha tekrarlar mısınız lütfen?",
       "exampleEn": "Could you please repeat the last sentence once more?",
+      "second": {
+        "marked": "Vor dem Test haben wir alle Wörter [wiederholt].",
+        "tr": "Testten önce bütün kelimeleri tekrar ettik.",
+        "en": "We went over all the words again before the test."
+      },
       "status": "draft"
     },
     {
@@ -139,6 +179,11 @@
       "exampleMarked": "An dem Kurs können höchstens zwölf Personen [teilnehmen].",
       "exampleTr": "Kursa en fazla on iki kişi katılabiliyor.",
       "exampleEn": "A maximum of twelve people can take part in the course.",
+      "second": {
+        "marked": "Am Stadtlauf haben über tausend Menschen [teilgenommen].",
+        "tr": "Şehir koşusuna binden fazla insan katıldı.",
+        "en": "More than a thousand people took part in the city run."
+      },
       "status": "draft"
     },
     {
@@ -154,6 +199,11 @@
       "exampleMarked": "Für den Sprachkurs ist eine [Anmeldung] im Internet nötig.",
       "exampleTr": "Dil kursu için internetten kayıt yaptırmak gerekiyor.",
       "exampleEn": "You need to register online for the language course.",
+      "second": {
+        "marked": "Für den Kochkurs gibt es schon zwanzig [Anmeldungen].",
+        "tr": "Yemek kursuna şimdiden yirmi kayıt var.",
+        "en": "There are already twenty registrations for the cooking course."
+      },
       "status": "draft"
     },
     {
@@ -168,6 +218,11 @@
       "exampleMarked": "Neue Wörter kann ich mir am besten mit Bildern [merken].",
       "exampleTr": "Yeni kelimeleri en iyi resimlerle aklımda tutabiliyorum.",
       "exampleEn": "I can remember new words best with pictures.",
+      "second": {
+        "marked": "Deine Nummer habe ich mir sofort [gemerkt].",
+        "tr": "Numaran hemen aklımda kaldı.",
+        "en": "I memorised your number right away."
+      },
       "status": "draft"
     },
     {
@@ -183,6 +238,11 @@
       "exampleMarked": "Unser Sohn geht seit August in die [Kita].",
       "exampleTr": "Oğlumuz ağustostan beri kreşe gidiyor.",
       "exampleEn": "Our son has been going to nursery since August.",
+      "second": {
+        "marked": "In unserem Viertel gibt es zu wenige [Kitas].",
+        "tr": "Mahallemizde yeterince kreş yok.",
+        "en": "There aren't enough nurseries in our neighbourhood."
+      },
       "status": "draft"
     },
     {
@@ -198,6 +258,11 @@
       "exampleMarked": "Die [Grundschule] liegt nur fünf Minuten von uns entfernt.",
       "exampleTr": "İlkokul bize yalnızca beş dakika uzaklıkta.",
       "exampleEn": "The primary school is only five minutes away from us.",
+      "second": {
+        "marked": "Beide [Grundschulen] haben einen großen Schulhof.",
+        "tr": "İki ilkokulun da büyük bir bahçesi var.",
+        "en": "Both primary schools have a big playground."
+      },
       "status": "draft"
     },
     {
@@ -213,6 +278,11 @@
       "exampleMarked": "Welches [Fach] hat dir in der Schule am meisten Spaß gemacht?",
       "exampleTr": "Okulda en sevdiğin ders hangisiydi?",
       "exampleEn": "Which subject did you enjoy most at school?",
+      "second": {
+        "marked": "Kunst und Sport sind meine liebsten [Fächer].",
+        "tr": "En sevdiğim dersler resim ve beden eğitimi.",
+        "en": "Art and PE are my favourite subjects."
+      },
       "status": "draft"
     },
     {
@@ -228,6 +298,11 @@
       "exampleMarked": "In Mathematik hatte ich nie besonders gute [Noten].",
       "exampleTr": "Matematikte notlarım hiçbir zaman çok iyi değildi.",
       "exampleEn": "I never had particularly good marks in maths.",
+      "second": {
+        "marked": "Für gute [Noten] bekommt sie von Oma ein Eis.",
+        "tr": "Notları iyi olunca büyükannesi ona dondurma alıyor.",
+        "en": "When she gets good marks, her grandma buys her an ice cream."
+      },
       "status": "draft"
     },
     {
@@ -243,6 +318,11 @@
       "exampleMarked": "Clara hat ihr [Zeugnis] stolz der ganzen Familie gezeigt.",
       "exampleTr": "Clara karnesini gururla bütün aileye gösterdi.",
       "exampleEn": "Clara proudly showed her school report to the whole family.",
+      "second": {
+        "marked": "Vor den Sommerferien bekommen alle Schüler [Zeugnisse].",
+        "tr": "Yaz tatilinden önce bütün öğrenciler karne alıyor.",
+        "en": "All pupils get their reports before the summer holidays."
+      },
       "status": "draft"
     },
     {
@@ -256,6 +336,11 @@
       "exampleMarked": "Den zweiten Teil der Aufgabe fand ich ziemlich [schwierig].",
       "exampleTr": "Alıştırmanın ikinci kısmını epey zor buldum.",
       "exampleEn": "I found the second part of the task quite difficult.",
+      "second": {
+        "marked": "Für ihn war das eine [schwierige] Entscheidung.",
+        "tr": "Bu onun için zor bir karardı.",
+        "en": "That was a difficult decision for him."
+      },
       "status": "draft"
     },
     {
@@ -271,6 +356,11 @@
       "exampleMarked": "Mit diesem [Abschluss] findet sie bestimmt eine gute Arbeit.",
       "exampleTr": "Bu diplomayla mutlaka iyi bir iş bulur.",
       "exampleEn": "With this qualification, she is sure to find a good job.",
+      "second": {
+        "marked": "Nicht alle ausländischen [Abschlüsse] gelten auch hier.",
+        "tr": "Yabancı diplomaların hepsi burada geçerli değil.",
+        "en": "Not all foreign qualifications are valid here."
+      },
       "status": "draft"
     },
     {
@@ -284,6 +374,11 @@
       "exampleMarked": "Nächstes Jahr [schließt] mein Neffe seine [Ausbildung] zum Koch [ab].",
       "exampleTr": "Yeğenim gelecek yıl aşçılık eğitimini tamamlıyor.",
       "exampleEn": "My nephew will complete his training as a chef next year.",
+      "second": {
+        "marked": "Sie hat eine [Ausbildung] als Pflegerin [abgeschlossen].",
+        "tr": "Bakıcılık eğitimini tamamladı.",
+        "en": "She completed her training as a carer."
+      },
       "status": "draft"
     },
     {
@@ -299,6 +394,11 @@
       "exampleMarked": "Während des [Studiums] hat Felix in einem Café gearbeitet.",
       "exampleTr": "Felix üniversitede okurken bir kafede çalıştı.",
       "exampleEn": "Felix worked in a café while he was at university.",
+      "second": {
+        "marked": "Nach dem [Studium] möchte er im Ausland leben.",
+        "tr": "Üniversiteden sonra yurt dışında yaşamak istiyor.",
+        "en": "He wants to live abroad after university."
+      },
       "status": "draft"
     },
     {
@@ -314,6 +414,11 @@
       "exampleMarked": "Laura möchte im Sommer ein [Praktikum] im Krankenhaus machen.",
       "exampleTr": "Laura yazın hastanede staj yapmak istiyor.",
       "exampleEn": "Laura would like to do an internship at the hospital in the summer.",
+      "second": {
+        "marked": "In der Schulzeit habe ich drei [Praktika] gemacht.",
+        "tr": "Okul yıllarında üç staj yaptım.",
+        "en": "I did three internships while I was at school."
+      },
       "status": "draft"
     },
     {
@@ -328,6 +433,11 @@
       "exampleMarked": "Bei lauter Musik kann ich mich nicht [konzentrieren].",
       "exampleTr": "Yüksek sesle müzik çalarken konsantre olamıyorum.",
       "exampleEn": "I can't concentrate with loud music on.",
+      "second": {
+        "marked": "Beim Spiel haben sich alle gut [konzentriert].",
+        "tr": "Oyunda herkes iyi konsantre oldu.",
+        "en": "Everyone concentrated well during the game."
+      },
       "status": "draft"
     },
     {
@@ -342,6 +452,11 @@
       "exampleMarked": "Obwohl er viel gelernt hatte, ist er beim ersten Mal [durchgefallen].",
       "exampleTr": "Çok çalışmış olmasına rağmen ilk seferinde sınavda kaldı.",
       "exampleEn": "Although he had studied a lot, he failed the first time.",
+      "second": {
+        "marked": "Nur zwei Leute sind bei der Prüfung [durchgefallen].",
+        "tr": "Sınavda sadece iki kişi kaldı.",
+        "en": "Only two people failed the exam."
+      },
       "status": "draft"
     },
     {
@@ -355,6 +470,11 @@
       "exampleMarked": "Müssen wir das ganze Gedicht [auswendig lernen]?",
       "exampleTr": "Bütün şiiri ezberlememiz gerekiyor mu?",
       "exampleEn": "Do we have to learn the whole poem by heart?",
+      "second": {
+        "marked": "Die Telefonnummer meiner Frau habe ich [auswendig gelernt].",
+        "tr": "Eşimin telefon numarasını ezberledim.",
+        "en": "I've learned my wife's phone number by heart."
+      },
       "status": "draft"
     },
     {
@@ -368,6 +488,11 @@
       "exampleMarked": "Vor dem [mündlichen] Teil war ich am meisten aufgeregt.",
       "exampleTr": "En çok sözlü bölümden önce heyecanlandım.",
       "exampleEn": "I was most nervous before the oral part.",
+      "second": {
+        "marked": "Den Preis haben wir nur [mündlich] vereinbart.",
+        "tr": "Fiyatı sadece sözlü olarak kararlaştırdık.",
+        "en": "We only agreed on the price verbally."
+      },
       "status": "draft"
     },
     {
@@ -382,6 +507,11 @@
       "exampleMarked": "Kannst du bitte meinen Text [korrigieren], bevor ich ihn abgebe?",
       "exampleTr": "Teslim etmeden önce metnimi düzeltebilir misin lütfen?",
       "exampleEn": "Can you please correct my text before I hand it in?",
+      "second": {
+        "marked": "Die Lehrerin hat gestern alle Tests [korrigiert].",
+        "tr": "Öğretmen dün bütün testlerdeki hataları düzeltti.",
+        "en": "The teacher corrected all the tests yesterday."
+      },
       "status": "draft"
     },
     {
@@ -396,6 +526,11 @@
       "exampleMarked": "Sarah [übersetzt] für ihre Mutter oft Briefe ins Englische.",
       "exampleTr": "Sarah, annesi için sık sık mektupları İngilizceye çeviriyor.",
       "exampleEn": "Sarah often translates letters into English for her mother.",
+      "second": {
+        "marked": "Eine Kollegin hat den Vertrag ins Deutsche [übersetzt].",
+        "tr": "Bir iş arkadaşım sözleşmeyi Almancaya çevirdi.",
+        "en": "A colleague translated the contract into German."
+      },
       "status": "draft"
     },
     {
@@ -411,6 +546,11 @@
       "exampleMarked": "Du hast in den letzten Monaten große [Fortschritte] gemacht.",
       "exampleTr": "Son aylarda büyük ilerleme kaydettin.",
       "exampleEn": "You have made great progress in the last few months.",
+      "second": {
+        "marked": "Unser Sohn macht in der Musikschule schnell [Fortschritte].",
+        "tr": "Oğlumuz müzik okulunda hızlı ilerliyor.",
+        "en": "Our son is making fast progress at music school."
+      },
       "status": "draft"
     },
     {
@@ -426,6 +566,11 @@
       "exampleMarked": "Seine [Aussprache] ist viel besser geworden.",
       "exampleTr": "Telaffuzu çok daha iyi oldu.",
       "exampleEn": "His pronunciation has become much better.",
+      "second": {
+        "marked": "Bei diesem Wort ist die [Aussprache] nicht so leicht.",
+        "tr": "Bu kelimenin telaffuzu o kadar kolay değil.",
+        "en": "The pronunciation of this word isn't so easy."
+      },
       "status": "draft"
     },
     {
@@ -441,6 +586,11 @@
       "exampleMarked": "Durch das Lesen ist mein [Wortschatz] viel größer geworden.",
       "exampleTr": "Kitap okuya okuya kelime dağarcığım epey gelişti.",
       "exampleEn": "My vocabulary has grown a lot through reading.",
+      "second": {
+        "marked": "Meine Tochter hat für ihr Alter einen großen [Wortschatz].",
+        "tr": "Kızımın kelime dağarcığı yaşına göre geniş.",
+        "en": "My daughter has a large vocabulary for her age."
+      },
       "status": "draft"
     },
     {
@@ -457,6 +607,11 @@
       "exampleMarked": "Alle [Teilnehmer] bekommen am Ende eine Bescheinigung.",
       "exampleTr": "Bütün katılımcılar sonunda bir belge alıyor.",
       "exampleEn": "All participants get a certificate at the end.",
+      "second": {
+        "marked": "Im Moment hat der Kurs nur acht [Teilnehmer].",
+        "tr": "Şu an kursun sadece sekiz katılımcısı var.",
+        "en": "The course only has eight participants at the moment."
+      },
       "status": "draft"
     },
     {
@@ -472,6 +627,11 @@
       "exampleMarked": "An der [Volkshochschule] gibt es auch Kurse am Abend.",
       "exampleTr": "Volkshochschule'de akşam kursları da var.",
       "exampleEn": "The Volkshochschule also has evening courses.",
+      "second": {
+        "marked": "Viele [Volkshochschulen] bieten auch Kurse im Internet an.",
+        "tr": "Birçok halk eğitim merkezi internetten de kurs veriyor.",
+        "en": "Many adult education centres also offer online courses."
+      },
       "status": "draft"
     },
     {
@@ -487,6 +647,11 @@
       "exampleMarked": "Meine Firma bezahlt mir eine [Weiterbildung] im Bereich IT.",
       "exampleTr": "Şirketim bilişim alanındaki eğitimimin masrafını karşılıyor.",
       "exampleEn": "My company is paying for me to do further training in IT.",
+      "second": {
+        "marked": "Jedes Jahr mache ich ein oder zwei [Weiterbildungen].",
+        "tr": "Her yıl bir iki mesleki eğitime katılıyorum.",
+        "en": "I do one or two training courses every year."
+      },
       "status": "draft"
     },
     {
@@ -502,6 +667,11 @@
       "exampleMarked": "Beim [Elternabend] haben wir über die Klassenfahrt gesprochen.",
       "exampleTr": "Veli toplantısında sınıf gezisini konuştuk.",
       "exampleEn": "We talked about the class trip at the parents' evening.",
+      "second": {
+        "marked": "Die [Elternabende] beginnen immer um sieben Uhr.",
+        "tr": "Veli toplantıları hep saat yedide başlıyor.",
+        "en": "Parents' evenings always start at seven o'clock."
+      },
       "status": "draft"
     },
     {
@@ -517,6 +687,11 @@
       "exampleMarked": "Laut [Stundenplan] haben wir donnerstags zwei Stunden Sport.",
       "exampleTr": "Ders programına göre perşembeleri iki saat beden eğitimimiz var.",
       "exampleEn": "According to the timetable, we have two hours of PE on Thursdays.",
+      "second": {
+        "marked": "Am ersten Tag bekommen die Kinder ihre [Stundenpläne].",
+        "tr": "İlk gün çocuklar ders programlarını alıyor.",
+        "en": "The children get their timetables on the first day."
+      },
       "status": "draft"
     },
     {
@@ -530,6 +705,11 @@
       "exampleMarked": "Kleine Kinder sind [neugierig] und stellen viele Fragen.",
       "exampleTr": "Küçük çocuklar meraklıdır ve çok soru sorar.",
       "exampleEn": "Small children are curious and ask lots of questions.",
+      "second": {
+        "marked": "Ich bin schon [neugierig] auf deine neue Wohnung.",
+        "tr": "Yeni evini çok merak ediyorum.",
+        "en": "I'm curious to see your new flat."
+      },
       "status": "draft"
     },
     {
@@ -545,6 +725,11 @@
       "exampleMarked": "Gute Englischkenntnisse sind eine [Voraussetzung] für diesen Kurs.",
       "exampleTr": "Bu kurs için iyi derecede İngilizce bilmek şart.",
       "exampleEn": "A good knowledge of English is a requirement for this course.",
+      "second": {
+        "marked": "Für die Stelle erfüllt sie alle [Voraussetzungen].",
+        "tr": "Bu iş için bütün şartları karşılıyor.",
+        "en": "She meets all the requirements for the job."
+      },
       "status": "draft"
     },
     {
@@ -561,6 +746,11 @@
       "exampleMarked": "In unserer Werkstatt arbeiten zurzeit drei [Auszubildende].",
       "exampleTr": "Atölyemizde şu anda üç çırak çalışıyor.",
       "exampleEn": "Three trainees are working in our workshop at the moment.",
+      "second": {
+        "marked": "Die [Auszubildenden] haben zweimal pro Woche Berufsschule.",
+        "tr": "Çırakların haftada iki gün meslek okulu var.",
+        "en": "The trainees go to vocational school twice a week."
+      },
       "status": "draft"
     },
     {
@@ -575,6 +765,11 @@
       "exampleMarked": "Mit Podcasts möchte Emma ihr Hörverstehen [verbessern].",
       "exampleTr": "Emma dinlediğini anlama becerisini podcastlerle geliştirmek istiyor.",
       "exampleEn": "Emma wants to improve her listening skills with podcasts.",
+      "second": {
+        "marked": "Mit der neuen Soße hast du das Rezept [verbessert].",
+        "tr": "Yeni sosla tarifi daha iyi yapmışsın.",
+        "en": "You've improved the recipe with the new sauce."
+      },
       "status": "draft"
     },
     {
@@ -590,6 +785,11 @@
       "exampleMarked": "Dank eines [Stipendiums] konnte Moritz ein Jahr in Wien studieren.",
       "exampleTr": "Moritz burs sayesinde bir yıl Viyana'da okuyabildi.",
       "exampleEn": "Thanks to a scholarship, Moritz was able to study in Vienna for a year.",
+      "second": {
+        "marked": "Die Universität vergibt jedes Jahr fünfzig [Stipendien].",
+        "tr": "Üniversite her yıl elli burs veriyor.",
+        "en": "The university awards fifty scholarships every year."
+      },
       "status": "draft"
     }
   ]

@@ -71,6 +71,15 @@ export const frontOf = ({ article, de, feminine, plural }: Card) => [
   ...(plural ? [`die ${plural}`] : []),
 ];
 
+/** The same on the back, where the past forms of a verb follow after their names (D63). */
+export function backOf(card: Card) {
+  const [preterite, perfect] = card.forms?.split(", ") ?? [];
+  return [
+    ...frontOf(card),
+    ...(card.forms ? ["Präteritum", preterite, "Perfekt", perfect] : []),
+  ];
+}
+
 /** Browsers tell only the other tabs. The tab that wrote ignores it. */
 export const tellOtherTabs = () =>
   act(() => {
@@ -162,7 +171,7 @@ export async function openTab(url: string) {
       .join(", ");
     const example = main().querySelector("article p[lang=de]")!.textContent;
     const cards = CARDS.filter(
-      (card) => frontOf(card).join(", ") === front && card.exampleDe === example,
+      (card) => backOf(card).join(", ") === front && card.exampleDe === example,
     );
     expect(cards, `cards with "${front}" and "${example}"`).toHaveLength(1);
     return cards[0].id;

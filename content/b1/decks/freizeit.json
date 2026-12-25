@@ -24,6 +24,11 @@
       "exampleMarked": "In meiner [Freizeit] repariere ich gern alte Radios.",
       "exampleTr": "Boş zamanlarımda eski radyoları tamir etmeyi seviyorum.",
       "exampleEn": "In my free time, I like repairing old radios.",
+      "second": {
+        "marked": "Im Moment habe ich leider wenig [Freizeit].",
+        "tr": "Şu an maalesef az boş zamanım var.",
+        "en": "Unfortunately, I don't have much free time at the moment."
+      },
       "status": "draft"
     },
     {
@@ -38,6 +43,11 @@
       "exampleMarked": "Wollen wir uns am Sonntag im Park [treffen]?",
       "exampleTr": "Pazar günü parkta buluşalım mı?",
       "exampleEn": "Shall we meet up in the park on Sunday?",
+      "second": {
+        "marked": "Gestern haben wir uns nach der Arbeit [getroffen].",
+        "tr": "Dün işten sonra buluştuk.",
+        "en": "We met after work yesterday."
+      },
       "status": "draft"
     },
     {
@@ -53,6 +63,11 @@
       "exampleMarked": "Bei schönem Wetter machen wir einen [Ausflug] an den See.",
       "exampleTr": "Hava güzel olursa göle geziye gideceğiz.",
       "exampleEn": "If the weather is nice, we'll go on a trip to the lake.",
+      "second": {
+        "marked": "Mit den Kindern machen wir oft kurze [Ausflüge].",
+        "tr": "Çocuklarla sık sık kısa geziler yaparız.",
+        "en": "We often go on short trips with the children."
+      },
       "status": "draft"
     },
     {
@@ -67,6 +82,11 @@
       "exampleMarked": "Den Sonntag [verbringe] ich am liebsten mit meiner Familie.",
       "exampleTr": "Pazar günlerini en çok ailemle geçirmeyi seviyorum.",
       "exampleEn": "I like to spend Sundays with my family most of all.",
+      "second": {
+        "marked": "Den ganzen Nachmittag haben wir am Fluss [verbracht].",
+        "tr": "Bütün öğleden sonrayı nehir kenarında geçirdik.",
+        "en": "We spent the whole afternoon by the river."
+      },
       "status": "draft"
     },
     {
@@ -81,6 +101,11 @@
       "exampleMarked": "[Interessierst] du dich eigentlich für moderne Kunst?",
       "exampleTr": "Sahi, modern sanata ilgi duyuyor musun?",
       "exampleEn": "Are you actually interested in modern art?",
+      "second": {
+        "marked": "Als Kind habe ich mich nur für Autos [interessiert].",
+        "tr": "Çocukken sadece arabalara ilgi duyardım.",
+        "en": "As a child, I was only interested in cars."
+      },
       "status": "draft"
     },
     {
@@ -96,6 +121,11 @@
       "exampleMarked": "Tobias spielt seit zehn Jahren in einem [Verein] Fußball.",
       "exampleTr": "Tobias on yıldır bir kulüpte futbol oynuyor.",
       "exampleEn": "Tobias has been playing football in a club for ten years.",
+      "second": {
+        "marked": "In unserem Dorf gibt es fünf [Vereine].",
+        "tr": "Köyümüzde beş dernek var.",
+        "en": "There are five clubs in our village."
+      },
       "status": "draft"
     },
     {
@@ -111,6 +141,11 @@
       "exampleMarked": "Unser Chor hat über fünfzig [Mitglieder] aus der ganzen Stadt.",
       "exampleTr": "Koromuzun şehrin her yerinden elliden fazla üyesi var.",
       "exampleEn": "Our choir has more than fifty members from all over the city.",
+      "second": {
+        "marked": "Neue [Mitglieder] zahlen im ersten Monat nichts.",
+        "tr": "Yeni üyeler ilk ay hiçbir şey ödemiyor.",
+        "en": "New members pay nothing in the first month."
+      },
       "status": "draft"
     },
     {
@@ -126,6 +161,11 @@
       "exampleMarked": "Vielen Dank für die [Einladung], ich komme sehr gern.",
       "exampleTr": "Davetin için çok teşekkürler, seve seve gelirim.",
       "exampleEn": "Thank you very much for the invitation, I'd love to come.",
+      "second": {
+        "marked": "Die [Einladungen] für die Hochzeit sind schon fertig.",
+        "tr": "Düğün davetiyeleri hazır bile.",
+        "en": "The wedding invitations are already done."
+      },
       "status": "draft"
     },
     {
@@ -141,6 +181,11 @@
       "exampleMarked": "Zu ihrem Geburtstag hat Julia zwanzig [Gäste] eingeladen.",
       "exampleTr": "Julia doğum gününe yirmi misafir çağırdı.",
       "exampleEn": "Julia invited twenty guests to her birthday party.",
+      "second": {
+        "marked": "Die ersten [Gäste] kommen schon um fünf.",
+        "tr": "İlk misafirler daha saat beşte geliyor.",
+        "en": "The first guests are coming as early as five."
+      },
       "status": "draft"
     },
     {
@@ -155,6 +200,11 @@
       "exampleMarked": "Wo [feiert] ihr dieses Jahr Silvester?",
       "exampleTr": "Bu yıl yılbaşını nerede kutluyorsunuz?",
       "exampleEn": "Where are you celebrating New Year's Eve this year?",
+      "second": {
+        "marked": "Ihren Geburtstag hat sie am See [gefeiert].",
+        "tr": "Doğum gününü göl kenarında kutladı.",
+        "en": "She celebrated her birthday by the lake."
+      },
       "status": "draft"
     },
     {
@@ -170,6 +220,11 @@
       "exampleMarked": "Die [Veranstaltung] findet auch bei Regen statt.",
       "exampleTr": "Etkinlik yağmur yağsa da yapılacak.",
       "exampleEn": "The event will go ahead even if it rains.",
+      "second": {
+        "marked": "Alle [Veranstaltungen] im Park sind kostenlos.",
+        "tr": "Parktaki bütün etkinlikler ücretsiz.",
+        "en": "All events in the park are free."
+      },
       "status": "draft"
     },
     {
@@ -184,6 +239,11 @@
       "exampleMarked": "Das Konzert hat letztes Jahr im Freien [stattgefunden].",
       "exampleTr": "Konser geçen yıl açık havada yapıldı.",
       "exampleEn": "The concert took place outdoors last year.",
+      "second": {
+        "marked": "Das Straßenfest hat trotz des Regens [stattgefunden].",
+        "tr": "Sokak şenliği yağmura rağmen yapıldı.",
+        "en": "The street party took place despite the rain."
+      },
       "status": "draft"
     },
     {
@@ -197,6 +257,11 @@
       "exampleMarked": "[Hast] du [Lust], heute Abend ins Kino zu gehen?",
       "exampleTr": "Bu akşam sinemaya gitmek ister misin?",
       "exampleEn": "Do you feel like going to the cinema tonight?",
+      "second": {
+        "marked": "Auf Kochen [habe] ich heute keine [Lust].",
+        "tr": "Bugün canım yemek yapmak istemiyor.",
+        "en": "I don't feel like cooking today."
+      },
       "status": "draft"
     },
     {
@@ -210,6 +275,11 @@
       "exampleMarked": "Für Kinder unter sechs Jahren ist der Besuch [kostenlos].",
       "exampleTr": "Altı yaşından küçük çocuklar için giriş ücretsiz.",
       "exampleEn": "Admission is free of charge for children under six.",
+      "second": {
+        "marked": "In diesem Café gibt es [kostenloses] WLAN.",
+        "tr": "Bu kafede ücretsiz internet var.",
+        "en": "This café has free Wi-Fi."
+      },
       "status": "draft"
     },
     {
@@ -225,6 +295,11 @@
       "exampleMarked": "Der [Eintritt] kostet acht Euro, für Studenten nur fünf.",
       "exampleTr": "Giriş ücreti sekiz euro, öğrencilere yalnızca beş.",
       "exampleEn": "Admission costs eight euros, or just five for students.",
+      "second": {
+        "marked": "Am ersten Sonntag im Monat ist der [Eintritt] frei.",
+        "tr": "Ayın ilk pazarı giriş ücretsiz.",
+        "en": "Admission is free on the first Sunday of the month."
+      },
       "status": "draft"
     },
     {
@@ -238,6 +313,11 @@
       "exampleMarked": "Der Film war so [spannend], dass niemand etwas gesagt hat.",
       "exampleTr": "Film o kadar sürükleyiciydi ki kimse tek kelime etmedi.",
       "exampleEn": "The film was so gripping that nobody said a word.",
+      "second": {
+        "marked": "Sie erzählt immer sehr [spannende] Geschichten.",
+        "tr": "Hep çok heyecanlı hikâyeler anlatır.",
+        "en": "She always tells very exciting stories."
+      },
       "status": "draft"
     },
     {
@@ -252,6 +332,11 @@
       "exampleMarked": "Auf der Party habe ich mich lange mit Claudia [unterhalten].",
       "exampleTr": "Partide Claudia ile uzun uzun sohbet ettim.",
       "exampleEn": "I had a long chat with Claudia at the party.",
+      "second": {
+        "marked": "Wir haben uns im Zug nett [unterhalten].",
+        "tr": "Trende güzel güzel sohbet ettik.",
+        "en": "We had a nice chat on the train."
+      },
       "status": "draft"
     },
     {
@@ -266,6 +351,11 @@
       "exampleMarked": "Die Kinder [freuen] sich schon auf den Zoo.",
       "exampleTr": "Çocuklar hayvanat bahçesine gitmeyi şimdiden dört gözle bekliyor.",
       "exampleEn": "The children are already looking forward to the zoo.",
+      "second": {
+        "marked": "Über deine Karte habe ich mich sehr [gefreut].",
+        "tr": "Kartına çok sevindim.",
+        "en": "I was very happy to get your card."
+      },
       "status": "draft"
     },
     {
@@ -279,6 +369,11 @@
       "exampleMarked": "Im Sommer spielen die Kinder fast den ganzen Tag [draußen].",
       "exampleTr": "Yazın çocuklar neredeyse bütün gün dışarıda oynuyor.",
       "exampleEn": "In summer, the children play outside almost all day.",
+      "second": {
+        "marked": "[Draußen] ist es heute ziemlich kalt.",
+        "tr": "Dışarısı bugün epey soğuk.",
+        "en": "It's pretty cold outside today."
+      },
       "status": "draft"
     },
     {
@@ -294,6 +389,11 @@
       "exampleMarked": "Nach dem Essen machen wir gern einen kleinen [Spaziergang].",
       "exampleTr": "Yemekten sonra kısa bir yürüyüş yapmayı severiz.",
       "exampleEn": "After dinner, we like to go for a short walk.",
+      "second": {
+        "marked": "Lange [Spaziergänge] tun mir richtig gut.",
+        "tr": "Uzun yürüyüşler bana çok iyi geliyor.",
+        "en": "Long walks do me a lot of good."
+      },
       "status": "draft"
     },
     {
@@ -308,6 +408,11 @@
       "exampleMarked": "Letzten Herbst sind wir drei Tage in den Bergen [gewandert].",
       "exampleTr": "Geçen sonbahar dağlarda üç gün doğa yürüyüşü yaptık.",
       "exampleEn": "Last autumn, we went hiking in the mountains for three days.",
+      "second": {
+        "marked": "Gestern sind wir bis zum Wasserfall [gewandert].",
+        "tr": "Dün şelaleye kadar doğa yürüyüşü yaptık.",
+        "en": "We hiked to the waterfall yesterday."
+      },
       "status": "draft"
     },
     {
@@ -322,6 +427,11 @@
       "exampleMarked": "Bei ruhiger Musik kann ich mich am besten [entspannen].",
       "exampleTr": "En iyi sakin müzik dinlerken rahatlıyorum.",
       "exampleEn": "I relax best when I listen to quiet music.",
+      "second": {
+        "marked": "Im Urlaub habe ich mich richtig gut [entspannt].",
+        "tr": "Tatilde iyice rahatladım.",
+        "en": "I really relaxed on holiday."
+      },
       "status": "draft"
     },
     {
@@ -337,6 +447,11 @@
       "exampleMarked": "Das [Schwimmbad] bleibt wegen Reparaturen bis Mai geschlossen.",
       "exampleTr": "Yüzme havuzu tadilat nedeniyle mayısa kadar kapalı.",
       "exampleEn": "The swimming pool is closed until May because of repairs.",
+      "second": {
+        "marked": "Im Sommer sind die [Schwimmbäder] immer voll.",
+        "tr": "Yazın yüzme havuzları hep dolu.",
+        "en": "The swimming pools are always full in summer."
+      },
       "status": "draft"
     },
     {
@@ -352,6 +467,11 @@
       "exampleMarked": "Unsere [Mannschaft] hat leider wieder verloren.",
       "exampleTr": "Takımımız ne yazık ki yine kaybetti.",
       "exampleEn": "Unfortunately, our team lost again.",
+      "second": {
+        "marked": "Beide [Mannschaften] haben sehr gut gespielt.",
+        "tr": "İki takım da çok iyi oynadı.",
+        "en": "Both teams played very well."
+      },
       "status": "draft"
     },
     {
@@ -367,6 +487,11 @@
       "exampleMarked": "Nach dem [Spiel] sind alle noch etwas trinken gegangen.",
       "exampleTr": "Maçtan sonra herkes bir şeyler içmeye gitti.",
       "exampleEn": "After the match, everyone went for a drink.",
+      "second": {
+        "marked": "Am Wochenende gibt es zwei wichtige [Spiele].",
+        "tr": "Hafta sonu iki önemli maç var.",
+        "en": "There are two important matches at the weekend."
+      },
       "status": "draft"
     },
     {
@@ -381,6 +506,11 @@
       "exampleMarked": "Beim Training dürfen die Eltern gern [zuschauen].",
       "exampleTr": "Anne babalar isterlerse antrenmanı izleyebilir.",
       "exampleEn": "Parents are welcome to watch the training session.",
+      "second": {
+        "marked": "Ich habe den Kindern beim Spielen [zugeschaut].",
+        "tr": "Çocukları oynarken izledim.",
+        "en": "I watched the children playing."
+      },
       "status": "draft"
     },
     {
@@ -395,6 +525,11 @@
       "exampleMarked": "Wir sollten mal wieder etwas zusammen [unternehmen].",
       "exampleTr": "Yine birlikte bir şeyler yapsak ne iyi olur.",
       "exampleEn": "We should do something together again some time.",
+      "second": {
+        "marked": "Was habt ihr am Wochenende [unternommen]?",
+        "tr": "Hafta sonu neler yaptınız?",
+        "en": "What did you do at the weekend?"
+      },
       "status": "draft"
     },
     {
@@ -409,6 +544,11 @@
       "exampleMarked": "Darf man in diesem Park [grillen]?",
       "exampleTr": "Bu parkta mangal yapmak serbest mi?",
       "exampleEn": "Are you allowed to barbecue in this park?",
+      "second": {
+        "marked": "Gestern haben wir auf dem Balkon [gegrillt].",
+        "tr": "Dün balkonda mangal yaptık.",
+        "en": "We had a barbecue on the balcony yesterday."
+      },
       "status": "draft"
     },
     {
@@ -424,6 +564,11 @@
       "exampleMarked": "Für die [Radtour] brauchen wir noch eine gute Karte.",
       "exampleTr": "Bisiklet turu için bize bir de iyi bir harita lazım.",
       "exampleEn": "We still need a good map for the bike ride.",
+      "second": {
+        "marked": "An freien Tagen mache ich gern lange [Radtouren].",
+        "tr": "Boş günlerimde uzun bisiklet turları yapmayı severim.",
+        "en": "I like going on long bike rides on my days off."
+      },
       "status": "draft"
     },
     {
@@ -439,6 +584,11 @@
       "exampleMarked": "Die letzte [Vorstellung] beginnt um halb elf.",
       "exampleTr": "Son seans on buçukta başlıyor.",
       "exampleEn": "The last showing starts at half past ten.",
+      "second": {
+        "marked": "Samstags gibt es immer zwei [Vorstellungen].",
+        "tr": "Cumartesileri hep iki gösteri oluyor.",
+        "en": "There are always two performances on Saturdays."
+      },
       "status": "draft"
     },
     {
@@ -452,6 +602,11 @@
       "exampleMarked": "Leider waren die Karten nach einer Stunde [ausverkauft].",
       "exampleTr": "Ne yazık ki biletler bir saatte tükendi.",
       "exampleEn": "Unfortunately, the tickets were sold out after an hour.",
+      "second": {
+        "marked": "Das neue Handy ist überall [ausverkauft].",
+        "tr": "Yeni telefon her yerde tükenmiş.",
+        "en": "The new phone is sold out everywhere."
+      },
       "status": "draft"
     },
     {
@@ -467,6 +622,11 @@
       "exampleMarked": "Im Rathaus gibt es gerade eine [Ausstellung] über alte Berufe.",
       "exampleTr": "Belediye binasında şu anda eski mesleklerle ilgili bir sergi var.",
       "exampleEn": "There is currently an exhibition about old trades at the town hall.",
+      "second": {
+        "marked": "Das Museum zeigt jedes Jahr vier [Ausstellungen].",
+        "tr": "Müze her yıl dört sergi açıyor.",
+        "en": "The museum puts on four exhibitions every year."
+      },
       "status": "draft"
     },
     {
@@ -482,6 +642,11 @@
       "exampleMarked": "Die [Führung] durch das Museum hat uns sehr gefallen.",
       "exampleTr": "Müzedeki rehberli turu çok beğendik.",
       "exampleEn": "We really enjoyed the guided tour of the museum.",
+      "second": {
+        "marked": "Es gibt auch [Führungen] in anderen Sprachen.",
+        "tr": "Başka dillerde de rehberli turlar var.",
+        "en": "There are guided tours in other languages too."
+      },
       "status": "draft"
     },
     {
@@ -497,6 +662,11 @@
       "exampleMarked": "Welches [Instrument] würdest du gern spielen lernen?",
       "exampleTr": "Hangi çalgıyı çalmayı öğrenmek isterdin?",
       "exampleEn": "Which instrument would you like to learn to play?",
+      "second": {
+        "marked": "Mein Bruder spielt sogar drei [Instrumente].",
+        "tr": "Erkek kardeşim tam üç enstrüman çalıyor.",
+        "en": "My brother even plays three instruments."
+      },
       "status": "draft"
     },
     {
@@ -513,6 +683,11 @@
       "exampleMarked": "Am Ende sind alle [Zuschauer] aufgestanden und haben geklatscht.",
       "exampleTr": "Sonunda bütün seyirciler ayağa kalkıp alkışladı.",
       "exampleEn": "At the end, all the spectators stood up and clapped.",
+      "second": {
+        "marked": "Zum letzten Spiel kamen zehntausend [Zuschauer].",
+        "tr": "Son maça on bin seyirci geldi.",
+        "en": "Ten thousand spectators came to the last match."
+      },
       "status": "draft"
     },
     {
@@ -528,6 +703,11 @@
       "exampleMarked": "Susanne singt jeden Dienstag in einem internationalen [Chor].",
       "exampleTr": "Susanne her salı uluslararası bir koroda şarkı söylüyor.",
       "exampleEn": "Susanne sings in an international choir every Tuesday.",
+      "second": {
+        "marked": "Beim Konzert singen heute drei [Chöre].",
+        "tr": "Bugünkü konserde üç koro şarkı söylüyor.",
+        "en": "Three choirs are singing at the concert today."
+      },
       "status": "draft"
     },
     {
@@ -543,6 +723,11 @@
       "exampleMarked": "Meine Oma verpasst keine Folge dieser [Sendung].",
       "exampleTr": "Büyükannem bu programın hiçbir bölümünü kaçırmaz.",
       "exampleEn": "My grandma never misses an episode of this programme.",
+      "second": {
+        "marked": "Im Radio höre ich gern [Sendungen] über Musik.",
+        "tr": "Radyoda müzik programları dinlemeyi severim.",
+        "en": "I like listening to music programmes on the radio."
+      },
       "status": "draft"
     },
     {
@@ -559,6 +744,11 @@
       "exampleMarked": "Die Bilder im Café sind von einem jungen [Künstler].",
       "exampleTr": "Kafedeki resimleri genç bir sanatçı yapmış.",
       "exampleEn": "The pictures in the café are by a young artist.",
+      "second": {
+        "marked": "Auf dem Markt verkaufen [Künstler] ihre Bilder.",
+        "tr": "Pazarda sanatçılar resimlerini satıyor.",
+        "en": "Artists sell their pictures at the market."
+      },
       "status": "draft"
     },
     {
@@ -575,6 +765,11 @@
       "exampleMarked": "Der [Schriftsteller] liest heute aus seinem neuen Buch vor.",
       "exampleTr": "Yazar bugün yeni kitabından bölümler okuyacak.",
       "exampleEn": "The writer is reading from his new book today.",
+      "second": {
+        "marked": "Zum Festival kommen [Schriftsteller] aus aller Welt.",
+        "tr": "Festivale dünyanın her yerinden yazarlar geliyor.",
+        "en": "Writers from all over the world come to the festival."
+      },
       "status": "draft"
     },
     {
@@ -590,6 +785,11 @@
       "exampleMarked": "Trotz des Regens haben wir im [Zelt] gut geschlafen.",
       "exampleTr": "Yağmura rağmen çadırda iyi uyuduk.",
       "exampleEn": "Despite the rain, we slept well in the tent.",
+      "second": {
+        "marked": "Am See stehen schon viele bunte [Zelte].",
+        "tr": "Göl kenarında şimdiden bir sürü renkli çadır var.",
+        "en": "There are already lots of colourful tents by the lake."
+      },
       "status": "draft"
     }
   ]
