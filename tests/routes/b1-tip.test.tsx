@@ -228,7 +228,7 @@ test("the list and an unknown slug send nothing", async () => {
 
 test("the title and the description of the page come from the tip", async () => {
   const { metaOf } = await import("../app");
-  expect(metaOf("/tr/b1/lessons/eins")).toEqual([
+  expect(metaOf("/tr/b1/lessons/eins").slice(0, 2)).toEqual([
     { title: "Başlık eins | Almanca B1 | Deutschpass" },
     { name: "description", content: "Açıklama & eins" },
   ]);

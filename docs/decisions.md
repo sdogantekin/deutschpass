@@ -1541,3 +1541,171 @@ Format for each entry: Context, Decision, Consequences, Date.
   - Not chosen: a shorter name ("Test" and "Vatandaşlık" are unclear, D65), icons without names (hard to guess), tabs of different width (looks uneven), a menu that hides while scrolling (moves, and is harder to find).
 - Consequences: Replaces "Vatandaşlık testi has two lines" of D65 for phones. The rest of D65 stays.
 - Date: 2026-12-25 (request of the human; solution by the orchestrator)
+
+**Note for D69 to D74:** the architect had no internet access. Points marked **[check]** come from memory, not from a source that was opened. Each one says who checks it. The solutions are chosen so that they also hold if a point is wrong, unless it says otherwise.
+
+## D69: Offline with a small service worker of our own
+
+- Context: Requirements 7: everything works offline after the first visit. The build has 115 prerendered pages, 6.7 MB in total. A new version must not break an open session.
+- Decision:
+  - **No package.** `vite-plugin-pwa` and Workbox make their list of files from the Vite build, but React Router writes the pages after it, so we would need our own script anyway. What is left is about 100 lines.
+  - **`scripts/build-service-worker.ts`** runs last in `npm run build`, before `check-build.ts`. It lists `assets/**`, `images/questions/**`, and every `index.html` with a hash of its content, puts the list into `scripts/service-worker.js`, and writes `build/client/sw.js`. Pages are listed by their public address (`/tr/test`, not `/tr/test/index.html`), because `cleanUrls` redirects the other one, and a browser refuses a stored redirect as a page. Not in the list: `404.html`, `__spa-fallback.html`, sitemap, Open Graph picture, icons.
+  - **Everything is stored at the first visit**, in both languages, with all images. Pages about 0.7 MB, scripts about 0.7 MB, images 1.9 MB, so roughly 3.5 MB of data once and 6.7 MB on the device (estimate; the script prints the real compressed size and fails above 5 MB). Loading images or the other language later would save about half, but an exam could then miss a picture without internet, and "works offline" would need an explanation.
+    - It starts 2 seconds after the `load` event, with 4 files at a time and low priority, so the first page does not wait. Order: scripts, pages, images.
+  - **One cache, keys with the hash:** `deutschpass`, key `<path>?v=<hash>`. A file that did not change is not loaded again after an update, and an interrupted download goes on where it stopped. If one file is missing, the worker does not become active, so there is no half offline state.
+    - A page is stored only if it contains the file name of the route manifest of this build. Otherwise a deploy during the download could mix two versions.
+  - **Answers:**
+
+    | Request | Answer |
+    |---|---|
+    | A page (`mode: "navigate"`) | The network. After 3 seconds, at a network error, or at status 5xx: the stored page, found by path without query and without a slash at the end. If there is none, whatever the network gives |
+    | `/assets/`, `/images/questions/` | The cache, else the network. Asset names are unique, so the newest stored file with this name is always right |
+    | Everything else: other hosts, not GET, `/sw.js` | Not touched |
+
+    Links inside the app need no page from the server, only scripts from the cache. An unknown address without internet shows the browser's own error page.
+  - **Updates, without a word to the user:** online, every page load brings the newest page, as today. The new worker loads its files in the background and waits until all tabs of the app are closed. No `skipWaiting`, no message, no forced reload. Files of the old version are deleted only when the new worker becomes active, so an old tab finds all its files even days after a deploy. `clients.claim()` lets the first visit use the cache at once.
+  - **No reload loops:** React Router reloads the page when a route file cannot be loaded, also when it only loads in advance. So nothing loads a route in advance through the router any more: `PrefetchPageLinks` goes from `test-exam.tsx` and `flashcard-summary.tsx`, `prefetch` goes from `main-link.tsx`. The label "Loading" in `MainLink` stays for the first visit. The import in `b1.tsx` catches its errors and stays (D67). A real tap can still reload the page once.
+  - **Off switch:** a constant `OFFLINE = true` in the build script. With `false`, `sw.js` becomes a worker that activates at once, deletes the cache, and unregisters itself. It does not reload pages. `/sw.js` must always exist: deleting it would leave old workers running.
+  - **Registration:** `src/lib/offline.ts`, called from an effect in `root.tsx`, only in the production build, with `updateViaCache: "none"`. Errors are ignored. Preview and production are different addresses, so each has its own worker and cache.
+  - **Persistence:** `navigator.storage.persist()` once per page load for returning users (`isReturning`), after the first effect. Not in Firefox, which asks the user with a question that nobody expects. The answer is not used.
+  - **Local server:** `scripts/serve-build.ts`, `npm run preview`: serves `build/client` with `cleanUrls`, `404.html` with status 404, gzip, and the headers from `vercel.json`. `localhost` may use service workers, also in the iPhone simulator. Node only, about 60 lines.
+- Tests must prove:
+  1. The worker, run in Vitest with a fake cache and `fetch`: first visit, one failed file, continued download, unchanged file not loaded twice, page of another build refused, each row of the table, query and slash, 3 seconds, old files deleted only at activation, off switch.
+  2. The list has every asset, image, and page of the build, and nothing else (`check-build.ts`).
+  3. By hand or by `qa-tester` with `npm run preview`: one visit, then server off: every kind of page opens by tap, by address, and after a reload; an exam can be started, finished, and its result seen; a question with a picture shows it. Then a second build while a card session is open: the session goes on, all its links work, and after closing all tabs the new version is there, also offline.
+  4. A script that always fails causes at most one reload per tap.
+- Consequences: Replaces "Finishing offline" in D22 and the prefetching of D67. Each deploy costs a returning user about 1 to 2 MB, because names of scripts and all pages change. Someone who never closes the app keeps the old offline copy, but is online always on the newest page after a reload.
+- Date: 2026-12-25 (architect)
+
+## D70: Install and icons
+
+- Context: The app should be installable. The human wants few words and no explaining notes.
+- Decision:
+  - **Two manifests**, `public/tr.webmanifest` and `public/en.webmanifest`, linked by the language of the page in `root.tsx`. Same `id` `/`, so it is one app. `name` and `short_name` "Deutschpass", `display: "standalone"`, `scope: "/"`, `lang`, one sentence of description, colors `#fdfcf9`.
+  - **Start address** `/?lang=tr` or `/?lang=en`. `language-redirect.tsx` uses: saved language, then `lang`, then the browser. On an iPhone, the installed app may not know the saved language **[check]**, and with only `/` a Turkish user with a German phone would start in English.
+  - The choice of language on `/` gets the class `until-progress`, so returning users do not see it for a moment at each start.
+  - **Icons:** PNG 192 and 512, 512 maskable, and `apple-touch-icon` 180 without transparency, all in `public/icons/`, made from one SVG in the colors of the app. No flag, no eagle, nothing official. `theme-color` for light and dark.
+  - **No hint to install.** Android offers it by itself. On an iPhone it needs three steps that we could only explain with a note, and progress may not come along (D71). Look at it again after launch.
+- Tests must prove: start address with and without a saved language; the manifest is valid and its icons exist with their real size; in the installed app, every page has a way back without the browser.
+- Consequences: The name in the manifest depends on P22. `pwa_installed` fires only in some browsers **[check: `product-analyst`]**, never on iPhones, so it can only be a lower bound.
+- Date: 2026-12-25 (architect)
+
+## D71: Saved data on iPhones
+
+- Context: All progress is in `localStorage`.
+- What we assume **[check: orchestrator, before checkpoint 1]**:
+  1. Safari deletes data written by scripts, `localStorage` and caches included, after 7 days of using Safari without a tap on this site. Days without Safari do not count. Source to read: WebKit blog, "Full Third-Party Cookie Blocking and More" (March 2020).
+  2. An app on the home screen has its own count and is not expected to lose its data this way. Same source.
+  3. The installed app has its own storage, so it starts empty, although Safari has progress.
+  4. `persist()` works since Safari 17. Whether it stops the 7 days is not clear to us. Source to read: WebKit blog, "Updates to Storage Policy" (August 2023).
+- **Checked on 2026-12-25** (webkit.org/tracking-prevention, WebKit posts of March 2020 and August 2023, MDN):
+  - Point 1 is right, for all sites. A tap, click, or key counts as use, scrolling does not. The newest source is from 2023, so later changes are possible.
+  - Point 2 is right: the site of an app on the home screen is exempt from the 7 days. So on an iPhone, installing protects the progress.
+  - Point 3: WebKit says that the data of the app is isolated from Safari. That the app starts empty follows from this, but no source says it. Try it at checkpoint 1.
+  - Point 4: `persist()` protects against deletion when storage is short. No source says that it stops the 7 days, so do not count on it.
+- Decision: Build for the bad case. `persist()` (D69), and the backup file (D72) as the only sure way, also from Safari into the installed app. So "Load from file" must be on the empty "My progress" page too. No warning in the app until point 1 is confirmed; then the human decides (question below).
+- Test: at checkpoint 1 and in M4-08: progress in Safari, install, open the app: is it empty? Save the file in Safari, load it in the app. The 7 days cannot be tested quickly.
+- Consequences: Someone who pauses for more than a week can lose everything without a backup. This is the largest open risk of the launch without accounts.
+- Date: 2026-12-25 (architect)
+
+## D72: Backup file
+
+- Context: Requirements 7: export and import of the progress as a JSON file.
+- Decision:
+  - **File:** `deutschpass-2026-12-25.json`:
+
+    ```ts
+    { format: "deutschpass-progress", savedAt: "2026-12-25", progress: Progress }   // progress.version stays 4
+    ```
+
+    With all answers, bookmarks, exams, cards, lessons, study place, the state, and the shown translation. Without the running exam (`exam: null`), because its time would be over later. The page language is not in it: the address decides it.
+  - **Pure functions** in `src/progress/backup.ts`:
+
+    ```ts
+    backupName(today: string): string
+    toBackup(progress: Progress, today: string): string
+    readBackup(text: string, now: number):
+      { status: "ok"; progress: Progress; savedAt: string } | { status: "invalid" } | { status: "newer" }
+    ```
+
+    `readBackup` checks `format`, then uses `parseProgress`, so older versions migrate by the same steps. It is **strict**: `damaged` means invalid, and nothing is loaded in part. At most 2 MB, checked before reading.
+  - **Impossible values** are refused only here, not in `isAttempt`: a stricter `isAttempt` would delete the whole history of a user for one odd saved exam. Checks: an exam has 33 different questions; score not above the number of answers given; duration a whole number from 0 to 3600; `startedAt` and all days not after tomorrow; `due` at most 31 days ahead; `box`, counts, and states as in `parseProgress`; counts and streak at most 100,000.
+  - **Replace, not merge.** Merging needs rules for each field (which box is right, which wrong count?), and nobody could see the result. The dialog (`ConfirmDialog`) names both sides in numbers: words started, questions answered, exams, and the day of the file. Without own progress (`isReturning` is false), it loads at once.
+    - A running exam on this device stays.
+    - **Undo:** after loading, "Undo" stands beside the success message until the user leaves the page. It is kept in memory only and puts the earlier progress back, but keeps the exam that is running then.
+    - If the snapshot is `newer`, loading is off. If it is `unsaved` afterwards, the existing notice says so, and the success message does not appear.
+  - **Place:** a box at the end of "My progress" with two buttons: "Save to a file" and "Load from a file". The empty page has only the second one, quiet, below the ways to start. Errors: "This file is not a Deutschpass backup." and "This file is from a newer version. Reload the page.", in a status region.
+  - **Saving:** with a finger (`pointer: coarse`) and if `navigator.canShare({ files })` allows it, the share sheet, where an iPhone offers "Save to Files". Otherwise a download with `<a download>`. The file is made before `share()` in the same click. If the user closes the sheet (`AbortError`), nothing happens; at any other error, the download is tried. The installed app on an iPhone may not handle downloads well **[check: `qa-tester` in the simulator, the human at checkpoint 1]**, so the share sheet comes first. `<input type="file" accept=".json,application/json">` for loading, emptied after each choice, so that the same file can be chosen again.
+  - **Events:** `progress_exported` after a finished share or a started download, `progress_imported` after loading, both without properties. Undo sends nothing.
+- Tests must prove: save and load gives the same progress; files of version 1, 2, and 3; not JSON, other JSON, empty, too large, `newer`, one test for each impossible value, and that storage is then unchanged byte for byte; dialog only with own progress; undo; running exam stays; full and blocked storage; share, closed share, failed share, download; a second open tab shows the new progress.
+- Consequences: Answers the note M1-20. The shape of the saved data does not change. A person could still write a false but possible file, which harms only that person.
+- Date: 2026-12-25 (architect)
+
+## D73: PostHog without its package
+
+- Context: Requirements 14: EU, anonymous, no cookies or storage. D4 planned the package `posthog-js`.
+- Decision:
+  - **Own `send.ts`,** about 30 lines. We send named events only. `posthog-js` is about 50 to 60 KB compressed (from memory, not measured), more than most of our pages, and its recording, autocapture, and storage would all have to be switched off.
+  - **Request [check: `product-analyst`, with the current PostHog documentation and later with the real project]:**
+
+    ```ts
+    POST https://eu.i.posthog.com/i/v0/e/
+    { api_key, event, distinct_id, properties: { ...properties, $process_person_profile: false, $geoip_disable: true } }
+    fetch(url, { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer", headers, body }).catch(() => {})
+    ```
+
+    Checked on 2026-12-25 (posthog.com/docs/api/capture, data-collection, gdpr-compliance): address, fields, and `$process_person_profile` are right; PostHog calls this address "legacy" but supported. The newer one needs more headers. New projects in the EU discard the IP address by default: check it in the project. `$geoip_disable` stops only the place. Not in the documentation: requests from other origins in a browser and `keepalive`, so try them with the real project.
+  - **`distinct_id`** is a random UUID in memory, new at each page load, so a visit is one page load, as in the tracking plan. No page address, no referrer, no screen size, no time from the device.
+  - **IP address:** every request carries one, nobody can prevent that. The human switches on "Discard client IP data" in the project, and `$geoip_disable` stops the lookup of the place. The privacy page must say this.
+  - **Offline or failed:** the event is dropped. Keeping it would need storage on the device. No retry. So practice without internet is missing in the numbers, and offline support makes this more frequent; the tracking plan must say so.
+  - **Search engine robots:** nothing is sent if `navigator.webdriver` is true or the user agent has "bot", "crawl", or "spider". Otherwise `visit_started` would count them.
+  - **Switch:** `VITE_ANALYTICS_ENABLED=true` and `VITE_POSTHOG_KEY`. Without the key, the event goes to the console as today. The key is public by design and may only write events, but stays out of the repository. Both are set only for production in Vercel, at launch.
+  - **`visit_started`** once per page load, from an effect in `root.tsx`, as soon as the address has a language, so not on `/` before it leads on. `product-analyst` decides on its properties.
+- Tests must prove: off by default; the exact body; same id within a load; no cookie and no storage used; rejected, never answered, and thrown `fetch`; robots; `visit_started` once, also after a language switch and in React's strict mode. With the real project: one event arrives without a person, IP address, or place.
+- Consequences: Replaces D4. No new dependency. No session or path reports of PostHog, which the plan does not use. If PostHog changes its address, only `send.ts` and the CSP change.
+- Date: 2026-12-25 (architect)
+
+## D74: Headers
+
+- Context: Vercel sends `max-age=0` for all files. There are no security headers. Each prerendered page has several inline scripts, from React Router, React, and D47, and they differ from page to page.
+- Decision, in `vercel.json`:
+
+  | For | Header |
+  |---|---|
+  | `/assets/(.*)` | `Cache-Control: public, max-age=31536000, immutable` |
+  | `/sw.js` | `Cache-Control: no-cache` |
+  | `/(.*)` | `Content-Security-Policy` (below), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()` |
+
+  ```
+  default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
+  connect-src 'self' https://eu.i.posthog.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  ```
+
+  - **`'unsafe-inline'` for scripts is on purpose.** Hashes would be different on each of the 115 pages, so they would have to be written into every page after the build, and one mistake stops the whole app. The app shows no text from other people, has no login, and no scripts from others. The policy still stops scripts from other hosts, sending data to other hosts, and showing the app inside another page. Look at it again with accounts or texts from users.
+  - Question pictures and pages keep `max-age=0`: their names do not change with their content.
+  - No own HSTS header: Vercel sends one **[check: M4-05, on the preview]**, and a wider rule would touch the other sites of the human's domain.
+  - The rule `noindex` for the preview stays as it is.
+- Tests must prove: `npm run preview` with these headers shows no CSP message in the console on every kind of page, with the copy button, the backup, and the service worker; `assets/` has the long time, `sw.js` and pages do not, also not for a missing file in `assets/` on the preview. After the upload: `curl -sI` for one page, one asset, `/sw.js`, and `404`.
+- Consequences: The toolbar of Vercel is blocked on previews. A new outside service needs a change here.
+- Date: 2026-12-25 (architect)
+
+**Who builds what (D69 to D74).** No new dependency in any task.
+
+| Task | Files |
+|---|---|
+| M4-02, after M4-04 is merged, because both change `root.tsx` and `package.json` | New: `scripts/service-worker.js`, `scripts/build-service-worker.ts`, `scripts/serve-build.ts`, `src/lib/offline.ts`, `public/*.webmanifest`, `public/icons/`. Changed: `package.json`, `scripts/check-build.ts`, `root.tsx`, `i18n/language.ts`, `routes/language-redirect.tsx`, `components/bilingual-page.tsx`, `routes/test-exam.tsx`, `components/flashcard-summary.tsx`, `components/main-link.tsx`, `README.md` (off switch, preview command) |
+| M4-03 | New: `src/progress/backup.ts`, `components/backup-box.tsx`. Changed: `components/my-progress.tsx`, `routes/progress.tsx`, `tr.json`, `en.json`, `analytics/events.ts`. Not `progress.ts` or `storage.ts` |
+| M4-05, after M4-02 | `vercel.json`, and what Lighthouse and axe find |
+| M4-06 | `product-analyst`: checks in D73, `docs/tracking-plan.md`. `frontend-dev`: `analytics/send.ts`, `analytics/events.ts`, `root.tsx`, `.env.example`, `README.md` |
+
+## D75: Search engines and link previews
+
+- Context: M4-04, domain of D15.
+- Decision:
+  - The domain is only in `src/lib/site.ts`. `pageMeta` writes canonical, hreflang, and Open Graph. `scripts/search-files.ts` writes `sitemap.xml` and `robots.txt` after the build from the prerendered pages, and the build stops if they do not fit together.
+  - `x-default`: `/` for `/`, `/tr`, and `/en`. All other pages use their English version, because `/` cannot point back to all of them.
+  - `noindex` and not in the sitemap: results, review, My progress (empty without own data), and the mixed deck (the same cards as the decks). Practice, study, exam, and game are in.
+  - Not-found pages have `noindex` and no canonical. `robots.txt` forbids nothing, because a page that may not be read cannot say `noindex`. No change dates in the sitemap, because we do not know them.
+  - One preview picture per language, made by `scripts/preview-image.ts` from the texts of the app.
+- Consequences: The legal pages are in the sitemap, so they must be filled in before launch (M4-07). Real link previews can be tried only on the live domain.
+- Date: 2026-12-25 (frontend-dev, orchestrator)

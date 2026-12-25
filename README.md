@@ -38,6 +38,7 @@ Always run `compare-ordinance.ts` after the parser. The parser checks the struct
 | `node scripts/fetch-test-centre.ts` | Saves the 460 pages of the BAMF online test centre to `.sources/`, slowly (about 40 minutes). Continues where it stopped |
 | `node scripts/merge-answers.ts` | Adds the correct answers to the parsed questions and writes `content/citizenship/questions.json`. Stops if the file already has images or translations |
 | `node scripts/extract-images.ts` | Cuts the pictures of the 43 image questions out of the PDF, writes them to `public/images/questions/`, and sets `image` in `questions.json`. Keeps translations. Also needs `cwebp` (`brew install webp`) |
+| `node scripts/preview-image.ts` | Makes `public/preview-tr.png` and `public/preview-en.png`, the pictures for shared links, from the texts in the locale files. Needs Google Chrome, but no source files |
 | `node scripts/merge-translations.ts <batch file> [--replace]` | Adds draft translations from a batch file in `.sources/translations/` to `questions.json`. Never changes German text or correct answers, and stops at reviewed questions. Also stops at questions that already have a draft, unless `--replace` is given. Needs no source files |
 
 ## Flashcard decks

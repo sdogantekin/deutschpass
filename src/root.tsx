@@ -11,16 +11,16 @@ import "./app.css";
 import { BilingualPage } from "./components/bilingual-page";
 import { Footer } from "./components/footer";
 import { Header } from "./components/header";
-import { getT, useT } from "./i18n";
+import { useT } from "./i18n";
 import { languageFromPath } from "./i18n/language";
 import { hasMenu } from "./lib/menu";
+import { fallbackMeta } from "./lib/page-meta";
 import { useStartRequestExpiry } from "./lib/start-request";
 import { usePageFocus } from "./lib/use-page-focus";
 import { MARK_SAVED_PROGRESS } from "./progress/storage";
 
-export function meta() {
-  return [{ title: getT("en")("appName") }];
-}
+// Only for 404.html. Every page has its own.
+export const meta = fallbackMeta;
 
 export function Layout({ children }: { children: ReactNode }) {
   const language = languageFromPath(useLocation().pathname) ?? "en";
@@ -84,7 +84,7 @@ export default function Root() {
           <Outlet />
         </main>
       </div>
-      <Footer language={language} />
+      <Footer languages={[language]} />
     </div>
   );
 }
