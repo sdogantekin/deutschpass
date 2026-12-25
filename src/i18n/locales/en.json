@@ -453,6 +453,28 @@
       "heading": "Mixed deck",
       "intro": "Words from all topics, mixed."
     },
+    "game": {
+      "title": "German word game: guess B1 words letter by letter | Deutschpass",
+      "description": "Guess German words for B1 letter by letter from their meaning. 5 words in each round, all with an example sentence and its translation.",
+      "heading": "Word game",
+      "intro": "Look at the meaning and find the German word, letter by letter.",
+      "position": "Word {{number}} of {{total}}",
+      "length_one": "{{count}} letter",
+      "length_other": "{{count}} letters",
+      "word_one": "{{count}} letter: {{letters}}",
+      "word_other": "{{count}} letters: {{letters}}",
+      "blank": "blank",
+      "letters": "Letters",
+      "left": "Tries left: {{number}}",
+      "rightLetter": "{{letter}}: right, place: {{places}}",
+      "wrongLetter": "{{letter}}: wrong, tries left: {{number}}",
+      "lost": "This was the word",
+      "score": "{{number}} / {{total}} words",
+      "all": "Great, you got them all!",
+      "most": "Nice, you got most of them.",
+      "few": "That was a hard round. Try again, you can do it!",
+      "again": "Play again"
+    },
     "tips": {
       "title": "German B1 mini lessons | Deutschpass",
       "description": "Mini lessons for B1 German: key tricks, short rules, example sentences, and exercises, explained in English.",

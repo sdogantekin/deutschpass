@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { useLocation, useParams, type MetaArgs } from "react-router";
 import { track } from "../analytics";
@@ -15,6 +15,7 @@ import {
   useTipSession,
 } from "../b1/tip-session";
 import { findTip } from "../b1/tips";
+import { NewScreenGuard } from "../components/new-screen-guard";
 import { NotFoundMessage } from "../components/not-found-message";
 import { TipExercises } from "../components/tip-exercises";
 import { TipResult } from "../components/tip-result";
@@ -22,7 +23,6 @@ import { TipView } from "../components/tip-view";
 import { useT } from "../i18n";
 import { languageFromPath, type Language } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
-import { isFirstClick } from "../lib/double-click";
 import { pageMeta } from "../lib/page-meta";
 import { useProgress } from "../progress";
 
@@ -157,43 +157,5 @@ function TipPages({ tip, language }: { tip: Tip; language: Language }) {
         {content()}
       </div>
     </NewScreenGuard>
-  );
-}
-
-const GUARD_MS = 400;
-
-/**
- * The second tap of a double tap can land on something that has just appeared,
- * for example on an option of the next exercise. Phones do not always report it as
- * a second one, so every tap is ignored for a short time. DoubleClickGuard would
- * also stop somebody who places several words quickly.
- */
-function NewScreenGuard({
-  screen,
-  children,
-}: {
-  screen: string; // changes when something new is on the screen
-  children: ReactNode;
-}) {
-  const since = useRef(0);
-
-  useLayoutEffect(() => {
-    since.current = new Event("screen").timeStamp; // the same clock as clicks
-  }, [screen]);
-
-  return (
-    <div
-      className="contents"
-      onClickCapture={(event) => {
-        // Keyboard clicks have `detail` 0.
-        const isTooEarly =
-          event.detail > 0 && event.timeStamp - since.current < GUARD_MS;
-        if (!isTooEarly && isFirstClick(event)) return;
-        event.preventDefault();
-        event.stopPropagation();
-      }}
-    >
-      {children}
-    </div>
   );
 }

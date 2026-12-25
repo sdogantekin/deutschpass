@@ -1318,3 +1318,47 @@ Format for each entry: Context, Decision, Consequences, Date.
 - Decision: A day is practiced if a card was rated on it or a lesson was done for the first time on it. The streak is the number of practiced days in a row up to today, or up to yesterday while today is still open. Both are calculated from what is saved already (`cardsByDay`, `cardDay`, `tips`), so the saved data does not change, and lessons done before this change count too. The texts no longer say "with word cards".
 - Consequences: Replaces "Streak and week" in D57 and the last point of D43. Repeating a lesson on a later day does not count, because only the first day is saved. Citizenship test days still do not count, because they are not known.
 - Date: 2026-12-24 (human, details: orchestrator)
+
+## D61: The word game
+
+- Context: The plan M3b with P17 to P19 is approved: 5 words per round, letter by letter from the meaning, 6 wrong letters end a word, nothing is saved.
+- Decision:
+  - **Pure rules** in `src/b1/game.ts`:
+
+    ```ts
+    WORDS = 5, MAX_WRONG = 6
+    LETTERS: string[]                                  // a to z, ä, ö, ü, ß, in this order
+    gameWord(de: string): string | null                // the part to guess: /^(?:sich )?([A-Za-zÄÖÜäöüß]{4,12})$/
+    chooseWords(cards: Card[], saved: Progress["cards"], last: string[], random: () => number): string[]   // card ids
+    letterOf(key: string): string | null               // from a key of the real keyboard
+    capital(letter: string): string                    // for the screen
+    stateOf(word: string, guesses: string[]): { wrong: number; end: "solved" | "lost" | null }
+    ```
+
+  - **Words that suit:** counted in the decks: 294 single words with 4 to 12 letters and 22 with "sich", together 316 of 360. No field in the content is needed. "sich" is shown before the boxes.
+  - **Choice:** all suitable cards are shuffled once and then sorted (the sort keeps the shuffled order) into: started, started but in the last round, new, new but in the last round. The first 5 are the round. No weighting by box or due day. Because new words only fill up (P18), a user with exactly 5 started words gets the same 5 again, in another order. `last` is the round before in memory, so nothing is saved.
+  - **State** in `src/b1/game-session.ts`, with `createStore` like `tip-session.ts`:
+
+    ```ts
+    type GameRound = { cardIds: string[]; position: number; guesses: string[][] };   // guesses[i]: letters for word i, in order
+    startGame(cardIds): void     guessLetter(letter): boolean     nextWord(): void     closeFinishedGame(): void
+    ```
+
+    Wrong letters, open boxes, and the end of a word are calculated with `stateOf`, not stored. `guessLetter` returns `false` and changes nothing if the letter was already guessed or the word is over. `nextWord` works only when the word is over. `position` 5 is the result.
+
+    | What happens | Result |
+    |--------------|--------|
+    | Language switch | The round goes on. The meaning changes, the guesses stay |
+    | Leaving (arrow to Deutsch B1) and coming back | A running round goes on. The row on Deutsch B1 calls `closeFinishedGame`, so an old result does not come back |
+    | Reload | The round is gone, the start screen appears |
+
+  - **Letters:** Everything is compared in lower case with `toLowerCase()`. Never use `toUpperCase()` or CSS `uppercase` on a whole word: "ß" would become "SS", and on Turkish pages CSS turns "i" into "İ". `capital` makes single letters capital and leaves "ß" as it is, because few learners know "ẞ". Umlauts and ß are letters of their own. A repeated letter costs nothing.
+  - **Real keyboard:** a `keydown` handler on the game area, not on the document (WCAG 2.1.4, as in D35). Focus is there after the start and after "Next". It ignores Ctrl, Alt, and Meta, held keys, and everything that is not one of the 30 letters, so Tab, Enter, and Space keep their meaning. "ı" and "İ" of a Turkish keyboard count as "i". Without a German keyboard, umlauts are tapped on the screen.
+  - **Keys on the screen:** in alphabetical order, 6 columns and 5 rows on a phone, so each key is about 44px at 320px. QWERTZ would need 10 or more keys in a row. A guessed key gets `aria-disabled` instead of `disabled`, so that the focus is not lost, and shows right or wrong with a sign, not only a color. A status text says the result of each letter and the tries left.
+  - **Meanings that look like the word stay in.** The meaning contains the exact word only for "Paket" (TR), "Instrument" and "Patient" (EN). Others are similar: "Garantie", "Formular", "Qualität", "allergisch", "packen", "landen", "Chor". An easy word now and then does no harm, the spelling is still practice, and a list of exceptions would need care with every new card.
+  - **Similar meanings:** While reading the cards, no two suitable ones with the same complete meaning were found, but some are close: "absagen" and "ausfallen", "Antrag" and "Bewerbung", "abgeben" and "einreichen". The page shows the complete meaning with its notes in brackets, the kind of word, "sich", and the number of boxes. Together with the first open letters and 6 tries, that is enough. A test checks on the real decks that no two suitable cards share meaning, kind of word, and number of letters in TR or EN. The article is not shown before the end.
+  - **Page:** one route `game` under `b1-layout`, `routes/b1-game.tsx`, static, so it is prerendered without a change in the config. Title and description are in `pages.game`. The first screen has the name, one sentence with the rule, and "Start". The words are chosen in the click handler, so nothing random is rendered on the server, and the button waits for the progress. Then the word, its end, and the result replace each other at the same address, as in D56.
+  - **Decks:** `b1-game.tsx` imports `decks.ts`, which extends the list in D32. It is the same file that `/b1` has already loaded, so only a few KB of new code are added, and home and the test pages load nothing new.
+  - **Files for M3b-02:** new: `b1/game.ts`, `b1/game-session.ts`, `routes/b1-game.tsx`, `components/game-word.tsx` (word, keys, end), `components/game-result.tsx`, `components/new-screen-guard.tsx` (moved out of `b1-tip.tsx`, because both pages need it), and tests. Changed: `routes.ts`, `routes/b1-tip.tsx`, `routes/b1.tsx` (the row below the cards and lessons), `tr.json`, `en.json`, `analytics/events.ts`. The example uses the existing `MarkedText`. `rateCard`, `updateProgress`, and `src/progress/` are not touched.
+- Consequences: Card sessions, lesson exercises, and a game round are independent, so one can wait while another is open. New cards join the game without code changes if their word suits.
+- Date: 2026-12-24 (rules: human, details: architect)

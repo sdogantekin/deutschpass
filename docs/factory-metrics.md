@@ -141,3 +141,24 @@ Filled in before the human tried the result with all 20 lessons.
 - Changes to make before the next milestone: (for the human)
 
 ---
+
+### Milestone: M3b Word game
+
+Filled in before the human tried the result.
+
+- Approach: agent factory
+- Start and end time: planned on 2026-12-24, finished on 2026-12-25 (see the commits)
+- Number of tasks: 3
+- Tasks done without any rework: 3 (M3b-01 had no review); small suggestions of the reviewers were applied in M3b-02
+- Review rounds in total: 1 for M3b-02
+- Blocking findings: 0
+- Bugs found by `qa-tester`: 0
+- Tasks that ended `BLOCKED`: 0
+- Human interventions (count and why): 2. Approval of the plan; a question whether work was going on, because the usage limit had stopped it.
+- Gate failures: 0 in the orchestrator's runs before commits
+- Quality of the result (human rating 1 to 5) and short comment: (for the human)
+- What worked: (for the human) Orchestrator's note: the earlier feedback of the human (few words, no notes, iPhone sizes) was part of the task from the start.
+- What did not: (for the human) Orchestrator's note: after the usage limit nothing went on until the human asked.
+- Changes to make before the next milestone: (for the human)
+
+---

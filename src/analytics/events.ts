@@ -44,4 +44,6 @@ export type AnalyticsEvents = {
   phrase_copied: { slug: string };
   tip_exercises_started: { slug: string };
   tip_completed: { slug: string; wrong: string[] }; // ids of exercises
+  word_game_started: Record<string, never>; // no properties
+  word_game_completed: { cards: string[]; wrong: string[] }; // ids of cards
 };

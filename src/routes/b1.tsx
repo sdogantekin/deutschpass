@@ -3,6 +3,7 @@ import { DECKS } from "../b1/decks";
 import { BackLink } from "../components/back-link";
 import { DailyGoal } from "../components/daily-goal";
 import { DeckLink } from "../components/deck-link";
+import { GameLink } from "../components/game-link";
 import { LessonsBox } from "../components/lessons-box";
 import { MarkGerman } from "../components/mark-german";
 import { MixedCards } from "../components/mixed-cards";
@@ -41,6 +42,7 @@ export default function B1() {
           <MixedCards />
           <LessonsBox />
         </div>
+        <GameLink />
         <section className="mt-8">
           <h2 className="text-xl font-bold">{t("pages.b1.decks")}</h2>
           <ul className="mt-3 divide-y-2 divide-line rounded-2xl border-2 border-line bg-card">

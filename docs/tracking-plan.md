@@ -28,6 +28,8 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Practice follow rate (M2b) | `flashcard_session_completed` with `next_step = "practice"` that is followed in the same visit by `flashcard_practice_started`, before the next `flashcard_session_started`, divided by all `flashcard_session_completed` with `next_step = "practice"`, per week | `flashcard_session_completed`, `flashcard_practice_started`, `flashcard_session_started` | Yes, per completed session |
 | Exercise start rate (M3) | `tip_opened` that is followed in the same visit by at least one `tip_exercises_started` with the same `slug`, divided by all `tip_opened`, per week | `tip_opened`, `tip_exercises_started` | Yes, per tip and visit |
 | Exercise completion rate (M3) | `tip_completed` divided by `tip_exercises_started`, per week | `tip_exercises_started`, `tip_completed` | Yes, per round of exercises |
+| Word game share (M3b) | Visits with at least one `word_game_started`, divided by visits with at least one `word_game_started`, `flashcard_session_started`, or `tip_exercises_started`, per week | `word_game_started`, `flashcard_session_started`, `tip_exercises_started` | Yes, per visit |
+| Word game completion rate (M3b) | `word_game_completed` divided by `word_game_started`, per week | `word_game_started`, `word_game_completed` | Yes, per round |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
 
@@ -57,6 +59,9 @@ Limits of the measurable metrics:
 - **Exercise start rate** is a lower bound. A reload counts as a new opening, and people who only read are not a failure: the tip can have helped them. Whether somebody read a tip cannot be measured. Search engines that run the page can add openings.
 - **Exercise completion rate:** every round counts, also a repeated one. Use event totals from the same time window. A reload ends a round without an event.
 - **Tips:** 20 tips share the events, so most tips will have fewer than 30 for a long time. Compare single tips only above that number, and until then groups of tips. The group is in the content file of the tip.
+- **Word game share** shows how many of the visits with B1 practice include the game. It does not show how many people saw the row on Deutsch B1, or opened the game without guessing a letter.
+- **Word game completion rate:** use event totals from the same time window. A reload ends a round without an event, so the rate is a lower bound.
+- **The game does not count for the home activation rate or the first question follow rate.** It is an extra (P17), like the practice round. Report the visits with `word_game_started` next to these rates.
 
 ## Events
 
@@ -108,6 +113,14 @@ Exact rules and allowed values are in "M2 event details".
 | `tip_completed` | User answers the last exercise of a round | `slug`, `wrong`: ids of the exercises answered wrong | implemented |
 
 Exact rules and allowed values are in "M3 event details".
+
+### B1 word game
+| Event | Fires when | Properties | Status |
+|-------|------------|------------|--------|
+| `word_game_started` | User guesses the first letter of a round | none | implemented |
+| `word_game_completed` | The last word of a round ends, solved or not | `cards`: ids of the words in the round, `wrong`: ids of those not solved | implemented |
+
+Exact rules and allowed values are in "M3b event details".
 
 ## M0 event details
 
@@ -447,3 +460,64 @@ type M3Events = {
 - **The group of a tip:** it follows from `slug`.
 - **Each single answer:** it would send five events per round, and `wrong` already names the exercises.
 - **The next step on the result:** the following `tip_opened` or `tip_exercises_started` shows it.
+
+## M3b event details
+
+All properties are required, and no others are allowed. The game is described in "M3b" in `TASKS.md` and in D61.
+
+```ts
+type M3bEvents = {
+  word_game_started: Record<string, never>; // no properties
+  word_game_completed: {
+    cards: string[]; // the 5 different card ids of the round, for example "behoerden-001", in the order of the round
+    wrong: string[]; // 0 to 5 of them: the words that ended with the 6th wrong letter, in the same order
+  };
+};
+```
+
+**Why two new events:** `module_selected` is only for links on the home page, and the game is not there (P19). A `flashcard_session_started` for the game would change the metrics of the flashcards, although the game rates nothing.
+
+### Rules for both events
+- **A guessed letter** is a letter that the round accepts: it was not tried before in this word, and the word is not over. Right and wrong letters count the same, and so do the keys on the screen and the real keyboard.
+- Send the events in the handler of the guess, never when a page, a word, or the result is shown, and never inside the update function of a state or a store.
+- Read the state of the round just before the guess and compare it with the state after it. A tap that changes nothing sends nothing. This covers double taps, a key that is held down, and keys such as Tab, digits, or Cmd + R. No extra flag is needed.
+- Nothing fires during prerendering, on page load, on a UI language switch, or for something that happens in another tab.
+- Card ids come from the deck files. They stay the same in both UI languages.
+- **Never send** the letters, the number of wrong letters, the word, its meaning, whether the user had started the card before, or the time.
+- The game sends no `flashcard_*` event.
+
+| Situation | Event |
+|-----------|-------|
+| User taps the row on Deutsch B1, or opens `/b1/game` directly | none |
+| User taps "Start", and the first word is shown | none |
+| First guessed letter of the first word, right or wrong | `word_game_started` |
+| Double tap on that letter | one `word_game_started` |
+| Every other letter, also the first one of words 2 to 5 | none |
+| Words 1 to 4 end, solved or not | none |
+| Word 5 ends, with the last open letter or the 6th wrong one | `word_game_completed`, before the result is shown |
+| Double tap on that last letter | one `word_game_completed` |
+| "Next", the result is shown, or shown again | none |
+| "Play again", also with a double tap | none. The first letter of the new round sends a new `word_game_started` |
+| "Play again", then the user leaves without a letter | none |
+| Language switch in the middle of a round, or on the result | none, the same round goes on |
+| User leaves halfway, or closes the tab | none, the round has a start without an end |
+| User comes back in the same visit and the same round goes on | none |
+| User comes back in the same visit and a new round begins | `word_game_started` with its first letter |
+| Reload | none. The round is gone, and the first letter of the new round sends a new `word_game_started` |
+
+### `word_game_started` (M3b-02)
+- **Decision it supports:** whether the game gets more work or a better place, stays as it is, or goes. It is the denominator of the word game completion rate.
+- **Fires:** once per round, with the first guessed letter while the round is at its first word and no letter was tried yet. A letter shows that somebody plays. Opening the page does not, and a reload or a search engine would add openings.
+- **Playing again** needs no property: it is a second `word_game_started` after a `word_game_completed` in the same visit.
+- **Accepted gap:** people who open the game and leave without a letter are not seen.
+
+### `word_game_completed` (M3b-02)
+- **Decision it supports:** whether a round has the right length and difficulty (completion rate, average length of `wrong`), and which words need a better meaning as the clue, or should leave the game.
+- **Fires:** once in the handler of the guess that ends the last word. All values come from the round after this guess.
+- **`cards`** is needed to judge `wrong`. Words that the user already started come first (P18), so some words come up far more often than others, and would also be missed more often.
+- **Reporting:** the share of misses of a word is the number of rounds with its id in `wrong`, divided by the number of rounds with its id in `cards`. Only judge a word with at least 30 rounds. With 316 words and 5 per round, that takes about 1,900 rounds if all words come up equally often. Until then, compare decks: the id begins with the deck.
+- **Limits:** a missed word can have an unclear meaning as the clue, or simply be unknown to the user. The number only says which words to look at. One person can play many rounds, and words of rounds left halfway are missing.
+
+### Not tracked (M3b)
+- **Each word or letter:** five or more events per round, and the ids at the end already name the words.
+- **The tap on the row of Deutsch B1:** no decision depends on it yet. If the word game share is very low, look at it again, because the reason could be that nobody finds the row.

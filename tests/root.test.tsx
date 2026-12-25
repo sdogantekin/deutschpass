@@ -19,6 +19,7 @@ const PAGES = [
   ["/test/review", "review"],
   ["/b1", "b1"],
   ["/b1/mixed", "mixed"],
+  ["/b1/game", "game"],
   ["/b1/lessons", "tips"],
   ["/about", "about"],
   ["/impressum", "impressum"],
@@ -331,7 +332,7 @@ test.each(
       { url: `/${language}/${page}`, to: `/${language}/test`, name: TEST[language] },
       { url: `/${language}/${page}`, to: `/${language}`, name: HOME[language] },
     ]),
-    ...["b1/mixed", "b1/cards/arbeit"].flatMap((page) => [
+    ...["b1/mixed", "b1/cards/arbeit", "b1/game"].flatMap((page) => [
       { url: `/${language}/${page}`, to: `/${language}/b1`, name: "Deutsch B1" },
       { url: `/${language}/${page}`, to: `/${language}`, name: HOME[language] },
     ]),
