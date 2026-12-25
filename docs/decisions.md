@@ -1429,3 +1429,25 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **Celebrations:** only when the daily goal is reached, a lesson is finished for the first time with at least 3 of 5 right, or an exam is passed. Short, no sound, does not block anything, a still picture with `prefers-reduced-motion`, not read by screen readers.
 - Consequences: No new dependency and no change of the saved data. Replaces the header of earlier milestones and the week on the B1 page.
 - Date: 2026-12-25 (human; details by the orchestrator)
+
+## D66: Six more decks, six more lessons
+
+- Context: Package M3f. The human approved the plan on 2026-12-25: 600 words now, 1,000 later. Lessons about Lesen, Hören, and the day of the exam wait for the human's own experience.
+- Decision:
+  - **Decks**, 40 cards each, same model and rules as before (D63), order 10 to 15:
+
+    | Id | TR | EN |
+    |---|---|---|
+    | `meinung` | Fikir ve tartışma | Opinions and discussion |
+    | `menschen` | İnsanlar ve duygular | People and feelings |
+    | `essen` | Yemek ve mutfak | Food and cooking |
+    | `medien` | Medya ve teknoloji | Media and technology |
+    | `umwelt` | Doğa ve çevre | Nature and environment |
+    | `gesellschaft` | Toplum ve siyaset | Society and politics |
+
+  - **Lessons:** Trennbare Verben, Reflexive Verben, Imperativ, Genitiv, lassen und brauchen, Wortbildung. Same model as the other 20 (D56 and following). Rules checked with a grammar source, examples and exercises are our own.
+  - **Pilot first:** the deck `meinung` and the lesson about separable verbs go to the preview. The human reads them before the other 5 and 5 are written.
+  - **No word twice** in all decks. The list from telcwords.com only shows gaps; no translation or sentence comes from it.
+  - **First question on the home page:** heading "Bir soruyla bilgini ölç", because "Kendini dene" sounds translated and "Bilgini kontrol et" could mean checking personal data.
+- Consequences: Loading of the decks and the daily goal with few words left are decided in D67.
+- Date: 2026-12-25 (human; details by the orchestrator)

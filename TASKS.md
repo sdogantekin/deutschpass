@@ -369,9 +369,16 @@ At the end of each package: commit, push, and upload to the preview address with
 | M3e-02 | "My progress", deck colors, celebrations | `frontend-dev` | DONE | 2 | D65; right numbers from old and new saved data | Reviewers: code, UI, `product-analyst` |
 | M3e-03 | Tests of the whole flow | `qa-tester` | DONE | 1 | Menu on every page, numbers, empty state | No bugs. Not tested: a real iPhone, Safari, a screen reader. Open for M3f: with fewer than 10 new words left, the daily goal cannot be reached (`isDayDone`). |
 
-### M3f: Content
+### M3f: Content (plan approved 2026-12-25)
 
-First plan how the decks load: 64 KB compressed with 360 cards, about 107 KB with 600 and 180 KB with 1,000 (D32). 240 new cards (600 in all; 1,000 later) and six lessons: separable verbs, reflexive verbs, imperative, genitive, lassen and brauchen, word formation. The list from telcwords.com only shows which words are missing. Translations and sentences are our own.
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M3f-01 | How decks load with 600 and later 1,000 cards, goal with few words left, place of new lessons | `architect` | IN PROGRESS | 0 | D67 | |
+| M3f-02 | Build D67, colors and drawings for 6 decks, heading of the first question | `frontend-dev` | PLANNED | 0 | D66, D67; pages load only what they need | Reviewers: code, UI |
+| M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | IN PROGRESS | 0 | D66 | Reviewer: `content-verifier`; then the human |
+| M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | PLANNED | 0 | 200 cards | After the human read the pilot |
+| M3f-05 | Lessons 2 to 6 | `content-engineer` | PLANNED | 0 | 5 lessons | After the human read the pilot |
+| M3f-06 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | 600 cards, 26 lessons | |
 
 ## Later: tips for the exam itself
 
@@ -395,3 +402,4 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M3 checkpoint 2: result with 20 lessons approved, merge to `main`; a finished lesson counts in the week (2026-12-24)
 - [x] M3b plan and P17 to P19 approved (2026-12-24)
 - [x] M3b result approved, merge to `main`. M4 does not start yet: the human gives feedback first (2026-12-25)
+- [x] M3c, M3d, M3e tried on the preview, M3f plan approved (2026-12-25). Not merged to `main` yet.
