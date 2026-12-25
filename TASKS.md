@@ -376,9 +376,9 @@ At the end of each package: commit, push, and upload to the preview address with
 |----|------|-------|--------|--------|---------------------|-------|
 | M3f-01 | How decks load with 600 and later 1,000 cards, goal with few words left, place of new lessons | `architect` | DONE | 0 | D67 | |
 | M3f-02 | Build D67, colors and drawings for 6 decks, heading of the first question | `frontend-dev` | DONE | 2 | D66, D67; pages load only what they need | Reviewers: code, UI |
-| M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | IN REVIEW | 2 | D66 | `content-verifier` APPROVE round 2; waits for the human |
-| M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | IN REVIEW | 2 | 200 cards | `content-verifier` APPROVE round 2; waits for the human |
-| M3f-05 | Lessons 2 to 6 | `content-engineer` | IN REVIEW | 2 | 5 lessons | `content-verifier` APPROVE round 2; waits for the human |
+| M3f-03 | Pilot: deck `meinung`, lesson on separable verbs | `content-engineer` | DONE | 2 | D66 | `content-verifier` APPROVE round 2; merge approved by the human, content stays `draft` |
+| M3f-04 | Decks `menschen`, `essen`, `medien`, `umwelt`, `gesellschaft` | `content-engineer` | DONE | 2 | 200 cards | `content-verifier` APPROVE round 2; merge approved by the human, content stays `draft` |
+| M3f-05 | Lessons 2 to 6 | `content-engineer` | DONE | 2 | 5 lessons | `content-verifier` APPROVE round 2; merge approved by the human, content stays `draft` |
 | M3f-06 | Tests of the whole flow | `qa-tester` | DONE | 1 | 600 cards, 26 lessons | |
 | M3f-07 | Lower menu at the bottom of phones | `frontend-dev` | DONE | 2 | D68; one line, about 52px | Feedback of the human; reviewers: code, UI |
 
@@ -405,3 +405,4 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M3b plan and P17 to P19 approved (2026-12-24)
 - [x] M3b result approved, merge to `main`. M4 does not start yet: the human gives feedback first (2026-12-25)
 - [x] M3c, M3d, M3e tried on the preview, M3f plan approved (2026-12-25). Not merged to `main` yet.
+- [x] M3c to M3f approved, merge to `main` (2026-12-25). Content stays `draft`. M4 waits for the human.
