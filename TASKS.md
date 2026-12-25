@@ -386,6 +386,35 @@ At the end of each package: commit, push, and upload to the preview address with
 
 The 20 topics are about language. Nothing covers Lesen, Hören, time management, or the day of the exam (requirements 5.2). They need the human's own experience.
 
+
+## M4: Polish and launch (plan approved 2026-12-25)
+
+Requirements 4.4, 7, 8, 10, 14. Nothing goes public before checkpoint 2. The notes "M4:" further up belong to these tasks.
+
+| Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M4-01 | How offline, updates, backup, PostHog, and headers work | `architect` | IN PROGRESS | 0 | Decisions with reasons; no new dependency if a small own solution is enough | Clarifies how iPhones keep saved data (Safari and installed app) |
+| M4-02 | Offline, installable, app icon | `frontend-dev` | PLANNED | 0 | Every page, deck, lesson, exam works without internet after the first visit; a new version arrives without breaking a session; no reload loops (removes `PrefetchPageLinks`) | Reviewers: code, UI |
+| M4-03 | Save progress as a file and load it again | `frontend-dev` | PLANNED | 0 | On "İlerlemem"; broken, foreign, and impossible files change nothing; old versions load; asks before replacing | Reviewers: code, UI |
+| M4-04 | Search engines and link preview | `frontend-dev` | IN PROGRESS | 0 | Canonical, hreflang, sitemap, Open Graph with picture, `404.html`; preview stays `noindex` | Domain of D15. Reviewer: code |
+| M4-05 | Speed, accessibility, security headers | `frontend-dev` | PLANNED | 0 | Lighthouse and axe without serious findings; first load under 2 s on 4G; 200% text at 320px; long caching of `assets/` | Reviewers: code, UI |
+| | **Checkpoint 1: upload to the preview, the human tries offline, install, backup** | | | | | |
+| M4-06 | PostHog, still off | `product-analyst`, `frontend-dev` | PLANNED | 0 | EU, no cookies or storage, no IP, no person profiles; a failure never disturbs the app; `visit_started` if approved | Reviewers: code, `product-analyst`. Project and key come from the human |
+| M4-07 | Legal pages | human, `frontend-dev` | PLANNED | 0 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |
+| M4-08 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | Offline, update, backup, exam without internet; Safari in the iPhone simulator | |
+| | **Checkpoint 2: go for launch** | | | | | |
+| M4-09 | Launch | orchestrator | PLANNED | 0 | Production on, domain connected, analytics on, live check, README, metrics | Each step only after the yes of the human |
+
+Questions to the human:
+
+| Id | Question | Proposal |
+|----|----------|----------|
+| P20 (yes, 2026-12-25) | Launch while questions, cards, and lessons are still `draft`? | Yes. The About page says that translations are unofficial. The human reads the most used parts first. |
+| P21 (yes, 2026-12-25) | One event per visit (`visit_started`), without recognizing anybody? | Yes. Without it, nobody knows how many visits there are. |
+| P22 (open, before launch) | Keep the name "Deutschpass", although a telc course product has the same name? | Decision of the human before launch. |
+
+Not in M4: 1,000 words, lessons on Lesen, Hören, and the exam day, accounts, audio.
+
 ## Human checkpoints
 
 - [x] M0 plan approved (2026-12-22)
@@ -406,3 +435,4 @@ The 20 topics are about language. Nothing covers Lesen, Hören, time management,
 - [x] M3b result approved, merge to `main`. M4 does not start yet: the human gives feedback first (2026-12-25)
 - [x] M3c, M3d, M3e tried on the preview, M3f plan approved (2026-12-25). Not merged to `main` yet.
 - [x] M3c to M3f approved, merge to `main` (2026-12-25). Content stays `draft`. M4 waits for the human.
+- [x] M4 plan, P20, and P21 approved, part 1 starts (2026-12-25). The human decides on the name, legal texts, and each step of the launch.
