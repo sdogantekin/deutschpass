@@ -1451,3 +1451,80 @@ Format for each entry: Context, Decision, Consequences, Date.
   - **First question on the home page:** heading "Bir soruyla bilgini ölç", because "Kendini dene" sounds translated and "Bilgini kontrol et" could mean checking personal data.
 - Consequences: Loading of the decks and the daily goal with few words left are decided in D67.
 - Date: 2026-12-25 (human; details by the orchestrator)
+
+## D67: Loading 600 to 1,000 cards, the end of the new words, order of the lessons
+
+- Context: The file with all decks is 64 KB compressed with 360 cards, about 107 KB with 600, and 180 KB with 1,000. `/b1` loads it before its buttons and numbers work, although it shows only titles and counts. At 200 KB per second (a slow phone connection) that is 0.3, 0.5, and 0.9 seconds, at 50 KB per second 1.3, 2.1, and 3.6 seconds (calculated, not measured). `isDayDone` needs 10 new cards, which nobody can reach once fewer are left. The lessons get six new ones.
+- Decision 1, loading: **`/b1` no longer loads the cards. The deck page, the mixed deck, and the game still load one file with all decks.**
+  - **`FACTS.decks`** replaces `cardIds` and `deckTitles`. It is made from the deck files at every build (D46), so nothing is kept in step by hand. It has the shape of a deck, so the same functions work with both:
+
+    ```ts
+    // content-facts.ts
+    export type DeckSummary = { id: string; order: number; title: Text; cards: { id: string }[] };
+    FACTS.decks: DeckSummary[];                                   // sorted by order
+    export const CARD_IDS = FACTS.decks.flatMap(({ cards }) => cards);   // { id }[], for all counts over all decks
+
+    // selection.ts: works with ids alone
+    mixDecks<C extends { id: string }>(decks: { order: number; cards: C[] }[], saved): C[]
+    selectCards(cards: { id: string }[], ...)      startSession(deckId, cards: { id: string }[], ...)
+    ```
+
+  - **What each page needs:**
+
+    | Page | Loads |
+    |------|-------|
+    | Home, "My progress", lessons | `FACTS` only, as before |
+    | `/b1`: list, box of today, start of a mixed session | `FACTS` only. This is new |
+    | A deck, mixed deck, report, game | `decks.ts`, all decks in one file |
+
+  - **The game must not bring the cards back to `/b1`:** `GameBox` imports `game-session.ts`, which imports `decks.ts` today. So the round holds its cards: `GameRound = { cards: Card[]; position; guesses }`, `startGame(cards: Card[])`. `gameCard` goes, and `b1-game.tsx` turns the ids of `chooseWords` into cards. `lastWords()` still returns ids, and the events do not change.
+  - **Loading in advance:** `/b1` renders `<PrefetchPageLinks page={`/${language}/b1/mixed`} />`. It adds its links only in an effect, so they are not in the HTML and do not hold up the page. All three pages share the file, so the next tap usually finds it.
+  - **No new loading or error state.** If the file is not there yet, React Router keeps the old page until it is. If it cannot be loaded, React Router reloads the page the user is on (checked in its code). No rating can be lost, because none was made yet. Once loaded, the cards stay in memory, so decks work without a connection until the next reload, as long as the code of the page was loaded too.
+  - **Not changed:** prerendering, titles, `findDeck`, unknown decks (D32), and components that are used only on card pages and import `decks.ts`.
+  - **Why not one file per deck:** the mixed deck takes cards from all decks, so it would need all files anyway. Only a deck opened directly would gain, and it would need loading and error states, and care that its prerendered text stays.
+  - **Limit:** look at this again when the file is over 200 KB compressed, about 1,100 cards. The lessons keep their own limit of 100 KB (D56).
+- Decision 2, daily goal: **a day is done when nothing is left for today:** `isDayDone` is `due + fresh === 0` from `cardsForToday`, over all decks. `fresh` is already the smaller of "left to the goal" and "never rated".
+
+  | New cards left in all decks | Done when |
+  |---|---|
+  | 10 or more | 10 new cards are rated and none is due, as before |
+  | 4, none rated today | these 4 are rated and none is due |
+  | 0 | the last due card is rated |
+
+  Confetti still comes only when a rating changes the day from open to done, so a day without any cards has none. Extra cards after the goal give no second one. The saved data and the texts stay.
+- Decision 3, lessons: **`order` is the way to learn, 1 to 26, and no longer the number of the topic sheet.** The existing files get new numbers, once, together with the pilot. The other five then only take their free number; gaps are allowed until then.
+
+  | Order | Slug | Group | | Order | Slug | Group |
+  |---|---|---|---|---|---|---|
+  | 1 | `satzbau` | sentences | | 14 | `infinitiv-mit-zu` | sentences |
+  | 2 | `vergangenheit` | verbs | | 15 | **`lassen-und-brauchen`** | verbs |
+  | 3 | **`trennbare-verben`** | verbs | | 16 | `saetze-verbinden` | sentences |
+  | 4 | `zukunft` | verbs | | 17 | `praepositionen` | cases |
+  | 5 | `modalverben` | verbs | | 18 | **`genitiv`** | cases |
+  | 6 | **`imperativ`** | verbs | | 19 | `verben-mit-praepositionen` | verbs |
+  | 7 | `konjunktiv-ii` | verbs | | 20 | **`wortbildung`** | cases |
+  | 8 | `passiv` | verbs | | 21 | `arbeit-und-bewerbung` | topics |
+  | 9 | `faelle-und-pronomen` | cases | | 22 | `gesundheit-und-alltag` | topics |
+  | 10 | **`reflexive-verben`** | verbs | | 23 | `wohnen-umwelt-verkehr` | topics |
+  | 11 | `adjektive` | cases | | 24 | `reisen-medien-beziehungen` | topics |
+  | 12 | `relativsaetze` | sentences | | 25 | `schreiben` | writing-speaking |
+  | 13 | `nebensaetze` | sentences | | 26 | `sprechen` | writing-speaking |
+
+  - **Reasons:** separable verbs after the past, because of "angerufen"; the imperative before the polite Konjunktiv II; reflexive verbs after the cases ("mich", "mir") and before "sich freuen auf"; lassen and brauchen after the infinitive with "zu"; the genitive after the prepositions ("wegen", "trotz"). The existing lessons keep their order among themselves.
+  - **Wortbildung** goes to `cases`, because endings like "-ung" and "-keit" decide the article. A group of its own would have one lesson.
+  - **Users with finished lessons** keep all of them, because they are saved by slug. The next lesson on the home and B1 pages is the first open one, so it can be a new one further up. Who has done all 20 sees "20 / 26" and "Trennbare Verben". No migration.
+- **Fixed numbers:** `src` and `scripts` have none for 9 decks, 360 cards, or 20 lessons. `validate-decks.ts` allows 30 to 50 cards per deck and any number of decks. `validate-tips.ts` allows any unique `order` from 1. Only these must be touched:
+  - `deck-picture.tsx`: a color and a drawing per deck. `deck-picture.test.tsx` fails for every deck without one, so they come in the same commit as the deck, or before it with a changed test.
+  - Tests: `game.test.ts` (360, 316, 22), `home.test.tsx` ("/ 360" and the width), `daily-goal.test.tsx` (counts on 9 decks). They should calculate from the content, because the number changes with the pilot and again with the last decks.
+  - `game.test.ts` also fails if two words of the game share meaning, kind of word, and length. With 600 cards that is more likely. Then the meaning gets a short addition in brackets, the test stays.
+- **Tests must prove:**
+  1. `/b1` works while `decks.ts` throws on import, like the test for the home page, including the list, the box, and starting a mixed session.
+  2. In the build, neither `b1/index.html` in both languages nor any file it loads at the start contains a card's example sentence.
+  3. `FACTS.decks` equals `DECKS` in ids, order, titles, and card ids, and a mixed session chosen from either has the same cards.
+  4. `isDayDone` with 10, 4, and 0 new cards left, with and without due cards; confetti once, and none for extra cards or for opening the page.
+  5. The next lesson for nobody done, some done, and the old 20 done; `order` unique.
+- Files:
+  - `frontend-dev`: `scripts/content-facts.ts`; `src/content-facts.ts`; `src/b1/`: `selection.ts`, `start-session.ts`, `game-session.ts`, `decks.ts` (comment), `tip.ts` (comment on `order`); `src/components/`: `mixed-cards.tsx`, `deck-link.tsx`, `game-result.tsx`, `home-today.tsx`, `my-progress.tsx`, `tip-view.tsx`, `deck-picture.tsx`; `src/routes/`: `b1.tsx`, `b1-game.tsx`; the tests that this breaks.
+  - `content-engineer`: `order` in 18 existing lessons as in the table (only `satzbau` and `vergangenheit` keep theirs), the new decks and lessons, nothing in `src`.
+- Consequences: Replaces "Loading" in D32 for `/b1`, the shape of the round in D61, and the meaning of `order` in D54. The first opening of `/b1` no longer grows with the number of cards, apart from their ids. A deck opened directly does grow, up to the limit above.
+- Date: 2026-12-25 (architect)
