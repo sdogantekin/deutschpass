@@ -17,6 +17,7 @@ import { ConfirmDialog, openConfirmDialog } from "./confirm-dialog";
 import { ProgressBox } from "./progress-box";
 
 type Backup = { progress: Progress; savedAt: string };
+type Loading = { before: Progress; after: Progress };
 
 const BUTTON = "min-h-12 rounded-xl border-2 border-link px-4 py-2 font-bold text-link";
 
@@ -36,8 +37,13 @@ export function BackupBox() {
   const changed = useRef<HTMLParagraphElement>(null);
   const [result, setResult] = useState<"created" | "invalid" | "newer" | null>(null);
   const [backup, setBackup] = useState<Backup | null>(null); // for the question
-  // The progress before loading, only in memory. "undone": it is back.
-  const [before, setBefore] = useState<Progress | "undone" | null>(null);
+  // The progress before and right after loading, only in memory. "undone": it is back.
+  const [loading, setLoading] = useState<Loading | "undone" | null>(null);
+  const isUndoFocused = useRef(false);
+  // Only until something else changes the progress, so that undo never drops later work.
+  const undoable =
+    loading && loading !== "undone" && loading.after === snapshot?.progress ? loading : null;
+  const canUndo = undoable !== null;
 
   useLayoutEffect(() => {
     latest.current = snapshot;
@@ -48,6 +54,13 @@ export function BackupBox() {
     if (result) status.current?.scrollIntoView({ block: "nearest" });
   }, [result]);
 
+  // React sends no blur event when it removes the button.
+  useLayoutEffect(() => {
+    if (canUndo || !isUndoFocused.current) return;
+    isUndoFocused.current = false;
+    changed.current?.focus({ preventScroll: true });
+  }, [canUndo]);
+
   // The notice at the top of the page says what to do.
   if (snapshot?.status === "newer") return null;
 
@@ -55,7 +68,7 @@ export function BackupBox() {
 
   function clearMessages() {
     setResult(null); // so that the same message is announced again
-    if (before === "undone") setBefore(null);
+    if (loading === "undone") setLoading(null);
   }
 
   async function save(event: MouseEvent) {
@@ -96,12 +109,15 @@ export function BackupBox() {
   }
 
   /** The exam that is running here stays. Returns false if it could not be saved. */
-  function replaceProgress(progress: Progress, isUndo = false): boolean {
+  function replaceProgress(progress: Progress, undo?: Loading): boolean {
     changeAndFocus(
       () => {
         updateProgress((current) => {
-          setBefore(isUndo ? "undone" : current);
-          return { ...progress, exam: current.exam };
+          // Another tab may have changed it a moment ago.
+          if (undo && current !== undo.after) return current;
+          const after = { ...progress, exam: current.exam };
+          setLoading(undo ? "undone" : { before: current, after });
+          return after;
         });
         setResult(null);
       },
@@ -122,17 +138,19 @@ export function BackupBox() {
             ? t("pages.progress.backup.created", { name: backupName(today ?? "") })
             : t(`pages.progress.backup.${result}`))}
       </p>
-      {before && (
+      {loading && (
         <div className="mt-3 flex flex-wrap items-center gap-x-4">
           {snapshot?.status === "saved" && (
             <p ref={changed} tabIndex={-1} className="outline-none">
-              {t(`pages.progress.backup.${before === "undone" ? "undone" : "loaded"}`)}
+              {t(`pages.progress.backup.${loading === "undone" ? "undone" : "loaded"}`)}
             </p>
           )}
-          {before !== "undone" && (
+          {undoable && (
             <button
               type="button"
-              onClick={(event) => isFirstClick(event) && replaceProgress(before, true)}
+              onClick={(event) => isFirstClick(event) && replaceProgress(undoable.before, undoable)}
+              onFocus={() => (isUndoFocused.current = true)}
+              onBlur={() => (isUndoFocused.current = false)}
               className="min-h-11 font-bold text-link underline underline-offset-4"
             >
               {t("pages.progress.backup.undo")}

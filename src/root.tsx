@@ -19,6 +19,7 @@ import { fallbackMeta } from "./lib/page-meta";
 import { useStartRequestExpiry } from "./lib/start-request";
 import { usePageFocus } from "./lib/use-page-focus";
 import { usePendingLinks } from "./lib/use-pending-links";
+import { useVisitStarted } from "./lib/visit";
 import { useProgress } from "./progress";
 import { isReturning } from "./progress/progress";
 import { MARK_SAVED_PROGRESS } from "./progress/storage";
@@ -82,6 +83,7 @@ export default function Root() {
   usePageFocus();
   usePendingLinks();
   useStartRequestExpiry();
+  useVisitStarted();
   const t = useT();
   const { pathname } = useLocation();
   const language = languageFromPath(pathname);

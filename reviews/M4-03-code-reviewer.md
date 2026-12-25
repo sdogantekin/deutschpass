@@ -53,3 +53,14 @@ The blocking finding and the three optional ones are solved.
 1. `suggestion`, `src/components/backup-box.tsx`, `save`: if a browser never answers `share()`, the button does nothing until the user leaves the page. The same happens if the download code throws, because `isSaving` is then not reset. I have seen neither. Fix for the second case: `try` and `finally`.
 
 Not tried: a real iPhone, Safari, the installed app.
+
+# After round 2
+
+**Verdict: APPROVE**
+
+Finding 1 of M4-08 is solved in `src/components/backup-box.tsx`. No new findings.
+
+- **Later work:** cannot be dropped. "Undo" compares again with the storage at the moment of the tap, so it also notices a tab that saved just before. Only two tabs that save within the same instant could still collide, as with every other save in the app.
+- **Going away without a reason:** no. Nothing on "My progress" writes by itself, and a storage message with the same text keeps the button. It also stays if the loaded progress could not be saved. Another tab can write without a tap when the time of its exam runs out, but that is real work.
+- **Focus:** if the button had it, it moves to "Your progress is loaded." Otherwise it stays where it is.
+- **In my copy:** lint of these files, types, and the tests of the box, the page, and the saved progress pass. Read and tested, not tried in a browser.

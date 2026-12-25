@@ -196,7 +196,6 @@ Run all gates, fill in `docs/factory-metrics.md`, report to the human, and stop.
 - M4, at launch: connect `deutschpass.serkandogantekin.com` (D15). Another product called "DeutschPass" (telc Deutsch B2 and C1) exists, so the human may want to check the name before launch.
 - M4: the legal page tests hold the exact placeholder text, so update them together with the real legal text.
 - M4: test with a real screen reader, Safari, Firefox, and a phone (Safari's "aA" at 200%: do the names in the lower menu overlap?).
-- M4: the PostHog code in `send.ts` must handle rejected promises itself, because the `try/catch` in `track()` does not cover them. Pass event properties as literals, so that extra properties fail type checking.
 
 ## Assumptions
 
@@ -394,9 +393,9 @@ Requirements 4.4, 7, 8, 10, 14. Nothing goes public before checkpoint 2. The not
 | M4-04 | Search engines and link preview | `frontend-dev` | DONE | 1 | Canonical, hreflang, sitemap, Open Graph with picture, `404.html`; preview stays `noindex` | Domain of D15. Reviewer: code |
 | M4-05 | Speed, accessibility, security headers | `frontend-dev` | DONE | 1 | Lighthouse and axe without serious findings; first load under 2 s on 4G; 200% text at 320px; long caching of `assets/` | Reviewers: code, UI |
 | | **Checkpoint 1: upload to the preview, the human tries offline, install, backup** | | | | | |
-| M4-06 | PostHog, still off | `product-analyst`, `frontend-dev` | PLANNED | 0 | EU, no cookies or storage, no IP, no person profiles; a failure never disturbs the app; `visit_started` if approved | Reviewers: code, `product-analyst`. Project and key come from the human |
-| M4-07 | Legal pages | human, `frontend-dev` | PLANNED | 0 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |
-| M4-08 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | Offline, update, backup, exam without internet; Safari in the iPhone simulator | |
+| M4-06 | PostHog, still off | `product-analyst`, `frontend-dev` | DONE | 1 | EU, no cookies or storage, no IP, no person profiles; a failure never disturbs the app; `visit_started` if approved | Reviewers: code, `product-analyst`. Project and key come from the human |
+| M4-07 | Legal pages | human, `frontend-dev` | IN PROGRESS | 0 | Text of the human, word for word; the privacy page describes what the app really does | A list of facts and open points is prepared for the human, no legal text is invented |
+| M4-08 | Tests of the whole flow | `qa-tester` | DONE | 1 | Offline, update, backup, exam without internet; Safari in the iPhone simulator | |
 | | **Checkpoint 2: go for launch** | | | | | |
 | M4-09 | Launch | orchestrator | PLANNED | 0 | Production on, domain connected, analytics on, live check, README, metrics | Each step only after the yes of the human |
 
@@ -431,3 +430,4 @@ Not in M4: 1,000 words, lessons on Lesen, Hören, and the exam day, accounts, au
 - [x] M3c, M3d, M3e tried on the preview, M3f plan approved (2026-12-25). Not merged to `main` yet.
 - [x] M3c to M3f approved, merge to `main` (2026-12-25). Content stays `draft`. M4 waits for the human.
 - [x] M4 plan, P20, and P21 approved, part 1 starts (2026-12-25). The human decides on the name, legal texts, and each step of the launch.
+- [ ] M4 checkpoint 1: part 1 is on the preview (2026-12-25). The human tries it on the iPhone (icon, install, backup, offline) and said go for part 2 meanwhile. Open: line about the 7 days of Safari, name.

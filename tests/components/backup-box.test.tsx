@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { toBackup } from "../../src/progress/backup";
 import { emptyProgress, type Progress, type RunningExam } from "../../src/progress/progress";
@@ -147,12 +147,56 @@ test("the exam that is running stays, also after undo", async () => {
   fireEvent.click(within(dialog()).getByText("Use the file"));
   expect(stored()).toEqual({ ...full, exam: running });
 
-  // Another tab goes on with the exam.
-  const later = { ...running, position: 5 };
-  localStorage.setItem(KEY, JSON.stringify({ ...stored(), exam: later }));
-  fireEvent(window, new StorageEvent("storage", { key: KEY }));
   fireEvent.click(button("Undo"));
-  expect(stored()).toEqual({ ...own, exam: later });
+  expect(stored()).toEqual({ ...own, exam: running });
+});
+
+test.each(["another tab", "this tab"])("a later change from %s ends the undo", async (where) => {
+  await open(null);
+  choose(toBackup(full, TODAY));
+  await screen.findByText("Your progress is loaded.");
+  // The same text again, as from a tab that changed nothing.
+  fireEvent(window, new StorageEvent("storage", { key: KEY }));
+  button("Undo").focus();
+
+  const later = { ...full, bookmarks: ["gen-001"] };
+  if (where === "another tab") {
+    localStorage.setItem(KEY, JSON.stringify(later));
+    fireEvent(window, new StorageEvent("storage", { key: KEY }));
+  } else {
+    const { updateProgress } = await import("../../src/progress");
+    act(() => updateProgress(() => later));
+  }
+
+  expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  expect(document.activeElement).toBe(screen.getByText("Your progress is loaded."));
+  expect(stored()).toEqual(later);
+});
+
+test("undo drops nothing if another tab saved a moment ago", async () => {
+  await open(null);
+  choose(toBackup(full, TODAY));
+  await screen.findByText("Your progress is loaded.");
+  const later = { ...full, bookmarks: ["gen-001"] };
+  localStorage.setItem(KEY, JSON.stringify(later)); // its event is still on the way
+
+  fireEvent.click(button("Undo"));
+
+  expect(stored()).toEqual(later);
+  expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  expect(screen.queryByText("Your earlier progress is back.")).toBeNull();
+});
+
+test("without focus on Undo, a later change does not move the focus", async () => {
+  await open(null);
+  choose(toBackup(full, TODAY));
+  await screen.findByText("Your progress is loaded.");
+  button("Undo").focus();
+  button("Save to a file").focus();
+  localStorage.setItem(KEY, JSON.stringify({ ...full, bookmarks: ["gen-001"] }));
+  fireEvent(window, new StorageEvent("storage", { key: KEY }));
+  expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  expect(document.activeElement).toBe(button("Save to a file"));
 });
 
 test.each([

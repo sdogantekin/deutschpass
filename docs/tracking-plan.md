@@ -9,12 +9,20 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 - No personal data in properties. No names, emails, free text, or user ids.
 - Content ids (question id, deck id, tip slug) are allowed.
 - Every event must answer a question or support a decision.
-- Status values: `planned`, `implemented`, `verified`, `retired`.
+- Status values: `planned`, `implemented` (built and tested, but analytics are off), `verified` (seen in the PostHog project), `retired`.
 
 ## Core metrics (define precisely before reporting)
 **What the setup can count.** Every page load gets a new random id that lives in memory only (D73), so PostHog counts each page load as a new visitor. In this plan, a **visit** is one page load, up to the next reload or close. From M4 on, each visit sends one `visit_started`. We can count events and visits, but not people. An installed app or an open tab can stay in memory for days and is then still one visit.
 
 **Without internet, nothing is counted (M4).** An event that cannot be sent is dropped and not sent later (D73), so practice offline is missing, and the numbers are too low mostly for people who use the app a lot or have installed it. A start can arrive without its end, or the other way round, so completion rates are estimates, and a rate per visit counts only visits whose `visit_started` arrived.
+
+**Other known gaps (M4-06).** These make the numbers too low:
+- Blockers for ads and tracking can stop requests to PostHog.
+- A device or browser with "bot", "crawl", or "spider" in its user agent counts as a robot and sends nothing, for example some phones of the brand Cubot.
+- If the PostHog server hangs, the browser can refuse further events until the open ones end. There is no second try.
+- Very old browsers without `crypto.randomUUID` send nothing.
+
+Robots that do not name themselves still count and make the numbers too high.
 
 | Metric | Definition | Events | Measurable as defined? |
 |--------|------------|--------|------------------------|
@@ -86,9 +94,9 @@ Limits of the measurable metrics:
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
-| `visit_started` | Once per page load, on the first page with a language (see M4 event details) | `language`: `tr` or `en`, `page`: kind of the first page, `installed`: true or false | planned (M4-06) |
-| `progress_exported` | The backup file was shared, or its download started (see M4 event details) | none | planned (M4-03) |
-| `progress_imported` | A backup file was loaded and saved (see M4 event details) | none | planned (M4-03) |
+| `visit_started` | Once per page load, on the first page with a language (see M4 event details) | `language`: `tr` or `en`, `page`: kind of the first page, `installed`: true or false | implemented |
+| `progress_exported` | The backup file was shared, or its download started (see M4 event details) | none | implemented |
+| `progress_imported` | A backup file was loaded and saved (see M4 event details) | none | implemented |
 | `pwa_installed` | App is installed to the home screen | none | retired (M4, never built) |
 
 ### Einbürgerungstest
@@ -625,3 +633,27 @@ Only the form of the address decides, so `root.tsx` needs no list of decks or le
 
 ### Retired before it was built: `pwa_installed`
 The browser event behind it exists only in some browsers and never on iPhones, so it would mostly count Android and desktop. `installed` in `visit_started` works on both, and shows whether people really use the installed app.
+
+## Checklist for the day of activation
+
+Only the human switches analytics on. Nothing of this has been tried with the real project yet.
+
+**Before**
+1. The privacy page is filled in and live, and describes the analytics (`docs/legal-facts.md`).
+2. PostHog project: region EU; "Discard client IP data" on; session recording, autocapture, heatmaps, and surveys off. Write down how long events are kept.
+3. Vercel, only for production: `VITE_ANALYTICS_ENABLED=true` and `VITE_POSTHOG_KEY` (the project key, never a personal one). Then build and upload again, because the values are built into the site.
+
+**Test, on the live site in a normal browser without a blocker**
+1. Open the home page: exactly one `visit_started` with `language`, `page = "home"`, `installed = false`.
+2. Tap "German" in the menu, start a deck, rate one card: `module_selected`, `flashcard_session_started`, `flashcard_rated`, all with the same `distinct_id`.
+3. Reload: a new `visit_started` with another `distinct_id`.
+4. Look at every property of one event in PostHog: no IP address, no place, no person profile, and nothing that is not in this plan. If PostHog adds something itself, for example about the browser, decide whether it is acceptable and whether the privacy page says it.
+5. Browser tools: the requests go only to `eu.i.posthog.com` and succeed, there is no message about the Content-Security-Policy, no cookie, and nothing new in the storage.
+6. Open a preview: no request to PostHog.
+
+If point 4 or 5 fails, switch analytics off again: remove the flag, then build and upload.
+
+**After**
+- Set the events that arrived to `verified`. The others follow when they are first seen.
+- Write down the day and hour of activation, and leave out the test visits.
+- After one week, look only at the number of visits and at whether each event arrives. No conclusions below about 100 visits, or 30 events in a group.

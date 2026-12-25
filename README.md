@@ -86,7 +86,7 @@ The code and the content call them tips. Each one is a file, `content/b1/tips/<s
 
 ## Environment variables
 
-Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which for now only logs events to the browser console. See `.env.example`.
+Analytics are off by default. `VITE_ANALYTICS_ENABLED=true` turns them on, which only logs events to the browser console. With `VITE_POSTHOG_KEY` too, they go to PostHog in the EU, without cookies or storage (D73). Use both only for production, never on your machine or for previews. See `.env.example`.
 
 ## Offline use
 
@@ -115,7 +115,7 @@ curl -sI https://deutschpass-onizleme.vercel.app/tr | grep -i x-robots-tag
 
 The last command must print `x-robots-tag: noindex`. If it does not, remove the address with `npx vercel alias rm deutschpass-onizleme.vercel.app --scope yoshi-f34b` until the rule works. Use the fixed address for trying things out: the browser stores progress per address, so there it survives new previews.
 
-Anyone with a preview link can open it. Search engines should not list previews: Vercel sends `X-Robots-Tag: noindex` on the generated URLs, but not on the fixed address, so a rule in `vercel.json` sends it there. The rule is only for this host and does not affect a production domain. Do not set `VITE_ANALYTICS_ENABLED` in Vercel.
+Anyone with a preview link can open it. Search engines should not list previews: Vercel sends `X-Robots-Tag: noindex` on the generated URLs, but not on the fixed address, so a rule in `vercel.json` sends it there. The rule is only for this host and does not affect a production domain. Do not set `VITE_ANALYTICS_ENABLED` or `VITE_POSTHOG_KEY` for previews in Vercel.
 
 Production is off on purpose until launch, because the legal pages are only placeholders. `git.deploymentEnabled` in `vercel.json` stops automatic deployments from `main`, in case the GitHub repository is connected later. It does not stop manual ones, so do not use "Promote" in the Vercel dashboard or `vercel --prod`.
 
