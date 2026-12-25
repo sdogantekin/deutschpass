@@ -1,6 +1,7 @@
 // The only file in this module that changes the progress (D23). It sends no
 // events: the components that call these functions do.
 
+import { celebrate } from "../lib/celebration";
 import { updateProgress } from "../progress";
 import type {
   ContentLanguage,
@@ -9,7 +10,13 @@ import type {
   RunningExam,
   StudyPlace,
 } from "../progress";
-import { createExam, finishExam, isIntact, remainingMs } from "./exam";
+import {
+  createExam,
+  finishExam,
+  isIntact,
+  isPassed,
+  remainingMs,
+} from "./exam";
 import type { Question, StateCode } from "./question";
 import { recordAnswer } from "./results";
 
@@ -138,6 +145,7 @@ export function submitExam(
     if (!isIntact(exam, all)) return { ...progress, exam: null };
 
     attempt = finishExam(exam, all, Date.now());
+    if (isPassed(attempt.score)) celebrate(`exam ${startedAt}`);
     return {
       ...progress,
       results: withExamAnswers(progress.results, exam, all),

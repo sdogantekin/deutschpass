@@ -283,7 +283,7 @@ test("while cards are shown, there is one row on top, and no note about the tran
     expect(title.className).toBe("sr-only");
     expect(isFull()).toBe(true);
     const links = within(screen.getByRole("main")).getAllByRole("link");
-    expect(links.map(({ textContent }) => textContent)).toEqual(["Back to Deutsch B1"]);
+    expect(links.map(({ textContent }) => textContent)).toEqual(["Back to German B1"]);
     const row = links[0].parentElement!.parentElement!;
     expect(row.querySelector("span.font-bold")!.textContent).toBe(count);
     expect(row.querySelector("[style]")).not.toBeNull(); // the bar
@@ -433,7 +433,7 @@ test("the keys work only while the focus is on the title or the card", async () 
     document.body,
     screen.getByRole("main"),
     screen.getByRole("link", { name: /^Back to/ }),
-    screen.getByRole("link", { name: "Türkçe" }),
+    screen.getByRole("link", { name: "TR Türkçe" }),
   ];
   for (const element of elsewhere) {
     expect(fireEvent.keyDown(element, { key: " " })).toBe(true);
@@ -446,7 +446,7 @@ test("the keys work only while the focus is on the title or the card", async () 
 
   // A click on the text of the card brings the focus back.
   wait();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   wait();
   await user.click(screen.getByText("Bu uydurma bir kelime."));
   await user.keyboard("2");
@@ -870,7 +870,7 @@ test("a language switch keeps the flipped card, the session, and the focus", asy
   await press("Show answer");
   const sent = events().length;
   wait();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
 
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Ekmek & tereyağı",
@@ -886,7 +886,7 @@ test("a language switch keeps the flipped card, the session, and the focus", asy
     "Hayır",
     "Evet",
   ]);
-  expect(document.activeElement!.textContent).toBe("Türkçe");
+  expect(document.activeElement!.textContent).toBe("TR Türkçe");
   expect(events().slice(sent).map(([name]) => name)).toEqual([
     "ui_language_changed",
   ]);

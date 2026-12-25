@@ -109,11 +109,11 @@ const WAITING = { state: "be", results: results(120), cards: cards(57, 4), cardD
 test.each([
   ["a returning user", WAITING, "Home page"],
   ["a new user", {}, "Prepare for German citizenship in English"],
-])("the link back from the About page gives %s the focus on the heading", async (_, progress, title) => {
+])("the menu on the About page gives %s the focus on the heading", async (_, progress, title) => {
   save(progress);
   await open("/en/about"); // a page that needs neither the progress nor the day
   expect(document.activeElement).toBe(document.body);
-  await user.click(link("Back to the home page"));
+  await user.click(screen.getByRole("link", { name: "Home" }));
   expect(h1()).toBe(title);
   expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
 });
@@ -128,7 +128,7 @@ const NEW_USER = {
     "Ücretsiz. Üyelik gerekmez.",
     "Vatandaşlık testi",
     "Resmî sorular, Türkçe açıklamalar. 33 soruda 17 doğru yeter.",
-    "Deutsch B1",
+    "Almanca B1",
     "Kelimeleri kartlarla, kuralları mini derslerle öğren.",
     "Kendini dene: tek soru",
     "Wie heißt die deutsche Verfassung?",
@@ -140,7 +140,7 @@ const NEW_USER = {
     "Free. No sign-up needed.",
     "Citizenship test",
     "Official questions, explained in English. You pass with 17 of 33.",
-    "Deutsch B1",
+    "German B1",
     "Learn words with cards, and rules with mini lessons.",
     "Try a question",
     "Wie heißt die deutsche Verfassung?",
@@ -289,7 +289,7 @@ test("a hidden translation stays hidden, and the event says so", async () => {
 test("after the answer, a language switch and a reload show the open question again", async () => {
   await open();
   await user.click(answers()[3]);
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   await waitFor(() => expect(h1()).toBe(NEW_USER.tr[0]));
   expect(answers()).toHaveLength(4);
   await open();
@@ -323,14 +323,14 @@ test("after the answer, the citizenship test starts at 0", async () => {
 
 test("without an answer, a language switch keeps the question", async () => {
   await open();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   await waitFor(() => expect(h1()).toBe(NEW_USER.tr[0]));
   expect(answers()).toHaveLength(4);
 });
 
 test.each([
   ["Prepare for the citizenship test", "/en/test", "citizenship_test", "Citizenship test"],
-  ["Prepare for German B1", "/en/b1", "b1", "Deutsch B1"],
+  ["Prepare for German B1", "/en/b1", "b1", "German B1"],
 ])("after the answer, %s leads to %s, and nothing starts by itself", async (name, url, module, title) => {
   const router = await open();
   expect(within(main()).queryByRole("link", { name })).toBeNull();
@@ -611,7 +611,7 @@ test.each<[string, Partial<Progress>, string[]]>([
   expect(within(main()).getAllByRole("link").slice(1).map((element) => element.textContent)).toEqual([
     url === "/tr" ? "Vatandaşlık testi" : "Citizenship test",
     ...texts.slice(0, -2),
-    "Deutsch B1",
+    url === "/tr" ? "Almanca B1" : "German B1",
     ...texts.slice(-2),
   ]);
 });
@@ -621,7 +621,7 @@ test.each([
   [/^Practice/, "/en/test/practice", "citizenship_test"],
   [/^Your mistakes/, "/en/test/review", "citizenship_test"],
   [/^Exam simulation/, "/en/test/exam", "citizenship_test"],
-  ["Deutsch B1", "/en/b1", "b1"],
+  ["German B1", "/en/b1", "b1"],
   [/^Vocabulary flashcards/, "/en/b1", "b1"],
   [/^Mini lessons/, "/en/b1/lessons", "b1"],
 ] as const)("%s leads to %s, with one event", async (name, url, module) => {
@@ -675,9 +675,9 @@ test("a card that no deck has any more does not count", async () => {
 test("a new user can open a section too, once per double click", async () => {
   const { slow, finish } = slowPage("routes/b1.tsx");
   await open("/en", slow);
-  await user.dblClick(link(/^Deutsch B1/));
+  await user.dblClick(link(/^German B1/));
   await finish();
-  await waitFor(() => expect(h1()).toBe("Deutsch B1"));
+  await waitFor(() => expect(h1()).toBe("German B1"));
   expect(events()).toEqual([["module_selected", { module: "b1", source: "section" }]]);
 });
 
@@ -798,7 +798,7 @@ test("on a slow connection, the cards start when the page is ready", async () =>
 
 test.each([
   [/^Citizenship test/, "Citizenship test"],
-  [/^Deutsch B1/, "Deutsch B1"],
+  [/^German B1/, "German B1"],
 ])("a start is forgotten if the user goes to %s first", async (name, heading) => {
   save(WAITING);
   const { slow, finish } = slowPage(MIXED_PAGE);

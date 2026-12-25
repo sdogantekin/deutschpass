@@ -143,7 +143,7 @@ test("the report counts the started and the remembered words of the deck", async
   await finish("222"); // the due card is remembered now
   expect(report()).toContain("3 / 4 words, 1 learned");
   expect(screen.getByText("You have started 3 of 4 words and learned 1.")).toBeDefined();
-  expect(document.querySelector<HTMLElement>("main [aria-hidden] > [style]")!.style.width).toBe("75%");
+  expect(document.querySelector<HTMLElement>("main [aria-hidden] > div[style]")!.style.width).toBe("75%");
 });
 
 test("in Turkish, with one hard word", async () => {
@@ -301,7 +301,7 @@ test("while the page of the mixed session loads, no old button can end it", asyn
 
 test("a language switch while that page loads shows the deck, not a blank page", async () => {
   const { router, load } = await startSlowMixed();
-  await clickLink("Türkçe");
+  await clickLink("TR Türkçe");
   expect(router.state.location.pathname).toBe("/tr/b1/cards/eins");
   expect(heading().textContent).toBe("Bugünlük bu kadar");
   await load();
@@ -431,9 +431,9 @@ test("opening a deck from the list ends a round", async () => {
   await open();
   await finish("12222");
   await press("Practice the word you didn't know");
-  await clickLink("Back to Deutsch B1"); // the arrow
+  await clickLink("Back to German B1"); // the arrow
   await clickLink("Milk");
-  await clickLink("Deutsch B1");
+  await clickLink("German B1");
   await clickLink("Bread");
   expect(heading().textContent).toBe("Done for today");
 });
@@ -456,11 +456,11 @@ test("the box does not continue a round, it starts the cards of today", async ()
 test("a reload ends the round, and a language switch keeps it and the report", async () => {
   const router = await open();
   await finish("12222");
-  await clickLink("Türkçe");
+  await clickLink("TR Türkçe");
   expect(heading().textContent).toBe("Çalışma bitti");
   await press("Bilemediğin kelimeyi tekrar et");
   await user.keyboard(" ");
-  await clickLink("English");
+  await clickLink("EN English");
   expect(router.state.location.pathname).toBe(DECK);
   expect(screen.getByText("Cards finished: 0 of 1.")).toBeDefined();
   expect(screen.getByRole("heading", { level: 3 })).toBeDefined();

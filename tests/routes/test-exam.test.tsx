@@ -166,7 +166,7 @@ test("a reload and a language switch resume the exam with the right time, withou
   expect(screen.getByRole("main").textContent).toContain("State: Berlin");
   expect(button("Question 1, Answered")).toBeDefined();
 
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   expect(heading().textContent).toContain("Soru 5 / 33");
   expect(examEvents()).toEqual([]);
 });

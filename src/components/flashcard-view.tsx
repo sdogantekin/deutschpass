@@ -170,7 +170,7 @@ function WordForm({ label, children }: { label: ReactNode; children: ReactNode }
   );
 }
 
-/** The word of the card stands in square brackets and is shown in bold (D44). */
+/** The word of the card stands in square brackets and is shown in bold and gold (D44, D65). */
 function Example({
   marked,
   language,
@@ -186,7 +186,7 @@ function Example({
         {/* split() with one capture group puts the marks at the odd positions. */}
         {marked
           .split(/\[([^\]]*)\]/)
-          .map((part, index) => (index % 2 === 1 ? <b key={index}>{part}</b> : part))}
+          .map((part, index) => (index % 2 === 1 ? <b key={index} className="text-gold-ink">{part}</b> : part))}
       </p>
       <p lang={language} className="mt-0.5 text-sm text-muted">
         {children}

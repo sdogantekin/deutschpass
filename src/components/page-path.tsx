@@ -2,12 +2,11 @@ import { Link, useLocation } from "react-router";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
-import { MarkGerman } from "./mark-german";
 import type { Section } from "./section-row";
 
 /**
  * "Home › Citizenship test", above the heading of a page below a section (D52),
- * or with `page` also the page above a tip: "Home › Deutsch B1 › Mini lessons".
+ * or with `page` also the page above a tip: "Home › German B1 › Mini lessons".
  * The heading names the page itself. A second click is ignored like in BackLink.
  */
 export function PagePath({
@@ -36,10 +35,7 @@ export function PagePath({
         <li className="flex items-center gap-x-2">
           <Separator />
           <Link to={`/${language}/${section}`} {...link}>
-            {/* One flex item, like in BackLink. */}
-            <span>
-              <MarkGerman>{t(`pages.${section}.heading`)}</MarkGerman>
-            </span>
+            {t(`pages.${section}.heading`)}
           </Link>
         </li>
         {page && (

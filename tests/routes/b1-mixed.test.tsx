@@ -377,7 +377,7 @@ test("a language switch keeps the session and changes the deck title", async () 
   await press("Start");
   await user.keyboard(" 2 ");
   wait();
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   expect(router.state.location.pathname).toBe("/tr/b1/mixed");
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Karışık deste");
   expect(screen.getByText("Tamamlanan kart: 1 / 5.")).toBeDefined();

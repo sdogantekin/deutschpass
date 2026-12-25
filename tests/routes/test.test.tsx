@@ -140,7 +140,6 @@ test("a new user sees one main button and three links, and no zero or results", 
       link.getAttribute("href"),
     ]),
   ).toEqual([
-    ["Back to the home page", "/en"],
     ["Start practicing", "/en/test/practice"],
     ["Exam simulation 33 questions, 60 minutes, 17 correct to pass", "/en/test/exam"],
     ["Read questions with answers", "/en/test/study"],

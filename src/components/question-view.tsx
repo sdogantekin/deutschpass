@@ -160,7 +160,8 @@ function AnswerText({
   );
 }
 
-/** An answer that can still be changed. Only the chosen one has a thick frame. */
+/** An answer that can still be changed. Only the chosen one has a thick frame,
+ * inside the box, so that a bar over it covers all of it. */
 function AnswerOption({
   name,
   answer,
@@ -177,7 +178,7 @@ function AnswerOption({
   return (
     <label
       onClickCapture={ignoreSecondClick}
-      className={`${BOX} flex cursor-pointer items-center gap-3 border-muted hover:border-ink has-checked:border-link has-checked:ring-2 has-checked:ring-link`}
+      className={`${BOX} flex cursor-pointer items-center gap-3 border-muted hover:border-ink has-checked:border-link has-checked:ring-2 has-checked:ring-link has-checked:ring-inset`}
     >
       <input
         type="radio"

@@ -53,6 +53,7 @@ const click = (name: string | RegExp) =>
 const task = () => screen.getByRole("heading", { level: 2 });
 const events = () =>
   vi.mocked(track).mock.calls.filter(([name]) => name !== "tip_opened");
+const hasConfetti = () => !!main().querySelector("[class*=confetti]");
 const build = (...parts: string[]) => {
   for (const part of parts) click(part);
   click("Check");
@@ -103,6 +104,7 @@ test("a round with wrong answers also counts as done, and names the wrong exerci
   expect(saved().tips).toEqual({ eins: DAY });
   click("See the result");
   expect(task().textContent).toBe("0 / 5 right");
+  expect(hasConfetti()).toBe(false); // the rules come first
   expect(main().textContent).not.toContain("Back to the lesson");
   expect(screen.getByRole("link", { name: "Your next mini lesson" })).toBeDefined();
 
@@ -115,6 +117,8 @@ test("a round with wrong answers also counts as done, and names the wrong exerci
   expect(events().map(([name]) => name)).toEqual([
     "tip_exercises_started", "tip_completed", "tip_exercises_started", "tip_completed",
   ]);
+  click("See the result");
+  expect(hasConfetti()).toBe(false); // only the first time
 });
 
 test("a gap: the answer is final, and focus goes to the result with the right answer", async () => {
@@ -311,6 +315,7 @@ test.each([
   click("See the result");
   expect(task().textContent).toBe(`${number} / 5 right`);
   expect(main().textContent!.includes("Take a quick look at the rules")).toBe(number < 3);
+  expect(hasConfetti()).toBe(number >= 3);
   click(back);
   expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
   expect(screen.getByRole("button", { name: "Try 5 questions" })).toBeDefined();

@@ -4,7 +4,7 @@ import { GamePicture } from "./game-picture";
 import { MainLink } from "./main-link";
 
 /**
- * The word game on the page Deutsch B1. On wide screens below both other boxes. The
+ * The word game on the page German B1. On wide screens below both other boxes. The
  * area of the link covers the whole box, and the picture shows only where it fits.
  */
 export function GameBox() {

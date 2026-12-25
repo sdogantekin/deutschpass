@@ -35,7 +35,7 @@ export function ConfirmDialog({
       ref={ref}
       aria-labelledby={id}
       aria-describedby={`${id}-text`}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-2 border-line bg-page p-5 text-ink backdrop:bg-black/60"
+      className="m-auto w-[calc(100%-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] max-w-md rounded-2xl border-2 border-line bg-page p-5 text-ink backdrop:bg-black/60"
     >
       <h2 id={id} tabIndex={-1} className="text-xl font-bold outline-none">
         {heading}

@@ -19,6 +19,18 @@ export function cardsForToday(
   return { due, fresh: Math.min(unseen, left), unseen };
 }
 
+/** The goal is about new cards, so there can still be cards to repeat. */
+export function isDayDone(
+  cards: Pick<Card, "id">[],
+  progress: Pick<Progress, "cards" | "cardDay">,
+  today: string,
+): boolean {
+  return (
+    newCardsLeft(progress.cardDay, today) === 0 &&
+    cardsForToday(cards, progress, today).due === 0
+  );
+}
+
 /**
  * The bar of today. It never goes back: a rated card moves from the rest to
  * `done`, and an extra new card adds 1 to both. Only a new day lowers

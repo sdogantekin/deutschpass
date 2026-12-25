@@ -55,10 +55,6 @@ const deckTexts = (page?: Element) =>
   deckItems(page).map((item) =>
     [...item.querySelectorAll("h3, p")].map((element) => element.textContent),
   );
-const barWidths = () =>
-  deckItems().map(
-    (item) => item.querySelector<HTMLElement>("[aria-hidden] > [style]")?.style.width,
-  );
 
 const STUDIED: Partial<Progress> = {
   cards: {
@@ -75,14 +71,14 @@ test.each([
     "/tr/b1",
     [
       ["Birinci deste", "Çalıştığın kelime: 3 / 5", "2 tekrar"],
-      ["Uydurma deste", "3 kelime"],
+      ["Uydurma deste", "Çalıştığın kelime: 0 / 3"],
     ],
   ],
   [
     "/en/b1",
     [
       ["Bread & butter", "Words practiced: 3 / 5", "2 to repeat"],
-      ["Invented deck", "3 words"],
+      ["Invented deck", "Words practiced: 0 / 3"],
     ],
   ],
 ])("%s lists the decks in order with their progress, and nothing after them", async (...args) => {
@@ -90,8 +86,6 @@ test.each([
   save(STUDIED);
   await open(url);
   expect(deckTexts()).toEqual(decks);
-  // No bar before the first card (D53).
-  expect(barWidths()).toEqual(["60%", undefined]);
   // No note (D51) and no choice of the goal (D62).
   expect(main().querySelector("details, select")).toBeNull();
   expect([...main().querySelectorAll("*")].at(-1)!.closest("li")).toBe(deckItems().at(-1));
@@ -130,8 +124,7 @@ test("the word game has a box with its picture, after the mini lessons", async (
 
 test("progress from another tab shows up", async () => {
   await open();
-  expect(deckTexts()[0]).toEqual(["Bread & butter", "5 words"]);
-  expect(barWidths()).toEqual([undefined, undefined]);
+  expect(deckTexts()[0]).toEqual(["Bread & butter", "Words practiced: 0 / 5"]);
   save(STUDIED);
   act(() => {
     window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
@@ -140,10 +133,6 @@ test("progress from another tab shows up", async () => {
   expect(document.querySelector(".until-known")).toBeNull();
 });
 
-const week = () =>
-  within(screen.getByRole("list", { name: /^(This week|Bu hafta)$/ }))
-    .getAllByRole("listitem")
-    .map((day) => day.querySelector(".sr-only")!.textContent);
 /** What is on screen, and what a screen reader reads instead. */
 const streak = () => {
   const line = main().querySelector("p:has(svg)");
@@ -151,42 +140,13 @@ const streak = () => {
 };
 
 test.each([
-  [
-    "/tr/b1",
-    ["3 gün üst üste", "Üst üste 3 gün çalıştın"],
-    ["Pazartesi, çalıştın", "Salı, bugün, çalıştın", "Çarşamba, boş", "Perşembe, boş", "Cuma, boş", "Cumartesi, boş", "Pazar, boş"],
-    ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
-  ],
-  [
-    "/en/b1",
-    ["3 days in a row", "You practiced 3 days in a row"],
-    ["Monday, practiced", "Tuesday, today, practiced", "Wednesday, no cards or lessons", "Thursday, no cards or lessons", "Friday, no cards or lessons", "Saturday, no cards or lessons", "Sunday, no cards or lessons"],
-    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-  ],
-])("%s shows the streak and this week", async (url, streakTexts, days, names) => {
+  ["/tr/b1", ["3 gün üst üste", "Üst üste 3 gün çalıştın"]],
+  ["/en/b1", ["3 days in a row", "You practiced 3 days in a row"]],
+])("%s shows the streak, and no week", async (url, streakTexts) => {
   save({ ...STUDIED, cardDay: { day: TODAY, newCards: 0, streak: 3 } });
   await open(url);
   expect(streak()).toEqual(streakTexts);
-  expect(week()).toEqual(days);
-  expect(
-    [...main().querySelectorAll("ul:first-of-type li > [aria-hidden]:first-child")]
-      .slice(0, 7)
-      .map((name) => name.textContent),
-  ).toEqual(names);
-});
-
-const signs = () =>
-  [...main().querySelector("ul")!.querySelectorAll("li svg")].map((sign) =>
-    sign.querySelector("path") ? "check" : sign.querySelector("circle") ? "dot" : "",
-  );
-
-test("the day names are right west of UTC too", async () => {
-  vi.stubEnv("TZ", "America/Los_Angeles");
-  vi.setSystemTime(new Date("2026-03-10T23:30"));
-  await open();
-  expect(week()[0]).toBe("Monday, no cards or lessons");
-  expect(week()[1]).toBe("Tuesday, today");
-  expect(main().querySelector("ul li [aria-hidden]")!.textContent).toBe("Mon");
+  expect(main().querySelectorAll("ul")).toHaveLength(1); // the decks
 });
 
 const [LESSON, NEXT] = [...FACTS.tips].sort((a, b) => a.order - b.order);
@@ -222,44 +182,12 @@ test("the link to a lesson opens the lesson, not its running exercises", async (
   expect(screen.getByRole("button", { name: "Go on with question 1" })).toBeDefined();
 });
 
-test("done, today, and open have different signs, and a missed day looks open", async () => {
-  save({ cardsByDay: { "2026-03-09": 4 }, cardDay: { day: "2026-03-09", newCards: 4, streak: 1 } });
+test("the streak goes on until the next day is over", async () => {
+  save({ ...STUDIED, cardDay: { day: TODAY, newCards: 0, streak: 2 } });
   await open();
-  expect(signs()).toEqual(["check", "dot", "", "", "", "", ""]);
-  // Practiced today, in another tab.
-  save({
-    cardsByDay: { "2026-03-09": 4, [TODAY]: 1 },
-    cardDay: { day: TODAY, newCards: 1, streak: 2 },
-  });
-  act(() => {
-    window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
-  });
-  expect(signs()).toEqual(["check", "check", "", "", "", "", ""]);
-  goTo("2026-03-12T12:00");
-  expect(signs()).toEqual(["check", "check", "", "dot", "", "", ""]);
-  expect(week().slice(1, 4)).toEqual(["Tuesday, practiced", "Wednesday, no cards or lessons", "Thursday, today"]);
-  expect(streak()).toBeNull();
-});
-
-test("the week changes on Monday, over a new month and a new year", async () => {
-  vi.setSystemTime(new Date("2027-01-03T23:59"));
-  save({
-    // Practiced before a missed Friday, and since then for two days.
-    cardsByDay: { "2026-12-29": 3, "2027-01-02": 2, "2027-01-03": 1 },
-    cardDay: { day: "2027-01-03", newCards: 0, streak: 2 },
-  });
-  await open();
-  expect(week()).toEqual([
-    "Monday, no cards or lessons", "Tuesday, practiced", "Wednesday, no cards or lessons", "Thursday, no cards or lessons",
-    "Friday, no cards or lessons", "Saturday, practiced", "Sunday, today, practiced",
-  ]);
+  goTo("2026-03-11T23:59");
   expect(streak()![0]).toBe("2 days in a row");
-
-  goTo("2027-01-04T00:00");
-  expect(week()[0]).toBe("Monday, today");
-  expect(week().slice(1).every((day) => day!.endsWith(", no cards or lessons"))).toBe(true);
-  expect(streak()![0]).toBe("2 days in a row"); // until this day is over
-  goTo("2027-01-05T00:00");
+  goTo("2026-03-12T00:00");
   expect(streak()).toBeNull();
 });
 
@@ -270,15 +198,10 @@ test("at midnight, the cards of the new day show up in the open page", async () 
   goTo("2026-03-11T00:00");
   expect(deckTexts()[0]).toContain("3 to repeat");
   expect(screen.getByText("Today: 8 cards")).toBeDefined(); // 5 of them new
-  expect(week()[2]).toBe("Wednesday, today");
 });
 
-test("a new user has an empty week, no streak, and no blame", async () => {
+test("a new user has no streak", async () => {
   await open();
-  expect(week()).toEqual([
-    "Monday, no cards or lessons", "Tuesday, today", "Wednesday, no cards or lessons", "Thursday, no cards or lessons",
-    "Friday, no cards or lessons", "Saturday, no cards or lessons", "Sunday, no cards or lessons",
-  ]);
   expect(streak()).toBeNull();
 });
 
@@ -303,12 +226,11 @@ test("the prerendered page has titles and totals, but nothing from storage", asy
   );
 
   expect(read).not.toHaveBeenCalledWith(KEY); // the router reads its own key
-  expect(page.querySelectorAll("ul:first-of-type li:not(:has(h3)) svg")).toHaveLength(7);
-  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "5 words"]);
+  expect(deckTexts(page)[0]).toEqual(["Bread & butter", "Words practiced: 0 / 5"]);
   // app.css hides this from users with saved progress.
   const hidden = page.querySelector(".until-known")!;
   expect(hidden.contains(deckItems(page)[0])).toBe(true);
   expect(hidden.querySelector("button")!.textContent).toBe("Start");
-  expect(hidden.querySelector("[style]")).toBeNull(); // no empty bars
+  expect(hidden.querySelector("div[style]")).toBeNull(); // no empty bars
   expect(page.textContent).not.toMatch(/invented word|Monday|in a row/);
 });

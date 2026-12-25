@@ -135,7 +135,7 @@ test("the place is kept per scope, on other pages, and in the other language", a
   expect(await shown()).toEqual(["Question 2 of 10", german("be-002")]);
 
   await user.click(screen.getByRole("radio", { name: "General questions" }));
-  await user.click(screen.getByRole("link", { name: "Türkçe" }));
+  await user.click(screen.getByRole("link", { name: "TR Türkçe" }));
   expect(await shown()).toEqual(["Soru 137 / 300", german("gen-137")]);
 });
 

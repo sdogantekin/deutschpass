@@ -212,9 +212,9 @@ export async function openTab(url: string) {
     return bar && parseFloat(bar.style.width);
   };
 
-  /** The days of the week on the page, by their text for screen readers. */
+  /** The days of the week on the home page, by their text for screen readers. */
   const week = () =>
-    [...main().querySelector("ul")!.querySelectorAll("li .sr-only")].map(
+    [...main().querySelectorAll("ul:has(svg):not(:has(a)) li .sr-only")].map(
       (day) => day.textContent!,
     );
 
@@ -239,6 +239,7 @@ export async function openTab(url: string) {
     const numberIn = (text: string, label: RegExp) => Number(label.exec(text)?.[1] ?? 0);
     await goTo(`/${language}`);
     const streakOnHome = numberIn(spokenText(main()), labels.streak);
+    const weekOnHome = week();
     // Only for returning users. The box shows the cards unless an exam is running.
     const isReturning = main().querySelector("h1")!.textContent !== labels.newUser;
     const practiced = numberIn(spokenText(main()), labels.practiced);
@@ -259,11 +260,7 @@ export async function openTab(url: string) {
 
     const items = [...main().querySelectorAll("li:has(a)")].map((item) => {
       const text = spokenText(item);
-      // A deck without a started card shows only its size.
-      const [, started, total] = (
-        /(\d+) \/ (\d+)/.exec(text) ?? ["", "0", /(\d+) (?:words|kelime)/.exec(text)![1]]
-      ).map(Number);
-      expect(item.querySelector("[style]") !== null).toBe(started > 0);
+      const [, started, total] = /(\d+) \/ (\d+)/.exec(text)!.map(Number);
       return {
         title: item.querySelector("a")!.textContent!,
         started,
@@ -302,8 +299,10 @@ export async function openTab(url: string) {
       const day = addDays(today, index - weekday);
       return day in rated || lessonDays.includes(day) || (day <= last && day > addDays(last, -streak));
     });
-    expect(week()).toEqual(
-      labels.days.map((name, index) =>
+    // The home page shows the week once a card was rated or a lesson done.
+    const hasWeek = isReturning && (!!cardDay || lessonDays.length > 0);
+    expect(weekOnHome).toEqual(
+      !hasWeek ? [] : labels.days.map((name, index) =>
         [
           name,
           ...(index === weekday ? [labels.week.today] : []),

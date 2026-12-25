@@ -30,6 +30,8 @@ Tool: PostHog (EU cloud), cookieless and anonymous. See `requirements.md` sectio
 | Exercise completion rate (M3) | `tip_completed` divided by `tip_exercises_started`, per week | `tip_exercises_started`, `tip_completed` | Yes, per round of exercises |
 | Word game share (M3b) | Visits with at least one `word_game_started`, divided by visits with at least one `word_game_started`, `flashcard_session_started`, or `tip_exercises_started`, per week | `word_game_started`, `flashcard_session_started`, `tip_exercises_started` | Yes, per visit |
 | Word game completion rate (M3b) | `word_game_completed` divided by `word_game_started`, per week | `word_game_started`, `word_game_completed` | Yes, per round |
+| Menu share (M3e) | Visits with `module_selected` with `source = "menu"`, divided by visits with any `module_selected`, per week | `module_selected` | Yes, per visit |
+| Progress page share (M3e) | Visits with `module_selected` with `module = "progress"`, divided by visits with any `module_selected`, per week | `module_selected` | Yes, per visit, but only for openings with the menu |
 
 Removed for v1: return rate (D1, D7), because cookieless in-memory analytics cannot recognize returning visitors (decision D5).
 
@@ -43,7 +45,7 @@ Limits of the measurable metrics:
 - Exam completion rate and simulation pass rate include exams that ended because the time ran out, also those the user had left. Always report the share with `duration_sec` = 3600 next to them.
 - Simulation pass rate covers finished exams only, not cancelled ones. It cannot show first-attempt results or improvement per person.
 - Home activation rate covers only visits that start a module from home, new and returning users together. Visits with only study mode or only an exam do not count as activated, because neither sends `question_answered`. The same holds for visits to the flashcards without a rating, for example by a user who has finished for the day and only looks at the progress. Until M2b this also includes visits in which the limit of new cards blocks a session. Expect the rate to change with M2b for this reason. A practice round adds nothing to the rate. Always report it per module as well. The progress links on the home page (test and flashcards) send no event and appear only for people with progress, so the rate leans towards new users. For the same reason, `module_selected` undercounts returning users of both modules, so do not compare the two modules by this event alone.
-- **Home activation rate from M2c on:** the links in the section boxes and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because Deutsch B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing. From M2d on, a row leads directly to the exam simulation. Such visits do not count as activated either, so report the visits with `exam_started` next to the rate.
+- **Home activation rate from M2c on:** the links in the section boxes and the main button of returning users also send `module_selected`, so the limits about silent progress links above end with M2c. The rate also gets easier to reach, because German B1 is one page instead of two. Analytics have never been on in production, so there are no older numbers to compare with. If the main button leads to a running exam, the visit does not count as activated, because going on with an exam sends nothing. From M2d on, a row leads directly to the exam simulation. Such visits do not count as activated either, so report the visits with `exam_started` next to the rate.
 - **First question follow rate** shows what people do after they answered, not that the question caused it: people who answer are more interested anyway. Study mode sends no event, so people who go on there are missing. From M2e on, the section page comes between the answer and the first practice question. So report two steps: visits with `source = "home"` that go on to any `module_selected`, split by `module`, and then this rate. In the first step, count `section` as well as `first_question`, because the boxes of the sections stay on the page after the answer. The answer is not saved (D53), so one person can answer in several visits, and also more than once in a visit. Count each visit once, and never read the number of home answers as a number of new users. How many new users saw the question without answering is unknown, because nothing is sent on page load.
 - **Main button share** mixes new and returning users. Use it as a trend, and report next to it how many visits with `source = "continue"` go on to a `flashcard_rated`, a `question_answered` with `source = "practice"`, an `exam_completed`, or a `tip_exercises_started`. Report it per `module`: the button shows an exam or questions (`citizenship_test`), or cards or a mini lesson (`b1`), depending on the case (D47, M3-08).
 - **Hidden translation share** counts answers, not people: one person who practices a lot with a hidden translation counts many times. It does not cover study mode and exams. Do not read a difference in `correct` as an effect of the translation, because people who hide it probably know more German.
@@ -59,9 +61,15 @@ Limits of the measurable metrics:
 - **Exercise start rate** is a lower bound. A reload counts as a new opening, and people who only read are not a failure: the tip can have helped them. Whether somebody read a tip cannot be measured. Search engines that run the page can add openings.
 - **Exercise completion rate:** every round counts, also a repeated one. Use event totals from the same time window. A reload ends a round without an event.
 - **Tips:** 20 tips share the events, so most tips will have fewer than 30 for a long time. Compare single tips only above that number, and until then groups of tips. The group is in the content file of the tip.
-- **Word game share** shows how many of the visits with B1 practice include the game. It does not show how many people saw the box on Deutsch B1, or opened the game without guessing a letter.
+- **Word game share** shows how many of the visits with B1 practice include the game. It does not show how many people saw the box on German B1, or opened the game without guessing a letter.
 - **Word game completion rate:** use event totals from the same time window. A reload ends a round without an event, so the rate is a lower bound.
 - **The game does not count for the home activation rate or the first question follow rate.** It is an extra (P17), like the practice round. Report the visits with `word_game_started` next to these rates.
+- **Changes to older metrics with the menu (M3e):**
+  - **Home activation rate:** leave out `module = "progress"`, because looking at the progress is not a start. `source = "menu"` counts, also when the tap was not on the home page, so the rate then covers every way into a section. Report it per `source` as well. Leave out visits that already practiced before their first `module_selected`, for example after opening a deck from a search engine.
+  - **First question follow rate:** in its first step, count `menu` like `section`, but leave out `module = "progress"`. The rate itself does not change.
+  - **Main button share:** divide only by visits with a `module_selected` whose `source` is not `menu`. So it still compares the elements of the home page with each other.
+- **Menu share** shows how much the menu is used, not that it changed how people move. That would need numbers from before the menu, and analytics have never been on. The Home tab is missing.
+- **Progress page share** does not show how many people looked at the page for long, or whether it was empty for them.
 
 ## Events
 
@@ -70,6 +78,7 @@ Limits of the measurable metrics:
 |-------|------------|------------|--------|
 | `module_selected` | User activates a link to a section on the home page (see M0 event details) | `module`: `citizenship_test` or `b1` | implemented |
 | | Changes (M2c) | user goes from the home page to a section or a part of it; new property `source`: `section`, `continue`, `first_question` | implemented |
+| | Changes (M3e) | also a tab of the menu, on every page that shows it; new `source`: `menu`; new `module`: `progress`, only with `menu` | implemented |
 | `state_selected` | User picks a state other than the saved one (see M1 event details) | `state`: one of the 16 state codes | implemented |
 | `ui_language_changed` | User switches to the other language in the header switcher (see M0 event details) | `from`, `to`: `tr` or `en`, always different | implemented |
 | `content_language_mode_changed` | User picks a mode other than the active one (see M1 event details) | `mode`: `de`, `de_tr`, `de_en` | retired (M2c-02) |
@@ -138,8 +147,8 @@ type M0Events = {
 
 ### `module_selected`
 - **Decision it supports:** which module gets the next investment, and which card comes first on the home page.
-- **Fires:** once per activation of one of the elements in the table below, by click, tap, or Enter, in the link's click handler. Links into the citizenship test send `citizenship_test`, links into Deutsch B1 send `b1`.
-- **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside these elements (header, footer, not-found page); when a link is only shown, hovered, or focused.
+- **Fires:** once per activation of one of the elements in the table below, by click, tap, or Enter, in the link's click handler. Links into the citizenship test send `citizenship_test`, links into German B1 send `b1`.
+- **Must not fire:** when a module page loads or renders; on direct URLs, reloads, or browser back and forward; from links outside these elements (logo, footer, not-found page; the menu is an exception from M3e on, see below); when a link is only shown, hovered, or focused.
 - **From M2c-03 on,** the event means "the user goes from the home page to a section or a part of it". It fires once per activation of one of these, and `module` is the section that it opens:
 
   | `source` | Element on the home page |
@@ -148,10 +157,32 @@ type M0Events = {
   | `continue` | the main button in the box for returning users, whatever its text is. `module` is `b1` for today's cards or the next mini lesson, and `citizenship_test` for a running exam or practice questions (D47) |
   | `first_question` | one of the two links under "What would you like to do next?" after the first question is answered (D52). `module` is `citizenship_test` or `b1`, the section the user chose |
 
-  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. After `first_question`, only the page of the section opens and nothing starts by itself (D52). **Questions:** does the main button get used, does the first question lead into a section, and into which one? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (header, footer) send nothing.
+  It is sent in the click handler, once per tap, also if a session or an exam is already running. For today's cards, `flashcard_session_started` follows when `/b1/mixed` is ready (D46). Practice questions have no start event. After `first_question`, only the page of the section opens and nothing starts by itself (D52). **Questions:** does the main button get used, does the first question lead into a section, and into which one? If almost nobody uses the main button, today's cards are the wrong thing to put first. Links to other places (logo, footer) send nothing.
 - **No property for the row (M2d).** The event does not say which row the user chose, or whether it was the heading. The next event often shows it: `question_answered`, `review_session_started`, `exam_started`, `flashcard_session_started`, or `tip_opened`. If a visit has none of them, the row stays unknown. This is accepted, because no decision depends on it yet.
 - **`continue` with `b1` can mean cards or a mini lesson (M3-08).** There is no extra value for it. The next event shows it: `flashcard_session_started` for cards, `tip_opened` for a lesson. It stays unknown only if a mixed session was already running, the lesson was already opened in this visit, or the user left before the page was ready. The app chooses between the two by fixed rules, so no decision depends on the difference.
-- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and Deutsch B1 has three. Count visits, and look at what follows.
+- **Do not compare the sections by the number of `section` events.** For returning users, the citizenship test has up to four links and German B1 has three. Count visits, and look at what follows.
+- **The menu (M3e, D65).** Three of the four tabs send the event. The rest of this section stays valid for the home page.
+
+  ```ts
+  module_selected:
+    | { module: "citizenship_test" | "b1"; source: "section" | "continue" | "first_question" | "menu" }
+    | { module: "progress"; source: "menu" };
+  ```
+
+  | Situation | Event |
+  |-----------|-------|
+  | Tap on the tab "Citizenship test", from a page outside `/test` | `module_selected` with `citizenship_test`, `menu` |
+  | Tap on the tab "German", from a page outside `/b1` | `module_selected` with `b1`, `menu` |
+  | Tap on the tab "Progress", from another page | `module_selected` with `progress`, `menu` |
+  | Tap on a tab while the user is already in that section, for example "German" on the list of mini lessons | none |
+  | Tap on the tab "Home", or on the logo | none |
+  | The menu is shown, moves with the width of the window, or is hidden on a page | none |
+  | `/progress` is opened directly, by reload, with back and forward, or with a link that is not the menu | none |
+  | Double click on a tab | one event |
+  | Language switch on any page | no `module_selected` |
+
+  Send it in the click handler of the tab, by the same rules as for the home page. "Outside" is decided by the address before the tap, without the language: `/test`, `/b1`, or `/progress` and everything below it. The value is the same on phone and desktop. **Questions:** do people use the menu, or only the links on the home page? Does anybody use the progress page? If almost nobody does, it gets no more work, and its tab could go.
+- **Which page the tap came from is not sent.** No decision depends on it yet.
 - **No property for "new or returning".** It would describe the saved history of the user.
 - **Accepted gap:** opening a link with a middle click or the context menu is not counted.
 
@@ -162,6 +193,7 @@ type M0Events = {
 - **New tab or window:** a Cmd, Ctrl, or Shift click on the other language counts once, although the current page keeps its language. The user chose that language and the choice is saved. A middle click or the context menu is not counted (accepted gap, as for `module_selected`).
 - **Not the same as** `content_language_mode_changed`, which is about question content.
 - **From M2c-02 on,** the page language also decides the language of the translations. A switch can then mean "I want the other translation", not only "the page is in the wrong language". Keep this in mind when judging D3.
+- **From M3e on,** both languages are always visible as "TR | EN" (D65). The event, its values, and its rules do not change: a tap on the filled, current language sends nothing.
 
 Both events lead to a new URL. Use client-side navigation: a full page load would start a new visit and could lose the event. Nothing may fire during prerendering.
 
@@ -345,7 +377,7 @@ type M2Events = {
 | Double click on a rating | one `flashcard_rated`. The next card is not flipped yet, so the second click rates nothing |
 | Midnight during a session | no extra event. Each event counts for the moment it is sent |
 
-**One Deutsch B1 page (M2c-04):** `/b1` and `/b1/cards` are one page now. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page (D49) send nothing, and opening the page, the week, or the streak sends nothing either. The goal still means new cards only, so `beyond_goal` does not change, although the bar shows new cards and repeats together (D43).
+**One German B1 page (M2c-04):** `/b1` and `/b1/cards` are one page now. No event and no metric uses the page address, so nothing changes in the plan. "The box" in this table is the mixed deck on that page. The value stays `mixed`, whatever the button is called. Old addresses that lead to the new page (D49) send nothing, and opening the page, the week, or the streak sends nothing either. The goal still means new cards only, so `beyond_goal` does not change, although the bar shows new cards and repeats together (D43).
 
 There is no `flashcard_session_abandoned`. Leaving cannot be seen reliably, and starts minus completions already gives the number of unfinished sessions.
 
@@ -418,7 +450,7 @@ type M3Events = {
 | Reload of a tip page | `tip_opened`, because a reload starts a new visit |
 | User opens the list of tips | none |
 | User opens a tip with the main button on the home page | `module_selected` with `continue` and `b1`, then `tip_opened`, if it was not opened in this visit |
-| User opens a tip from the box on the page Deutsch B1 | only `tip_opened`, if it was not opened in this visit |
+| User opens a tip from the box on the page German B1 | only `tip_opened`, if it was not opened in this visit |
 | User taps "Try 5 questions" and a new round begins | `tip_exercises_started` |
 | The button only leads back to a round that is still open | none |
 | User taps "Try again" on the result | `tip_exercises_started`, a new round |
@@ -485,7 +517,7 @@ type M3bEvents = {
 
 | Situation | Event |
 |-----------|-------|
-| User taps the button in the box on Deutsch B1, or opens `/b1/game` directly | none |
+| User taps the button in the box on German B1, or opens `/b1/game` directly | none |
 | User taps "Start", and the first word is shown | none |
 | First guessed letter of the first word, right or wrong | `word_game_started` |
 | Double tap on that letter | one `word_game_started` |
@@ -517,4 +549,9 @@ type M3bEvents = {
 
 ### Not tracked (M3b)
 - **Each word or letter:** five or more events per round, and the ids at the end already name the words.
-- **The tap on the box of Deutsch B1:** no decision depends on it yet. If the word game share is very low, look at it again, because the reason could be that nobody finds the box.
+- **The tap on the box of German B1:** no decision depends on it yet. If the word game share is very low, look at it again, because the reason could be that nobody finds the box.
+
+## Not tracked (M3e)
+- **The page "My progress":** no event when it is shown, and none for its links. What people do next shows in the existing events, for example `review_session_started`. No scores, averages, numbers of words, or days practiced are ever sent, because they describe the saved history of the user.
+- **Celebrations:** they only follow from `exam_completed` with `passed = true`, `tip_completed`, or the daily goal. No decision depends on them.
+- **Deck colors and the marked word:** nothing to tap.

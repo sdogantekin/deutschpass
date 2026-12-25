@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light dark;
+  --menu-height: 4.5rem;
   --page: #fdfcf9;
   --card: #ffffff;
   --ink: #211f1c;
@@ -38,6 +39,28 @@
     @container (width >= 36rem) {
       @slot;
     }
+  }
+}
+
+/* Where the menu is (D65): at the bottom of a phone, or as one row in the header,
+   from "md" on next to the logo. Else, with very large text, two by two in the
+   header and without icons. The widths grow with the text size of the browser. */
+@custom-variant tabs-bottom {
+  @media (18rem <= width < 48rem) and (height >= 30rem) {
+    @slot;
+  }
+}
+
+@custom-variant tabs-row {
+  @media (width >= 48rem), (width >= 30rem) and (height < 30rem) {
+    @slot;
+  }
+}
+
+/* With icons, the row does not fit on every phone held sideways. */
+@custom-variant tabs-row-tall {
+  @media (width >= 48rem) and (height >= 30rem) {
+    @slot;
   }
 }
 
@@ -89,6 +112,27 @@
 
   html:has(.sticky-bar) {
     scroll-padding-bottom: 8rem;
+  }
+}
+
+/* The page goes up to the edges of the screen (viewport-fit=cover), so nothing may
+   be under the line at the bottom of an iPhone or the camera at the side. */
+.sticky-bar {
+  border-bottom: env(safe-area-inset-bottom) solid var(--page);
+}
+
+body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Room for the menu at the bottom, also when an element gets the focus. */
+@media (18rem <= width < 48rem) and (height >= 30rem) {
+  .with-menu {
+    padding-bottom: calc(var(--menu-height) + env(safe-area-inset-bottom));
+  }
+
+  html:has(.with-menu) {
+    scroll-padding-bottom: calc(var(--menu-height) + env(safe-area-inset-bottom) + 0.5rem);
   }
 }
 
@@ -152,6 +196,17 @@ html[data-saved] .until-known {
 }
 
 /* Use them only with "motion-safe:". */
+@keyframes confetti {
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8rem) rotate(400deg);
+  }
+}
+
 @keyframes pop {
   50% {
     transform: scale(1.18);

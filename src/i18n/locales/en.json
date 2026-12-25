@@ -4,12 +4,18 @@
   "loading": "Loading…",
   "start": "Start",
   "backLink": {
-    "home": "Back to the home page",
-    "b1": "Back to Deutsch B1"
+    "b1": "Back to German B1"
   },
   "path": {
     "label": "Page path",
     "home": "Home"
+  },
+  "menu": {
+    "label": "Main menu",
+    "home": "Home",
+    "test": "Citizenship test",
+    "b1": "German",
+    "progress": "Progress"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -325,9 +331,9 @@
       "remove": "Remove bookmark"
     },
     "b1": {
-      "title": "Deutsch B1: flashcards and mini lessons | Deutschpass",
+      "title": "German B1: flashcards and mini lessons | Deutschpass",
       "description": "Vocabulary flashcards by topic and mini lessons for the German B1 exam, explained in English.",
-      "heading": "Deutsch B1",
+      "heading": "German B1",
       "streak_one": "{{count}} day",
       "streak_other": "{{count}} days in a row",
       "week": {
@@ -351,8 +357,6 @@
     "deck": {
       "title": "{{deck}}: German flashcards for B1 | Deutschpass",
       "description": "Learn German words for the B1 exam with flashcards. Topic: {{deck}}. With English translations and example sentences.",
-      "words_one": "{{count}} word",
-      "words_other": "{{count}} words",
       "progress": {
         "started": "{{number}} / {{total}} words",
         "startedSpoken": "You have started {{number}} of {{total}} words.",
@@ -479,7 +483,7 @@
       "start": "Start the lesson"
     },
     "tip": {
-      "title": "{{tip}} | Deutsch B1 | Deutschpass",
+      "title": "{{tip}} | German B1 | Deutschpass",
       "description": "{{description}}",
       "trick": "Key trick",
       "mistake": "Common mistake",
@@ -527,12 +531,31 @@
         "again": "Try again"
       }
     },
+    "progress": {
+      "title": "My progress | Deutschpass",
+      "description": "Your progress in the German citizenship test and in German B1: exam results, words, mini lessons, and days.",
+      "heading": "My progress",
+      "empty": "Your results will appear here. Where would you like to start?",
+      "exams": "Your last exams",
+      "pass": "Pass",
+      "exam": "{{date}}: {{score}}, {{result}}",
+      "wrong_one": "Review {{count}} wrong question",
+      "wrong_other": "Review {{count}} wrong questions",
+      "results": "All results",
+      "words": "Words",
+      "known": "You know: {{number}}",
+      "learning": "Learning: {{number}}",
+      "days": "Days you practiced German",
+      "practiced_one": "{{count}} day in the last 4 weeks",
+      "practiced_other": "{{count}} days in the last 4 weeks",
+      "daysSpoken": "You practiced on: {{days}}"
+    },
     "about": {
       "title": "About | Deutschpass",
       "description": "What Deutschpass is: a free, independent platform for German citizenship prep.",
       "heading": "About",
       "intro": "Deutschpass is a free app to prepare for German citizenship, for Turkish and English speakers in Germany.",
-      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards and mini lessons for Deutsch B1.",
+      "modules": "It has questions for the citizenship test (Einbürgerungstest) and word cards and mini lessons for German B1.",
       "requirementsHeading": "Requirements for citizenship",
       "requirements": "The test and B1 German are not the only requirements for citizenship. There are others, and some people may be exempt. See the BAMF page for details.",
       "bamf": "Official information: BAMF (in German)",

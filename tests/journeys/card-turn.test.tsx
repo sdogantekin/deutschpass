@@ -114,7 +114,7 @@ test("a language switch during the turn shows the same open card in the other la
     [...tab.main().querySelectorAll("article [lang=de]")].map((part) => part.textContent);
   const before = german();
   const turns = running.length;
-  tab.click(within(tab.root).getByRole("link", { name: "Türkçe" }));
+  tab.click(within(tab.root).getByRole("link", { name: "TR Türkçe" }));
   await waitFor(() => expect(tab.main().querySelector("article [lang=tr]")).not.toBeNull());
   expect(german()).toEqual(before);
   expect(tab.main().querySelectorAll("article [lang=tr]")).toHaveLength(3); // meaning, two examples

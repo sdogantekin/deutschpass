@@ -65,12 +65,12 @@ export function Week() {
   );
 }
 
-function DaySign({ sign }: { sign: keyof typeof SIGNS }) {
+export function DaySign({ sign }: { sign: keyof typeof SIGNS }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className={`mx-auto mt-1 size-8 rounded-full ${SIGNS[sign]}`}
+      className={`mx-auto mt-1 aspect-square w-full max-w-8 rounded-full ${SIGNS[sign]}`}
     >
       {sign === "done" && (
         <path

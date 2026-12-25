@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <nav aria-label={t("languageSwitcher.label")} className="flex gap-1">
+    <nav aria-label={t("languageSwitcher.label")} className="-mr-2 flex items-center">
       {LANGUAGES.map((language) => (
         <Link
           key={language}
@@ -33,9 +33,13 @@ export function LanguageSwitcher() {
           hrefLang={language}
           aria-current={language === current ? "true" : undefined}
           onClick={() => handleClick(language)}
-          className="flex min-h-11 items-center px-2 pb-0.75 text-muted hover:text-ink aria-[current]:border-b-3 aria-[current]:border-link aria-[current]:pb-0 aria-[current]:font-bold aria-[current]:text-ink"
+          className="group relative grid min-h-11 min-w-11 place-items-center not-first:before:absolute not-first:before:left-0 not-first:before:h-6 not-first:before:border-l not-first:before:border-line"
         >
-          {t(`languageSwitcher.${language}`)}
+          {/* Both parts are the name: what speech input sees, and the word. */}
+          <span className="rounded-lg border-2 border-transparent px-1.5 text-sm font-bold text-muted group-hover:text-ink group-aria-[current]:border-ink group-aria-[current]:bg-ink group-aria-[current]:text-page forced-colors:border-[Canvas] forced-colors:group-aria-[current]:forced-color-adjust-none forced-colors:group-aria-[current]:border-[Highlight] forced-colors:group-aria-[current]:bg-[Highlight] forced-colors:group-aria-[current]:text-[HighlightText]">
+            {language.toUpperCase()}
+          </span>{" "}
+          <span className="sr-only">{t(`languageSwitcher.${language}`)}</span>
         </Link>
       ))}
     </nav>

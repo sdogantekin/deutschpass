@@ -168,7 +168,7 @@ test("opening another page focuses its heading without scrolling to it", async (
 test("going back focuses the heading of the earlier page", async () => {
   const user = userEvent.setup();
   const router = openApp("/tr");
-  await user.click(screen.getByRole("link", { name: /^Vatandaşlık testi/ }));
+  await user.click(within(screen.getByRole("main")).getByRole("link", { name: /^Vatandaşlık testi/ }));
 
   await act(() => router.navigate(-1));
 
@@ -285,6 +285,7 @@ test.each([
 });
 
 const HOME = { tr: "Ana sayfa", en: "Home" };
+const B1 = { tr: "Almanca B1", en: "German B1" };
 const TEST = { tr: "Vatandaşlık testi", en: "Citizenship test" };
 
 test.each(
@@ -298,7 +299,7 @@ test.each(
     ...["mixed", "cards/arbeit"].map((page) => ({
       url: `/${language}/b1/${page}`,
       language,
-      section: "Deutsch B1",
+      section: B1[language],
       sectionUrl: `/${language}/b1`,
     })),
   ]),
@@ -321,8 +322,10 @@ test.each(
   expect(main.queryByRole("link", { name: /^Back to|dön$/ })).toBeNull();
 });
 
-test.each(["test", "b1", "about", "impressum", "datenschutz"])("/en/%s has no path", (page) => {
+test.each(["test", "b1", "about", "impressum", "datenschutz"])("/en/%s has no path and no link home, the menu has it", (page) => {
   openApp(`/en/${page}`);
+  expect(screen.getByRole("main").querySelector('a[href="/en"]')).toBeNull();
+  expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/en");
   expect(within(screen.getByRole("main")).queryByRole("navigation")).toBeNull();
 });
 
@@ -333,14 +336,9 @@ test.each(
       { url: `/${language}/${page}`, to: `/${language}`, name: HOME[language] },
     ]),
     ...["b1/mixed", "b1/cards/arbeit", "b1/game"].flatMap((page) => [
-      { url: `/${language}/${page}`, to: `/${language}/b1`, name: "Deutsch B1" },
+      { url: `/${language}/${page}`, to: `/${language}/b1`, name: B1[language] },
       { url: `/${language}/${page}`, to: `/${language}`, name: HOME[language] },
     ]),
-    ...["test", "b1", "about", "impressum", "datenschutz"].map((page) => ({
-      url: `/${language}/${page}`,
-      to: `/${language}`,
-      name: { tr: "Ana sayfaya dön", en: "Back to the home page" }[language],
-    })),
   ]),
 )("$url has a link to $to above its heading", async ({ url, to, name }) => {
   const router = openApp(url);
@@ -371,7 +369,7 @@ test("leaving a page without a language focuses the new heading", async () => {
 test("a language switch translates the page and keeps focus on the switcher", async () => {
   const user = userEvent.setup();
   const router = openApp("/tr/about");
-  const english = screen.getByRole("link", { name: "English" });
+  const english = screen.getByRole("link", { name: "EN English" });
 
   await user.click(english);
 

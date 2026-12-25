@@ -1413,18 +1413,19 @@ Format for each entry: Context, Decision, Consequences, Date.
     - From the width where it fits: in the header, between logo and language, one line, icon beside the name. Nothing at the bottom.
     - It is one `<nav>` in the page, moved by CSS, not two.
     - Not shown where the user works through something: deck, mixed deck, game, a single lesson, exam, practice, reading the questions. The route decides, not the state, so nothing jumps. These pages keep their way back.
-    - Main pages lose "Back to home".
+    - All pages with the menu lose "Back to home", also About and the legal pages.
+    - Low screens (sideways phones): a row in the header, names without icons. Very large text: two columns, names only.
   - **Language:** both languages are always visible as "TR | EN", the current one filled. One tap changes. Screen readers hear "Türkçe" and "English". A single "TR" button would hide from English speakers that there is another language.
   - **Name:** "Almanca B1" / "German B1" instead of "Deutsch B1" in all UI texts. Addresses stay.
   - **Marked word** in both examples: bold and gold (`gold-ink` in the light theme). Bold stays, so color is not the only sign.
   - **Page "İlerlemem" / "My progress"** at `/progress`, only from saved data, version 4 stays:
     - Citizenship test: the last exams (at most 8) as bars with the line at 17, the average of the last three as before, number of wrong questions with a link to the review, link to all results.
     - B1: known and learning words of all words (stages of D36), lessons done.
-    - Days practiced in the last 4 weeks, with the same rule as the week on the home page.
+    - "Almanca çalıştığın günler" / "Days you practiced German" in the last 4 weeks, with the same rule as the week on the home page. No box without such days.
     - No "weak topics": the official catalog has no topics (D19).
     - Two columns on wide screens. Without data, a short invitation with a way to start, no empty charts.
     - The week leaves the B1 page and stays on the home page.
   - **Deck colors:** each of the 9 decks has its own color and a small drawing, in `src`, not in `content`. Names stay readable in both themes; the color never carries meaning alone.
-  - **Celebrations:** only when the daily goal is reached, a lesson is finished for the first time, or an exam is passed. Short, no sound, does not block anything, a still picture with `prefers-reduced-motion`, not read by screen readers.
+  - **Celebrations:** only when the daily goal is reached, a lesson is finished for the first time with at least 3 of 5 right, or an exam is passed. Short, no sound, does not block anything, a still picture with `prefers-reduced-motion`, not read by screen readers.
 - Consequences: No new dependency and no change of the saved data. Replaces the header of earlier milestones and the week on the B1 page.
 - Date: 2026-12-25 (human; details by the orchestrator)

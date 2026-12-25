@@ -4,7 +4,7 @@ import { useLocation, useParams, type MetaArgs } from "react-router";
 import { track } from "../analytics";
 import { completeTip } from "../b1/actions";
 import type { Tip } from "../b1/tip";
-import { isRight } from "../b1/tip-answer";
+import { isRight, praiseFor } from "../b1/tip-answer";
 import {
   answerTipExercise,
   endOtherTipSession,
@@ -83,17 +83,19 @@ function TipPages({ tip, language }: { tip: Tip; language: Language }) {
   function handleAnswer(answer: string) {
     if (!session) return;
     const isLast = session.position === exercises.length - 1;
+    const answers = [...session.answers, answer];
     let isNew = false;
     changeAndFocus(
       () => {
         isNew = answerTipExercise(answer);
-        if (isNew && isLast) completeTip(slug);
+        if (isNew && isLast) {
+          completeTip(slug, praiseFor({ exercises }, answers) === "few");
+        }
       },
       feedback,
       "nearest",
     );
     if (!isNew || !isLast) return;
-    const answers = [...session.answers, answer];
     track("tip_completed", {
       slug,
       wrong: exercises

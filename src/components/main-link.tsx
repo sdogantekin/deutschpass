@@ -41,7 +41,7 @@ export function MainLink({
     <Link
       to={path}
       // So that the button reacts at once, also on a slow connection. The pages
-      // of Deutsch B1 bring all decks or lessons, so they wait for the finger (D32).
+      // of German B1 bring all decks or lessons, so they wait for the finger (D32).
       prefetch={path.includes("/b1") ? "intent" : "render"}
       onClickCapture={ignoreSecondClick}
       onClick={(event) => {

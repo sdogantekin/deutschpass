@@ -331,7 +331,7 @@ test.each([
   await toPractice(tab);
   expect(h2(tab)).toBeUndefined(); // still loading
   if (isSwitch) {
-    tab.click(link(tab, "Türkçe"));
+    tab.click(link(tab, "TR Türkçe"));
     await waitFor(() => expect(h1(tab)).toBe("Alıştırma"));
   } else {
     await act(() => tab.router.navigate(-1));

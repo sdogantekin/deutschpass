@@ -364,11 +364,11 @@ test("with full storage, ratings and the goal still count in memory", () => {
 test("a tip that is done keeps its first day, and nothing else changes", async () => {
   await load(progressV3 as unknown as Progress);
   setTime("2026-12-28T23:59");
-  actions.completeTip("eins");
+  actions.completeTip("eins", false);
   expect(saved()).toEqual({ ...progressV3, version: 4, tips: { eins: "2026-12-28" } });
 
   setTime("2026-12-29T00:01");
-  actions.completeTip("eins");
-  actions.completeTip("zwei");
+  actions.completeTip("eins", false);
+  actions.completeTip("zwei", false);
   expect(saved().tips).toEqual({ eins: "2026-12-28", zwei: "2026-12-29" });
 });

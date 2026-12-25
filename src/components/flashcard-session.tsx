@@ -10,16 +10,17 @@ import {
   type CardSession,
 } from "../b1/card-session";
 import { ALL_CARDS } from "../b1/decks";
-import { cardsForToday } from "../b1/selection";
+import { cardsForToday, isDayDone } from "../b1/selection";
 import {
   nextStep,
   sessionProgress,
   sessionReport,
 } from "../b1/session-view";
 import { useT } from "../i18n";
+import { celebrate } from "../lib/celebration";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { startTurn } from "../lib/turn";
-import type { CardProgress, Progress } from "../progress";
+import { useProgress, type CardProgress, type Progress } from "../progress";
 import { BackLink } from "./back-link";
 import { FlashcardView } from "./flashcard-view";
 import { ProgressBar } from "./progress-bar";
@@ -50,6 +51,7 @@ export function FlashcardSession({
   const bar = useRef<HTMLDivElement>(null);
   const progressId = useId();
   const { practice } = session;
+  const before = useProgress()?.progress;
   const repeat = isRepeat(session);
   const progress = sessionProgress(session);
 
@@ -86,6 +88,13 @@ export function FlashcardSession({
     changeAndFocus(
       () => {
         after = rateCard(card.id, repeat ? "again" : rating);
+        if (
+          before &&
+          !isDayDone(ALL_CARDS, before, today) &&
+          isDayDone(ALL_CARDS, after, today)
+        ) {
+          celebrate(`goal ${today}`); // the report shows it
+        }
         nextCard(rating);
       },
       heading,
@@ -139,7 +148,7 @@ export function FlashcardSession({
   return (
     <div className="@container flex flex-1 flex-col">
       <div className="mb-1 flex items-center gap-3">
-        <BackLink to="b1" arrow />
+        <BackLink />
         <div className="-mt-2 flex-1">
           <ProgressBar value={progress.finished} max={progress.total} />
         </div>

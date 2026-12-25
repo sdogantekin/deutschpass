@@ -344,7 +344,7 @@ test("another state or page language changes the numbers on all pages alike", as
   chooseState("by");
   expect(await numbersOnAllPages(router)).toEqual(numbers("by"));
 
-  fireEvent.click(screen.getByRole("link", { name: "Türkçe" }));
+  fireEvent.click(screen.getByRole("link", { name: "TR Türkçe" }));
   expect(await numbersOnAllPages(router, "tr")).toEqual(
     numbers("by", "Son 3 sınav simülasyonunun ortalaması: 33 sorudan 16,7 doğru."),
   );

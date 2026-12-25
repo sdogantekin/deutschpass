@@ -237,7 +237,7 @@ test("the real keyboard goes on working after a language switch and after coming
   click("Start");
   type("e");
 
-  const switchTo = screen.getByRole("link", { name: "Türkçe" });
+  const switchTo = screen.getByRole("link", { name: "TR Türkçe" });
   switchTo.focus();
   fireEvent.click(switchTo);
   await waitFor(() => expect(router.state.location.pathname).toBe("/tr/b1/game"));
@@ -341,7 +341,7 @@ test("double taps skip nothing and send nothing twice, but quick taps on keys co
   expect(card().id).not.toBe(id);
 });
 
-test("the box on Deutsch B1 sends no event, and the home page has none", async () => {
+test("the box on German B1 sends no event, and the home page has none", async () => {
   await open("/en/b1");
   const link = within(main()).getByRole("link", { name: "Play" });
   expect(link.getAttribute("href")).toBe(URL);

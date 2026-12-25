@@ -365,9 +365,9 @@ At the end of each package: commit, push, and upload to the preview address with
 
 | Id | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
 |----|------|-------|--------|--------|---------------------|-------|
-| M3e-01 | Menu, language, "Almanca B1", gold word | `frontend-dev` | IN PROGRESS | 0 | D65; menu usable at 320px and with 200% text, covers nothing | Reviewers: code, UI, `product-analyst` |
-| M3e-02 | "My progress", deck colors, celebrations | `frontend-dev` | IN PROGRESS | 0 | D65; right numbers from old and new saved data | Reviewers: code, UI, `product-analyst` |
-| M3e-03 | Tests of the whole flow | `qa-tester` | PLANNED | 0 | Menu on every page, numbers, empty state | |
+| M3e-01 | Menu, language, "Almanca B1", gold word | `frontend-dev` | DONE | 2 | D65; menu usable at 320px and with 200% text, covers nothing | Reviewers: code, UI, `product-analyst` |
+| M3e-02 | "My progress", deck colors, celebrations | `frontend-dev` | DONE | 2 | D65; right numbers from old and new saved data | Reviewers: code, UI, `product-analyst` |
+| M3e-03 | Tests of the whole flow | `qa-tester` | DONE | 1 | Menu on every page, numbers, empty state | No bugs. Not tested: a real iPhone, Safari, a screen reader. Open for M3f: with fewer than 10 new words left, the daily goal cannot be reached (`isDayDone`). |
 
 ### M3f: Content
 
