@@ -403,9 +403,34 @@ Questions to the human:
 |----|----------|----------|
 | P20 (yes, 2026-12-25) | Launch while questions, cards, and lessons are still `draft`? | Yes. The About page says that translations are unofficial. The human reads the most used parts first. |
 | P21 (yes, 2026-12-25) | One event per visit (`visit_started`), without recognizing anybody? | Yes. Without it, nobody knows how many visits there are. |
-| P22 (open, before launch) | Keep the name "Deutschpass", although a telc course product has the same name? | Decision of the human before launch. |
+| P22 | Keep the name "Deutschpass"? | Yes (human, 2026-12-25). Corrected 2026-12-27: no source found that telc has a product of this name. Small unrelated services use it: a Google Play app by Studio Ekin, mydeutschpass.com, deutschpass-a1.de. No trademark search was made. |
 
 Not in M4: 1,000 words, lessons on Lesen, Hören, and the exam day, accounts, audio.
+
+## M5: Android app in Google Play (plan of 2026-12-27, waits for approval)
+
+The live site in an Android app (Trusted Web Activity, built with Bubblewrap). Same content and code; changes of the site arrive without a new version in the store. Changes the scope: `requirements.md` says "No native mobile apps".
+
+| ID | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
+|----|------|-------|--------|--------|---------------------|-------|
+| M5-01 | Decision and trial build | `architect`, `frontend-dev` | PLANNED | 0 | App builds and opens the site full screen in an emulator or on a phone; targets API 36 | Stop and ask if Bubblewrap cannot target API 36. Needs a download of JDK 17 and the Android command line tools (8.9 GB free on this Mac) |
+| M5-02 | Android project in `android/` | `frontend-dev` | PLANNED | 0 | Name, icon, colors light and dark, start screen, no permissions that are not needed; not uploaded to Vercel | Signing key and passwords never in the repository |
+| M5-03 | `/.well-known/assetlinks.json` on the site | `frontend-dev` | PLANNED | 0 | No address bar in the app | Needs the fingerprint of the key of Play App Signing, so after the first upload by the human |
+| M5-04 | Store page | `product-analyst`, `ui-a11y-reviewer` | PLANNED | 0 | Texts in TR, EN, and DE, screenshots, 512px icon, feature graphic; source (BAMF) and "not official" in the text; answers for data safety and content rating | The human checks the texts and sends them |
+| M5-05 | Tests | `qa-tester`, human | PLANNED | 0 | Offline, backup, back button, language, progress kept after an update, old and new Android; internal test on a real phone | |
+| M5-06 | Publish | human | PLANNED | 0 | Live in Google Play | Each step in Play Console is done by the human |
+
+Checked on 2026-12-27: new apps must target API 36 (developer.android.com); 12 testers for 14 days only for personal accounts created after 2023-11-13; a data safety form and a link to the privacy page are always needed; Bubblewrap needs JDK 17 (support.google.com, github.com/GoogleChromeLabs/bubblewrap). Not found: which API level Bubblewrap targets, whether the storage is shared with Chrome.
+
+Not in M5: notifications, iOS, payments, ads.
+
+Questions for the human:
+
+| ID | Question | Recommendation |
+|----|----------|----------------|
+| P23 | Name in the store | "Deutschpass: Vatandaşlık Testi" (TR), "Deutschpass: Citizenship Test" (EN), "Deutschpass: Einbürgerungstest" (DE) |
+| P24 | Package name, can never be changed | `com.serkandogantekin.deutschpass` |
+| P25 | Which countries | Germany, Austria, Switzerland, and Turkey |
 
 ## Human checkpoints
 
