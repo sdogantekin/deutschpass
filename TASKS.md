@@ -421,7 +421,7 @@ Shared with the site: `content/` and the logic without a browser (about 2,900 li
 | M5-04 | Citizenship test: practice, reading, exam, results, review | `frontend-dev` | PLANNED | 0 | Same rules as the site: 33 questions, 17 to pass, timer goes on in the background |
 | M5-05 | B1: decks, mixed deck, word game, mini lessons | `frontend-dev` | PLANNED | 0 | Same rules as the site: due dates and daily limits |
 | M5-06 | Home, My progress, About, legal pages | `frontend-dev` | PLANNED | 0 | Disclaimers visible as in `requirements.md` |
-| M5-07 | Daily reminder, off until the user turns it on | `frontend-dev` | PLANNED | 0 | Made on the phone, no server; asks for permission only then |
+| M5-07 | Daily reminder, on by default, can be turned off | `frontend-dev` | PLANNED | 0 | Made on the phone, no server; the question of the system comes once, after the first finished practice; without permission no reminder and no second question |
 | M5-08 | Tests on both systems, screen reader, large text, offline | `qa-tester`, `ui-a11y-reviewer` | PLANNED | 0 | No open must-fix findings |
 | M5-09 | Store pages: texts, pictures, privacy answers | `product-analyst` | PLANNED | 0 | Source (BAMF) and "not official" in the text; the human checks |
 | M5-10 | Test versions, then the stores | human | PLANNED | 0 | TestFlight and internal test first; the human sends to review |
@@ -438,11 +438,11 @@ Questions for the human:
 
 | ID | Question | Recommendation |
 |----|----------|----------------|
-| P23 | Name in the stores | "Deutschpass: Vatandaşlık ve B1" (TR), "Deutschpass: Citizenship & B1" (EN), "Deutschpass: Einbürgerung & B1" (DE); under the icon "Deutschpass" |
+| P23 | Name in the stores | Human, 2026-12-31: English in general, "Deutschpass: Citizenship & B1", and Turkish where the store shows Turkish, "Deutschpass: Vatandaşlık ve B1". Google Play goes by the language of the user. The App Store offers Turkish only in Türkiye; in Germany and Austria German and English, in Switzerland also French and Italian (developer.apple.com, 2026-12-31). Open for M5-09: a German page for the App Store in Germany |
 | P24 | Package name, can never be changed | `com.sdogantekin.deutschpass`, like Rabbit Hole |
 | P25 | Which countries | Germany, Austria, Switzerland, and Turkey |
-| P26 | Is there an Apple developer account (99 dollars a year)? | Needed for TestFlight, so before M5-10 |
-| P27 | Daily reminder in the first version? | Yes, the main thing the site cannot do |
+| P26 | Is there an Apple developer account? | Yes, active (human, 2026-12-31) |
+| P27 | Daily reminder in the first version? | Yes, on by default, can be turned off (human, 2026-12-31). The phone itself asks for permission first, so the app asks after the first finished practice, not at the start |
 
 ## Human checkpoints
 
