@@ -407,30 +407,42 @@ Questions to the human:
 
 Not in M4: 1,000 words, lessons on Lesen, Hören, and the exam day, accounts, audio.
 
-## M5: Android app in Google Play (plan of 2026-12-27, waits for approval)
+## M5: Apps for iPhone and Android (plan of 2026-12-31, waits for approval)
 
-The live site in an Android app (Trusted Web Activity, built with Bubblewrap). Same content and code; changes of the site arrive without a new version in the store. Changes the scope: `requirements.md` says "No native mobile apps".
+Decision of the human (2026-12-31): one Expo (React Native) project for both, with app screens of its own, like the human's app Rabbit Hole. Not chosen: Swift and Kotlin (every change three times), the site inside an app (the first plan of 2026-12-27; Apple may refuse it). Changes the scope: `requirements.md` says "No native mobile apps".
 
-| ID | Task | Owner | Status | Rounds | Acceptance criteria | Notes |
-|----|------|-------|--------|--------|---------------------|-------|
-| M5-01 | Decision and trial build | `architect`, `frontend-dev` | PLANNED | 0 | App builds and opens the site full screen in an emulator or on a phone; targets API 36 | Stop and ask if Bubblewrap cannot target API 36. Needs a download of JDK 17 and the Android command line tools (8.9 GB free on this Mac) |
-| M5-02 | Android project in `android/` | `frontend-dev` | PLANNED | 0 | Name, icon, colors light and dark, start screen, no permissions that are not needed; not uploaded to Vercel | Signing key and passwords never in the repository |
-| M5-03 | `/.well-known/assetlinks.json` on the site | `frontend-dev` | PLANNED | 0 | No address bar in the app | Needs the fingerprint of the key of Play App Signing, so after the first upload by the human |
-| M5-04 | Store page | `product-analyst`, `ui-a11y-reviewer` | PLANNED | 0 | Texts in TR, EN, and DE, screenshots, 512px icon, feature graphic; source (BAMF) and "not official" in the text; answers for data safety and content rating | The human checks the texts and sends them |
-| M5-05 | Tests | `qa-tester`, human | PLANNED | 0 | Offline, backup, back button, language, progress kept after an update, old and new Android; internal test on a real phone | |
-| M5-06 | Publish | human | PLANNED | 0 | Live in Google Play | Each step in Play Console is done by the human |
+Shared with the site: `content/` and the logic without a browser (about 2,900 lines in `src/b1`, `src/citizenship`, `src/progress`, `src/lib`, `src/i18n`, `src/analytics`; files that use the browser get a counterpart in the app). Written new: the screens (about 8,600 lines on the site). The app is a folder `mobile/` in this repository with its own `package.json`. The site must not change for its visitors.
 
-Checked on 2026-12-27: new apps must target API 36 (developer.android.com); 12 testers for 14 days only for personal accounts created after 2023-11-13; a data safety form and a link to the privacy page are always needed; Bubblewrap needs JDK 17 (support.google.com, github.com/GoogleChromeLabs/bubblewrap). Not found: which API level Bubblewrap targets, whether the storage is shared with Chrome.
+| ID | Task | Owner | Status | Rounds | Acceptance criteria |
+|----|------|-------|--------|--------|---------------------|
+| M5-01 | Structure, storage, sharing of code, list of packages | `architect` | PLANNED | 0 | Decision in `docs/decisions.md`; same shape of saved progress as the site (version 4) |
+| M5-02 | Empty app with the four tabs, TR and EN, light and dark, fonts and colors | `frontend-dev` | PLANNED | 0 | Runs on both systems; gates of the site stay green; the app has its own gates in CI |
+| M5-03 | Progress on the phone, backup from and to the site | `frontend-dev` | PLANNED | 0 | A backup of the site loads in the app and the other way round |
+| M5-04 | Citizenship test: practice, reading, exam, results, review | `frontend-dev` | PLANNED | 0 | Same rules as the site: 33 questions, 17 to pass, timer goes on in the background |
+| M5-05 | B1: decks, mixed deck, word game, mini lessons | `frontend-dev` | PLANNED | 0 | Same rules as the site: due dates and daily limits |
+| M5-06 | Home, My progress, About, legal pages | `frontend-dev` | PLANNED | 0 | Disclaimers visible as in `requirements.md` |
+| M5-07 | Daily reminder, off until the user turns it on | `frontend-dev` | PLANNED | 0 | Made on the phone, no server; asks for permission only then |
+| M5-08 | Tests on both systems, screen reader, large text, offline | `qa-tester`, `ui-a11y-reviewer` | PLANNED | 0 | No open must-fix findings |
+| M5-09 | Store pages: texts, pictures, privacy answers | `product-analyst` | PLANNED | 0 | Source (BAMF) and "not official" in the text; the human checks |
+| M5-10 | Test versions, then the stores | human | PLANNED | 0 | TestFlight and internal test first; the human sends to review |
 
-Not in M5: notifications, iOS, payments, ads.
+The human sees the app after M5-02, M5-04, M5-05, and M5-07. Code and UI review for every task with screens.
+
+Checked: new Android apps must target API 36 (developer.android.com, 2026-12-27); Rabbit Hole's Expo 57 project targets it. Free Expo plan: 15 Android and 15 iOS builds a month (expo.dev, 2026-12-27).
+
+Stop and ask: privacy page (needs a part about the apps), analytics in the apps, everything in the store consoles.
+
+Not in M5: accounts, sync between site and app, payments, ads, audio, tablets.
 
 Questions for the human:
 
 | ID | Question | Recommendation |
 |----|----------|----------------|
-| P23 | Name in the store | "Deutschpass: Vatandaşlık Testi" (TR), "Deutschpass: Citizenship Test" (EN), "Deutschpass: Einbürgerungstest" (DE) |
-| P24 | Package name, can never be changed | `com.serkandogantekin.deutschpass` |
+| P23 | Name in the stores | "Deutschpass: Vatandaşlık ve B1" (TR), "Deutschpass: Citizenship & B1" (EN), "Deutschpass: Einbürgerung & B1" (DE); under the icon "Deutschpass" |
+| P24 | Package name, can never be changed | `com.sdogantekin.deutschpass`, like Rabbit Hole |
 | P25 | Which countries | Germany, Austria, Switzerland, and Turkey |
+| P26 | Is there an Apple developer account (99 dollars a year)? | Needed for TestFlight, so before M5-10 |
+| P27 | Daily reminder in the first version? | Yes, the main thing the site cannot do |
 
 ## Human checkpoints
 
