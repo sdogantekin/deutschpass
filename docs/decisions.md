@@ -1972,5 +1972,6 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
   1. Cards get the voice of the phone (`expo-speech`), first as a trial in the Dev app. Without a German voice on the phone there is no button, since a wrong accent teaches wrong German.
   2. Short original texts to read and to listen to (advertisement, mail, announcement, message on the phone), each with a few questions, come before the stores. No text or task of an exam provider is copied.
 - Open: number of texts and words for the first version, data model, recorded or phone voice for the listening texts, and whether the site gets them too.
+- After the first try (human, 2027-01-01): the voice of the phone is good enough for now, but weak in intonation. Listening shows length and position. Only local voices of Google are used; the phone may still load a German voice on first use and send the text to its maker meanwhile. The privacy text stays as it is for now (human): look at it again before the stores.
 - Later: cards from Turkish or English to German, practice of articles, repeated questions of lessons, writing, speaking, a whole mock exam.
 - Date: 2027-01-01 (human)
