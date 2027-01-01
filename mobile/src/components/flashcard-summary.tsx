@@ -17,9 +17,11 @@ import { useReminderQuestion } from "../use-reminders";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
 import { Celebration } from "./celebration";
+import { CountUp } from "./count-up";
 import { DeckProgress } from "./deck-progress";
 import { Screen } from "./screen";
 import { SideBySide } from "./side-by-side";
+import { StreakMoment } from "./streak-moment";
 import { Text, WholeWords } from "./text";
 
 /** The report after a session or a practice round, with exactly one next step (D41). */
@@ -96,8 +98,9 @@ export function FlashcardSummary({
             : t("pages.deck.report.cards", { deck: title, count: report.cards })}
         </WholeWords>
       </View>
+      <StreakMoment />
       {!practice && (
-        <SessionResult report={report} cards={cards} progress={progress} today={today} />
+        <SessionResult session={session} report={report} cards={cards} progress={progress} today={today} />
       )}
       <View style={styles.part}>
         {/* With cards left for today, the number would be true only without them. */}
@@ -131,11 +134,13 @@ export function FlashcardSummary({
 }
 
 function SessionResult({
+  session,
   report,
   cards,
   progress,
   today,
 }: {
+  session: CardSession;
   report: ReturnType<typeof sessionReport>;
   cards: Card[];
   progress: Progress;
@@ -156,7 +161,9 @@ function SessionResult({
             aria-label={`${t(`pages.deck.report.${result}`)}: ${report[result]}`}
             style={[styles.result, { backgroundColor: ground, borderColor: line }]}
           >
-            <Text style={[styles.number, { color: ink }]}>{report[result]}</Text>
+            <Text style={[styles.number, { color: ink }]}>
+              <CountUp value={report[result]} of={session} />
+            </Text>
             <WholeWords inset={60} style={[styles.small, { color: ink }]}>
               {t(`pages.deck.report.${result}`)}
             </WholeWords>
@@ -187,7 +194,7 @@ function SessionResult({
           ))}
         </View>
       )}
-      <DeckProgress cards={cards} progress={progress} today={today} />
+      <DeckProgress cards={cards} progress={progress} today={today} isResult />
     </>
   );
 }

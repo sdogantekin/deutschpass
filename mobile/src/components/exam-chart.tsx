@@ -1,10 +1,19 @@
 import { StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+  type SharedValue,
+} from "react-native-reanimated";
 import Svg, { Line } from "react-native-svg";
 import { GENERAL_COUNT, isPassed, PASS_SCORE, STATE_COUNT } from "../../../src/citizenship/exam";
 import { CHART_EXAMS } from "../../../src/citizenship/stats";
 import { useLanguage, useT } from "../../../src/i18n";
 import { formatDate } from "../../../src/lib/format-time";
 import type { ExamAttempt } from "../../../src/progress";
+import { ALWAYS, markShown, OPEN_MS, useIsNew, useOnceInFront } from "../movement";
 import { tint, useTheme } from "../theme";
 import { useTextWidth } from "../word-width";
 import { IN_BOX } from "./box";
@@ -19,6 +28,8 @@ const MIN_BAR = 20; // room for two digits, at the normal text size
 const MAX_BAR = 48;
 const GAP = 4;
 const NARROW = 368; // all exams fit on a narrow screen too, as on the site
+const RISE_MS = 600;
+const CHART = "exam chart"; // it rises once
 const heightOf = (score: number) => (score / TOTAL) * HEIGHT;
 
 /**
@@ -33,6 +44,15 @@ export function ExamChart({ attempts }: { attempts: ExamAttempt[] }) {
   const scale = Math.min(fontScale, MAX_SCALE);
   const pass = t("pages.progress.pass");
   const passWidth = Math.ceil(useTextWidth()(pass, TEXT_SIZE) * scale);
+
+  const isNew = useIsNew(CHART);
+  const rise = useSharedValue(isNew ? 0 : 1);
+  useOnceInFront(() => {
+    if (!isNew) return;
+    markShown(CHART);
+    const risen = withTiming(1, { ...ALWAYS, duration: RISE_MS, easing: Easing.out(Easing.cubic) });
+    rise.set(withDelay(OPEN_MS, risen, ALWAYS.reduceMotion));
+  });
 
   const last = attempts.slice(-CHART_EXAMS);
   const gap = width < NARROW ? GAP / 2 : GAP; // between the bars
@@ -58,7 +78,13 @@ export function ExamChart({ attempts }: { attempts: ExamAttempt[] }) {
       style={[styles.chart, { gap, borderColor: muted }]}
     >
       {shown.map(({ startedAt, score }) => (
-        <Bar key={startedAt} score={score} width={barWidth} textHeight={LINE_HEIGHT * scale} />
+        <Bar
+          key={startedAt}
+          score={score}
+          width={barWidth}
+          textHeight={LINE_HEIGHT * scale}
+          rise={rise}
+        />
       ))}
       <View style={[styles.line, { right: passWidth + GAP }]}>
         <Svg width="100%" height={2}>
@@ -80,34 +106,51 @@ export function ExamChart({ attempts }: { attempts: ExamAttempt[] }) {
   );
 }
 
-function Bar({ score, width, textHeight }: { score: number; width: number; textHeight: number }) {
+function Bar({
+  score,
+  width,
+  textHeight,
+  rise,
+}: {
+  score: number;
+  width: number;
+  textHeight: number;
+  rise: SharedValue<number>; // from 0 to 1, out of the ground
+}) {
   const { page, ink, correct, wrong } = useTheme();
   const passed = isPassed(score);
   const height = heightOf(score);
   const isAbove = height < textHeight + 4; // too low for the number
 
+  const wholeHeight = isAbove ? height + textHeight : height;
+  const risen = useAnimatedStyle(() => ({
+    transform: [{ translateY: (1 - rise.get()) * wholeHeight }],
+  }));
+
   return (
     <View style={[styles.place, { width }]}>
-      <View
-        style={[
-          styles.bar,
-          { height },
-          passed
-            ? { borderColor: correct, backgroundColor: correct }
-            : { borderColor: wrong, backgroundColor: tint(wrong) },
-        ]}
-      />
-      <Text
-        maxFontSizeMultiplier={MAX_SCALE}
-        numberOfLines={1}
-        style={[
-          styles.text,
-          styles.score,
-          { bottom: isAbove ? height : 2, color: passed ? page : ink },
-        ]}
-      >
-        {score}
-      </Text>
+      <Animated.View testID="exam-bar" style={[styles.rising, risen]}>
+        <View
+          style={[
+            styles.bar,
+            { height },
+            passed
+              ? { borderColor: correct, backgroundColor: correct }
+              : { borderColor: wrong, backgroundColor: tint(wrong) },
+          ]}
+        />
+        <Text
+          maxFontSizeMultiplier={MAX_SCALE}
+          numberOfLines={1}
+          style={[
+            styles.text,
+            styles.score,
+            { bottom: isAbove ? height : 2, color: passed ? page : ink },
+          ]}
+        >
+          {score}
+        </Text>
+      </Animated.View>
     </View>
   );
 }
@@ -119,7 +162,8 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     borderBottomWidth: 2,
   },
-  place: { height: HEIGHT },
+  place: { height: HEIGHT, overflow: "hidden" },
+  rising: { height: "100%" },
   bar: {
     position: "absolute",
     bottom: 0,

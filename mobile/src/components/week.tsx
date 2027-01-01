@@ -1,4 +1,5 @@
 import { StyleSheet, useWindowDimensions, View } from "react-native";
+import type { SharedValue } from "react-native-reanimated";
 import { isPracticed } from "../../../src/b1/daily";
 import { useLanguage, useT } from "../../../src/i18n";
 import { weekOf } from "../../../src/lib/day";
@@ -6,7 +7,7 @@ import { dayName } from "../day-name";
 import { useTheme } from "../theme";
 import { useLearner } from "../use-learner";
 import { useTextWidth } from "../word-width";
-import { DaySign } from "./day-sign";
+import { DaySign, FillingDaySign } from "./day-sign";
 import { Text } from "./text";
 
 const AROUND = 32; // the edges of the screen
@@ -14,8 +15,11 @@ const GAP = 4;
 const MAX_SIGN = 32;
 const NAME_SIZE = 14;
 
-/** The days of this week. More than one row only with large text. */
-export function Week() {
+/**
+ * The days of this week. More than one row only with large text. "fill": for the mark of today,
+ * see FillingDaySign.
+ */
+export function Week({ fill }: { fill?: SharedValue<number> }) {
   const t = useT();
   const language = useLanguage();
   const { link, muted } = useTheme();
@@ -31,6 +35,7 @@ export function Week() {
   const room = width - AROUND + GAP;
   const columns = Math.min(7, Math.floor(room / (longest * fontScale + GAP)));
   const dayWidth = Math.floor(room / columns) - GAP;
+  const size = Math.min(dayWidth, MAX_SIGN);
 
   return (
     <View role="list" aria-label={t("pages.b1.week.label")} style={styles.week}>
@@ -53,10 +58,11 @@ export function Week() {
             <Text style={[styles.name, isToday ? [styles.today, { color: link }] : { color: muted }]}>
               {name}
             </Text>
-            <DaySign
-              sign={isDone ? "done" : isToday ? "today" : "open"}
-              size={Math.min(dayWidth, MAX_SIGN)}
-            />
+            {fill && isToday ? (
+              <FillingDaySign fill={fill} size={size} />
+            ) : (
+              <DaySign sign={isDone ? "done" : isToday ? "today" : "open"} size={size} />
+            )}
           </View>
         );
       })}

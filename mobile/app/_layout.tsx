@@ -10,6 +10,7 @@ import { useLanguage, useT } from "../../src/i18n";
 import { useProgress } from "../../src/progress";
 import { useHeaderOptions } from "../src/header-options";
 import { markExam } from "../src/reminder";
+import { useOpenDay } from "../src/streak-moment";
 import { useReminders } from "../src/use-reminders";
 import { LetterRuler } from "../src/word-width";
 
@@ -23,6 +24,7 @@ export default function RootLayout() {
   const state = useProgress()?.progress.state;
   useExamExpiry(markExam);
   useReminders();
+  useOpenDay();
 
   // Here, because the state can change on several screens, and they stay alive.
   useEffect(() => {

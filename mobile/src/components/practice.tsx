@@ -19,6 +19,8 @@ import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { vibrate } from "../haptics";
+import { useDirection } from "../movement";
 import { markPractice } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { AnswerFeedback } from "./answer-feedback";
@@ -28,6 +30,7 @@ import { PracticeStart } from "./practice-start";
 import { PracticeSummary } from "./practice-summary";
 import { QuestionView } from "./question-view";
 import { Screen } from "./screen";
+import { SlideIn } from "./slide-in";
 import { StepButtons } from "./step-buttons";
 
 type ChangeAndFocus = ReturnType<typeof useChangeAndFocus>;
@@ -93,15 +96,18 @@ function Session({
   const feedback = useRef<View>(null);
   const chosen = answers[position];
   const isLast = position === answers.length - 1;
+  const from = useDirection(position);
 
   const goTo = (to: number) => () =>
     firstTap(() => changeAndFocus(() => goToPracticeQuestion(to), heading));
 
   function handleChoose(index: number) {
+    const isRight = index === question.correctIndex;
+    void vibrate(isRight ? "right" : "wrong");
     changeAndFocus(
       () => {
         answerPracticeQuestion(index);
-        recordPracticeAnswer(question.id, index === question.correctIndex);
+        recordPracticeAnswer(question.id, isRight);
         markPractice();
       },
       feedback,
@@ -119,18 +125,20 @@ function Session({
         />
       }
     >
-      <QuestionView
-        question={question}
-        label={t("question.position", { number: position + 1, total: answers.length })}
-        labelRef={heading}
-        {...(chosen === null ? { onChoose: handleChoose } : { chosen })}
-        feedback={
-          chosen !== null && (
-            <AnswerFeedback question={question} chosen={chosen} feedbackRef={feedback} />
-          )
-        }
-      />
-      <BookmarkToggle questionId={question.id} />
+      <SlideIn key={position} from={from}>
+        <QuestionView
+          question={question}
+          label={t("question.position", { number: position + 1, total: answers.length })}
+          labelRef={heading}
+          {...(chosen === null ? { onChoose: handleChoose } : { chosen })}
+          feedback={
+            chosen !== null && (
+              <AnswerFeedback question={question} chosen={chosen} feedbackRef={feedback} />
+            )
+          }
+        />
+        <BookmarkToggle questionId={question.id} />
+      </SlideIn>
       {!isLast && (
         <TextButton onPress={() => firstTap(() => changeAndFocus(endPracticeSession, heading))}>
           {t("pages.practice.end")}

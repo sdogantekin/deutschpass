@@ -6,6 +6,8 @@ import type { Question } from "../../../src/citizenship/question";
 import { useLanguage, useT } from "../../../src/i18n";
 import type { RunningExam } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { vibrate } from "../haptics";
+import { useDirection } from "../movement";
 import type { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
 import { Button, TextButton } from "./button";
@@ -15,6 +17,7 @@ import { ExamOverview } from "./exam-overview";
 import { ExamTimer } from "./exam-timer";
 import { QuestionView } from "./question-view";
 import { Screen } from "./screen";
+import { SlideIn } from "./slide-in";
 import { StepButtons } from "./step-buttons";
 import { Text } from "./text";
 
@@ -43,9 +46,16 @@ export function ExamSession({
   const { startedAt, position, answers, flagged } = exam;
   const isLast = position === answers.length - 1;
   const unanswered = countUnanswered(exam);
+  const from = useDirection(position);
 
   const show = (to: number, isFocusLater = false) =>
     changeAndFocus(() => goToExamQuestion(startedAt, to), heading, "top", isFocusLater);
+  /** One tick for every choice: nothing here may say whether it is right. */
+  function handleChoose(index: number) {
+    if (index === answers[position]) return;
+    void vibrate("tick");
+    answerExam(startedAt, position, index);
+  }
   const askToFinish = () => firstTap(() => setOpened("finish"));
   const close = () => setOpened(null);
 
@@ -77,18 +87,20 @@ export function ExamSession({
           {t(`states.${exam.state}`)}
         </Text>
       </View>
-      <QuestionView
-        question={question}
-        label={t("question.position", { number: position + 1, total: answers.length })}
-        labelRef={heading}
-        onChoose={(index) => answerExam(startedAt, position, index)}
-        chosen={answers[position]}
-      />
-      <CheckBox
-        label={t("pages.exam.flag")}
-        checked={flagged.includes(question.id)}
-        onPress={() => toggleExamFlag(startedAt, question.id)}
-      />
+      <SlideIn key={position} from={from}>
+        <QuestionView
+          question={question}
+          label={t("question.position", { number: position + 1, total: answers.length })}
+          labelRef={heading}
+          onChoose={handleChoose}
+          chosen={answers[position]}
+        />
+        <CheckBox
+          label={t("pages.exam.flag")}
+          checked={flagged.includes(question.id)}
+          onPress={() => toggleExamFlag(startedAt, question.id)}
+        />
+      </SlideIn>
       {!isLast && <Button onPress={askToFinish}>{t("pages.exam.finish.button")}</Button>}
       <TextButton onPress={() => firstTap(() => setOpened("cancel"))}>
         {t("pages.exam.cancel.button")}

@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { FACTS } from "../../../src/content-facts";
 import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
+import { vibrate } from "../haptics";
 import { useOpenInTab } from "../open";
 import { useChangeAndFocus, useShowSolution } from "../scroll";
 import { AnswerFeedback } from "./answer-feedback";
@@ -27,7 +28,10 @@ export function FirstQuestion() {
   const choices = useRef<View>(null);
   useShowSolution(chosen !== null, QUESTION.id, choices, feedback);
 
-  const handleChoose = (index: number) => changeAndFocus(() => setChosen(index), feedback, "stay");
+  function handleChoose(index: number) {
+    void vibrate(index === QUESTION.correctIndex ? "right" : "wrong");
+    changeAndFocus(() => setChosen(index), feedback, "stay");
+  }
 
   return (
     <BoxInset value={IN_BOX}>

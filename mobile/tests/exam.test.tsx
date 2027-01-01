@@ -164,6 +164,7 @@ test.each([
   expect(stored().attempts[0].score).toBe(score);
   expect(stored().exam).toBeNull();
   screen.getByRole("heading", { name: result });
+  await wait(1500); // the number has counted up
   screen.getByText(`${score} of 33 correct`);
   expect(value("Wrong answers")).toHaveTextContent("Wrong answers5");
   expect(value("Not answered")).toHaveTextContent(`Not answered${33 - score - 5}`);

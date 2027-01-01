@@ -42,6 +42,7 @@ export function PracticeSummary({
         rows={ROWS.map((row) => ({
           label: t(`pages.practice.summary.${row}`),
           value: summary[row],
+          countOf: session,
         }))}
       />
       {/* Review belongs to the tab, so this screen closes and review opens there. */}

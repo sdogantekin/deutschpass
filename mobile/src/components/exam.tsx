@@ -7,6 +7,7 @@ import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import type { ExamAttempt, Progress, RunningExam } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { vibrate } from "../haptics";
 import { useOpenInTab } from "../open";
 import { markExam } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
@@ -33,7 +34,9 @@ export function Exam({ catalog, progress }: { catalog: Question[]; progress: Pro
 
   function finish(startedAt: number) {
     const attempt = submitExam(catalog, startedAt);
-    if (attempt) markExam(attempt);
+    if (!attempt) return;
+    if (isPassed(attempt.score)) void vibrate("success");
+    markExam(attempt);
   }
 
   function handleCancel(shown: RunningExam) {

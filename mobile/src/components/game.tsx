@@ -14,6 +14,7 @@ import {
 } from "../../../src/b1/game-session";
 import { useT } from "../../../src/i18n";
 import { firstTap, laterTap } from "../first-tap";
+import { vibrate } from "../haptics";
 import { markPractice } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { useLearner } from "../use-learner";
@@ -42,14 +43,19 @@ export function Game() {
     const next = current && withGuess(current, letter);
     if (!next) return;
     const { wrong, end: isEnd } = wordState(next);
-    if (isEnd) {
-      // The button for the next word appears, so a second tap must not count.
-      firstTap(() => changeAndFocus(() => guessLetter(letter), end, "stay"));
-      return;
-    }
-    guessLetter(letter);
     const word = [...gameWord(next.cards[next.position].de)!.toLowerCase()];
     const places = word.flatMap((other, index) => (other === letter ? [index + 1] : []));
+    const feel = () => void vibrate(places.length > 0 ? "right" : "wrong");
+    if (isEnd) {
+      // The button for the next word appears, so a second tap must not count.
+      firstTap(() => {
+        feel();
+        changeAndFocus(() => guessLetter(letter), end, "stay");
+      });
+      return;
+    }
+    feel();
+    guessLetter(letter);
     AccessibilityInfo.announceForAccessibilityWithOptions(
       places.length > 0
         ? t("pages.game.rightLetter", { letter: capital(letter), places: places.join(", ") })

@@ -6,6 +6,7 @@ import { formatDate, formatTime } from "../../../src/lib/format-time";
 import type { ExamAttempt } from "../../../src/progress";
 import { useTheme } from "../theme";
 import { Celebration } from "./celebration";
+import { CountUp } from "./count-up";
 import { MarkIcon } from "./mark-icon";
 import { Text, WholeWords } from "./text";
 import { ValueRows } from "./value-rows";
@@ -19,6 +20,7 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
   const unanswered = countUnanswered(attempt);
   const passed = isPassed(score);
   const color = passed ? correct : wrong;
+  const scoreText = (number: number) => t("pages.results.score", { score: number, total });
 
   return (
     <View style={styles.summary}>
@@ -32,9 +34,17 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
           {t(passed ? "pages.results.passed" : "pages.results.failed")}
         </WholeWords>
       </View>
-      <WholeWords inset={32} style={[styles.score, { color: ink }]}>
-        {t("pages.results.score", { score, total })}
-      </WholeWords>
+      <CountUp value={score} of={`exam ${startedAt}`} isOpening>
+        {(number) => (
+          <WholeWords
+            inset={32}
+            aria-label={scoreText(score)}
+            style={[styles.score, { color: ink }]}
+          >
+            {scoreText(number)}
+          </WholeWords>
+        )}
+      </CountUp>
       <Text style={[styles.text, styles.rule, { color: muted }]}>
         {t("pages.results.rule", { pass: PASS_SCORE })}
       </Text>

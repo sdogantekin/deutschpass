@@ -13,6 +13,7 @@ import { ExerciseMistake } from "./exercise-mistake";
 import { IN_RESULT, ResultBox } from "./result-box";
 import { Screen } from "./screen";
 import { SessionProgress } from "./session-progress";
+import { SlideIn } from "./slide-in";
 import { WholeWords } from "./text";
 
 /** One question of a mini lesson (D56). */
@@ -21,6 +22,7 @@ export function LessonExercise({
   position,
   total,
   answer,
+  from,
   headingRef,
   feedbackRef,
   onAnswer,
@@ -30,6 +32,7 @@ export function LessonExercise({
   position: number;
   total: number;
   answer: string | undefined;
+  from: number; // see SlideIn
   headingRef: RefObject<View | null>; // to move the focus to a new exercise (D17)
   feedbackRef: Ref<View>;
   onAnswer: (answer: string) => void;
@@ -91,39 +94,41 @@ export function LessonExercise({
         text={`${position + 1} / ${total}`}
         isNeutral
       />
-      <View style={styles.task}>
-        <WholeWords
-          ref={headingRef}
-          inset={32}
-          role="heading"
-          style={[styles.text, { color: muted }]}
-        >
-          {t(`pages.tip.exercise.${exercise.kind}`)}
-        </WholeWords>
-        <Task exercise={exercise} isAnswered={isAnswered} />
-      </View>
-      {(exercise.kind === "gap" || exercise.kind === "reply") && (
-        <ExerciseChoice exercise={exercise} answer={answer} onAnswer={onAnswer} />
-      )}
-      {exercise.kind === "mistake" && (
-        <ExerciseMistake exercise={exercise} answer={answer} onAnswer={onAnswer} />
-      )}
-      {exercise.kind === "build" &&
-        (isAnswered ? (
-          <BuiltSentence exercise={exercise} answer={answer} />
-        ) : (
-          <SentenceBuilder
-            exercise={exercise}
-            tiles={tiles}
-            placed={placed}
-            checkRef={check}
-            onPlace={handlePlace}
-            onTakeBack={handleTakeBack}
-          />
-        ))}
-      {isAnswered && (
-        <Feedback ref={feedback} resultRef={feedbackRef} exercise={exercise} answer={answer} />
-      )}
+      <SlideIn from={from}>
+        <View style={styles.task}>
+          <WholeWords
+            ref={headingRef}
+            inset={32}
+            role="heading"
+            style={[styles.text, { color: muted }]}
+          >
+            {t(`pages.tip.exercise.${exercise.kind}`)}
+          </WholeWords>
+          <Task exercise={exercise} isAnswered={isAnswered} />
+        </View>
+        {(exercise.kind === "gap" || exercise.kind === "reply") && (
+          <ExerciseChoice exercise={exercise} answer={answer} onAnswer={onAnswer} />
+        )}
+        {exercise.kind === "mistake" && (
+          <ExerciseMistake exercise={exercise} answer={answer} onAnswer={onAnswer} />
+        )}
+        {exercise.kind === "build" &&
+          (isAnswered ? (
+            <BuiltSentence exercise={exercise} answer={answer} />
+          ) : (
+            <SentenceBuilder
+              exercise={exercise}
+              tiles={tiles}
+              placed={placed}
+              checkRef={check}
+              onPlace={handlePlace}
+              onTakeBack={handleTakeBack}
+            />
+          ))}
+        {isAnswered && (
+          <Feedback ref={feedback} resultRef={feedbackRef} exercise={exercise} answer={answer} />
+        )}
+      </SlideIn>
     </Screen>
   );
 }

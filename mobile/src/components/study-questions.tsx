@@ -6,6 +6,7 @@ import { studyPlace } from "../../../src/citizenship/questions";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { useDirection } from "../movement";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
 import { BookmarkToggle } from "./bookmark-toggle";
@@ -14,6 +15,7 @@ import { ChoiceSheet } from "./choice-sheet";
 import { QuestionView } from "./question-view";
 import { RadioGroup } from "./radio-group";
 import { Screen } from "./screen";
+import { SlideIn } from "./slide-in";
 import { StateLine } from "./state-line";
 import { StepButtons } from "./step-buttons";
 import { Text } from "./text";
@@ -30,6 +32,7 @@ export function StudyQuestions({ catalog, progress }: { catalog: Question[]; pro
   const { scope } = progress.study;
   const { questions, position } = studyPlace(catalog, progress);
   const question: Question | undefined = questions[position];
+  const from = useDirection(position, scope);
 
   // Without "firstTap": nothing can be answered here, so fast taps on "Next" all count.
   const show = (to: number, isFocusLater = false) =>
@@ -56,12 +59,14 @@ export function StudyQuestions({ catalog, progress }: { catalog: Question[]; pro
       {scope === "state" && <StateLine />}
       {question ? (
         <>
-          <QuestionView
-            question={question}
-            label={t("question.position", { number: position + 1, total: questions.length })}
-            labelRef={heading}
-          />
-          <BookmarkToggle questionId={question.id} />
+          <SlideIn key={question.id} from={from}>
+            <QuestionView
+              question={question}
+              label={t("question.position", { number: position + 1, total: questions.length })}
+              labelRef={heading}
+            />
+            <BookmarkToggle questionId={question.id} />
+          </SlideIn>
           <Button onPress={() => firstTap(() => setList("open"))}>{t("pages.study.goTo")}</Button>
         </>
       ) : (

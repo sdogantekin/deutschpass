@@ -12,10 +12,12 @@ export function DeckProgress({
   cards,
   progress,
   today,
+  isResult,
 }: {
   cards: Card[];
   progress: Progress;
   today: string;
+  isResult?: boolean; // see ProgressBar
 }) {
   const t = useT();
   const { ink } = useTheme();
@@ -25,7 +27,7 @@ export function DeckProgress({
 
   return (
     <View style={styles.progress}>
-      <ProgressBar value={numbers.number} max={numbers.total} />
+      <ProgressBar value={numbers.number} max={numbers.total} isResult={isResult} />
       <WholeWords
         inset={32}
         aria-label={t(`pages.deck.progress.${key}Spoken`, numbers)}

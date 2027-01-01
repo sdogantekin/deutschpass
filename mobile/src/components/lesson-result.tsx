@@ -12,10 +12,12 @@ import { useReminderQuestion } from "../use-reminders";
 import { useLearner } from "../use-learner";
 import { Button, TextButton } from "./button";
 import { Celebration } from "./celebration";
+import { CountUp } from "./count-up";
 import { DarkBox } from "./dark-box";
 import { MarkIcon } from "./mark-icon";
 import { NextLesson } from "./next-lesson";
 import { Screen } from "./screen";
+import { StreakMoment } from "./streak-moment";
 import { WholeWords } from "./text";
 
 /** After the last question, with one main thing to do next (D56). */
@@ -39,6 +41,7 @@ export function LessonResult({
   const number = signs.filter(Boolean).length;
   const praise = praiseFor(tip, answers);
   const isFew = praise === "few";
+  const scoreText = (shown: number) => t("pages.tip.result.score", { number: shown, total });
 
   useReminderQuestion();
   const openInTab = useOpenInTab();
@@ -77,19 +80,25 @@ export function LessonResult({
             </View>
           ))}
         </View>
-        <WholeWords
-          ref={headingRef}
-          inset={72}
-          isLarge
-          role="heading"
-          style={[styles.score, { color: darkBox.ink }]}
-        >
-          {t("pages.tip.result.score", { number, total })}
-        </WholeWords>
+        <CountUp value={number} of={answers}>
+          {(shown) => (
+            <WholeWords
+              ref={headingRef}
+              inset={72}
+              isLarge
+              role="heading"
+              aria-label={scoreText(number)}
+              style={[styles.score, { color: darkBox.ink }]}
+            >
+              {scoreText(shown)}
+            </WholeWords>
+          )}
+        </CountUp>
         <WholeWords inset={72} style={[styles.praise, { color: darkBox.ink }]}>
           {t(`pages.tip.result.${praise}`)}
         </WholeWords>
       </DarkBox>
+      <StreakMoment />
       <View>
         <TextButton onPress={onAgain}>{t("pages.tip.result.again")}</TextButton>
         {isFew ? (
