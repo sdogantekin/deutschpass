@@ -1934,3 +1934,11 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
 - Context: all four tabs of the app ended with the independence note and the links to About, Impressum, and privacy.
 - Decision: the three links stand only on Home, at most two taps away from every tab. The independence note stays on Home and on the tab of the citizenship test. The site keeps its footer on every page, because people arrive there from a search on any page.
 - Date: 2027-01-01 (human)
+
+## D79: Rating and sharing in the app
+
+- Context: the human wants people to be able to rate and share the app from its first version.
+- Decision, rating: the window of Apple and Google (`expo-store-review`), only after a passed exam or when the streak reaches 7 days, not in the first days, at most once in 120 days. No question before it ("Do you like the app?") and no reward, since the stores forbid both. The date of the last time stays on the phone, outside the saved progress. A link "Rate the app" on Home opens the store page.
+- Decision, sharing: the share sheet of the phone, without a package. "Recommend to a friend" on Home, and "Share your result" on a passed exam only. Both share the address of the site, which gets buttons for both stores once the apps are there.
+- No data is collected about either.
+- Date: 2027-01-01 (human)
