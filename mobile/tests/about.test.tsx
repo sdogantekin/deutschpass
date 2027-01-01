@@ -4,9 +4,13 @@ import { renderRouter, screen } from "expo-router/testing-library";
 import { Linking } from "react-native";
 import { getT, setLanguage } from "../../src/i18n";
 import { LANGUAGES } from "../../src/i18n/language";
+import en from "../../src/i18n/locales/en.json";
+import tr from "../../src/i18n/locales/tr.json";
 import { BAMF_URL, CATALOG_URL } from "../../src/lib/sources";
 import { createFakeStorage } from "./fake-storage";
 import { button, press, wait } from "./taps";
+
+type TestInstance = ReturnType<typeof screen.getByTestId>;
 
 const mockStorage = createFakeStorage();
 // A getter, because the imports above need it before it is there.
@@ -49,12 +53,58 @@ test.each(LANGUAGES)("both notices and the source (%s)", async (language) => {
   expect(openUrl).toHaveBeenLastCalledWith(CATALOG_URL);
 });
 
-test.each(["/", "/test", "/b1", "/progress"])("%s has the way to it, and back", async (path) => {
-  setLanguage("en");
-  const app = await open(path);
-  screen.getByText(getT("en")("disclaimers.independence"));
-  await press(button("About"));
-  expect(app.getPathname()).toBe("/about");
-  await act(() => router.back());
-  expect(app.getPathname()).toBe(path);
+const starts = ["/", "/test", "/b1", "/progress"];
+const pages = [
+  ["About", "/about"],
+  ["Legal notice (Impressum)", "/imprint"],
+  ["Privacy (Datenschutz)", "/privacy"],
+];
+test.each(starts.flatMap((start) => pages.map((page) => [start, ...page])))(
+  "%s has the way to %s, and back",
+  async (path, name, page) => {
+    setLanguage("en");
+    const app = await open(path);
+    screen.getByText(getT("en")("disclaimers.independence"));
+    await press(button(name));
+    expect(app.getPathname()).toBe(page);
+    await act(() => router.back());
+    expect(app.getPathname()).toBe(path);
+  },
+);
+
+describe.each(LANGUAGES)("the legal screens (%s)", (language) => {
+  const texts = { en, tr }[language].app;
+
+  /** All texts on the screen, without line breaks: some parts of a text have their own line. */
+  function shown(): string {
+    const textsIn = (part: TestInstance): string[] =>
+      part.children.flatMap((child) => (typeof child === "string" ? [child] : textsIn(child)));
+    return textsIn(screen.getByTestId("screen")).join(" ").replace(/\s+/g, " ");
+  }
+
+  test.each(["privacy", "imprint"] as const)("%s shows exactly its own text", async (name) => {
+    setLanguage(language);
+    await open(`/${name}`);
+    const sections = Object.values(texts[name].sections);
+    for (const { heading } of sections) screen.getByRole("heading", { name: heading });
+    const updated = name === "privacy" ? [texts.privacy.updated] : [];
+    const expected = [...updated, ...sections.flatMap(({ heading, text }) => [heading, text])];
+    expect(shown()).toBe(expected.join(" ").replace(/\s+/g, " "));
+    expect(shown()).not.toMatch(/[—[\]]/);
+  });
+
+  test("the email address opens, and a phone without an email app does not crash", async () => {
+    setLanguage(language);
+    await open("/imprint");
+    const openUrl = jest.spyOn(Linking, "openURL").mockRejectedValue(new Error("no app"));
+    await press(screen.getByRole("link", { name: "info@serkandogantekin.com" }));
+    expect(openUrl).toHaveBeenLastCalledWith("mailto:info@serkandogantekin.com");
+  });
+
+  test("the German name of the authority is read in German", async () => {
+    setLanguage(language);
+    await open("/privacy");
+    const name = screen.getByText("Berliner Beauftragte für Datenschutz und Informationsfreiheit.");
+    expect(name.props.accessibilityLanguage).toBe("de");
+  });
 });

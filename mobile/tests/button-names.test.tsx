@@ -34,6 +34,8 @@ test.each([
   "/b1/lessons",
   "/progress",
   "/about",
+  "/imprint",
+  "/privacy",
   "/practice",
   "/study",
   "/exam",

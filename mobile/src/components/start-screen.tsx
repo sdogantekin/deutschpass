@@ -9,8 +9,12 @@ import { TextButton } from "./button";
 import { StorageNotice } from "./storage-notice";
 import { Text, WholeWords } from "./text";
 
-// As in the footer of the site. The legal pages come after it, once they exist for the app.
-const PAGES = ["about"] as const;
+// As in the footer of the site.
+const PAGES = [
+  { href: "/about", name: "pages.about.heading" },
+  { href: "/imprint", name: "app.imprint.heading" },
+  { href: "/privacy", name: "app.privacy.heading" },
+] as const;
 
 /** The first screen of a tab: heading, content, and the note that the app is independent. */
 export function StartScreen({
@@ -60,9 +64,9 @@ export function StartScreen({
         <View style={styles.footer}>
           <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
           <View style={styles.pages}>
-            {PAGES.map((page) => (
-              <TextButton key={page} onPress={() => firstTap(() => router.navigate(`/${page}`))}>
-                {t(`pages.${page}.heading`)}
+            {PAGES.map(({ href, name }) => (
+              <TextButton key={href} onPress={() => firstTap(() => router.navigate(href))}>
+                {t(name)}
               </TextButton>
             ))}
           </View>
