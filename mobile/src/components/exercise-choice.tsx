@@ -1,6 +1,4 @@
 import { Pressable, StyleSheet, View } from "react-native";
-import type { Exercise } from "../../../src/b1/tip";
-import { optionsOf } from "../../../src/b1/tip-answer";
 import { useT } from "../../../src/i18n";
 import { useTheme } from "../theme";
 import { MarkIcon } from "./mark-icon";
@@ -8,13 +6,15 @@ import { WholeWords } from "./text";
 
 const INSET = 100; // screen, option, and sign
 
-/** A gap to fill or a reply to choose. The first tap is the answer. */
+/** One of several German answers. The first tap counts. */
 export function ExerciseChoice({
-  exercise,
+  options,
+  right,
   answer,
   onAnswer,
 }: {
-  exercise: Extract<Exercise, { kind: "gap" | "reply" }>;
+  options: string[];
+  right: string;
   answer: string | undefined;
   onAnswer: (answer: string) => void;
 }) {
@@ -23,7 +23,7 @@ export function ExerciseChoice({
 
   return (
     <View style={styles.options}>
-      {optionsOf(exercise).map((option) => {
+      {options.map((option) => {
         if (answer === undefined) {
           return (
             <Pressable
@@ -42,7 +42,7 @@ export function ExerciseChoice({
             </Pressable>
           );
         }
-        const isRight = option === exercise.answer;
+        const isRight = option === right;
         const isMarked = isRight || option === answer;
         const color = isRight ? correct : wrong;
         return (

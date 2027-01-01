@@ -23,7 +23,27 @@ export function openLessons(): void {
   router.navigate("/b1/lessons");
 }
 
-type TabPage = "/" | "/test" | "/test/results" | "/test/review" | "/b1" | "/b1/lessons";
+export function openTexts(): void {
+  router.navigate("/b1/texts");
+}
+
+export function openText(slug: string): void {
+  router.navigate({ pathname: "/text/[slug]", params: { slug } });
+}
+
+/** In the place of the finished one. */
+export function openNextText(slug: string): void {
+  router.replace({ pathname: "/text/[slug]", params: { slug } });
+}
+
+type TabPage =
+  | "/"
+  | "/test"
+  | "/test/results"
+  | "/test/review"
+  | "/b1"
+  | "/b1/lessons"
+  | "/b1/texts";
 
 /**
  * Opens a screen of a tab from anywhere, with only the first screen of that tab below it.

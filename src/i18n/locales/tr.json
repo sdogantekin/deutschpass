@@ -666,6 +666,27 @@
       "save": "İlerlemeni yedekle",
       "load": "Yedekten geri yükle"
     },
+    "voice": {
+      "listen": "Dinle",
+      "stop": "Durdur",
+      "slower": "Daha yavaş",
+      "missing": "Telefonunda Almanca ses yok, bu yüzden dinleme metinleri açılamıyor."
+    },
+    "texts": {
+      "heading": "Okuma ve dinleme",
+      "subtitle": "Kısa Almanca metinler ve her biri için birkaç soru.",
+      "toList": "Tüm metinler",
+      "kinds": {
+        "read": "Okuma",
+        "listen": "Dinleme"
+      },
+      "show": "Metni göster",
+      "text": "Metin",
+      "answers": "Cevaplar metinde nerede?",
+      "words": "Kelimeler",
+      "few": "Metne bir göz at, sonra bir daha dene.",
+      "next": "Sonraki metin"
+    },
     "practice": {
       "new": "Yeni sorular",
       "all": "Bütün sorular",

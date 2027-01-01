@@ -107,7 +107,12 @@ export function LessonExercise({
           <Task exercise={exercise} isAnswered={isAnswered} />
         </View>
         {(exercise.kind === "gap" || exercise.kind === "reply") && (
-          <ExerciseChoice exercise={exercise} answer={answer} onAnswer={onAnswer} />
+          <ExerciseChoice
+            options={optionsOf(exercise)}
+            right={exercise.answer}
+            answer={answer}
+            onAnswer={onAnswer}
+          />
         )}
         {exercise.kind === "mistake" && (
           <ExerciseMistake exercise={exercise} answer={answer} onAnswer={onAnswer} />

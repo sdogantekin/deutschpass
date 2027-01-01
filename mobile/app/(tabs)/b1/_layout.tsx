@@ -11,6 +11,7 @@ export default function GermanB1Layout() {
   return (
     <TabStack>
       <Stack.Screen name="lessons" options={{ title: t("pages.tips.heading") }} />
+      <Stack.Screen name="texts" options={{ title: t("app.texts.heading") }} />
     </TabStack>
   );
 }

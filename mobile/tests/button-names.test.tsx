@@ -1,3 +1,4 @@
+import { act } from "@testing-library/react-native";
 import { renderRouter, screen } from "expo-router/testing-library";
 import questions from "../../content/citizenship/questions.json";
 import { TIPS } from "../../src/b1/tips";
@@ -16,6 +17,8 @@ jest.mock("expo-sqlite/kv-store", () => ({
   },
 }));
 
+jest.mock("expo-speech", () => jest.requireActual("./fake-speech").fakeSpeech);
+
 type Part = ReturnType<typeof screen.getByTestId>;
 
 const partsIn = (part: Part): Part[] =>
@@ -32,6 +35,7 @@ test.each([
   "/test/review",
   "/b1",
   "/b1/lessons",
+  "/b1/texts",
   "/progress",
   "/about",
   "/imprint",
@@ -45,6 +49,8 @@ test.each([
   `/cards/${FACTS.decks[0].id}`,
   `/lesson/${TIPS[0].slug}`,
   `/lesson/${TIPS[0].slug}/questions`,
+  "/text/termin-heizung",
+  "/text/durchsage-am-bahnhof",
 ])("%s: TalkBack finds a name for every button", async (initialUrl) => {
   setLanguage("en");
   const today = localDay(Date.now());
@@ -68,6 +74,7 @@ test.each([
   };
   mockStorage.saved.set("deutschpass.progress", JSON.stringify(progress));
   await renderRouter("./app", { initialUrl });
+  await act(async () => {}); // the German voice is found
 
   const buttons = (["button", "link", "radio", "checkbox"] as const).flatMap((role) =>
     screen.queryAllByRole(role),

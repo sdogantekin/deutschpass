@@ -1,13 +1,15 @@
 // Run with `npm run validate:content`. Paths are relative to the project folder.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { validateDecks } from "./validate-decks.ts";
+import { fieldsOf, validateDecks } from "./validate-decks.ts";
 import { validateQuestions } from "./validate-questions.ts";
+import { validateTexts } from "./validate-texts.ts";
 import { validateTips } from "./validate-tips.ts";
 
 const QUESTIONS_FILE = "content/citizenship/questions.json";
 const IMAGES_FOLDER = "public/images/questions";
 const DECKS_FOLDER = "content/b1/decks";
 const TIPS_FOLDER = "content/b1/tips";
+const TEXTS_FOLDER = "content/b1/texts";
 
 function readJson(file: string): { data: unknown } | { problem: string } {
   try {
@@ -47,10 +49,18 @@ function findFolderProblems(folder: string, validate: (files: JsonFile[]) => str
 }
 
 const deckIds = jsonNames(DECKS_FOLDER).map((name) => name.replace(/\.json$/, ""));
+const cardIds = new Set(
+  deckIds.flatMap((id) => {
+    const result = readJson(`${DECKS_FOLDER}/${id}.json`);
+    const cards = "data" in result && fieldsOf(result.data).cards;
+    return Array.isArray(cards) ? cards.map((card) => fieldsOf(card).id) : [];
+  }),
+);
 const problems = [
   ...findQuestionProblems(),
   ...findFolderProblems(DECKS_FOLDER, validateDecks),
   ...findFolderProblems(TIPS_FOLDER, (files) => validateTips(files, deckIds)),
+  ...findFolderProblems(TEXTS_FOLDER, (files) => validateTexts(files, cardIds)),
 ];
 if (problems.length > 0) {
   console.error(problems.join("\n"));

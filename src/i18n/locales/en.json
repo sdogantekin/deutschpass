@@ -666,6 +666,27 @@
       "save": "Back up your progress",
       "load": "Restore from a backup"
     },
+    "voice": {
+      "listen": "Listen",
+      "stop": "Stop",
+      "slower": "Slower",
+      "missing": "Your phone has no German voice, so the listening texts cannot be opened."
+    },
+    "texts": {
+      "heading": "Reading and listening",
+      "subtitle": "Short German texts with a few questions each.",
+      "toList": "All texts",
+      "kinds": {
+        "read": "Reading",
+        "listen": "Listening"
+      },
+      "show": "Show the text",
+      "text": "Text",
+      "answers": "Where are the answers in the text?",
+      "words": "Words",
+      "few": "Take another look at the text, then try again.",
+      "next": "Next text"
+    },
     "practice": {
       "new": "New questions",
       "all": "All questions",

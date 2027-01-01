@@ -12,6 +12,7 @@ import { vibrate } from "../haptics";
 import { isMotionReduced } from "../reduced-motion";
 import { isScreenReaderOn } from "../screen-reader";
 import { useScroll, useShowSolution, type useChangeAndFocus } from "../scroll";
+import { useSilenceAfter } from "../speech";
 import { useTheme } from "../theme";
 import { Button } from "./button";
 import { MovingCard, type Leaving } from "./moving-card";
@@ -57,6 +58,7 @@ export function FlashcardSession({
   const last = useRef<Leaving>(null); // the end waits until this card is away
 
   useShowSolution(flipped, position, view, back);
+  useSilenceAfter(position);
   useEffect(
     () => () => {
       if (last.current) nextCard(last.current.rating);

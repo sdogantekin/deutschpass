@@ -7,6 +7,7 @@ import { LessonsBox } from "../../../src/components/lessons-box";
 import { MixedCards } from "../../../src/components/mixed-cards";
 import { StartScreen } from "../../../src/components/start-screen";
 import { Streak } from "../../../src/components/streak";
+import { TextsBox } from "../../../src/components/texts-box";
 
 export default function GermanB1() {
   const t = useT();
@@ -15,6 +16,7 @@ export default function GermanB1() {
     <StartScreen heading={t("pages.b1.heading")} beside={<Streak />}>
       <MixedCards />
       <LessonsBox />
+      <TextsBox />
       <GameBox />
       <View style={styles.decks}>
         <BoxHeading>{t("pages.b1.decks")}</BoxHeading>

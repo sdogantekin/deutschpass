@@ -4,6 +4,7 @@ import type { Card } from "../../../src/b1/card";
 import { useLanguage, useT } from "../../../src/i18n";
 import type { Language } from "../../../src/i18n/language";
 import { useTheme } from "../theme";
+import { WithSpeaker } from "./speaker";
 import { Text, WholeWords } from "./text";
 
 const INSET = 68; // screen and card
@@ -64,10 +65,10 @@ export function FlashcardSide({
           >
             {card[language]}
           </WholeWords>
-          <Example marked={card.exampleMarked} language={language}>
+          <Example id={`${card.id} 1`} marked={card.exampleMarked} language={language}>
             {card[EXAMPLES[language]]}
           </Example>
-          <Example marked={card.second.marked} language={language}>
+          <Example id={`${card.id} 2`} marked={card.second.marked} language={language}>
             {card.second[language]}
           </Example>
         </View>
@@ -78,7 +79,7 @@ export function FlashcardSide({
 
 /** The word with its forms. The past forms are only on the back, with their German names. */
 function GermanSide({
-  card: { article, de, plural, only, feminine, forms },
+  card: { id, article, de, plural, only, feminine, forms },
   flipped,
   headingRef,
 }: {
@@ -89,25 +90,39 @@ function GermanSide({
   const t = useT();
   const { ink, muted } = useTheme();
   const [preterite, perfect] = forms?.split(", ") ?? [];
-  const word = [styles.word, !flipped && styles.centered, { color: ink }];
+  const style = [styles.word, !flipped && styles.centered, { color: ink }];
+  const word = article ? `${article} ${de}` : de;
+  const other = feminine && `die ${feminine}`;
 
   return (
     <View style={!flipped && styles.front}>
-      <WholeWords
-        ref={headingRef}
+      <WithSpeaker
+        id={id}
+        text={[word, other].filter(Boolean).join(", ")}
         inset={INSET}
-        isLarge
-        role="heading"
-        accessibilityLanguage="de"
-        style={word}
+        isWord
+        isCentered={!flipped}
       >
-        {article ? `${article} ${de}` : de}
-      </WholeWords>
-      {feminine && (
-        <WholeWords inset={INSET} isLarge accessibilityLanguage="de" style={word}>
-          {`die ${feminine}`}
-        </WholeWords>
-      )}
+        {(inset) => (
+          <>
+            <WholeWords
+              ref={headingRef}
+              inset={inset}
+              isLarge
+              role="heading"
+              accessibilityLanguage="de"
+              style={style}
+            >
+              {word}
+            </WholeWords>
+            {other && (
+              <WholeWords inset={inset} isLarge accessibilityLanguage="de" style={style}>
+                {other}
+              </WholeWords>
+            )}
+          </>
+        )}
+      </WithSpeaker>
       {plural && (
         <WordForm label={t("pages.deck.plural")} isCentered={!flipped}>
           {`die ${plural}`}
@@ -166,10 +181,12 @@ function WordForm({
 
 /** The word of the card is bold and gold (D44, D65). */
 function Example({
+  id,
   marked,
   language,
   children,
 }: {
+  id: string; // of the voice
   marked: string;
   language: Language;
   children: string; // the translation
@@ -178,14 +195,18 @@ function Example({
 
   return (
     <View style={styles.example}>
-      <WholeWords
-        inset={INSET}
-        marks={{ color: goldInk }}
-        accessibilityLanguage="de"
-        style={[styles.text, { color: ink }]}
-      >
-        {marked}
-      </WholeWords>
+      <WithSpeaker id={id} text={marked} inset={INSET}>
+        {(inset) => (
+          <WholeWords
+            inset={inset}
+            marks={{ color: goldInk }}
+            accessibilityLanguage="de"
+            style={[styles.text, { color: ink }]}
+          >
+            {marked}
+          </WholeWords>
+        )}
+      </WithSpeaker>
       <WholeWords
         inset={INSET}
         accessibilityLanguage={language}

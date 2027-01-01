@@ -58,6 +58,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="lesson/[slug]/index" options={{ title: t("pages.tips.heading") }} />
         <Stack.Screen name="lesson/[slug]/questions" options={{ title: t("pages.tips.heading") }} />
+        <Stack.Screen name="text/[slug]" options={{ title: t("app.texts.heading") }} />
         <Stack.Screen name="about" options={{ title: t("pages.about.heading") }} />
         <Stack.Screen name="imprint" options={{ title: t("app.imprint.heading") }} />
         <Stack.Screen name="privacy" options={{ title: t("app.privacy.heading") }} />

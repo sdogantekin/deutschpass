@@ -280,6 +280,7 @@ export function MovingCard({
         >
           <Animated.View
             aria-hidden={showsBack}
+            pointerEvents={showsBack ? "none" : "auto"}
             style={[
               flipped ? [styles.frontBehind, { minHeight: frontHeight ?? "100%" }] : styles.fill,
               isStill ? showsBack && styles.hidden : front,
@@ -290,6 +291,7 @@ export function MovingCard({
           {flipped && (
             <Animated.View
               aria-hidden={!showsBack}
+              pointerEvents={showsBack ? "auto" : "none"}
               style={[styles.fill, isStill ? !showsBack && styles.hidden : back]}
             >
               <FlashcardSide {...side} ref={backRef} isBack />
