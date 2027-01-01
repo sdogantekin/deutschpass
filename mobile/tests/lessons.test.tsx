@@ -4,17 +4,16 @@ import { router } from "expo-router";
 import { renderRouter, screen, within } from "expo-router/testing-library";
 import { AccessibilityInfo, Dimensions, ScrollView } from "react-native";
 import { PICTURES } from "../../src/b1/deck-pictures";
-import { DECKS } from "../../src/b1/decks";
+import { ALL_CARDS, DECKS } from "../../src/b1/decks";
 import { tilesOf, type Exercise, type Tip } from "../../src/b1/tip";
 import { optionsOf, wordsOf, wrongIndex } from "../../src/b1/tip-answer";
 import { leaveTipExercises, startTipSession } from "../../src/b1/tip-session";
 import { findTip, TIPS } from "../../src/b1/tips";
 import { setLanguage } from "../../src/i18n";
-import { localDay } from "../../src/lib/day";
+import { addDays, localDay } from "../../src/lib/day";
 import { updateProgress, type Progress } from "../../src/progress";
 import { emptyProgress } from "../../src/progress/progress";
 import { columnWidths } from "../src/column-widths";
-import { closeTo } from "../src/open";
 import { withoutMarks } from "../src/components/text";
 import { createFakeStorage } from "./fake-storage";
 import { button, doubleTap, press, textsOf, wait } from "./taps";
@@ -171,13 +170,15 @@ describe("a lesson", () => {
     expect(app.getPathname()).toBe(`/cards/${tip.decks![0]}`);
   });
 
-  test("its deck and then all decks: one start screen, not two", async () => {
+  test.each(["/b1", "/"])("its deck and then all decks, from %s: one start screen, not two", async (tab) => {
     const tip = TIPS.find(({ decks }) => decks?.length)!;
-    await open();
+    const due = addDays(today(), 2); // so the deck offers only the way back
+    await open({ cards: Object.fromEntries(ALL_CARDS.map(({ id }) => [id, { box: 2, due }])) });
     await press(button("All mini lessons"));
+    await act(() => router.navigate(tab as "/"));
     await act(() => router.navigate(`/lesson/${tip.slug}`));
     await press(button(DECKS.find(({ id }) => id === tip.decks![0])!.title.en));
-    await act(() => closeTo("/b1"));
+    await press(button("See all decks"));
     expect(app.getPathname()).toBe("/b1");
     await act(() => router.back());
     expect(app.getPathname()).toBe("/"); // the first tab, not the list again

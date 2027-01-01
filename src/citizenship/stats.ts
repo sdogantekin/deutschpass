@@ -4,6 +4,9 @@ import { isOnWrongList } from "./results";
 
 const READINESS_EXAMS = 3;
 
+/** In the chart of "My progress" (D65). */
+export const CHART_EXAMS = 8;
+
 /** `total` and `seen` count questions, `correct` and `wrong` count answers. */
 export function statsOf(
   questions: Question[],

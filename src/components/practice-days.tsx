@@ -1,13 +1,10 @@
 import { useLocation } from "react-router";
-import { isPracticed } from "../b1/daily";
+import { lastWeeks } from "../b1/daily";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
-import { addDays, weekOf } from "../lib/day";
 import type { Progress } from "../progress";
 import { ProgressBox } from "./progress-box";
 import { DaySign } from "./week";
-
-const WEEKS = 4;
 
 /**
  * This week and the three before, with the rule of the week on the home page (D60).
@@ -22,10 +19,7 @@ export function PracticeDays({
 }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
-  const days = Array.from({ length: WEEKS }, (_, index) =>
-    weekOf(addDays(today, (index + 1 - WEEKS) * 7)),
-  ).flat();
-  const practiced = days.filter((day) => isPracticed(progress, day));
+  const { days, practiced } = lastWeeks(progress, today);
 
   if (practiced.length === 0) return null;
 

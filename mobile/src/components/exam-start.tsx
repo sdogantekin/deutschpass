@@ -1,9 +1,9 @@
-import { router } from "expo-router";
 import type { Ref } from "react";
 import { StyleSheet, View } from "react-native";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { useTranslation } from "../use-translation";
 import { BoxHeading } from "./box-heading";
@@ -25,6 +25,7 @@ export function ExamStart({
   const t = useT();
   const { ink } = useTheme();
   const { translateTo, toggleTranslation } = useTranslation();
+  const openInTab = useOpenInTab();
   const facts = [
     t("pages.exam.facts.questions"),
     t("app.examTime"),
@@ -65,11 +66,7 @@ export function ExamStart({
       <StateLine />
       {progress.attempts.length > 0 && (
         // The results belong to the tab, so this screen closes.
-        <TextButton
-          onPress={() =>
-            firstTap(() => router.dismissTo("/test/results", { withAnchor: true }))
-          }
-        >
+        <TextButton onPress={() => firstTap(() => openInTab("/test/results"))}>
           {t("pages.exam.history")}
         </TextButton>
       )}

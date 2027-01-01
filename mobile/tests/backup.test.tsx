@@ -120,7 +120,7 @@ test("a backup of the site loads on a new phone at once, and undo takes it back"
 
   screen.getByText("Your progress is loaded.");
   screen.getByRole("heading", { name: "Backup" });
-  screen.getByText(`${Object.keys(full.tips).length} / 26 done`);
+  screen.getByText(`${Object.keys(full.tips).length} / 26`);
   expect(stored()).toEqual({ ...full, exam: null });
   expect(mockFiles.size).toBe(0); // the copy is gone
 

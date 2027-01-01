@@ -11,7 +11,7 @@ import { useLanguage, useT } from "../../../src/i18n";
 import { addDays } from "../../../src/lib/day";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
-import { closeTo } from "../open";
+import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
@@ -52,7 +52,8 @@ export function FlashcardSummary({
   const isGoalReached = !practice && isDayDone(ALL_CARDS, progress, today);
   const dueTomorrow = deckStats(ALL_CARDS, progress.cards, addDays(today, 1)).due;
   const isOnlyNewTomorrow = step === "tomorrow" && dueTomorrow === 0 && offer.unseen > 0;
-  const toDecks = () => firstTap(() => closeTo("/b1"));
+  const openInTab = useOpenInTab();
+  const toDecks = () => firstTap(() => openInTab("/b1"));
 
   function stepButton() {
     if (step === "tomorrow") {

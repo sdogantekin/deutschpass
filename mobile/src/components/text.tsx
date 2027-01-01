@@ -40,36 +40,45 @@ export const withEndings = (text: string) => text.replace(/(^|[\s([“"])-(?=\S)
  * Grows with the text size of the phone, but only until its longest word fills the line.
  * An iPhone would break the word anywhere. "inset": what is beside the text on the screen,
  * without the box of "BoxInset". "isLarge": a text that is large anyway, so it grows less,
- * or starts smaller, before a word would break. "marks": the look of words in [brackets],
- * which are always bold.
+ * or starts smaller, before a word would break. "maxScale": stops growing there. "marks":
+ * the look of words in [brackets], which are always bold.
  */
 export function WholeWords({
   inset,
   isLarge = false,
+  maxScale = Infinity,
   marks,
   children,
   ...props
 }: Omit<Props, "children"> & {
   inset: number;
   isLarge?: boolean;
+  maxScale?: number;
   marks?: StyleProp<TextStyle>;
   children: string;
 }) {
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const boxInset = useContext(BoxInset);
-  const { fontSize = 16 } = StyleSheet.flatten(props.style) ?? {};
+  const { fontSize = 16, lineHeight } = StyleSheet.flatten(props.style) ?? {};
   const textWidth = useTextWidth();
   // A line can also end after "/" and "-".
   const words = (marks ? withoutMarks(withEndings(children)) : children).split(/\s+|(?<=[/-])/);
   const longest = Math.max(...words.map((word) => textWidth(word, fontSize)));
-  const scale = (width - inset - boxInset) / longest;
+  const fitting = (width - inset - boxInset) / longest;
+  const scale = Math.min(fontScale, maxScale, isLarge ? fitting : Math.max(fitting, MIN_SCALE));
 
   return (
     <Text
       android_hyphenationFrequency="full"
-      maxFontSizeMultiplier={Math.max(scale, isLarge ? 1 : MIN_SCALE)}
+      // Not "maxFontSizeMultiplier": React Native remembers how high a text is, but not for
+      // which limit, so the same text with another limit loses its last line.
+      allowFontScaling={false}
       {...props}
-      style={[props.style, isLarge && scale < 1 && { fontSize: Math.floor(fontSize * scale) }]}
+      style={[
+        props.style,
+        { fontSize: fontSize * scale },
+        lineHeight !== undefined && { lineHeight: lineHeight * scale },
+      ]}
     >
       {marks
         ? // split() with one capture group puts the marks at the odd positions.

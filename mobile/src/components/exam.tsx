@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { AccessibilityInfo, StyleSheet, type View } from "react-native";
 import { discardExam, startExam, submitExam } from "../../../src/citizenship/actions";
@@ -8,6 +7,7 @@ import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import type { ExamAttempt, Progress, RunningExam } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { useOpenInTab } from "../open";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
 import { Button } from "./button";
@@ -70,8 +70,10 @@ export function Exam({ catalog, progress }: { catalog: Question[]; progress: Pro
 function ToResults({ attempt }: { attempt: ExamAttempt }) {
   const t = useT();
 
+  const openInTab = useOpenInTab();
+
   const leave = useEffectEvent(() => {
-    router.dismissTo("/test/results", { withAnchor: true });
+    openInTab("/test/results");
     const result = [
       isTimeOver(attempt) && t("pages.results.timeOver"),
       `${t(isPassed(attempt.score) ? "pages.results.passed" : "pages.results.failed")}.`,

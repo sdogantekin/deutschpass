@@ -6,7 +6,7 @@ import { isRight, praiseFor } from "../../../src/b1/tip-answer";
 import { nextTip } from "../../../src/b1/tip-progress";
 import { useLanguage, useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
-import { closeTo, openNextLesson } from "../open";
+import { openNextLesson, useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { useLearner } from "../use-learner";
 import { Button, TextButton } from "./button";
@@ -39,8 +39,9 @@ export function LessonResult({
   const praise = praiseFor(tip, answers);
   const isFew = praise === "few";
 
+  const openInTab = useOpenInTab();
   const back = () => firstTap(() => router.back()); // the lesson is right below
-  const goOn = () => firstTap(() => (next ? openNextLesson(next.slug) : closeTo("/b1/lessons")));
+  const goOn = () => firstTap(() => (next ? openNextLesson(next.slug) : openInTab("/b1/lessons")));
 
   return (
     <Screen

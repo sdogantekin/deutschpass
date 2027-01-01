@@ -1,7 +1,8 @@
-import { router } from "expo-router";
+import { router, useNavigationContainerRef } from "expo-router";
+import { StackActions } from "expo-router/react-navigation";
 import { closeOldSession } from "../../src/b1/card-session";
 
-// The ways into the parts of German B1. Call them in "firstTap".
+// The ways into other parts of the app. Call them in "firstTap".
 
 /** An old report would hide the cards that are due now (D41). */
 export function openDeck(deckId: string): void {
@@ -22,9 +23,26 @@ export function openLessons(): void {
   router.navigate("/b1/lessons");
 }
 
-/** The screens above the tabs close, so that nobody goes back into something finished. */
-export function closeTo(page: "/b1" | "/b1/lessons"): void {
-  // Else the tab would get a second start screen below the page.
-  if (router.canDismiss()) router.dismissAll();
-  router.dismissTo(page, { withAnchor: true });
+type TabPage = "/test" | "/test/results" | "/test/review" | "/b1" | "/b1/lessons";
+
+/**
+ * Opens a screen of a tab from anywhere, with only the first screen of that tab below it.
+ * The screens above the tabs close, so that nobody goes back into something finished.
+ */
+export function useOpenInTab(): (page: TabPage) => void {
+  const navigation = useNavigationContainerRef();
+
+  return (page) => {
+    const above = navigation.getRootState().routes[0].state;
+    const tabs = above?.routes[0].state;
+    const tab = tabs?.routes.find(({ name }) => name === page.split("/")[1])?.state;
+    // The tab first, while nobody sees it. Else it would get a second first screen, or keep
+    // an old one in between.
+    for (const stack of [tab, above]) {
+      if (stack?.key && stack.routes.length > 1) {
+        navigation.dispatch({ ...StackActions.popToTop(), target: stack.key });
+      }
+    }
+    router.navigate(page, { withAnchor: true });
+  };
 }

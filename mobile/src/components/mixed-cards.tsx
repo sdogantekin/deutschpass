@@ -1,16 +1,13 @@
-import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
-import { MIXED } from "../../../src/b1/card";
-import { useCardSession } from "../../../src/b1/card-session";
 import { EXTRA_NEW_CARDS } from "../../../src/b1/daily";
-import { cardsForToday, MAX_DUE, mixDecks, todayBar } from "../../../src/b1/selection";
-import { startSession } from "../../../src/b1/start-session";
+import { cardsForToday, MAX_DUE, todayBar } from "../../../src/b1/selection";
 import { extraCards, todayText } from "../../../src/components/offer-text";
-import { CARD_IDS, FACTS } from "../../../src/content-facts";
+import { CARD_IDS } from "../../../src/content-facts";
 import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
 import { useTheme } from "../theme";
 import { useLearner } from "../use-learner";
+import { useMixed } from "../use-mixed";
 import { Box, IN_BOX } from "./box";
 import { BoxHeading } from "./box-heading";
 import { Button } from "./button";
@@ -21,25 +18,17 @@ import { WholeWords } from "./text";
 export function MixedCards() {
   const t = useT();
   const { ink } = useTheme();
-  const session = useCardSession(MIXED);
+  const { isRunning, openMixed } = useMixed();
   const { progress, today } = useLearner();
 
   const offer = cardsForToday(CARD_IDS, progress, today);
   const bar = todayBar(CARD_IDS, progress, today);
-  // The button ends a practice round, so that it never hides due cards (D41).
-  const isRunning = !!session && !session.practice && session.position < session.cardIds.length;
   const isDone = offer.due + offer.fresh === 0;
   const extra = extraCards(offer);
   // One line says it all (D53).
   const isOnlyNew = offer.due === 0 && offer.fresh > 0 && bar.done === 0;
 
-  function practice() {
-    const cards = mixDecks(FACTS.decks, progress.cards);
-    const newCount = isDone ? EXTRA_NEW_CARDS : offer.fresh;
-    if (isRunning || startSession(MIXED, cards, progress, today, newCount)) {
-      router.navigate("/mixed");
-    }
-  }
+  const practice = () => openMixed(isDone ? EXTRA_NEW_CARDS : offer.fresh);
 
   function buttonText(): string {
     if (isRunning) return t("pages.b1.continue");

@@ -8,7 +8,7 @@ import { extraCards, startText } from "../../../src/components/offer-text";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
-import { closeTo } from "../open";
+import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
@@ -39,7 +39,8 @@ export function FlashcardStart({
   const isFirst = offer.unseen === cards.length;
   const isDone = offer.due + offer.fresh === 0;
   const extra = extraCards(offer);
-  const toDecks = () => firstTap(() => closeTo("/b1"));
+  const openInTab = useOpenInTab();
+  const toDecks = () => firstTap(() => openInTab("/b1"));
 
   function doneHeading() {
     if (extra === 0) {

@@ -1,20 +1,17 @@
-import { tipProgress } from "../../../../src/b1/tip-progress";
 import { useT } from "../../../../src/i18n";
-import { useProgress } from "../../../../src/progress";
+import { isReturning } from "../../../../src/progress/progress";
 import { BackupBox } from "../../../src/components/backup-box";
-import { FactBox } from "../../../src/components/fact-box";
+import { MyProgress, NoProgress } from "../../../src/components/my-progress";
 import { StartScreen } from "../../../src/components/start-screen";
+import { useLearner } from "../../../src/use-learner";
 
-export default function MyProgress() {
+export default function MyProgressScreen() {
   const t = useT();
-  const { number, total } = tipProgress(useProgress()?.progress.tips);
+  const hasProgress = isReturning(useLearner().progress);
 
   return (
     <StartScreen heading={t("pages.progress.heading")}>
-      <FactBox
-        name={t("pages.tips.heading")}
-        fact={t("pages.tips.done", { number, total })}
-      />
+      {hasProgress ? <MyProgress /> : <NoProgress />}
       <BackupBox />
     </StartScreen>
   );

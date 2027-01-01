@@ -8,6 +8,7 @@ const INSET = 112; // screen, box, and button
 /**
  * As wide as its box, so that buttons below each other have the same size. "main": the
  * most important one on the screen. "safe": changes nothing. "no" and "yes": to rate a card.
+ * "onDark": the main one in a dark box.
  */
 export function Button({
   ref,
@@ -17,12 +18,12 @@ export function Button({
   children,
 }: {
   ref?: Ref<View>;
-  kind?: "normal" | "main" | "safe" | "no" | "yes";
+  kind?: "normal" | "main" | "safe" | "no" | "yes" | "onDark";
   disabled?: boolean;
   onPress?: () => void;
   children: string;
 }) {
-  const { link, muted, ink, page, line, wrong, correct } = useTheme();
+  const { link, muted, ink, page, line, wrong, correct, darkBox } = useTheme();
   const [border, text] = disabled
     ? [line, muted]
     : {
@@ -31,6 +32,7 @@ export function Button({
         safe: [muted, ink],
         no: [wrong, wrong],
         yes: [correct, correct],
+        onDark: [darkBox.link, darkBox.page],
       }[kind];
 
   return (
@@ -42,7 +44,7 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         { borderColor: border },
-        kind === "main" && !disabled && { backgroundColor: link },
+        (kind === "main" || kind === "onDark") && !disabled && { backgroundColor: border },
         (kind === "no" || kind === "yes") && { backgroundColor: tint(text) },
         pressed && styles.pressed,
       ]}

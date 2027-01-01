@@ -1,13 +1,13 @@
 import { userEvent } from "@testing-library/react-native";
 import { renderRouter, screen, within } from "expo-router/testing-library";
-import { TIPS } from "../../src/b1/tips";
 import { questionTotal } from "../../src/content-facts";
 import { createFakeStorage } from "./fake-storage";
 
 const mockStorage = createFakeStorage();
 jest.mock("expo-sqlite/kv-store", () => ({ __esModule: true, default: mockStorage }));
 
-const tab = (name: string) => screen.getByRole("button", { name });
+const button = (name: string) => screen.getByRole("button", { name });
+const tab = button;
 const heading = (name: string) => screen.getByRole("heading", { name });
 
 test("four tabs with their headings, the numbers of the content, and the note", async () => {
@@ -16,7 +16,7 @@ test("four tabs with their headings, the numbers of the content, and the note", 
   const note = /not affiliated with BAMF/;
 
   heading("Prepare for German citizenship in English");
-  screen.getByText(`0 / ${questionTotal(null)} questions`);
+  button("Citizenship test Official questions, explained in English. You pass with 17 of 33.");
   screen.getByText(note);
   expect(tab("Home")).toBeSelected();
 
@@ -37,7 +37,7 @@ test("four tabs with their headings, the numbers of the content, and the note", 
 
   await user.press(tab("Progress"));
   heading("My progress");
-  screen.getByText(`0 / ${TIPS.length} done`);
+  button("Prepare for the citizenship test");
   screen.getByText(note);
 });
 

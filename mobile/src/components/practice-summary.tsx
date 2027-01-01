@@ -1,10 +1,10 @@
-import { router } from "expo-router";
 import type { Ref } from "react";
 import type { View } from "react-native";
 import { summaryOf, type PracticeSession } from "../../../src/citizenship/practice-session";
 import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
+import { useOpenInTab } from "../open";
 import { BoxHeading } from "./box-heading";
 import { Button } from "./button";
 import { Screen } from "./screen";
@@ -24,6 +24,7 @@ export function PracticeSummary({
   onRestart: () => void;
 }) {
   const t = useT();
+  const openInTab = useOpenInTab();
   const summary = summaryOf(session, catalog);
 
   return (
@@ -42,9 +43,7 @@ export function PracticeSummary({
         }))}
       />
       {/* Review belongs to the tab, so this screen closes and review opens there. */}
-      <Button
-        onPress={() => firstTap(() => router.dismissTo("/test/review", { withAnchor: true }))}
-      >
+      <Button onPress={() => firstTap(() => openInTab("/test/review"))}>
         {t("pages.review.heading")}
       </Button>
     </Screen>

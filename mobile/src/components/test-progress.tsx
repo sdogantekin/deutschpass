@@ -1,11 +1,11 @@
 import { StyleSheet, View } from "react-native";
-import { GENERAL_COUNT, STATE_COUNT } from "../../../src/citizenship/exam";
 import type { Question } from "../../../src/citizenship/question";
-import { accuracyPercent, countAnswered, readiness, statsOf } from "../../../src/citizenship/stats";
+import { accuracyPercent, countAnswered, statsOf } from "../../../src/citizenship/stats";
 import { useLanguage, useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
+import { ExamAverage } from "./exam-average";
 import { Text } from "./text";
 
 /** Answered questions, accuracy, and readiness. */
@@ -14,12 +14,12 @@ export function TestProgress({ catalog, progress }: { catalog: Question[]; progr
   const language = useLanguage();
   const { ink } = useTheme();
   const { attempts, results, state } = progress;
-  const average = readiness(attempts);
+  const hasExams = attempts.length > 0;
 
   return (
     <View style={styles.progress}>
       <BoxHeading>{t("progress.heading")}</BoxHeading>
-      {!average && countAnswered(progress) === 0 ? (
+      {!hasExams && countAnswered(progress) === 0 ? (
         <Text style={[styles.text, { color: ink }]}>{t("progress.empty")}</Text>
       ) : (
         <>
@@ -42,18 +42,11 @@ export function TestProgress({ catalog, progress }: { catalog: Question[]; progr
               <Text role="heading" style={[styles.name, { color: ink }]}>
                 {t("progress.exams")}
               </Text>
-              <Text style={[styles.text, { color: ink }]}>
-                {average
-                  ? t("progress.examAverage", {
-                      count: average.exams,
-                      // One decimal, because 16.7 rounded to 17 would look like a pass.
-                      average: new Intl.NumberFormat(language, {
-                        maximumFractionDigits: 1,
-                      }).format(average.averageScore),
-                      total: GENERAL_COUNT + STATE_COUNT,
-                    })
-                  : t("progress.noExams")}
-              </Text>
+              {hasExams ? (
+                <ExamAverage attempts={attempts} />
+              ) : (
+                <Text style={[styles.text, { color: ink }]}>{t("progress.noExams")}</Text>
+              )}
             </View>
           )}
         </>

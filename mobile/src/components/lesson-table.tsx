@@ -66,11 +66,10 @@ export function LessonTable({ table }: { table: Table }) {
                 <View key={column} style={[styles.cell, { width: widths[column] }]}>
                   {textOf(cell) !== "" && (
                     <WholeWords
-                      inset={0}
+                      inset={-Infinity} // no limit, because the table can scroll
                       marks={{}}
                       aria-label={nameOf(cell, column)}
                       accessibilityLanguage={isGerman(cell) ? "de" : language}
-                      maxFontSizeMultiplier={0} // no limit, because the table can scroll
                       style={[
                         { color: index === 0 ? muted : ink },
                         index === 0 ? styles.title : { fontSize, lineHeight: 1.5 * fontSize },
