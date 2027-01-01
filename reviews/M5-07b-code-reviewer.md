@@ -38,3 +38,15 @@ Fix: `if (flies.get()) return;` as the first line of `onStart`. Tried in the cop
 - **Vibration:** faults are caught and nothing waits for it.
 - **Packages:** only the four of D77, plus what they need themselves.
 - **Rules and saved progress:** nothing in `src/` changed; `rateCard` and `nextCard` get the same values as before.
+
+---
+
+# Round 2
+
+Commit: `18ac2db`. Verdict: **APPROVE**. Nothing open from this review.
+
+- **Second swipe:** fixed as proposed. The new test does two swipes before React draws, for a waiting card and for the last card.
+- **Suggestions:** the cleanup clears `last.current`, the `catch` is there, and the second tap of a double tap no longer turns the card back. `isTurning` cannot stay on: it is set only for a turn to the back, and the end of that turn (or of a later one) clears it.
+- **New, the full mark:** it uses the same limit as the rating and is only for the eyes.
+
+Run at the newest commit (`09b37ca`, which contains this one): all 424 tests, tsc, ESLint pass. Nothing tried on a phone by me.

@@ -14,8 +14,9 @@ export function SlideIn({ from, children }: { from: number; children: ReactNode 
   const way = useSharedValue(isStill() ? 0 : from);
 
   useEffect(() => {
+    if (from === 0) return;
     way.set(withTiming(0, { ...ALWAYS, duration: DURATION_MS, easing: Easing.out(Easing.cubic) }));
-  }, [way]);
+  }, [way, from]);
 
   const moved = useAnimatedStyle(() => ({
     opacity: 1 - Math.abs(way.get()),

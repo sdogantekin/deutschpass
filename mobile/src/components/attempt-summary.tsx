@@ -35,11 +35,11 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
         </WholeWords>
       </View>
       <CountUp value={score} of={`exam ${startedAt}`} isOpening>
-        {(number) => (
+        {(number, isWaiting) => (
           <WholeWords
             inset={32}
             aria-label={scoreText(score)}
-            style={[styles.score, { color: ink }]}
+            style={[styles.score, { color: ink }, isWaiting && styles.waiting]}
           >
             {scoreText(number)}
           </WholeWords>
@@ -70,6 +70,7 @@ const styles = StyleSheet.create({
   text: { fontSize: 16, lineHeight: 24 },
   result: { flexDirection: "row", alignItems: "center", gap: 8 },
   heading: { flexShrink: 1, fontSize: 24, lineHeight: 32, fontWeight: "700" },
+  waiting: { opacity: 0 },
   score: { fontSize: 20, lineHeight: 28, fontWeight: "700" },
   rule: { marginBottom: 8 },
 });

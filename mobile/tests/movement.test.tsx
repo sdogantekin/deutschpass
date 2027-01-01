@@ -300,14 +300,17 @@ test("a lesson: the bar fills with the answer, and the next question comes witho
 });
 
 describe("a number that counts up", () => {
-  const OPENING = 1000; // here, nothing says that the screen has come to rest
+  const OPENING = 500; // here, nothing says that the screen has come to rest
   const score = () => screen.getByLabelText("25 of 33 correct");
 
   test("the true value is its name from the start and stands there at the end, once", async () => {
     await open("/test", { state: "be", attempts: [attempt(25)] });
     await act(() => router.navigate("/test/results"));
+    // Nobody takes the 0 for the result.
     expect(score()).toHaveTextContent("0 of 33 correct");
+    expect(score()).toHaveStyle({ opacity: 0 });
     await wait(OPENING + 200);
+    expect(score()).not.toHaveStyle({ opacity: 0 });
     expect(score()).not.toHaveTextContent("0 of 33 correct");
     expect(score()).not.toHaveTextContent("25 of 33 correct");
     await wait(400);
@@ -343,7 +346,7 @@ describe("a number that counts up", () => {
     mockPhone[key] = true;
     await open("/test", { state: "be", attempts: [attempt(25)] });
     await act(() => router.navigate("/test/results"));
-    screen.getByText("25 of 33 correct");
+    expect(screen.getByText("25 of 33 correct")).not.toHaveStyle({ opacity: 0 });
   });
 });
 

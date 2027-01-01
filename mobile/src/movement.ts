@@ -12,7 +12,7 @@ export const ALWAYS = { reduceMotion: ReduceMotion.Never };
 
 /** Until the eyes are on what is new. */
 export const OPEN_MS = 250;
-const MAX_OPENING_MS = 1000; // if the phone says nothing about the end
+const MAX_OPENING_MS = 500; // if the phone says nothing about the end
 
 /**
  * From which side the next content comes: 1 for a later position, -1 for an earlier one, and

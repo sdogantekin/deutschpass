@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { ALWAYS, isStill } from "../movement";
@@ -23,9 +23,13 @@ export function ProgressBar({
 }) {
   const { muted, card, correct, ink } = useTheme();
   const percent = Math.min((value / max) * 100, 100);
-  const shown = useSharedValue(isResult && !isStill() ? 0 : percent);
+  const [first] = useState(() => (isResult && !isStill() ? 0 : percent));
+  const shown = useSharedValue(first);
+  const last = useRef(first);
 
   useEffect(() => {
+    if (last.current === percent) return;
+    last.current = percent;
     shown.set(
       isStill()
         ? percent
