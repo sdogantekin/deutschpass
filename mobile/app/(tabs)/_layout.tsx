@@ -6,6 +6,7 @@ import { TabButton } from "../../src/components/tab-button";
 import { TabIcon, type Tab } from "../../src/components/tab-icon";
 import { Text } from "../../src/components/text";
 import { useTheme } from "../../src/theme";
+import { useReminderQuestionOnReturn } from "../../src/use-reminders";
 
 // A longer name gets more room.
 const TABS: { name: string; tab: Tab; width: number }[] = [
@@ -21,6 +22,7 @@ export default function TabsLayout() {
   const t = useT();
   const { page, line, link, muted } = useTheme();
   const { bottom } = useSafeAreaInsets();
+  useReminderQuestionOnReturn();
   const scale = Math.min(useWindowDimensions().fontScale, MAX_SCALE);
 
   return (

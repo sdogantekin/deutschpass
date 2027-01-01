@@ -8,6 +8,7 @@ import { useT } from "../../../src/i18n";
 import type { ExamAttempt, Progress, RunningExam } from "../../../src/progress";
 import { firstTap } from "../first-tap";
 import { useOpenInTab } from "../open";
+import { markExam } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
 import { Button } from "./button";
@@ -30,9 +31,14 @@ export function Exam({ catalog, progress }: { catalog: Question[]; progress: Pro
     if (state) changeAndFocus(() => startExam(catalog, state), heading, "top");
   }
 
+  function finish(startedAt: number) {
+    const attempt = submitExam(catalog, startedAt);
+    if (attempt) markExam(attempt);
+  }
+
   function handleCancel(shown: RunningExam) {
     if (remainingMs(shown, Date.now()) === 0) {
-      submitExam(catalog, shown.startedAt); // The time was over first.
+      finish(shown.startedAt); // The time was over first.
       return;
     }
     changeAndFocus(() => discardExam(shown.startedAt), heading, "top");
@@ -60,7 +66,7 @@ export function Exam({ catalog, progress }: { catalog: Question[]; progress: Pro
       question={question}
       heading={heading}
       changeAndFocus={changeAndFocus}
-      onFinish={() => submitExam(catalog, exam.startedAt)}
+      onFinish={() => finish(exam.startedAt)}
       onCancel={() => handleCancel(exam)}
     />
   );

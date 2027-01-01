@@ -9,6 +9,7 @@ import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
+import { useReminderQuestion } from "../use-reminders";
 import { AttemptSummary } from "./attempt-summary";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
@@ -26,6 +27,7 @@ export function Results({ catalog, progress }: { catalog: Question[]; progress: 
   const t = useT();
   const { ink } = useTheme();
   const changeAndFocus = useChangeAndFocus();
+  useReminderQuestion();
   const history = useRef<View>(null);
   const newest = progress.attempts.at(-1);
 

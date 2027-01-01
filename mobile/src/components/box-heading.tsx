@@ -3,7 +3,7 @@ import { StyleSheet, type View } from "react-native";
 import { useTheme } from "../theme";
 import { WholeWords } from "./text";
 
-const MAX_SCALE = 1.95; // with large text, never larger than the title of the screen
+export const MAX_SCALE = 1.95; // with large text, never larger than the title of the screen
 
 /** The name of a box or of a part of a screen, or the question of a dialog. */
 export function BoxHeading({

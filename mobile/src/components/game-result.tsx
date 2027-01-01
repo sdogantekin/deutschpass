@@ -4,6 +4,7 @@ import { wordState, type GameRound } from "../../../src/b1/game-session";
 import { praiseOf } from "../../../src/b1/praise";
 import { useLanguage, useT } from "../../../src/i18n";
 import { useTheme } from "../theme";
+import { useReminderQuestion } from "../use-reminders";
 import { Button } from "./button";
 import { DarkBox } from "./dark-box";
 import { MarkIcon } from "./mark-icon";
@@ -23,6 +24,7 @@ export function GameResult({
   const t = useT();
   const language = useLanguage();
   const { ink, muted, card: ground, line, correct, wrong, darkBox } = useTheme();
+  useReminderQuestion();
   const words = round.cards.map((card, index) => ({
     card,
     isSolved: wordState(round, index).end === "solved",

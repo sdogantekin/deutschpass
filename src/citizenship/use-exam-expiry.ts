@@ -1,14 +1,17 @@
 import { useEffect } from "react";
 import { track } from "../analytics";
 import { onVisibilityChange } from "../lib/on-visibility-change";
-import { useProgress } from "../progress";
+import { useProgress, type ExamAttempt } from "../progress";
 import { submitExam } from "./actions";
 import { completedEvent } from "./attempt";
 import { useCatalog } from "./catalog";
 import { remainingMs } from "./exam";
 
-/** Submits the running exam when its time is over. Only for the layout around all screens (D22). */
-export function useExamExpiry(): void {
+/**
+ * Submits the running exam when its time is over. Only for the layout around all screens (D22).
+ * "onEnd" must always be the same function.
+ */
+export function useExamExpiry(onEnd?: (attempt: ExamAttempt) => void): void {
   const exam = useProgress()?.progress.exam;
   const catalog = useCatalog();
 
@@ -27,7 +30,9 @@ export function useExamExpiry(): void {
         return;
       }
       const attempt = submitExam(questions, startedAt);
-      if (attempt) track("exam_completed", completedEvent(attempt));
+      if (!attempt) return;
+      track("exam_completed", completedEvent(attempt));
+      onEnd?.(attempt);
     };
 
     check();
@@ -36,5 +41,5 @@ export function useExamExpiry(): void {
       window.clearTimeout(timeout);
       stopListening();
     };
-  }, [exam, catalog]);
+  }, [exam, catalog, onEnd]);
 }

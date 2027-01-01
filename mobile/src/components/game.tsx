@@ -14,6 +14,7 @@ import {
 } from "../../../src/b1/game-session";
 import { useT } from "../../../src/i18n";
 import { firstTap, laterTap } from "../first-tap";
+import { markPractice } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { useLearner } from "../use-learner";
 import { GameResult } from "./game-result";
@@ -57,6 +58,11 @@ export function Game() {
     );
   }
 
+  function handleNext() {
+    if (round && round.position === round.cards.length - 1) markPractice();
+    changeAndFocus(nextWord, heading, "top");
+  }
+
   if (!round) return <GameStart onStart={handleStart} />;
   if (round.position === round.cards.length) {
     return <GameResult round={round} headingRef={heading} onAgain={handleStart} />;
@@ -71,7 +77,7 @@ export function Game() {
       endRef={end}
       // Quick taps on two letters both count.
       onGuess={(letter) => laterTap(() => handleGuess(letter))}
-      onNext={() => firstTap(() => changeAndFocus(nextWord, heading, "top"))}
+      onNext={() => firstTap(handleNext)}
     />
   );
 }

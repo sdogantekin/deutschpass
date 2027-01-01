@@ -660,6 +660,13 @@
     "examTime": "60 minutes. The time keeps running if you close the app.",
     "backupFailed": "The backup file could not be created.",
     "backupNewer": "This file is from a newer version of Deutschpass. Update the app.",
-    "copyFailed": "Copying did not work."
+    "copyFailed": "Copying did not work.",
+    "reminder": {
+      "switch": "Daily reminder at 19:00",
+      "toSettings": "Opens the settings of your phone.",
+      "channel": "Daily reminder",
+      "title": "Time for a little practice?",
+      "body": "A few questions or word cards, whenever it suits you."
+    }
   }
 }

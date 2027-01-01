@@ -5,6 +5,7 @@ import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
 import { useOpenInTab } from "../open";
+import { useReminderQuestion } from "../use-reminders";
 import { BoxHeading } from "./box-heading";
 import { Button } from "./button";
 import { Screen } from "./screen";
@@ -24,6 +25,7 @@ export function PracticeSummary({
   onRestart: () => void;
 }) {
   const t = useT();
+  useReminderQuestion();
   const openInTab = useOpenInTab();
   const summary = summaryOf(session, catalog);
 

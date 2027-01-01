@@ -8,6 +8,7 @@ import { useLanguage, useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
 import { openNextLesson, useOpenInTab } from "../open";
 import { useTheme } from "../theme";
+import { useReminderQuestion } from "../use-reminders";
 import { useLearner } from "../use-learner";
 import { Button, TextButton } from "./button";
 import { Celebration } from "./celebration";
@@ -39,6 +40,7 @@ export function LessonResult({
   const praise = praiseFor(tip, answers);
   const isFew = praise === "few";
 
+  useReminderQuestion();
   const openInTab = useOpenInTab();
   const back = () => firstTap(() => router.back()); // the lesson is right below
   const goOn = () => firstTap(() => (next ? openNextLesson(next.slug) : openInTab("/b1/lessons")));

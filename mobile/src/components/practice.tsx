@@ -19,6 +19,7 @@ import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { markPractice } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { AnswerFeedback } from "./answer-feedback";
 import { BookmarkToggle } from "./bookmark-toggle";
@@ -101,6 +102,7 @@ function Session({
       () => {
         answerPracticeQuestion(index);
         recordPracticeAnswer(question.id, index === question.correctIndex);
+        markPractice();
       },
       feedback,
       "stay", // QuestionView scrolls to the solution

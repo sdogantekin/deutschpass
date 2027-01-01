@@ -11,6 +11,7 @@ import {
   type TipSession,
 } from "../../../src/b1/tip-session";
 import { firstTap } from "../first-tap";
+import { markPractice } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { LessonExercise } from "./lesson-exercise";
 import { LessonResult } from "./lesson-result";
@@ -32,6 +33,7 @@ export function LessonQuestions({ tip, session }: { tip: Tip; session: TipSessio
         () => {
           if (!answerTipExercise(answer) || position < exercises.length - 1) return;
           completeTip(slug, praiseFor(tip, [...answers, answer]) === "few");
+          markPractice(); // also a repeated round
         },
         feedback,
         "stay", // LessonExercise scrolls to the solution

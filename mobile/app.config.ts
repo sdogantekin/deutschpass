@@ -1,4 +1,5 @@
 import type { ExpoConfig } from "expo/config";
+import { withEntitlementsPlist } from "expo/config-plugins";
 
 const config: ExpoConfig = {
   name: "Deutschpass",
@@ -23,11 +24,14 @@ const config: ExpoConfig = {
       foregroundImage: "./assets/android-icon-foreground.png",
       backgroundColor: "#fdfcf9",
     },
+    // expo-notifications brings it, for messages from a server. The reminder needs none (P27).
+    blockedPermissions: ["com.google.android.c2dm.permission.RECEIVE"],
   },
   // The paths in tsconfig.json are only for types. Metro has its own way (metro.config.js).
   experiments: { tsconfigPaths: false },
   plugins: [
     "expo-router",
+    ["expo-notifications", { icon: "./assets/notification-icon.png" }],
     [
       "expo-splash-screen",
       {
@@ -40,4 +44,13 @@ const config: ExpoConfig = {
   ],
 };
 
-export default config;
+/** Takes away the entitlement for push messages, which expo-notifications always adds. */
+function withoutPush(config: ExpoConfig): ExpoConfig {
+  return withEntitlementsPlist(config, (result) => {
+    delete result.modResults["aps-environment"];
+    return result;
+  });
+}
+
+// Around "plugins", because what is added first runs last.
+export default withoutPush(config);

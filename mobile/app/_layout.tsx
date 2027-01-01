@@ -7,13 +7,16 @@ import { useExamExpiry } from "../../src/citizenship/use-exam-expiry";
 import { useLanguage, useT } from "../../src/i18n";
 import { useProgress } from "../../src/progress";
 import { useHeaderOptions } from "../src/header-options";
+import { markExam } from "../src/reminder";
+import { useReminders } from "../src/use-reminders";
 import { LetterRuler } from "../src/word-width";
 
 export default function RootLayout() {
   const t = useT();
   const language = useLanguage();
   const state = useProgress()?.progress.state;
-  useExamExpiry();
+  useExamExpiry(markExam);
+  useReminders();
 
   // Here, because the state can change on several screens, and they stay alive.
   useEffect(() => {

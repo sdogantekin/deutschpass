@@ -13,6 +13,7 @@ import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
 import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
+import { useReminderQuestion } from "../use-reminders";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
 import { Celebration } from "./celebration";
@@ -52,6 +53,7 @@ export function FlashcardSummary({
   const isGoalReached = !practice && isDayDone(ALL_CARDS, progress, today);
   const dueTomorrow = deckStats(ALL_CARDS, progress.cards, addDays(today, 1)).due;
   const isOnlyNewTomorrow = step === "tomorrow" && dueTomorrow === 0 && offer.unseen > 0;
+  useReminderQuestion();
   const openInTab = useOpenInTab();
   const toDecks = () => firstTap(() => openInTab("/b1"));
 

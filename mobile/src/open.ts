@@ -23,7 +23,7 @@ export function openLessons(): void {
   router.navigate("/b1/lessons");
 }
 
-type TabPage = "/test" | "/test/results" | "/test/review" | "/b1" | "/b1/lessons";
+type TabPage = "/" | "/test" | "/test/results" | "/test/review" | "/b1" | "/b1/lessons";
 
 /**
  * Opens a screen of a tab from anywhere, with only the first screen of that tab below it.
@@ -35,7 +35,8 @@ export function useOpenInTab(): (page: TabPage) => void {
   return (page) => {
     const above = navigation.getRootState().routes[0].state;
     const tabs = above?.routes[0].state;
-    const tab = tabs?.routes.find(({ name }) => name === page.split("/")[1])?.state;
+    const tabName = page.split("/")[1] || "(home)";
+    const tab = tabs?.routes.find(({ name }) => name === tabName)?.state;
     // The tab first, while nobody sees it. Else it would get a second first screen, or keep
     // an old one in between.
     for (const stack of [tab, above]) {
