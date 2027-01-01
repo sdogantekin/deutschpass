@@ -5,7 +5,6 @@ import { useLanguage, useT } from "../../../src/i18n";
 import { nextText, rightOption, wordsOf, type B1Text, type Word } from "../b1-text";
 import { firstTap } from "../first-tap";
 import { openNextText, useOpenInTab } from "../open";
-import { useGermanVoice } from "../speech";
 import { useTheme } from "../theme";
 import { Box, IN_BOX } from "./box";
 import { BoxHeading } from "./box-heading";
@@ -41,7 +40,7 @@ export function TextResult({
   const signs = text.questions.map((question, index) => rightOption(question) === answers[index]);
   const praise = praiseOf(signs.filter(Boolean).length, signs.length);
   const isFew = praise === "few";
-  const next = nextText(text, useGermanVoice() !== null);
+  const next = nextText(text);
 
   const openInTab = useOpenInTab();
   const toList = () => openInTab("/b1/texts");

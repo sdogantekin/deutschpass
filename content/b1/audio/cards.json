@@ -1,0 +1,602 @@
+{
+  "wohnen-001-example": {
+    "text": "Die Miete für diese Wohnung können wir uns nicht leisten.",
+    "voice": "Kore",
+    "seconds": 2.6
+  },
+  "wohnen-001-second": {
+    "text": "In den großen Städten steigen die Mieten jedes Jahr.",
+    "voice": "Kore",
+    "seconds": 2.68
+  },
+  "wohnen-001-word": {
+    "text": "die Miete",
+    "voice": "Kore",
+    "seconds": 0.92
+  },
+  "wohnen-002-example": {
+    "text": "Der Vermieter wohnt im selben Haus, ganz oben.",
+    "voice": "Kore",
+    "seconds": 2.56
+  },
+  "wohnen-002-second": {
+    "text": "Nicht alle Vermieter erlauben Haustiere.",
+    "voice": "Kore",
+    "seconds": 2.41
+  },
+  "wohnen-002-word": {
+    "text": "der Vermieter, die Vermieterin",
+    "voice": "Kore",
+    "seconds": 1.78
+  },
+  "wohnen-003-example": {
+    "text": "Die neuen Mieter haben sich gestern bei uns vorgestellt.",
+    "voice": "Kore",
+    "seconds": 2.72
+  },
+  "wohnen-003-second": {
+    "text": "Alle Mieter dürfen den Garten benutzen.",
+    "voice": "Kore",
+    "seconds": 2.19
+  },
+  "wohnen-003-word": {
+    "text": "der Mieter, die Mieterin",
+    "voice": "Kore",
+    "seconds": 1.3
+  },
+  "wohnen-004-example": {
+    "text": "Ich finde meinen Mietvertrag nicht mehr, hast du eine Kopie?",
+    "voice": "Kore",
+    "seconds": 3.1
+  },
+  "wohnen-004-second": {
+    "text": "Viele Mietverträge sind schwer zu verstehen.",
+    "voice": "Kore",
+    "seconds": 2.17
+  },
+  "wohnen-004-word": {
+    "text": "der Mietvertrag",
+    "voice": "Kore",
+    "seconds": 1.02
+  },
+  "wohnen-005-example": {
+    "text": "Weil das Baby bald kommt, ziehen wir in eine größere Wohnung um.",
+    "voice": "Kore",
+    "seconds": 3.6
+  },
+  "wohnen-005-second": {
+    "text": "Wir sind in zwei Jahren schon dreimal umgezogen.",
+    "voice": "Kore",
+    "seconds": 2.68
+  },
+  "wohnen-005-word": {
+    "text": "umziehen",
+    "voice": "Kore",
+    "seconds": 0.8
+  },
+  "wohnen-006-example": {
+    "text": "Sind die Nebenkosten schon in der Miete enthalten?",
+    "voice": "Kore",
+    "seconds": 2.47
+  },
+  "wohnen-006-second": {
+    "text": "Dieses Jahr sind die Nebenkosten stark gestiegen.",
+    "voice": "Kore",
+    "seconds": 2.76
+  },
+  "wohnen-006-word": {
+    "text": "die Nebenkosten",
+    "voice": "Kore",
+    "seconds": 1.35
+  },
+  "wohnen-007-example": {
+    "text": "Nach dem Auszug hat Paul seine Kaution zurückbekommen.",
+    "voice": "Kore",
+    "seconds": 3.2
+  },
+  "wohnen-007-second": {
+    "text": "Kautionen von drei Monatsmieten sind ganz normal.",
+    "voice": "Kore",
+    "seconds": 2.85
+  },
+  "wohnen-007-word": {
+    "text": "die Kaution",
+    "voice": "Kore",
+    "seconds": 0.97
+  },
+  "wohnen-008-example": {
+    "text": "Unsere Nachbarn gießen die Blumen, wenn wir verreist sind.",
+    "voice": "Kore",
+    "seconds": 3.4
+  },
+  "wohnen-008-second": {
+    "text": "Mit zwei Nachbarn trinke ich oft Kaffee im Hof.",
+    "voice": "Kore",
+    "seconds": 2.4
+  },
+  "wohnen-008-word": {
+    "text": "der Nachbar, die Nachbarin",
+    "voice": "Kore",
+    "seconds": 2.21
+  },
+  "wohnen-009-example": {
+    "text": "Zur Besichtigung kamen mehr als dreißig Leute.",
+    "voice": "Kore",
+    "seconds": 2.6
+  },
+  "wohnen-009-second": {
+    "text": "Am Samstag habe ich drei Besichtigungen.",
+    "voice": "Kore",
+    "seconds": 2.12
+  },
+  "wohnen-009-word": {
+    "text": "die Besichtigung",
+    "voice": "Kore",
+    "seconds": 1.09
+  },
+  "wohnen-010-example": {
+    "text": "Die Heizung im Bad wird seit gestern nicht mehr warm.",
+    "voice": "Kore",
+    "seconds": 2.43
+  },
+  "wohnen-010-second": {
+    "text": "Im Sommer sind alle Heizungen im Haus aus.",
+    "voice": "Kore",
+    "seconds": 2.31
+  },
+  "wohnen-010-word": {
+    "text": "die Heizung",
+    "voice": "Kore",
+    "seconds": 0.65
+  },
+  "wohnen-011-example": {
+    "text": "Der Kühlschrank ist kaputt, wir brauchen einen neuen.",
+    "voice": "Kore",
+    "seconds": 2.34
+  },
+  "wohnen-011-second": {
+    "text": "Vorsicht, auf dem Boden liegt ein kaputtes Glas!",
+    "voice": "Kore",
+    "seconds": 2.71
+  },
+  "wohnen-011-word": {
+    "text": "kaputt",
+    "voice": "Kore",
+    "seconds": 0.65
+  },
+  "wohnen-012-example": {
+    "text": "Meine Tante hat den alten Schrank selbst repariert.",
+    "voice": "Kore",
+    "seconds": 2.63
+  },
+  "wohnen-012-second": {
+    "text": "Er hat das Fahrrad in zehn Minuten repariert.",
+    "voice": "Kore",
+    "seconds": 2.37
+  },
+  "wohnen-012-word": {
+    "text": "reparieren",
+    "voice": "Kore",
+    "seconds": 0.86
+  },
+  "wohnen-013-example": {
+    "text": "Das Büro der Hausverwaltung ist im dritten Stockwerk.",
+    "voice": "Kore",
+    "seconds": 2.76
+  },
+  "wohnen-013-second": {
+    "text": "Das neue Haus hat acht Stockwerke.",
+    "voice": "Kore",
+    "seconds": 2.23
+  },
+  "wohnen-013-word": {
+    "text": "das Stockwerk",
+    "voice": "Kore",
+    "seconds": 0.73
+  },
+  "wohnen-014-example": {
+    "text": "Für meine Großeltern wäre eine Wohnung im Erdgeschoss ideal.",
+    "voice": "Kore",
+    "seconds": 3.4
+  },
+  "wohnen-014-second": {
+    "text": "Der Supermarkt ist im Erdgeschoss, wir wohnen darüber.",
+    "voice": "Kore",
+    "seconds": 2.68
+  },
+  "wohnen-014-word": {
+    "text": "das Erdgeschoss",
+    "voice": "Kore",
+    "seconds": 1.1
+  },
+  "wohnen-015-example": {
+    "text": "Der Aufzug ist außer Betrieb, nehmen Sie bitte die Treppe.",
+    "voice": "Kore",
+    "seconds": 3.2
+  },
+  "wohnen-015-second": {
+    "text": "In diesem Kaufhaus gibt es drei Aufzüge.",
+    "voice": "Kore",
+    "seconds": 2.39
+  },
+  "wohnen-015-word": {
+    "text": "der Aufzug",
+    "voice": "Kore",
+    "seconds": 1.11
+  },
+  "wohnen-016-example": {
+    "text": "Unsere Fahrräder stehen im Winter im Keller.",
+    "voice": "Kore",
+    "seconds": 2.07
+  },
+  "wohnen-016-second": {
+    "text": "Nach dem Regen standen viele Keller unter Wasser.",
+    "voice": "Kore",
+    "seconds": 2.55
+  },
+  "wohnen-016-word": {
+    "text": "der Keller",
+    "voice": "Kore",
+    "seconds": 0.7
+  },
+  "wohnen-017-example": {
+    "text": "Wer bringt heute den Müll runter?",
+    "voice": "Kore",
+    "seconds": 1.85
+  },
+  "wohnen-017-second": {
+    "text": "Nach dem Fest lag überall Müll im Park.",
+    "voice": "Kore",
+    "seconds": 2.36
+  },
+  "wohnen-017-word": {
+    "text": "der Müll",
+    "voice": "Kore",
+    "seconds": 0.68
+  },
+  "wohnen-018-example": {
+    "text": "Zeig deinen Gästen, wie man hier den Müll trennt.",
+    "voice": "Kore",
+    "seconds": 2.45
+  },
+  "wohnen-018-second": {
+    "text": "Das Papier habe ich schon vom Plastik getrennt.",
+    "voice": "Kore",
+    "seconds": 2.24
+  },
+  "wohnen-018-word": {
+    "text": "trennen",
+    "voice": "Kore",
+    "seconds": 0.72
+  },
+  "wohnen-019-example": {
+    "text": "Wann können wir in die neue Wohnung einziehen?",
+    "voice": "Kore",
+    "seconds": 2.48
+  },
+  "wohnen-019-second": {
+    "text": "Gestern ist über uns eine junge Familie eingezogen.",
+    "voice": "Kore",
+    "seconds": 2.84
+  },
+  "wohnen-019-word": {
+    "text": "einziehen",
+    "voice": "Kore",
+    "seconds": 0.78
+  },
+  "wohnen-020-example": {
+    "text": "Mit zwanzig ist Simon bei seinen Eltern ausgezogen.",
+    "voice": "Kore",
+    "seconds": 2.79
+  },
+  "wohnen-020-second": {
+    "text": "Unsere Mitbewohnerin ist letzte Woche ausgezogen.",
+    "voice": "Kore",
+    "seconds": 2.97
+  },
+  "wohnen-020-word": {
+    "text": "ausziehen",
+    "voice": "Kore",
+    "seconds": 0.8
+  },
+  "wohnen-021-example": {
+    "text": "Könnt ihr uns am Samstag beim Umzug helfen?",
+    "voice": "Kore",
+    "seconds": 2.11
+  },
+  "wohnen-021-second": {
+    "text": "Nach drei Umzügen kann ich keine Kisten mehr sehen.",
+    "voice": "Kore",
+    "seconds": 2.69
+  },
+  "wohnen-021-word": {
+    "text": "der Umzug",
+    "voice": "Kore",
+    "seconds": 0.85
+  },
+  "wohnen-022-example": {
+    "text": "Die meisten Möbel haben wir gebraucht gekauft.",
+    "voice": "Kore",
+    "seconds": 2.48
+  },
+  "wohnen-022-second": {
+    "text": "Für die schweren Möbel brauchen wir vier Leute.",
+    "voice": "Kore",
+    "seconds": 2.48
+  },
+  "wohnen-022-word": {
+    "text": "die Möbel",
+    "voice": "Kore",
+    "seconds": 0.89
+  },
+  "wohnen-023-example": {
+    "text": "Daniel hat sein Zimmer mit wenig Geld schön eingerichtet.",
+    "voice": "Kore",
+    "seconds": 2.75
+  },
+  "wohnen-023-second": {
+    "text": "Unser Wohnzimmer haben wir ganz neu eingerichtet.",
+    "voice": "Kore",
+    "seconds": 2.9
+  },
+  "wohnen-023-word": {
+    "text": "einrichten",
+    "voice": "Kore",
+    "seconds": 0.96
+  },
+  "wohnen-024-example": {
+    "text": "Das Schlafzimmer geht zum Hof, deshalb ist es sehr ruhig.",
+    "voice": "Kore",
+    "seconds": 3.3
+  },
+  "wohnen-024-second": {
+    "text": "Bleib ruhig, wir finden den Schlüssel schon.",
+    "voice": "Kore",
+    "seconds": 2.02
+  },
+  "wohnen-024-word": {
+    "text": "ruhig",
+    "voice": "Kore",
+    "seconds": 0.65
+  },
+  "wohnen-025-example": {
+    "text": "Bei dem Lärm auf der Straße kann niemand schlafen.",
+    "voice": "Kore",
+    "seconds": 2.48
+  },
+  "wohnen-025-second": {
+    "text": "Die Baustelle macht schon ab sieben Uhr Lärm.",
+    "voice": "Kore",
+    "seconds": 2.28
+  },
+  "wohnen-025-word": {
+    "text": "der Lärm",
+    "voice": "Kore",
+    "seconds": 0.7
+  },
+  "wohnen-026-example": {
+    "text": "Hast du die Haustür abgeschlossen, bevor du gegangen bist?",
+    "voice": "Kore",
+    "seconds": 2.88
+  },
+  "wohnen-026-second": {
+    "text": "Ich glaube, ich habe das Auto nicht abgeschlossen.",
+    "voice": "Kore",
+    "seconds": 2.16
+  },
+  "wohnen-026-word": {
+    "text": "abschließen",
+    "voice": "Kore",
+    "seconds": 0.79
+  },
+  "wohnen-027-example": {
+    "text": "Nach dem Gewitter hatten wir zwei Stunden keinen Strom.",
+    "voice": "Kore",
+    "seconds": 2.92
+  },
+  "wohnen-027-second": {
+    "text": "Die alte Waschmaschine braucht zu viel Strom.",
+    "voice": "Kore",
+    "seconds": 2.33
+  },
+  "wohnen-027-word": {
+    "text": "der Strom",
+    "voice": "Kore",
+    "seconds": 0.86
+  },
+  "wohnen-028-example": {
+    "text": "Neben dem Bett gibt es leider keine Steckdose.",
+    "voice": "Kore",
+    "seconds": 2.56
+  },
+  "wohnen-028-second": {
+    "text": "In der Küche brauchen wir mehr Steckdosen.",
+    "voice": "Kore",
+    "seconds": 2.24
+  },
+  "wohnen-028-word": {
+    "text": "die Steckdose",
+    "voice": "Kore",
+    "seconds": 1.05
+  },
+  "wohnen-029-example": {
+    "text": "Zum Glück war der Schaden in der Küche nicht groß.",
+    "voice": "Kore",
+    "seconds": 2.56
+  },
+  "wohnen-029-second": {
+    "text": "Nach dem Sturm hatte das Dach große Schäden.",
+    "voice": "Kore",
+    "seconds": 2.3
+  },
+  "wohnen-029-word": {
+    "text": "der Schaden",
+    "voice": "Kore",
+    "seconds": 0.79
+  },
+  "wohnen-030-example": {
+    "text": "Der Handwerker kommt morgen zwischen acht und zwölf Uhr.",
+    "voice": "Kore",
+    "seconds": 2.82
+  },
+  "wohnen-030-second": {
+    "text": "Gute Handwerker haben oft wochenlang keine Zeit.",
+    "voice": "Kore",
+    "seconds": 2.66
+  },
+  "wohnen-030-word": {
+    "text": "der Handwerker, die Handwerkerin",
+    "voice": "Kore",
+    "seconds": 2.25
+  },
+  "wohnen-031-example": {
+    "text": "Ich habe der Hausverwaltung geschrieben, aber niemand hat geantwortet.",
+    "voice": "Kore",
+    "seconds": 3.6
+  },
+  "wohnen-031-second": {
+    "text": "Manche Hausverwaltungen antworten nur per E-Mail.",
+    "voice": "Kore",
+    "seconds": 2.78
+  },
+  "wohnen-031-word": {
+    "text": "die Hausverwaltung",
+    "voice": "Kore",
+    "seconds": 1.18
+  },
+  "wohnen-032-example": {
+    "text": "Dreh bitte den Wasserhahn zu, das Wasser läuft noch.",
+    "voice": "Kore",
+    "seconds": 2.87
+  },
+  "wohnen-032-second": {
+    "text": "Alle Wasserhähne im Haus sind ganz neu.",
+    "voice": "Kore",
+    "seconds": 2.36
+  },
+  "wohnen-032-word": {
+    "text": "der Wasserhahn",
+    "voice": "Kore",
+    "seconds": 1
+  },
+  "wohnen-033-example": {
+    "text": "Es tropft von der Decke, ruf schnell die Nachbarn an!",
+    "voice": "Kore",
+    "seconds": 2.84
+  },
+  "wohnen-033-second": {
+    "text": "Es hat die ganze Nacht im Bad getropft.",
+    "voice": "Kore",
+    "seconds": 2.05
+  },
+  "wohnen-033-word": {
+    "text": "tropfen",
+    "voice": "Kore",
+    "seconds": 0.65
+  },
+  "wohnen-034-example": {
+    "text": "Im Winter lüfte ich morgens nur ein paar Minuten.",
+    "voice": "Kore",
+    "seconds": 2.78
+  },
+  "wohnen-034-second": {
+    "text": "Hast du das Schlafzimmer heute schon gelüftet?",
+    "voice": "Kore",
+    "seconds": 2.42
+  },
+  "wohnen-034-word": {
+    "text": "lüften",
+    "voice": "Kore",
+    "seconds": 0.66
+  },
+  "wohnen-035-example": {
+    "text": "Mit den neuen Vorhängen sieht das Zimmer richtig gemütlich aus.",
+    "voice": "Kore",
+    "seconds": 2.97
+  },
+  "wohnen-035-second": {
+    "text": "Wir haben den Abend gemütlich auf dem Sofa verbracht.",
+    "voice": "Kore",
+    "seconds": 3
+  },
+  "wohnen-035-word": {
+    "text": "gemütlich",
+    "voice": "Kore",
+    "seconds": 0.74
+  },
+  "wohnen-036-example": {
+    "text": "Wir wohnen zur Miete, aber wir träumen von einem eigenen Haus.",
+    "voice": "Kore",
+    "seconds": 3.7
+  },
+  "wohnen-036-second": {
+    "text": "Meine Eltern haben ihr Leben lang zur Miete gewohnt.",
+    "voice": "Kore",
+    "seconds": 2.65
+  },
+  "wohnen-036-word": {
+    "text": "zur Miete wohnen",
+    "voice": "Kore",
+    "seconds": 0.88
+  },
+  "wohnen-037-example": {
+    "text": "Bevor wir einziehen, wollen wir das Bad renovieren.",
+    "voice": "Kore",
+    "seconds": 2.52
+  },
+  "wohnen-037-second": {
+    "text": "Letztes Jahr haben sie das ganze Haus renoviert.",
+    "voice": "Kore",
+    "seconds": 2.72
+  },
+  "wohnen-037-word": {
+    "text": "renovieren",
+    "voice": "Kore",
+    "seconds": 0.9
+  },
+  "wohnen-038-example": {
+    "text": "In der Umgebung gibt es viele Parks und Spielplätze.",
+    "voice": "Kore",
+    "seconds": 2.93
+  },
+  "wohnen-038-second": {
+    "text": "In dieser Umgebung fühlen sich die Kinder wohl.",
+    "voice": "Kore",
+    "seconds": 2.43
+  },
+  "wohnen-038-word": {
+    "text": "die Umgebung",
+    "voice": "Kore",
+    "seconds": 1.08
+  },
+  "wohnen-039-example": {
+    "text": "Für die ersten Monate haben wir eine möblierte Wohnung gemietet.",
+    "voice": "Kore",
+    "seconds": 3.2
+  },
+  "wohnen-039-second": {
+    "text": "Das Zimmer ist möbliert, du brauchst nur deinen Koffer.",
+    "voice": "Kore",
+    "seconds": 2.65
+  },
+  "wohnen-039-word": {
+    "text": "möbliert",
+    "voice": "Kore",
+    "seconds": 0.86
+  },
+  "wohnen-040-example": {
+    "text": "Als Studentin hat Nora in einer Wohngemeinschaft gewohnt.",
+    "voice": "Kore",
+    "seconds": 3.3
+  },
+  "wohnen-040-second": {
+    "text": "Auch ältere Menschen leben manchmal in Wohngemeinschaften.",
+    "voice": "Kore",
+    "seconds": 3
+  },
+  "wohnen-040-word": {
+    "text": "die Wohngemeinschaft",
+    "voice": "Kore",
+    "seconds": 1.08
+  }
+}

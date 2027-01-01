@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { View } from "react-native";
 import { MIXED, type Card } from "../../../src/b1/card";
 import { startCardSession, useCardSession } from "../../../src/b1/card-session";
@@ -8,7 +8,6 @@ import { mixDecks } from "../../../src/b1/selection";
 import { startSession } from "../../../src/b1/start-session";
 import { firstTap } from "../first-tap";
 import { useChangeAndFocus } from "../scroll";
-import { findVoice } from "../speech";
 import { useLearner } from "../use-learner";
 import { FlashcardSession } from "./flashcard-session";
 import { FlashcardStart } from "./flashcard-start";
@@ -32,7 +31,6 @@ export function Flashcards({
   const { progress, today } = useLearner();
   const changeAndFocus = useChangeAndFocus();
   const heading = useRef<View>(null); // of what is on screen
-  useEffect(findVoice, []); // so that it is known before the first card
 
   function handleStart(newCount: number) {
     changeAndFocus(() => startSession(deckId, cards, progress, today, newCount), heading, "top");

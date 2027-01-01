@@ -108,3 +108,18 @@ describe("tips", () => {
     expect(stderr).toContain("Problems: 2");
   });
 });
+
+test("recordings: a text to listen to needs one, and it must be up to date", () => {
+  write("content/citizenship/questions.json", JSON.stringify(createCatalog()));
+  IMAGE_FILES.forEach((file) => write(`public/images/questions/${file}`, ""));
+  const text = JSON.parse(readFileSync("content/b1/texts/radiotipp-fenster.json", "utf8"));
+  text.words = text.words.filter((word: object) => !("card" in word));
+  write("content/b1/texts/radiotipp-fenster.json", JSON.stringify(text));
+  expect(run().stderr).toContain("audio/texts/radiotipp-fenster: the recording is missing");
+
+  write("content/b1/audio/texts.json", readFileSync("content/b1/audio/texts.json", "utf8"));
+  write("content/b1/audio/texts/radiotipp-fenster.m4a", "");
+  const { stderr } = run();
+  expect(stderr).toContain("audio/texts/durchsage-am-bahnhof: the recording belongs to nothing");
+  expect(stderr).toContain("Problems: 1");
+});

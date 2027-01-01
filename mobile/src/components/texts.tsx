@@ -1,10 +1,8 @@
 import { StyleSheet } from "react-native";
-import { textsFor, type B1Text } from "../b1-text";
+import { TEXTS, type B1Text } from "../b1-text";
 import { useLanguage, useT } from "../../../src/i18n";
 import { openText } from "../open";
-import { useGermanVoice } from "../speech";
 import { tint, useTheme } from "../theme";
-import { Paragraph } from "./paragraph";
 import { Row, RowBox, WithIcon } from "./rows";
 import { Screen } from "./screen";
 import { LISTEN } from "./speaker";
@@ -18,17 +16,13 @@ const PATHS = {
 
 /** All texts to read and to listen to. */
 export function Texts() {
-  const t = useT();
-  const hasVoice = useGermanVoice() !== null;
-
   return (
     <Screen>
       <RowBox>
-        {textsFor(hasVoice).map((text, index) => (
+        {TEXTS.map((text, index) => (
           <TextRow key={text.slug} text={text} hasLine={index > 0} />
         ))}
       </RowBox>
-      {!hasVoice && <Paragraph>{t("app.voice.missing")}</Paragraph>}
     </Screen>
   );
 }

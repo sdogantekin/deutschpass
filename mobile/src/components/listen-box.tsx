@@ -1,17 +1,16 @@
-import { StyleSheet, View } from "react-native";
+import LENGTHS from "../../../content/b1/audio/texts.json";
 import { useT } from "../../../src/i18n";
+import { pause, play, rateOf, seek, setSlow, useIsPlaying, usePlace } from "../audio";
 import type { B1Text } from "../b1-text";
 import { firstTap } from "../first-tap";
-import { play, silence, useGermanVoice, useIsPlaying } from "../speech";
 import { Box } from "./box";
 import { Button } from "./button";
 import { CheckBox } from "./check-box";
-import { ListenTime } from "./listen-time";
-import { Paragraph } from "./paragraph";
+import { PlayBar } from "./play-bar";
 
 /** Plays a text as often as the user wants. "isMain": it is the next thing to do. */
 export function ListenBox({
-  text: { slug, paragraphs },
+  text: { slug },
   isMain = false,
   isSlow,
   onSlow,
@@ -24,42 +23,37 @@ export function ListenBox({
   onPlay?: () => void;
 }) {
   const t = useT();
-  const voice = useGermanVoice();
-  const isPlaying = useIsPlaying(slug);
-  if (voice === null) return <Paragraph>{t("app.voice.missing")}</Paragraph>;
-
-  const text = paragraphs.map(({ de }) => de).join("\n");
-  const start = (slowly: boolean) => play(slug, text, slowly);
+  const name = `texts/${slug}`;
+  const isPlaying = useIsPlaying(name);
+  const length = (LENGTHS as Record<string, { seconds: number }>)[slug].seconds;
+  const at = Math.min(usePlace(name), length);
+  const isOpen = at > 0 && at < length; // not at the start or the end
+  const rate = rateOf(isSlow);
 
   function handlePress() {
-    if (isPlaying) return silence();
-    start(isSlow);
+    if (isPlaying) return pause();
+    play(name, isOpen ? at : 0, isSlow);
     onPlay?.();
   }
 
   function handleSlow() {
     onSlow(!isSlow);
-    if (isPlaying) start(!isSlow); // the speed of a running voice cannot change
-    else silence(); // the time after the end was the one of the other speed
+    setSlow(!isSlow);
   }
 
   return (
     <Box>
-      <Button
-        kind={isMain ? "main" : "normal"}
-        disabled={!voice}
-        onPress={() => firstTap(handlePress)}
-      >
-        {t(isPlaying ? "app.voice.stop" : "app.voice.listen")}
+      <Button kind={isMain ? "main" : "normal"} onPress={() => firstTap(handlePress)}>
+        {t(`app.voice.${isPlaying ? "pause" : isOpen ? "resume" : "listen"}`)}
       </Button>
-      <ListenTime id={slug} text={text} isSlow={isSlow} />
-      <View style={styles.speed}>
+      <PlayBar
+        at={at / rate}
+        length={length / rate}
+        isPlaying={isPlaying}
+        onSeek={(next) => seek(name, next * rate)}
+      >
         <CheckBox label={t("app.voice.slower")} checked={isSlow} onPress={handleSlow} />
-      </View>
+      </PlayBar>
     </Box>
   );
 }
-
-const styles = StyleSheet.create({
-  speed: { marginTop: 8, marginBottom: -8 },
-});

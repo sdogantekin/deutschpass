@@ -1,14 +1,19 @@
-import { act, within } from "@testing-library/react-native";
+// First, because "expo-router/testing-library" replaces it by one without movements.
+import { getAnimatedStyle } from "react-native-reanimated";
+import { act } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { renderRouter, screen } from "expo-router/testing-library";
-import { AccessibilityInfo, AppState } from "react-native";
+import { AccessibilityInfo, Platform } from "react-native";
+import { State, type PanGesture, type TapGesture } from "react-native-gesture-handler";
+import { fireGestureHandler, getByGestureTestId } from "react-native-gesture-handler/jest-utils";
+import LENGTHS from "../../content/b1/audio/texts.json";
 import { ALL_CARDS } from "../../src/b1/decks";
 import { setLanguage } from "../../src/i18n";
 import { emptyProgress } from "../../src/progress/progress";
 import { nextText, optionsOf, rightOption, TEXTS, wordsOf, type B1Text } from "../src/b1-text";
 import * as screenReader from "../src/screen-reader";
 import { createFakeStorage } from "./fake-storage";
-import { ANNA, appGoes, fakeSpeech, lastOptions, spoken } from "./fake-speech";
+import { appGoes, ends, isStopped, loads, log, player, playsTo } from "./fake-audio";
 import { button, doubleTap, press, textsOf, wait } from "./taps";
 
 const mockStorage = createFakeStorage();
@@ -19,15 +24,15 @@ jest.mock("expo-sqlite/kv-store", () => ({
     return mockStorage;
   },
 }));
-jest.mock("expo-speech", () => jest.requireActual("./fake-speech").fakeSpeech);
-jest.spyOn(AppState, "addEventListener");
 const focus = jest.spyOn(AccessibilityInfo, "sendAccessibilityEvent");
+
+jest.mock("react-native-reanimated", () => jest.requireActual("react-native-reanimated"));
 
 const KEY = "deutschpass.progress";
 const SAVED = JSON.stringify(emptyProgress());
 const reading = TEXTS.find(({ kind }) => kind === "read")!;
 const listening = TEXTS.find(({ kind }) => kind === "listen")!;
-const wholeText = ({ paragraphs }: B1Text) => paragraphs.map(({ de }) => de).join("\n");
+const LENGTH = LENGTHS[listening.slug as keyof typeof LENGTHS].seconds;
 
 let app: ReturnType<typeof renderRouter>;
 
@@ -35,7 +40,6 @@ beforeAll(() => jest.useFakeTimers({ doNotFake: ["setImmediate"] }));
 afterAll(() => jest.useRealTimers());
 
 beforeEach(() => {
-  fakeSpeech.voices = [ANNA];
   setLanguage("en");
   mockStorage.saved.set(KEY, SAVED);
 });
@@ -45,11 +49,9 @@ async function open(initialUrl: string) {
   await app;
   // For "firstTap": renderRouter starts this clock again at 0 each time, a phone does not.
   jest.spyOn(performance, "now").mockImplementation(() => Date.now());
-  await appGoes("active"); // looks for the voices of this test
   await wait();
   focus.mockClear();
-  fakeSpeech.speak.mockClear();
-  fakeSpeech.stop.mockClear();
+  log.length = 0;
 }
 
 const heading = (name: string) => screen.getByRole("heading", { name });
@@ -74,9 +76,8 @@ test("the order of the list, and of the answers", () => {
     "read 2",
     "listen 2",
   ]);
-  expect(nextText(TEXTS[0], true)).toBe(TEXTS[1]);
-  expect(nextText(TEXTS[0], false)).toBe(TEXTS[2]);
-  expect(nextText(TEXTS[3], true)).toBeUndefined();
+  expect(nextText(TEXTS[0])).toBe(TEXTS[1]);
+  expect(nextText(TEXTS[3])).toBeUndefined();
   for (const question of TEXTS.flatMap(({ questions }) => questions)) {
     const options = optionsOf(question);
     expect(options).toContain(rightOption(question));
@@ -179,39 +180,35 @@ test("the last text leads to the list", async () => {
   expect(app.getPathname()).toBe("/b1/texts");
 });
 
-test("listening: as often as wanted, slower, and the text only at the end", async () => {
+const numbers = () => screen.getByText(/^\d:\d\d \/ \d:\d\d$/).props.children as string;
+const shown = (seconds: number) => `0:${String(Math.round(seconds)).padStart(2, "0")}`;
+const slider = () => screen.getByRole("slider", { name: "Place in the recording" });
+const slower = () => screen.getByRole("checkbox", { name: "Slower" });
+
+test("listening: as often as wanted, and the text only at the end", async () => {
   await open(`/text/${listening.slug}`);
   const isHidden = () =>
     listening.paragraphs.every(({ de }) => !screen.queryByText(de)) &&
     !screen.queryByRole("button", { name: "Show the text" });
   expect(isHidden()).toBe(true);
-  expect(spoken()).toEqual([]);
+  expect(log).toEqual([]);
 
   await press(button("Listen"));
-  expect(spoken()).toEqual([wholeText(listening)]);
-  expect(lastOptions().rate).toBe(1);
-  await press(button("Stop"));
-  expect(fakeSpeech.stop).toHaveBeenCalledTimes(1);
+  await loads();
+  expect(log).toEqual(["rate 1", `play texts/${listening.slug}`]);
 
-  await press(screen.getByRole("checkbox", { name: "Slower" }));
-  expect(spoken()).toHaveLength(1); // not by itself
-  await press(button("Listen"));
-  expect(lastOptions().rate).toBe(0.75);
-
-  // It goes on with the questions, and keeps its speed.
+  // It goes on with the questions.
   await press(start());
-  button("Stop");
-  await press(screen.getByRole("checkbox", { name: "Slower" }));
-  expect(lastOptions().rate).toBe(1);
-
   for (const [index, question] of listening.questions.entries()) {
+    button("Pause");
     expect(isHidden()).toBe(true);
     await press(button(rightOption(question)));
     expect(isHidden()).toBe(true);
     for (const part of question.proof) expect(screen.queryByText(`„${part}“`)).toBeNull();
     await press(button(index === listening.questions.length - 1 ? "See the result" : "Next"));
   }
-  expect(fakeSpeech.stop).toHaveBeenCalledTimes(3); // stop, other speed, the result
+  expect(player.playing).toBe(false);
+  expect(numbers()).toBe(`0:00 / ${shown(LENGTH)}`);
   listening.paragraphs.forEach(({ de }) => screen.getByText(de));
   for (const question of listening.questions) screen.getAllByText(rightOption(question));
   for (const part of listening.questions.flatMap(({ proof }) => proof)) {
@@ -219,8 +216,156 @@ test("listening: as often as wanted, slower, and the text only at the end", asyn
   }
 
   await press(button("Listen"));
+  await loads();
   await act(() => router.navigate("/b1/texts"));
-  expect(fakeSpeech.stop).toHaveBeenCalledTimes(4);
+  expect(player.playing).toBe(false);
+});
+
+describe("the recording", () => {
+  const drag = async (...xs: number[]) => {
+    await act(() => {
+      fireGestureHandler<PanGesture>(getByGestureTestId("play bar") as PanGesture, [
+        { state: State.BEGAN, x: xs[0] },
+        ...xs.map((x) => ({ state: State.ACTIVE, x })),
+        { state: State.END, x: xs.at(-1)! },
+      ]);
+    });
+    await wait();
+  };
+
+  beforeEach(async () => {
+    await open(`/text/${listening.slug}`);
+    await act(() => slider().props.onLayout({ nativeEvent: { layout: { width: 220 } } }));
+  });
+
+  test("pause, go on, and the end", async () => {
+    expect(numbers()).toBe(`0:00 / ${shown(LENGTH)}`);
+    await press(button("Listen"));
+    await loads();
+    await playsTo(7.9);
+    expect(numbers()).toBe(`0:07 / ${shown(LENGTH)}`);
+    await press(button("Pause"));
+    expect(player.isGone).toBe(true);
+    await press(button("Continue listening"));
+    await loads();
+    expect(log.slice(-2)).toEqual(["seek 7.9", `play texts/${listening.slug}`]);
+
+    await ends();
+    await wait();
+    expect(numbers()).toBe(`${shown(LENGTH)} / ${shown(LENGTH)}`);
+    expect(getAnimatedStyle(screen.getByTestId("play-bar-value"))).toMatchObject({ width: "100%" });
+    log.length = 0;
+    await press(button("Listen"));
+    await loads();
+    expect(log).toEqual(["rate 1", `play texts/${listening.slug}`]); // from the start
+  });
+
+  test("the app in the background: it waits at its place", async () => {
+    await press(button("Listen"));
+    await loads();
+    await playsTo(9);
+    await appGoes("background");
+    await appGoes("active");
+    expect(player.playing).toBe(false);
+    button("Continue listening");
+    expect(numbers()).toMatch(/^0:09/);
+  });
+
+  test("slower: at once, and the times are those of the clock", async () => {
+    await press(button("Listen"));
+    await loads();
+    await playsTo(8);
+    await press(slower());
+    expect(log.at(-1)).toBe("rate 0.8");
+    expect(numbers()).toBe(`0:10 / ${shown(LENGTH / 0.8)}`);
+    await press(button("Back 10 seconds"));
+    expect(log.at(-1)).toBe("seek 0");
+  });
+
+  test("the bar: to drag and to tap, 10 points beside the ends", async () => {
+    await drag(20, 110);
+    expect(log).toEqual([]); // it does not start
+    expect(numbers()).toBe(`${shown(Math.floor(LENGTH / 2))} / ${shown(LENGTH)}`);
+    await press(button("Continue listening"));
+    await loads();
+    expect(log.slice(-2)).toEqual([
+      `seek ${Math.round(LENGTH * 5) / 10}`,
+      `play texts/${listening.slug}`,
+    ]);
+
+    await act(() => {
+      fireGestureHandler<TapGesture>(getByGestureTestId("play bar tap") as TapGesture, [
+        { state: State.BEGAN, x: 60 },
+        { state: State.ACTIVE, x: 60 },
+        { state: State.END, x: 60 },
+      ]);
+    });
+    await wait();
+    expect(log.at(-1)).toBe(`seek ${Math.round(LENGTH * 2.5) / 10}`);
+    button("Pause"); // it plays on
+    await drag(60, -50);
+    expect(log.at(-1)).toBe("seek 0");
+  });
+
+  test("Android: plays again after a seek, or the music of other apps would come back", async () => {
+    const os = jest.replaceProperty(Platform, "OS", "android");
+    await press(button("Listen"));
+    await loads();
+    await playsTo(12);
+    await press(button("Back 10 seconds"));
+    expect(log.slice(-2)).toEqual(["seek 2", `play texts/${listening.slug}`]);
+    await playsTo(3); // the places of the phone count again
+    expect(numbers()).toMatch(/^0:03/);
+
+    await press(button("Back 10 seconds"));
+    await press(button("Pause"));
+    expect(player.playing).toBe(false);
+    os.restore();
+  });
+
+  test("a stop shortly before the end, and the end", async () => {
+    await press(button("Listen"));
+    await loads();
+    await playsTo(LENGTH - 0.2);
+    await isStopped();
+    await wait();
+    expect(player.isGone).toBe(true);
+    button("Continue listening");
+
+    await press(button("Continue listening"));
+    await loads();
+    await isStopped();
+    await ends(); // right after it
+    await wait();
+    button("Listen");
+  });
+
+  test("a screen reader: 10 seconds on and back, and no news while it plays", async () => {
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+    const reader = jest.spyOn(screenReader, "isScreenReaderOn").mockReturnValue(true);
+    const move = (actionName: string) =>
+      act(() => slider().props.onAccessibilityAction({ nativeEvent: { actionName } }));
+    const value = () =>
+      slider().props["aria-valuetext"] ?? slider().props.accessibilityValue?.text;
+    const whole = Math.round(LENGTH);
+    expect(value()).toBe(`0 of ${whole} seconds`);
+    await move("increment");
+    expect(value()).toBe(`10 of ${whole} seconds`);
+    expect(announce).not.toHaveBeenCalled(); // the phone says the new value
+
+    await press(button("Continue listening"));
+    await loads();
+    await playsTo(12);
+    expect(value()).toBe(""); // not undefined: Android would forget the name
+    await move("decrement");
+    expect(log.at(-1)).toBe("seek 2");
+    expect(announce.mock.calls).toEqual([[`2 of ${whole} seconds`]]);
+
+    await press(start()); // not together with the question
+    expect(player.playing).toBe(false);
+    button("Continue listening");
+    reader.mockRestore();
+  });
 });
 
 test.each([0, listening.questions.length])(
@@ -230,123 +375,12 @@ test.each([0, listening.questions.length])(
     await press(start());
     await answerAll(listening, rightCount);
     await press(button("Listen"));
-    button("Stop");
-    fakeSpeech.stop.mockClear();
+    await loads();
     await press(button("Try again"));
-    expect(fakeSpeech.stop).toHaveBeenCalledTimes(1);
+    expect(player.playing).toBe(false);
     button("Listen");
   },
 );
-
-describe("the time of a recording", () => {
-  const text = wholeText(listening);
-  const expected = text.length * 62; // jest-expo is an iPhone
-  const time = () => screen.getByLabelText(/^About \d+ seconds$/);
-  const numbers = () => within(time()).getByText(/\d/).props.children as string;
-  const seconds = (shown: string) => {
-    const [minutes, rest] = shown.split(":").map(Number);
-    return minutes * 60 + rest;
-  };
-
-
-  test("the length, then where the voice is, and at the end the real length", async () => {
-    await open(`/text/${listening.slug}`);
-    expect(numbers()).toBe(`About ${Math.round(expected / 5000) * 5} sec`);
-    await press(button("Listen"));
-    expect(numbers()).toMatch(/^0:00 \/ 0:\d\d$/); // the phone has not begun
-    await wait(3000);
-    expect(numbers()).toMatch(/^0:00 \//);
-
-    // A voice that needs a fifth more time than expected.
-    const real = expected * 1.2;
-    await act(() => lastOptions().onStart());
-    for (let at = 250; at < real; at += 250) {
-      await act(() => {
-        lastOptions().onBoundary({ charIndex: Math.floor((text.length * at) / real) });
-        jest.advanceTimersByTime(250);
-      });
-      const [passed, length] = numbers().split(" / ").map(seconds);
-      expect(passed).toBe(Math.floor(at / 1000));
-      expect(passed).toBeLessThanOrEqual(length);
-    }
-    await act(() => lastOptions().onDone());
-    const [passed, length] = numbers().split(" / ");
-    expect(passed).toBe(length);
-    expect(Math.abs(seconds(length) - real / 1000)).toBeLessThan(1);
-    button("Listen");
-    await wait(5000);
-    expect(numbers()).toBe(`${passed} / ${length}`);
-
-    // Now the length is known.
-    await press(button("Listen"));
-    expect(numbers()).toBe(`0:00 / ${length}`);
-    expect(screen.getByLabelText(`About ${Math.round(real / 5000) * 5} seconds`)).toBeTruthy();
-  });
-
-  test("stop and another speed go back to the start", async () => {
-    await open(`/text/${listening.slug}`);
-    await press(screen.getByRole("checkbox", { name: "Slower" }));
-    const slow = `About ${Math.round((expected * 1.1) / 5000) * 5} sec`;
-    expect(numbers()).toBe(slow);
-    await press(button("Listen"));
-    await act(() => lastOptions().onStart());
-    await wait(4000);
-    expect(numbers()).toMatch(/^0:04 \//);
-    await press(button("Stop"));
-    expect(numbers()).toBe(slow);
-
-    await press(button("Listen"));
-    await act(() => lastOptions().onStart());
-    await wait(4000);
-    await press(screen.getByRole("checkbox", { name: "Slower" }));
-    expect(numbers()).toMatch(/^0:00 \//);
-    await act(() => lastOptions().onStart());
-    await act(() => lastOptions().onDone());
-    await press(screen.getByRole("checkbox", { name: "Slower" }));
-    expect(numbers()).toBe(slow); // not the end of the other speed
-  });
-
-  test("it goes on with the next question, and a screen reader hears nothing of it", async () => {
-    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibilityWithOptions");
-    await open(`/text/${listening.slug}`);
-    await press(button("Listen"));
-    await act(() => lastOptions().onStart());
-    await wait(3000);
-    const name = time().props["aria-label"] ?? time().props.accessibilityLabel;
-    await press(start());
-    await wait(3000);
-    expect(numbers()).toMatch(/^0:0[67] \//);
-    expect(time().props["aria-label"] ?? time().props.accessibilityLabel).toBe(name);
-    expect(announce).not.toHaveBeenCalled();
-  });
-});
-
-test("listening with a screen reader: silent with each question", async () => {
-  const reader = jest.spyOn(screenReader, "isScreenReaderOn").mockReturnValue(true);
-  await open(`/text/${listening.slug}`);
-  await press(button("Listen"));
-  await press(start());
-  expect(fakeSpeech.stop).toHaveBeenCalledTimes(1);
-  await press(button("Listen"));
-  await press(button(rightOption(listening.questions[0])));
-  expect(fakeSpeech.stop).toHaveBeenCalledTimes(1);
-  await press(button("Next"));
-  expect(fakeSpeech.stop).toHaveBeenCalledTimes(2);
-  reader.mockRestore();
-});
-
-test("no German voice: one line, and nothing to listen to", async () => {
-  fakeSpeech.voices = [];
-  const line = "Your phone has no German voice, so the listening texts cannot be opened.";
-  await open("/b1/texts");
-  screen.getByText(line);
-  expect(screen.queryAllByRole("button", { name: /, Listening$/ })).toEqual([]);
-  expect(screen.queryAllByRole("button", { name: /, Reading$/ })).toHaveLength(2);
-
-  await act(() => router.navigate(`/text/${listening.slug}`));
-  await wait();
-  expect(screen.queryAllByRole("button", { name: /Listen|Try/ })).toEqual([]);
-});
 
 test.each(["tr", "en"] as const)("no slug is on the screen: %s", async (language) => {
   setLanguage(language);

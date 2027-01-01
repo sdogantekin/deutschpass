@@ -1,0 +1,12 @@
+{
+  "durchsage-am-bahnhof": {
+    "text": "Achtung an Gleis vier! Eine Durchsage für alle Fahrgäste nach Kassel: Der Zug um siebzehn Uhr zehn fällt heute leider aus, weil nach dem Sturm ein Baum auf den Gleisen liegt.\n\nBitte nehmen Sie den Bus. Er steht vor dem Haupteingang und fährt um halb sechs ab. Ihre Fahrkarte ist auch dort gültig. Fahrräder können wir im Bus leider nicht mitnehmen.\n\nDer nächste Zug fährt voraussichtlich um neunzehn Uhr. Bitte achten Sie auf weitere Durchsagen.",
+    "voice": "Charon",
+    "seconds": 26.7
+  },
+  "radiotipp-fenster": {
+    "text": "Guten Morgen, liebe Hörerinnen und Hörer! Hier ist Jana Roth mit dem Tipp des Tages.\n\nViele Menschen lassen im Winter den ganzen Tag ein Fenster ein bisschen offen. Das klingt vernünftig, und ich habe das früher auch gemacht. Aber dann wurde zuerst die Wand hinter meinem Schrank feucht, und später kam noch eine hohe Rechnung für die Heizung.\n\nHeute mache ich es anders: Ich drehe die Heizung aus und öffne morgens und abends alle Fenster ganz weit. Im Winter reichen mir fünf Minuten, im Herbst brauche ich zehn. Nur im Bad warte ich nicht bis zum Abend. Da lüfte ich immer sofort nach dem Duschen.\n\nSo spare ich Geld, und meine Wände bleiben trocken. Probieren Sie es aus! Bis morgen!",
+    "voice": "Aoede",
+    "seconds": 39.3
+  }
+}

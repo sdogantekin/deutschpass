@@ -12,10 +12,12 @@ module.exports = {
       "<rootDir>/node_modules/$1$2",
     // Only a phone has these.
     "^expo-notifications$": "<rootDir>/tests/fake-notifications.ts",
+    "^expo-audio$": "<rootDir>/tests/fake-audio.ts",
     "^expo-store-review$": "<rootDir>/tests/fake-store-review.ts",
     // Jest does not know require.context.
     "/deck-files$": "<rootDir>/tests/deck-files.ts",
     "/tip-files$": "<rootDir>/tests/tip-files.ts",
+    "/audio-files$": "<rootDir>/tests/audio-files.ts",
     "/text-files$": "<rootDir>/tests/text-files.ts",
     "/question-images$": "<rootDir>/tests/question-images.ts",
   },

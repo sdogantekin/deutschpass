@@ -16,7 +16,7 @@ import { useReminders } from "../src/use-reminders";
 import { LetterRuler } from "../src/word-width";
 
 // Since iOS 26, a swipe to the right goes back from anywhere on the screen. On a card it means
-// "Yes", so there only the edge of the screen goes back.
+// "Yes", and it moves the bar of a recording, so there only the edge of the screen goes back.
 const BACK_FROM_EDGE = { fullScreenGestureEnabled: false };
 
 export default function RootLayout() {
@@ -58,7 +58,10 @@ export default function RootLayout() {
         />
         <Stack.Screen name="lesson/[slug]/index" options={{ title: t("pages.tips.heading") }} />
         <Stack.Screen name="lesson/[slug]/questions" options={{ title: t("pages.tips.heading") }} />
-        <Stack.Screen name="text/[slug]" options={{ title: t("app.texts.heading") }} />
+        <Stack.Screen
+          name="text/[slug]"
+          options={{ ...BACK_FROM_EDGE, title: t("app.texts.heading") }}
+        />
         <Stack.Screen name="about" options={{ title: t("pages.about.heading") }} />
         <Stack.Screen name="imprint" options={{ title: t("app.imprint.heading") }} />
         <Stack.Screen name="privacy" options={{ title: t("app.privacy.heading") }} />

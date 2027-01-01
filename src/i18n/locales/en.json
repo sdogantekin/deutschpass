@@ -669,10 +669,13 @@
     "voice": {
       "listen": "Listen",
       "stop": "Stop",
+      "pause": "Pause",
+      "resume": "Continue listening",
+      "back": "Back 10 sec",
+      "backName": "Back 10 seconds",
       "slower": "Slower",
-      "length": "About {{seconds}} sec",
-      "lengthName": "About {{seconds}} seconds",
-      "missing": "Your phone has no German voice, so the listening texts cannot be opened."
+      "place": "Place in the recording",
+      "time": "{{at}} of {{length}} seconds"
     },
     "texts": {
       "heading": "Reading and listening",

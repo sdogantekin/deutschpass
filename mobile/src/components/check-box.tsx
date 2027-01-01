@@ -48,5 +48,5 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 4,
   },
-  label: { flex: 1, fontSize: 16, lineHeight: 24, fontWeight: "700" },
+  label: { flexShrink: 1, fontSize: 16, lineHeight: 24, fontWeight: "700" },
 });

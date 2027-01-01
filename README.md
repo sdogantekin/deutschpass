@@ -19,6 +19,7 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
+| `npm run audio` | Makes the German recordings in `content/b1/audio/` that are missing or outdated (needs `ffmpeg` and a login of Google Cloud, see `scripts/make-audio.ts`) |
 | `npm run validate:content` | Checks the question catalog, the flashcard decks, and the tips in `content/` and lists every problem |
 | `npm run preview` | Serves the finished build at http://localhost:4173 with the redirects and headers of `vercel.json`. Run `npm run build` first. For things that `npm run dev` does not have, such as offline use |
 | `npm run typecheck` | Generates the route types and checks TypeScript |

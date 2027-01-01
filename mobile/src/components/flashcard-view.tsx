@@ -65,10 +65,10 @@ export function FlashcardSide({
           >
             {card[language]}
           </WholeWords>
-          <Example id={`${card.id} 1`} marked={card.exampleMarked} language={language}>
+          <Example name={`cards/${card.id}-example`} marked={card.exampleMarked} language={language}>
             {card[EXAMPLES[language]]}
           </Example>
-          <Example id={`${card.id} 2`} marked={card.second.marked} language={language}>
+          <Example name={`cards/${card.id}-second`} marked={card.second.marked} language={language}>
             {card.second[language]}
           </Example>
         </View>
@@ -97,7 +97,7 @@ function GermanSide({
   return (
     <View style={!flipped && styles.front}>
       <WithSpeaker
-        id={id}
+        name={`cards/${id}-word`}
         text={[word, other].filter(Boolean).join(", ")}
         inset={INSET}
         isWord
@@ -181,12 +181,12 @@ function WordForm({
 
 /** The word of the card is bold and gold (D44, D65). */
 function Example({
-  id,
+  name,
   marked,
   language,
   children,
 }: {
-  id: string; // of the voice
+  name: string; // of the recording
   marked: string;
   language: Language;
   children: string; // the translation
@@ -195,7 +195,7 @@ function Example({
 
   return (
     <View style={styles.example}>
-      <WithSpeaker id={id} text={marked} inset={INSET}>
+      <WithSpeaker name={name} text={marked} inset={INSET}>
         {(inset) => (
           <WholeWords
             inset={inset}

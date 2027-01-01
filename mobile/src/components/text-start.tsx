@@ -2,7 +2,6 @@ import { useState, type Ref } from "react";
 import { StyleSheet, type View } from "react-native";
 import { useLanguage, useT } from "../../../src/i18n";
 import type { B1Text } from "../b1-text";
-import { useGermanVoice } from "../speech";
 import { useTheme } from "../theme";
 import { Button } from "./button";
 import { GermanText } from "./german-text";
@@ -30,16 +29,13 @@ export function TextStart({
   const { ink } = useTheme();
   const [isHeard, setHeard] = useState(false);
   const isListening = text.kind === "listen";
-  const isMissing = useGermanVoice() === null && isListening;
 
   return (
     <Screen
       bar={
-        !isMissing && (
-          <Button kind={isListening && !isHeard ? "normal" : "main"} onPress={onStart}>
-            {t("pages.tip.start", { count: text.questions.length })}
-          </Button>
-        )
+        <Button kind={isListening && !isHeard ? "normal" : "main"} onPress={onStart}>
+          {t("pages.tip.start", { count: text.questions.length })}
+        </Button>
       }
     >
       <WholeWords

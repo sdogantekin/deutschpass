@@ -669,10 +669,13 @@
     "voice": {
       "listen": "Dinle",
       "stop": "Durdur",
+      "pause": "Duraklat",
+      "resume": "Dinlemeye devam et",
+      "back": "10 saniye geri",
+      "backName": "10 saniye geri",
       "slower": "Daha yavaş",
-      "length": "Yaklaşık {{seconds}} sn",
-      "lengthName": "Yaklaşık {{seconds}} saniye",
-      "missing": "Telefonunda Almanca ses yok, bu yüzden dinleme metinleri açılamıyor."
+      "place": "Kayıttaki yer",
+      "time": "Geçen: {{at}} saniye, toplam: {{length}} saniye"
     },
     "texts": {
       "heading": "Okuma ve dinleme",

@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import type { View } from "react-native";
+import { pause, silence, useSilenceAfter } from "../audio";
 import { rightOption, type B1Text } from "../b1-text";
 import { firstTap } from "../first-tap";
 import { vibrate } from "../haptics";
 import { useDirection } from "../movement";
 import { isScreenReaderOn } from "../screen-reader";
 import { useChangeAndFocus } from "../scroll";
-import { silence, useSilenceAfter } from "../speech";
 import { TextQuestionView } from "./text-question";
 import { TextResult } from "./text-result";
 import { TextStart } from "./text-start";
@@ -28,7 +28,8 @@ export function TextSession({ text }: { text: B1Text }) {
   function show(next: number) {
     firstTap(() => {
       // The text may go on with the next question, but not together with a screen reader.
-      if (next === questions.length || isScreenReaderOn()) silence();
+      if (next === questions.length) silence();
+      else if (isScreenReaderOn()) pause();
       changeAndFocus(() => setPosition(next), heading, "top");
     });
   }

@@ -50,12 +50,7 @@ export function wordsOf({ words }: B1Text): Word[] {
   );
 }
 
-/** The texts that this phone can offer: without a German voice only those to read. */
-export function textsFor(hasVoice: boolean): B1Text[] {
-  return TEXTS.filter(({ kind }) => hasVoice || kind === "read");
-}
-
 /** The one after it in the list. */
-export function nextText(text: B1Text, hasVoice: boolean): B1Text | undefined {
-  return textsFor(hasVoice).find((other) => TEXTS.indexOf(other) > TEXTS.indexOf(text));
+export function nextText(text: B1Text): B1Text | undefined {
+  return TEXTS[TEXTS.indexOf(text) + 1];
 }

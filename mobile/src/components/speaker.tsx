@@ -3,8 +3,8 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { scheduleOnRN } from "react-native-worklets";
 import type { ReactNode } from "react";
 import { useT } from "../../../src/i18n";
+import { hasAudio, play, silence, useIsPlaying } from "../audio";
 import { laterTap } from "../first-tap";
-import { play, silence, useGermanVoice, useIsPlaying } from "../speech";
 import { tint, useTheme } from "../theme";
 import { LineIcon } from "./tab-icon";
 import { withoutMarks } from "./text";
@@ -19,18 +19,18 @@ export const LISTEN =
 const STOP = "M6.5 6.5h11v11h-11z";
 
 /**
- * Reads a German text of a card, and stops with the next tap. Its gesture is inside the one of
+ * Plays the recording of a text on a card, and stops with the next tap. Its gesture is inside the one of
  * the card, so a tap here does not turn the card, but a drag still moves it.
  */
-function Speaker({ id, children }: { id: string; children: string }) {
+function Speaker({ name, children }: { name: string; children: string }) {
   const t = useT();
   const { link } = useTheme();
-  const isPlaying = useIsPlaying(id);
+  const isPlaying = useIsPlaying(name);
   const text = withoutMarks(children);
-  const toggle = () => laterTap(() => (isPlaying ? silence() : play(id, text)));
+  const toggle = () => laterTap(() => (isPlaying ? silence() : play(name)));
 
   const tap = Gesture.Tap()
-    .withTestId(`speaker ${id}`)
+    .withTestId(`speaker ${name}`)
     .onEnd((_event, isDone) => {
       if (isDone) scheduleOnRN(toggle);
     });
@@ -57,26 +57,27 @@ function Speaker({ id, children }: { id: string; children: string }) {
 }
 
 /**
- * A German text with its speaker beside it, or below it if there is no room. "isWord": short and
+ * A German text with its speaker beside it, or below it if there is no room. Without a recording
+ * only the text. "isWord": short and
  * large, so the speaker moves before the text gets smaller or a line more.
  */
 export function WithSpeaker({
-  id,
+  name,
   text,
   inset,
   isWord = false,
   isCentered = false,
   children,
 }: {
-  id: string;
-  text: string; // with or without [brackets], which are not read
+  name: string; // of the recording
+  text: string; // with or without [brackets]
   inset: number;
   isWord?: boolean;
   isCentered?: boolean;
   children: (inset: number) => ReactNode;
 }) {
   const { width, fontScale } = useWindowDimensions();
-  if (!useGermanVoice()) return children(inset);
+  if (!hasAudio(name)) return children(inset);
   const room = SIZE + GAP;
   const isBeside = !isWord && width - inset - room >= MIN_WIDTH * fontScale;
 
@@ -91,7 +92,7 @@ export function WithSpeaker({
       <View style={isWord ? styles.word : isBeside && styles.text}>
         {children(isBeside ? inset + room : inset)}
       </View>
-      <Speaker id={id}>{text}</Speaker>
+      <Speaker name={name}>{text}</Speaker>
     </View>
   );
 }

@@ -17,8 +17,6 @@ jest.mock("expo-sqlite/kv-store", () => ({
   },
 }));
 
-jest.mock("expo-speech", () => jest.requireActual("./fake-speech").fakeSpeech);
-
 type Part = ReturnType<typeof screen.getByTestId>;
 
 const partsIn = (part: Part): Part[] =>

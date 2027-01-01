@@ -35,6 +35,12 @@ const config: ExpoConfig = {
       // A backup goes through the share sheet and the file picker of the phone.
       "android.permission.READ_EXTERNAL_STORAGE",
       "android.permission.WRITE_EXTERNAL_STORAGE",
+      // For recording and for playing in the background, which expo-audio could do.
+      "android.permission.RECORD_AUDIO",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+      "android.permission.FOREGROUND_SERVICE_MICROPHONE",
       // For the error window of React Native. Debug builds add it again themselves.
       "android.permission.SYSTEM_ALERT_WINDOW",
       // For a number on the icon of the app, which expo-notifications could show.
