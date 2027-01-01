@@ -174,6 +174,15 @@ describe("the rating window", () => {
     expect(share).toHaveBeenCalledTimes(1);
     expect(reviews.asked).toBe(0);
   });
+
+  test("not over the list of states", async () => {
+    await open("/test/results", withExam(29));
+    await goTo("/test");
+    await press(button("Choose your state"));
+    screen.getByTestId("sheet");
+    await look(5000);
+    expect(reviews.asked).toBe(0);
+  });
 });
 
 const TEXTS: Record<Language, { app: string[]; result: string[] }> = {
@@ -184,7 +193,7 @@ const TEXTS: Record<Language, { app: string[]; result: string[] }> = {
     ],
     result: [
       "Sonucunu paylaş",
-      `Vatandaşlık testi denemesinde 33 sorudan 29 doğru yaptım. Sen de dene: ${SITE}/tr`,
+      `Vatandaşlık testi deneme sınavında 33 soruda 29 doğru yaptım. Sen de dene: ${SITE}/tr`,
     ],
   },
   en: {

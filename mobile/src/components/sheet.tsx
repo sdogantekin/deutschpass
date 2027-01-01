@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Modal, Platform, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
+import { endGoodMoment } from "../rating";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
 import { TextButton } from "./button";
@@ -38,6 +39,7 @@ export function Sheet({
   const t = useT();
   const { page, line } = useTheme();
   const { top } = useSafeAreaInsets();
+  useEffect(endGoodMoment, []); // so that the rating window does not open over it
 
   return (
     <Modal

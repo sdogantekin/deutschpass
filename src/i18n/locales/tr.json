@@ -666,7 +666,7 @@
       "app": "Arkadaşına öner",
       "appText": "Almanya vatandaşlık testine ve Almanca B1 sınavına Deutschpass ile ücretsiz hazırlanabilirsin:",
       "result": "Sonucunu paylaş",
-      "resultText": "Vatandaşlık testi denemesinde {{total}} sorudan {{score}} doğru yaptım. Sen de dene:"
+      "resultText": "Vatandaşlık testi deneme sınavında {{total}} soruda {{score}} doğru yaptım. Sen de dene:"
     },
     "reminder": {
       "switch": "Her gün 19.00'da hatırlat",
