@@ -1,5 +1,6 @@
 {
   "include": ["src", "scripts", "tests", "*.config.ts", ".react-router/types/**/*"],
+  "exclude": ["**/*.native.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["DOM", "DOM.Iterable", "ES2022"],

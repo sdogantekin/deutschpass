@@ -1,5 +1,6 @@
 import type { Text, Tip } from "./b1/tip";
 import type { Question, StateCode } from "./citizenship/question";
+import { CONTENT_FACTS } from "./content-facts-data";
 
 /** What the list shows. The page of a tip loads the rest (D56). */
 export type TipSummary = Pick<
@@ -23,10 +24,7 @@ export type ContentFacts = {
   tips: TipSummary[]; // sorted by group and order
 };
 
-// Vite puts the value here. See scripts/content-facts.ts (D46).
-declare const __CONTENT_FACTS__: ContentFacts;
-
-export const FACTS = __CONTENT_FACTS__;
+export const FACTS = CONTENT_FACTS;
 
 /** Of all decks. */
 export const CARD_IDS = FACTS.decks.flatMap(({ cards }) => cards);

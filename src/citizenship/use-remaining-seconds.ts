@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from "react";
+import { onVisibilityChange } from "../lib/on-visibility-change";
 import type { RunningExam } from "../progress";
 import { remainingMs } from "./exam";
 
@@ -19,10 +20,10 @@ export function useRemainingSeconds(exam: RunningExam): number | null {
     }
 
     update();
-    document.addEventListener("visibilitychange", update);
+    const stopListening = onVisibilityChange(update);
     return () => {
       window.clearTimeout(timeout);
-      document.removeEventListener("visibilitychange", update);
+      stopListening();
     };
   }, [exam]);
 

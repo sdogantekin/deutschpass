@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* The app for phones has styles of its own (D76). */
+@source not "../mobile";
+@source not "./**/*.native.ts";
+
 :root {
   color-scheme: light dark;
   --menu-height: 3.25rem;
