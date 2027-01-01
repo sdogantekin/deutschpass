@@ -1,9 +1,10 @@
 import { Tabs } from "expo-router/js-tabs";
-import { StyleSheet, Text, useWindowDimensions } from "react-native";
+import { StyleSheet, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "../../../src/i18n";
 import { TabButton } from "../../src/components/tab-button";
 import { TabIcon, type Tab } from "../../src/components/tab-icon";
+import { Text } from "../../src/components/text";
 import { useTheme } from "../../src/theme";
 
 // A longer name gets more room.

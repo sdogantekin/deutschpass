@@ -7,10 +7,15 @@ import { StartScreen } from "../../../src/components/start-screen";
 
 export default function Home() {
   const t = useT();
-  const progress = useProgress()?.progress;
+  const snapshot = useProgress();
+  const progress = snapshot?.progress;
 
   return (
-    <StartScreen heading={t("pages.home.heading")}>
+    <StartScreen
+      heading={t("pages.home.heading")}
+      // A new user gets the notice about blocked storage on the next screen.
+      withNotice={snapshot?.status === "newer"}
+    >
       <FactBox
         name={t("pages.home.practice")}
         fact={t("pages.home.questions", {

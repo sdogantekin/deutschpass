@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { setLanguage, useLanguage, useT } from "../../../src/i18n";
 import { LANGUAGES } from "../../../src/i18n/language";
 import { useTheme } from "../theme";
+import { Text } from "./text";
 
 export function LanguageSwitcher() {
   const t = useT();

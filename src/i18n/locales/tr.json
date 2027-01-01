@@ -658,6 +658,7 @@
     },
     "catalogError": "Sorular yüklenemedi. Uygulamayı kapatıp yeniden aç.",
     "examTime": "60 dakika. Uygulamayı kapatsan da süre işler.",
+    "backupFailed": "Yedek dosyası oluşturulamadı.",
     "backupNewer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Uygulamayı güncelle.",
     "copyFailed": "Kopyalanamadı."
   }

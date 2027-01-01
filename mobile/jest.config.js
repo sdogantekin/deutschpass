@@ -1,5 +1,6 @@
 module.exports = {
   preset: "jest-expo",
+  testTimeout: 30_000, // the first test of a run also waits for Babel
   testMatch: ["<rootDir>/tests/**/*.test.{ts,tsx}"],
   moduleNameMapper: {
     // Shared files must get the packages of the app, as in metro.config.js.

@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "../../../src/i18n";
 import { useTheme } from "../theme";
 import { LanguageSwitcher } from "./language-switcher";
+import { Text } from "./text";
 
 /** Above the four start screens. Its own, because the one of the system cannot grow with large text. */
 export function AppHeader() {

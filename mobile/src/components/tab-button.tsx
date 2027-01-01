@@ -9,7 +9,9 @@ export function TabButton({ children, ...props }: BottomTabBarButtonProps) {
 
   return (
     <PlatformPressable {...props}>
-      {props["aria-selected"] && <View style={[styles.line, { backgroundColor: link }]} />}
+      {props["aria-selected"] && (
+        <View testID="current-tab" style={[styles.line, { backgroundColor: link }]} />
+      )}
       {children}
     </PlatformPressable>
   );

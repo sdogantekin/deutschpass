@@ -1,5 +1,5 @@
 import { userEvent } from "@testing-library/react-native";
-import { renderRouter, screen } from "expo-router/testing-library";
+import { renderRouter, screen, within } from "expo-router/testing-library";
 import { TIPS } from "../../src/b1/tips";
 import { CARD_IDS, questionTotal } from "../../src/content-facts";
 import { createFakeStorage } from "./fake-storage";
@@ -26,6 +26,9 @@ test("four tabs with their headings, the numbers of the content, and the note", 
   screen.getByText(note);
   expect(tab("Citizenship test")).toBeSelected();
   expect(tab("Home")).not.toBeSelected();
+  // The line is the only mark besides the color.
+  expect(screen.getAllByTestId("current-tab")).toHaveLength(1);
+  within(tab("Citizenship test")).getByTestId("current-tab");
 
   await user.press(tab("German B1"));
   heading("German B1");
