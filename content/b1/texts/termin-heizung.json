@@ -1,0 +1,145 @@
+{
+  "slug": "termin-heizung",
+  "kind": "read",
+  "order": 1,
+  "status": "draft",
+  "title": {
+    "de": "Ihre Heizung im Schlafzimmer",
+    "tr": "Yatak odanızdaki kalorifer",
+    "en": "The heating in your bedroom"
+  },
+  "situation": {
+    "tr": "Frau Aydın'ın yatak odası ısınmıyor. Bina yönetimi ona bir e-posta yazıyor.",
+    "en": "Frau Aydın's bedroom does not get warm. The property management sends her an e-mail."
+  },
+  "paragraphs": [
+    { "de": "Sehr geehrte Frau Aydın,", "tr": "Sayın Aydın,", "en": "Dear Ms Aydın," },
+    {
+      "de": "vielen Dank für Ihre E-Mail von gestern. Wir verstehen Ihre Beschwerde gut: Wenn es im Schlafzimmer nicht warm wird, muss das schnell repariert werden.",
+      "tr": "Dünkü e-postanız için çok teşekkür ederiz. Şikâyetinizi gayet iyi anlıyoruz: Yatak odası ısınmıyorsa bunun hemen tamir edilmesi gerekir.",
+      "en": "Thank you for your e-mail yesterday. We fully understand your complaint: if the bedroom does not get warm, this has to be fixed quickly."
+    },
+    {
+      "de": "Leider müssen wir den Termin am Donnerstag trotzdem verschieben. Unser Handwerker, Herr Lorenz, wartet noch auf ein Ersatzteil, das erst am Montag geliefert wird.",
+      "tr": "Ne yazık ki perşembe günkü randevuyu yine de ertelemek zorundayız. Ustamız Herr Lorenz hâlâ bir yedek parça bekliyor, parça ancak pazartesi günü gelecek.",
+      "en": "Unfortunately, we still have to postpone the appointment on Thursday. Our repairman, Herr Lorenz, is waiting for a spare part that will not be delivered until Monday."
+    },
+    {
+      "de": "Deshalb schlagen wir Ihnen zwei neue Termine vor: nächste Woche Dienstag zwischen 8 und 10 Uhr oder Mittwoch zwischen 15 und 17 Uhr. Bitte schreiben Sie uns bis Freitag, was Ihnen besser passt. Wenn Sie an beiden Tagen arbeiten, können Sie den Schlüssel auch einem Nachbarn geben. Dann brauchen wir aber vorher seinen Namen.",
+      "tr": "Bu yüzden size iki yeni randevu öneriyoruz: gelecek hafta salı günü saat 8 ile 10 arası ya da çarşamba günü saat 15 ile 17 arası. Hangisinin size daha uygun olduğunu lütfen cumaya kadar bize yazın. İki gün de çalışıyorsanız anahtarı bir komşunuza da bırakabilirsiniz. Ama o zaman komşunuzun adını önceden bilmemiz gerekiyor.",
+      "en": "We therefore suggest two new appointments: next week on Tuesday between 8 and 10 a.m. or on Wednesday between 3 and 5 p.m. Please write to us by Friday and tell us which suits you better. If you are working on both days, you can also give the key to a neighbour. In that case, we need the neighbour's name beforehand."
+    },
+    {
+      "de": "Bis dahin können Sie bei uns im Büro kostenlos ein kleines Heizgerät ausleihen.",
+      "tr": "O zamana kadar ofisimizden ücretsiz olarak küçük bir elektrikli ısıtıcı ödünç alabilirsiniz.",
+      "en": "Until then, you can borrow a small heater from our office free of charge."
+    },
+    {
+      "de": "Mit freundlichen Grüßen\nPetra Sommer\nHausverwaltung Lindenhof",
+      "tr": "Saygılarımla\nPetra Sommer\nLindenhof Bina Yönetimi",
+      "en": "Kind regards\nPetra Sommer\nLindenhof Property Management"
+    }
+  ],
+  "questions": [
+    {
+      "id": "termin-heizung-1",
+      "kind": "choice",
+      "de": "Warum schreibt Frau Sommer diese E-Mail?",
+      "answer": "Sie möchte einen anderen Tag für die Reparatur finden.",
+      "distractors": [
+        "Sie möchte an den Termin am Donnerstag erinnern.",
+        "Sie möchte wissen, was in der Wohnung kaputt ist."
+      ],
+      "proof": [
+        "Leider müssen wir den Termin am Donnerstag trotzdem verschieben.",
+        "Deshalb schlagen wir Ihnen zwei neue Termine vor"
+      ],
+      "explanation": {
+        "tr": "Perşembe günkü randevu erteleniyor ve Frau Sommer iki yeni gün öneriyor. Neyin bozuk olduğunu ise zaten biliyor.",
+        "en": "The appointment on Thursday is postponed, and Frau Sommer suggests two new days. She already knows what is broken."
+      }
+    },
+    {
+      "id": "termin-heizung-2",
+      "kind": "trueFalse",
+      "de": "Der Handwerker hat im Moment nicht alles, was er für die Reparatur braucht.",
+      "answer": true,
+      "proof": [
+        "Unser Handwerker, Herr Lorenz, wartet noch auf ein Ersatzteil, das erst am Montag geliefert wird."
+      ],
+      "explanation": {
+        "tr": "[wartet noch auf] parçanın henüz elinde olmadığını gösterir. [erst am Montag] “ancak pazartesi” demektir.",
+        "en": "[wartet noch auf] tells you that he does not have the part yet. [erst am Montag] means “not until Monday”."
+      }
+    },
+    {
+      "id": "termin-heizung-3",
+      "kind": "choice",
+      "de": "Was soll Frau Aydın bis Freitag machen?",
+      "answer": "Sie soll sagen, wann sie Zeit hat.",
+      "distractors": [
+        "Sie soll das Heizgerät zurückbringen.",
+        "Sie soll ihren Schlüssel ins Büro bringen."
+      ],
+      "proof": ["Bitte schreiben Sie uns bis Freitag, was Ihnen besser passt."],
+      "explanation": {
+        "tr": "[was Ihnen besser passt] burada iki randevudan hangisinin ona uyduğunu sorar. Isıtıcı ve anahtar da metinde geçiyor, ama cumayla ilgileri yok.",
+        "en": "[was Ihnen besser passt] asks which of the two appointments suits her. The heater and the key are in the text too, but they have nothing to do with Friday."
+      }
+    },
+    {
+      "id": "termin-heizung-4",
+      "kind": "trueFalse",
+      "de": "Die Reparatur ist auch möglich, wenn Frau Aydın bei der Arbeit ist.",
+      "answer": true,
+      "proof": [
+        "Wenn Sie an beiden Tagen arbeiten, können Sie den Schlüssel auch einem Nachbarn geben."
+      ],
+      "explanation": {
+        "tr": "Evde olamazsa anahtarı bir komşusuna bırakabilir. Yalnızca komşunun adını önceden bildirmesi gerekir.",
+        "en": "If she can't be there, she can leave the key with a neighbour. She only has to give the neighbour's name beforehand."
+      }
+    }
+  ],
+  "words": [
+    {
+      "de": "Beschwerde",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Beschwerden",
+      "tr": "şikâyet",
+      "en": "complaint"
+    },
+    {
+      "de": "verschieben",
+      "pos": "verb",
+      "forms": "verschob, hat verschoben",
+      "tr": "ertelemek",
+      "en": "to postpone"
+    },
+    {
+      "de": "vorschlagen",
+      "pos": "verb",
+      "forms": "schlug vor, hat vorgeschlagen",
+      "tr": "önermek",
+      "en": "to suggest"
+    },
+    {
+      "de": "Ersatzteil",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Ersatzteile",
+      "tr": "yedek parça",
+      "en": "spare part"
+    },
+    {
+      "de": "liefern",
+      "pos": "verb",
+      "forms": "lieferte, hat geliefert",
+      "tr": "teslim etmek, (siparişi) getirmek",
+      "en": "to deliver"
+    },
+    { "card": "wohnen-030" },
+    { "card": "alltag-027" }
+  ]
+}

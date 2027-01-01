@@ -1,0 +1,113 @@
+{
+  "slug": "radiotipp-fenster",
+  "kind": "listen",
+  "order": 2,
+  "status": "draft",
+  "title": { "de": "Der Tipp des Tages", "tr": "Günün önerisi", "en": "The tip of the day" },
+  "situation": {
+    "tr": "Sabah kahvaltıda radyo dinliyorsun. Sunucu evle ilgili bir öneri veriyor.",
+    "en": "You are listening to the radio at breakfast. The presenter gives a tip for your home."
+  },
+  "paragraphs": [
+    {
+      "de": "Guten Morgen, liebe Hörerinnen und Hörer! Hier ist Jana Roth mit dem Tipp des Tages.",
+      "tr": "Günaydın sevgili dinleyiciler! Ben Jana Roth, işte günün önerisi.",
+      "en": "Good morning, dear listeners! This is Jana Roth with the tip of the day."
+    },
+    {
+      "de": "Viele Menschen lassen im Winter den ganzen Tag ein Fenster ein bisschen offen. Das klingt vernünftig, und ich habe das früher auch gemacht. Aber dann wurde zuerst die Wand hinter meinem Schrank feucht, und später kam noch eine hohe Rechnung für die Heizung.",
+      "tr": "Birçok kişi kışın bütün gün bir pencereyi aralık bırakıyor. Kulağa mantıklı geliyor, eskiden ben de öyle yapıyordum. Ama sonra önce dolabımın arkasındaki duvar nemlendi, ardından bir de yüksek bir ısınma faturası geldi.",
+      "en": "Many people leave a window open a little all day in winter. That sounds sensible, and I used to do it too. But then, first, the wall behind my wardrobe got damp, and later there was a high heating bill as well."
+    },
+    {
+      "de": "Heute mache ich es anders: Ich drehe die Heizung aus und öffne morgens und abends alle Fenster ganz weit. Im Winter reichen mir fünf Minuten, im Herbst brauche ich zehn. Nur im Bad warte ich nicht bis zum Abend. Da lüfte ich immer sofort nach dem Duschen.",
+      "tr": "Artık farklı yapıyorum: Kaloriferi kapatıyor, sabah ve akşam bütün pencereleri sonuna kadar açıyorum. Kışın beş dakika bana yetiyor, sonbaharda on dakika gerekiyor. Yalnızca banyoda akşamı beklemiyorum. Orayı her zaman duştan hemen sonra havalandırıyorum.",
+      "en": "Now I do it differently: I turn off the heating and open all the windows wide in the morning and in the evening. In winter, five minutes are enough for me, in autumn I need ten. Only in the bathroom do I not wait until the evening. There, I always air straight after a shower."
+    },
+    {
+      "de": "So spare ich Geld, und meine Wände bleiben trocken. Probieren Sie es aus! Bis morgen!",
+      "tr": "Böylece hem tasarruf ediyorum hem de duvarlarım kuru kalıyor. Siz de deneyin! Yarın görüşmek üzere!",
+      "en": "This way, I save money and my walls stay dry. Try it out! Until tomorrow!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "radiotipp-fenster-1",
+      "kind": "choice",
+      "de": "Was erzählt Jana Roth in ihrem Tipp?",
+      "answer": "Was sie früher falsch gemacht hat und heute anders macht",
+      "distractors": [
+        "Warum sie eine neue Heizung gekauft hat und was sie kostet",
+        "Wie sie eine bessere Wohnung gesucht und gefunden hat"
+      ],
+      "proof": ["ich habe das früher auch gemacht", "Heute mache ich es anders"],
+      "explanation": {
+        "tr": "[früher] ve [heute] öneriyi ikiye ayırır: önce eski hatası, sonra yeni yöntemi. Kaloriferden ve evinden söz ediyor, ama yeni bir şey aldığını ya da taşındığını söylemiyor.",
+        "en": "[früher] and [heute] divide the tip into two parts: first her old mistake, then her new way. She mentions the heating and her home, but not that she bought anything or moved."
+      }
+    },
+    {
+      "id": "radiotipp-fenster-2",
+      "kind": "choice",
+      "de": "Welches Problem hatte Jana Roth zuerst?",
+      "answer": "Eine Wand war nicht mehr trocken.",
+      "distractors": [
+        "Sie musste viel für die Heizung bezahlen.",
+        "Ihr Schrank ist kaputtgegangen."
+      ],
+      "proof": [
+        "Aber dann wurde zuerst die Wand hinter meinem Schrank feucht, und später kam noch eine hohe Rechnung für die Heizung."
+      ],
+      "explanation": {
+        "tr": "[zuerst] ve [später] sırayı gösterir: önce nemli duvar, sonra yüksek fatura. Dolap yalnızca duvarın yerini anlatmak için geçiyor.",
+        "en": "[zuerst] and [später] give the order: first the damp wall, then the high bill. The wardrobe is only mentioned to say which wall it was."
+      }
+    },
+    {
+      "id": "radiotipp-fenster-3",
+      "kind": "trueFalse",
+      "de": "Jana Roth lüftet im Winter länger als im Herbst.",
+      "answer": false,
+      "proof": ["Im Winter reichen mir fünf Minuten, im Herbst brauche ich zehn."],
+      "explanation": {
+        "tr": "Tam tersi: kışın beş dakika, sonbaharda on dakika. [zehn] kelimesinden sonra [Minuten] tekrar söylenmiyor.",
+        "en": "It is the other way round: five minutes in winter, ten in autumn. After [zehn], the word [Minuten] is not repeated."
+      }
+    },
+    {
+      "id": "radiotipp-fenster-4",
+      "kind": "trueFalse",
+      "de": "Im Bad öffnet sie das Fenster nur morgens und abends.",
+      "answer": false,
+      "proof": [
+        "Nur im Bad warte ich nicht bis zum Abend. Da lüfte ich immer sofort nach dem Duschen."
+      ],
+      "explanation": {
+        "tr": "Banyo istisnadır: Orayı her duştan hemen sonra havalandırıyor. Sabah ve akşam kuralı öbür odalar için.",
+        "en": "The bathroom is the exception: she airs it straight after every shower. Morning and evening is the rule for the other rooms."
+      }
+    }
+  ],
+  "words": [
+    { "card": "wohnen-034" },
+    { "card": "meinung-032" },
+    { "card": "einkaufen-015" },
+    { "card": "umwelt-027" },
+    { "de": "feucht", "pos": "adj", "tr": "nemli", "en": "damp" },
+    {
+      "de": "reichen",
+      "pos": "verb",
+      "forms": "reichte, hat gereicht",
+      "tr": "yetmek, yeterli olmak",
+      "en": "to be enough"
+    },
+    {
+      "de": "Wand",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wände",
+      "tr": "duvar",
+      "en": "wall"
+    }
+  ]
+}
