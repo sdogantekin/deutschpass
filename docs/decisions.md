@@ -1711,3 +1711,211 @@ Format for each entry: Context, Decision, Consequences, Date.
   - One preview picture per language, made by `scripts/preview-image.ts` from the texts of the app.
 - Consequences: The legal pages are in the sitemap, so they must be filled in before launch (M4-07). Real link previews can be tried only on the live domain.
 - Date: 2026-12-25 (frontend-dev, orchestrator)
+
+## D76: The app for iPhone and Android
+
+**[try]** marks what the architect could not run or look up (no shell, no internet). The developer tries these points first, in the order of part 8. "Seen" means read in the installed packages of Rabbit Hole (Expo 57) or of this repository.
+
+- Context: M5. The human decided on 2026-12-31: one Expo project for both systems with its own screens, sharing `content/` and the logic with the site. The site must not change for its visitors.
+
+### 1. Structure and shared code
+
+- Decision: `mobile/` is a project of its own, with its own `package.json`, lockfile, and `node_modules`. It imports the shared files directly, for example `../../src/b1/srs`. **No npm workspaces:** they would put the packages of both into one lockfile and one folder, and change the install of the site on Vercel. No copied files, no package for the shared code.
+
+  ```
+  mobile/
+    app.config.ts  eas.json  metro.config.js  babel.config.js  tsconfig.json
+    eslint.config.js  jest.config.js  package.json  package-lock.json  .gitignore
+    assets/        icon, Android icon, splash picture (made from the icon of the site)
+    app/           screens (Expo Router), see part 4
+    src/           components, theme.ts; only for the app
+    tests/
+  src/**/*.native.ts   counterparts of shared files, see part 2
+  ```
+
+- **Metro** watches only the three shared folders, so never the `node_modules` of the site. Packages that a shared file imports are looked up from `mobile/`:
+
+  ```js
+  // mobile/metro.config.js
+  const path = require("node:path");
+  const { getDefaultConfig } = require("expo/metro-config");
+
+  const shared = ["src", "content", "public/images/questions"].map((folder) =>
+    path.resolve(__dirname, "..", folder),
+  );
+  const config = getDefaultConfig(__dirname);
+  config.watchFolders = [...config.watchFolders, ...shared];
+
+  // Shared files must get the packages of the app, above all its one React.
+  config.resolver.resolveRequest = (context, name, platform) => {
+    const isShared = shared.some((folder) =>
+      context.originModulePath.startsWith(folder + path.sep),
+    );
+    const isPackage = !name.startsWith(".") && !path.isAbsolute(name);
+    const from =
+      isShared && isPackage
+        ? { ...context, originModulePath: path.join(__dirname, "package.json") }
+        : context;
+    return context.resolveRequest(from, name, platform);
+  };
+  module.exports = config;
+  ```
+
+- **One React:** the app has 19.2.3 from Expo 57, the site 19.3. CI installs only `mobile/` in the job of the app, so a bundle that needs a package of the site cannot be built there.
+- **TypeScript** in `mobile/`: extends `expo/tsconfig.base`, `strict`, `allowImportingTsExtensions`, `moduleSuffixes: [".native", ""]` (so that it reads the counterparts, like Metro), and `paths` for the packages that shared files import: `react` to `./node_modules/@types/react`, and `i18next`, `expo-localization`, `expo-sqlite/*` to `./node_modules`. **[try]** with the `node_modules` of the site moved away.
+- **Build in the Expo cloud:** EAS packs the whole git repository, not only the folder in which it is started, so `src/` and `content/` come along **[try: first build]**. Run `eas build` in `mobile/`. No `.easignore`: it would replace all `.gitignore` files. If files are missing, look at the package with `eas build:inspect --stage archive`.
+- **The tools of the site stay out of `mobile/`:**
+
+  | Tool | Change |
+  |---|---|
+  | Tailwind | `@source not "../mobile";` in `src/app.css`. It searches the whole repository for class names, so words in the app could add CSS to the site. Also `@source not "./**/*.native.ts";` |
+  | ESLint | `"mobile"` in `globalIgnores`. The `*.native.ts` files in `src` are checked by the ESLint of the site |
+  | tsc | `"exclude": ["**/*.native.ts"]`, because their packages are only in `mobile/`. `mobile/` is not in `include` |
+  | Vitest, Vite | none: tests only from `tests/`, and Vite does not know `.native` |
+  | Vercel | `mobile` in `.vercelignore` |
+  | Git | `mobile/.gitignore`: `.expo`, `ios`, `android`, `dist`, `expo-env.d.ts`. The folders `ios` and `android` are made by Expo and never edited |
+
+### 2. What is shared, file by file
+
+- Decision: Where a file needs the browser, a counterpart with the same exports stands beside it as `name.native.ts`. Metro takes it, Vite does not. This is the usual way in React Native (seen in Metro). The part that differs is moved into a small file first, so that the rules exist only once.
+
+  | File in `src/` | In the app |
+  |---|---|
+  | `b1/`: `actions`, `card`, `card-session`, `daily`, `game`, `game-session`, `selection`, `session-view`, `srs`, `start-session`, `stats`, `tip`, `tip-answer`, `tip-progress`, `tip-session` | as it is |
+  | `citizenship/`: all except `use-remaining-seconds` | as it is, also `catalog` with its `import()` of JSON **[try]** |
+  | `progress/`: `progress`, `backup`, `index` | as it is |
+  | `lib/`: `celebration`, `day`, `format-time`, `path`, `shuffle`, `site`, `store`; `i18n/language`; `analytics/events`; `components/offer-text` | as it is. From `i18n/language` only `LANGUAGES`, `Language`, and `detectLanguage` |
+  | `b1/decks`, `b1/tips` | shared after a change: `import.meta.glob` moves to the new `b1/deck-files.ts` (`DECK_FILES: DeckFile[]`) and `b1/tip-files.ts` (`TIP_FILES: Tip[]`). `.native`: `require.context("../../content/b1/decks", false, /\.json$/)`, so a new file still appears without a change in code |
+  | `content-facts` | shared after a change: `__CONTENT_FACTS__` moves to the new `content-facts-data.ts` (`CONTENT_FACTS: ContentFacts`), and `FACTS` is that object. `.native` computes it at the start from the same content |
+  | `scripts/content-facts.ts` | the pure part moves to the new `src/summarize-content.ts`: `summarizeContent(questions, decks, tips): ContentFacts` and `compareTips`. The script and `content-facts-data.native.ts` use it. It imports with the ending `.ts`, like the scripts. The script still exports `compareTips` |
+  | `progress/storage` | `.native`, see part 3 |
+  | `i18n/index` | shared after a change: the i18next instance, its types, and `getT` move to the new `i18n/texts.ts`. `index.ts` keeps `useT` with the address and passes on `getT`. `index.native.ts` has `getT`, `useT`, `useLanguage(): Language`, `setLanguage(language)` |
+  | `citizenship/use-remaining-seconds`, `lib/use-today` | shared after a change: the `visibilitychange` listener moves to the new `lib/on-visibility-change.ts`, `onVisibilityChange(listener): () => void`. `.native` uses `AppState`. `window.setTimeout` exists in React Native |
+  | `analytics/index` | `.native`: `track()` with the same types that does nothing. So shared files may call it. `send` is not in the app |
+  | `lib/menu`, `change-and-focus`, `double-click`, `offline`, `page-meta`, `start-request`, `turn`, `use-page-focus`, `use-pending-links`, `visit`, `routes.ts`, all `.tsx` | not in the app. Instead of a start request, the tap starts the session (`startSession`) and then opens the screen |
+
+- Each `onVisibilityChange` call must add its own listener, as today (see the comment in `use-today.ts`). `test-layout.tsx` may stay as it is.
+- `createStore` and `useSyncExternalStore` work unchanged. `useProgress()` and `useToday()` never return `null` in the app, but the type stays.
+- The app keeps all content in its bundle, so it always works offline. New content needs a new version in the stores. Updates over the air are not part of M5.
+
+### 3. Progress on the phone
+
+- Decision: **`expo-sqlite/kv-store`**, with its synchronous calls `getItemSync` and `setItemSync` **[try: names and behavior in Expo 57]**. `storage.native.ts` has the same three functions as `storage.ts` and the same two keys. `onOtherTabChange` does nothing. Nothing else changes: same JSON, version 4, same steps for old versions, same rules for damaged, newer, and unsaved data, because they are in `index.ts` and `progress.ts`.
+- **Closed right after a change:** `setItemSync` returns only after the change is in the database. So an answer that is visible is also saved, even if the system ends the app at once. There is no queue and no "save when leaving". Only a phone that loses power in that moment could lose the last change, never the whole file.
+- **First screen:** it reads in the first render, without a loading screen. The mark in the page head (D47) is not needed.
+- **Not chosen:** AsyncStorage. It needs loading before the first screen, a queue for writing, and a second version of the rules in `index.ts`, and the last change could be lost. The `localStorage` that `expo-sqlite` can add: it would hide where data goes, and `storage.ts` would still fail at `window.addEventListener`.
+- **Backup:** `backup.ts` is shared, so a file of the site loads in the app and the other way round. Saving: write the file to the cache folder, then the share sheet. Loading: the file picker, size check with `MAX_BACKUP_BYTES`, then the dialog of D72 with the same rules, also undo.
+- **Later versions:** when the saved shape changes, people with an old app cannot load a file of the newer site. The app says "Update the app". So release the app first, or together with the site.
+- **Copy by the system:** iCloud and Google can copy the data of the app to the account of the user. We keep that, because it brings the progress to a new phone. The privacy text must say so (human).
+
+### 4. Screens and texts
+
+- Decision: Expo Router with its JavaScript tabs, as in Rabbit Hole. The native tabs are still called "unstable" (seen).
+
+  ```
+  app/_layout.tsx               Stack
+  app/(tabs)/_layout.tsx        four tabs, each with its own Stack
+  app/(tabs)/(home)/index
+  app/(tabs)/test/index, results, review
+  app/(tabs)/b1/index, lessons
+  app/(tabs)/progress/index
+  app/exam, practice, study, mixed, game, cards/[deckId], lesson/[slug]
+  app/about, impressum, datenschutz
+  ```
+
+- **Tabs hidden** where the user works through something, as in `menu.ts`: these screens lie above the tabs. One difference: About and the legal pages also lie above them, because they belong to no tab and have a normal way back. `menu.ts` is not used, because the folders decide.
+- **Way back:** the back button of the system header, the swipe on iPhones, and the back key of Android. They lead to where the user came from, not always to the page above (D52). A running exam goes on when the user leaves, as on the site. After the exam the results replace it: back leads to the page of the test, never into the finished exam **[try: `dismissTo`]**. A screen opened in another tab must have the first screen of that tab below it **[try: `withAnchor`]**.
+- **Exam time** (D22): the check in `test-layout.tsx` gets one counterpart in the top layout, because screens of other tabs stay alive.
+- **Texts:** the same `tr.json` and `en.json`. Plural forms work without `Intl.PluralRules`: i18next then uses "one" for 1 and "other" for the rest, right for both languages (seen). Dates need `Intl.DateTimeFormat` **[try on Android]**.
+- **Language:** saved choice, else Turkish if the first language of the phone is Turkish, else English (`detectLanguage(saved, "", languageTag)`). Key `deutschpass.uiLanguage`. "TR | EN" stands in the header of the four start screens. `CFBundleLocalizations: ["en", "tr"]`, so that dialogs of iOS are in the language of the phone.
+- **What does not fit** gets a text in a new part `app` of both files. The site carries them too, about 1 KB, but never shows them:
+
+  | Text | Problem |
+  |---|---|
+  | `storageNotice.unsaved`, `.newer` | "in this browser", "reload the page". New: "on this phone", "update the app" |
+  | `catalog.error`, `catalog.reload` | internet, "reload". New: "close and open the app again", no button |
+  | `pages.exam.facts.time` | "if you close the page". New: "if you close the app" |
+  | `pages.progress.backup.newer` | "Reload the page". New: "update the app" |
+  | `pages.tip.copyFailed` | the app cannot select the sentence. New: "Copying did not work." |
+  | `pages.impressum`, `pages.datenschutz` | legal, **only the human**. See the questions |
+  | `skipLink`, `path`, all `title` and `description` of pages, `languageRedirect`, `notFound` | not needed |
+
+  `pages.exam.broken` and `pages.about` fit. Each screen task also looks for "page", "browser", "sayfa", and "tarayıcı" in the texts it uses.
+- The independence note stands at the end of the four start screens, like the footer, and both notes on About.
+
+### 5. Look
+
+- Decision: `StyleSheet` of React Native and one file `mobile/src/theme.ts`. **Without NativeWind:** version 4 needs Tailwind 3 and the site has 4, so classes could not be shared, and the screens are new anyway.
+- `app.css` stays the source of the colors. `theme.ts` repeats the colors for light and dark, and those of the dark box, under the same names. A test reads `app.css` and fails if a value differs. `useTheme()` returns the colors for `useColorScheme()`.
+- Sizes: 1rem is 16. Tap areas at least 48 high. Font of the system, as on the site, so no font files.
+- `userInterfaceStyle: "automatic"`. Android needs `expo-system-ui` for it (seen).
+- **Large text:** the text size of the phone always counts, `allowFontScaling` is never off. No fixed heights for boxes with text, every screen scrolls, rows may wrap. Only the names of the tabs stop at 1.3 times, because four must fit beside each other. Check at 200% and with the largest size of iOS, at a width of 320.
+- `orientation: "portrait"`, `supportsTablet: false`.
+
+### 6. Packages
+
+Versions from `npx expo install`, Expo 57 as in Rabbit Hole. These are all for M5-02:
+
+| Package | Reason |
+|---|---|
+| `expo` ~57.0, `react` 19.2.3, `react-native` 0.86.3 | the base |
+| `expo-router`, with `expo-constants`, `expo-linking`, `react-native-screens`, `react-native-safe-area-context` | screens and tabs; the other four are required by it |
+| `expo-splash-screen`, `expo-status-bar` | start picture; readable status bar in light and dark |
+| `expo-system-ui` | dark mode on Android |
+| `expo-localization` | language of the phone |
+| `expo-sqlite` | saved progress and language |
+| `react-native-svg` | icons of the tabs, later deck pictures and charts, from the drawings of the site |
+| `i18next`, same version as the site | texts |
+| dev: `typescript`, `@types/react`, `eslint`, `eslint-config-expo` | checks |
+| dev: `jest`, `jest-expo`, `@types/jest`, `@testing-library/react-native` | tests. They may ask for `@react-native/jest-preset` and a test renderer **[try]** |
+
+Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-picker` (M5-03); `expo-image` only if the `Image` of React Native cannot show WebP on both systems (M5-04); `expo-clipboard` (M5-05); `expo-notifications` (M5-07). Not needed: `react-native-reanimated` and `react-native-gesture-handler` (optional for the router, seen; `Animated` is enough), NativeWind, Zustand, AsyncStorage, `expo-font`, Firebase.
+
+### 7. Tests and gates
+
+- The tests of the shared logic stay in `tests/` and run with Vitest, only once. The app tests what is different: the counterparts, the theme, the screens.
+- In `mobile/`:
+
+  | Command | Checks |
+  |---|---|
+  | `npm run lint` | ESLint for `mobile/` |
+  | `npm run typecheck` | `tsc --noEmit`, also the `*.native.ts` files |
+  | `npm run test` | Jest with `jest-expo` |
+  | `npm run bundle` | `expo export --platform ios --platform android`: Metro finds all files, with one React |
+
+- **CI:** a second job "App gates" beside the one of the site. It runs `npm ci` **only in `mobile/`** and then the four commands. Node from `.nvmrc`. Native builds do not run in CI.
+- **Jest** does not know `require.context` **[try]**. The tests replace `deck-files` and `tip-files` by a version that reads the folders with `fs`. That the real ones work is checked on both systems in M5-02. `moduleNameMapper` sends `react` and `i18next` of shared files to `mobile/node_modules`.
+- A change in `src/` or `content/` needs the gates of both.
+
+### 8. Order and limits
+
+**M5-02, empty app.** Two commits, so that a mistake on the site is easy to find.
+
+1. Seams in the site. Files: the new and changed ones of part 2 without `.native`, `scripts/content-facts.ts`, `app.css`, `eslint.config.js`, `tsconfig.json`, `.vercelignore`. Existing tests stay unchanged. Done when:
+   - all gates of the site are green;
+   - a build before and after has the same pages and the same CSS, apart from the hashes in file names.
+2. The app. Files: `mobile/`, `src/**/*.native.ts`, the part `app` in `tr.json` and `en.json`, `ci.yml`, `README.md`. `storage.native.ts` belongs here, because the language needs the same storage. Done when:
+   - it runs on iPhone and Android, with four tabs, header, "TR | EN", light and dark;
+   - each start screen shows its heading, and one number that proves the sharing: questions, words, lessons. The numbers are the same as in `FACTS` on the site;
+   - the first start follows the language of the phone, and the choice survives a restart;
+   - 200% text and a width of 320 work;
+   - tests: theme like `app.css`, facts like `defineContentFacts()`, language, storage counterpart;
+   - the four commands of the app pass in CI, and those of the site stay green.
+
+   Try first, before any design: (a) a shared file with `react` in the bundle, (b) `require.context` outside `mobile/`, also in a release build, (c) `getItemSync` and `setItemSync`, (d) Jest with a shared file, (e) a picture from `public/images/questions` in a release build on Android.
+   - If (b) fails: a script writes an import list into `deck-files.native.ts` and `tip-files.native.ts`, and a test compares it with the folders.
+   - If (e) fails: a script copies the pictures into `mobile/assets/` before the build.
+   - If (c) fails: stop and ask the architect.
+
+**M5-03, progress and backup.** Files: `mobile/app/(tabs)/progress/`, `mobile/src/`, `mobile/tests/`, the part `app` of the texts, `mobile/package.json`. Not `progress.ts`, `index.ts`, or `backup.ts`. Done when:
+   - the saved files of versions 1 to 4 in `tests/fixtures/` load in the app; damaged data is kept under the second key before the first write; newer data is never written over;
+   - a change, then ending the app at once, and the change is there, on both systems;
+   - a backup of the live site loads in the app, and one of the app on the site, with the same numbers on both; checked by hand on both systems and in a test;
+   - broken, foreign, and too large files change nothing; dialog, undo, and the running exam as in D72;
+   - closing the share sheet or the file picker does nothing.
+
+   What can go wrong: the share sheet of Android may have no "save on this phone" **[try]**. Then `expo-file-system` lets the user choose a folder. Some Android apps give JSON files another type, so the picker accepts all types and `readBackup` decides.
+
+- Consequences: Replaces "No native mobile apps" in `requirements.md`. Two React versions are in the repository, but one per product. Who changes a shared file must think of both, and CI tells them. The app starts with all content in memory; if the start on an older Android phone is slow, compute the facts while building.
+- Open for the human: privacy page and legal notice for the apps (copies by iCloud and Google, no hosting by Vercel in the app, later the reminder); analytics in the apps. For analytics, these would be needed: the yes of the human, the privacy page, the privacy answers of both stores, a way to tell app and site apart in `docs/tracking-plan.md`, what counts as a visit in an app that stays open, and a random number without `crypto.randomUUID`.
+- Date: 2027-01-01 (architect; kind of app: human, 2026-12-31)

@@ -407,7 +407,7 @@ Questions to the human:
 
 Not in M4: 1,000 words, lessons on Lesen, Hören, and the exam day, accounts, audio.
 
-## M5: Apps for iPhone and Android (plan of 2026-12-31, waits for approval)
+## M5: Apps for iPhone and Android (plan of 2026-12-31, approved 2027-01-01)
 
 Decision of the human (2026-12-31): one Expo (React Native) project for both, with app screens of its own, like the human's app Rabbit Hole. Not chosen: Swift and Kotlin (every change three times), the site inside an app (the first plan of 2026-12-27; Apple may refuse it). Changes the scope: `requirements.md` says "No native mobile apps".
 
@@ -415,8 +415,8 @@ Shared with the site: `content/` and the logic without a browser (about 2,900 li
 
 | ID | Task | Owner | Status | Rounds | Acceptance criteria |
 |----|------|-------|--------|--------|---------------------|
-| M5-01 | Structure, storage, sharing of code, list of packages | `architect` | PLANNED | 0 | Decision in `docs/decisions.md`; same shape of saved progress as the site (version 4) |
-| M5-02 | Empty app with the four tabs, TR and EN, light and dark, fonts and colors | `frontend-dev` | PLANNED | 0 | Runs on both systems; gates of the site stay green; the app has its own gates in CI |
+| M5-01 | Structure, storage, sharing of code, list of packages | `architect` | DONE | 0 | Decision in `docs/decisions.md`; same shape of saved progress as the site (version 4) |
+| M5-02 | Empty app with the four tabs, TR and EN, light and dark, fonts and colors | `frontend-dev` | IN PROGRESS | 0 | Runs on both systems; gates of the site stay green; the app has its own gates in CI |
 | M5-03 | Progress on the phone, backup from and to the site | `frontend-dev` | PLANNED | 0 | A backup of the site loads in the app and the other way round |
 | M5-04 | Citizenship test: practice, reading, exam, results, review | `frontend-dev` | PLANNED | 0 | Same rules as the site: 33 questions, 17 to pass, timer goes on in the background |
 | M5-05 | B1: decks, mixed deck, word game, mini lessons | `frontend-dev` | PLANNED | 0 | Same rules as the site: due dates and daily limits |
