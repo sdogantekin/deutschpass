@@ -670,6 +670,8 @@
       "listen": "Listen",
       "stop": "Stop",
       "slower": "Slower",
+      "length": "About {{seconds}} sec",
+      "lengthName": "About {{seconds}} seconds",
       "missing": "Your phone has no German voice, so the listening texts cannot be opened."
     },
     "texts": {

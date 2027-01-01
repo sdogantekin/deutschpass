@@ -7,6 +7,8 @@ type Options = {
   rate: number;
   language: string;
   useApplicationAudioSession: boolean;
+  onStart: () => void;
+  onBoundary: (word: { charIndex: number }) => void;
   onDone: () => void;
   onStopped: () => void;
   onError: () => void;

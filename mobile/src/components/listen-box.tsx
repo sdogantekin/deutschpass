@@ -6,6 +6,7 @@ import { play, silence, useGermanVoice, useIsPlaying } from "../speech";
 import { Box } from "./box";
 import { Button } from "./button";
 import { CheckBox } from "./check-box";
+import { ListenTime } from "./listen-time";
 import { Paragraph } from "./paragraph";
 
 /** Plays a text as often as the user wants. "isMain": it is the next thing to do. */
@@ -27,7 +28,8 @@ export function ListenBox({
   const isPlaying = useIsPlaying(slug);
   if (voice === null) return <Paragraph>{t("app.voice.missing")}</Paragraph>;
 
-  const start = (slowly: boolean) => play(slug, paragraphs.map(({ de }) => de).join("\n"), slowly);
+  const text = paragraphs.map(({ de }) => de).join("\n");
+  const start = (slowly: boolean) => play(slug, text, slowly);
 
   function handlePress() {
     if (isPlaying) return silence();
@@ -38,6 +40,7 @@ export function ListenBox({
   function handleSlow() {
     onSlow(!isSlow);
     if (isPlaying) start(!isSlow); // the speed of a running voice cannot change
+    else silence(); // the time after the end was the one of the other speed
   }
 
   return (
@@ -49,6 +52,7 @@ export function ListenBox({
       >
         {t(isPlaying ? "app.voice.stop" : "app.voice.listen")}
       </Button>
+      <ListenTime id={slug} text={text} isSlow={isSlow} />
       <View style={styles.speed}>
         <CheckBox label={t("app.voice.slower")} checked={isSlow} onPress={handleSlow} />
       </View>

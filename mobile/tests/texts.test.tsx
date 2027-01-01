@@ -1,4 +1,4 @@
-import { act } from "@testing-library/react-native";
+import { act, within } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { renderRouter, screen } from "expo-router/testing-library";
 import { AccessibilityInfo, AppState } from "react-native";
@@ -237,6 +237,89 @@ test.each([0, listening.questions.length])(
     button("Listen");
   },
 );
+
+describe("the time of a recording", () => {
+  const text = wholeText(listening);
+  const expected = text.length * 62; // jest-expo is an iPhone
+  const time = () => screen.getByLabelText(/^About \d+ seconds$/);
+  const numbers = () => within(time()).getByText(/\d/).props.children as string;
+  const seconds = (shown: string) => {
+    const [minutes, rest] = shown.split(":").map(Number);
+    return minutes * 60 + rest;
+  };
+
+
+  test("the length, then where the voice is, and at the end the real length", async () => {
+    await open(`/text/${listening.slug}`);
+    expect(numbers()).toBe(`About ${Math.round(expected / 5000) * 5} sec`);
+    await press(button("Listen"));
+    expect(numbers()).toMatch(/^0:00 \/ 0:\d\d$/); // the phone has not begun
+    await wait(3000);
+    expect(numbers()).toMatch(/^0:00 \//);
+
+    // A voice that needs a fifth more time than expected.
+    const real = expected * 1.2;
+    await act(() => lastOptions().onStart());
+    for (let at = 250; at < real; at += 250) {
+      await act(() => {
+        lastOptions().onBoundary({ charIndex: Math.floor((text.length * at) / real) });
+        jest.advanceTimersByTime(250);
+      });
+      const [passed, length] = numbers().split(" / ").map(seconds);
+      expect(passed).toBe(Math.floor(at / 1000));
+      expect(passed).toBeLessThanOrEqual(length);
+    }
+    await act(() => lastOptions().onDone());
+    const [passed, length] = numbers().split(" / ");
+    expect(passed).toBe(length);
+    expect(Math.abs(seconds(length) - real / 1000)).toBeLessThan(1);
+    button("Listen");
+    await wait(5000);
+    expect(numbers()).toBe(`${passed} / ${length}`);
+
+    // Now the length is known.
+    await press(button("Listen"));
+    expect(numbers()).toBe(`0:00 / ${length}`);
+    expect(screen.getByLabelText(`About ${Math.round(real / 5000) * 5} seconds`)).toBeTruthy();
+  });
+
+  test("stop and another speed go back to the start", async () => {
+    await open(`/text/${listening.slug}`);
+    await press(screen.getByRole("checkbox", { name: "Slower" }));
+    const slow = `About ${Math.round((expected * 1.1) / 5000) * 5} sec`;
+    expect(numbers()).toBe(slow);
+    await press(button("Listen"));
+    await act(() => lastOptions().onStart());
+    await wait(4000);
+    expect(numbers()).toMatch(/^0:04 \//);
+    await press(button("Stop"));
+    expect(numbers()).toBe(slow);
+
+    await press(button("Listen"));
+    await act(() => lastOptions().onStart());
+    await wait(4000);
+    await press(screen.getByRole("checkbox", { name: "Slower" }));
+    expect(numbers()).toMatch(/^0:00 \//);
+    await act(() => lastOptions().onStart());
+    await act(() => lastOptions().onDone());
+    await press(screen.getByRole("checkbox", { name: "Slower" }));
+    expect(numbers()).toBe(slow); // not the end of the other speed
+  });
+
+  test("it goes on with the next question, and a screen reader hears nothing of it", async () => {
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibilityWithOptions");
+    await open(`/text/${listening.slug}`);
+    await press(button("Listen"));
+    await act(() => lastOptions().onStart());
+    await wait(3000);
+    const name = time().props["aria-label"] ?? time().props.accessibilityLabel;
+    await press(start());
+    await wait(3000);
+    expect(numbers()).toMatch(/^0:0[67] \//);
+    expect(time().props["aria-label"] ?? time().props.accessibilityLabel).toBe(name);
+    expect(announce).not.toHaveBeenCalled();
+  });
+});
 
 test("listening with a screen reader: silent with each question", async () => {
   const reader = jest.spyOn(screenReader, "isScreenReaderOn").mockReturnValue(true);

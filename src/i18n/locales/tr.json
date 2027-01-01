@@ -670,6 +670,8 @@
       "listen": "Dinle",
       "stop": "Durdur",
       "slower": "Daha yavaş",
+      "length": "Yaklaşık {{seconds}} sn",
+      "lengthName": "Yaklaşık {{seconds}} saniye",
       "missing": "Telefonunda Almanca ses yok, bu yüzden dinleme metinleri açılamıyor."
     },
     "texts": {
