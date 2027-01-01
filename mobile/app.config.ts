@@ -24,8 +24,33 @@ const config: ExpoConfig = {
       foregroundImage: "./assets/android-icon-foreground.png",
       backgroundColor: "#fdfcf9",
     },
-    // expo-notifications brings it, for messages from a server. The reminder needs none (P27).
-    blockedPermissions: ["com.google.android.c2dm.permission.RECEIVE"],
+    // The template and the packages bring them, but the app does not use them.
+    blockedPermissions: [
+      // For messages from a server. The reminder needs none (P27).
+      "com.google.android.c2dm.permission.RECEIVE",
+      // A backup goes through the share sheet and the file picker of the phone.
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      // For the error window of React Native. Debug builds add it again themselves.
+      "android.permission.SYSTEM_ALERT_WINDOW",
+      // For a number on the icon of the app, which expo-notifications could show.
+      "android.permission.READ_APP_BADGE",
+      "com.anddoes.launcher.permission.UPDATE_COUNT",
+      "com.htc.launcher.permission.READ_SETTINGS",
+      "com.htc.launcher.permission.UPDATE_SHORTCUT",
+      "com.huawei.android.launcher.permission.CHANGE_BADGE",
+      "com.huawei.android.launcher.permission.READ_SETTINGS",
+      "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+      "com.majeur.launcher.permission.UPDATE_BADGE",
+      "com.oppo.launcher.permission.READ_SETTINGS",
+      "com.oppo.launcher.permission.WRITE_SETTINGS",
+      "com.sec.android.provider.badge.permission.READ",
+      "com.sec.android.provider.badge.permission.WRITE",
+      "com.sonyericsson.home.permission.BROADCAST_BADGE",
+      "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+      "me.everything.badger.permission.BADGE_COUNT_READ",
+      "me.everything.badger.permission.BADGE_COUNT_WRITE",
+    ],
   },
   // The paths in tsconfig.json are only for types. Metro has its own way (metro.config.js).
   experiments: { tsconfigPaths: false },

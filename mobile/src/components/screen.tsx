@@ -1,10 +1,19 @@
 import { BottomTabBarHeightContext } from "expo-router/js-tabs";
 import { useContext, type ReactNode } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ScrollArea } from "../scroll";
 import { useTheme } from "../theme";
 import { StorageNotice } from "./storage-notice";
+
+const BAR_ROOM = 12; // above and below the buttons
+
+/**
+ * The home indicator of an iPhone is a thin line, so its inset is room enough. On Android the
+ * buttons of the system fill the whole inset, and a gesture bar most of it.
+ */
+const roomBelow = (inset: number) =>
+  Platform.OS === "ios" ? Math.max(inset, BAR_ROOM) : inset + BAR_ROOM;
 
 // Of the screen, at the normal text size.
 const MIN_HEIGHT = 300;
@@ -55,9 +64,10 @@ export function Screen({
       </ScrollArea>
       {isBarBelow && (
         <View
+          testID="bar"
           style={[
             styles.bar,
-            { paddingBottom: Math.max(bottom, 12), backgroundColor: page, borderColor: line },
+            { paddingBottom: roomBelow(bottom), backgroundColor: page, borderColor: line },
           ]}
         >
           {bar}
@@ -71,5 +81,5 @@ const styles = StyleSheet.create({
   content: { gap: 20, paddingHorizontal: 16, paddingTop: 16 },
   fills: { flexGrow: 1 },
   top: { paddingHorizontal: 16, borderBottomWidth: 1 },
-  bar: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1 },
+  bar: { paddingHorizontal: 16, paddingTop: BAR_ROOM, borderTopWidth: 1 },
 });

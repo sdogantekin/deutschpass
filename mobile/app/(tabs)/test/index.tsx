@@ -27,7 +27,11 @@ export default function CitizenshipTest() {
   const wrong = progress ? countWrong(progress) : 0;
 
   return (
-    <StartScreen heading={t("pages.test.heading")} german={t("pages.test.german")}>
+    <StartScreen
+      heading={t("pages.test.heading")}
+      german={t("pages.test.german")}
+      footer="note"
+    >
       <PracticeBox />
       {/* Next to the exam, which needs it. Practice works without (D52). */}
       <StateLine />

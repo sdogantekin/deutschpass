@@ -53,24 +53,26 @@ test.each(LANGUAGES)("both notices and the source (%s)", async (language) => {
   expect(openUrl).toHaveBeenLastCalledWith(CATALOG_URL);
 });
 
-const starts = ["/", "/test", "/b1", "/progress"];
 const pages = [
   ["About", "/about"],
   ["Legal notice (Impressum)", "/imprint"],
   ["Privacy (Datenschutz)", "/privacy"],
 ];
-test.each(starts.flatMap((start) => pages.map((page) => [start, ...page])))(
-  "%s has the way to %s, and back",
-  async (path, name, page) => {
-    setLanguage("en");
-    const app = await open(path);
-    screen.getByText(getT("en")("disclaimers.independence"));
-    await press(button(name));
-    expect(app.getPathname()).toBe(page);
-    await act(() => router.back());
-    expect(app.getPathname()).toBe(path);
-  },
-);
+test.each(pages)("Home has the way to %s, and back", async (name, page) => {
+  setLanguage("en");
+  const app = await open("/");
+  screen.getByText(getT("en")("disclaimers.independence"));
+  await press(button(name));
+  expect(app.getPathname()).toBe(page);
+  await act(() => router.back());
+  expect(app.getPathname()).toBe("/");
+});
+
+test.each(["/test", "/b1", "/progress"])("%s does not have these links (D78)", async (path) => {
+  setLanguage("en");
+  await open(path);
+  for (const [name] of pages) expect(screen.queryByRole("button", { name })).toBeNull();
+});
 
 describe.each(LANGUAGES)("the legal screens (%s)", (language) => {
   const texts = { en, tr }[language].app;

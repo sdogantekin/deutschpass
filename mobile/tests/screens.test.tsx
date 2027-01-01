@@ -10,7 +10,7 @@ const button = (name: string) => screen.getByRole("button", { name });
 const tab = button;
 const heading = (name: string) => screen.getByRole("heading", { name });
 
-test("four tabs with their headings, the numbers of the content, and the note", async () => {
+test("four tabs with their headings, the numbers of the content, and the note on two", async () => {
   await renderRouter("./app");
   const user = userEvent.setup();
   const note = /not affiliated with BAMF/;
@@ -33,12 +33,12 @@ test("four tabs with their headings, the numbers of the content, and the note", 
   await user.press(tab("German B1"));
   heading("German B1");
   screen.getByText("Today: 10 new words");
-  screen.getByText(note);
+  expect(screen.queryByText(note)).toBeNull();
 
   await user.press(tab("Progress"));
   heading("My progress");
   button("Prepare for the citizenship test");
-  screen.getByText(note);
+  expect(screen.queryByText(note)).toBeNull();
 });
 
 test("TR and EN change the whole app", async () => {

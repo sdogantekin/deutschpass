@@ -16,18 +16,20 @@ const PAGES = [
   { href: "/privacy", name: "app.privacy.heading" },
 ] as const;
 
-/** The first screen of a tab: heading, content, and the note that the app is independent. */
+/** The first screen of a tab: heading, content, and on some tabs a footer (D78). */
 export function StartScreen({
   heading,
   german,
   beside,
   withNotice = true,
+  footer,
   children,
 }: {
   heading?: string; // else it is in the content
   german?: string; // the German name, below the heading
   beside?: ReactNode; // a short part beside the heading
   withNotice?: boolean;
+  footer?: "note" | "note and links"; // the note that the app is independent
   children: ReactNode;
 }) {
   const t = useT();
@@ -61,16 +63,20 @@ export function StartScreen({
           </View>
         )}
         {children}
-        <View style={styles.footer}>
-          <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
-          <View style={styles.pages}>
-            {PAGES.map(({ href, name }) => (
-              <TextButton key={href} onPress={() => firstTap(() => router.navigate(href))}>
-                {t(name)}
-              </TextButton>
-            ))}
+        {footer && (
+          <View style={styles.footer}>
+            <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
+            {footer === "note and links" && (
+              <View style={styles.pages}>
+                {PAGES.map(({ href, name }) => (
+                  <TextButton key={href} onPress={() => firstTap(() => router.navigate(href))}>
+                    {t(name)}
+                  </TextButton>
+                ))}
+              </View>
+            )}
           </View>
-        </View>
+        )}
       </ScrollArea>
     </ScrollProvider>
   );

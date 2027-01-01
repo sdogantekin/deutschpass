@@ -1841,7 +1841,7 @@ Format for each entry: Context, Decision, Consequences, Date.
   | `skipLink`, `path`, all `title` and `description` of pages, `languageRedirect`, `notFound` | not needed |
 
   `pages.exam.broken` and `pages.about` fit. Each screen task also looks for "page", "browser", "sayfa", and "tarayıcı" in the texts it uses.
-- The independence note stands at the end of the four start screens, like the footer, and both notes on About.
+- The independence note stands at the end of the four start screens, like the footer, and both notes on About. Changed by D78.
 
 ### 5. Look
 
@@ -1927,4 +1927,10 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
 - Context: D76 said that `Animated` is enough. The human wants the app to use what a phone can do, before the stores.
 - Decision: `expo-haptics`, `react-native-gesture-handler`, and `react-native-reanimated` (with `react-native-worklets`, which it needs) come in. This replaces "Not needed" for two of them in D76. Cards first (M5-07b), the rest after the human saw them (M5-07c). Every gesture has a button that does the same. Nothing moves with reduced motion. Rules, numbers, and the saved progress do not change.
 - Later, after the first version, not decided: widget, German speech by the phone, exam time on the lock screen.
+- Date: 2027-01-01 (human)
+
+## D78: Legal links in the app only on Home
+
+- Context: all four tabs of the app ended with the independence note and the links to About, Impressum, and privacy.
+- Decision: the three links stand only on Home, at most two taps away from every tab. The independence note stays on Home and on the tab of the citizenship test. The site keeps its footer on every page, because people arrive there from a search on any page.
 - Date: 2027-01-01 (human)
