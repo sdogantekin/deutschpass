@@ -1964,3 +1964,13 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
   9. "Send feedback" opens a mail to the address of the Impressum. It names no question, and no question screen gets a link to report a mistake, since it would add load to every question for a rare need.
 - The site keeps its look.
 - Date: 2027-01-01 (human)
+
+## D82: B1 gets sound, and texts to read and to listen to, before the stores
+
+- Context: a review of the B1 part. It trains words and grammar, but not listening, reading, writing, or speaking. All 600 cards and 26 lessons are still `draft`.
+- Decision:
+  1. Cards get the voice of the phone (`expo-speech`), first as a trial in the Dev app. Without a German voice on the phone there is no button, since a wrong accent teaches wrong German.
+  2. Short original texts to read and to listen to (advertisement, mail, announcement, message on the phone), each with a few questions, come before the stores. No text or task of an exam provider is copied.
+- Open: number of texts and words for the first version, data model, recorded or phone voice for the listening texts, and whether the site gets them too.
+- Later: cards from Turkish or English to German, practice of articles, repeated questions of lessons, writing, speaking, a whole mock exam.
+- Date: 2027-01-01 (human)
