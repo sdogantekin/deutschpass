@@ -1921,3 +1921,10 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
 - Added while building (M5-07, 2027-01-01), the daily reminder: single notifications at 19:00 for today and the next 13 days, planned on the phone, anew when the app opens or comes to the front. None on a day with practice. For the reminder only, practice is also an answered question of the citizenship practice, a finished exam, a repeated lesson, a finished word game; the streak does not change. Own storage key `deutschpass.reminder` (switch, asked or not, last day with practice), not in the progress and not in a backup. iOS removes planned notifications in the background, so wanted days are overwritten and never canceled first (seen in the simulator: the next day got lost). No push token, no push entitlement, no exact alarms, so Android may be late. Check the merged Android manifest in the first build.
 - Open for the human: privacy page and legal notice for the apps (copies by iCloud and Google, no hosting by Vercel in the app, later the reminder); analytics in the apps. For analytics, these would be needed: the yes of the human, the privacy page, the privacy answers of both stores, a way to tell app and site apart in `docs/tracking-plan.md`, what counts as a visit in an app that stays open, and a random number without `crypto.randomUUID`.
 - Date: 2027-01-01 (architect; kind of app: human, 2026-12-31)
+
+## D77: Movement and vibration in the app
+
+- Context: D76 said that `Animated` is enough. The human wants the app to use what a phone can do, before the stores.
+- Decision: `expo-haptics`, `react-native-gesture-handler`, and `react-native-reanimated` (with `react-native-worklets`, which it needs) come in. This replaces "Not needed" for two of them in D76. Cards first (M5-07b), the rest after the human saw them (M5-07c). Every gesture has a button that does the same. Nothing moves with reduced motion. Rules, numbers, and the saved progress do not change.
+- Later, after the first version, not decided: widget, German speech by the phone, exam time on the lock screen.
+- Date: 2027-01-01 (human)
