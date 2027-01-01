@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react-native";
 import { useEffect, type ReactElement } from "react";
 import { Dimensions, StyleSheet, View } from "react-native";
 import { BoxHeading } from "../src/components/box-heading";
+import { PlainRow } from "../src/components/rows";
 import { BoxInset, Text, WholeWords } from "../src/components/text";
 
 test("after a change of the text size, the text is new, but what is around it stays", async () => {
@@ -80,6 +81,7 @@ test.each<[string, () => ReactElement, number]>([
     FITTING,
   ],
   ["the heading of a box stays below the title of the screen", () => <BoxHeading>Yedek</BoxHeading>, 39],
+  ["a short plain row is not larger than its neighbors", () => <PlainRow onPress={() => {}}>Son</PlainRow>, 32],
 ])("at the largest text size, %s", async (_name, text, fontSize) => {
   const window = Dimensions.get("window");
   await act(() => Dimensions.set({ window: { ...window, width: 320, fontScale: 3.571 } }));

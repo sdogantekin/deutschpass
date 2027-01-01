@@ -5,7 +5,7 @@ import { endGoodMoment } from "../rating";
 import { shareText } from "../share";
 import { openStorePage, storePages } from "../store-page";
 import { tint, useTheme } from "../theme";
-import { IN_ROW, Row, RowBox, WithIcon } from "./rows";
+import { PlainRow, Row, RowBox, WithIcon } from "./rows";
 import { LineIcon } from "./tab-icon";
 import { WholeWords } from "./text";
 
@@ -41,7 +41,7 @@ export function AppLinks() {
               ground={tint(gold, 0.15)}
             >
               {(inset) => (
-                <WholeWords inset={inset} style={[styles.text, styles.bold, { color: ink }]}>
+                <WholeWords inset={inset} style={[styles.text, { color: ink }]}>
                   {t("app.share.rate")}
                 </WholeWords>
               )}
@@ -56,7 +56,7 @@ export function AppLinks() {
         >
           <WithIcon icon={<LineIcon path={SHARE} color={red} />} ground={tint(red)}>
             {(inset) => (
-              <WholeWords inset={inset} style={[styles.text, styles.bold, { color: ink }]}>
+              <WholeWords inset={inset} style={[styles.text, { color: ink }]}>
                 {t("app.share.app")}
               </WholeWords>
             )}
@@ -65,11 +65,9 @@ export function AppLinks() {
       </RowBox>
       <RowBox>
         {PAGES.map(({ href, name }, index) => (
-          <Row key={href} hasLine={index > 0} onPress={() => router.navigate(href)}>
-            <WholeWords inset={IN_ROW} style={[styles.text, { color: ink }]}>
-              {t(name)}
-            </WholeWords>
-          </Row>
+          <PlainRow key={href} hasLine={index > 0} onPress={() => router.navigate(href)}>
+            {t(name)}
+          </PlainRow>
         ))}
       </RowBox>
     </>
@@ -77,6 +75,5 @@ export function AppLinks() {
 }
 
 const styles = StyleSheet.create({
-  text: { fontSize: 16, lineHeight: 24 },
-  bold: { fontWeight: "700" },
+  text: { fontSize: 16, lineHeight: 24, fontWeight: "700" },
 });

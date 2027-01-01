@@ -13,6 +13,7 @@ import { Box } from "./box";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
 import { ConfirmDialog } from "./confirm-dialog";
+import { PlainRow, RowBox } from "./rows";
 import { Text } from "./text";
 
 type Backup = { progress: Progress; savedAt: string };
@@ -154,7 +155,11 @@ export function BackupBox() {
         </Box>
       ) : (
         <View>
-          <TextButton onPress={choose}>{t("pages.progress.backup.loadFirst")}</TextButton>
+          <RowBox>
+            <PlainRow hasArrow={false} onPress={choose}>
+              {t("pages.progress.backup.loadFirst")}
+            </PlainRow>
+          </RowBox>
           {messageView}
         </View>
       )}
