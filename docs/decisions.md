@@ -1957,7 +1957,7 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
   2. Choosing questions starts with ready choices (new, wrong, saved, all). The finer choice stays behind them.
   3. In a question, saving and the translation are icons in the top bar.
   4. After an exam, one main button: the best next step for this result. The others are quiet.
-  5. The switch for the language moves from the top of every tab to My progress.
+  5. The switch for the language moves from the top of every tab to My progress. New users also find it on Home, since the app starts in English on every phone that is not in Turkish. The line with the logo stays on Home only, for everybody (human, 2027-01-01).
   6. The start of an exam no longer leads to former results.
   7. `expo-navigation-bar`, so that the bar of Android follows light and dark while the app is open.
   8. The end of My progress has three groups: settings (reminder, language, backup) as equal plain rows, then rate, recommend, and send feedback with coloured icons, then About, Impressum, and privacy. Only the middle group has an accent.
