@@ -18,6 +18,7 @@ export default function Privacy() {
         <LegalSection name="privacy.sections.backups" />
         <LegalSection name="privacy.sections.file" />
         <LegalSection name="privacy.sections.reminder" />
+        <LegalSection name="privacy.sections.sharing" />
         <LegalSection name="privacy.sections.stores" />
         <LegalSection name="privacy.sections.links" />
         <LegalSection name="privacy.sections.rights" />

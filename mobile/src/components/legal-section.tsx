@@ -10,7 +10,7 @@ const PARTS = /([\w.]+@[\w.]+\w|Berliner Beauftragte für Datenschutz und Inform
 
 type Name =
   | `imprint.sections.${"owner" | "contact" | "responsible" | "independent"}`
-  | `privacy.sections.${"summary" | "controller" | "storage" | "backups" | "file" | "reminder" | "stores" | "links" | "rights" | "changes"}`;
+  | `privacy.sections.${"summary" | "controller" | "storage" | "backups" | "file" | "reminder" | "sharing" | "stores" | "links" | "rights" | "changes"}`;
 
 /** A part of a legal screen. In the text, an empty line starts a new paragraph. */
 export function LegalSection({ name }: { name: Name }) {

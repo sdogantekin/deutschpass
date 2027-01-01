@@ -689,7 +689,7 @@
         },
         "storage": {
           "heading": "Telefonunda saklananlar",
-          "text": "Uygulama telefonunda şunları saklar: ilerlemen (eyaletin, cevapların, kaydettiğin sorular, sınavların, kartların, derslerin ve çalıştığın günler), dil ve çeviri seçimin, hatırlatma ayarın ve en son çalıştığın gün. Uygulamanın çalışması için bunlar gereklidir.\n\nUygulamayı silersen bu veriler telefonundan da silinir."
+          "text": "Uygulama telefonunda şunları saklar: ilerlemen (eyaletin, cevapların, kaydettiğin sorular, sınavların, kartların, derslerin ve çalıştığın günler), dil ve çeviri seçimin, hatırlatma ayarın, en son çalıştığın gün ve senden en son ne zaman değerlendirme istediğimiz. Bunlar uygulamanın çalışması ve sana sık sık değerlendirme sorulmaması için gereklidir.\n\nUygulamayı silersen bu veriler telefonundan da silinir."
         },
         "backups": {
           "heading": "iCloud ve Google yedekleri",
@@ -703,9 +703,13 @@
           "heading": "Günlük hatırlatma",
           "text": "İzin verirsen uygulama, çalışmadığın günlerde saat 19.00 için bir hatırlatma planlar. Hatırlatmayı telefonun kendisi oluşturur, bunun için bize veya başka bir sunucuya veri gönderilmez. Hatırlatmayı \"İlerlemem\" ekranından veya telefonunun ayarlarından kapatabilirsin."
         },
+        "sharing": {
+          "heading": "Paylaşma",
+          "text": "Uygulamayı veya sınav sonucunu paylaşırsan metnin kime ve hangi uygulamayla gideceğini sen seçersin. Bu metin bize gelmez."
+        },
         "stores": {
           "heading": "App Store ve Google Play",
-          "text": "Uygulamayı Apple veya Google'ın mağazasından indirirsin. Bu sırada verilerini Apple veya Google kendi gizlilik kurallarına göre işler. Mağazalar bize indirme sayısı gibi toplu istatistikler ve telefonunda buna izin verdiysen hata raporları gösterebilir. Bunlarla kim olduğunu göremeyiz."
+          "text": "Uygulamayı Apple veya Google'ın mağazasından indirirsin. Bu sırada verilerini Apple veya Google kendi gizlilik kurallarına göre işler. Mağazalar bize indirme sayısı gibi toplu istatistikler ve telefonunda buna izin verdiysen hata raporları gösterebilir. Bunlarla kim olduğunu göremeyiz. Uygulamayı değerlendirirsen puanın ve yorumun Apple'a veya Google'a gider ve mağazada herkese açık görünebilir."
         },
         "links": {
           "heading": "Bağlantılar ve e-posta",
