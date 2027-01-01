@@ -10,11 +10,13 @@ import { Text, WholeWords } from "./text";
 export function StartScreen({
   heading,
   german,
+  beside,
   withNotice = true,
   children,
 }: {
   heading: string;
   german?: string; // the German name, below the heading
+  beside?: ReactNode; // a short part beside the heading
   withNotice?: boolean;
   children: ReactNode;
 }) {
@@ -25,7 +27,7 @@ export function StartScreen({
     <ScrollProvider>
       <ScrollArea contentContainerStyle={styles.content}>
         {withNotice && <StorageNotice />}
-        <View style={styles.headings}>
+        <View style={[styles.headings, !!beside && styles.row]}>
           <Text
             role="heading"
             // Large text grows less where it is already large, so that long words fit.
@@ -44,6 +46,7 @@ export function StartScreen({
               {german}
             </WholeWords>
           )}
+          {beside}
         </View>
         {children}
         <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
@@ -55,7 +58,14 @@ export function StartScreen({
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: 20, paddingHorizontal: 16, paddingVertical: 24 },
   headings: { gap: 4 },
-  heading: { fontSize: 28, lineHeight: 34, fontWeight: "700" },
+  row: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    columnGap: 16,
+  },
+  heading: { flexShrink: 1, fontSize: 28, lineHeight: 34, fontWeight: "700" },
   german: { fontSize: 16, lineHeight: 24 },
   note: { marginTop: "auto", fontSize: 14, lineHeight: 20 },
 });

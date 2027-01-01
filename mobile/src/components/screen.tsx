@@ -19,10 +19,12 @@ const MIN_HEIGHT_WITH_TOP = 400;
 export function Screen({
   top,
   bar,
+  fills = false,
   children,
 }: {
   top?: ReactNode;
   bar?: ReactNode;
+  fills?: boolean; // a part with "flexGrow" takes the free room
   children?: ReactNode;
 }) {
   const { page, line } = useTheme();
@@ -39,12 +41,17 @@ export function Screen({
         <View style={[styles.top, { backgroundColor: page, borderColor: line }]}>{top}</View>
       )}
       <ScrollArea
-        contentContainerStyle={[styles.content, { paddingBottom: 24 + (isBarBelow ? 0 : bottom) }]}
+        contentContainerStyle={[
+          styles.content,
+          fills && styles.fills,
+          { paddingBottom: 24 + (isBarBelow ? 0 : bottom) },
+        ]}
       >
         <StorageNotice />
         {!isFixed && top}
         {children}
-        {!isBarBelow && bar}
+        {/* In a part of its own, so that a button keeps its height. */}
+        {!isBarBelow && bar && <View>{bar}</View>}
       </ScrollArea>
       {isBarBelow && (
         <View
@@ -62,6 +69,7 @@ export function Screen({
 
 const styles = StyleSheet.create({
   content: { gap: 20, paddingHorizontal: 16, paddingTop: 16 },
+  fills: { flexGrow: 1 },
   top: { paddingHorizontal: 16, borderBottomWidth: 1 },
   bar: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1 },
 });

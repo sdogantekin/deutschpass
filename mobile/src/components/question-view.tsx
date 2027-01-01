@@ -1,11 +1,11 @@
-import { useEffect, useRef, type ReactNode, type Ref } from "react";
+import { useRef, type ReactNode, type Ref } from "react";
 import { StyleSheet, View } from "react-native";
 import { markOf } from "../../../src/citizenship/mark";
 import type { Question } from "../../../src/citizenship/question";
 import { hasTranslation, translationOf } from "../../../src/citizenship/translation";
 import { useLanguage, useT } from "../../../src/i18n";
 import { firstTap, laterTap } from "../first-tap";
-import { useChangeAndFocus, useScroll } from "../scroll";
+import { useChangeAndFocus, useShowSolution } from "../scroll";
 import { useTheme } from "../theme";
 import { useTranslation } from "../use-translation";
 import { AnswerButton, ShownAnswer } from "./answer";
@@ -44,17 +44,10 @@ export function QuestionView({
   const canChange = onChoose && chosen !== undefined;
   const explanation = question.explanation?.[language];
 
-  // After the answer, as much of the solution as possible comes into view, but the chosen
-  // and the right answer stay.
-  const { showEnd } = useScroll();
+  // The chosen and the right answer stay in view.
   const view = useRef<View>(null);
   const firstMarked = useRef<View>(null);
-  const openId = useRef<string>(null); // the question that could still be answered
-  const isOpen = !!onChoose;
-  useEffect(() => {
-    if (!isOpen && openId.current === question.id) showEnd(view.current, firstMarked.current);
-    openId.current = isOpen ? question.id : null;
-  }, [isOpen, question.id, showEnd]);
+  useShowSolution(!onChoose, question.id, view, firstMarked);
 
   return (
     <View ref={view}>

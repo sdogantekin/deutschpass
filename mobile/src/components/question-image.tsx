@@ -44,7 +44,12 @@ export function QuestionImage({ question, file }: { question: Question; file: st
   return (
     <View style={styles.picture}>
       {/* The button below does the same, so this is not a second one for screen readers. */}
-      <Pressable accessible={false} onPress={open} style={[styles.frame, { borderColor: line }]}>
+      <Pressable
+        accessible={false}
+        focusable={false}
+        onPress={open}
+        style={[styles.frame, { borderColor: line }]}
+      >
         <Image source={source} alt={alt} resizeMode="contain" style={styles.image} />
       </Pressable>
       <Button onPress={open}>{t("question.image.enlarge")}</Button>

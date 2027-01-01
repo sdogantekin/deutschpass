@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useId, useRef, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { track } from "../analytics";
-import { rateCard } from "../b1/actions";
+import { celebrateDoneDay, rateCard } from "../b1/actions";
 import { RATINGS, type Card, type Rating } from "../b1/card";
 import {
   flipCard,
@@ -10,14 +10,13 @@ import {
   type CardSession,
 } from "../b1/card-session";
 import { ALL_CARDS } from "../b1/decks";
-import { cardsForToday, isDayDone } from "../b1/selection";
+import { cardsForToday } from "../b1/selection";
 import {
   nextStep,
   sessionProgress,
   sessionReport,
 } from "../b1/session-view";
 import { useT } from "../i18n";
-import { celebrate } from "../lib/celebration";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { startTurn } from "../lib/turn";
 import { useProgress, type CardProgress, type Progress } from "../progress";
@@ -88,13 +87,7 @@ export function FlashcardSession({
     changeAndFocus(
       () => {
         after = rateCard(card.id, repeat ? "again" : rating);
-        if (
-          before &&
-          !isDayDone(ALL_CARDS, before, today) &&
-          isDayDone(ALL_CARDS, after, today)
-        ) {
-          celebrate(`goal ${today}`); // the report shows it
-        }
+        if (before) celebrateDoneDay(ALL_CARDS, before, after, today);
         nextCard(rating);
       },
       heading,

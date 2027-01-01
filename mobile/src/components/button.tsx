@@ -1,32 +1,41 @@
 import type { Ref } from "react";
 import { Pressable, StyleSheet, type View } from "react-native";
-import { useTheme } from "../theme";
+import { tint, useTheme } from "../theme";
 import { WholeWords } from "./text";
 
 const INSET = 112; // screen, box, and button
 
 /**
  * As wide as its box, so that buttons below each other have the same size. "main": the
- * most important one on the screen. "safe": changes nothing.
+ * most important one on the screen. "safe": changes nothing. "no" and "yes": to rate a card.
  */
 export function Button({
+  ref,
   kind = "normal",
   disabled = false,
   onPress,
   children,
 }: {
-  kind?: "normal" | "main" | "safe";
+  ref?: Ref<View>;
+  kind?: "normal" | "main" | "safe" | "no" | "yes";
   disabled?: boolean;
   onPress?: () => void;
   children: string;
 }) {
-  const { link, muted, ink, page, line } = useTheme();
+  const { link, muted, ink, page, line, wrong, correct } = useTheme();
   const [border, text] = disabled
     ? [line, muted]
-    : { normal: [link, link], main: [link, page], safe: [muted, ink] }[kind];
+    : {
+        normal: [link, link],
+        main: [link, page],
+        safe: [muted, ink],
+        no: [wrong, wrong],
+        yes: [correct, correct],
+      }[kind];
 
   return (
     <Pressable
+      ref={ref}
       role="button"
       disabled={disabled}
       onPress={onPress}
@@ -34,6 +43,7 @@ export function Button({
         styles.button,
         { borderColor: border },
         kind === "main" && !disabled && { backgroundColor: link },
+        (kind === "no" || kind === "yes") && { backgroundColor: tint(text) },
         pressed && styles.pressed,
       ]}
     >

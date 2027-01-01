@@ -1,0 +1,69 @@
+import { useEffect, useRef } from "react";
+import type { View } from "react-native";
+import { completeTip } from "../../../src/b1/actions";
+import type { Tip } from "../../../src/b1/tip";
+import { praiseFor } from "../../../src/b1/tip-answer";
+import {
+  answerTipExercise,
+  leaveTipExercises,
+  nextTipExercise,
+  startTipSession,
+  type TipSession,
+} from "../../../src/b1/tip-session";
+import { firstTap } from "../first-tap";
+import { useChangeAndFocus } from "../scroll";
+import { LessonExercise } from "./lesson-exercise";
+import { LessonResult } from "./lesson-result";
+
+/** The questions of a mini lesson, then their result. */
+export function LessonQuestions({ tip, session }: { tip: Tip; session: TipSession }) {
+  const { slug, exercises } = tip;
+  const { position, answers } = session;
+  const changeAndFocus = useChangeAndFocus();
+  const heading = useRef<View>(null); // of the exercise or the result
+  const feedback = useRef<View>(null);
+
+  // A round that is not over goes on later. An old result does not come back.
+  useEffect(() => leaveTipExercises, []);
+
+  const handleAnswer = (answer: string) =>
+    firstTap(() =>
+      changeAndFocus(
+        () => {
+          if (!answerTipExercise(answer) || position < exercises.length - 1) return;
+          completeTip(slug, praiseFor(tip, [...answers, answer]) === "few");
+        },
+        feedback,
+        "stay", // LessonExercise scrolls to the solution
+      ),
+    );
+
+  const exercise = exercises[position];
+  if (!exercise) {
+    return (
+      <LessonResult
+        tip={tip}
+        answers={answers}
+        headingRef={heading}
+        onAgain={() =>
+          firstTap(() =>
+            changeAndFocus(() => startTipSession(slug, exercises.length), heading, "top"),
+          )
+        }
+      />
+    );
+  }
+  return (
+    <LessonExercise
+      key={exercise.id} // so that nothing is left of the last one
+      exercise={exercise}
+      position={position}
+      total={exercises.length}
+      answer={answers.at(position)}
+      headingRef={heading}
+      feedbackRef={feedback}
+      onAnswer={handleAnswer}
+      onNext={() => firstTap(() => changeAndFocus(nextTipExercise, heading, "top"))}
+    />
+  );
+}

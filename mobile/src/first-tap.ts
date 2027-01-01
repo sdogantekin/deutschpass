@@ -1,4 +1,4 @@
-const GAP_MS = 400; // as on the site, see double-click-guard.tsx there
+export const GAP_MS = 400; // as on the site, see double-click-guard.tsx there
 
 let lastTap = -Infinity;
 

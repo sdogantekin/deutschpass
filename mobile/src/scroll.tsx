@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
   type RefObject,
@@ -40,6 +41,14 @@ function createScroll() {
     );
   }
 
+  /** The height of now: a bar that has just appeared takes room, but is not reported yet. */
+  function withHeight(then: () => void) {
+    screen.current?.getNativeScrollRef()?.measure((_x, _y, _width, now) => {
+      height = now;
+      then();
+    });
+  }
+
   /** Never past the end, which an iPhone would do. */
   function scrollTo(y: number, animated: boolean) {
     content.current.measure((_x, _y, _width, contentHeight) => {
@@ -71,12 +80,14 @@ function createScroll() {
     },
     /** Down to the end of a part, but only as long as "kept", which is above, stays in view. */
     showEnd(part: View | null, kept: View | null) {
-      part?.measureLayout(content.current, (_x, partTop, _width, partHeight) => {
-        kept?.measureLayout(content.current, (_left, keptTop) => {
-          const y = offsetForEnd({ top, height, end: partTop + partHeight, keptTop });
-          if (y !== null) scrollTo(y, true);
-        });
-      });
+      withHeight(() =>
+        part?.measureLayout(content.current, (_x, partTop, _width, partHeight) => {
+          kept?.measureLayout(content.current, (_left, keptTop) => {
+            const y = offsetForEnd({ top, height, end: partTop + partHeight, keptTop });
+            if (y !== null) scrollTo(y, true);
+          });
+        }),
+      );
     },
   };
 }
@@ -113,6 +124,25 @@ export function ScrollArea(props: ScrollViewProps) {
       {...props}
     />
   );
+}
+
+/**
+ * After an answer, as much of "part" as possible comes into view, but "kept" stays. "id":
+ * of the question or card, so that one that comes already answered does not move.
+ */
+export function useShowSolution(
+  isShown: boolean,
+  id: string | number,
+  part: RefObject<View | null>,
+  kept: RefObject<View | null>,
+) {
+  const { showEnd } = useScroll();
+  const openId = useRef<string | number>(null); // the one that had no answer yet
+
+  useEffect(() => {
+    if (isShown && openId.current === id) showEnd(part.current, kept.current);
+    openId.current = isShown ? null : id;
+  }, [isShown, id, part, kept, showEnd]);
 }
 
 /**

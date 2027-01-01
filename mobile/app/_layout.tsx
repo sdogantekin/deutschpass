@@ -1,14 +1,17 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { findDeck } from "../../src/b1/decks";
 import { closeOutdatedPracticeSession } from "../../src/citizenship/practice-session";
 import { useExamExpiry } from "../../src/citizenship/use-exam-expiry";
-import { useT } from "../../src/i18n";
+import { useLanguage, useT } from "../../src/i18n";
 import { useProgress } from "../../src/progress";
 import { useHeaderOptions } from "../src/header-options";
+import { LetterRuler } from "../src/word-width";
 
 export default function RootLayout() {
   const t = useT();
+  const language = useLanguage();
   const state = useProgress()?.progress.state;
   useExamExpiry();
 
@@ -20,12 +23,23 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="auto" />
+      <LetterRuler />
       <Stack screenOptions={useHeaderOptions()}>
         {/* The title is read out with the back button of the next screen. */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("appName") }} />
         <Stack.Screen name="practice" options={{ title: t("pages.practice.heading") }} />
         <Stack.Screen name="study" options={{ title: t("pages.study.heading") }} />
         <Stack.Screen name="exam" options={{ title: t("pages.exam.heading") }} />
+        <Stack.Screen name="mixed" options={{ title: t("pages.mixed.heading") }} />
+        <Stack.Screen name="game" options={{ title: t("pages.game.heading") }} />
+        <Stack.Screen
+          name="cards/[deckId]"
+          options={({ route }) => ({
+            title: findDeck((route.params as { deckId: string }).deckId)?.title[language],
+          })}
+        />
+        <Stack.Screen name="lesson/[slug]/index" options={{ title: t("pages.tips.heading") }} />
+        <Stack.Screen name="lesson/[slug]/questions" options={{ title: t("pages.tips.heading") }} />
       </Stack>
     </>
   );

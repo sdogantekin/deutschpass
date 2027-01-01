@@ -51,3 +51,8 @@ export const THEMES = { light, dark };
 export function useTheme(): Theme {
   return useColorScheme() === "dark" ? dark : light;
 }
+
+/** A weak version of a color, for the ground behind text. "part": from 0 to 1. */
+export function tint(color: string, part = 0.1): string {
+  return color + Math.round(part * 255).toString(16).padStart(2, "0");
+}

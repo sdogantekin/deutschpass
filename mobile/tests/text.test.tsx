@@ -26,9 +26,9 @@ test("after a change of the text size, the text is new, but what is around it st
 });
 
 test.each([
-  ["Ministerpräsidentin/Ministerpräsident", 0, 288 / (19 * 16 * 0.55)], // the longer half
-  ["Nicht beantwortet", 0, 288 / (11 * 16 * 0.55)],
-  ["Ministerpräsident", 36, 252 / (17 * 16 * 0.55)], // in a box
+  ["Bürgermeisterin/Bürgermeister", 0, 288 / (16 * 16 * 0.65 * 1.08)], // the longer half, with "/"
+  ["Nicht beantwortet", 0, 288 / (11 * 16 * 0.65 * 1.08)],
+  ["Bundespräsident", 36, 252 / (15 * 16 * 0.65 * 1.08)], // in a box
 ])("%s grows until its longest word fills the line", async (text, box, scale) => {
   const window = Dimensions.get("window");
   await act(() => Dimensions.set({ window: { ...window, width: 320 } }));

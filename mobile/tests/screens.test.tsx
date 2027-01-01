@@ -1,7 +1,7 @@
 import { userEvent } from "@testing-library/react-native";
 import { renderRouter, screen, within } from "expo-router/testing-library";
 import { TIPS } from "../../src/b1/tips";
-import { CARD_IDS, questionTotal } from "../../src/content-facts";
+import { questionTotal } from "../../src/content-facts";
 import { createFakeStorage } from "./fake-storage";
 
 const mockStorage = createFakeStorage();
@@ -32,7 +32,7 @@ test("four tabs with their headings, the numbers of the content, and the note", 
 
   await user.press(tab("German B1"));
   heading("German B1");
-  screen.getByText(`0 / ${CARD_IDS.length} words`);
+  screen.getByText("Today: 10 new words");
   screen.getByText(note);
 
   await user.press(tab("Progress"));

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { DECKS } from "../../src/b1/decks";
-import { PICTURES } from "../../src/components/deck-picture";
+import { PICTURES } from "../../src/b1/deck-pictures";
 
 type Rgb = number[];
 const rgb = (hex: string): Rgb => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
