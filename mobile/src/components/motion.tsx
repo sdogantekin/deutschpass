@@ -4,7 +4,7 @@ import { isMotionReduced } from "../reduced-motion";
 
 const DURATION_MS = 250;
 
-type Kind = "pop" | "shake" | "turn";
+type Kind = "pop" | "shake";
 
 /** From 0 to 1. At 1, everything is as without a movement. */
 function transformOf(kind: Kind, time: Animated.Value): Animated.WithAnimatedObject<ViewStyle> {
@@ -22,13 +22,6 @@ function transformOf(kind: Kind, time: Animated.Value): Animated.WithAnimatedObj
               outputRange: [0, -3, 3, -3, 0],
             }),
           },
-        ],
-      };
-    case "turn":
-      return {
-        transform: [
-          { perspective: 2000 },
-          { rotateY: time.interpolate({ inputRange: [0, 1], outputRange: ["-90deg", "0deg"] }) },
         ],
       };
   }

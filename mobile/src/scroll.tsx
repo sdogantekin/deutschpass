@@ -66,6 +66,8 @@ function createScroll() {
     onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) =>
       void (top = event.nativeEvent.contentOffset.y),
     toTop: (animated = true) => move(0, animated),
+    /** How far the screen is scrolled now. */
+    getTop: () => top,
     /** To the beginning of something new, so without a movement. */
     toStart(part: View | null) {
       part?.measureLayout(content.current, (_x, partTop) => scrollTo(partTop - ROOM, false));

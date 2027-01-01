@@ -78,7 +78,8 @@ export function Flashcards({
     <FlashcardSession
       session={session}
       card={card}
-      deckTitle={deckTitle?.(card)}
+      cards={cards}
+      deckTitle={deckTitle}
       progress={progress}
       today={today}
       heading={heading}

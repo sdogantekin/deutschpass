@@ -1,34 +1,27 @@
 import type { Ref } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import type { Card } from "../../../src/b1/card";
 import { useLanguage, useT } from "../../../src/i18n";
 import type { Language } from "../../../src/i18n/language";
 import { useTheme } from "../theme";
-import { Motion } from "./motion";
 import { Text, WholeWords } from "./text";
 
 const INSET = 68; // screen and card
 const EXAMPLES = { tr: "exampleTr", en: "exampleEn" } as const;
 
-/** One card (D38, D63). The back also shows the German side. */
-export function FlashcardView({
+/** One side of a card (D38, D63). The back also shows the German side. */
+export function FlashcardSide({
   card,
   deckTitle,
   isRepeat,
-  flipped,
-  onPress,
-  cardRef,
-  headingRef,
-  backRef,
+  isBack = false,
+  ref,
 }: {
   card: Card;
   deckTitle: string | undefined; // only in a mixed session
   isRepeat: boolean; // the text above the card says it too, for screen readers
-  flipped: boolean;
-  onPress: () => void; // only an extra: the button below does the same
-  cardRef: Ref<View>;
-  headingRef: Ref<View>; // the German word, to move the focus to a new card (D35)
-  backRef: Ref<View>; // the meaning
+  isBack?: boolean;
+  ref?: Ref<View>; // the German word, or on the back the meaning, to move the focus there (D35)
 }) {
   const t = useT();
   const language = useLanguage();
@@ -36,60 +29,50 @@ export function FlashcardView({
   const small = [styles.small, { color: muted }];
 
   return (
-    // As high as the screen allows, so that the buttons stay in place.
-    <Motion kind="turn" isOn={flipped} style={styles.fill}>
-      <Pressable
-        ref={cardRef}
-        accessible={false}
-        focusable={false} // else TalkBack takes the whole card as one element
-        disabled={flipped}
-        onPress={onPress}
-        style={[styles.card, { backgroundColor: ground, borderColor: line }]}
-      >
-        <View style={styles.labels}>
-          {/* "Other" would say nothing. */}
-          {card.pos !== "other" && (
-            <View style={[styles.pos, { borderColor: muted }]}>
-              <Text style={small}>{t(`pages.deck.pos.${card.pos}`)}</Text>
-            </View>
-          )}
-          {deckTitle && (
-            <WholeWords inset={INSET} style={small}>
-              {deckTitle}
-            </WholeWords>
-          )}
-          {isRepeat && (
-            <View aria-hidden style={styles.repeat}>
-              <WholeWords inset={INSET} style={small}>
-                {t("pages.deck.repeat")}
-              </WholeWords>
-            </View>
-          )}
-        </View>
-        <GermanSide card={card} flipped={flipped} headingRef={headingRef} />
-        {flipped && (
-          <View style={[styles.back, { borderColor: line }]}>
-            <WholeWords
-              ref={backRef}
-              inset={INSET}
-              isLarge
-              role="heading"
-              accessibilityLanguage={language}
-              aria-label={`${t("pages.deck.meaning")}: ${card[language]}`}
-              style={[styles.meaning, { color: ink }]}
-            >
-              {card[language]}
-            </WholeWords>
-            <Example marked={card.exampleMarked} language={language}>
-              {card[EXAMPLES[language]]}
-            </Example>
-            <Example marked={card.second.marked} language={language}>
-              {card.second[language]}
-            </Example>
+    <View style={[styles.card, { backgroundColor: ground, borderColor: line }]}>
+      <View style={styles.labels}>
+        {/* "Other" would say nothing. */}
+        {card.pos !== "other" && (
+          <View style={[styles.pos, { borderColor: muted }]}>
+            <Text style={small}>{t(`pages.deck.pos.${card.pos}`)}</Text>
           </View>
         )}
-      </Pressable>
-    </Motion>
+        {deckTitle && (
+          <WholeWords inset={INSET} style={small}>
+            {deckTitle}
+          </WholeWords>
+        )}
+        {isRepeat && (
+          <View aria-hidden style={styles.repeat}>
+            <WholeWords inset={INSET} style={small}>
+              {t("pages.deck.repeat")}
+            </WholeWords>
+          </View>
+        )}
+      </View>
+      <GermanSide card={card} flipped={isBack} headingRef={isBack ? undefined : ref} />
+      {isBack && (
+        <View style={[styles.back, { borderColor: line }]}>
+          <WholeWords
+            ref={ref}
+            inset={INSET}
+            isLarge
+            role="heading"
+            accessibilityLanguage={language}
+            aria-label={`${t("pages.deck.meaning")}: ${card[language]}`}
+            style={[styles.meaning, { color: ink }]}
+          >
+            {card[language]}
+          </WholeWords>
+          <Example marked={card.exampleMarked} language={language}>
+            {card[EXAMPLES[language]]}
+          </Example>
+          <Example marked={card.second.marked} language={language}>
+            {card.second[language]}
+          </Example>
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -101,7 +84,7 @@ function GermanSide({
 }: {
   card: Card;
   flipped: boolean;
-  headingRef: Ref<View>;
+  headingRef: Ref<View> | undefined;
 }) {
   const t = useT();
   const { ink, muted } = useTheme();
@@ -215,7 +198,6 @@ function Example({
 }
 
 const styles = StyleSheet.create({
-  fill: { flexGrow: 1 },
   card: { flexGrow: 1, gap: 12, padding: 16, borderWidth: 2, borderRadius: 16 },
   labels: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, rowGap: 4 },
   pos: { paddingHorizontal: 8, borderWidth: 1, borderRadius: 16 },

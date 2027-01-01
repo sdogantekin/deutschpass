@@ -1,6 +1,8 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { StyleSheet } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { findDeck } from "../../src/b1/decks";
 import { closeOutdatedPracticeSession } from "../../src/citizenship/practice-session";
 import { useExamExpiry } from "../../src/citizenship/use-exam-expiry";
@@ -10,6 +12,10 @@ import { useHeaderOptions } from "../src/header-options";
 import { markExam } from "../src/reminder";
 import { useReminders } from "../src/use-reminders";
 import { LetterRuler } from "../src/word-width";
+
+// Since iOS 26, a swipe to the right goes back from anywhere on the screen. On a card it means
+// "Yes", so there only the edge of the screen goes back.
+const BACK_FROM_EDGE = { fullScreenGestureEnabled: false };
 
 export default function RootLayout() {
   const t = useT();
@@ -24,7 +30,7 @@ export default function RootLayout() {
   }, [state]);
 
   return (
-    <>
+    <GestureHandlerRootView style={styles.app}>
       <StatusBar style="auto" />
       <LetterRuler />
       <Stack screenOptions={useHeaderOptions()}>
@@ -33,11 +39,15 @@ export default function RootLayout() {
         <Stack.Screen name="practice" options={{ title: t("pages.practice.heading") }} />
         <Stack.Screen name="study" options={{ title: t("pages.study.heading") }} />
         <Stack.Screen name="exam" options={{ title: t("pages.exam.heading") }} />
-        <Stack.Screen name="mixed" options={{ title: t("pages.mixed.heading") }} />
+        <Stack.Screen
+          name="mixed"
+          options={{ ...BACK_FROM_EDGE, title: t("pages.mixed.heading") }}
+        />
         <Stack.Screen name="game" options={{ title: t("pages.game.heading") }} />
         <Stack.Screen
           name="cards/[deckId]"
           options={({ route }) => ({
+            ...BACK_FROM_EDGE,
             title: findDeck((route.params as { deckId: string }).deckId)?.title[language],
           })}
         />
@@ -47,6 +57,10 @@ export default function RootLayout() {
         <Stack.Screen name="imprint" options={{ title: t("app.imprint.heading") }} />
         <Stack.Screen name="privacy" options={{ title: t("app.privacy.heading") }} />
       </Stack>
-    </>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  app: { flex: 1 },
+});

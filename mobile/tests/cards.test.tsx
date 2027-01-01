@@ -145,14 +145,6 @@ describe("cards", () => {
     expect(textsOf(focus.mock.calls)).toEqual([wordOf(next)]);
   });
 
-  test("a tap on the card turns it too", async () => {
-    await open({}, `/cards/${deck.id}`);
-    await press(button("Start with the first 10 words"));
-    const [card] = shownCards();
-    await press(heading(wordOf(card)));
-    heading(`Meaning: ${card.en}`);
-  });
-
   test("double taps turn and rate only once", async () => {
     await open({}, `/cards/${deck.id}`);
     await press(button("Start with the first 10 words"));

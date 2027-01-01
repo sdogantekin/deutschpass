@@ -1,5 +1,9 @@
 module.exports = {
   preset: "jest-expo",
+  // Gestures and movements without a phone, as the docs of the packages say.
+  resolver: "react-native-worklets/jest/resolver",
+  setupFiles: ["react-native-gesture-handler/jestSetup"],
+  setupFilesAfterEnv: ["<rootDir>/tests/setup.ts"],
   testTimeout: 30_000, // the first test of a run also waits for Babel
   testMatch: ["<rootDir>/tests/**/*.test.{ts,tsx}"],
   moduleNameMapper: {
