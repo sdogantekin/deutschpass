@@ -1960,5 +1960,7 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
   5. The switch for the language moves from the top of every tab to My progress.
   6. The start of an exam no longer leads to former results.
   7. `expo-navigation-bar`, so that the bar of Android follows light and dark while the app is open.
+  8. The end of My progress has three groups: settings (reminder, language, backup) as equal plain rows, then rate, recommend, and send feedback with coloured icons, then About, Impressum, and privacy. Only the middle group has an accent.
+  9. "Send feedback" opens a mail to the address of the Impressum. It names no question, and no question screen gets a link to report a mistake, since it would add load to every question for a rare need.
 - The site keeps its look.
 - Date: 2027-01-01 (human)
