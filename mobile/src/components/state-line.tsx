@@ -5,6 +5,7 @@ import { chooseState } from "../../../src/citizenship/actions";
 import { STATE_CODES } from "../../../src/citizenship/question";
 import { useLanguage, useT } from "../../../src/i18n";
 import { useProgress } from "../../../src/progress";
+import { firstTap } from "../first-tap";
 import { useTheme } from "../theme";
 import { TextButton } from "./button";
 import { ChoiceSheet } from "./choice-sheet";
@@ -17,6 +18,7 @@ export function StateLine() {
   const { ink, muted, card } = useTheme();
   const state = useProgress()?.progress.state ?? null;
   const [isOpen, setOpen] = useState(false);
+  const open = () => firstTap(() => setOpen(true));
   // The Turkish texts use the German names.
   const nameLanguage = language === "tr" ? "de" : undefined;
   const label = t("stateChoice.label");
@@ -33,10 +35,7 @@ export function StateLine() {
           >
             {t(`states.${state}`)}
           </WholeWords>
-          <TextButton
-            name={`${t("stateChoice.change")}, ${label}`}
-            onPress={() => setOpen(true)}
-          >
+          <TextButton name={`${t("stateChoice.change")}, ${label}`} onPress={open}>
             {t("stateChoice.change")}
           </TextButton>
         </View>
@@ -46,7 +45,7 @@ export function StateLine() {
           <Text style={[styles.text, { color: muted }]}>{t("stateChoice.hint")}</Text>
           <Pressable
             role="button"
-            onPress={() => setOpen(true)}
+            onPress={open}
             style={({ pressed }) => [
               styles.select,
               { backgroundColor: card, borderColor: muted },

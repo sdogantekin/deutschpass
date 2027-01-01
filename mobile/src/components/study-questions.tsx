@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { StyleSheet, type View } from "react-native";
+import { Platform, StyleSheet, type View } from "react-native";
 import { chooseStudyScope, goToStudyQuestion } from "../../../src/citizenship/actions";
 import type { Question } from "../../../src/citizenship/question";
 import { studyPlace } from "../../../src/citizenship/questions";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
+import { firstTap } from "../first-tap";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
 import { BookmarkToggle } from "./bookmark-toggle";
@@ -25,13 +26,15 @@ export function StudyQuestions({ catalog, progress }: { catalog: Question[]; pro
   const { ink } = useTheme();
   const changeAndFocus = useChangeAndFocus();
   const heading = useRef<View>(null);
-  const [isListOpen, setListOpen] = useState(false);
+  const [list, setList] = useState<"open" | "closing" | null>(null);
   const { scope } = progress.study;
   const { questions, position } = studyPlace(catalog, progress);
   const question: Question | undefined = questions[position];
 
   // Without "firstTap": nothing can be answered here, so fast taps on "Next" all count.
-  const show = (to: number) => changeAndFocus(() => goToStudyQuestion(to), heading);
+  const show = (to: number, isFocusLater = false) =>
+    changeAndFocus(() => goToStudyQuestion(to), heading, "start", isFocusLater);
+  const closeList = () => setList(null);
 
   return (
     <Screen
@@ -59,22 +62,25 @@ export function StudyQuestions({ catalog, progress }: { catalog: Question[]; pro
             labelRef={heading}
           />
           <BookmarkToggle questionId={question.id} />
-          <Button onPress={() => setListOpen(true)}>{t("pages.study.goTo")}</Button>
+          <Button onPress={() => firstTap(() => setList("open"))}>{t("pages.study.goTo")}</Button>
         </>
       ) : (
         <Text style={[styles.text, { color: ink }]}>{t("pages.study.noState")}</Text>
       )}
-      {isListOpen && (
+      {list && (
         <ChoiceSheet
           isGrid
+          isClosing={list === "closing"}
           heading={t("pages.study.goTo")}
           options={questions.map(({ number }, index) => ({ value: index, label: `${number}` }))}
           value={position}
           onChoose={(to) => {
-            setListOpen(false);
-            show(to);
+            const isLater = Platform.OS === "ios"; // see Sheet
+            setList(isLater ? "closing" : null);
+            show(to, isLater);
           }}
-          onClose={() => setListOpen(false)}
+          onClose={closeList}
+          onClosed={() => changeAndFocus(closeList, heading, "stay")}
         />
       )}
     </Screen>

@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import type { Mark } from "../../../src/citizenship/mark";
 import type { Question } from "../../../src/citizenship/question";
@@ -60,7 +61,12 @@ export function AnswerButton({
 }
 
 /** An answer once the solution is shown. */
-export function ShownAnswer({ answer, translateTo, mark }: Props & { mark?: Mark }) {
+export function ShownAnswer({
+  ref,
+  answer,
+  translateTo,
+  mark,
+}: Props & { ref?: Ref<View>; mark?: Mark }) {
   const t = useT();
   const theme = useTheme();
   const isWrong = mark === "yourAnswerWrong";
@@ -68,6 +74,7 @@ export function ShownAnswer({ answer, translateTo, mark }: Props & { mark?: Mark
 
   return (
     <View
+      ref={ref}
       style={[
         styles.box,
         styles.shown,

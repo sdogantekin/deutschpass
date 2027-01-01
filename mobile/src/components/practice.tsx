@@ -103,7 +103,7 @@ function Session({
         recordPracticeAnswer(question.id, index === question.correctIndex);
       },
       feedback,
-      "nearest",
+      "stay", // QuestionView scrolls to the solution
     );
   }
 

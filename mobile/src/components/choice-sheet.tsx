@@ -1,22 +1,10 @@
-import {
-  FlatList,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { FlatList, Pressable, StyleSheet, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
 import { useTheme } from "../theme";
-import { BoxHeading } from "./box-heading";
-import { TextButton } from "./button";
 import { RadioMark } from "./radio-mark";
+import { GRID_GAP as GAP, Sheet, useGrid } from "./sheet";
 import { Text, WholeWords } from "./text";
-
-const GAP = 8;
 
 /** A list to choose one thing from, above the screen. A tap chooses and closes it. */
 export function ChoiceSheet<T extends string | number>({
@@ -24,24 +12,25 @@ export function ChoiceSheet<T extends string | number>({
   options,
   value,
   isGrid = false,
+  isClosing,
   onChoose,
   onClose,
+  onClosed,
 }: {
   heading: string;
   options: { value: T; label: string; language?: string }[];
   value: T | null;
   isGrid?: boolean; // for many short numbers
+  isClosing?: boolean; // see Sheet
   onChoose: (value: T) => void;
   onClose: () => void;
+  onClosed?: () => void;
 }) {
-  const t = useT();
   const { page, card, ink, line, link } = useTheme();
-  const { top, bottom } = useSafeAreaInsets();
-  const { width, height, fontScale } = useWindowDimensions();
-  const columns = isGrid
-    ? Math.max(1, Math.min(5, Math.floor((width - 32 + GAP) / (44 * fontScale + GAP))))
-    : 1;
-  const cellWidth = (width - 32 - GAP * (columns - 1)) / columns;
+  const { bottom } = useSafeAreaInsets();
+  const { height, fontScale } = useWindowDimensions();
+  const { columns: gridColumns, cellWidth } = useGrid();
+  const columns = isGrid ? gridColumns : 1;
 
   // All rows of a grid are equally high, so it can open at the current number.
   const rowHeight = Math.max(48, Math.ceil(24 * fontScale) + 16) + GAP;
@@ -57,95 +46,60 @@ export function ChoiceSheet<T extends string | number>({
   };
 
   return (
-    <Modal
-      testID="sheet"
-      animationType="slide"
-      presentationStyle="pageSheet"
-      allowSwipeDismissal
-      statusBarTranslucent
-      navigationBarTranslucent
-      onRequestClose={onClose}
-    >
-      <View
-        aria-modal
-        style={[
-          styles.sheet,
-          // On an iPhone, the sheet begins below the status bar.
-          { paddingTop: Platform.OS === "android" ? top : 8, backgroundColor: page },
-        ]}
-      >
-        <View style={[styles.header, { borderColor: line }]}>
-          <View style={styles.heading}>
-            <BoxHeading>{heading}</BoxHeading>
-          </View>
-          <TextButton onPress={onClose}>{t("question.image.close")}</TextButton>
-        </View>
-        <FlatList
-          key={columns}
-          role="radiogroup"
-          aria-label={heading}
-          data={options}
-          keyExtractor={(option) => String(option.value)}
-          numColumns={columns}
-          columnWrapperStyle={columns > 1 && styles.row}
-          initialNumToRender={20}
-          contentContainerStyle={[styles.list, { paddingBottom: bottom + 16 }]}
-          {...grid}
-          renderItem={({ item }) => {
-            const isChecked = item.value === value;
-            return (
-              <Pressable
-                role="radio"
-                aria-checked={isChecked}
-                accessibilityLanguage={item.language}
-                onPress={() => firstTap(() => onChoose(item.value))}
-                style={({ pressed }) => [
-                  styles.option,
-                  isGrid && [styles.cell, { width: cellWidth, height: rowHeight - GAP }],
-                  {
-                    backgroundColor: isGrid && isChecked ? link : card,
-                    borderColor: isChecked ? link : line,
-                  },
-                  pressed && styles.pressed,
-                ]}
-              >
-                {isGrid ? (
-                  <Text style={[styles.number, { color: isChecked ? page : ink }]}>
+    <Sheet heading={heading} isClosing={isClosing} onClose={onClose} onClosed={onClosed}>
+      <FlatList
+        key={columns}
+        role="radiogroup"
+        aria-label={heading}
+        data={options}
+        keyExtractor={(option) => String(option.value)}
+        numColumns={columns}
+        columnWrapperStyle={columns > 1 && styles.row}
+        initialNumToRender={20}
+        contentContainerStyle={[styles.list, { paddingBottom: bottom + 16 }]}
+        {...grid}
+        renderItem={({ item }) => {
+          const isChecked = item.value === value;
+          return (
+            <Pressable
+              role="radio"
+              aria-checked={isChecked}
+              accessibilityLanguage={item.language}
+              onPress={() => firstTap(() => onChoose(item.value))}
+              style={({ pressed }) => [
+                styles.option,
+                isGrid && [styles.cell, { width: cellWidth, height: rowHeight - GAP }],
+                {
+                  backgroundColor: isGrid && isChecked ? link : card,
+                  borderColor: isChecked ? link : line,
+                },
+                pressed && styles.pressed,
+              ]}
+            >
+              {isGrid ? (
+                <Text style={[styles.number, { color: isChecked ? page : ink }]}>
+                  {item.label}
+                </Text>
+              ) : (
+                <>
+                  <RadioMark checked={isChecked} />
+                  <WholeWords
+                    inset={92}
+                    style={[styles.label, isChecked && styles.checked, { color: ink }]}
+                  >
                     {item.label}
-                  </Text>
-                ) : (
-                  <>
-                    <RadioMark checked={isChecked} />
-                    <WholeWords
-                      inset={92}
-                      style={[styles.label, isChecked && styles.checked, { color: ink }]}
-                    >
-                      {item.label}
-                    </WholeWords>
-                  </>
-                )}
-              </Pressable>
-            );
-          }}
-        />
-      </View>
-    </Modal>
+                  </WholeWords>
+                </>
+              )}
+            </Pressable>
+          );
+        }}
+      />
+    </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
-  sheet: { flex: 1 },
-  header: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "space-between",
-    columnGap: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-  },
-  heading: { flexShrink: 1 },
   list: { paddingHorizontal: 16, paddingTop: 16 },
   row: { gap: GAP },
   option: {

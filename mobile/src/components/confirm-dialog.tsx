@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Modal, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { firstTap } from "../first-tap";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
 import { Button } from "./button";
 
 const TRY_AGAIN_MS = 700; // longer than the dialog needs to appear
+const AROUND = 76; // from the edges of the screen to the text
 
 /** Asks before a final step. Show it only while asking. The back key of Android is "back" too. */
 export function ConfirmDialog({
@@ -62,14 +64,14 @@ export function ConfirmDialog({
       >
         <View style={[styles.dialog, { backgroundColor: page, borderColor: line }]}>
           <ScrollView contentContainerStyle={styles.content}>
-            <BoxHeading>{heading}</BoxHeading>
+            <BoxHeading inset={AROUND}>{heading}</BoxHeading>
             {children}
             {/* The safe choice comes first. */}
             <View style={styles.buttons}>
-              <Button kind="safe" onPress={() => answer(onBack)}>
+              <Button kind="safe" onPress={() => firstTap(() => answer(onBack))}>
                 {backLabel}
               </Button>
-              <Button onPress={() => answer(onConfirm)}>{confirmLabel}</Button>
+              <Button onPress={() => firstTap(() => answer(onConfirm))}>{confirmLabel}</Button>
             </View>
           </ScrollView>
         </View>

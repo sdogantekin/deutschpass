@@ -1,19 +1,13 @@
-import { useRef, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { StyleSheet, View } from "react-native";
-import { chooseContentLanguage } from "../../../src/citizenship/actions";
-import { activeContentLanguage } from "../../../src/citizenship/content-language";
 import { markOf } from "../../../src/citizenship/mark";
 import type { Question } from "../../../src/citizenship/question";
-import {
-  hasTranslation,
-  translationLanguage,
-  translationOf,
-} from "../../../src/citizenship/translation";
+import { hasTranslation, translationOf } from "../../../src/citizenship/translation";
 import { useLanguage, useT } from "../../../src/i18n";
-import { useProgress } from "../../../src/progress";
-import { firstTap } from "../first-tap";
-import { useChangeAndFocus } from "../scroll";
+import { firstTap, laterTap } from "../first-tap";
+import { useChangeAndFocus, useScroll } from "../scroll";
 import { useTheme } from "../theme";
+import { useTranslation } from "../use-translation";
 import { AnswerButton, ShownAnswer } from "./answer";
 import { TextButton } from "./button";
 import { QuestionImage } from "./question-image";
@@ -45,20 +39,25 @@ export function QuestionView({
   const { ink, muted } = useTheme();
   const changeAndFocus = useChangeAndFocus();
   const toggle = useRef<View>(null);
-  const saved = useProgress()?.progress.contentLanguage ?? null;
-  const translateTo = translationLanguage(activeContentLanguage(saved, language));
+  const { translateTo, toggleTranslation } = useTranslation();
   const translation = translationOf(question.text, translateTo);
   const canChange = onChoose && chosen !== undefined;
   const explanation = question.explanation?.[language];
 
-  function handleToggle() {
-    const mode = translateTo ? "de" : activeContentLanguage(null, language);
-    // The texts above it change too, so it must stay in view.
-    changeAndFocus(() => chooseContentLanguage(mode), toggle, "nearest");
-  }
+  // After the answer, as much of the solution as possible comes into view, but the chosen
+  // and the right answer stay.
+  const { showEnd } = useScroll();
+  const view = useRef<View>(null);
+  const firstMarked = useRef<View>(null);
+  const openId = useRef<string>(null); // the question that could still be answered
+  const isOpen = !!onChoose;
+  useEffect(() => {
+    if (!isOpen && openId.current === question.id) showEnd(view.current, firstMarked.current);
+    openId.current = isOpen ? question.id : null;
+  }, [isOpen, question.id, showEnd]);
 
   return (
-    <View>
+    <View ref={view}>
       {label && (
         <Text ref={labelRef} style={[styles.text, styles.label, { color: muted }]}>
           {label}
@@ -82,7 +81,11 @@ export function QuestionView({
         </Text>
       )}
       {hasTranslation(question, language) && (
-        <TextButton ref={toggle} onPress={handleToggle}>
+        <TextButton
+          ref={toggle}
+          // The texts above it change too, so it must stay in view.
+          onPress={() => changeAndFocus(toggleTranslation, toggle, "nearest")}
+        >
           {t(translateTo ? "question.hideTranslation" : "question.showTranslation")}
         </TextButton>
       )}
@@ -91,7 +94,6 @@ export function QuestionView({
       )}
       <View
         role={canChange ? "radiogroup" : undefined}
-        aria-label={canChange ? question.text.de : undefined}
         style={styles.answers}
       >
         {question.answers.map((answer, index) =>
@@ -101,11 +103,16 @@ export function QuestionView({
               answer={answer}
               translateTo={translateTo}
               checked={canChange ? index === chosen : undefined}
-              onChoose={() => (canChange ? onChoose(index) : firstTap(() => onChoose(index)))}
+              onChoose={() => (canChange ? laterTap : firstTap)(() => onChoose(index))}
             />
           ) : (
             <ShownAnswer
               key={index}
+              ref={
+                index === Math.min(chosen ?? question.correctIndex, question.correctIndex)
+                  ? firstMarked
+                  : undefined
+              }
               answer={answer}
               translateTo={translateTo}
               mark={markOf(index, question, chosen)}

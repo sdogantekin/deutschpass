@@ -91,12 +91,17 @@ const tapNow = ({ props }: ReturnType<typeof button>) =>
   props.onClick({ stopPropagation() {}, nativeEvent: {} });
 const spoken = () => announce.mock.calls.map(([text]) => text);
 
+// For "firstTap": every tap is later than a double tap. renderRouter starts the clock again
+// at 0 each time, a phone does not.
+let clock = 0;
+
 /** Opens "My progress" with this progress on the phone. */
 async function open(progress: object | null) {
   if (progress) mockStorage.saved.set(KEY, JSON.stringify(progress));
   else mockStorage.saved.delete(KEY);
   updateProgress((current) => current); // reads the storage again
   await renderRouter("./app", { initialUrl: "/progress" });
+  jest.spyOn(performance, "now").mockImplementation(() => (clock += 1000));
 }
 
 /** Presses the button and chooses a file with this text. */

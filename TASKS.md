@@ -418,15 +418,15 @@ Shared with the site: `content/` and the logic without a browser (about 2,900 li
 | M5-01 | Structure, storage, sharing of code, list of packages | `architect` | DONE | 0 | Decision in `docs/decisions.md`; same shape of saved progress as the site (version 4) |
 | M5-02 | Empty app with the four tabs, TR and EN, light and dark, fonts and colors | `frontend-dev` | DONE | 1 | Runs on both systems; gates of the site stay green; the app has its own gates in CI. Seen on the iPhone 12 mini and SE simulators (Expo Go): tabs, TR and EN, restart, light and dark, largest text at the start. Android and release builds: with the first cloud build, before M5-08 |
 | M5-03 | Progress on the phone, backup from and to the site | `frontend-dev` | DONE | 1 | A backup of the site loads in the app and the other way round. Seen on the iPhone 12 mini simulator: load, undo, question, newer file, save to Files (same progress), end of the app right after loading, largest text. Open until M5-08: a real backup of the live site by hand, all of it on Android |
-| M5-04 | Citizenship test: practice, reading, exam, results, review | `frontend-dev` | IN PROGRESS | 0 | Same rules as the site: 33 questions, 17 to pass, timer goes on in the background |
-| M5-05 | B1: decks, mixed deck, word game, mini lessons | `frontend-dev` | PLANNED | 0 | Same rules as the site: due dates and daily limits |
+| M5-04 | Citizenship test: practice, reading, exam, results, review | `frontend-dev` | DONE | 2 | Same rules as the site: 33 questions, 17 to pass, timer goes on in the background. Seen on the iPhone 12 mini and SE simulators: practice, reading, pictures, whole exam with the app closed in between, results, review, dark, largest text. Open until M5-08: VoiceOver and TalkBack focus, time over with a dialog or list open, all of it on Android, thin lines beside the answers on a real 12 mini (only seen in its simulator) |
+| M5-05 | B1: decks, mixed deck, word game, mini lessons | `frontend-dev` | IN PROGRESS | 0 | Same rules as the site: due dates and daily limits |
 | M5-06 | Home, My progress, About, legal pages | `frontend-dev` | PLANNED | 0 | Disclaimers visible as in `requirements.md` |
 | M5-07 | Daily reminder, on by default, can be turned off | `frontend-dev` | PLANNED | 0 | Made on the phone, no server; the question of the system comes once, after the first finished practice; without permission no reminder and no second question |
 | M5-08 | Tests on both systems, screen reader, large text, offline | `qa-tester`, `ui-a11y-reviewer` | PLANNED | 0 | No open must-fix findings |
 | M5-09 | Store pages: texts, pictures, privacy answers | `product-analyst` | PLANNED | 0 | Source (BAMF) and "not official" in the text; the human checks |
 | M5-10 | Test versions, then the stores | human | PLANNED | 0 | TestFlight and internal test first; the human sends to review |
 
-The human sees the app after M5-02, M5-04, M5-05, and M5-07. Code and UI review for every task with screens.
+The human sees the app after M5-02, M5-04, M5-05, and M5-07. On 2027-01-01 (night) the human said to go on without waiting, so M5-05 started before they saw M5-04. Code and UI review for every task with screens.
 
 Checked: new Android apps must target API 36 (developer.android.com, 2026-12-27); Rabbit Hole's Expo 57 project targets it. Free Expo plan: 15 Android and 15 iOS builds a month (expo.dev, 2026-12-27).
 

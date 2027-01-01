@@ -1,1 +1,10 @@
-export { EmptyScreen as default } from "../../../src/components/empty-screen";
+import { Review } from "../../../src/components/review";
+import { WithQuestions } from "../../../src/components/with-questions";
+
+export default function ReviewScreen() {
+  return (
+    <WithQuestions>
+      {(catalog, progress) => <Review catalog={catalog} progress={progress} />}
+    </WithQuestions>
+  );
+}

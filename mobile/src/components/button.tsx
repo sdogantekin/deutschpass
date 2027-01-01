@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.6 },
   text: { fontSize: 16, lineHeight: 24, fontWeight: "700", textAlign: "center" },
-  textButton: { minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
+  textButton: { minWidth: 48, minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
   linkText: { fontSize: 16, lineHeight: 24, textDecorationLine: "underline" },
   bold: { fontWeight: "700" },
 });

@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import { createContext, useContext, type Ref } from "react";
 import {
   StyleSheet,
   Text as SystemText,
@@ -28,9 +28,13 @@ export function Text({ ref, ...props }: Props) {
 const LETTER = 0.55; // width of a bold letter, as a part of the text size
 const MIN_SCALE = 1.4;
 
+/** What a box takes away from the width of everything in it. */
+export const BoxInset = createContext(0);
+
 /**
  * Grows with the text size of the phone, but only until its longest word fills the line.
- * An iPhone would break the word anywhere. "inset": what is beside the text on the screen.
+ * An iPhone would break the word anywhere. "inset": what is beside the text on the screen,
+ * without the box of "BoxInset".
  */
 export function WholeWords({
   inset,
@@ -38,9 +42,10 @@ export function WholeWords({
   ...props
 }: Omit<Props, "children"> & { inset: number; children: string }) {
   const { width } = useWindowDimensions();
+  const boxInset = useContext(BoxInset);
   const { fontSize = 16 } = StyleSheet.flatten(props.style) ?? {};
-  const letters = Math.max(...children.split(/[\s-]+/).map((word) => word.length));
-  const scale = (width - inset) / (letters * fontSize * LETTER);
+  const letters = Math.max(...children.split(/[\s/-]+/).map((word) => word.length));
+  const scale = (width - inset - boxInset) / (letters * fontSize * LETTER);
 
   return (
     <Text

@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { closeOutdatedPracticeSession } from "../../src/citizenship/practice-session";
+import { useExamExpiry } from "../../src/citizenship/use-exam-expiry";
 import { useT } from "../../src/i18n";
 import { useProgress } from "../../src/progress";
 import { useHeaderOptions } from "../src/header-options";
@@ -9,6 +10,7 @@ import { useHeaderOptions } from "../src/header-options";
 export default function RootLayout() {
   const t = useT();
   const state = useProgress()?.progress.state;
+  useExamExpiry();
 
   // Here, because the state can change on several screens, and they stay alive.
   useEffect(() => {

@@ -2,7 +2,7 @@ import type { Ref } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useTheme } from "../theme";
 import { RadioMark } from "./radio-mark";
-import { Text, WholeWords } from "./text";
+import { WholeWords } from "./text";
 
 const INSET = 92; // screen, box, and circle
 
@@ -23,9 +23,14 @@ export function RadioGroup<T extends string>({
 
   return (
     <View role="radiogroup" aria-label={legend} style={styles.group}>
-      <Text ref={legendRef} role="heading" style={[styles.legend, { color: ink }]}>
+      <WholeWords
+        ref={legendRef}
+        inset={32}
+        role="heading"
+        style={[styles.legend, { color: ink }]}
+      >
         {legend}
-      </Text>
+      </WholeWords>
       {options.map((option) => {
         const isChecked = option.value === value;
         return (

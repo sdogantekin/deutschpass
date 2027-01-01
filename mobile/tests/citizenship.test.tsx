@@ -1,4 +1,4 @@
-import { act, userEvent } from "@testing-library/react-native";
+import { act } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { renderRouter, screen, within } from "expo-router/testing-library";
 import { AccessibilityInfo } from "react-native";
@@ -11,6 +11,7 @@ import { updateProgress, type Progress } from "../../src/progress";
 import { emptyProgress } from "../../src/progress/progress";
 import { QUESTION_IMAGES } from "../src/question-images";
 import { createFakeStorage } from "./fake-storage";
+import { button, doubleTap, press, radio, textsOf, wait } from "./taps";
 
 const mockStorage = createFakeStorage();
 // A getter, because the imports above need it before it is there.
@@ -21,13 +22,14 @@ jest.mock("expo-sqlite/kv-store", () => ({
   },
 }));
 
+jest.mock("react-native/Libraries/Modal/Modal", () => jest.requireActual("./modal"));
+
 const KEY = "deutschpass.progress";
 const catalog = questions as Question[];
 const byId = (id: string) => catalog.find((question) => question.id === id)!;
 const focus = jest.spyOn(AccessibilityInfo, "sendAccessibilityEvent");
 const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibilityWithOptions");
 
-const user = userEvent.setup();
 let app: ReturnType<typeof renderRouter>;
 
 beforeAll(() => jest.useFakeTimers({ doNotFake: ["setImmediate"] }));
@@ -52,19 +54,6 @@ async function open(progress: Partial<Progress> = {}, initialUrl = "/test") {
 }
 
 const stored = () => JSON.parse(mockStorage.saved.get(KEY)!) as Progress;
-const button = (name: string | RegExp) => screen.getByRole("button", { name });
-const radio = (name: string | RegExp) => screen.getByRole("radio", { name });
-const wait = () => act(() => jest.advanceTimersByTime(500));
-/** A tap, and then time to look. */
-async function press(element: ReturnType<typeof button>) {
-  await user.press(element);
-  await wait();
-}
-/** Both taps of a double tap, each on what is there at that time. */
-async function doubleTap(...elements: (() => ReturnType<typeof button>)[]) {
-  for (const element of elements) await user.press(element());
-  await wait();
-}
 /** The question on the screen of the practice, by its German text and its answers. */
 function shownQuestion(): Question {
   const shown = catalog.find(
@@ -370,6 +359,7 @@ describe("reading the questions", () => {
     await press(radio("205"));
     expect(screen.queryByTestId("sheet")).toBeNull();
     screen.getByText("Question 205 of 300");
+    expect(textsOf(focus.mock.calls)).toEqual(["Question 205 of 300"]);
   });
 
   test("the questions of a state need a state", async () => {
@@ -380,6 +370,11 @@ describe("reading the questions", () => {
     await press(button("Choose your state"));
     await press(radio("Berlin"));
     screen.getByText("Question 1 of 10");
+    await doubleTap(
+      () => button(/^Change/),
+      () => radio("Bavaria"),
+    );
+    expect(stored().state).toBe("be");
   });
 });
 

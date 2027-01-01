@@ -8,8 +8,19 @@ let lastTap = -Infinity;
  * answer the next question, and one on a link opens its screen only once.
  */
 export function firstTap(action: () => void): void {
-  const now = performance.now();
-  if (now - lastTap < GAP_MS) return;
-  lastTap = now;
+  if (isTooSoon()) return;
+  lastTap = performance.now();
   action();
+}
+
+/**
+ * For a choice, which moves nothing under the finger: two different ones right after each
+ * other both count, but not one right after a tap that changed the screen.
+ */
+export function laterTap(action: () => void): void {
+  if (!isTooSoon()) action();
+}
+
+function isTooSoon(): boolean {
+  return performance.now() - lastTap < GAP_MS;
 }

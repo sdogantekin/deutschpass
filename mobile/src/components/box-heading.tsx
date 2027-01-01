@@ -1,20 +1,30 @@
-import { StyleSheet } from "react-native";
+import type { Ref } from "react";
+import { StyleSheet, type View } from "react-native";
 import { useTheme } from "../theme";
-import { Text } from "./text";
+import { WholeWords } from "./text";
 
-/** The name of a box, or the question of a dialog. */
-export function BoxHeading({ children }: { children: string }) {
+/** The name of a box or of a part of a screen, or the question of a dialog. */
+export function BoxHeading({
+  ref,
+  inset = 32,
+  children,
+}: {
+  ref?: Ref<View>;
+  inset?: number;
+  children: string;
+}) {
   const { ink } = useTheme();
 
   return (
-    <Text
+    <WholeWords
+      ref={ref}
+      inset={inset}
       role="heading"
       dynamicTypeRamp="title3"
-      android_hyphenationFrequency="full"
       style={[styles.heading, { color: ink }]}
     >
       {children}
-    </Text>
+    </WholeWords>
   );
 }
 
