@@ -28,6 +28,20 @@ test("Android: never one that needs the internet", () => {
   expect(best(voice("a-local"), voice("b-local", "de-DE", "Enhanced"))).toBe("b-local");
 });
 
+test("Google: only a voice that calls itself local", () => {
+  const alias = voice("de-DE-language", "de-DE", "Enhanced");
+  const server = voice("de-de-x-dea-server", "de-DE", "Enhanced");
+  const local = voice("de-de-x-nfh-local");
+  expect(best(alias)).toBeUndefined();
+  expect(best(alias, server)).toBeUndefined();
+  expect(best(alias, server, local)).toBe(local.identifier);
+  expect(best(alias, voice("de-at-x-dea-local", "de-AT"))).toBe("de-at-x-dea-local");
+});
+
+test("another maker's engine: its names say nothing, so they stay", () => {
+  expect(best(voice("de-DE-SMTf00"), voice("de-DE-language"))).toBe("de-DE-SMTf00");
+});
+
 test("iPhone: the best quality, and never the robot if there is another", () => {
   const robot = voice("com.apple.eloquence.de-DE.Anna");
   const small = voice("com.apple.voice.super-compact.de-DE.Anna");

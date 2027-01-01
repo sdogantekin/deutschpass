@@ -16,13 +16,20 @@ function ranksOf({ identifier, quality, language }: Voice): number[] {
   ];
 }
 
-/** Google calls them so: the text would go to a server. Only the name tells. */
-const needsInternet = ({ identifier }: Voice) => /network/i.test(identifier);
+/**
+ * The text must not go to a server, and only the name tells. Google's voices are
+ * "de-de-x-deb-local", "de-de-x-deb-network" and "de-DE-language", which takes a server until the
+ * phone has loaded German. The names of an iPhone and of other makers say nothing about it.
+ */
+function mayUseServer({ identifier }: Voice): boolean {
+  const isGoogle = /-x-|-language$/i.test(identifier);
+  return /network/i.test(identifier) || (isGoogle && !/-local$/i.test(identifier));
+}
 
 /** The voice that reads German, or null: a wrong accent would teach wrong German (D82). */
 export function germanVoice(voices: Voice[]): Voice | null {
   const german = voices.filter(
-    (voice) => /^(de|deu|ger)([-_]|$)/i.test(voice.language) && !needsInternet(voice),
+    (voice) => /^(de|deu|ger)([-_]|$)/i.test(voice.language) && !mayUseServer(voice),
   );
   const best = german
     .map((voice) => ({ voice, ranks: ranksOf(voice) }))

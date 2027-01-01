@@ -48,6 +48,7 @@ export function TextSession({ text }: { text: B1Text }) {
   }
 
   function handleAgain() {
+    silence();
     setAnswers([]);
     setPosition(START);
   }

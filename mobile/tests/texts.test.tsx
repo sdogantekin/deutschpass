@@ -223,6 +223,21 @@ test("listening: as often as wanted, slower, and the text only at the end", asyn
   expect(fakeSpeech.stop).toHaveBeenCalledTimes(4);
 });
 
+test.each([0, listening.questions.length])(
+  "listening: again with %i right stops the recording",
+  async (rightCount) => {
+    await open(`/text/${listening.slug}`);
+    await press(start());
+    await answerAll(listening, rightCount);
+    await press(button("Listen"));
+    button("Stop");
+    fakeSpeech.stop.mockClear();
+    await press(button("Try again"));
+    expect(fakeSpeech.stop).toHaveBeenCalledTimes(1);
+    button("Listen");
+  },
+);
+
 test("listening with a screen reader: silent with each question", async () => {
   const reader = jest.spyOn(screenReader, "isScreenReaderOn").mockReturnValue(true);
   await open(`/text/${listening.slug}`);
