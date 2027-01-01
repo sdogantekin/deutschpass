@@ -33,3 +33,16 @@ The phone now also stores the date of the last rating window. The privacy text d
 ## Run
 
 In `mobile/`: all 468 tests, tsc, ESLint pass. Site: all 2031 tests and ESLint pass. Not run: site build, bundle, `validate:content`, so "site output unchanged" comes from reading the diff. Nothing tried on a phone.
+
+---
+
+# Round 2
+
+Commits: `04c90b2`, `2e6e3d0`. Verdict: **APPROVE**. No finding.
+
+- **Privacy text:** the three additions are true. The day of the last request is stored on the phone, the rating is given in the store's own window or page, and the shared text goes only to the share sheet of the phone. tr and en say the same.
+- **Screen:** "Sharing" stands with its heading between "Daily reminder" and "App Store and Google Play", in the same order as in the locale files.
+- **Site:** its privacy text and pages are untouched; only texts under `app` changed in the locale files.
+- **Sheet:** suggestion 1 is done. Sheets are rendered only while open, so a good moment ends only when one really opens. Suggestion 2 is in the notes of M5-10.
+
+Run: the 111 mobile tests concerned, mobile tsc, and the 43 site tests concerned pass. Not run: all other tests, lint, builds. Nothing tried on a phone.
