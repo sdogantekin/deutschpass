@@ -6,13 +6,13 @@ import { useToday } from "../../../src/lib/use-today";
 import { updateProgress, useProgress, type Progress } from "../../../src/progress";
 import { isReturning } from "../../../src/progress/progress";
 import { pickBackup, shareBackup } from "../backup-file";
+import { useScroll } from "../scroll";
 import { useTheme } from "../theme";
 import { BackupComparison } from "./backup-comparison";
 import { Box } from "./box";
 import { BoxHeading } from "./box-heading";
 import { Button, TextButton } from "./button";
 import { ConfirmDialog } from "./confirm-dialog";
-import { useScroll } from "./start-screen";
 import { Text } from "./text";
 
 type Backup = { progress: Progress; savedAt: string };

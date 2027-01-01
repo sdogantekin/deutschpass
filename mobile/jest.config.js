@@ -9,5 +9,6 @@ module.exports = {
     // Jest does not know require.context.
     "/deck-files$": "<rootDir>/tests/deck-files.ts",
     "/tip-files$": "<rootDir>/tests/tip-files.ts",
+    "/question-images$": "<rootDir>/tests/question-images.ts",
   },
 };

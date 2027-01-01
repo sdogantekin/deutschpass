@@ -1,42 +1,60 @@
-import { Pressable, StyleSheet } from "react-native";
+import type { Ref } from "react";
+import { Pressable, StyleSheet, type View } from "react-native";
 import { useTheme } from "../theme";
-import { Text } from "./text";
+import { WholeWords } from "./text";
 
-/** As wide as its box, so that buttons below each other have the same size. "safe": changes nothing. */
+const INSET = 112; // screen, box, and button
+
+/**
+ * As wide as its box, so that buttons below each other have the same size. "main": the
+ * most important one on the screen. "safe": changes nothing.
+ */
 export function Button({
   kind = "normal",
+  disabled = false,
   onPress,
   children,
 }: {
-  kind?: "normal" | "safe";
-  onPress: () => void;
+  kind?: "normal" | "main" | "safe";
+  disabled?: boolean;
+  onPress?: () => void;
   children: string;
 }) {
-  const { link, muted, ink } = useTheme();
-  const isSafe = kind === "safe";
+  const { link, muted, ink, page, line } = useTheme();
+  const [border, text] = disabled
+    ? [line, muted]
+    : { normal: [link, link], main: [link, page], safe: [muted, ink] }[kind];
 
   return (
     <Pressable
       role="button"
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { borderColor: isSafe ? muted : link },
+        { borderColor: border },
+        kind === "main" && !disabled && { backgroundColor: link },
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[styles.text, { color: isSafe ? ink : link }]}>{children}</Text>
+      <WholeWords inset={INSET} style={[styles.text, { color: text }]}>
+        {children}
+      </WholeWords>
     </Pressable>
   );
 }
 
-/** A quiet button that looks like a link. */
+/** A quiet button that looks like a link. "name": for screen readers, starts with the text. */
 export function TextButton({
+  ref,
   isBold = false,
+  name,
   onPress,
   children,
 }: {
+  ref?: Ref<View>;
   isBold?: boolean;
+  name?: string;
   onPress: () => void;
   children: string;
 }) {
@@ -44,17 +62,25 @@ export function TextButton({
 
   return (
     <Pressable
+      ref={ref}
       role="button"
+      aria-label={name}
       onPress={onPress}
       style={({ pressed }) => [styles.textButton, pressed && styles.pressed]}
     >
-      <Text style={[styles.linkText, isBold && styles.bold, { color: link }]}>{children}</Text>
+      <WholeWords
+        inset={INSET}
+        style={[styles.linkText, isBold && styles.bold, { color: link }]}
+      >
+        {children}
+      </WholeWords>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
+    flexGrow: 1, // beside a higher button
     minHeight: 48,
     justifyContent: "center",
     paddingHorizontal: 16,

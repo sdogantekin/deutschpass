@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { createStore } from "../lib/store";
+import type { Progress } from "../progress/progress";
+import { nextPractice } from "./practice";
 import type { Question, StateCode } from "./question";
 
 export type PracticeSession = {
@@ -30,6 +32,21 @@ export function startPracticeSession(
     position: 0,
     state,
   });
+}
+
+/** Starts at once, without options. A running session goes on (D46). */
+export function startNextPractice(
+  all: Question[],
+  progress: Pick<Progress, "state" | "results" | "bookmarks">,
+): void {
+  const session = store.get();
+  if (
+    session?.state === progress.state &&
+    session.position < session.questionIds.length
+  ) {
+    return;
+  }
+  startPracticeSession(nextPractice(all, progress, Math.random), progress.state);
 }
 
 /** Saves the answer to the question on screen. */
