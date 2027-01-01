@@ -1948,3 +1948,17 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
 - Context: on a phone, the row of underlined links at the end of Home looks like the footer of a web page and takes the eye from what to practice today.
 - Decision: no links on Home. At the end of My progress, below the reminder and the backup, stand two groups of rows over the whole width: first "Rate the app" and "Recommend to a friend" with icons, then About, Impressum, and privacy, plain. Rows and not buttons, since the screen has three buttons already. The independence note stands on the tab of the citizenship test and on About, no longer on Home. This changes the places in D78 and D79, and nothing on the site.
 - Date: 2027-01-01 (human)
+
+## D81: The app looks like an app, not like the site
+
+- Context: a review of all screens on a Redmi Note 10S. Many screens carry habits of a web page: underlined links, a form to choose questions, a switch for the language on every tab.
+- Decision, app only, no changed rule and no changed progress:
+  1. Ways to another screen are rows or small buttons, not underlined links. Underlined text stays for links inside a text and to web pages.
+  2. Choosing questions starts with ready choices (new, wrong, saved, all). The finer choice stays behind them.
+  3. In a question, saving and the translation are icons in the top bar.
+  4. After an exam, one main button: the best next step for this result. The others are quiet.
+  5. The switch for the language moves from the top of every tab to My progress.
+  6. The start of an exam no longer leads to former results.
+  7. `expo-navigation-bar`, so that the bar of Android follows light and dark while the app is open.
+- The site keeps its look.
+- Date: 2027-01-01 (human)
