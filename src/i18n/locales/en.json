@@ -661,6 +661,13 @@
     "backupFailed": "The backup file could not be created.",
     "backupNewer": "This file is from a newer version of Deutschpass. Update the app.",
     "copyFailed": "Copying did not work.",
+    "share": {
+      "rate": "Rate the app",
+      "app": "Recommend to a friend",
+      "appText": "You can prepare for the German citizenship test and the B1 exam for free with Deutschpass:",
+      "result": "Share your result",
+      "resultText": "I got {{score}} out of {{total}} right in a practice test for German citizenship. Try it yourself:"
+    },
     "reminder": {
       "switch": "Daily reminder at 19:00",
       "toSettings": "Opens the settings of your phone.",

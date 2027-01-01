@@ -48,7 +48,7 @@ export function useReminders(): void {
 
 /** For a screen that shows a result: the system may ask, if the user stays for a moment. */
 export function useReminderQuestion(): void {
-  useFocusEffect(useCallback(() => askSoon(), []));
+  useFocusEffect(useCallback(() => afterALook(() => void askAfterPractice()), []));
 }
 
 /**
@@ -62,7 +62,10 @@ export function useReminderQuestionOnReturn(): void {
     useCallback(() => {
       const screen = () => (navigation.getCurrentRoute() as { key: string } | undefined)?.key;
       const first = screen();
-      const stop = wasAway.current ? askSoon(() => screen() === first) : undefined;
+      const ask = () => {
+        if (screen() === first) void askAfterPractice();
+      };
+      const stop = wasAway.current ? afterALook(ask) : undefined;
       return () => {
         wasAway.current = true;
         stop?.();
@@ -71,7 +74,8 @@ export function useReminderQuestionOnReturn(): void {
   );
 }
 
-function askSoon(isStillThere = () => true): () => void {
+/** Calls "ask" if the user stays for a moment. It returns how to stop it. */
+export function afterALook(ask: () => void): () => void {
   let isOver = false;
   let timeout: ReturnType<typeof setTimeout> | undefined;
 
@@ -79,12 +83,7 @@ function askSoon(isStillThere = () => true): () => void {
     .catch(() => false)
     .then((isReading) => {
       if (isOver) return;
-      timeout = setTimeout(
-        () => {
-          if (isStillThere()) void askAfterPractice();
-        },
-        isReading ? LISTEN_MS : LOOK_MS,
-      );
+      timeout = setTimeout(ask, isReading ? LISTEN_MS : LOOK_MS);
     });
   return () => {
     isOver = true;

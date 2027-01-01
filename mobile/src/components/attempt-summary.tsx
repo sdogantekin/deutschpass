@@ -4,7 +4,10 @@ import { isPassed, PASS_SCORE } from "../../../src/citizenship/exam";
 import { useLanguage, useT } from "../../../src/i18n";
 import { formatDate, formatTime } from "../../../src/lib/format-time";
 import type { ExamAttempt } from "../../../src/progress";
+import { firstTap } from "../first-tap";
+import { shareText } from "../share";
 import { useTheme } from "../theme";
+import { TextButton } from "./button";
 import { Celebration } from "./celebration";
 import { CountUp } from "./count-up";
 import { MarkIcon } from "./mark-icon";
@@ -61,6 +64,15 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
           },
         ]}
       />
+      {passed && (
+        <TextButton
+          onPress={() =>
+            firstTap(() => void shareText(t("app.share.resultText", { score, total }), language))
+          }
+        >
+          {t("app.share.result")}
+        </TextButton>
+      )}
     </View>
   );
 }

@@ -661,6 +661,13 @@
     "backupFailed": "Yedek dosyası oluşturulamadı.",
     "backupNewer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Uygulamayı güncelle.",
     "copyFailed": "Kopyalanamadı.",
+    "share": {
+      "rate": "Uygulamayı değerlendir",
+      "app": "Arkadaşına öner",
+      "appText": "Almanya vatandaşlık testine ve Almanca B1 sınavına Deutschpass ile ücretsiz hazırlanabilirsin:",
+      "result": "Sonucunu paylaş",
+      "resultText": "Vatandaşlık testi denemesinde {{total}} sorudan {{score}} doğru yaptım. Sen de dene:"
+    },
     "reminder": {
       "switch": "Her gün 19.00'da hatırlat",
       "toSettings": "Telefonunun ayarlarını açar.",

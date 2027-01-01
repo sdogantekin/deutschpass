@@ -5,6 +5,7 @@ import { useT } from "../../../src/i18n";
 import { firstTap } from "../first-tap";
 import { ScrollArea, ScrollProvider } from "../scroll";
 import { useTheme } from "../theme";
+import { AppLinks } from "./app-links";
 import { TextButton } from "./button";
 import { StorageNotice } from "./storage-notice";
 import { Text, WholeWords } from "./text";
@@ -67,13 +68,16 @@ export function StartScreen({
           <View style={styles.footer}>
             <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
             {footer === "note and links" && (
-              <View style={styles.pages}>
-                {PAGES.map(({ href, name }) => (
-                  <TextButton key={href} onPress={() => firstTap(() => router.navigate(href))}>
-                    {t(name)}
-                  </TextButton>
-                ))}
-              </View>
+              <>
+                <AppLinks />
+                <View style={styles.pages}>
+                  {PAGES.map(({ href, name }) => (
+                    <TextButton key={href} onPress={() => firstTap(() => router.navigate(href))}>
+                      {t(name)}
+                    </TextButton>
+                  ))}
+                </View>
+              </>
             )}
           </View>
         )}

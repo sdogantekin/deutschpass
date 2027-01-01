@@ -1,7 +1,9 @@
 import { StyleSheet, View } from "react-native";
 import { Easing, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import { streakOn } from "../../../src/b1/daily";
 import { vibrate } from "../haptics";
 import { ALWAYS, isStill, OPEN_MS, useOnceInFront } from "../movement";
+import { GOOD_STREAK, startGoodMoment } from "../rating";
 import { endStreakMoment, useStreakMoment } from "../streak-moment";
 import { useLearner } from "../use-learner";
 import { Streak } from "./streak";
@@ -15,11 +17,12 @@ export function StreakMoment() {
 }
 
 function Moment() {
-  const { today } = useLearner();
+  const { progress, today } = useLearner();
   const fill = useSharedValue(isStill() ? 1 : 0);
 
   useOnceInFront(() => {
     endStreakMoment(today);
+    if (streakOn(progress, today) === GOOD_STREAK) startGoodMoment();
     void vibrate("success");
     fill.set(
       withDelay(

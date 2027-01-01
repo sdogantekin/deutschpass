@@ -12,6 +12,7 @@ import type { Language } from "../../src/i18n/language";
 import { localDay } from "../../src/lib/day";
 import { createStore } from "../../src/lib/store";
 import type { ExamAttempt, Progress } from "../../src/progress";
+import { endGoodMoment } from "./rating";
 import { reminderDays, reminderTime } from "./reminder-days";
 
 const KEY = "deutschpass.reminder"; // not part of the progress, so not in a backup
@@ -199,6 +200,7 @@ async function openSettings(): Promise<void> {
 }
 
 async function ask(): Promise<void> {
+  endGoodMoment(); // one question at a time
   save({ isAsked: true }); // first, so that no fault leads to a second question
   if (learner) await setChannel(learner.language); // Android 13 asks only if there is one
   await Notifications.requestPermissionsAsync({

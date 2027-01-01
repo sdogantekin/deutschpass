@@ -1,5 +1,5 @@
-import { router } from "expo-router";
-import { useRef } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import { mistakesOf } from "../../../src/citizenship/attempt";
 import { countPractice } from "../../../src/citizenship/practice";
@@ -7,6 +7,7 @@ import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
+import { markExamShown } from "../rating";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
 import { useReminderQuestion } from "../use-reminders";
@@ -30,6 +31,11 @@ export function Results({ catalog, progress }: { catalog: Question[]; progress: 
   useReminderQuestion();
   const history = useRef<View>(null);
   const newest = progress.attempts.at(-1);
+  useFocusEffect(
+    useCallback(() => {
+      if (newest) markExamShown(newest);
+    }, [newest]),
+  );
 
   if (!newest) {
     return (
