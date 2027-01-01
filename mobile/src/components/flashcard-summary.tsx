@@ -15,7 +15,7 @@ import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { useReminderQuestion } from "../use-reminders";
 import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { Celebration } from "./celebration";
 import { CountUp } from "./count-up";
 import { DeckProgress } from "./deck-progress";
@@ -126,7 +126,7 @@ export function FlashcardSummary({
           </WholeWords>
         )}
         {step !== "tomorrow" && (
-          <TextButton onPress={toDecks}>{t("pages.deck.toDecks")}</TextButton>
+          <SmallButton onPress={toDecks}>{t("pages.deck.toDecks")}</SmallButton>
         )}
       </View>
     </Screen>

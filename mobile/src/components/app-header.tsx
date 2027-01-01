@@ -1,20 +1,19 @@
 import { StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "../../../src/i18n";
 import { useTheme } from "../theme";
 import { LanguageSwitcher } from "./language-switcher";
 import { Text } from "./text";
 
-/** Above the four start screens. Its own, because the one of the system cannot grow with large text. */
-export function AppHeader() {
+/**
+ * At the top of the home screen: the name of the app. For new users also the language, because
+ * the one of the phone is not always one they can read. Later it is in "My progress".
+ */
+export function AppHeader({ hasLanguage }: { hasLanguage: boolean }) {
   const t = useT();
-  const { top } = useSafeAreaInsets();
-  const { page, line, ink, red, gold } = useTheme();
+  const { ink, red, gold } = useTheme();
 
   return (
-    <View
-      style={[styles.header, { paddingTop: top + 4, backgroundColor: page, borderColor: line }]}
-    >
+    <View style={styles.header}>
       <View style={styles.brand}>
         <View style={styles.dots}>
           {[ink, red, gold].map((color) => (
@@ -25,7 +24,7 @@ export function AppHeader() {
           {t("appName")}
         </Text>
       </View>
-      <LanguageSwitcher />
+      {hasLanguage && <LanguageSwitcher />}
     </View>
   );
 }
@@ -36,9 +35,6 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingBottom: 4,
-    borderBottomWidth: 1,
   },
   brand: { flexDirection: "row", alignItems: "center", gap: 8, maxWidth: "100%" },
   dots: { flexDirection: "row", gap: 2 },

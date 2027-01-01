@@ -9,9 +9,9 @@ import { firstTap } from "../first-tap";
 import { useDirection } from "../movement";
 import { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
-import { BookmarkToggle } from "./bookmark-toggle";
 import { Button } from "./button";
 import { ChoiceSheet } from "./choice-sheet";
+import { QuestionTools } from "./question-tools";
 import { QuestionView } from "./question-view";
 import { RadioGroup } from "./radio-group";
 import { Screen } from "./screen";
@@ -59,13 +59,14 @@ export function StudyQuestions({ catalog, progress }: { catalog: Question[]; pro
       {scope === "state" && <StateLine />}
       {question ? (
         <>
+          <QuestionTools question={question} canSave />
           <SlideIn key={question.id} from={from}>
             <QuestionView
               question={question}
               label={t("question.position", { number: position + 1, total: questions.length })}
               labelRef={heading}
+              hasOwnToggle={false}
             />
-            <BookmarkToggle questionId={question.id} />
           </SlideIn>
           <Button onPress={() => firstTap(() => setList("open"))}>{t("pages.study.goTo")}</Button>
         </>

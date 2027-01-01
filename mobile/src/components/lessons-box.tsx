@@ -7,7 +7,7 @@ import { useTheme } from "../theme";
 import { useLearner } from "../use-learner";
 import { Box, IN_BOX } from "./box";
 import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { NextLesson } from "./next-lesson";
 import { ProgressBar } from "./progress-bar";
 import { WholeWords } from "./text";
@@ -44,7 +44,7 @@ export function LessonsBox() {
             </Button>
           </View>
           <View style={styles.link}>
-            <TextButton onPress={toList}>{t("pages.tip.result.toList")}</TextButton>
+            <SmallButton onPress={toList}>{t("pages.tip.result.toList")}</SmallButton>
           </View>
         </>
       ) : (
@@ -60,5 +60,5 @@ const styles = StyleSheet.create({
   done: { fontSize: 18, lineHeight: 26, fontWeight: "700" },
   text: { fontSize: 16, lineHeight: 24 },
   button: { marginTop: 12 },
-  link: { marginBottom: -12 },
+  link: { marginTop: 4, marginBottom: -4 },
 });

@@ -2,9 +2,13 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { setLanguage, useLanguage, useT } from "../../../src/i18n";
 import { LANGUAGES } from "../../../src/i18n/language";
 import { useTheme } from "../theme";
-import { Text } from "./text";
+import { IN_ROW, ROW_SCALE } from "./rows";
+import { WholeWords } from "./text";
 
-export function LanguageSwitcher() {
+const NAMES_SCALE = 1.8; // so that both names stay beside each other on a screen 320 wide
+
+/** "hasNames": with the names of the languages, where there is room for them. */
+export function LanguageSwitcher({ hasNames = false }: { hasNames?: boolean }) {
   const t = useT();
   const current = useLanguage();
   const { page, ink, muted, line } = useTheme();
@@ -14,6 +18,7 @@ export function LanguageSwitcher() {
       {LANGUAGES.map((language, index) => {
         const isCurrent = language === current;
         const short = language.toUpperCase();
+        const name = t(`languageSwitcher.${language}`);
         return (
           <View key={language} style={styles.item}>
             {index > 0 && <View style={[styles.divider, { backgroundColor: line }]} />}
@@ -21,19 +26,22 @@ export function LanguageSwitcher() {
               role="radio"
               aria-checked={isCurrent}
               // Both parts are the name: what voice control sees, and the word.
-              aria-label={`${short}, ${t(`languageSwitcher.${language}`)}`}
+              aria-label={hasNames ? name : `${short}, ${name}`}
               accessibilityLanguage={language}
               onPress={() => setLanguage(language)}
               style={styles.button}
             >
-              <Text
+              <WholeWords
+                inset={IN_ROW}
+                maxScale={hasNames ? NAMES_SCALE : ROW_SCALE}
                 style={[
                   styles.text,
+                  hasNames && styles.name,
                   isCurrent ? { backgroundColor: ink, color: page } : { color: muted },
                 ]}
               >
-                {short}
-              </Text>
+                {hasNames ? name : short}
+              </WholeWords>
             </Pressable>
           </View>
         );
@@ -43,10 +51,16 @@ export function LanguageSwitcher() {
 }
 
 const styles = StyleSheet.create({
-  group: { flexDirection: "row", marginRight: -8 },
+  group: { flexDirection: "row", flexWrap: "wrap", marginRight: -8 },
   item: { flexDirection: "row", alignItems: "center" },
   divider: { width: 1, height: 24 },
-  button: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
+  button: {
+    minWidth: 48,
+    minHeight: 48,
+    paddingVertical: 6,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   text: {
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -55,4 +69,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "700",
   },
+  name: { fontSize: 16, lineHeight: 24 },
 });

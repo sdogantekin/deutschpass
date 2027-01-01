@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { Pressable, StyleSheet, type View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { tint, useTheme } from "../theme";
 import { WholeWords } from "./text";
 
@@ -56,16 +56,14 @@ export function Button({
   );
 }
 
-/** A quiet button that looks like a link. "name": for screen readers, starts with the text. */
-export function TextButton({
+/** A quiet button, only as wide as its text. "name": for screen readers, starts with it. */
+export function SmallButton({
   ref,
-  isBold = false,
   name,
   onPress,
   children,
 }: {
   ref?: Ref<View>;
-  isBold?: boolean;
   name?: string;
   onPress: () => void;
   children: string;
@@ -78,14 +76,13 @@ export function TextButton({
       role="button"
       aria-label={name}
       onPress={onPress}
-      style={({ pressed }) => [styles.textButton, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.smallButton, pressed && styles.pressed]}
     >
-      <WholeWords
-        inset={INSET}
-        style={[styles.linkText, isBold && styles.bold, { color: link }]}
-      >
-        {children}
-      </WholeWords>
+      <View style={[styles.ground, { backgroundColor: tint(link) }]}>
+        <WholeWords inset={INSET} style={[styles.text, { color: link }]}>
+          {children}
+        </WholeWords>
+      </View>
     </Pressable>
   );
 }
@@ -102,7 +99,7 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.6 },
   text: { fontSize: 16, lineHeight: 24, fontWeight: "700", textAlign: "center" },
-  textButton: { minWidth: 48, minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
-  linkText: { fontSize: 16, lineHeight: 24, textDecorationLine: "underline" },
-  bold: { fontWeight: "700" },
+  // Higher than its ground, for the finger.
+  smallButton: { minWidth: 48, minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
+  ground: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12 },
 });

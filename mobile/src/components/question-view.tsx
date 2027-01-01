@@ -9,7 +9,7 @@ import { useChangeAndFocus, useShowSolution } from "../scroll";
 import { useTheme } from "../theme";
 import { useTranslation } from "../use-translation";
 import { AnswerButton, ShownAnswer } from "./answer";
-import { TextButton } from "./button";
+import { SmallButton } from "./button";
 import { QuestionImage } from "./question-image";
 import { Text, WholeWords } from "./text";
 
@@ -23,6 +23,7 @@ export function QuestionView({
   question,
   label,
   labelRef,
+  hasOwnToggle = true,
   onChoose,
   chosen,
   feedback,
@@ -30,6 +31,7 @@ export function QuestionView({
   question: Question;
   label?: string; // for example "Question 21 of 300"
   labelRef?: Ref<View>; // to move the focus to a new question
+  hasOwnToggle?: boolean; // for the translation, else it is in the top bar (QuestionTools)
   onChoose?: (index: number) => void;
   chosen?: number | null; // the user's answer. Null: none yet
   feedback?: ReactNode; // between the answers and the explanation
@@ -73,14 +75,14 @@ export function QuestionView({
           {translation}
         </Text>
       )}
-      {hasTranslation(question, language) && (
-        <TextButton
+      {hasOwnToggle && hasTranslation(question, language) && (
+        <SmallButton
           ref={toggle}
           // The texts above it change too, so it must stay in view.
           onPress={() => changeAndFocus(toggleTranslation, toggle, "nearest")}
         >
           {t(translateTo ? "question.hideTranslation" : "question.showTranslation")}
-        </TextButton>
+        </SmallButton>
       )}
       {question.image && (
         <QuestionImage key={question.id} question={question} file={question.image} />

@@ -63,8 +63,8 @@ const chart = () => screen.getByTestId("exam-chart");
 test("without progress: both ways to start, no empty boxes, nothing to save", async () => {
   await open({ state: "be" });
   screen.getByText("Your results will appear here. Where would you like to start?");
-  button("Load a backup file");
-  expect(screen.queryByRole("button", { name: "Save to a file" })).toBeNull();
+  button("Restore from a backup");
+  expect(screen.queryByRole("button", { name: "Back up your progress" })).toBeNull();
   await press(button("Prepare for German B1"));
   expect(app.getPathname()).toBe("/b1");
 });

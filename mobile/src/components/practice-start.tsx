@@ -1,96 +1,80 @@
-import { useEffect, useRef, type Ref } from "react";
-import { AccessibilityInfo, StyleSheet, View } from "react-native";
+import { router } from "expo-router";
+import type { Ref } from "react";
+import { StyleSheet, View } from "react-native";
 import {
   countPractice,
-  emptyReason,
-  FILTERS,
-  ORDERS,
-  SCOPES,
+  FIRST_OPTIONS,
   type PracticeOptions,
 } from "../../../src/citizenship/practice";
 import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
 import { useTheme } from "../theme";
-import { Button } from "./button";
-import { RadioGroup } from "./radio-group";
+import { BoxHeading } from "./box-heading";
+import { NameValue } from "./name-value";
+import { IN_ROW, PlainRow, Row, ROW_SCALE, RowBox } from "./rows";
 import { Screen } from "./screen";
-import { SideBySide } from "./side-by-side";
 import { StateLine } from "./state-line";
 import { Text } from "./text";
 
+const CHOICES = [
+  { filter: "unseen", name: "app.practice.new" },
+  { filter: "wrong", name: "pages.practice.filters.wrong" },
+  { filter: "bookmarked", name: "pages.practice.filters.bookmarked" },
+  { filter: "all", name: "app.practice.all" },
+] as const;
+
+/** Ready choices that start with a tap, and the way to the finer one (D81). */
 export function PracticeStart({
   catalog,
   progress,
-  options,
-  onOptionsChange,
   headingRef,
   onStart,
 }: {
   catalog: Question[];
   progress: Progress;
-  options: PracticeOptions;
-  onOptionsChange: (options: PracticeOptions) => void;
   headingRef: Ref<View>;
-  onStart: () => void;
+  onStart: (options: PracticeOptions) => void;
 }) {
   const t = useT();
-  const { ink, muted } = useTheme();
-  const { scope, filter, order } = options;
-  const count = countPractice(catalog, progress, options);
-  const result =
-    count > 0
-      ? t("pages.practice.count", { number: count })
-      : t(`pages.practice.empty.${emptyReason(options, progress.state)}`);
-
-  // Read out after a change of the options.
-  const lastResult = useRef(result);
-  useEffect(() => {
-    if (lastResult.current === result) return;
-    lastResult.current = result;
-    AccessibilityInfo.announceForAccessibilityWithOptions(result, { queue: true });
-  }, [result]);
+  const { muted } = useTheme();
 
   return (
-    <Screen
-      bar={
-        <SideBySide>
-          <Text style={[styles.text, { color: ink }]}>{result}</Text>
-          {count > 0 && (
-            <Button kind="main" onPress={onStart}>
-              {t("pages.practice.start")}
-            </Button>
-          )}
-        </SideBySide>
-      }
-    >
-      <RadioGroup
-        legend={t("pages.practice.scope")}
-        legendRef={headingRef}
-        options={SCOPES.map((value) => ({ value, label: t(`pages.practice.scopes.${value}`) }))}
-        value={scope}
-        onChange={(value) => onOptionsChange({ ...options, scope: value })}
-      />
-      {scope !== "general" && (
+    <Screen>
+      <BoxHeading ref={headingRef}>{t("pages.practice.choose")}</BoxHeading>
+      <RowBox>
+        {CHOICES.map(({ filter, name }, index) => {
+          const options = { ...FIRST_OPTIONS, filter };
+          const count = countPractice(catalog, progress, options);
+          return (
+            <Row
+              key={filter}
+              hasLine={index > 0}
+              disabled={count === 0}
+              onPress={() => onStart(options)}
+            >
+              <NameValue
+                name={t(name)}
+                value={t("pages.home.mistakesCount", { count })}
+                inset={IN_ROW}
+                maxScale={ROW_SCALE}
+                isMuted={count === 0}
+              />
+            </Row>
+          );
+        })}
+      </RowBox>
+      <RowBox>
+        <PlainRow onPress={() => router.navigate("/practice-choice")}>
+          {t("app.practice.detailed")}
+        </PlainRow>
+      </RowBox>
+      {!progress.state && (
         <View style={styles.state}>
           <StateLine />
-          {scope === "mixed" && !progress.state && (
-            <Text style={[styles.text, { color: muted }]}>{t("pages.practice.onlyGeneral")}</Text>
-          )}
+          <Text style={[styles.text, { color: muted }]}>{t("pages.practice.onlyGeneral")}</Text>
         </View>
       )}
-      <RadioGroup
-        legend={t("pages.practice.filter")}
-        options={FILTERS.map((value) => ({ value, label: t(`pages.practice.filters.${value}`) }))}
-        value={filter}
-        onChange={(value) => onOptionsChange({ ...options, filter: value })}
-      />
-      <RadioGroup
-        legend={t("pages.practice.order")}
-        options={ORDERS.map((value) => ({ value, label: t(`pages.practice.orders.${value}`) }))}
-        value={order}
-        onChange={(value) => onOptionsChange({ ...options, order: value })}
-      />
     </Screen>
   );
 }

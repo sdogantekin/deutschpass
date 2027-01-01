@@ -1,4 +1,4 @@
-import { act } from "@testing-library/react-native";
+import { act, fireEvent } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { renderRouter, screen, within } from "expo-router/testing-library";
 import { AccessibilityInfo } from "react-native";
@@ -67,6 +67,11 @@ function shownQuestion(): Question {
 const answerButton = (question: Question, index: number) => button(question.answers[index].de);
 const right = (question: Question) => answerButton(question, question.correctIndex);
 const wrong = (question: Question) => answerButton(question, (question.correctIndex + 1) % 4);
+/** The screen with this question has finished its movement, as the system reports it. */
+const appear = () => fireEvent(screen.getByText(/^Question 1 of /), "appear");
+const SAVE = "Bookmark this question to review it later";
+const TRANSLATION = "Translation of the questions";
+const toggle = (name: string) => screen.getByRole("checkbox", { name });
 const result = (correct: number, wrong: number, streak: number) => ({ correct, wrong, streak });
 
 describe("the page of the test", () => {
@@ -222,20 +227,53 @@ describe("practice", () => {
     screen.getByText("Your answer is correct.");
   });
 
+  const some = {
+    results: {
+      "gen-001": result(1, 0, 1),
+      "gen-002": result(0, 1, 0),
+      "gen-003": result(2, 1, 2), // right twice in a row, so no longer wrong
+    },
+    bookmarks: ["gen-005"],
+  };
+
+  test.each([
+    ["New questions", questionTotal(null) - 3, null],
+    ["Answered wrong", 1, "gen-002"],
+    ["Bookmarked", 1, "gen-005"],
+    ["All questions", questionTotal(null), null],
+  ])("the ready choice %s starts at once", async (name, count, id) => {
+    await open(some);
+    await press(button("Choose the questions"));
+    await doubleTap(
+      () => button(`${name} ${count} ${count === 1 ? "question" : "questions"}`),
+      () => answerButton(shownQuestion(), 0), // does not count
+    );
+    screen.getByText(`Question 1 of ${count}`);
+    expect(stored().results).toEqual(some.results);
+    if (id) expect(shownQuestion()).toBe(byId(id));
+  });
+
+  test("a ready choice without questions cannot be tapped", async () => {
+    await open({}, "/practice");
+    for (const name of ["Answered wrong", "Bookmarked"]) {
+      expect(button(`${name} 0 questions`)).toBeDisabled();
+    }
+    await press(button("Bookmarked 0 questions"));
+    screen.getByRole("heading", { name: "Choose your questions" });
+    expect(button(`New questions ${questionTotal(null)} questions`)).toBeEnabled();
+  });
+
   test.each([
     ["Not answered yet", questionTotal(null) - 3, null],
     ["Answered wrong", 1, "gen-002"],
     ["Bookmarked", 1, "gen-005"],
   ])("only the questions of the filter %s", async (filter, count, id) => {
-    await open({
-      results: {
-        "gen-001": result(1, 0, 1),
-        "gen-002": result(0, 1, 0),
-        "gen-003": result(2, 1, 2), // right twice in a row, so no longer wrong
-      },
-      bookmarks: ["gen-005"],
-    });
+    await open(some);
     await press(button("Choose the questions"));
+    await press(button("More options"));
+    expect(app.getPathname()).toBe("/practice-choice");
+    await press(radio("All"));
+    announce.mockClear();
     screen.getByText(`Questions: ${questionTotal(null)}`);
     await press(radio(filter));
     expect(radio(filter)).toBeChecked();
@@ -243,14 +281,24 @@ describe("practice", () => {
     screen.getByText(`Questions: ${count}`);
     expect(announce.mock.calls).toEqual([[`Questions: ${count}`, { queue: true }]]);
 
+    focus.mockClear();
     await press(button("Start"));
+    expect(app.getPathname()).toBe("/practice");
+    await appear();
+    expect(textsOf(focus.mock.calls)).toEqual([`Question 1 of ${count}`]);
+    await appear(); // the same session again
+    expect(focus).toHaveBeenCalledTimes(1);
     screen.getByText(`Question 1 of ${count}`);
     if (id) expect(shownQuestion()).toBe(byId(id));
     else expect(["gen-001", "gen-002", "gen-003"]).not.toContain(shownQuestion().id);
+
+    // Not back to the choice.
+    await act(() => router.back());
+    expect(app.getPathname()).toBe("/test");
   });
 
   test("without a match there is no start, and the reason is there", async () => {
-    await open({}, "/practice");
+    await open({}, "/practice-choice");
     await press(radio("Bookmarked"));
     screen.getByText(/^You have no bookmarks here/);
     expect(screen.queryByRole("button", { name: "Start" })).toBeNull();
@@ -265,22 +313,26 @@ describe("practice", () => {
 
   test("bookmark, end, summary, new practice with the same options, and review", async () => {
     await open({ bookmarks: ["gen-001", "gen-002", "gen-003"] }, "/practice");
+    await press(button("More options"));
     await press(radio("Bookmarked"));
     await press(radio("As in the catalog"));
     await press(button("Start"));
     await press(right(byId("gen-001")));
-    await press(screen.getByRole("checkbox"));
+    expect(toggle(SAVE)).toBeChecked();
+    await press(toggle(SAVE));
     expect(stored().bookmarks).toEqual(["gen-002", "gen-003"]);
-    expect(screen.getByRole("checkbox")).not.toBeChecked();
+    expect(toggle(SAVE)).not.toBeChecked();
     await press(button("Next"));
     await press(wrong(byId("gen-002")));
     await press(button("End practice"));
 
     screen.getByRole("heading", { name: "Practice finished" });
+    expect(screen.queryByRole("checkbox")).toBeNull(); // nothing to save or to translate
     for (const row of ["Correct answers", "Wrong answers", "Not answered"]) {
       expect(screen.getByText(row).parent).toHaveTextContent(`${row}1`);
     }
     await press(button("New practice"));
+    await press(button("More options"));
     expect(radio("Bookmarked")).toBeChecked();
     screen.getByText("Questions: 2");
 
@@ -313,15 +365,27 @@ describe("the translation", () => {
     const translation = screen.getByText(question.text.en!);
     expect(translation.props.accessibilityLanguage).toBe("en");
     expect(screen.getByText(question.text.de).props.accessibilityLanguage).toBe("de");
-    await press(button("Hide translation"));
+    expect(toggle(TRANSLATION)).toBeChecked();
+    await press(toggle(TRANSLATION));
+    expect(toggle(TRANSLATION)).not.toBeChecked();
     expect(screen.queryByText(question.text.en!)).toBeNull();
     screen.getByText(question.explanation!.en!); // stays
     expect(stored().contentLanguage).toBe("de");
 
     await press(button("Next"));
     expect(screen.queryByText(byId("gen-002").text.en!)).toBeNull();
-    await press(button("Show translation"));
+    await press(toggle(TRANSLATION));
     screen.getByText(byId("gen-002").text.en!);
+    expect(screen.queryByRole("button", { name: /translation/ })).toBeNull(); // only in the bar
+  });
+
+  test("where no bar belongs to the question, it has its own button", async () => {
+    await open({ bookmarks: [question.id] }, "/test/review");
+    await press(button("General question 1"));
+    screen.getByText(question.text.en!);
+    await press(button("Hide translation"));
+    expect(screen.queryByText(question.text.en!)).toBeNull();
+    button("Show translation");
   });
 
   test("follows the language of the app", async () => {

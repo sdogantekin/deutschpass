@@ -7,7 +7,7 @@ import type { ExamAttempt } from "../../../src/progress";
 import { firstTap } from "../first-tap";
 import { shareText } from "../share";
 import { useTheme } from "../theme";
-import { TextButton } from "./button";
+import { SmallButton } from "./button";
 import { Celebration } from "./celebration";
 import { CountUp } from "./count-up";
 import { MarkIcon } from "./mark-icon";
@@ -65,13 +65,13 @@ export function AttemptSummary({ attempt }: { attempt: ExamAttempt }) {
         ]}
       />
       {passed && (
-        <TextButton
+        <SmallButton
           onPress={() =>
             firstTap(() => void shareText(t("app.share.resultText", { score, total }), language))
           }
         >
           {t("app.share.result")}
-        </TextButton>
+        </SmallButton>
       )}
     </View>
   );

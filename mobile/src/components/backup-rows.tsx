@@ -9,21 +9,19 @@ import { pickBackup, shareBackup } from "../backup-file";
 import { useScroll } from "../scroll";
 import { useTheme } from "../theme";
 import { BackupComparison } from "./backup-comparison";
-import { Box } from "./box";
-import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { SmallButton } from "./button";
 import { ConfirmDialog } from "./confirm-dialog";
-import { PlainRow, RowBox } from "./rows";
+import { PlainRow } from "./rows";
 import { Text } from "./text";
 
 type Backup = { progress: Progress; savedAt: string };
 type Loading = { before: Progress; after: Progress };
 type Problem = { kind: "failed" | "invalid" | "newer" }; // an object, so that each one is new
 
-/** Saves the progress as a file and loads it again, with the same rules as the site (D72). */
-export function BackupBox() {
+/** In the settings: saves the progress as a file and loads it again, as on the site (D72). */
+export function BackupRows() {
   const t = useT();
-  const { ink } = useTheme();
+  const { ink, line } = useTheme();
   const scroll = useScroll();
   const snapshot = useProgress();
   const today = useToday();
@@ -127,15 +125,15 @@ export function BackupBox() {
   }
 
   const messageView = (problemText || loading) && (
-    <View ref={messages} style={styles.messages}>
+    <View ref={messages} style={[styles.messages, { borderColor: line }]}>
       {problemText && <Text style={[styles.text, { color: ink }]}>{problemText}</Text>}
       {loading && (
         <View style={styles.loaded}>
           {loadedText && <Text style={[styles.text, { color: ink }]}>{loadedText}</Text>}
           {undoable && (
-            <TextButton isBold onPress={() => replaceProgress(undoable.before, undoable)}>
+            <SmallButton onPress={() => replaceProgress(undoable.before, undoable)}>
               {t("pages.progress.backup.undo")}
-            </TextButton>
+            </SmallButton>
           )}
         </View>
       )}
@@ -144,25 +142,15 @@ export function BackupBox() {
 
   return (
     <>
-      {own ? (
-        <Box>
-          <BoxHeading>{t("pages.progress.backup.heading")}</BoxHeading>
-          <View style={styles.buttons}>
-            <Button onPress={save}>{t("pages.progress.backup.save")}</Button>
-            <Button onPress={choose}>{t("pages.progress.backup.load")}</Button>
-          </View>
-          {messageView}
-        </Box>
-      ) : (
-        <View>
-          <RowBox>
-            <PlainRow hasArrow={false} onPress={choose}>
-              {t("pages.progress.backup.loadFirst")}
-            </PlainRow>
-          </RowBox>
-          {messageView}
-        </View>
+      {own && (
+        <PlainRow hasLine hasArrow={false} onPress={save}>
+          {t("app.backup.save")}
+        </PlainRow>
       )}
+      <PlainRow hasLine hasArrow={false} onPress={choose}>
+        {t("app.backup.load")}
+      </PlainRow>
+      {messageView}
       {own && backup && (
         <ConfirmDialog
           heading={t("pages.progress.backup.question")}
@@ -182,8 +170,7 @@ export function BackupBox() {
 }
 
 const styles = StyleSheet.create({
-  buttons: { gap: 12, marginTop: 8 },
-  messages: { marginTop: 8 },
+  messages: { paddingHorizontal: 20, paddingVertical: 12, borderTopWidth: 2 },
   loaded: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 16 },
   text: { fontSize: 16, lineHeight: 24 },
 });

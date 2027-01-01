@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import type { Example, Tip } from "../../../src/b1/tip";
 import {
   endOtherTipSession,
@@ -15,12 +15,13 @@ import { useChangeAndFocus, useScroll } from "../scroll";
 import { tint, useTheme } from "../theme";
 import { useLearner } from "../use-learner";
 import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { CopyButton } from "./copy-button";
 import { DarkBox } from "./dark-box";
 import { DoneSign } from "./done-sign";
 import { LessonTable } from "./lesson-table";
 import { MarkIcon } from "./mark-icon";
+import { PlainRow, RowBox } from "./rows";
 import { Screen } from "./screen";
 import { WholeWords } from "./text";
 
@@ -84,12 +85,12 @@ export function Lesson({ tip }: { tip: Tip }) {
         </WholeWords>
       </DarkBox>
       {phrases && (
-        <TextButton
+        <SmallButton
           name={t("pages.tip.phrases")}
           onPress={() => changeAndFocus(() => {}, phrasesHeading)}
         >
           {`${t("pages.tip.phrases")} ↓`}
-        </TextButton>
+        </SmallButton>
       )}
       {rules.map((rule, index) => (
         <Rule key={index} rule={rule} />
@@ -227,28 +228,15 @@ function Phrases({ items }: { items: Example[] }) {
 
 function Decks({ ids }: { ids: string[] }) {
   const language = useLanguage();
-  const { link, card, line } = useTheme();
 
   return (
-    <View style={[styles.box, { backgroundColor: card, borderColor: line }]}>
+    <RowBox>
       {ids.map((id, index) => (
-        <Pressable
-          key={id}
-          role="button"
-          onPress={() => firstTap(() => openDeck(id))}
-          style={({ pressed }) => [
-            styles.deck,
-            index > 0 && styles.line,
-            { borderColor: line },
-            pressed && styles.pressed,
-          ]}
-        >
-          <WholeWords inset={INSET} style={[styles.text, styles.link, { color: link }]}>
-            {FACTS.decks.find((deck) => deck.id === id)!.title[language]}
-          </WholeWords>
-        </Pressable>
+        <PlainRow key={id} hasLine={index > 0} onPress={() => openDeck(id)}>
+          {FACTS.decks.find((deck) => deck.id === id)!.title[language]}
+        </PlainRow>
       ))}
-    </View>
+    </RowBox>
   );
 }
 
@@ -278,7 +266,4 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   sentence: { flexGrow: 1, flexShrink: 1, flexBasis: 144, gap: 4 },
-  deck: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, paddingVertical: 8 },
-  link: { fontWeight: "700", textDecorationLine: "underline" },
-  pressed: { opacity: 0.6 },
 });

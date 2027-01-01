@@ -105,21 +105,20 @@ async function open(progress: object | null) {
 }
 
 /** Presses the button and chooses a file with this text. */
-async function load(text: string, name = "Load from a file") {
+async function load(text: string) {
   mockFiles.set(PICKED, text);
   mockPick.mockResolvedValue({ canceled: false, assets: [{ uri: PICKED, name: "a.json" }] });
-  await press(name);
+  await press("Restore from a backup");
 }
 
 test("a backup of the site loads on a new phone at once, and undo takes it back", async () => {
   await open(null);
-  expect(screen.queryByText("Backup")).toBeNull();
-  expect(screen.queryByRole("button", { name: "Save to a file" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Back up your progress" })).toBeNull();
 
-  await load(SITE_FILE, "Load a backup file");
+  await load(SITE_FILE);
 
   screen.getByText("Your progress is loaded.");
-  screen.getByRole("heading", { name: "Backup" });
+  button("Back up your progress");
   screen.getByText(`${Object.keys(full.tips).length} / 26`);
   expect(stored()).toEqual({ ...full, exam: null });
   expect(mockFiles.size).toBe(0); // the copy is gone
@@ -127,14 +126,14 @@ test("a backup of the site loads on a new phone at once, and undo takes it back"
   await press("Undo");
   screen.getByText("Your earlier progress is back.");
   expect(stored()).toEqual(emptyProgress());
-  button("Load a backup file");
+  button("Restore from a backup");
   expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   expect(spoken()).toEqual(["Your progress is loaded.", "Your earlier progress is back."]);
 });
 
 test("the app writes the same file as the site, and shares it", async () => {
   await open(full);
-  await press("Save to a file");
+  await press("Back up your progress");
   const uri = `file:///cache/deutschpass-${TODAY}.json`;
   expect(mockFiles.get(uri)).toBe(SITE_FILE);
   expect(mockShare.mock.calls).toEqual([
@@ -193,7 +192,7 @@ test("the exam that is running stays, also after undo", async () => {
 
 test("a later change ends the undo", async () => {
   await open(null);
-  await load(SITE_FILE, "Load a backup file");
+  await load(SITE_FILE);
   await act(() => updateProgress((progress) => ({ ...progress, bookmarks: ["gen-001"] })));
   expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   expect(stored().bookmarks).toEqual(["gen-001"]);
@@ -201,7 +200,7 @@ test("a later change ends the undo", async () => {
 
 test("undo drops nothing if the progress changed a moment ago", async () => {
   await open(null);
-  await load(SITE_FILE, "Load a backup file");
+  await load(SITE_FILE);
   const undo = button("Undo");
   await act(async () => {
     updateProgress((progress) => ({ ...progress, bookmarks: ["gen-001"] }));
@@ -239,7 +238,7 @@ test("the question does not stay or appear over another tab", async () => {
   // The file is read only after the user has left.
   let choose!: (picked: object) => void;
   mockPick.mockReturnValue(new Promise((resolve) => (choose = resolve)));
-  await press("Load from a file");
+  await press("Restore from a backup");
   await act(() => router.navigate("/"));
   mockFiles.set(PICKED, SITE_FILE);
   await act(async () => choose({ canceled: false, assets: [{ uri: PICKED }] }));
@@ -268,7 +267,7 @@ test.each([
 
 test("leaving the screen ends the message and the undo", async () => {
   await open(null);
-  await load(SITE_FILE, "Load a backup file");
+  await load(SITE_FILE);
   await press("Home");
   await press("Progress");
   expect(screen.queryByText("Your progress is loaded.")).toBeNull();
@@ -305,7 +304,7 @@ test.each([
 test("a file that cannot be read", async () => {
   await open(own);
   mockPick.mockRejectedValue(new Error("gone"));
-  await press("Load from a file");
+  await press("Restore from a backup");
   screen.getByText(INVALID);
 });
 
@@ -316,8 +315,8 @@ test("closing the file picker or the share sheet does nothing", async () => {
   const shown = texts();
 
   mockPick.mockResolvedValue({ canceled: true, assets: null });
-  await press("Load from a file");
-  await press("Save to a file"); // a phone answers the same for "saved" and "closed"
+  await press("Restore from a backup");
+  await press("Back up your progress"); // a phone answers the same for "saved" and "closed"
   expect(mockPick).toHaveBeenCalledTimes(1);
   expect(mockShare).toHaveBeenCalledTimes(1);
   expect(texts()).toBe(shown);
@@ -333,7 +332,7 @@ test("closing the file picker or the share sheet does nothing", async () => {
 test("a failed share says so", async () => {
   await open(own);
   mockShare.mockRejectedValue(new Error("no app"));
-  await press("Save to a file");
+  await press("Back up your progress");
   screen.getByText("The backup file could not be created.");
 });
 
@@ -341,20 +340,20 @@ test("a second tap while the share sheet is open does nothing", async () => {
   await open(own);
   let close!: () => void;
   mockShare.mockReturnValue(new Promise((resolve) => (close = resolve)));
-  await press("Save to a file");
-  await press("Save to a file");
-  await press("Load from a file");
+  await press("Back up your progress");
+  await press("Back up your progress");
+  await press("Restore from a backup");
   expect(mockShare).toHaveBeenCalledTimes(1);
   expect(mockPick).not.toHaveBeenCalled();
   await act(async () => close());
-  await press("Save to a file");
+  await press("Back up your progress");
   expect(mockShare).toHaveBeenCalledTimes(2);
 });
 
 test("if the phone cannot save, the notice says so, and nothing says that it worked", async () => {
   await open(null);
   mockStorage.fullFor = KEY;
-  await load(SITE_FILE, "Load a backup file");
+  await load(SITE_FILE);
   const notice = /^Your progress cannot be saved on this phone\./;
   screen.getByText(notice);
   expect(screen.queryByText("Your progress is loaded.")).toBeNull();

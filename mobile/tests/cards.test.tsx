@@ -57,7 +57,9 @@ const deck = DECKS[0];
 const wordOf = ({ article, de }: Card) => (article ? `${article} ${de}` : de);
 /** The card on the screen, by its German word. Some words are in two decks. */
 function shownCards(): Card[] {
-  const cards = ALL_CARDS.filter((card) => screen.queryByRole("heading", { name: wordOf(card) }));
+  // One look for all cards. One for each is so slow that a busy Mac needs more than the time limit.
+  const words = screen.queryAllByRole("heading").map(({ children }) => children.join(""));
+  const cards = ALL_CARDS.filter((card) => words.includes(wordOf(card)));
   if (cards.length === 0) throw new Error("No card on the screen");
   return cards;
 }

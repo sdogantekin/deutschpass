@@ -5,7 +5,7 @@ import { useOpenInTab } from "../open";
 import { tint, useTheme } from "../theme";
 import { NameValue } from "./name-value";
 import { ProgressBar } from "./progress-bar";
-import { IN_ROW, Row, RowBox, WithIcon } from "./rows";
+import { IN_ROW, Row, RowBox, ROW_SCALE, WithIcon } from "./rows";
 import { TabIcon } from "./tab-icon";
 import { WholeWords } from "./text";
 
@@ -68,7 +68,7 @@ export function SectionPart({
 }) {
   return (
     <Row hasLine onPress={onPress}>
-      <NameValue name={name} value={text} inset={IN_ROW} />
+      <NameValue name={name} value={text} inset={IN_ROW} maxScale={ROW_SCALE} />
       {max !== undefined && <ProgressBar value={value} max={max} />}
     </Row>
   );

@@ -10,11 +10,12 @@ import { vibrate } from "../haptics";
 import { useDirection } from "../movement";
 import type { useChangeAndFocus } from "../scroll";
 import { useTheme } from "../theme";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { CheckBox } from "./check-box";
 import { ConfirmDialog } from "./confirm-dialog";
 import { ExamOverview } from "./exam-overview";
 import { ExamTimer } from "./exam-timer";
+import { QuestionTools } from "./question-tools";
 import { QuestionView } from "./question-view";
 import { Screen } from "./screen";
 import { SlideIn } from "./slide-in";
@@ -64,9 +65,9 @@ export function ExamSession({
       top={
         <View style={styles.top}>
           <ExamTimer exam={exam} />
-          <TextButton onPress={() => firstTap(() => setOpened("overview"))}>
+          <SmallButton onPress={() => firstTap(() => setOpened("overview"))}>
             {t("pages.exam.overview")}
-          </TextButton>
+          </SmallButton>
         </View>
       }
       bar={
@@ -87,11 +88,13 @@ export function ExamSession({
           {t(`states.${exam.state}`)}
         </Text>
       </View>
+      <QuestionTools question={question} />
       <SlideIn key={position} from={from}>
         <QuestionView
           question={question}
           label={t("question.position", { number: position + 1, total: answers.length })}
           labelRef={heading}
+          hasOwnToggle={false}
           onChoose={handleChoose}
           chosen={answers[position]}
         />
@@ -102,9 +105,9 @@ export function ExamSession({
         />
       </SlideIn>
       {!isLast && <Button onPress={askToFinish}>{t("pages.exam.finish.button")}</Button>}
-      <TextButton onPress={() => firstTap(() => setOpened("cancel"))}>
+      <SmallButton onPress={() => firstTap(() => setOpened("cancel"))}>
         {t("pages.exam.cancel.button")}
-      </TextButton>
+      </SmallButton>
       {(opened === "overview" || opened === "overviewClosing") && (
         <ExamOverview
           exam={exam}

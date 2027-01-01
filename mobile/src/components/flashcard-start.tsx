@@ -11,7 +11,7 @@ import { firstTap } from "../first-tap";
 import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { DeckProgress } from "./deck-progress";
 import { Screen } from "./screen";
 import { WholeWords } from "./text";
@@ -85,7 +85,7 @@ export function FlashcardStart({
         </View>
       )}
       {isDone && extra > 0 && (
-        <TextButton onPress={toDecks}>{t("pages.deck.toDecks")}</TextButton>
+        <SmallButton onPress={toDecks}>{t("pages.deck.toDecks")}</SmallButton>
       )}
     </Screen>
   );

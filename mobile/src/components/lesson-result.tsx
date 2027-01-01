@@ -10,12 +10,13 @@ import { openNextLesson, useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { useReminderQuestion } from "../use-reminders";
 import { useLearner } from "../use-learner";
-import { Button, TextButton } from "./button";
+import { Button } from "./button";
 import { Celebration } from "./celebration";
 import { CountUp } from "./count-up";
 import { DarkBox } from "./dark-box";
 import { MarkIcon } from "./mark-icon";
 import { NextLesson } from "./next-lesson";
+import { PlainRow, RowBox } from "./rows";
 import { Screen } from "./screen";
 import { StreakMoment } from "./streak-moment";
 import { WholeWords } from "./text";
@@ -45,13 +46,13 @@ export function LessonResult({
 
   useReminderQuestion();
   const openInTab = useOpenInTab();
-  const back = () => firstTap(() => router.back()); // the lesson is right below
-  const goOn = () => firstTap(() => (next ? openNextLesson(next.slug) : openInTab("/b1/lessons")));
+  const back = () => router.back(); // the lesson is right below
+  const goOn = () => (next ? openNextLesson(next.slug) : openInTab("/b1/lessons"));
 
   return (
     <Screen
       bar={
-        <Button kind="main" onPress={isFew ? back : goOn}>
+        <Button kind="main" onPress={() => firstTap(isFew ? back : goOn)}>
           {t(
             isFew
               ? "pages.tip.result.toRules"
@@ -99,16 +100,14 @@ export function LessonResult({
         </WholeWords>
       </DarkBox>
       <StreakMoment />
-      <View>
-        <TextButton onPress={onAgain}>{t("pages.tip.result.again")}</TextButton>
-        {isFew ? (
-          <TextButton onPress={goOn}>
-            {t(next ? "pages.tips.next" : "pages.tip.result.toList")}
-          </TextButton>
-        ) : (
-          <TextButton onPress={back}>{t("pages.tip.back")}</TextButton>
-        )}
-      </View>
+      <RowBox>
+        <PlainRow onPress={onAgain}>{t("pages.tip.result.again")}</PlainRow>
+        <PlainRow hasLine onPress={isFew ? goOn : back}>
+          {isFew
+            ? t(next ? "pages.tips.next" : "pages.tip.result.toList")
+            : t("pages.tip.back")}
+        </PlainRow>
+      </RowBox>
       {!isFew &&
         (next ? (
           <NextLesson title={next.title[language]} inset={32} />

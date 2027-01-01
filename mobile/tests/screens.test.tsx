@@ -1,10 +1,19 @@
-import { userEvent } from "@testing-library/react-native";
+import { act, userEvent } from "@testing-library/react-native";
+import { router } from "expo-router";
 import { renderRouter, screen, within } from "expo-router/testing-library";
+import { TIPS } from "../../src/b1/tips";
 import { questionTotal } from "../../src/content-facts";
+import { updateProgress } from "../../src/progress";
 import { createFakeStorage } from "./fake-storage";
 
 const mockStorage = createFakeStorage();
-jest.mock("expo-sqlite/kv-store", () => ({ __esModule: true, default: mockStorage }));
+// A getter, because the imports above need it before it is there.
+jest.mock("expo-sqlite/kv-store", () => ({
+  __esModule: true,
+  get default() {
+    return mockStorage;
+  },
+}));
 
 const button = (name: string) => screen.getByRole("button", { name });
 const tab = button;
@@ -41,17 +50,35 @@ test("four tabs with their headings, the numbers of the content, and the note on
   expect(screen.queryByText(note)).toBeNull();
 });
 
-test("TR and EN change the whole app", async () => {
+test("the language changes the whole app, on Home only for new users", async () => {
   await renderRouter("./app");
   const user = userEvent.setup();
-  expect(screen.getByRole("radio", { name: "EN, English" })).toBeChecked();
-
-  await user.press(screen.getByRole("radio", { name: "TR, Türkçe" }));
-  expect(screen.getByRole("radio", { name: "TR, Türkçe" })).toBeChecked();
-  expect(screen.getByRole("radio", { name: "EN, English" })).not.toBeChecked();
+  const radio = (name: string) => screen.getByRole("radio", { name });
+  expect(radio("EN, English")).toBeChecked();
+  await user.press(radio("TR, Türkçe"));
+  expect(radio("TR, Türkçe")).toBeChecked();
+  expect(radio("EN, English")).not.toBeChecked();
   heading("Alman vatandaşlığına kendi dilinde hazırlan");
-  for (const name of ["Ana sayfa", "Vatandaşlık testi", "Almanca B1", "İlerlemem"]) tab(name);
 
-  await user.press(screen.getByRole("radio", { name: "EN, English" }));
-  heading("Prepare for German citizenship in English");
+  // Later, it is only in the settings.
+  await act(() =>
+    updateProgress((progress) => ({ ...progress, tips: { [TIPS[0].slug]: "2027-01-01" } })),
+  );
+  const noChoice = () => expect(screen.queryByRole("radio")).toBeNull();
+  noChoice();
+  // Only Home has the name of the app, which is no heading.
+  const name = () => screen.queryByText("Deutschpass");
+  expect(name()).toBeOnTheScreen();
+  expect(screen.queryByRole("heading", { name: "Deutschpass" })).toBeNull();
+  for (const page of ["/test", "/b1"] as const) {
+    await act(() => router.navigate(page));
+    noChoice();
+    expect(name()).toBeNull();
+  }
+  await user.press(tab("İlerlemem"));
+  heading("Ayarlar");
+  expect(radio("Türkçe")).toBeChecked();
+  await user.press(radio("English"));
+  expect(radio("English")).toBeChecked();
+  heading("My progress");
 });

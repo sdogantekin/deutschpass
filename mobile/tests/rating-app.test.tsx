@@ -176,6 +176,16 @@ describe("the rating window", () => {
     expect(reviews.asked).toBe(0);
   });
 
+  test("not after the user has written to us", async () => {
+    jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    await open("/test/results", withExam(29));
+    await goTo("/progress");
+    await press(button("Send feedback"));
+    await goTo("/");
+    await look(5000);
+    expect(reviews.asked).toBe(0);
+  });
+
   test("not over the list of states", async () => {
     await open("/test/results", withExam(29));
     await goTo("/test");

@@ -3,11 +3,11 @@ import type { View } from "react-native";
 import { summaryOf, type PracticeSession } from "../../../src/citizenship/practice-session";
 import type { Question } from "../../../src/citizenship/question";
 import { useT } from "../../../src/i18n";
-import { firstTap } from "../first-tap";
 import { useOpenInTab } from "../open";
 import { useReminderQuestion } from "../use-reminders";
 import { BoxHeading } from "./box-heading";
 import { Button } from "./button";
+import { PlainRow, RowBox } from "./rows";
 import { Screen } from "./screen";
 import { ValueRows } from "./value-rows";
 
@@ -46,9 +46,9 @@ export function PracticeSummary({
         }))}
       />
       {/* Review belongs to the tab, so this screen closes and review opens there. */}
-      <Button onPress={() => firstTap(() => openInTab("/test/review"))}>
-        {t("pages.review.heading")}
-      </Button>
+      <RowBox>
+        <PlainRow onPress={() => openInTab("/test/review")}>{t("pages.review.heading")}</PlainRow>
+      </RowBox>
     </Screen>
   );
 }

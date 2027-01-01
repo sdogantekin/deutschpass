@@ -11,7 +11,7 @@ import { useTheme } from "../theme";
 import { useLearner } from "../use-learner";
 import { Box, IN_BOX } from "./box";
 import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { ExamAverage } from "./exam-average";
 import { ExamChart } from "./exam-chart";
 import { NameValue } from "./name-value";
@@ -95,13 +95,13 @@ function TestBox() {
         </View>
       )}
       {hasExams ? (
-        <TextButton onPress={() => firstTap(() => openInTab("/test/results"))}>
+        <SmallButton onPress={() => firstTap(() => openInTab("/test/results"))}>
           {t("pages.progress.results")}
-        </TextButton>
+        </SmallButton>
       ) : number > 0 ? (
-        <TextButton onPress={() => firstTap(() => router.navigate("/exam"))}>
+        <SmallButton onPress={() => firstTap(() => router.navigate("/exam"))}>
           {t("pages.results.toExam")}
-        </TextButton>
+        </SmallButton>
       ) : (
         <View style={styles.button}>
           <Button onPress={() => firstTap(() => openInTab("/test"))}>{t("pages.home.toTest")}</Button>

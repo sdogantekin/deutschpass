@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type PressableProps,
+} from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { firstTap } from "../first-tap";
 import { useTheme } from "../theme";
@@ -7,7 +13,7 @@ import { WholeWords } from "./text";
 
 export const IN_ROW = 100; // the edges of the screen and the box, and the arrow
 const ICON = 52; // with its gap
-const MAX_SCALE = 2; // so that plain rows below each other have the same text size
+export const ROW_SCALE = 2; // so that plain rows below each other have the same text size
 const MIN_WIDTH = 160; // of the text beside the icon, at the normal text size
 
 /** A box with rows over its whole width. */
@@ -19,23 +25,30 @@ export function RowBox({ children }: { children: ReactNode }) {
   );
 }
 
-/** The arrow says that another screen comes. */
+/** The arrow says that another screen comes. "disabled": nothing is there to open. */
 export function Row({
   hasLine = false,
   hasArrow = true,
+  end,
+  disabled = false,
   onPress,
   children,
+  ...props
 }: {
   hasLine?: boolean; // above
   hasArrow?: boolean;
+  end?: ReactNode; // in the place of the arrow
+  disabled?: boolean;
   onPress: () => void;
   children: ReactNode;
-}) {
+} & Pick<PressableProps, "role" | "aria-label" | "aria-checked" | "accessibilityHint">) {
   const { line, muted } = useTheme();
 
   return (
     <Pressable
       role="button"
+      {...props}
+      disabled={disabled}
       onPress={() => firstTap(onPress)}
       style={({ pressed }) => [
         styles.row,
@@ -44,11 +57,12 @@ export function Row({
       ]}
     >
       <View style={styles.content}>{children}</View>
-      {hasArrow && (
-        <Svg width={8} height={14} viewBox="0 0 8 14">
-          <Path d="m1 1 6 6-6 6" fill="none" stroke={muted} strokeWidth={2} />
-        </Svg>
-      )}
+      {end ??
+        (hasArrow && !disabled && (
+          <Svg width={8} height={14} viewBox="0 0 8 14">
+            <Path d="m1 1 6 6-6 6" fill="none" stroke={muted} strokeWidth={2} />
+          </Svg>
+        ))}
     </Pressable>
   );
 }
@@ -63,14 +77,21 @@ export function PlainRow({
   onPress: () => void;
   children: string;
 }) {
+  return (
+    <Row {...props}>
+      <RowText>{children}</RowText>
+    </Row>
+  );
+}
+
+/** The text of a plain row. */
+export function RowText({ inset = IN_ROW, children }: { inset?: number; children: string }) {
   const { ink } = useTheme();
 
   return (
-    <Row {...props}>
-      <WholeWords inset={IN_ROW} maxScale={MAX_SCALE} style={[styles.text, { color: ink }]}>
-        {children}
-      </WholeWords>
-    </Row>
+    <WholeWords inset={inset} maxScale={ROW_SCALE} style={[styles.text, { color: ink }]}>
+      {children}
+    </WholeWords>
   );
 }
 

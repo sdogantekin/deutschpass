@@ -6,7 +6,7 @@ import { firstTap } from "../first-tap";
 import { endGoodMoment } from "../rating";
 import { useTheme } from "../theme";
 import { BoxHeading } from "./box-heading";
-import { TextButton } from "./button";
+import { SmallButton } from "./button";
 
 export const GRID_GAP = 8;
 
@@ -65,7 +65,7 @@ export function Sheet({
           <View style={styles.heading}>
             <BoxHeading>{heading}</BoxHeading>
           </View>
-          <TextButton onPress={() => firstTap(onClose)}>{t("question.image.close")}</TextButton>
+          <SmallButton onPress={() => firstTap(onClose)}>{t("question.image.close")}</SmallButton>
         </View>
         {children}
       </View>

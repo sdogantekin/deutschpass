@@ -2,12 +2,10 @@ import type { Ref } from "react";
 import { StyleSheet, View } from "react-native";
 import { useT } from "../../../src/i18n";
 import type { Progress } from "../../../src/progress";
-import { firstTap } from "../first-tap";
-import { useOpenInTab } from "../open";
 import { useTheme } from "../theme";
 import { useTranslation } from "../use-translation";
 import { BoxHeading } from "./box-heading";
-import { Button, TextButton } from "./button";
+import { Button, SmallButton } from "./button";
 import { Screen } from "./screen";
 import { SideBySide } from "./side-by-side";
 import { StateLine } from "./state-line";
@@ -25,7 +23,6 @@ export function ExamStart({
   const t = useT();
   const { ink } = useTheme();
   const { translateTo, toggleTranslation } = useTranslation();
-  const openInTab = useOpenInTab();
   const facts = [
     t("pages.exam.facts.questions"),
     t("app.examTime"),
@@ -60,16 +57,10 @@ export function ExamStart({
           </View>
         ))}
       </View>
-      <TextButton onPress={toggleTranslation}>
+      <SmallButton onPress={toggleTranslation}>
         {t(translateTo ? "pages.exam.hideTranslation" : "pages.exam.showTranslation")}
-      </TextButton>
+      </SmallButton>
       <StateLine />
-      {progress.attempts.length > 0 && (
-        // The results belong to the tab, so this screen closes.
-        <TextButton onPress={() => firstTap(() => openInTab("/test/results"))}>
-          {t("pages.exam.history")}
-        </TextButton>
-      )}
     </Screen>
   );
 }

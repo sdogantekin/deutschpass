@@ -7,7 +7,7 @@ import { useLanguage, useT } from "../../../src/i18n";
 import { useProgress } from "../../../src/progress";
 import { firstTap } from "../first-tap";
 import { useTheme } from "../theme";
-import { TextButton } from "./button";
+import { SmallButton } from "./button";
 import { ChoiceSheet } from "./choice-sheet";
 import { Text, WholeWords } from "./text";
 
@@ -35,9 +35,9 @@ export function StateLine() {
           >
             {t(`states.${state}`)}
           </WholeWords>
-          <TextButton name={`${t("stateChoice.change")}, ${label}`} onPress={open}>
+          <SmallButton name={`${t("stateChoice.change")}, ${label}`} onPress={open}>
             {t("stateChoice.change")}
-          </TextButton>
+          </SmallButton>
         </View>
       ) : (
         <View>

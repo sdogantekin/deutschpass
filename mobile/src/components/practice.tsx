@@ -1,11 +1,8 @@
-import { useRef, useState, type RefObject } from "react";
+import { useNavigation, type NativeStackNavigationProp } from "expo-router";
+import { useEffect, useEffectEvent, useRef, type RefObject } from "react";
 import type { View } from "react-native";
 import { recordPracticeAnswer } from "../../../src/citizenship/actions";
-import {
-  FIRST_OPTIONS,
-  selectPractice,
-  type PracticeOptions,
-} from "../../../src/citizenship/practice";
+import { selectPractice, type PracticeOptions } from "../../../src/citizenship/practice";
 import {
   answerPracticeQuestion,
   closePracticeSession,
@@ -24,10 +21,10 @@ import { useDirection } from "../movement";
 import { markPractice } from "../reminder";
 import { useChangeAndFocus } from "../scroll";
 import { AnswerFeedback } from "./answer-feedback";
-import { BookmarkToggle } from "./bookmark-toggle";
-import { TextButton } from "./button";
+import { SmallButton } from "./button";
 import { PracticeStart } from "./practice-start";
 import { PracticeSummary } from "./practice-summary";
+import { QuestionTools } from "./question-tools";
 import { QuestionView } from "./question-view";
 import { Screen } from "./screen";
 import { SlideIn } from "./slide-in";
@@ -40,10 +37,27 @@ export function Practice({ catalog, progress }: { catalog: Question[]; progress:
   const session = usePracticeSession(progress.state);
   const changeAndFocus = useChangeAndFocus();
   const heading = useRef<View>(null); // of what is on screen
-  // Here, so that a new practice starts with the options of the last one.
-  const [options, setOptions] = useState<PracticeOptions>(FIRST_OPTIONS);
 
-  function handleStart() {
+  // A session that "More options" has started is new when this screen comes back.
+  const navigation = useNavigation<NativeStackNavigationProp<Record<string, undefined>>>();
+  const ids = session?.questionIds;
+  const leftWith = useRef(ids);
+  const leave = useEffectEvent(() => void (leftWith.current = ids));
+  const comeBack = useEffectEvent(() => {
+    if (ids && ids !== leftWith.current) changeAndFocus(() => {}, heading, "stay");
+    leftWith.current = ids;
+  });
+  useEffect(() => navigation.addListener("blur", () => leave()), [navigation]);
+  // Not before the movement is over, because the screen reader looks for a place of its own then.
+  useEffect(
+    () =>
+      navigation.addListener("transitionEnd", ({ data }) => {
+        if (!data.closing) comeBack();
+      }),
+    [navigation],
+  );
+
+  function handleStart(options: PracticeOptions) {
     const ids = selectPractice(catalog, progress, options, Math.random);
     changeAndFocus(() => startPracticeSession(ids, progress.state), heading);
   }
@@ -53,10 +67,8 @@ export function Practice({ catalog, progress }: { catalog: Question[]; progress:
       <PracticeStart
         catalog={catalog}
         progress={progress}
-        options={options}
-        onOptionsChange={setOptions}
         headingRef={heading}
-        onStart={() => firstTap(handleStart)}
+        onStart={handleStart}
       />
     );
   }
@@ -125,11 +137,13 @@ function Session({
         />
       }
     >
+      <QuestionTools question={question} canSave />
       <SlideIn key={position} from={from}>
         <QuestionView
           question={question}
           label={t("question.position", { number: position + 1, total: answers.length })}
           labelRef={heading}
+          hasOwnToggle={false}
           {...(chosen === null ? { onChoose: handleChoose } : { chosen })}
           feedback={
             chosen !== null && (
@@ -137,12 +151,11 @@ function Session({
             )
           }
         />
-        <BookmarkToggle questionId={question.id} />
       </SlideIn>
       {!isLast && (
-        <TextButton onPress={() => firstTap(() => changeAndFocus(endPracticeSession, heading))}>
+        <SmallButton onPress={() => firstTap(() => changeAndFocus(endPracticeSession, heading))}>
           {t("pages.practice.end")}
-        </TextButton>
+        </SmallButton>
       )}
     </Screen>
   );

@@ -1,5 +1,4 @@
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -8,6 +7,7 @@ import { closeOutdatedPracticeSession } from "../../src/citizenship/practice-ses
 import { useExamExpiry } from "../../src/citizenship/use-exam-expiry";
 import { useLanguage, useT } from "../../src/i18n";
 import { useProgress } from "../../src/progress";
+import { SystemBar } from "../src/components/system-bar";
 import { useHeaderOptions } from "../src/header-options";
 import { markExam } from "../src/reminder";
 import { useOpenDay } from "../src/streak-moment";
@@ -35,13 +35,14 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={styles.app}>
-      <StatusBar style="auto" />
+      <SystemBar />
       <LetterRuler />
       <Stack screenOptions={useHeaderOptions()}>
         {/* The title is read out with the back button of the next screen. */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("appName") }} />
         <Stack.Screen name="practice" options={{ title: t("pages.practice.heading") }} />
-        <Stack.Screen name="study" options={{ title: t("pages.study.heading") }} />
+        <Stack.Screen name="practice-choice" options={{ title: t("app.practice.detailed") }} />
+        <Stack.Screen name="study" options={{ title: t("app.studyTitle") }} />
         <Stack.Screen name="exam" options={{ title: t("pages.exam.heading") }} />
         <Stack.Screen
           name="mixed"

@@ -53,9 +53,7 @@ export function LessonQuestions({ tip, session }: { tip: Tip; session: TipSessio
         answers={answers}
         headingRef={heading}
         onAgain={() =>
-          firstTap(() =>
-            changeAndFocus(() => startTipSession(slug, exercises.length), heading, "top"),
-          )
+          changeAndFocus(() => startTipSession(slug, exercises.length), heading, "top")
         }
       />
     );

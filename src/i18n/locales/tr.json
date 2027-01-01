@@ -661,12 +661,29 @@
     "backupFailed": "Yedek dosyası oluşturulamadı.",
     "backupNewer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Uygulamayı güncelle.",
     "copyFailed": "Kopyalanamadı.",
+    "settings": "Ayarlar",
+    "backup": {
+      "save": "İlerlemeni yedekle",
+      "load": "Yedekten geri yükle"
+    },
+    "practice": {
+      "new": "Yeni sorular",
+      "all": "Bütün sorular",
+      "detailed": "Ayrıntılı seç"
+    },
+    "studyTitle": "Soruları oku",
+    "translation": "Soruların çevirisi",
     "share": {
       "rate": "Uygulamayı değerlendir",
       "app": "Arkadaşına öner",
       "appText": "Almanya vatandaşlık testine ve Almanca B1 sınavına Deutschpass ile ücretsiz hazırlanabilirsin:",
       "result": "Sonucunu paylaş",
       "resultText": "Vatandaşlık testi deneme sınavında {{total}} soruda {{score}} doğru yaptım. Sen de dene:"
+    },
+    "feedback": {
+      "send": "Görüş bildir",
+      "subject": "Deutschpass: Görüş",
+      "noApp": "E-posta uygulaması açılamadı. Adresimiz:"
     },
     "reminder": {
       "switch": "Her gün 19.00'da hatırlat",

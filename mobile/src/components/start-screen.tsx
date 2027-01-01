@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "../../../src/i18n";
 import { ScrollArea, ScrollProvider } from "../scroll";
 import { useTheme } from "../theme";
@@ -24,10 +25,12 @@ export function StartScreen({
 }) {
   const t = useT();
   const { ink, muted } = useTheme();
+  const { top } = useSafeAreaInsets();
 
   return (
     <ScrollProvider>
-      <ScrollArea contentContainerStyle={styles.content}>
+      {/* The content never scrolls below the clock of the phone. */}
+      <ScrollArea style={{ marginTop: top }} contentContainerStyle={styles.content}>
         {withNotice && <StorageNotice />}
         {heading && (
           <View style={[styles.headings, !!beside && styles.row]}>
@@ -62,7 +65,7 @@ export function StartScreen({
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, gap: 20, paddingHorizontal: 16, paddingVertical: 24 },
+  content: { flexGrow: 1, gap: 20, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 24 },
   headings: { gap: 4 },
   row: {
     flexDirection: "row",

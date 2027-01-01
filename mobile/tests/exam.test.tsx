@@ -3,6 +3,11 @@ import { router } from "expo-router";
 import { renderRouter, screen, within } from "expo-router/testing-library";
 import { AccessibilityInfo, AppState, Dimensions, Platform } from "react-native";
 import questions from "../../content/citizenship/questions.json";
+import {
+  closePracticeSession,
+  endPracticeSession,
+  startPracticeSession,
+} from "../../src/citizenship/practice-session";
 import type { Question } from "../../src/citizenship/question";
 import { celebrate } from "../../src/lib/celebration";
 import { updateProgress, type ExamAttempt, type Progress, type RunningExam } from "../../src/progress";
@@ -76,8 +81,10 @@ function running(right: number, wrong: number, minutesAgo = 1): RunningExam {
   };
 }
 
+const flag = () => screen.getByRole("checkbox", { name: /^Flag this question/ });
 const dialog = () => within(screen.getByTestId("dialog"));
 const confirm = () => dialog().getByRole("button", { name: "Finish and see the result" });
+const mainButtons = () => within(screen.getByTestId("bar")).getAllByRole("button");
 /** The value beside a name on the results. */
 const value = (name: string) => screen.getAllByText(name)[0].parent;
 
@@ -104,6 +111,10 @@ test("a new exam: state, facts, 33 questions with 3 of the state, and only one s
 test("answers can be changed, are saved at once, and say nothing about the solution", async () => {
   await open({ exam: running(0, 0) }, "/exam");
   const { answers, text } = byId(examIds[0]);
+  // The translation is in the bar, but saving is not offered here.
+  expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+  await press(screen.getByRole("checkbox", { name: "Translation of the questions" }));
+  expect(screen.queryByText(text.en!)).toBeNull();
   await press(radio(answers[1].de));
   await press(radio(answers[2].de));
   expect(radio(answers[2].de)).toBeChecked();
@@ -114,7 +125,7 @@ test("answers can be changed, are saved at once, and say nothing about the solut
     expect(screen.queryByText(word)).toBeNull();
   }
 
-  await press(screen.getByRole("checkbox"));
+  await press(flag());
   expect(stored().exam!.flagged).toEqual([examIds[0]]);
 
   // The second tap neither answers the next question nor skips it.
@@ -204,7 +215,7 @@ describe("a double tap on a button that asks", () => {
   test.each([
     ["Finish exam", "Continue exam", otherAnswer],
     ["All questions", "Close", otherAnswer],
-    ["All questions", "Close", () => screen.getByRole("checkbox")],
+    ["All questions", "Close", () => flag()],
   ])("%s, %s: does not change the exam below", async (name, close, below) => {
     const exam = running(1, 0);
     await open({ exam }, "/exam");
@@ -214,9 +225,9 @@ describe("a double tap on a button that asks", () => {
     expect(stored().exam).toEqual(exam);
 
     // A later tap counts, and a second one takes it back.
-    await press(screen.getByRole("checkbox"));
+    await press(flag());
     expect(stored().exam!.flagged).toEqual([examIds[0]]);
-    await press(screen.getByRole("checkbox"));
+    await press(flag());
     expect(stored().exam!.flagged).toEqual([]);
   });
 });
@@ -234,6 +245,12 @@ test.each([
     expect(scrolling.queryAllByRole("button", { name })).toHaveLength(stays ? 0 : 1);
   }
   await act(() => Dimensions.set({ window }));
+});
+
+test("the start of an exam does not lead to former results", async () => {
+  await open({ attempts: [{ ...running(20, 2), score: 20, durationSec: 60 }] }, "/exam");
+  button("Start exam");
+  expect(screen.queryByRole("button", { name: /results/ })).toBeNull();
 });
 
 test("the focus moves to the new question", async () => {
@@ -431,10 +448,44 @@ describe("results", () => {
     expect(button("Question 22")).toBeExpanded();
     expect(textsOf(focus.mock.calls)).toEqual(["Question 22"]);
 
-    await press(button("Repeat your wrong answers"));
+    expect(mainButtons()).toEqual([button("New exam")]);
+    await press(button("Mistakes and bookmarks"));
     expect(app.getPathname()).toBe("/test/review");
     await act(() => router.back());
     expect(app.getPathname()).toBe("/test/results");
+  });
+
+  const oldMistake = { "gen-300": { correct: 0, wrong: 1, streak: 0 } };
+  test.each([
+    ["passed", 17, 2, {}, "New exam", "/exam"],
+    ["failed with wrong answers", 10, 2, {}, "Repeat your wrong answers", "/test/review"],
+    ["failed without a wrong answer", 10, 0, {}, "Go to practice", "/practice"],
+    ["the same, with an old mistake", 10, 0, oldMistake, "Go to practice", "/practice"],
+  ])("one main button: %s", async (_, right, wrongs, results, name, path) => {
+    await open({ exam: running(right, wrongs), results }, "/exam");
+    await press(button("Finish exam"));
+    await press(confirm());
+    expect(mainButtons()).toEqual([button(name)]);
+    const repeat = screen.queryByRole("button", { name: "Repeat your wrong answers" });
+    expect(!!repeat).toBe(path === "/test/review");
+    await press(button(name));
+    expect(app.getPathname()).toBe(path);
+  });
+
+  test("practice starts at once, also after an older one is over", async () => {
+    startPracticeSession(["gen-001"], "be");
+    endPracticeSession();
+    await open({ attempts: [attempt(10, 1000)] }, "/test/results");
+    await press(button("Go to practice"));
+    screen.getByText(/^Question 1 of /);
+    expect(screen.queryByRole("heading", { name: "Practice finished" })).toBeNull();
+    await act(() => closePracticeSession());
+  });
+
+  test("failed, but the mistakes have left the list since then", async () => {
+    await open({ attempts: [attempt(10, 1000)] }, "/test/results");
+    expect(mainButtons()).toEqual([button("Go to practice")]);
+    expect(screen.queryByText("Mistakes and bookmarks")).toBeNull(); // nothing is there
   });
 
   test("a new exam from the results leads to its own results", async () => {
