@@ -2,7 +2,7 @@
 // to and for the decks that have recordings. "npm run audio -- menschen gesundheit" adds decks.
 // "--dry" only counts. Needs ffmpeg and the login of Google Cloud: "gcloud auth login", and a
 // project with the Text-to-Speech API. Each character that is read costs money above the free part.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -27,12 +27,15 @@ import {
 } from "./audio.ts";
 
 const FOLDER = "content/b1/audio";
-const AT_ONCE = 6;
-// Without the silence around the voice, and all equally loud.
-const FILTER =
+const AT_ONCE = 4;
+const WAIT_MS = 20_000; // when the limit of Google for a minute is reached
+const TRIES = 10;
+// Without the silence around the voice.
+const TRIM =
   "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse," +
-  "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse," +
-  "loudnorm=I=-18:TP=-2";
+  "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse";
+const LOUDNESS = -20; // on average, in dB
+const PEAK = -1.5; // never louder than this
 
 const run = (command: string, ...args: string[]) =>
   execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim();
@@ -42,7 +45,12 @@ const readAll = <T>(folder: string) =>
     .filter((name) => name.endsWith(".json"))
     .map((name) => JSON.parse(readFileSync(join(folder, name), "utf8")) as T);
 
-async function speak({ text, voice }: Recording, token: string, project: string): Promise<Buffer> {
+async function speak(
+  { text, voice }: Recording,
+  token: string,
+  project: string,
+  tries = TRIES,
+): Promise<Buffer> {
   const response = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
     method: "POST",
     headers: {
@@ -57,17 +65,34 @@ async function speak({ text, voice }: Recording, token: string, project: string)
     }),
     signal: AbortSignal.timeout(60_000),
   });
+  if (response.status === 429 && tries > 1) {
+    await new Promise((resolve) => setTimeout(resolve, WAIT_MS));
+    return speak({ text, voice }, token, project, tries - 1);
+  }
   if (!response.ok) throw new Error(`Google Cloud: ${response.status} ${await response.text()}`);
   const { audioContent } = (await response.json()) as { audioContent: string };
   return Buffer.from(audioContent, "base64");
+}
+
+/**
+ * How much louder a recording has to be. The same from its start to its end: "loudnorm" changes
+ * it on the way, and that flattens the intonation.
+ */
+function gainOf(file: string): number {
+  const args = ["-i", file, "-af", `${TRIM},volumedetect`, "-f", "null", "-"];
+  const { stderr } = spawnSync("ffmpeg", args, { encoding: "utf8" });
+  const valueOf = (name: string) => Number(new RegExp(`${name}_volume: (\\S+) dB`).exec(stderr)?.[1]);
+  const gain = Math.min(LOUDNESS - valueOf("mean"), PEAK - valueOf("max"));
+  if (!Number.isFinite(gain)) throw new Error(`${file}: the recording is silent`);
+  return gain;
 }
 
 /** Returns the length. The file gets its name only when it is complete. */
 function save(sound: Buffer, file: string, temporary: string, name: string): number {
   const [raw, small] = [join(temporary, `${name}.wav`), join(temporary, `${name}.m4a`)];
   writeFileSync(raw, sound);
-  const sizes = ["-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart"];
-  run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", FILTER, ...sizes, small);
+  const sizes = ["-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"];
+  run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", `${TRIM},volume=${gainOf(raw)}dB`, ...sizes, small);
   const length = run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", small);
   if (!(Number(length) > 0)) throw new Error(`${name}: the recording is silent`);
   writeFileSync(`${file}.new`, readFileSync(small));

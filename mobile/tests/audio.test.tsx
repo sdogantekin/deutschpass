@@ -9,6 +9,7 @@ import { DECKS } from "../../src/b1/decks";
 import { setLanguage } from "../../src/i18n";
 import { updateProgress } from "../../src/progress";
 import { emptyProgress } from "../../src/progress/progress";
+import { missing } from "./audio-files";
 import { createFakeStorage } from "./fake-storage";
 import { appGoes, ends, fails, isStopped, loads, log, player } from "./fake-audio";
 import { button, press, wait } from "./taps";
@@ -22,11 +23,11 @@ jest.mock("expo-sqlite/kv-store", () => ({
   },
 }));
 
-const { cards } = DECKS.find(({ id }) => id === "wohnen")!; // the one with recordings
+const { cards } = DECKS.find(({ id }) => id === "wohnen")!;
 const person = cards.find(({ feminine }) => feminine)!;
-const silent = DECKS.find(({ id }) => id !== "wohnen")!.cards[0];
 
 beforeAll(() => jest.useFakeTimers({ doNotFake: ["setImmediate"] }));
+afterEach(() => missing.clear());
 afterAll(() => jest.useRealTimers());
 
 async function open(...cards: Card[]) {
@@ -68,7 +69,9 @@ test("nothing plays without a tap", async () => {
 });
 
 test("no speaker on a card without a recording", async () => {
-  await open(silent);
+  const names = ["word", "example", "second"].map((part) => `cards/${person.id}-${part}`);
+  names.forEach((name) => missing.add(name));
+  await open(person);
   await press(button("Show answer"));
   expect(speakers()).toEqual([]);
 });

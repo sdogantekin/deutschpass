@@ -7,7 +7,7 @@ import { fieldsOf } from "./validate-decks.ts";
 const CARD_VOICE = "Kore";
 const TEXT_VOICES: Record<string, string> = {
   "durchsage-am-bahnhof": "Charon",
-  "radiotipp-fenster": "Aoede",
+  "radiotipp-fenster": "Kore",
 };
 
 export type Recording = { text: string; voice: string };

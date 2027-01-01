@@ -35,7 +35,7 @@ test("only texts to listen to, each with a voice", () => {
   const paragraphs = [{ de: "Eins." }, { de: "Zwei." }];
   const text = { slug: "radiotipp-fenster", kind: "listen", paragraphs };
   expect(textRecordings([text, { ...text, slug: "brief", kind: "read" }])).toEqual({
-    "radiotipp-fenster": { text: "Eins.\n\nZwei.", voice: "Aoede" },
+    "radiotipp-fenster": { text: "Eins.\n\nZwei.", voice: "Kore" },
   });
   expect(() => textRecordings([{ ...text, slug: "neu" }])).toThrow("neu has no voice");
 });
