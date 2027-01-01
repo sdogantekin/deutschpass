@@ -30,7 +30,7 @@ export default function CitizenshipTest() {
     <StartScreen
       heading={t("pages.test.heading")}
       german={t("pages.test.german")}
-      footer="note"
+      hasNote
     >
       <PracticeBox />
       {/* Next to the exam, which needs it. Practice works without (D52). */}

@@ -58,17 +58,16 @@ const pages = [
   ["Legal notice (Impressum)", "/imprint"],
   ["Privacy (Datenschutz)", "/privacy"],
 ];
-test.each(pages)("Home has the way to %s, and back", async (name, page) => {
+test.each(pages)("My progress has the way to %s, and back", async (name, page) => {
   setLanguage("en");
-  const app = await open("/");
-  screen.getByText(getT("en")("disclaimers.independence"));
+  const app = await open("/progress");
   await press(button(name));
   expect(app.getPathname()).toBe(page);
   await act(() => router.back());
-  expect(app.getPathname()).toBe("/");
+  expect(app.getPathname()).toBe("/progress");
 });
 
-test.each(["/test", "/b1", "/progress"])("%s does not have these links (D78)", async (path) => {
+test.each(["/", "/test", "/b1"])("%s does not have these links (D80)", async (path) => {
   setLanguage("en");
   await open(path);
   for (const [name] of pages) expect(screen.queryByRole("button", { name })).toBeNull();

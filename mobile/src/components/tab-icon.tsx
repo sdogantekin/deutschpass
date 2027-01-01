@@ -12,10 +12,15 @@ export const PATHS: Record<Tab, string> = {
 };
 
 export function TabIcon({ name, color }: { name: Tab; color: ColorValue }) {
+  return <LineIcon path={PATHS[name]} color={color} />;
+}
+
+/** A drawing of lines, 24 x 24. */
+export function LineIcon({ path, color }: { path: string; color: ColorValue }) {
   return (
     <Svg width={24} height={24} viewBox="0 0 24 24">
       <Path
-        d={PATHS[name]}
+        d={path}
         fill="none"
         stroke={color}
         strokeWidth={1.75}

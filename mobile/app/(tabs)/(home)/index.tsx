@@ -11,7 +11,7 @@ export default function Home() {
   const withNotice = useProgress()?.status === "newer";
 
   return (
-    <StartScreen withNotice={withNotice} footer="note and links">
+    <StartScreen withNotice={withNotice}>
       {isReturning(progress) ? <HomeToday /> : <HomeIntro />}
     </StartScreen>
   );

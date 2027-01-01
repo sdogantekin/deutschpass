@@ -10,14 +10,14 @@ const button = (name: string) => screen.getByRole("button", { name });
 const tab = button;
 const heading = (name: string) => screen.getByRole("heading", { name });
 
-test("four tabs with their headings, the numbers of the content, and the note on two", async () => {
+test("four tabs with their headings, the numbers of the content, and the note on one", async () => {
   await renderRouter("./app");
   const user = userEvent.setup();
   const note = /not affiliated with BAMF/;
 
   heading("Prepare for German citizenship in English");
   button("Citizenship test Official questions, explained in English. You pass with 17 of 33.");
-  screen.getByText(note);
+  expect(screen.queryByText(note)).toBeNull();
   expect(tab("Home")).toBeSelected();
 
   await user.press(tab("Citizenship test"));

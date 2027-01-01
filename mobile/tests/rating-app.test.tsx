@@ -166,12 +166,13 @@ describe("the rating window", () => {
     expect(reviews.asked).toBe(asked);
   });
 
-  test("not over what the links on Home open", async () => {
+  test("not after the user has recommended the app", async () => {
     await open("/test/results", withExam(29));
-    await goTo("/");
+    await goTo("/progress");
     await press(button("Recommend to a friend"));
-    await look(5000);
     expect(share).toHaveBeenCalledTimes(1);
+    await goTo("/");
+    await look(5000);
     expect(reviews.asked).toBe(0);
   });
 
@@ -209,10 +210,10 @@ const TEXTS: Record<Language, { app: string[]; result: string[] }> = {
 };
 
 describe.each(["tr", "en"] as const)("sharing (%s)", (language) => {
-  test("the app on Home", async () => {
+  test("the app at the end of My progress, also for a new user", async () => {
     const [name, message] = TEXTS[language].app;
     setLanguage(language);
-    await open("/");
+    await open("/progress");
     await press(button(name));
     expect(share.mock.calls).toEqual([[{ message }]]);
   });
@@ -231,18 +232,19 @@ describe.each(["tr", "en"] as const)("sharing (%s)", (language) => {
 
 describe("the link to the store", () => {
   test("not on an iPhone yet", async () => {
-    await open("/");
+    await open("/progress");
     expect(screen.queryByRole("button", { name: "Rate the app" })).toBeNull();
+    button("Recommend to a friend");
   });
 
-  test("on Android, only on Home", async () => {
+  test("on Android, and not on Home", async () => {
     jest.replaceProperty(Platform, "OS", "android");
     const openUrl = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
-    const { unmount } = await open("/");
+    const { unmount } = await open("/progress");
     await press(button("Rate the app"));
     expect(openUrl).toHaveBeenCalledWith("market://details?id=com.sdogantekin.deutschpass");
     await unmount();
-    await open("/test");
+    await open("/");
     expect(screen.queryByRole("button", { name: "Rate the app" })).toBeNull();
   });
 });

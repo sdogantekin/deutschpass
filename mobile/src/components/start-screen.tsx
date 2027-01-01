@@ -1,36 +1,25 @@
-import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useT } from "../../../src/i18n";
-import { firstTap } from "../first-tap";
 import { ScrollArea, ScrollProvider } from "../scroll";
 import { useTheme } from "../theme";
-import { AppLinks } from "./app-links";
-import { TextButton } from "./button";
 import { StorageNotice } from "./storage-notice";
 import { Text, WholeWords } from "./text";
 
-// As in the footer of the site.
-const PAGES = [
-  { href: "/about", name: "pages.about.heading" },
-  { href: "/imprint", name: "app.imprint.heading" },
-  { href: "/privacy", name: "app.privacy.heading" },
-] as const;
-
-/** The first screen of a tab: heading, content, and on some tabs a footer (D78). */
+/** The first screen of a tab: heading, content, and on one tab a note at the end (D80). */
 export function StartScreen({
   heading,
   german,
   beside,
   withNotice = true,
-  footer,
+  hasNote = false,
   children,
 }: {
   heading?: string; // else it is in the content
   german?: string; // the German name, below the heading
   beside?: ReactNode; // a short part beside the heading
   withNotice?: boolean;
-  footer?: "note" | "note and links"; // the note that the app is independent
+  hasNote?: boolean; // that the app is independent
   children: ReactNode;
 }) {
   const t = useT();
@@ -64,22 +53,8 @@ export function StartScreen({
           </View>
         )}
         {children}
-        {footer && (
-          <View style={styles.footer}>
-            <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
-            {footer === "note and links" && (
-              <>
-                <AppLinks />
-                <View style={styles.pages}>
-                  {PAGES.map(({ href, name }) => (
-                    <TextButton key={href} onPress={() => firstTap(() => router.navigate(href))}>
-                      {t(name)}
-                    </TextButton>
-                  ))}
-                </View>
-              </>
-            )}
-          </View>
+        {hasNote && (
+          <Text style={[styles.note, { color: muted }]}>{t("disclaimers.independence")}</Text>
         )}
       </ScrollArea>
     </ScrollProvider>
@@ -98,7 +73,5 @@ const styles = StyleSheet.create({
   },
   heading: { flexShrink: 1, fontSize: 28, lineHeight: 34, fontWeight: "700" },
   german: { fontSize: 16, lineHeight: 24 },
-  footer: { marginTop: "auto" },
-  pages: { flexDirection: "row", flexWrap: "wrap", columnGap: 24, marginBottom: -12 },
-  note: { fontSize: 14, lineHeight: 20 },
+  note: { marginTop: "auto", fontSize: 14, lineHeight: 20 },
 });

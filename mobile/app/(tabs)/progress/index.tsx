@@ -1,5 +1,6 @@
 import { useT } from "../../../../src/i18n";
 import { isReturning } from "../../../../src/progress/progress";
+import { AppLinks } from "../../../src/components/app-links";
 import { BackupBox } from "../../../src/components/backup-box";
 import { MyProgress, NoProgress } from "../../../src/components/my-progress";
 import { ReminderBox } from "../../../src/components/reminder-box";
@@ -15,6 +16,7 @@ export default function MyProgressScreen() {
       {hasProgress ? <MyProgress /> : <NoProgress />}
       <ReminderBox />
       <BackupBox />
+      <AppLinks />
     </StartScreen>
   );
 }
