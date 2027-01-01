@@ -650,5 +650,15 @@
       "text": "Böyle bir sayfa yok. Adres yanlış yazılmış veya sayfa taşınmış olabilir.",
       "link": "Ana sayfaya git"
     }
+  },
+  "app": {
+    "storageNotice": {
+      "unsaved": "İlerlemen bu telefonda kaydedilemiyor. Devam edebilirsin, ama uygulamayı kapatınca son değişikliklerin kaybolur.",
+      "newer": "İlerlemen Deutschpass'ın daha yeni bir sürümüyle kaydedilmiş. Onu görmek için uygulamayı güncelle. Şu an yaptığın değişiklikler kaydedilmiyor."
+    },
+    "catalogError": "Sorular yüklenemedi. Uygulamayı kapatıp yeniden aç.",
+    "examTime": "60 dakika. Uygulamayı kapatsan da süre işler.",
+    "backupNewer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Uygulamayı güncelle.",
+    "copyFailed": "Kopyalanamadı."
   }
 }

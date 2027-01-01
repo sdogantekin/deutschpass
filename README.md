@@ -84,6 +84,22 @@ A noun without a plural has `"only": "singular"` instead of `plural`. A noun tha
 
 The code and the content call them tips. Each one is a file, `content/b1/tips/<slug>.json`. The types in `src/b1/tip.ts` describe all fields, and D54 and D55 in `docs/decisions.md` have the rules. To add a tip, copy an existing file, choose a new `slug` (also the file name) and `order`, and set `status` to `draft`. German words in Turkish and English texts stand in `[square brackets]`. Never change or reuse a slug. Then run `npm run validate:content` and restart `npm run dev`.
 
+## App for iPhone and Android
+
+The app is an Expo project of its own in `mobile/`, with its own packages. It shares `content/` and the logic in `src/` with the site (D76). Where a shared file needs the browser, a file with the ending `.native.ts` beside it is for the app. So a change in `src/` or `content/` needs the checks of both.
+
+Run these in `mobile/`, after `npm ci` there:
+
+| Command | What it does |
+|---------|--------------|
+| `npm start` | Starts the app for development. Press `i` for the iPhone simulator, `a` for Android |
+| `npm run lint` | Runs ESLint for the app |
+| `npm run typecheck` | Checks TypeScript, also the `.native.ts` files |
+| `npm run test` | Runs the tests of the app once |
+| `npm run bundle` | Bundles the app for both systems into `mobile/dist` and fails if a file is missing |
+
+Expo makes the folders `mobile/ios` and `mobile/android`. Never edit them: settings belong in `mobile/app.config.ts`.
+
 ## Environment variables
 
 Analytics are off by default. `ANALYTICS_ENABLED=true` turns them on, which only logs events to the browser console. With `POSTHOG_KEY` too, they go to PostHog in the EU, without cookies or storage (D73). Use both only for production, never on your machine or for previews. See `.env.example`.

@@ -416,8 +416,8 @@ Shared with the site: `content/` and the logic without a browser (about 2,900 li
 | ID | Task | Owner | Status | Rounds | Acceptance criteria |
 |----|------|-------|--------|--------|---------------------|
 | M5-01 | Structure, storage, sharing of code, list of packages | `architect` | DONE | 0 | Decision in `docs/decisions.md`; same shape of saved progress as the site (version 4) |
-| M5-02 | Empty app with the four tabs, TR and EN, light and dark, fonts and colors | `frontend-dev` | IN PROGRESS | 0 | Runs on both systems; gates of the site stay green; the app has its own gates in CI |
-| M5-03 | Progress on the phone, backup from and to the site | `frontend-dev` | PLANNED | 0 | A backup of the site loads in the app and the other way round |
+| M5-02 | Empty app with the four tabs, TR and EN, light and dark, fonts and colors | `frontend-dev` | DONE | 1 | Runs on both systems; gates of the site stay green; the app has its own gates in CI. Seen on the iPhone 12 mini and SE simulators (Expo Go): tabs, TR and EN, restart, light and dark, largest text at the start. Android and release builds: with the first cloud build, before M5-08 |
+| M5-03 | Progress on the phone, backup from and to the site | `frontend-dev` | IN PROGRESS | 0 | A backup of the site loads in the app and the other way round |
 | M5-04 | Citizenship test: practice, reading, exam, results, review | `frontend-dev` | PLANNED | 0 | Same rules as the site: 33 questions, 17 to pass, timer goes on in the background |
 | M5-05 | B1: decks, mixed deck, word game, mini lessons | `frontend-dev` | PLANNED | 0 | Same rules as the site: due dates and daily limits |
 | M5-06 | Home, My progress, About, legal pages | `frontend-dev` | PLANNED | 0 | Disclaimers visible as in `requirements.md` |

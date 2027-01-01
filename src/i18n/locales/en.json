@@ -650,5 +650,15 @@
       "text": "This page does not exist. The address may be wrong, or the page may have moved.",
       "link": "Go to the home page"
     }
+  },
+  "app": {
+    "storageNotice": {
+      "unsaved": "Your progress cannot be saved on this phone. You can go on, but your latest changes will be lost when you close the app.",
+      "newer": "Your progress was saved by a newer version of Deutschpass. Update the app to see it. Changes you make now are not saved."
+    },
+    "catalogError": "The questions could not be loaded. Close the app and open it again.",
+    "examTime": "60 minutes. The time keeps running if you close the app.",
+    "backupNewer": "This file is from a newer version of Deutschpass. Update the app.",
+    "copyFailed": "Copying did not work."
   }
 }
