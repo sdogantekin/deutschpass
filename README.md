@@ -93,6 +93,7 @@ Run these in `mobile/`, after `npm ci` there:
 | Command | What it does |
 |---------|--------------|
 | `npm start` | Starts the app for development. Press `i` for the iPhone simulator, `a` for Android |
+| `npm run android:dev` | Builds the app "Deutschpass Dev" on this Mac, installs it on the connected Android phone beside the real app, and starts Metro. Changes in the code then show on the phone at once. Needs JDK 17 and the Android SDK |
 | `npm run lint` | Runs ESLint for the app |
 | `npm run typecheck` | Checks TypeScript, also the `.native.ts` files |
 | `npm run test` | Runs the tests of the app once |

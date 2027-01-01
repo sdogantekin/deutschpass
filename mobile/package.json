@@ -10,6 +10,7 @@
     "start": "expo start",
     "ios": "expo run:ios",
     "android": "expo run:android",
+    "android:dev": "sh scripts/android-dev.sh",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",

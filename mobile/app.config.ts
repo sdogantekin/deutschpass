@@ -1,16 +1,20 @@
 import type { ExpoConfig } from "expo/config";
 import { withEntitlementsPlist } from "expo/config-plugins";
 
+// For npm run android:dev: an app of its own beside the real one, never for the stores.
+const isDev = process.env.APP_VARIANT === "dev";
+const ID = isDev ? "com.sdogantekin.deutschpass.dev" : "com.sdogantekin.deutschpass";
+
 const config: ExpoConfig = {
-  name: "Deutschpass",
+  name: isDev ? "Deutschpass Dev" : "Deutschpass",
   slug: "deutschpass",
   version: "1.0.0",
-  scheme: "deutschpass",
+  scheme: isDev ? "deutschpass-dev" : "deutschpass",
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   icon: "./assets/icon.png",
   ios: {
-    bundleIdentifier: "com.sdogantekin.deutschpass",
+    bundleIdentifier: ID,
     supportsTablet: false,
     config: { usesNonExemptEncryption: false },
     infoPlist: {
@@ -19,7 +23,7 @@ const config: ExpoConfig = {
     },
   },
   android: {
-    package: "com.sdogantekin.deutschpass",
+    package: ID,
     adaptiveIcon: {
       foregroundImage: "./assets/android-icon-foreground.png",
       backgroundColor: "#fdfcf9",

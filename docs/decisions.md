@@ -1942,3 +1942,9 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
 - Decision, sharing: the share sheet of the phone, without a package. "Recommend to a friend" on Home, and "Share your result" on a passed exam only. Both share the address of the site, which gets buttons for both stores once the apps are there.
 - No data is collected about either.
 - Date: 2027-01-01 (human)
+
+## D80: Links at the end of My progress
+
+- Context: on a phone, the row of underlined links at the end of Home looks like the footer of a web page and takes the eye from what to practice today.
+- Decision: no links on Home. At the end of My progress, below the reminder and the backup, stand two groups of rows over the whole width: first "Rate the app" and "Recommend to a friend" with icons, then About, Impressum, and privacy, plain. Rows and not buttons, since the screen has three buttons already. The independence note stands on the tab of the citizenship test and on About, no longer on Home. This changes the places in D78 and D79, and nothing on the site.
+- Date: 2027-01-01 (human)
