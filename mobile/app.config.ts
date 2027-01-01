@@ -29,6 +29,8 @@ const config: ExpoConfig = {
   },
   // The paths in tsconfig.json are only for types. Metro has its own way (metro.config.js).
   experiments: { tsconfigPaths: false },
+  // The project on expo.dev that builds the app. Not a secret.
+  extra: { eas: { projectId: "397f1c03-2dd0-41cb-94ae-10d2185929b5" } },
   plugins: [
     "expo-router",
     ["expo-notifications", { icon: "./assets/notification-icon.png" }],
