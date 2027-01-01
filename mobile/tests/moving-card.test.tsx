@@ -155,9 +155,18 @@ test("a tap turns the card, and back again, and only what is in front can be rea
   expect(seesWord(cards[0])).toBe(true);
   expect(seesMeaning(cards[0])).toBe(false);
   button("Yes"); // it was turned, so it can be rated
-  await tap(0, 100); // and again, before it is over
+});
+
+test("the second tap of a double tap does not turn the card straight back", async () => {
+  await open();
+  await tap(0, 100);
   await tap(0);
-  expect(seesMeaning(cards[0])).toBe(false);
+  expect(seesMeaning(cards[0])).toBe(true);
+  expect(light).toHaveBeenCalledTimes(1);
+  await tap(0, 100); // to the word, and quickly to the answer again
+  await tap(0, 100);
+  await tap(0);
+  expect(seesMeaning(cards[0])).toBe(true);
 });
 
 test("the card below is there, without its answer, and hidden from screen readers", async () => {
@@ -237,6 +246,48 @@ test("quick swipes one after the other all count, each once", async () => {
   await wait();
   expect(seesWord(cards[3])).toBe(true);
   screen.getByText("2 / 4");
+});
+
+test.each([
+  ["the next card waits", [cards[0].id, cards[1].id]],
+  ["it is the last card", [cards[0].id]],
+])("a second swipe before React has drawn does not stop the flight: %s", async (_name, ids) => {
+  startCardSession(deck.id, ids);
+  await open();
+  await tap(0);
+  const swipe = (to: number) => [
+    { state: State.BEGAN, translationX: 0 },
+    { state: State.ACTIVE, translationX: Math.sign(to) * 10 },
+    { translationX: to },
+    { state: State.END, translationX: to },
+  ];
+  await act(() => {
+    fireGestureHandler<PanGesture>(dragOf(0), swipe(FAR));
+    fireGestureHandler<PanGesture>(dragOf(0), swipe(-FAR));
+  });
+  await wait(1000);
+  expect(ratings()[0]).toBe("good");
+  expect(screen.queryByTestId("card 0", { includeHiddenElements: true })).toBeNull();
+  if (ids.length > 1) expect(seesWord(cards[1])).toBe(true);
+  else screen.getByText("Session finished");
+});
+
+test("the mark is full as long as the drag would count", async () => {
+  await open();
+  await tap(0, 2000);
+  const isFull = () =>
+    getAnimatedStyle(screen.getByTestId("full sign good", { includeHiddenElements: true })).opacity;
+  const states: unknown[] = [];
+  const limit = limitOf(WIDTH);
+  // Without "fireGestureHandler", which always ends the drag.
+  const { onStart, onUpdate } = dragOf(0).handlers;
+  await act(() => onStart!({ translationX: 10, absoluteY: 100, y: 0 } as never));
+  for (const way of [limit - 2, limit + 2, limit - 2]) {
+    await act(() => onUpdate!({ translationX: 10 + way } as never));
+    await wait(50);
+    states.push(isFull());
+  }
+  expect(states).toEqual([0, 1, 0]);
 });
 
 test("a button and a drag at the same time count once", async () => {

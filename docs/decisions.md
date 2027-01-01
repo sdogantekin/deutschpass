@@ -1925,7 +1925,7 @@ Later, each in its own task: `expo-file-system`, `expo-sharing`, `expo-document-
 ## D77: Movement and vibration in the app
 
 - Context: D76 said that `Animated` is enough. The human wants the app to use what a phone can do, before the stores.
-- Decision: `expo-haptics`, `react-native-gesture-handler`, and `react-native-reanimated` (with `react-native-worklets`, which it needs) come in. This replaces "Not needed" for two of them in D76. Cards first (M5-07b), the rest after the human saw them (M5-07c). Every gesture has a button that does the same. Nothing moves with reduced motion. Rules, numbers, and the saved progress do not change.
+- Decision: `expo-haptics`, `react-native-gesture-handler`, and `react-native-reanimated` (with `react-native-worklets`, which it needs) come in. This replaces "Not needed" for two of them in D76. Cards first (M5-07b), the rest after the human saw them (M5-07c). Every gesture has a button that does the same, except turning a card back, where nothing is lost. Nothing moves with reduced motion. Rules, numbers, and the saved progress do not change.
 - Later, after the first version, not decided: widget, German speech by the phone, exam time on the lock screen.
 - Date: 2027-01-01 (human)
 

@@ -103,6 +103,7 @@ export function MovingCard({
   const isPast = useSharedValue(false); // the limit
   const flies = useSharedValue<Rating | null>(null);
   const turn = useSharedValue(showsBack ? 1 : 0); // 1: the back is in front
+  const isTurning = useSharedValue(false); // to the back
   const depth = useSharedValue(place === "below" ? 1 : 0);
   const cover = useSharedValue(isBlank ? 1 : 0);
   const signTop = useSharedValue(SIGN_TOP);
@@ -112,13 +113,15 @@ export function MovingCard({
     turn.set(
       isStill
         ? Number(showsBack)
-        : withTiming(Number(showsBack), {
-            ...ALWAYS,
-            duration: TURN_MS,
-            easing: Easing.inOut(Easing.quad),
-          }),
+        : withTiming(
+            Number(showsBack),
+            { ...ALWAYS, duration: TURN_MS, easing: Easing.inOut(Easing.quad) },
+            (isFinished) => {
+              if (isFinished) isTurning.set(false); // else another turn is on
+            },
+          ),
     );
-  }, [showsBack, isStill, turn]);
+  }, [showsBack, isStill, turn, isTurning]);
 
   // Once in a session, the card shows that it can be moved.
   useEffect(() => {
@@ -193,6 +196,7 @@ export function MovingCard({
     .maxPointers(1)
     .hitSlop({ left: MARGIN - EDGE, right: MARGIN - EDGE })
     .onStart((event) => {
+      if (flies.get()) return; // a second swipe, before React has drawn the first one
       cancelAnimation(x);
       startX.set(x.get() - Math.sign(event.translationX) * SLOP); // no jump at the start
       isPast.set(false);
@@ -225,7 +229,10 @@ export function MovingCard({
     .withTestId(`tap ${position}`)
     .maxDistance(SLOP)
     .onEnd((_event, isDone) => {
-      if (isDone) scheduleOnRN(handleTap);
+      // The second tap of a double tap would turn it straight back.
+      if (!isDone || isTurning.get()) return;
+      if (!isStill) isTurning.set(!showsBack);
+      scheduleOnRN(handleTap);
     });
 
   const moved = useAnimatedStyle(() => ({
@@ -308,7 +315,10 @@ export function MovingCard({
   );
 }
 
-/** What the card will count as, larger the further it is dragged. Only for the eyes. */
+/**
+ * What the card will count as, larger the further it is dragged, and with a full ground once
+ * that is far enough. Only for the eyes.
+ */
 function AnswerSign({
   rating,
   x,
@@ -320,10 +330,8 @@ function AnswerSign({
   top: SharedValue<number>;
   limit: number;
 }) {
-  const t = useT();
-  const { correct, wrong, card } = useTheme();
+  const { card } = useTheme();
   const isYes = rating === "good";
-  const color = isYes ? correct : wrong;
   const shown = useAnimatedStyle(() => {
     const way = x.get() * sideOf(rating);
     return {
@@ -332,6 +340,7 @@ function AnswerSign({
       transform: [{ scale: interpolate(way, [HINT_WAY, limit], [0.7, 1.1], "clamp") }],
     };
   });
+  const full = useAnimatedStyle(() => ({ opacity: x.get() * sideOf(rating) >= limit ? 1 : 0 }));
 
   return (
     <Animated.View
@@ -341,13 +350,33 @@ function AnswerSign({
       // On the side that stays on the screen the longest.
       style={[styles.sign, isYes ? styles.left : styles.right, { backgroundColor: card }, shown]}
     >
-      <View style={[styles.signBox, { borderColor: color, backgroundColor: tint(color) }]}>
-        <MarkIcon isWrong={!isYes} color={color} />
-        <WholeWords inset={120} isLarge maxScale={1.6} style={[styles.signText, { color }]}>
-          {t(`pages.deck.ratings.${rating}`)}
-        </WholeWords>
-      </View>
+      <SignBox rating={rating} />
+      <Animated.View testID={`full sign ${rating}`} style={[StyleSheet.absoluteFill, full]}>
+        <SignBox rating={rating} isFull />
+      </Animated.View>
     </Animated.View>
+  );
+}
+
+function SignBox({ rating, isFull = false }: { rating: Rating; isFull?: boolean }) {
+  const t = useT();
+  const { correct, wrong, card } = useTheme();
+  const isYes = rating === "good";
+  const ground = isYes ? correct : wrong;
+  const color = isFull ? card : ground;
+
+  return (
+    <View
+      style={[
+        styles.signBox,
+        { borderColor: ground, backgroundColor: isFull ? ground : tint(ground) },
+      ]}
+    >
+      <MarkIcon isWrong={!isYes} color={color} />
+      <WholeWords inset={120} isLarge maxScale={1.6} style={[styles.signText, { color }]}>
+        {t(`pages.deck.ratings.${rating}`)}
+      </WholeWords>
+    </View>
   );
 }
 

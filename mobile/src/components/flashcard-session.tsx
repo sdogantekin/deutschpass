@@ -60,6 +60,7 @@ export function FlashcardSession({
   useEffect(
     () => () => {
       if (last.current) nextCard(last.current.rating);
+      last.current = null;
     },
     [],
   );
