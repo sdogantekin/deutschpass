@@ -1,0 +1,110 @@
+{
+  "slug": "sprachnachricht-von-nadia",
+  "kind": "listen",
+  "order": 4,
+  "status": "draft",
+  "title": {
+    "de": "Sprachnachricht von Nadia",
+    "tr": "Nadia'dan sesli mesaj",
+    "en": "Voice message from Nadia"
+  },
+  "situation": {
+    "tr": "Arkadaşın Nadia sana sesli mesaj gönderdi.",
+    "en": "Your friend Nadia has sent you a voice message."
+  },
+  "paragraphs": [
+    {
+      "de": "Hallo, hier ist Nadia! Stell dir vor, ich habe endlich eine Wohnung gefunden, und am Samstag ziehe ich um. Hast du Zeit? Die Möbel trägt eine Firma, darum musst du dich nicht kümmern. Aber ich brauche jemanden, der mit mir die alte Wohnung putzt.",
+      "tr": "Selam, ben Nadia! Düşünsene, sonunda bir ev buldum ve cumartesi taşınıyorum. Vaktin var mı? Mobilyaları bir firma taşıyor, onu dert etme. Ama eski evi benimle temizleyecek birine ihtiyacım var.",
+      "en": "Hi, it's Nadia! Guess what, I've finally found a flat, and I'm moving on Saturday. Do you have time? A company is carrying the furniture, so you don't have to worry about that. But I need someone to clean the old flat with me."
+    },
+    {
+      "de": "Um zwölf kommt nämlich der Vermieter und will die Schlüssel zurück. Kannst du schon um acht da sein? Ich weiß, das ist früh, aber danach lade ich dich zum Essen ein.",
+      "tr": "Çünkü on ikide ev sahibi gelip anahtarları geri alacak. Sekizde orada olabilir misin? Biliyorum, erken, ama sonra seni yemeğe davet ediyorum.",
+      "en": "You see, the landlord is coming at twelve and wants the keys back. Can you be there as early as eight? I know it's early, but afterwards I'll take you out for a meal."
+    },
+    {
+      "de": "Ach ja, hast du noch leere Kartons im Keller? Die brauche ich schon am Donnerstag, sonst werde ich mit dem Packen nicht fertig. Am Freitag arbeite ich bis spät und kann nicht telefonieren. Melde dich also am besten heute Abend. Bis dann!",
+      "tr": "Ha, bir de bodrumunda hâlâ boş koli var mı? Onlar bana perşembe günü lazım, yoksa toparlanmayı bitiremem. Cuma günü geç saate kadar çalışıyorum, telefonla konuşamam. O yüzden en iyisi bu akşam beni ara. Görüşürüz!",
+      "en": "Oh, and do you still have empty boxes in the basement? I need them by Thursday, otherwise I won't finish packing. On Friday I'm working late and can't talk on the phone. So it's best if you get in touch this evening. See you!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sprachnachricht-von-nadia-1",
+      "kind": "choice",
+      "de": "Wobei braucht Nadia am Samstag Hilfe?",
+      "answer": "Beim Saubermachen der alten Wohnung",
+      "distractors": ["Beim Tragen der Möbel", "Beim Einrichten der neuen Wohnung"],
+      "proof": ["Aber ich brauche jemanden, der mit mir die alte Wohnung putzt."],
+      "explanation": {
+        "tr": "[Aber] asıl ricayı başlatır: temizlik. Mobilyaları bir firma taşıyor.",
+        "en": "[Aber] introduces what she really wants: help with cleaning. A company is carrying the furniture."
+      }
+    },
+    {
+      "id": "sprachnachricht-von-nadia-2",
+      "kind": "choice",
+      "de": "Warum müssen die beiden so früh anfangen?",
+      "answer": "Mittags muss Nadia die Wohnung abgeben.",
+      "distractors": ["Mittags kommt die Firma mit den Möbeln.", "Mittags muss Nadia zur Arbeit."],
+      "proof": ["Um zwölf kommt nämlich der Vermieter und will die Schlüssel zurück."],
+      "explanation": {
+        "tr": "[nämlich] bir nedeni açıklar: On ikide ev sahibi anahtarları geri istiyor. Nadia'nın işi cumartesi değil, cuma günü.",
+        "en": "[nämlich] explains a reason: at twelve, the landlord wants the keys back. Nadia works on Friday, not on Saturday."
+      }
+    },
+    {
+      "id": "sprachnachricht-von-nadia-3",
+      "kind": "choice",
+      "de": "Wann braucht Nadia die Kartons?",
+      "answer": "Zwei Tage vor dem Umzug",
+      "distractors": ["Einen Tag vor dem Umzug", "Am Morgen des Umzugs"],
+      "proof": ["am Samstag ziehe ich um", "Die brauche ich schon am Donnerstag"],
+      "explanation": {
+        "tr": "İki bilgiyi birleştirmen gerekiyor: Kolileri perşembe istiyor, cumartesi taşınıyor. Arada iki gün var.",
+        "en": "You have to put two pieces of information together: she wants the boxes on Thursday and moves on Saturday. That is two days before."
+      }
+    },
+    {
+      "id": "sprachnachricht-von-nadia-4",
+      "kind": "trueFalse",
+      "de": "Nadia möchte noch heute eine Antwort.",
+      "answer": true,
+      "proof": ["Melde dich also am besten heute Abend."],
+      "explanation": {
+        "tr": "[am besten heute Abend] ne zaman haber vermen gerektiğini söyler: bu akşam. Perşembe koliler için, cuma ise çalıştığı gün.",
+        "en": "[am besten heute Abend] tells you when to get in touch: this evening. Thursday is for the boxes, and Friday is the day she works late."
+      }
+    }
+  ],
+  "words": [
+    { "card": "wohnen-022" },
+    { "card": "alltag-005" },
+    { "card": "wohnen-002" },
+    { "de": "endlich", "pos": "adv", "tr": "sonunda, nihayet", "en": "finally, at last" },
+    {
+      "de": "putzen",
+      "pos": "verb",
+      "forms": "putzte, hat geputzt",
+      "tr": "temizlemek",
+      "en": "to clean"
+    },
+    { "de": "leer", "pos": "adj", "tr": "boş", "en": "empty" },
+    {
+      "de": "Karton",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kartons",
+      "tr": "koli, karton kutu",
+      "en": "cardboard box"
+    },
+    {
+      "de": "sich melden",
+      "pos": "verb",
+      "forms": "meldete sich, hat sich gemeldet",
+      "tr": "(arayıp, yazıp) haber vermek",
+      "en": "to get in touch"
+    }
+  ]
+}

@@ -8,6 +8,16 @@ const CARD_VOICE = "Kore";
 const TEXT_VOICES: Record<string, string> = {
   "durchsage-am-bahnhof": "Charon",
   "radiotipp-fenster": "Kore",
+  "nachricht-der-arztpraxis": "Orus",
+  "sprachnachricht-von-nadia": "Aoede",
+  "durchsage-im-supermarkt": "Fenrir",
+  "radio-wochenende-ellerbach": "Zephyr",
+  "nachricht-der-fahrradwerkstatt": "Leda",
+  "fuehrung-im-museum": "Charon",
+  "podcast-erste-woche": "Puck",
+  "sprachnachricht-von-katrin": "Zephyr",
+  "podcast-linsensuppe": "Orus",
+  "radio-leben-ohne-auto": "Kore",
 };
 
 export type Recording = { text: string; voice: string };

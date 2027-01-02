@@ -1,0 +1,120 @@
+{
+  "slug": "buergerbuero-neue-zeiten",
+  "kind": "read",
+  "order": 9,
+  "status": "draft",
+  "title": {
+    "de": "Information aus dem Bürgerbüro",
+    "tr": "Bürgerbüro'dan bilgi",
+    "en": "Information from the citizens' office"
+  },
+  "situation": {
+    "tr": "Lindenwerda şehrinde oturuyorsun. Bürgerbüro'nun kapısında bir duyuru asılı.",
+    "en": "You live in the town of Lindenwerda. There is a notice on the door of the citizens' office."
+  },
+  "paragraphs": [
+    {
+      "de": "Ab Oktober haben wir neue Öffnungszeiten: Montag und Dienstag von 8 bis 13 Uhr, Donnerstag von 12 bis 19 Uhr. Am Mittwoch und am Freitag ist das Büro geschlossen. An diesen Tagen bearbeiten wir Ihre Anträge, damit Sie schneller eine Antwort bekommen.",
+      "tr": "Ekimden itibaren çalışma saatlerimiz değişiyor: pazartesi ve salı 8 ile 13, perşembe 12 ile 19 arası. Çarşamba ve cuma günleri büro kapalı. Bu günlerde başvurularınızı işliyoruz, böylece daha çabuk cevap alacaksınız.",
+      "en": "From October, we have new opening hours: Monday and Tuesday from 8 a.m. to 1 p.m., Thursday from 12 noon to 7 p.m. On Wednesday and Friday, the office is closed. On these days, we process your applications so that you get an answer faster."
+    },
+    {
+      "de": "Termine bekommen Sie weiterhin im Internet. Neue Termine erscheinen dort jeden Abend um 20 Uhr. Am Morgen zu suchen lohnt sich kaum, denn dann sind meistens alle weg. Am Telefon vergeben wir keine Termine mehr, weil die Nummer ständig besetzt war. Wer kein Internet hat, bekommt Hilfe am Schalter 1.",
+      "tr": "Randevuları eskisi gibi internetten alabilirsiniz. Yeni randevular orada her akşam saat 20'de yayımlanıyor. Sabah aramaya pek değmez, çünkü o saatte çoğu zaman hepsi bitmiş oluyor. Hat sürekli meşgul olduğu için artık telefonla randevu vermiyoruz. İnterneti olmayanlara 1 numaralı gişede yardım ediliyor.",
+      "en": "You can still get appointments on the internet. New appointments appear there every evening at 8 p.m. It is hardly worth looking in the morning, because by then they are usually all gone. We no longer give appointments by phone because the number was always engaged. If you don't have internet, you can get help at counter 1."
+    },
+    {
+      "de": "Am Donnerstag ab 16 Uhr können Sie auch ohne Termin kommen. Ziehen Sie dann bitte eine Nummer. Die letzten Nummern gibt es um 18 Uhr.",
+      "tr": "Perşembe günleri saat 16'dan itibaren randevusuz da gelebilirsiniz. O zaman lütfen sıra numarası alın. Son numaralar saat 18'de veriliyor.",
+      "en": "On Thursdays from 4 p.m., you can also come without an appointment. Please take a number then. The last numbers are given out at 6 p.m."
+    },
+    {
+      "de": "Liegt Ihr neuer Ausweis schon bereit? Dann brauchen Sie keinen Termin. Sie können ihn von Montag bis Freitag zwischen 9 und 15 Uhr am Haupteingang abholen, auch wenn das Büro geschlossen ist.",
+      "tr": "Yeni kimliğiniz hazır mı? O zaman randevuya gerek yok. Büro kapalı olsa bile kimliğinizi pazartesiden cumaya saat 9 ile 15 arasında ana girişten alabilirsiniz.",
+      "en": "Is your new ID card ready? Then you don't need an appointment. You can pick it up at the main entrance from Monday to Friday between 9 a.m. and 3 p.m., even when the office is closed."
+    }
+  ],
+  "questions": [
+    {
+      "id": "buergerbuero-neue-zeiten-1",
+      "kind": "choice",
+      "de": "Warum ist das Büro an zwei Tagen in der Woche geschlossen?",
+      "answer": "Die Mitarbeiter brauchen Zeit für die Anträge.",
+      "distractors": [
+        "Es gibt im Moment zu wenig Personal.",
+        "An diesen Tagen sind immer wenige Leute gekommen."
+      ],
+      "proof": [
+        "An diesen Tagen bearbeiten wir Ihre Anträge, damit Sie schneller eine Antwort bekommen."
+      ],
+      "explanation": {
+        "tr": "Büro kapalı, ama çalışanlar boş durmuyor: [bearbeiten wir Ihre Anträge]. [damit] bunun amacını gösterir.",
+        "en": "The office is closed, but the staff are working: [bearbeiten wir Ihre Anträge]. [damit] shows the purpose."
+      }
+    },
+    {
+      "id": "buergerbuero-neue-zeiten-2",
+      "kind": "choice",
+      "de": "Wann hat man im Internet die besten Chancen auf einen Termin?",
+      "answer": "Am Abend",
+      "distractors": ["Früh am Morgen", "In der Mittagspause"],
+      "proof": [
+        "Neue Termine erscheinen dort jeden Abend um 20 Uhr. Am Morgen zu suchen lohnt sich kaum"
+      ],
+      "explanation": {
+        "tr": "Yeni randevular akşam 20'de geliyor ve sabaha kadar bitiyor. [lohnt sich kaum] “pek değmez” demektir.",
+        "en": "New appointments appear at 8 p.m. and are gone by the morning. [lohnt sich kaum] means “is hardly worth it”."
+      }
+    },
+    {
+      "id": "buergerbuero-neue-zeiten-3",
+      "kind": "trueFalse",
+      "de": "Am Donnerstag um 18:30 Uhr kann man noch ohne Termin kommen.",
+      "answer": false,
+      "proof": [
+        "Am Donnerstag ab 16 Uhr können Sie auch ohne Termin kommen.",
+        "Die letzten Nummern gibt es um 18 Uhr."
+      ],
+      "explanation": {
+        "tr": "Büro perşembe 19'a kadar açık, ama randevusuz gelen bir numara almak zorunda. Son numara saat 18'de veriliyor.",
+        "en": "The office is open until 7 p.m. on Thursday, but without an appointment you need a number, and the last ones are given out at 6 p.m."
+      }
+    },
+    {
+      "id": "buergerbuero-neue-zeiten-4",
+      "kind": "trueFalse",
+      "de": "Seinen fertigen Ausweis kann man auch am Mittwoch abholen.",
+      "answer": true,
+      "proof": [
+        "Am Mittwoch und am Freitag ist das Büro geschlossen.",
+        "Sie können ihn von Montag bis Freitag zwischen 9 und 15 Uhr am Haupteingang abholen, auch wenn das Büro geschlossen ist."
+      ],
+      "explanation": {
+        "tr": "Çarşamba büro kapalı, ama kimlik büroda değil, ana girişte veriliyor: [auch wenn das Büro geschlossen ist].",
+        "en": "The office is closed on Wednesday, but ID cards are handed out at the main entrance: [auch wenn das Büro geschlossen ist]."
+      }
+    }
+  ],
+  "words": [
+    { "card": "einkaufen-019" },
+    { "card": "behoerden-002" },
+    { "card": "behoerden-006" },
+    { "de": "weiterhin", "pos": "adv", "tr": "eskisi gibi, hâlâ", "en": "still, as before" },
+    {
+      "de": "erscheinen",
+      "pos": "verb",
+      "forms": "erschien, ist erschienen",
+      "tr": "yayımlanmak, görünmek",
+      "en": "to appear"
+    },
+    {
+      "de": "sich lohnen",
+      "pos": "verb",
+      "forms": "lohnte sich, hat sich gelohnt",
+      "tr": "değmek",
+      "en": "to be worth it"
+    },
+    { "de": "ständig", "pos": "adv", "tr": "sürekli", "en": "constantly" },
+    { "de": "besetzt", "pos": "adj", "tr": "meşgul, dolu", "en": "engaged, occupied" }
+  ]
+}

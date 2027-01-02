@@ -1,0 +1,122 @@
+{
+  "slug": "forum-beim-abendessen",
+  "kind": "read",
+  "order": 7,
+  "status": "draft",
+  "title": {
+    "de": "Zwei Beiträge aus einem Forum",
+    "tr": "Bir forumdan iki yazı",
+    "en": "Two posts from a forum"
+  },
+  "situation": {
+    "tr": "Aile hayatıyla ilgili bir forumda iki kişinin yazdıklarını okuyorsun.",
+    "en": "You are reading what two people wrote in a forum about family life."
+  },
+  "paragraphs": [
+    {
+      "de": "Ivana schreibt:\nBei uns liegt beim Abendessen kein Handy mehr auf dem Tisch. Das hat nicht mit den Kindern angefangen, sondern mit mir: Mein Sohn hat mich dreimal etwas gefragt, und ich habe nur auf den Bildschirm geschaut. Das war mir peinlich.",
+      "tr": "Ivana yazıyor:\nBizde artık akşam yemeğinde masada telefon yok. Bu çocuklarla değil, benimle başladı: Oğlum bana üç kez bir şey sordu, bense yalnızca ekrana baktım. Bundan utandım.",
+      "en": "Ivana writes:\nAt our home, there is no longer a phone on the table at dinner. It didn't start with the children but with me: my son asked me something three times, and I just looked at the screen. I was embarrassed."
+    },
+    {
+      "de": "Seitdem kommen alle Handys in eine Schublade, bis wir fertig sind. Am Anfang war es oft still am Tisch, inzwischen lachen wir viel. Eine Ausnahme gibt es: Wenn mein Mann für seine Arbeit erreichbar sein muss, behält er sein Handy in der Tasche.",
+      "tr": "O zamandan beri yemek bitene kadar bütün telefonlar bir çekmeceye giriyor. Başlarda masada çoğu zaman sessizlik oluyordu, artık çok gülüyoruz. Bir istisna var: Kocamın işi için ulaşılabilir olması gerekiyorsa telefonu cebinde kalıyor.",
+      "en": "Since then, all phones go into a drawer until we have finished. At the beginning it was often quiet at the table, now we laugh a lot. There is one exception: if my husband has to be reachable for work, he keeps his phone in his pocket."
+    },
+    {
+      "de": "Karim antwortet:\nIch verstehe dich, aber bei uns haben feste Regeln nur Streit gebracht. Meine Töchter sind 15 und 17. Wenn wir zusammen essen, zeigen sie mir oft Fotos oder ein lustiges Video, und genau so beginnen unsere besten Gespräche. Ohne Handy würde ich viel weniger aus ihrem Leben wissen.",
+      "tr": "Karim cevap veriyor:\nSeni anlıyorum, ama bizde katı kurallar yalnızca kavga getirdi. Kızlarım 15 ve 17 yaşında. Birlikte yerken bana sık sık fotoğraf ya da komik bir video gösteriyorlar ve en güzel sohbetlerimiz tam da böyle başlıyor. Telefon olmasa hayatlarından çok daha az haberim olurdu.",
+      "en": "Karim replies:\nI understand you, but in our family strict rules have only led to arguments. My daughters are 15 and 17. When we eat together, they often show me photos or a funny video, and that is exactly how our best conversations begin. Without phones, I would know much less about their lives."
+    },
+    {
+      "de": "Nur eine Sache mag ich nicht: wenn jemand am Tisch telefoniert. Vielleicht hängt es auch vom Alter ab. Als die beiden klein waren, habe ich wie du gedacht.",
+      "tr": "Yalnızca bir şeyi sevmiyorum: masada telefonla konuşulmasını. Belki bu yaşa da bağlıdır. İkisi küçükken ben de senin gibi düşünüyordum.",
+      "en": "There is only one thing I don't like: when someone talks on the phone at the table. Maybe it also depends on their age. When the two were little, I thought like you."
+    }
+  ],
+  "questions": [
+    {
+      "id": "forum-beim-abendessen-1",
+      "kind": "choice",
+      "de": "Worüber haben Ivana und Karim verschiedene Meinungen?",
+      "answer": "Ob Handys beim Essen schlecht für das Gespräch sind",
+      "distractors": [
+        "Ab welchem Alter Kinder ein eigenes Handy brauchen",
+        "Ob Eltern die Nachrichten ihrer Kinder lesen dürfen"
+      ],
+      "proof": [
+        "Am Anfang war es oft still am Tisch, inzwischen lachen wir viel.",
+        "zeigen sie mir oft Fotos oder ein lustiges Video, und genau so beginnen unsere besten Gespräche"
+      ],
+      "explanation": {
+        "tr": "Ivana'nın ailesi telefonsuz daha neşeli, Karim'de ise sohbet tam da telefonla başlıyor. Yaş konusu geçiyor, ama telefonun kaç yaşında alınacağı değil.",
+        "en": "Ivana's family has more fun without phones, while Karim's conversations start with one. Age is mentioned, but not at what age children should get a phone."
+      }
+    },
+    {
+      "id": "forum-beim-abendessen-2",
+      "kind": "trueFalse",
+      "de": "Ivana hat die Regel gemacht, weil ihr Sohn zu oft am Handy war.",
+      "answer": false,
+      "proof": ["Das hat nicht mit den Kindern angefangen, sondern mit mir"],
+      "explanation": {
+        "tr": "[nicht ..., sondern ...] kimin sorun olduğunu gösterir: Ekrana bakan oğlu değil, Ivana'nın kendisiydi.",
+        "en": "[nicht ..., sondern ...] shows who the problem was: it was Ivana herself who looked at the screen, not her son."
+      }
+    },
+    {
+      "id": "forum-beim-abendessen-3",
+      "kind": "trueFalse",
+      "de": "In Ivanas Familie gilt die Regel manchmal nicht für alle.",
+      "answer": true,
+      "proof": [
+        "Eine Ausnahme gibt es: Wenn mein Mann für seine Arbeit erreichbar sein muss, behält er sein Handy in der Tasche."
+      ],
+      "explanation": {
+        "tr": "[Ausnahme] “istisna” demektir: İşi gerektirdiğinde kocasının telefonu yanında kalabiliyor.",
+        "en": "[Ausnahme] means “exception”: when his work requires it, her husband can keep his phone."
+      }
+    },
+    {
+      "id": "forum-beim-abendessen-4",
+      "kind": "trueFalse",
+      "de": "Karim hatte zu diesem Thema schon immer die gleiche Meinung.",
+      "answer": false,
+      "proof": ["Als die beiden klein waren, habe ich wie du gedacht."],
+      "explanation": {
+        "tr": "[wie du] Ivana'yı gösterir. Kızları küçükken Karim de onun gibi düşünüyordu, sonra fikri değişti.",
+        "en": "[wie du] refers to Ivana. When his daughters were little, Karim thought like her, and later he changed his mind."
+      }
+    }
+  ],
+  "words": [
+    { "card": "medien-006" },
+    { "card": "alltag-034" },
+    {
+      "de": "Streit",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "kavga, tartışma",
+      "en": "argument, quarrel"
+    },
+    { "de": "peinlich", "pos": "adj", "tr": "utandırıcı, mahcup edici", "en": "embarrassing" },
+    { "de": "seitdem", "pos": "adv", "tr": "o zamandan beri", "en": "since then" },
+    {
+      "de": "Ausnahme",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ausnahmen",
+      "tr": "istisna",
+      "en": "exception"
+    },
+    { "de": "erreichbar", "pos": "adj", "tr": "ulaşılabilir", "en": "reachable, available" },
+    {
+      "de": "abhängen",
+      "pos": "verb",
+      "forms": "hing ab, hat abgehangen",
+      "tr": "(bir şeye) bağlı olmak",
+      "en": "to depend"
+    }
+  ]
+}

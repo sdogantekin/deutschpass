@@ -22,6 +22,7 @@ beforeAll(async () => {
   writeFileSync(join(folder, "tr/index.html"), "Türkçe");
   writeFileSync(join(folder, "404.html"), "not found");
   writeFileSync(join(folder, "assets/a.js"), "a");
+  writeFileSync(join(folder, "a.m4a"), "0123456789");
   await new Promise<void>((resolve) => server.listen(0, resolve));
 });
 
@@ -61,4 +62,19 @@ test("headers come from vercel.json, by path and host", async () => {
 test("a file that did not change is not sent again", async () => {
   const { etag } = (await get("/tr")).headers;
   expect(await get("/tr", { "if-none-match": etag })).toMatchObject({ status: 304, text: "" });
+});
+
+// Without it, Safari plays no sound, and no browser can go to another place.
+test("a recording is also sent in parts", async () => {
+  const part = (range: string) => get("/a.m4a", { range, "accept-encoding": "gzip" });
+  expect(await get("/a.m4a")).toMatchObject({
+    status: 200, text: "0123456789", headers: { "content-type": "audio/mp4", "accept-ranges": "bytes" },
+  });
+  expect(await part("bytes=0-1")).toMatchObject({
+    status: 206, text: "01", headers: { "content-range": "bytes 0-1/10" },
+  });
+  expect(await part("bytes=7-")).toMatchObject({ status: 206, text: "789" });
+  expect(await part("bytes=7-99")).toMatchObject({ status: 206, text: "789" });
+  expect(await part("bytes=-2")).toMatchObject({ status: 206, text: "89" });
+  expect(await part("bytes=10-")).toMatchObject({ status: 416, headers: { "content-range": "bytes */10" } });
 });

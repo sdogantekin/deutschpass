@@ -1,0 +1,144 @@
+{
+  "slug": "aushang-im-treppenhaus",
+  "kind": "read",
+  "order": 3,
+  "status": "draft",
+  "title": {
+    "de": "Aushang im Treppenhaus",
+    "tr": "Apartman girişindeki duyuru",
+    "en": "Notice in the stairwell"
+  },
+  "situation": {
+    "tr": "Eve geliyorsun ve merdivenlerin yanında yeni bir duyuru görüyorsun.",
+    "en": "You come home and see a new notice by the stairs."
+  },
+  "paragraphs": [
+    {
+      "de": "Liebe Nachbarinnen und Nachbarn,",
+      "tr": "Sevgili komşular,",
+      "en": "Dear neighbours,"
+    },
+    {
+      "de": "am kommenden Samstag wird es im Hof etwas lauter als sonst. Wir haben vor Kurzem geheiratet und möchten das jetzt mit Familie und Freunden feiern. Ab 16 Uhr wird gegrillt, später gibt es auch Musik.",
+      "tr": "önümüzdeki cumartesi avlu her zamankinden biraz daha gürültülü olacak. Kısa süre önce evlendik ve bunu şimdi ailemiz ve arkadaşlarımızla kutlamak istiyoruz. Saat 16'dan itibaren mangal yapacağız, sonra müzik de olacak.",
+      "en": "this coming Saturday it will be a little louder in the yard than usual. We got married recently and would now like to celebrate with family and friends. We will be barbecuing from 4 p.m., and later there will be music too."
+    },
+    {
+      "de": "Wir versprechen Ihnen: Um 22 Uhr machen wir die Musik aus. Wenn es Ihnen schon vorher zu laut wird, rufen Sie bitte nicht gleich die Hausverwaltung an. Bei uns zu klingeln hilft leider auch nicht, denn wir sind ja unten. Schicken Sie uns lieber eine Nachricht, unsere Handynummer hängt an der Tür zum Hof. Wir finden bestimmt eine Lösung.",
+      "tr": "Size söz veriyoruz: Saat 22'de müziği kapatacağız. Daha önce rahatsız olursanız lütfen hemen bina yönetimini aramayın. Zilimizi çalmanın da maalesef faydası yok, çünkü aşağıda olacağız. Bize mesaj atmanız daha iyi, cep numaramız avlu kapısında asılı. Mutlaka bir çözüm buluruz.",
+      "en": "We promise you: at 10 p.m. we will turn off the music. If it gets too loud for you before that, please don't call the property management straight away. Ringing our bell won't help either, unfortunately, because we will be downstairs. It is better to send us a message. Our mobile number is on the door to the yard. We are sure to find a solution."
+    },
+    {
+      "de": "Und noch eine Bitte: Die Fahrräder stehen genau dort, wo wir die Tische aufstellen wollen. Könnten Sie Ihr Rad bis Samstagmittag in den Keller bringen? Wer dabei Hilfe braucht, sagt uns einfach Bescheid. Am Sonntag räumen wir auf, dann ist der Hof wieder frei.",
+      "tr": "Bir ricamız daha var: Bisikletler tam da masaları kurmak istediğimiz yerde duruyor. Bisikletinizi cumartesi öğlene kadar bodruma indirebilir misiniz? Yardıma ihtiyacı olan bize haber versin. Pazar günü ortalığı toplayacağız, sonra avlu yine boş olacak.",
+      "en": "And one more request: the bicycles are exactly where we want to put the tables. Could you take your bike to the basement by midday on Saturday? If you need help with that, just let us know. We will tidy up on Sunday, and then the yard will be free again."
+    },
+    {
+      "de": "Natürlich freuen wir uns, wenn Sie auf ein Stück Kuchen vorbeikommen. Geschenke brauchen wir wirklich nicht.",
+      "tr": "Bir dilim pastaya uğrarsanız elbette çok seviniriz. Hediyeye gerçekten gerek yok.",
+      "en": "Of course, we would be happy if you dropped by for a piece of cake. We really don't need any presents."
+    },
+    {
+      "de": "Herzliche Grüße\nSamira Okafor und Jan Nowak\n2. Stock links",
+      "tr": "Sevgilerle\nSamira Okafor ve Jan Nowak\n2. kat, sol daire",
+      "en": "Warm regards\nSamira Okafor and Jan Nowak\n2nd floor, left"
+    }
+  ],
+  "questions": [
+    {
+      "id": "aushang-im-treppenhaus-1",
+      "kind": "choice",
+      "de": "Warum haben Samira Okafor und Jan Nowak den Zettel geschrieben?",
+      "answer": "Die Nachbarn sollen wissen, was sie am Samstag erwartet.",
+      "distractors": [
+        "Die Nachbarn sollen am Wochenende beim Aufräumen helfen.",
+        "Die Nachbarn sollen im Hof nicht mehr so laut sein."
+      ],
+      "proof": ["am kommenden Samstag wird es im Hof etwas lauter als sonst"],
+      "explanation": {
+        "tr": "Gürültüyü komşular değil, kendileri yapacak ve bunu önceden haber veriyorlar. Pazar günü de kendileri topluyor: [räumen wir auf].",
+        "en": "They are the ones who will be noisy, not the neighbours, and they say so in advance. They also tidy up themselves on Sunday: [räumen wir auf]."
+      }
+    },
+    {
+      "id": "aushang-im-treppenhaus-2",
+      "kind": "choice",
+      "de": "Was sollen die Nachbarn tun, wenn die Musik sie stört?",
+      "answer": "Sie sollen den beiden aufs Handy schreiben.",
+      "distractors": [
+        "Sie sollen bei den beiden klingeln.",
+        "Sie sollen die Hausverwaltung anrufen."
+      ],
+      "proof": [
+        "Schicken Sie uns lieber eine Nachricht, unsere Handynummer hängt an der Tür zum Hof."
+      ],
+      "explanation": {
+        "tr": "[lieber] tercih edilen yolu gösterir: mesaj atmak. Evde kimse olmayacağı için zili duymazlar, yönetimin aranmasını da istemiyorlar.",
+        "en": "[lieber] shows what they prefer: a message. Nobody will be at home to hear the bell, and they don't want anyone to call the management."
+      }
+    },
+    {
+      "id": "aushang-im-treppenhaus-3",
+      "kind": "trueFalse",
+      "de": "Am Samstagnachmittag sollen im Hof keine Fahrräder stehen.",
+      "answer": true,
+      "proof": ["Könnten Sie Ihr Rad bis Samstagmittag in den Keller bringen?"],
+      "explanation": {
+        "tr": "Bisikletlerin öğlene kadar bodruma inmesi gerekiyor, çünkü yerlerine masalar kurulacak. Yani öğleden sonra avluda bisiklet olmamalı.",
+        "en": "The bikes should be in the basement by midday because the tables go in their place. So there should be none in the yard in the afternoon."
+      }
+    },
+    {
+      "id": "aushang-im-treppenhaus-4",
+      "kind": "trueFalse",
+      "de": "Die Nachbarn sind auch eingeladen.",
+      "answer": true,
+      "proof": ["Natürlich freuen wir uns, wenn Sie auf ein Stück Kuchen vorbeikommen."],
+      "explanation": {
+        "tr": "Başta yalnızca aile ve arkadaşlar geçiyor, ama sonda komşular da davet ediliyor: [vorbeikommen] “uğramak” demektir.",
+        "en": "At first, only family and friends are mentioned, but at the end the neighbours are invited too: [vorbeikommen] means “to drop by”."
+      }
+    }
+  ],
+  "words": [
+    { "card": "freizeit-028" },
+    { "card": "alltag-008" },
+    { "card": "meinung-020" },
+    {
+      "de": "Hof",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Höfe",
+      "tr": "avlu",
+      "en": "yard, courtyard"
+    },
+    {
+      "de": "versprechen",
+      "pos": "verb",
+      "forms": "versprach, hat versprochen",
+      "tr": "söz vermek",
+      "en": "to promise"
+    },
+    {
+      "de": "klingeln",
+      "pos": "verb",
+      "forms": "klingelte, hat geklingelt",
+      "tr": "zili çalmak",
+      "en": "to ring the bell"
+    },
+    {
+      "de": "aufstellen",
+      "pos": "verb",
+      "forms": "stellte auf, hat aufgestellt",
+      "tr": "kurmak, yerleştirmek",
+      "en": "to put up, to set up"
+    },
+    {
+      "de": "vorbeikommen",
+      "pos": "verb",
+      "forms": "kam vorbei, ist vorbeigekommen",
+      "tr": "uğramak",
+      "en": "to drop by"
+    }
+  ]
+}

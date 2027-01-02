@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams } from "expo-router";
-import { TEXTS } from "../../src/b1-text";
+import { TEXTS } from "../../../src/b1/texts";
 import { TextSession } from "../../src/components/text-session";
 import { ScrollProvider } from "../../src/scroll";
 

@@ -60,7 +60,7 @@ export default function RootLayout() {
         <Stack.Screen name="lesson/[slug]/questions" options={{ title: t("pages.tips.heading") }} />
         <Stack.Screen
           name="text/[slug]"
-          options={{ ...BACK_FROM_EDGE, title: t("app.texts.heading") }}
+          options={{ ...BACK_FROM_EDGE, title: t("pages.texts.heading") }}
         />
         <Stack.Screen name="about" options={{ title: t("pages.about.heading") }} />
         <Stack.Screen name="imprint" options={{ title: t("app.imprint.heading") }} />

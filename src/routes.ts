@@ -32,6 +32,8 @@ function pages(language: "tr" | "en") {
       route("game", "routes/b1-game.tsx", { id: `${language}-b1-game` }),
       route("lessons", "routes/b1-tips.tsx", { id: `${language}-b1-tips` }),
       route("lessons/:slug", "routes/b1-tip.tsx", { id: `${language}-b1-tip` }),
+      route("texts", "routes/b1-texts.tsx", { id: `${language}-b1-texts` }),
+      route("texts/:slug", "routes/b1-text.tsx", { id: `${language}-b1-text` }),
     ]),
     route("progress", "routes/progress.tsx", { id: `${language}-progress` }),
     route("about", "routes/about.tsx", { id: `${language}-about` }),

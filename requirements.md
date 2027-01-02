@@ -59,6 +59,8 @@ Routes:
 - `/b1/cards/:deckId` Flashcard session
 - `/b1/lessons` Mini lessons list ("tips" in the code)
 - `/b1/lessons/:slug` Single mini lesson
+- `/b1/texts` Texts to read and to listen to (D82)
+- `/b1/texts/:slug` Single text with questions
 - `/about`, `/impressum`, `/datenschutz` (legal pages, see section 8)
 
 ## 4. Module A: Einbürgerungstest

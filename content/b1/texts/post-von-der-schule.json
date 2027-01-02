@@ -1,0 +1,128 @@
+{
+  "slug": "post-von-der-schule",
+  "kind": "read",
+  "order": 5,
+  "status": "draft",
+  "title": {
+    "de": "An die Eltern der Klasse 6b",
+    "tr": "6b sınıfının velilerine",
+    "en": "To the parents of class 6b"
+  },
+  "situation": {
+    "tr": "Çocuğun 6b sınıfına gidiyor. Sınıf öğretmeninden bir e-posta geliyor.",
+    "en": "Your child is in class 6b. You get an e-mail from the class teacher."
+  },
+  "paragraphs": [
+    { "de": "Liebe Eltern,", "tr": "Sevgili veliler,", "en": "Dear parents," },
+    {
+      "de": "am Donnerstag nächster Woche machen wir unseren Ausflug. Eigentlich wollten wir im Wald wandern. Der Weg ist aber nach dem Sturm noch gesperrt. Deshalb fahren wir jetzt ins Technikmuseum in Lindenwerda.",
+      "tr": "gelecek hafta perşembe günü gezimizi yapıyoruz. Aslında ormanda yürüyüş yapacaktık. Ama yol, fırtınadan sonra hâlâ kapalı. Bu yüzden şimdi Lindenwerda'daki teknoloji müzesine gidiyoruz.",
+      "en": "our trip is on Thursday next week. We had actually planned to go hiking in the forest. But the path is still closed after the storm. So we are now going to the museum of technology in Lindenwerda."
+    },
+    {
+      "de": "Wir treffen uns um 7:45 Uhr direkt am Bahnhof. Bitte seien Sie pünktlich, der Zug wartet nicht. Gegen 16 Uhr sind wir zurück. Ihr Kind darf dann allein nach Hause gehen, wenn Sie uns das vorher schriftlich erlauben. Sonst holen Sie es bitte am Bahnhof ab.",
+      "tr": "Saat 7.45'te doğrudan istasyonda buluşuyoruz. Lütfen dakik olun, tren beklemez. Saat 16 gibi döneceğiz. Önceden yazılı izin verirseniz çocuğunuz sonra eve tek başına gidebilir. Yoksa lütfen onu istasyondan alın.",
+      "en": "We are meeting directly at the station at 7.45 a.m. Please be on time, the train won't wait. We will be back at around 4 p.m. Your child may then go home alone if you give us permission in writing beforehand. Otherwise, please pick your child up at the station."
+    },
+    {
+      "de": "Der Ausflug kostet 14 Euro. Geben Sie Ihrem Kind das Geld bitte bis Montag in einem Umschlag mit. Wenn das für Sie im Moment schwierig ist, lassen Sie den Umschlag einfach leer. Dann bezahlt der Verein der Schule, und die anderen Kinder erfahren nichts davon.",
+      "tr": "Gezi 14 avro. Lütfen parayı pazartesiye kadar bir zarf içinde çocuğunuzla gönderin. Bu şu anda sizin için zorsa zarfı boş bırakmanız yeterli. O zaman ücreti okul derneği öder ve öbür çocuklar bunu öğrenmez.",
+      "en": "The trip costs 14 euros. Please send the money in an envelope with your child by Monday. If this is difficult for you at the moment, just leave the envelope empty. The school's association will then pay, and the other children won't find out."
+    },
+    {
+      "de": "Im Museum gibt es kein Café. Ihr Kind braucht also genug zu essen und zu trinken. Und: Wer von Ihnen hat Zeit, uns zu begleiten? Wir suchen noch zwei Erwachsene.",
+      "tr": "Müzede kafe yok. Bu yüzden çocuğunuzun yanında yeterince yiyecek ve içecek olmalı. Bir de: Hanginizin bize eşlik edecek vakti var? Hâlâ iki yetişkin arıyoruz.",
+      "en": "There is no café in the museum. So your child needs enough to eat and drink. And: which of you has time to come with us? We are still looking for two adults."
+    },
+    {
+      "de": "Viele Grüße\nAnke Petersen",
+      "tr": "Selamlar\nAnke Petersen",
+      "en": "Best wishes\nAnke Petersen"
+    }
+  ],
+  "questions": [
+    {
+      "id": "post-von-der-schule-1",
+      "kind": "choice",
+      "de": "Was ist anders, als die Schule zuerst geplant hat?",
+      "answer": "Die Klasse hat ein neues Ziel.",
+      "distractors": [
+        "Die Klasse fährt an einem anderen Tag.",
+        "Die Klasse kommt später nach Hause."
+      ],
+      "proof": [
+        "Eigentlich wollten wir im Wald wandern.",
+        "Deshalb fahren wir jetzt ins Technikmuseum in Lindenwerda."
+      ],
+      "explanation": {
+        "tr": "[Eigentlich wollten wir] eski planı anlatır, [jetzt] yenisini: orman yerine müze. Günün ya da dönüş saatinin değiştiği yazmıyor.",
+        "en": "[Eigentlich wollten wir] tells you the old plan, [jetzt] the new one: the museum instead of the forest. It does not say that the day or the time of return has changed."
+      }
+    },
+    {
+      "id": "post-von-der-schule-2",
+      "kind": "trueFalse",
+      "de": "Die Kinder gehen am Morgen zuerst in die Schule.",
+      "answer": false,
+      "proof": ["Wir treffen uns um 7:45 Uhr direkt am Bahnhof."],
+      "explanation": {
+        "tr": "[direkt am Bahnhof] arada başka bir yere uğranmadığını söyler. Herkes evden istasyona geliyor.",
+        "en": "[direkt am Bahnhof] says that there is no stop before that. Everybody comes to the station from home."
+      }
+    },
+    {
+      "id": "post-von-der-schule-3",
+      "kind": "choice",
+      "de": "Wann darf ein Kind am Nachmittag ohne Eltern nach Hause?",
+      "answer": "Wenn die Lehrerin vorher einen Brief oder eine E-Mail der Eltern bekommt",
+      "distractors": [
+        "Wenn die Eltern nicht pünktlich am Bahnhof sind",
+        "Wenn es mit einem anderen Kind zusammen geht"
+      ],
+      "proof": [
+        "Ihr Kind darf dann allein nach Hause gehen, wenn Sie uns das vorher schriftlich erlauben."
+      ],
+      "explanation": {
+        "tr": "[schriftlich] “yazılı olarak” demektir, yani bir mektup ya da e-posta gerekir. Metinde başka bir şart yok.",
+        "en": "[schriftlich] means “in writing”, so a letter or an e-mail is needed. The text gives no other condition."
+      }
+    },
+    {
+      "id": "post-von-der-schule-4",
+      "kind": "choice",
+      "de": "Was sollen Eltern tun, wenn 14 Euro für sie zu viel sind?",
+      "answer": "Sie sollen einen Umschlag ohne Geld mitgeben.",
+      "distractors": [
+        "Sie sollen Frau Petersen anrufen.",
+        "Sie sollen das Geld nach dem Ausflug bezahlen."
+      ],
+      "proof": ["Wenn das für Sie im Moment schwierig ist, lassen Sie den Umschlag einfach leer."],
+      "explanation": {
+        "tr": "[leer] “boş” demektir. Boş zarf yeterli, bir açıklama yapmak gerekmiyor. Ücreti okul derneği ödüyor.",
+        "en": "[leer] means “empty”. The empty envelope is enough, and nobody has to explain anything. The school's association pays."
+      }
+    }
+  ],
+  "words": [
+    { "card": "freizeit-003" },
+    { "card": "behoerden-033" },
+    { "card": "gesellschaft-014" },
+    { "de": "eigentlich", "pos": "adv", "tr": "aslında", "en": "actually" },
+    { "de": "gesperrt", "pos": "adj", "tr": "(yol) kapalı", "en": "closed, blocked" },
+    {
+      "de": "erfahren",
+      "pos": "verb",
+      "forms": "erfuhr, hat erfahren",
+      "tr": "(haber) öğrenmek",
+      "en": "to find out"
+    },
+    {
+      "de": "begleiten",
+      "pos": "verb",
+      "forms": "begleitete, hat begleitet",
+      "tr": "eşlik etmek",
+      "en": "to accompany"
+    },
+    { "de": "genug", "pos": "adv", "tr": "yeterince", "en": "enough" }
+  ]
+}

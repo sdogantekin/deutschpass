@@ -1,7 +1,7 @@
 import { useState, type Ref } from "react";
 import { StyleSheet, type View } from "react-native";
+import type { B1Text } from "../../../src/b1/text";
 import { useLanguage, useT } from "../../../src/i18n";
-import type { B1Text } from "../b1-text";
 import { useTheme } from "../theme";
 import { Button } from "./button";
 import { GermanText } from "./german-text";

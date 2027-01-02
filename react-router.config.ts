@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import type { Config } from "@react-router/dev/config";
+import { readTexts } from "./scripts/content-facts.ts";
 
 /** The file names in a content folder, without ".json". */
 function namesIn(folder: string): string[] {
@@ -11,11 +12,13 @@ function namesIn(folder: string): string[] {
 export default {
   appDirectory: "src",
   ssr: false,
-  // The static paths leave out decks and tips, because their routes have a parameter (D32, D56).
+  // The static paths leave out decks, tips, and texts, because their routes have a parameter
+  // (D32, D56, D82).
   prerender({ getStaticPaths }) {
     const pages = [
       ...namesIn("content/b1/decks").map((id) => `b1/cards/${id}`),
       ...namesIn("content/b1/tips").map((slug) => `b1/lessons/${slug}`),
+      ...readTexts().map(({ slug }) => `b1/texts/${slug}`),
     ];
     return [
       ...getStaticPaths(),

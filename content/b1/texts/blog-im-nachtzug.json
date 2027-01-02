@@ -1,0 +1,125 @@
+{
+  "slug": "blog-im-nachtzug",
+  "kind": "read",
+  "order": 10,
+  "status": "draft",
+  "title": {
+    "de": "Mein erstes Mal im Nachtzug",
+    "tr": "Gece treninde ilk yolculuğum",
+    "en": "My first time on a night train"
+  },
+  "situation": {
+    "tr": "Jonas, seyahat blogunda kız arkadaşı Aylin'le yaptığı bir yolculuğu anlatıyor.",
+    "en": "In his travel blog, Jonas writes about a journey with his girlfriend Aylin."
+  },
+  "paragraphs": [
+    {
+      "de": "Im Sommer sind Aylin und ich mit dem Nachtzug ans Meer gefahren. Eigentlich wollte ich fliegen, denn der Flug war schneller und sogar billiger. Aber Aylin hat Angst vor dem Fliegen, und allein wollte ich nicht reisen.",
+      "tr": "Yazın Aylin'le gece treniyle denize gittik. Aslında ben uçmak istiyordum, çünkü uçak daha hızlı, üstelik daha ucuzdu. Ama Aylin uçmaktan korkuyor, ben de tek başıma seyahat etmek istemedim.",
+      "en": "In summer, Aylin and I took the night train to the seaside. I had actually wanted to fly because the flight was faster and even cheaper. But Aylin is afraid of flying, and I didn't want to travel alone."
+    },
+    {
+      "de": "In unserem Abteil waren vier Betten. Wegen der zwei fremden Leute hatte ich mir Sorgen gemacht. Dann kamen zwei Schwestern aus Wien, die ihren Kuchen mit uns geteilt haben, und wir haben bis Mitternacht gelacht.",
+      "tr": "Kompartımanımızda dört yatak vardı. Tanımadığımız iki kişiyle yolculuk etmek beni kaygılandırmıştı. Sonra Viyanalı iki kız kardeş geldi, keklerini bizimle paylaştılar ve gece yarısına kadar güldük.",
+      "en": "There were four beds in our compartment. I had been worried about the two strangers. Then two sisters from Vienna arrived, who shared their cake with us, and we laughed until midnight."
+    },
+    {
+      "de": "Danach lag ich lange wach. An das Geräusch der Räder habe ich mich schnell gewöhnt, aber es war eiskalt! Erst mit Jacke und zwei Paar Socken konnte ich schlafen. Aylin hat davon nichts gemerkt. Ich musste sie zum Frühstück wecken.",
+      "tr": "Sonra uzun süre uyanık yattım. Tekerleklerin sesine çabuk alıştım, ama içerisi buz gibiydi! Ancak ceketimi ve iki çift çorap giyince uyuyabildim. Aylin bunların hiçbirini fark etmedi. Kahvaltı için onu uyandırmam gerekti.",
+      "en": "After that, I lay awake for a long time. I quickly got used to the sound of the wheels, but it was freezing! I could only sleep once I had put on my jacket and two pairs of socks. Aylin didn't notice any of this. I had to wake her up for breakfast."
+    },
+    {
+      "de": "Am Morgen habe ich aus dem Fenster geschaut, und da war das Meer. Wir hatten eine Stunde Verspätung, aber das hat uns nicht gestört.",
+      "tr": "Sabah pencereden baktım ve deniz karşımdaydı. Bir saat rötarımız vardı, ama bu bizi rahatsız etmedi.",
+      "en": "In the morning I looked out of the window, and there was the sea. We were an hour late, but we didn't mind."
+    },
+    {
+      "de": "Nächstes Jahr fahren wir wieder mit dem Zug. Es gibt auch Abteile für zwei Personen, aber ich nehme lieber noch einmal eins mit vier Betten. Und eine warme Decke!",
+      "tr": "Gelecek yıl yine trenle gideceğiz. İki kişilik kompartımanlar da var, ama ben yine dört yataklı olanı tercih ederim. Bir de kalın bir battaniye!",
+      "en": "Next year, we will go by train again. There are also compartments for two people, but I would rather take one with four beds again. And a warm blanket!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "blog-im-nachtzug-1",
+      "kind": "choice",
+      "de": "Warum ist Jonas mit dem Zug gefahren?",
+      "answer": "Seine Freundin wollte nicht fliegen.",
+      "distractors": ["Der Zug hat weniger gekostet.", "Er wollte neue Leute kennenlernen."],
+      "proof": ["Aber Aylin hat Angst vor dem Fliegen, und allein wollte ich nicht reisen."],
+      "explanation": {
+        "tr": "[Eigentlich wollte ich] asıl planını söyler: uçmak. Uçak daha ucuzdu, tanımadığı insanlar için ise kaygılanıyordu.",
+        "en": "[Eigentlich wollte ich] tells you his first plan: to fly. The flight was cheaper, and he was worried about the strangers."
+      }
+    },
+    {
+      "id": "blog-im-nachtzug-2",
+      "kind": "choice",
+      "de": "Warum konnte Jonas lange nicht schlafen?",
+      "answer": "Er hat gefroren.",
+      "distractors": ["Der Zug war zu laut.", "Die zwei Schwestern haben weiter gelacht."],
+      "proof": ["An das Geräusch der Räder habe ich mich schnell gewöhnt, aber es war eiskalt!"],
+      "explanation": {
+        "tr": "[aber] asıl sorunu gösterir: [eiskalt] “buz gibi” demektir. Sese çabuk alıştı, kız kardeşlerle de gece yarısına kadar birlikte güldüler.",
+        "en": "[aber] points to the real problem: [eiskalt] means “freezing”. He quickly got used to the noise, and the laughing with the sisters ended at midnight."
+      }
+    },
+    {
+      "id": "blog-im-nachtzug-3",
+      "kind": "trueFalse",
+      "de": "Jonas und Aylin haben beide schlecht geschlafen.",
+      "answer": false,
+      "proof": [
+        "Danach lag ich lange wach.",
+        "Aylin hat davon nichts gemerkt. Ich musste sie zum Frühstück wecken."
+      ],
+      "explanation": {
+        "tr": "Jonas uzun süre uyuyamadı, Aylin ise hiçbir şey fark etmeden kahvaltıya kadar uyudu.",
+        "en": "Jonas lay awake for a long time, while Aylin noticed nothing and slept until breakfast."
+      }
+    },
+    {
+      "id": "blog-im-nachtzug-4",
+      "kind": "trueFalse",
+      "de": "Nächstes Jahr möchte Jonas mit Aylin allein im Abteil sein.",
+      "answer": false,
+      "proof": [
+        "Es gibt auch Abteile für zwei Personen, aber ich nehme lieber noch einmal eins mit vier Betten."
+      ],
+      "explanation": {
+        "tr": "[eins] burada [ein Abteil] yerine geçer. Dört yataklı olanı istiyor, yani yine başkalarıyla yolculuk edecek.",
+        "en": "Here, [eins] stands for [ein Abteil]. He wants one with four beds, so he will travel with other people again."
+      }
+    }
+  ],
+  "words": [
+    { "card": "reisen-015" },
+    { "card": "alltag-024" },
+    { "card": "reisen-001" },
+    {
+      "de": "Abteil",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Abteile",
+      "tr": "kompartıman",
+      "en": "compartment"
+    },
+    { "de": "fremd", "pos": "adj", "tr": "yabancı, tanımadık", "en": "strange, unknown" },
+    { "de": "wach", "pos": "adj", "tr": "uyanık", "en": "awake" },
+    {
+      "de": "Geräusch",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Geräusche",
+      "tr": "ses",
+      "en": "sound, noise"
+    },
+    {
+      "de": "merken",
+      "pos": "verb",
+      "forms": "merkte, hat gemerkt",
+      "tr": "fark etmek",
+      "en": "to notice"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "nachricht-der-arztpraxis",
+  "kind": "listen",
+  "order": 3,
+  "status": "draft",
+  "title": {
+    "de": "Nachricht von der Arztpraxis",
+    "tr": "Muayenehaneden mesaj",
+    "en": "Message from the doctor's practice"
+  },
+  "situation": {
+    "tr": "Çarşamba günü doktorda randevun var. Telesekreterinde bir mesaj buluyorsun.",
+    "en": "You have a doctor's appointment on Wednesday. You find a message on your voicemail."
+  },
+  "paragraphs": [
+    {
+      "de": "Guten Tag, hier ist die Praxis von Doktor Haddad, mein Name ist Paul Brandt. Es geht um Ihren Termin am Mittwoch um neun Uhr. Frau Doktor Haddad ist an diesem Vormittag leider auf einer Fortbildung.",
+      "tr": "İyi günler, burası Doktor Haddad'ın muayenehanesi, adım Paul Brandt. Çarşamba günü saat dokuzdaki randevunuz için arıyorum. Doktor Haddad o sabah maalesef bir eğitimde olacak.",
+      "en": "Hello, this is Doctor Haddad's practice, my name is Paul Brandt. It's about your appointment on Wednesday at nine o'clock. Unfortunately, Doctor Haddad is at a training course that morning."
+    },
+    {
+      "de": "Ich habe Sie stattdessen für Freitag um Viertel nach elf eingetragen. Wenn das für Sie in Ordnung ist, müssen Sie nichts weiter tun. Wenn es nicht passt, rufen Sie uns bitte bis morgen Mittag zurück.",
+      "tr": "Onun yerine sizi cuma günü on biri çeyrek geçeye yazdım. Bu sizin için uygunsa başka bir şey yapmanıza gerek yok. Uygun değilse lütfen yarın öğlene kadar bizi geri arayın.",
+      "en": "I have put you down for Friday at a quarter past eleven instead. If that is all right for you, you don't have to do anything else. If it doesn't suit you, please call us back by midday tomorrow."
+    },
+    {
+      "de": "Noch etwas: Uns fehlt die Überweisung von Ihrem Hausarzt. Bitte bringen Sie die am Freitag mit. Und kommen Sie zehn Minuten früher, weil Sie bei uns noch ein Formular ausfüllen müssen. Vielen Dank und auf Wiederhören!",
+      "tr": "Bir şey daha: Aile hekiminizin sevk kâğıdı bizde eksik. Lütfen cuma günü yanınızda getirin. Bir de on dakika erken gelin, çünkü burada bir form doldurmanız gerekiyor. Çok teşekkürler, iyi günler!",
+      "en": "One more thing: we don't have the referral from your GP. Please bring it with you on Friday. And come ten minutes early because you still have to fill in a form here. Thank you and goodbye!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nachricht-der-arztpraxis-1",
+      "kind": "choice",
+      "de": "Warum ruft Herr Brandt an?",
+      "answer": "Die Ärztin ist am Mittwochmorgen nicht da.",
+      "distractors": [
+        "Die Ärztin hat am Mittwoch zu viele Patienten.",
+        "Die Praxis hat am Mittwoch geschlossen."
+      ],
+      "proof": ["Frau Doktor Haddad ist an diesem Vormittag leider auf einer Fortbildung."],
+      "explanation": {
+        "tr": "[Fortbildung] meslek içi eğitim demektir, yani doktor o sabah muayenehanede değil. Muayenehanenin kapalı olduğu söylenmiyor.",
+        "en": "A [Fortbildung] is a training course for work, so the doctor is not at the practice that morning. He doesn't say that the practice is closed."
+      }
+    },
+    {
+      "id": "nachricht-der-arztpraxis-2",
+      "kind": "trueFalse",
+      "de": "Wer mit dem neuen Termin einverstanden ist, muss nicht anrufen.",
+      "answer": true,
+      "proof": ["Wenn das für Sie in Ordnung ist, müssen Sie nichts weiter tun."],
+      "explanation": {
+        "tr": "[nichts weiter tun] “başka bir şey yapmamak” demektir. Yalnızca randevu uymuyorsa geri araman gerekiyor.",
+        "en": "[nichts weiter tun] means “do nothing else”. You only have to call back if the appointment doesn't suit you."
+      }
+    },
+    {
+      "id": "nachricht-der-arztpraxis-3",
+      "kind": "choice",
+      "de": "Was soll man am Freitag mitbringen?",
+      "answer": "Ein Papier von einem anderen Arzt",
+      "distractors": [
+        "Ein Formular, das man zu Hause ausgefüllt hat",
+        "Den Brief mit dem neuen Termin"
+      ],
+      "proof": [
+        "Uns fehlt die Überweisung von Ihrem Hausarzt. Bitte bringen Sie die am Freitag mit."
+      ],
+      "explanation": {
+        "tr": "[die] burada [die Überweisung] yerine geçer. Formu ise evde değil, [bei uns], yani muayenehanede dolduracaksın.",
+        "en": "Here, [die] stands for [die Überweisung]. You will fill in the form [bei uns], so at the practice, not at home."
+      }
+    },
+    {
+      "id": "nachricht-der-arztpraxis-4",
+      "kind": "trueFalse",
+      "de": "Es reicht, wenn man am Freitag um Viertel nach elf in der Praxis ist.",
+      "answer": false,
+      "proof": [
+        "Ich habe Sie stattdessen für Freitag um Viertel nach elf eingetragen.",
+        "Und kommen Sie zehn Minuten früher"
+      ],
+      "explanation": {
+        "tr": "[Viertel nach elf] randevunun saati. Ama form doldurmak için on dakika erken gelmen gerekiyor, yani 11.05'te.",
+        "en": "[Viertel nach elf] is the time of the appointment. But you should come ten minutes earlier to fill in a form, so at 11.05."
+      }
+    }
+  ],
+  "words": [
+    { "card": "behoerden-001" },
+    { "card": "gesundheit-019" },
+    { "card": "behoerden-004" },
+    {
+      "de": "Fortbildung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fortbildungen",
+      "tr": "meslek içi eğitim",
+      "en": "training course"
+    },
+    { "de": "stattdessen", "pos": "adv", "tr": "onun yerine", "en": "instead" },
+    {
+      "de": "eintragen",
+      "pos": "verb",
+      "forms": "trug ein, hat eingetragen",
+      "tr": "(listeye, takvime) yazmak",
+      "en": "to enter, to put down"
+    },
+    {
+      "de": "zurückrufen",
+      "pos": "verb",
+      "forms": "rief zurück, hat zurückgerufen",
+      "tr": "geri aramak",
+      "en": "to call back"
+    },
+    {
+      "de": "fehlen",
+      "pos": "verb",
+      "forms": "fehlte, hat gefehlt",
+      "tr": "eksik olmak",
+      "en": "to be missing"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { sendPart } from "./serve-audio.ts";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -17,6 +18,7 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".m4a": "audio/mp4",
 };
 
 type VercelConfig = {
@@ -65,6 +67,7 @@ export function serveBuild(folder: string, config: VercelConfig) {
     response.setHeader("ETag", etag);
     if (found && request.headers["if-none-match"] === etag) return void response.writeHead(304).end();
     response.setHeader("Content-Type", type);
+    if (type === "audio/mp4") return sendPart(content, request, response);
     const isText = !/^image\/(png|webp)/.test(type);
     if (isText && /\bgzip\b/.test(String(request.headers["accept-encoding"]))) {
       response.setHeader("Content-Encoding", "gzip");

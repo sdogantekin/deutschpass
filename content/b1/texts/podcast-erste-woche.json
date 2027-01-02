@@ -1,0 +1,130 @@
+{
+  "slug": "podcast-erste-woche",
+  "kind": "listen",
+  "order": 9,
+  "status": "draft",
+  "title": {
+    "de": "Podcast: Meine erste Woche",
+    "tr": "Podcast: İlk haftam",
+    "en": "Podcast: My first week"
+  },
+  "situation": {
+    "tr": "Yolda iş hayatıyla ilgili bir podcast dinliyorsun. Tomasz yeni işini anlatıyor.",
+    "en": "On your way, you are listening to a podcast about work. Tomasz talks about his new job."
+  },
+  "paragraphs": [
+    {
+      "de": "Hallo, ich bin Tomasz, und heute erzähle ich euch von meiner ersten Woche im neuen Job. Ich arbeite jetzt an der Rezeption in einem großen Hotel.",
+      "tr": "Merhaba, ben Tomasz, bugün size yeni işimdeki ilk haftamı anlatacağım. Artık büyük bir otelin resepsiyonunda çalışıyorum.",
+      "en": "Hello, I'm Tomasz, and today I'm going to tell you about my first week in my new job. I now work at the reception of a big hotel."
+    },
+    {
+      "de": "Vor dem Computerprogramm hatte ich große Angst. Aber das habe ich schon am zweiten Tag verstanden. Viel schlimmer waren die Namen, denn im Hotel arbeiten sechzig Leute! Am Mittwoch habe ich eine Frau in der Küche gefragt, ob sie mir ein Brot machen kann. Das hat sie auch getan. Später habe ich erfahren: Das war meine Chefin!",
+      "tr": "Bilgisayar programından çok korkuyordum. Ama onu daha ikinci gün anladım. İsimler çok daha zordu, çünkü otelde altmış kişi çalışıyor! Çarşamba günü mutfakta bir kadına bana bir sandviç yapıp yapamayacağını sordum. Yaptı da. Sonradan öğrendim ki o benim patronummuş!",
+      "en": "I was very afraid of the computer program. But I understood it by the second day. The names were much worse, because sixty people work at the hotel! On Wednesday, I asked a woman in the kitchen if she could make me a sandwich. And she did. Later I found out: that was my boss!"
+    },
+    {
+      "de": "Seitdem schreibe ich jeden Abend die neuen Namen in ein Heft. Und mein Rat für euch? Wartet nicht mit euren Fragen. In der ersten Woche darf man alles fragen, nach einem Jahr ist es peinlich.",
+      "tr": "O günden beri her akşam yeni isimleri bir deftere yazıyorum. Peki size tavsiyem? Sorularınızı ertelemeyin. İlk hafta her şeyi sorabilirsiniz, bir yıl sonra ise utanırsınız.",
+      "en": "Since then, I have been writing the new names in a notebook every evening. And my advice for you? Don't wait with your questions. In the first week, you can ask anything, after a year it's embarrassing."
+    }
+  ],
+  "questions": [
+    {
+      "id": "podcast-erste-woche-1",
+      "kind": "choice",
+      "de": "Was war in der ersten Woche für Tomasz am schwersten?",
+      "answer": "Er musste sich viele Namen merken.",
+      "distractors": [
+        "Er musste mit einem neuen Programm arbeiten.",
+        "Er musste mit vielen Gästen sprechen."
+      ],
+      "proof": ["Viel schlimmer waren die Namen, denn im Hotel arbeiten sechzig Leute!"],
+      "explanation": {
+        "tr": "[Viel schlimmer] programla karşılaştırma yapar: Ondan korkuyordu, ama onu ikinci gün anladı. Asıl zor olan isimlerdi.",
+        "en": "[Viel schlimmer] compares the names with the program: he was afraid of it, but understood it by the second day. The names were the hard part."
+      }
+    },
+    {
+      "id": "podcast-erste-woche-2",
+      "kind": "trueFalse",
+      "de": "Die Chefin hat für Tomasz etwas zu essen gemacht.",
+      "answer": true,
+      "proof": [
+        "Am Mittwoch habe ich eine Frau in der Küche gefragt, ob sie mir ein Brot machen kann. Das hat sie auch getan. Später habe ich erfahren: Das war meine Chefin!"
+      ],
+      "explanation": {
+        "tr": "Mutfaktaki kadın sandviçi yaptı ve sonradan patron olduğu anlaşıldı. İki bilgiyi birleştirmen gerekiyor.",
+        "en": "The woman in the kitchen made the sandwich, and later it turned out that she was the boss. You have to put the two together."
+      }
+    },
+    {
+      "id": "podcast-erste-woche-3",
+      "kind": "choice",
+      "de": "Was macht Tomasz jetzt jeden Abend?",
+      "answer": "Er schreibt etwas auf.",
+      "distractors": ["Er übt am Computer.", "Er isst im Hotel."],
+      "proof": ["Seitdem schreibe ich jeden Abend die neuen Namen in ein Heft."],
+      "explanation": {
+        "tr": "[Heft] defter demektir: Yeni isimleri unutmamak için oraya yazıyor.",
+        "en": "A [Heft] is a notebook: he writes the new names in it so that he doesn't forget them."
+      }
+    },
+    {
+      "id": "podcast-erste-woche-4",
+      "kind": "trueFalse",
+      "de": "Tomasz findet, dass man auch nach einem Jahr noch alles fragen kann.",
+      "answer": false,
+      "proof": [
+        "Wartet nicht mit euren Fragen. In der ersten Woche darf man alles fragen, nach einem Jahr ist es peinlich."
+      ],
+      "explanation": {
+        "tr": "[peinlich] “utandırıcı” demektir: Bir yıl sonra bazı sorular için artık geç. Bu yüzden hemen ilk hafta sormayı öneriyor.",
+        "en": "[peinlich] means “embarrassing”: after a year, it is too late for some questions. That is why he recommends asking in the first week."
+      }
+    }
+  ],
+  "words": [
+    { "card": "menschen-004" },
+    {
+      "de": "erzählen",
+      "pos": "verb",
+      "forms": "erzählte, hat erzählt",
+      "tr": "anlatmak",
+      "en": "to tell"
+    },
+    {
+      "de": "Rezeption",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Rezeptionen",
+      "tr": "resepsiyon",
+      "en": "reception"
+    },
+    {
+      "de": "Programm",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Programme",
+      "tr": "program",
+      "en": "program"
+    },
+    { "de": "schlimm", "pos": "adj", "tr": "kötü, fena", "en": "bad" },
+    {
+      "de": "Heft",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Hefte",
+      "tr": "defter",
+      "en": "notebook"
+    },
+    {
+      "de": "Rat",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "tavsiye, öğüt",
+      "en": "advice"
+    }
+  ]
+}

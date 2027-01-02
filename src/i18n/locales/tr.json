@@ -101,6 +101,18 @@
     "noExams": "Henüz bir sınavı tamamlamadın. İlk sınavından sonra burada ortalamanı görürsün.",
     "examAverage_other": "Son {{count}} sınav simülasyonunun ortalaması: {{total}} sorudan {{average}} doğru."
   },
+  "voice": {
+    "listen": "Dinle",
+    "stop": "Durdur",
+    "pause": "Duraklat",
+    "resume": "Dinlemeye devam et",
+    "back": "10 saniye geri",
+    "backName": "10 saniye geri",
+    "slower": "Daha yavaş",
+    "place": "Kayıttaki yer",
+    "time": "Geçen: {{at}} saniye, toplam: {{length}} saniye",
+    "failed": "Ses yüklenemedi. İnternet bağlantını kontrol edip yeniden dene."
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -477,6 +489,27 @@
       "next": "Sıradaki mini ders",
       "start": "Derse başla"
     },
+    "texts": {
+      "title": "Almanca okuma ve dinleme metinleri (B1) | Deutschpass",
+      "description": "Almanca B1 için kısa okuma ve dinleme metinleri: sorular, açıklamalar, Türkçe çeviri ve kelimeler.",
+      "heading": "Okuma ve dinleme",
+      "subtitle": "Kısa Almanca metinler ve her biri için birkaç soru.",
+      "toList": "Tüm metinler",
+      "kinds": {
+        "read": "Okuma",
+        "listen": "Dinleme"
+      }
+    },
+    "text": {
+      "title": "{{text}} | Almanca B1 | Deutschpass",
+      "description": "Soruları, çevirisi ve kelimeleriyle kısa bir Almanca B1 metni. {{description}}",
+      "show": "Metni göster",
+      "text": "Metin",
+      "answers": "Cevaplar metinde nerede?",
+      "words": "Kelimeler",
+      "few": "Metne bir göz at, sonra bir daha dene.",
+      "next": "Sonraki metin"
+    },
     "tip": {
       "title": "{{tip}} | Almanca B1 | Deutschpass",
       "description": "{{description}}",
@@ -665,32 +698,6 @@
     "backup": {
       "save": "İlerlemeni yedekle",
       "load": "Yedekten geri yükle"
-    },
-    "voice": {
-      "listen": "Dinle",
-      "stop": "Durdur",
-      "pause": "Duraklat",
-      "resume": "Dinlemeye devam et",
-      "back": "10 saniye geri",
-      "backName": "10 saniye geri",
-      "slower": "Daha yavaş",
-      "place": "Kayıttaki yer",
-      "time": "Geçen: {{at}} saniye, toplam: {{length}} saniye"
-    },
-    "texts": {
-      "heading": "Okuma ve dinleme",
-      "subtitle": "Kısa Almanca metinler ve her biri için birkaç soru.",
-      "toList": "Tüm metinler",
-      "kinds": {
-        "read": "Okuma",
-        "listen": "Dinleme"
-      },
-      "show": "Metni göster",
-      "text": "Metin",
-      "answers": "Cevaplar metinde nerede?",
-      "words": "Kelimeler",
-      "few": "Metne bir göz at, sonra bir daha dene.",
-      "next": "Sonraki metin"
     },
     "practice": {
       "new": "Yeni sorular",

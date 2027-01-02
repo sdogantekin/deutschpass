@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
+import type { B1Text } from "../../../src/b1/text";
 import { useLanguage } from "../../../src/i18n";
-import type { B1Text } from "../b1-text";
 import { useTheme } from "../theme";
 import { Box, IN_BOX } from "./box";
 import { WholeWords } from "./text";

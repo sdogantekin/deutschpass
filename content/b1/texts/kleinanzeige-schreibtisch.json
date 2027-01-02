@@ -1,0 +1,132 @@
+{
+  "slug": "kleinanzeige-schreibtisch",
+  "kind": "read",
+  "order": 4,
+  "status": "draft",
+  "title": {
+    "de": "Schreibtisch aus Holz, 60 Euro",
+    "tr": "Ahşap çalışma masası, 60 avro",
+    "en": "Wooden desk, 60 euros"
+  },
+  "situation": {
+    "tr": "Evin için bir çalışma masası arıyorsun ve internette bu ilanı buluyorsun.",
+    "en": "You are looking for a desk for your home and find this ad on the internet."
+  },
+  "paragraphs": [
+    {
+      "de": "Ich verkaufe meinen Schreibtisch, weil ich in ein kleineres Zimmer ziehe und ihn dort nicht aufstellen kann. Ich habe ihn vor drei Jahren neu gekauft und jeden Tag daran gearbeitet.",
+      "tr": "Çalışma masamı satıyorum, çünkü daha küçük bir odaya taşınıyorum ve masayı oraya koyamıyorum. Üç yıl önce sıfır aldım ve her gün başında çalıştım.",
+      "en": "I am selling my desk because I am moving into a smaller room and can't put it there. I bought it new three years ago and have worked at it every day."
+    },
+    {
+      "de": "Der Tisch ist stabil und hat zwei Schubladen. Eine davon kann man nur schwer öffnen. Außerdem gibt es auf der rechten Seite einen Kratzer. Deshalb ist der Preis schon so niedrig, und ich möchte nicht weiter verhandeln.",
+      "tr": "Masa sağlam ve iki çekmecesi var. Bunlardan biri zor açılıyor. Ayrıca sağ tarafında bir çizik var. Fiyat zaten bu yüzden bu kadar düşük, daha fazla pazarlık yapmak istemiyorum.",
+      "en": "The desk is solid and has two drawers. One of them is hard to open. There is also a scratch on the right side. That is why the price is already so low, and I don't want to negotiate any further."
+    },
+    {
+      "de": "Wichtig: Ich kann den Tisch nicht liefern. Er steht im vierten Stock, es gibt keinen Aufzug, und ich darf wegen meines Rückens nichts Schweres tragen. Bringen Sie also bitte noch jemanden mit. Die Beine kann man abnehmen, das Werkzeug dafür habe ich da.",
+      "tr": "Önemli: Masayı size getiremem. Masa dördüncü katta, asansör yok ve belim yüzünden ağır bir şey taşımamam gerekiyor. Bu yüzden lütfen yanınızda birini daha getirin. Ayakları sökülebiliyor, gereken alet bende var.",
+      "en": "Important: I can't deliver the desk. It is on the fourth floor, there is no lift, and because of my back I am not allowed to carry anything heavy. So please bring someone else with you. The legs can be taken off, and I have the tool for that here."
+    },
+    {
+      "de": "Abholen können Sie den Tisch nur an diesem Wochenende, denn am Montag ziehe ich um. Den passenden Stuhl gebe ich kostenlos dazu, wenn Sie ihn haben möchten. Bitte schreiben Sie mir eine Nachricht. Telefonieren kann ich bei der Arbeit leider nicht.",
+      "tr": "Masayı yalnızca bu hafta sonu alabilirsiniz, çünkü pazartesi taşınıyorum. İsterseniz masaya uyan sandalyeyi de ücretsiz veriyorum. Lütfen bana mesaj yazın. İşteyken maalesef telefonla konuşamıyorum.",
+      "en": "You can only pick up the desk this weekend because I am moving on Monday. I will add the matching chair for free if you would like it. Please send me a message. Unfortunately, I can't talk on the phone at work."
+    },
+    { "de": "Goran, Nordstadt", "tr": "Goran, Nordstadt", "en": "Goran, Nordstadt" }
+  ],
+  "questions": [
+    {
+      "id": "kleinanzeige-schreibtisch-1",
+      "kind": "choice",
+      "de": "Warum verkauft Goran den Schreibtisch?",
+      "answer": "In seinem neuen Zimmer ist zu wenig Platz.",
+      "distractors": [
+        "Eine Schublade ist nicht mehr in Ordnung.",
+        "Er arbeitet nicht mehr zu Hause."
+      ],
+      "proof": ["weil ich in ein kleineres Zimmer ziehe und ihn dort nicht aufstellen kann"],
+      "explanation": {
+        "tr": "[weil] nedeni verir: Yeni oda daha küçük. Çekmece yalnızca fiyatın neden düşük olduğunu açıklıyor.",
+        "en": "[weil] gives the reason: the new room is smaller. The drawer only explains why the price is low."
+      }
+    },
+    {
+      "id": "kleinanzeige-schreibtisch-2",
+      "kind": "trueFalse",
+      "de": "Wer nett fragt, bezahlt vielleicht weniger als 60 Euro.",
+      "answer": false,
+      "proof": ["Deshalb ist der Preis schon so niedrig, und ich möchte nicht weiter verhandeln."],
+      "explanation": {
+        "tr": "[nicht weiter verhandeln] pazarlık istemediğini söyler. Çizik ve çekmece için zaten indirim yapmış.",
+        "en": "[nicht weiter verhandeln] says that he doesn't want to discuss the price. He has already lowered it because of the scratch and the drawer."
+      }
+    },
+    {
+      "id": "kleinanzeige-schreibtisch-3",
+      "kind": "choice",
+      "de": "Warum soll man nicht allein kommen?",
+      "answer": "Goran kann beim Tragen nicht helfen.",
+      "distractors": [
+        "Goran hat kein Werkzeug für die Beine.",
+        "Man muss auch den Stuhl mitnehmen."
+      ],
+      "proof": [
+        "ich darf wegen meines Rückens nichts Schweres tragen. Bringen Sie also bitte noch jemanden mit."
+      ],
+      "explanation": {
+        "tr": "[also] sonucu gösterir: Beli yüzünden taşıyamıyor, bu yüzden ikinci bir kişi gerekiyor. Alet onda var, sandalye ise isteğe bağlı.",
+        "en": "[also] shows the result: he can't carry because of his back, so a second person is needed. He has the tool, and the chair is optional."
+      }
+    },
+    {
+      "id": "kleinanzeige-schreibtisch-4",
+      "kind": "trueFalse",
+      "de": "Goran zieht an diesem Wochenende um.",
+      "answer": false,
+      "proof": [
+        "Abholen können Sie den Tisch nur an diesem Wochenende, denn am Montag ziehe ich um."
+      ],
+      "explanation": {
+        "tr": "Hafta sonu yalnızca masayı almak için. Goran [am Montag], yani pazartesi taşınıyor.",
+        "en": "The weekend is only for picking up the desk. Goran is moving [am Montag], on Monday."
+      }
+    }
+  ],
+  "words": [
+    { "card": "alltag-004" },
+    { "card": "wohnen-015" },
+    { "card": "freizeit-014" },
+    {
+      "de": "Schublade",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schubladen",
+      "tr": "çekmece",
+      "en": "drawer"
+    },
+    {
+      "de": "verhandeln",
+      "pos": "verb",
+      "forms": "verhandelte, hat verhandelt",
+      "tr": "pazarlık yapmak, görüşmek",
+      "en": "to negotiate"
+    },
+    {
+      "de": "tragen",
+      "pos": "verb",
+      "forms": "trug, hat getragen",
+      "tr": "taşımak",
+      "en": "to carry"
+    },
+    {
+      "de": "Werkzeug",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Werkzeuge",
+      "tr": "alet",
+      "en": "tool"
+    },
+    { "de": "niedrig", "pos": "adj", "tr": "düşük", "en": "low" }
+  ]
+}

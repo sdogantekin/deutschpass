@@ -51,7 +51,7 @@ export function PlayBar({
   const place = dragged ?? at;
   const isEnd = place >= length;
   const seconds = isEnd ? whole : Math.min(Math.floor(place), whole);
-  const nameAt = (number: number) => t("app.voice.time", { at: number, length: whole });
+  const nameAt = (number: number) => t("voice.time", { at: number, length: whole });
 
   const percent = Math.round((isEnd ? 1 : place / length) * 1000) / 10;
   const isMoving = isPlaying && dragged === null;
@@ -108,7 +108,7 @@ export function PlayBar({
           collapsable={false}
           accessible
           role="slider"
-          aria-label={t("app.voice.place")}
+          aria-label={t("voice.place")}
           // Not undefined: then Android would forget the name too.
           aria-valuetext={isPlaying ? "" : nameAt(seconds)}
           accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
@@ -135,8 +135,8 @@ export function PlayBar({
         {`${shortTime(seconds)} / ${shortTime(whole)}`}
       </WholeWords>
       <View style={styles.row}>
-        <SmallButton name={t("app.voice.backName")} onPress={() => move(-STEP)}>
-          {t("app.voice.back")}
+        <SmallButton name={t("voice.backName")} onPress={() => move(-STEP)}>
+          {t("voice.back")}
         </SmallButton>
         {children}
       </View>

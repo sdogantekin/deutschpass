@@ -17,6 +17,7 @@ import {
   sessionReport,
 } from "../b1/session-view";
 import { useT } from "../i18n";
+import { useSilenceAfter } from "../lib/audio";
 import { changeAndFocus } from "../lib/change-and-focus";
 import { startTurn } from "../lib/turn";
 import { useProgress, type CardProgress, type Progress } from "../progress";
@@ -53,6 +54,7 @@ export function FlashcardSession({
   const before = useProgress()?.progress;
   const repeat = isRepeat(session);
   const progress = sessionProgress(session);
+  useSilenceAfter(session.position);
 
   function handleFlip() {
     const turn = startTurn(heading.current!.closest("article")!);

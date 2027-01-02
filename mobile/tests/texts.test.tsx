@@ -7,10 +7,11 @@ import { AccessibilityInfo, Platform } from "react-native";
 import { State, type PanGesture, type TapGesture } from "react-native-gesture-handler";
 import { fireGestureHandler, getByGestureTestId } from "react-native-gesture-handler/jest-utils";
 import LENGTHS from "../../content/b1/audio/texts.json";
+import { optionsOf, rightOption, type B1Text } from "../../src/b1/text";
+import { nextText, TEXTS, wordsOf } from "../../src/b1/texts";
 import { ALL_CARDS } from "../../src/b1/decks";
 import { setLanguage } from "../../src/i18n";
 import { emptyProgress } from "../../src/progress/progress";
-import { nextText, optionsOf, rightOption, TEXTS, wordsOf, type B1Text } from "../src/b1-text";
 import * as screenReader from "../src/screen-reader";
 import { createFakeStorage } from "./fake-storage";
 import { appGoes, ends, isStopped, loads, log, player, playsTo } from "./fake-audio";
@@ -70,14 +71,12 @@ async function answerAll(text: B1Text, rightCount = text.questions.length) {
 }
 
 test("the order of the list, and of the answers", () => {
-  expect(TEXTS.map(({ kind, order }) => `${kind} ${order}`)).toEqual([
-    "read 1",
-    "listen 1",
-    "read 2",
-    "listen 2",
-  ]);
+  const firstHeard = TEXTS.indexOf(listening);
+  expect(firstHeard).toBeGreaterThan(1);
+  expect(TEXTS.slice(firstHeard).every(({ kind }) => kind === "listen")).toBe(true);
+  expect(nextText(TEXTS[firstHeard - 1])).toBeUndefined(); // each kind has its own end
   expect(nextText(TEXTS[0])).toBe(TEXTS[1]);
-  expect(nextText(TEXTS[3])).toBeUndefined();
+  expect(nextText(TEXTS.at(-1)!)).toBeUndefined();
   for (const question of TEXTS.flatMap(({ questions }) => questions)) {
     const options = optionsOf(question);
     expect(options).toContain(rightOption(question));
@@ -89,10 +88,10 @@ test("the order of the list, and of the answers", () => {
 test("from German B1 to a text, which a double tap opens once", async () => {
   await open("/b1");
   await press(button("All texts"));
-  for (const { title, kind } of TEXTS) {
-    button(`${title.en}, ${kind === "read" ? "Reading" : "Listening"}`);
-  }
-  const row = button(`${reading.title.en}, Reading`);
+  heading("Reading");
+  heading("Listening");
+  for (const { title } of TEXTS) button(title.en);
+  const row = button(reading.title.en);
   await doubleTap(
     () => row,
     () => row,
@@ -136,7 +135,7 @@ test("reading: the text, a question with its proof, and the text again", async (
 
 test("the end: score, translation, words, and the next text in its place", async () => {
   await open("/b1/texts");
-  await press(button(`${reading.title.en}, Reading`));
+  await press(button(reading.title.en));
   await press(start());
   await answerAll(reading);
   heading("4 / 4 right");

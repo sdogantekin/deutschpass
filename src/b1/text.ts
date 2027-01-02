@@ -1,8 +1,7 @@
-import type { Card } from "../../src/b1/card";
-import type { Example, Text } from "../../src/b1/tip";
-import { inOrder } from "../../src/b1/tip";
-import { ALL_CARDS } from "../../src/b1/decks";
-import { TEXT_FILES } from "./text-files";
+// Used by scripts/content-facts.ts too, so the imports have the ending ".ts".
+
+import type { Card } from "./card.ts";
+import { inOrder, type Example, type Text } from "./tip.ts";
 
 export type TextQuestion = {
   id: string; // "termin-heizung-1"
@@ -15,10 +14,12 @@ export type TextQuestion = {
 
 export type Word = Pick<Card, "de" | "pos" | "article" | "plural" | "only" | "forms" | "tr" | "en">;
 
+export const TEXT_KINDS = ["read", "listen"] as const;
+
 /** A short German text to read or to listen to (D82). */
 export type B1Text = {
   slug: string; // also the file name
-  kind: "read" | "listen";
+  kind: (typeof TEXT_KINDS)[number];
   order: number; // in its kind
   title: Text & { de: string };
   situation: Text;
@@ -27,10 +28,19 @@ export type B1Text = {
   words: (Word | { card: string })[]; // the id of a card
 };
 
-/** Reading and listening in turn. */
-export const TEXTS = [...TEXT_FILES].sort(
-  (a, b) => a.order - b.order || Number(a.kind === "listen") - Number(b.kind === "listen"),
-);
+/** What the pages of the texts need from the cards and the recordings. */
+export type TextData = {
+  cards: Record<string, Word>; // those in the texts, by id
+  seconds: Record<string, number>; // length of the recordings, by slug
+};
+
+/** First those to read, then those to listen to, as in the list. */
+export function compareTexts(
+  a: Pick<B1Text, "kind" | "order">,
+  b: Pick<B1Text, "kind" | "order">,
+): number {
+  return Number(a.kind === "listen") - Number(b.kind === "listen") || a.order - b.order;
+}
 
 const TRUE_FALSE = ["Richtig", "Falsch"];
 
@@ -42,15 +52,4 @@ export function optionsOf(question: TextQuestion): string[] {
 
 export function rightOption(question: TextQuestion): string {
   return question.kind === "trueFalse" ? TRUE_FALSE[question.answer ? 0 : 1] : question.answer;
-}
-
-export function wordsOf({ words }: B1Text): Word[] {
-  return words.flatMap((word) =>
-    "card" in word ? (ALL_CARDS.find(({ id }) => id === word.card) ?? []) : word,
-  );
-}
-
-/** The one after it in the list. */
-export function nextText(text: B1Text): B1Text | undefined {
-  return TEXTS[TEXTS.indexOf(text) + 1];
 }

@@ -1,0 +1,142 @@
+{
+  "slug": "praxis-zieht-um",
+  "kind": "read",
+  "order": 8,
+  "status": "draft",
+  "title": {
+    "de": "An unsere Patientinnen und Patienten",
+    "tr": "Hastalarımıza",
+    "en": "To our patients"
+  },
+  "situation": {
+    "tr": "Göz doktorunun muayenehanesinden bir mektup geliyor.",
+    "en": "You get a letter from your eye doctor's practice."
+  },
+  "paragraphs": [
+    {
+      "de": "Liebe Patientinnen und Patienten,",
+      "tr": "Sevgili hastalarımız,",
+      "en": "Dear patients,"
+    },
+    {
+      "de": "unsere Praxis zieht um. Ab März finden Sie uns nicht mehr in der Gartenstraße, sondern am Alten Markt 5, direkt über der Bäckerei.",
+      "tr": "muayenehanemiz taşınıyor. Marttan itibaren bizi artık Gartenstraße'de değil, Alter Markt 5 adresinde, fırının hemen üstünde bulabilirsiniz.",
+      "en": "our practice is moving. From March, you will no longer find us in Gartenstraße but at Alter Markt 5, directly above the bakery."
+    },
+    {
+      "de": "Die neuen Räume sind kleiner und kosten sogar mehr Miete. In der Gartenstraße gibt es aber viele Treppen und keinen Aufzug. Am Alten Markt kommen Sie auch mit Rollstuhl oder Kinderwagen bequem zu uns.",
+      "tr": "Yeni yerimiz daha küçük, kirası da üstelik daha yüksek. Ama Gartenstraße'de çok merdiven var, asansör yok. Alter Markt'ta ise tekerlekli sandalye ya da bebek arabasıyla da bize rahatça ulaşabilirsiniz.",
+      "en": "The new rooms are smaller, and the rent is even higher. But in Gartenstraße there are a lot of stairs and no lift. At Alter Markt, you can also reach us easily with a wheelchair or a pram."
+    },
+    {
+      "de": "In der letzten Februarwoche ist die Praxis wegen des Umzugs geschlossen. In dringenden Fällen hilft Ihnen dann die Praxis Moreno in der Schulstraße. Telefonisch erreichen Sie uns aber auch in dieser Woche jeden Vormittag. Wenn Sie ein Rezept für eine Brille brauchen, rufen Sie uns an, und wir schicken es Ihnen mit der Post.",
+      "tr": "Şubatın son haftasında muayenehane taşınma nedeniyle kapalı. Acil durumlarda size o hafta Schulstraße'deki Moreno muayenehanesi yardımcı olur. Ama bize o hafta da her sabah telefonla ulaşabilirsiniz. Gözlük reçetesine ihtiyacınız olursa bizi arayın, size postayla gönderelim.",
+      "en": "In the last week of February, the practice is closed because of the move. In urgent cases, the Moreno practice in Schulstraße will help you then. But you can still reach us by phone every morning that week. If you need a prescription for glasses, call us and we will send it to you by post."
+    },
+    {
+      "de": "Einen eigenen Parkplatz haben wir am neuen Ort leider nicht mehr. Die Straßenbahn hält aber direkt vor der Tür.",
+      "tr": "Yeni yerimizde maalesef artık kendi otoparkımız yok. Ama tramvay tam kapının önünde duruyor.",
+      "en": "Unfortunately, we no longer have our own car park at the new place. But the tram stops right outside the door."
+    },
+    {
+      "de": "Wir freuen uns auf Sie!\nIhre Praxis Vogel und Rahimi",
+      "tr": "Sizi bekliyoruz!\nVogel ve Rahimi Muayenehanesi",
+      "en": "We look forward to seeing you!\nYour practice Vogel and Rahimi"
+    }
+  ],
+  "questions": [
+    {
+      "id": "praxis-zieht-um-1",
+      "kind": "choice",
+      "de": "Warum zieht die Praxis um?",
+      "answer": "Alle Patienten sollen leicht hineinkommen.",
+      "distractors": [
+        "Die Praxis braucht mehr Platz.",
+        "Die Praxis möchte weniger Miete bezahlen."
+      ],
+      "proof": [
+        "In der Gartenstraße gibt es aber viele Treppen und keinen Aufzug. Am Alten Markt kommen Sie auch mit Rollstuhl oder Kinderwagen bequem zu uns."
+      ],
+      "explanation": {
+        "tr": "Yeni yer daha küçük ve daha pahalı, yani neden yer ya da kira olamaz. [aber] asıl nedeni başlatır: merdivenler.",
+        "en": "The new place is smaller and more expensive, so space and rent can't be the reason. [aber] introduces the real one: the stairs."
+      }
+    },
+    {
+      "id": "praxis-zieht-um-2",
+      "kind": "trueFalse",
+      "de": "In der Woche, in der die Praxis geschlossen ist, kann man dort anrufen.",
+      "answer": true,
+      "proof": [
+        "In der letzten Februarwoche ist die Praxis wegen des Umzugs geschlossen.",
+        "Telefonisch erreichen Sie uns aber auch in dieser Woche jeden Vormittag."
+      ],
+      "explanation": {
+        "tr": "[auch in dieser Woche] kapalı olan haftayı gösterir. Kapı kapalı, ama sabahları telefona bakan biri var.",
+        "en": "[auch in dieser Woche] refers to the week when the practice is closed. The door is shut, but someone answers the phone in the morning."
+      }
+    },
+    {
+      "id": "praxis-zieht-um-3",
+      "kind": "choice",
+      "de": "Wie bekommt man in dieser Woche ein Rezept?",
+      "answer": "Es kommt mit der Post.",
+      "distractors": ["Man holt es bei der Praxis Moreno.", "Man holt es am Alten Markt 5."],
+      "proof": [
+        "Wenn Sie ein Rezept für eine Brille brauchen, rufen Sie uns an, und wir schicken es Ihnen mit der Post."
+      ],
+      "explanation": {
+        "tr": "Telefon etmek yeterli, reçete eve geliyor. Moreno muayenehanesi yalnızca acil durumlar için: [In dringenden Fällen].",
+        "en": "A phone call is enough, and the prescription comes to your home. The Moreno practice is only for urgent cases: [In dringenden Fällen]."
+      }
+    },
+    {
+      "id": "praxis-zieht-um-4",
+      "kind": "trueFalse",
+      "de": "Mit dem Auto war es in der Gartenstraße einfacher als am Alten Markt.",
+      "answer": true,
+      "proof": ["Einen eigenen Parkplatz haben wir am neuen Ort leider nicht mehr."],
+      "explanation": {
+        "tr": "[nicht mehr] “artık yok” demektir: Eskiden, yani Gartenstraße'de otopark vardı, yeni yerde yok.",
+        "en": "[nicht mehr] means “no longer”: there was a car park before, in Gartenstraße, but there is none at the new place."
+      }
+    }
+  ],
+  "words": [
+    { "card": "wohnen-021" },
+    { "card": "gesundheit-005" },
+    { "card": "alltag-015" },
+    {
+      "de": "Treppe",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Treppen",
+      "tr": "merdiven",
+      "en": "stairs, staircase"
+    },
+    {
+      "de": "Rollstuhl",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rollstühle",
+      "tr": "tekerlekli sandalye",
+      "en": "wheelchair"
+    },
+    { "de": "bequem", "pos": "adj", "tr": "rahat", "en": "comfortable, easy" },
+    {
+      "de": "Parkplatz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Parkplätze",
+      "tr": "otopark, park yeri",
+      "en": "car park, parking space"
+    },
+    {
+      "de": "halten",
+      "pos": "verb",
+      "forms": "hielt, hat gehalten",
+      "tr": "durmak",
+      "en": "to stop"
+    }
+  ]
+}

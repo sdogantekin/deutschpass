@@ -1,3 +1,4 @@
+import type { B1Text } from "./b1/text";
 import type { Text, Tip } from "./b1/tip";
 import type { Question, StateCode } from "./citizenship/question";
 import { CONTENT_FACTS } from "./content-facts-data";
@@ -7,6 +8,9 @@ export type TipSummary = Pick<
   Tip,
   "slug" | "group" | "order" | "title" | "description"
 >;
+
+/** What the list shows. The page of a text loads the rest (D82). */
+export type TextSummary = Pick<B1Text, "slug" | "kind"> & { title: Text };
 
 /** A deck without its texts, enough for lists, counts, and choosing cards (D67). */
 export type DeckSummary = {
@@ -22,6 +26,7 @@ export type ContentFacts = {
   stateCount: number; // the same for every state
   decks: DeckSummary[]; // sorted by order
   tips: TipSummary[]; // sorted by group and order
+  texts: TextSummary[]; // in the order of the list
 };
 
 export const FACTS = CONTENT_FACTS;

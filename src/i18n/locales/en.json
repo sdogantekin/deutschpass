@@ -101,6 +101,18 @@
     "noExams": "You have not finished an exam yet. After your first exam, you will see your average here.",
     "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct."
   },
+  "voice": {
+    "listen": "Listen",
+    "stop": "Stop",
+    "pause": "Pause",
+    "resume": "Continue listening",
+    "back": "Back 10 sec",
+    "backName": "Back 10 seconds",
+    "slower": "Slower",
+    "place": "Place in the recording",
+    "time": "{{at}} of {{length}} seconds",
+    "failed": "The sound could not be loaded. Check your internet connection and try again."
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -477,6 +489,27 @@
       "next": "Your next mini lesson",
       "start": "Start the lesson"
     },
+    "texts": {
+      "title": "German B1 reading and listening texts | Deutschpass",
+      "description": "Short texts to read and listen to for German B1: questions, explanations, English translations, and words.",
+      "heading": "Reading and listening",
+      "subtitle": "Short German texts with a few questions each.",
+      "toList": "All texts",
+      "kinds": {
+        "read": "Reading",
+        "listen": "Listening"
+      }
+    },
+    "text": {
+      "title": "{{text}} | German B1 | Deutschpass",
+      "description": "A short German B1 text with questions, a translation, and words. {{description}}",
+      "show": "Show the text",
+      "text": "Text",
+      "answers": "Where are the answers in the text?",
+      "words": "Words",
+      "few": "Take another look at the text, then try again.",
+      "next": "Next text"
+    },
     "tip": {
       "title": "{{tip}} | German B1 | Deutschpass",
       "description": "{{description}}",
@@ -665,32 +698,6 @@
     "backup": {
       "save": "Back up your progress",
       "load": "Restore from a backup"
-    },
-    "voice": {
-      "listen": "Listen",
-      "stop": "Stop",
-      "pause": "Pause",
-      "resume": "Continue listening",
-      "back": "Back 10 sec",
-      "backName": "Back 10 seconds",
-      "slower": "Slower",
-      "place": "Place in the recording",
-      "time": "{{at}} of {{length}} seconds"
-    },
-    "texts": {
-      "heading": "Reading and listening",
-      "subtitle": "Short German texts with a few questions each.",
-      "toList": "All texts",
-      "kinds": {
-        "read": "Reading",
-        "listen": "Listening"
-      },
-      "show": "Show the text",
-      "text": "Text",
-      "answers": "Where are the answers in the text?",
-      "words": "Words",
-      "few": "Take another look at the text, then try again.",
-      "next": "Next text"
     },
     "practice": {
       "new": "New questions",

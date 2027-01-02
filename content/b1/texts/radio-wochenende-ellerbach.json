@@ -1,0 +1,114 @@
+{
+  "slug": "radio-wochenende-ellerbach",
+  "kind": "listen",
+  "order": 6,
+  "status": "draft",
+  "title": {
+    "de": "Das Wochenende in Ellerbach",
+    "tr": "Ellerbach'ta hafta sonu",
+    "en": "The weekend in Ellerbach"
+  },
+  "situation": {
+    "tr": "Cuma günü arabada yerel radyoyu dinliyorsun.",
+    "en": "It is Friday, and you are listening to the local radio in the car."
+  },
+  "paragraphs": [
+    {
+      "de": "Hallo Ellerbach, hier ist Mira Jansen mit drei Tipps für Ihr Wochenende. Am Samstag ist Flohmarkt auf dem Marktplatz. Kommen Sie aber nicht zu früh, denn vormittags stehen dort noch die Stände mit Obst und Gemüse. Los geht es erst um vierzehn Uhr.",
+      "tr": "Merhaba Ellerbach, ben Mira Jansen, hafta sonunuz için üç önerim var. Cumartesi günü meydanda bit pazarı var. Ama çok erken gelmeyin, çünkü öğleden önce orada hâlâ meyve sebze tezgâhları duruyor. Bit pazarı ancak saat on dörtte başlıyor.",
+      "en": "Hello Ellerbach, this is Mira Jansen with three tips for your weekend. On Saturday, there is a flea market in the market square. But don't come too early, because the fruit and vegetable stalls are still there in the morning. It doesn't start until two p.m."
+    },
+    {
+      "de": "Am Abend spielt die Gruppe Nordlicht im Stadtpark. Der Eintritt ist frei, Stühle gibt es allerdings kaum. Nehmen Sie also eine Decke mit! Wenn es regnet, spielt die Gruppe in der Sporthalle.",
+      "tr": "Akşam Nordlicht grubu şehir parkında çalıyor. Giriş ücretsiz, ancak neredeyse hiç sandalye yok. Bu yüzden yanınıza bir örtü alın! Yağmur yağarsa grup spor salonunda çalacak.",
+      "en": "In the evening, the band Nordlicht is playing in the town park. Admission is free, but there are hardly any chairs. So take a blanket with you! If it rains, the band will play in the sports hall."
+    },
+    {
+      "de": "Am schönsten finde ich aber den Sonntag: Die alte Mühle am Fluss ist endlich wieder offen. Um elf und um fünfzehn Uhr gibt es eine Führung. Am Vormittag ist leider schon alles voll, für den Nachmittag bekommen Sie noch Karten. Viel Spaß!",
+      "tr": "Ama bence en güzeli pazar günü: Nehir kenarındaki eski değirmen nihayet yeniden açık. Saat on birde ve on beşte rehberli tur var. Sabahki tur maalesef dolu, öğleden sonraki için hâlâ bilet bulabilirsiniz. İyi eğlenceler!",
+      "en": "But what I like best is Sunday: the old mill by the river is finally open again. There is a guided tour at eleven and at three p.m. Unfortunately, the morning tour is already full, but you can still get tickets for the afternoon. Have fun!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "radio-wochenende-ellerbach-1",
+      "kind": "trueFalse",
+      "de": "Am Samstagmorgen kann man noch nicht auf den Flohmarkt gehen.",
+      "answer": true,
+      "proof": [
+        "Kommen Sie aber nicht zu früh, denn vormittags stehen dort noch die Stände mit Obst und Gemüse. Los geht es erst um vierzehn Uhr."
+      ],
+      "explanation": {
+        "tr": "[erst um vierzehn Uhr] “ancak saat on dörtte” demektir. Sabah meydanda yalnızca meyve ve sebze satılıyor.",
+        "en": "[erst um vierzehn Uhr] means “not until two p.m.”. In the morning, only fruit and vegetables are sold in the square."
+      }
+    },
+    {
+      "id": "radio-wochenende-ellerbach-2",
+      "kind": "choice",
+      "de": "Was empfiehlt Mira Jansen für das Konzert?",
+      "answer": "Etwas zum Sitzen mitzunehmen",
+      "distractors": ["Früh eine Karte zu kaufen", "Bei Regen zu Hause zu bleiben"],
+      "proof": ["Stühle gibt es allerdings kaum. Nehmen Sie also eine Decke mit!"],
+      "explanation": {
+        "tr": "[kaum] “neredeyse hiç” demektir: Çok az sandalye var, bu yüzden üstüne oturmak için bir örtü öneriyor. Giriş ücretsiz, yani bilet gerekmiyor.",
+        "en": "[kaum] means “hardly any”: there are very few chairs, so she recommends a blanket to sit on. Admission is free, so you don't need a ticket."
+      }
+    },
+    {
+      "id": "radio-wochenende-ellerbach-3",
+      "kind": "trueFalse",
+      "de": "Das Konzert findet auch bei schlechtem Wetter statt.",
+      "answer": true,
+      "proof": ["Wenn es regnet, spielt die Gruppe in der Sporthalle."],
+      "explanation": {
+        "tr": "Yağmurda konser iptal olmuyor, yalnızca yeri değişiyor: park yerine spor salonu.",
+        "en": "The concert is not cancelled if it rains, it only moves from the park to the sports hall."
+      }
+    },
+    {
+      "id": "radio-wochenende-ellerbach-4",
+      "kind": "trueFalse",
+      "de": "Für die Führung am Sonntag kann man noch zwischen zwei Uhrzeiten wählen.",
+      "answer": false,
+      "proof": [
+        "Am Vormittag ist leider schon alles voll, für den Nachmittag bekommen Sie noch Karten."
+      ],
+      "explanation": {
+        "tr": "[alles voll] saat on birdeki turda yer kalmadığını söyler. Geriye yalnızca saat on beşteki tur kalıyor.",
+        "en": "[alles voll] says that there is no room left on the tour at eleven. Only the tour at three p.m. remains."
+      }
+    }
+  ],
+  "words": [
+    { "card": "freizeit-015" },
+    { "card": "freizeit-033" },
+    { "card": "meinung-036" },
+    {
+      "de": "Flohmarkt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Flohmärkte",
+      "tr": "bit pazarı",
+      "en": "flea market"
+    },
+    {
+      "de": "Stand",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stände",
+      "tr": "tezgâh, stant",
+      "en": "stall, stand"
+    },
+    { "de": "kaum", "pos": "adv", "tr": "neredeyse hiç, pek az", "en": "hardly, hardly any" },
+    {
+      "de": "Decke",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Decken",
+      "tr": "örtü, battaniye",
+      "en": "blanket"
+    },
+    { "de": "voll", "pos": "adj", "tr": "dolu", "en": "full" }
+  ]
+}

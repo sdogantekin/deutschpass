@@ -117,7 +117,9 @@ test("recordings: a text to listen to needs one, and it must be up to date", () 
   write("content/b1/texts/radiotipp-fenster.json", JSON.stringify(text));
   expect(run().stderr).toContain("audio/texts/radiotipp-fenster: the recording is missing");
 
-  write("content/b1/audio/texts.json", readFileSync("content/b1/audio/texts.json", "utf8"));
+  const index = JSON.parse(readFileSync("content/b1/audio/texts.json", "utf8"));
+  const two = ["radiotipp-fenster", "durchsage-am-bahnhof"].map((slug) => [slug, index[slug]]);
+  write("content/b1/audio/texts.json", JSON.stringify(Object.fromEntries(two)));
   write("content/b1/audio/texts/radiotipp-fenster.m4a", "");
   const { stderr } = run();
   expect(stderr).toContain("audio/texts/durchsage-am-bahnhof: the recording belongs to nothing");

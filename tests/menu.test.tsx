@@ -90,6 +90,8 @@ const PAGES: Record<string, string> = {
   "/b1/game": "no menu",
   "/b1/lessons": "German B1",
   "/b1/lessons/:slug": "no menu",
+  "/b1/texts": "German B1",
+  "/b1/texts/:slug": "no menu",
   "/progress": "Progress",
   "/about": "none",
   "/impressum": "none",
@@ -115,6 +117,7 @@ test("every page of the route file has the decided menu, in both languages", () 
     for (const page of pages) {
       const url = `/${language}${page}`
         .replace(":deckId", FACTS.decks[0].id)
+        .replace("texts/:slug", `texts/${FACTS.texts[0].slug}`)
         .replace(":slug", FACTS.tips[0].slug)
         .replace("*", "no-such-page");
       openApp(url);

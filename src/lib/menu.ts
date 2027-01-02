@@ -11,7 +11,7 @@ export type Tab = keyof typeof TABS;
 
 // Where the user works through something. These pages have their own way back.
 const WITHOUT_MENU =
-  /^(test\/(exam|practice|study)|b1\/(mixed|game|cards\/.+|lessons\/.+))$/i;
+  /^(test\/(exam|practice|study)|b1\/(mixed|game|cards\/.+|lessons\/.+|texts\/.+))$/i;
 
 /** "b1/lessons" for "/tr/b1/lessons/". */
 const pageOf = (pathname: string) =>

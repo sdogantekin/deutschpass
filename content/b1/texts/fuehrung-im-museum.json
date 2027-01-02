@@ -1,0 +1,130 @@
+{
+  "slug": "fuehrung-im-museum",
+  "kind": "listen",
+  "order": 8,
+  "status": "draft",
+  "title": { "de": "Im Spielzeugmuseum", "tr": "Oyuncak müzesinde", "en": "At the toy museum" },
+  "situation": {
+    "tr": "Küçük bir müzedesin. Rehberli tur şimdi başlıyor.",
+    "en": "You are in a small museum. The guided tour is about to begin."
+  },
+  "paragraphs": [
+    {
+      "de": "Herzlich willkommen im Spielzeugmuseum! Mein Name ist Anton Weiss. Viele denken, dass hier früher Spielzeug hergestellt wurde. Das stimmt aber nicht. Dieses Haus war eine Fabrik für Schuhe.",
+      "tr": "Oyuncak müzesine hoş geldiniz! Adım Anton Weiss. Birçok kişi eskiden burada oyuncak üretildiğini sanıyor. Ama bu doğru değil. Bu bina bir ayakkabı fabrikasıydı.",
+      "en": "Welcome to the toy museum! My name is Anton Weiss. Many people think that toys used to be made here. But that is not true. This building was a shoe factory."
+    },
+    {
+      "de": "Normalerweise beginnen wir hier im Erdgeschoss. Heute gehen wir aber zuerst ganz nach oben, weil hier unten gerade eine Schulklasse ist. Im zweiten Stock sehen Sie unsere ältesten Puppen. Die dürfen Sie bitte nicht anfassen. Danach kommen wir in den ersten Stock. Dort ist es genau umgekehrt: Da sollen Sie alles ausprobieren!",
+      "tr": "Normalde burada, zemin katta başlıyoruz. Ama bugün önce en üst kata çıkıyoruz, çünkü şu anda burada bir okul sınıfı var. İkinci katta en eski oyuncak bebeklerimizi göreceksiniz. Onlara lütfen dokunmayın. Sonra birinci kata ineceğiz. Orada tam tersi geçerli: Her şeyi denemenizi istiyoruz!",
+      "en": "Normally, we start here on the ground floor. But today we are going right to the top first because there is a school class down here at the moment. On the second floor, you will see our oldest dolls. Please don't touch those. After that, we will come to the first floor. There it is exactly the opposite: we want you to try everything!"
+    },
+    {
+      "de": "Ihre Taschen können Sie hier lassen. Ihre Jacken brauchen Sie aber, denn oben ist es ziemlich kalt. So, dann gehen wir los!",
+      "tr": "Çantalarınızı burada bırakabilirsiniz. Ama ceketleriniz size lazım olacak, çünkü yukarısı epey soğuk. Evet, o zaman başlayalım!",
+      "en": "You can leave your bags here. But you will need your jackets because it is rather cold upstairs. Right, let's go!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fuehrung-im-museum-1",
+      "kind": "trueFalse",
+      "de": "In diesem Haus hat man früher Spielzeug gemacht.",
+      "answer": false,
+      "proof": [
+        "Viele denken, dass hier früher Spielzeug hergestellt wurde. Das stimmt aber nicht. Dieses Haus war eine Fabrik für Schuhe."
+      ],
+      "explanation": {
+        "tr": "[Viele denken] burada yanlış bir kanıyı anlatır, [Das stimmt aber nicht] onu düzeltir: Burası ayakkabı fabrikasıydı.",
+        "en": "Here, [Viele denken] introduces a wrong idea, and [Das stimmt aber nicht] corrects it: it was a shoe factory."
+      }
+    },
+    {
+      "id": "fuehrung-im-museum-2",
+      "kind": "choice",
+      "de": "Was sieht die Gruppe heute zuerst?",
+      "answer": "Die alten Puppen",
+      "distractors": ["Das Erdgeschoss", "Den ersten Stock"],
+      "proof": [
+        "Heute gehen wir aber zuerst ganz nach oben",
+        "Im zweiten Stock sehen Sie unsere ältesten Puppen."
+      ],
+      "explanation": {
+        "tr": "[Normalerweise] her zamanki sırayı, [Heute] bugünküyü verir: önce en üst kat. Oyuncak bebekler de orada, ikinci katta.",
+        "en": "[Normalerweise] gives the usual order, [Heute] the one for today: first the top floor. The dolls are up there, on the second floor."
+      }
+    },
+    {
+      "id": "fuehrung-im-museum-3",
+      "kind": "trueFalse",
+      "de": "Im ersten Stock darf man die Sachen in die Hand nehmen.",
+      "answer": true,
+      "proof": [
+        "Danach kommen wir in den ersten Stock. Dort ist es genau umgekehrt: Da sollen Sie alles ausprobieren!"
+      ],
+      "explanation": {
+        "tr": "Dokunma yasağı ikinci kat için. [umgekehrt] “tam tersi” demektir: Birinci katta her şeyi deneyebilirsin.",
+        "en": "Not touching is the rule for the second floor. [umgekehrt] means “the opposite”: on the first floor, you can try everything."
+      }
+    },
+    {
+      "id": "fuehrung-im-museum-4",
+      "kind": "choice",
+      "de": "Was sagt Herr Weiss über Jacken und Taschen?",
+      "answer": "Die Jacken nimmt man besser mit, die Taschen nicht unbedingt.",
+      "distractors": [
+        "Die Taschen nimmt man besser mit, die Jacken nicht unbedingt.",
+        "Jacken und Taschen müssen unten bleiben."
+      ],
+      "proof": [
+        "Ihre Taschen können Sie hier lassen. Ihre Jacken brauchen Sie aber, denn oben ist es ziemlich kalt."
+      ],
+      "explanation": {
+        "tr": "[können] bir imkândır: Çantalar burada kalabilir. Ceket ise gerekli, çünkü yukarısı soğuk.",
+        "en": "[können] is an option: the bags can stay here. But you need your jacket because it is cold upstairs."
+      }
+    }
+  ],
+  "words": [
+    { "card": "wohnen-014" },
+    {
+      "de": "Spielzeug",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Spielzeuge",
+      "tr": "oyuncak",
+      "en": "toy, toys"
+    },
+    {
+      "de": "herstellen",
+      "pos": "verb",
+      "forms": "stellte her, hat hergestellt",
+      "tr": "üretmek",
+      "en": "to produce, to make"
+    },
+    {
+      "de": "Fabrik",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fabriken",
+      "tr": "fabrika",
+      "en": "factory"
+    },
+    {
+      "de": "anfassen",
+      "pos": "verb",
+      "forms": "fasste an, hat angefasst",
+      "tr": "dokunmak",
+      "en": "to touch"
+    },
+    { "de": "umgekehrt", "pos": "adj", "tr": "tam tersi", "en": "the other way round" },
+    {
+      "de": "ausprobieren",
+      "pos": "verb",
+      "forms": "probierte aus, hat ausprobiert",
+      "tr": "denemek",
+      "en": "to try out"
+    },
+    { "de": "ziemlich", "pos": "adv", "tr": "epey, oldukça", "en": "rather, quite" }
+  ]
+}

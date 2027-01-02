@@ -122,7 +122,7 @@ test("each deck is one link, named by its title, and ignores a second click", as
 test("the word game has a box with its picture, after the mini lessons", async () => {
   await open("/tr/b1");
   const headings = screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent);
-  expect(headings).toEqual(["Karışık deste", "Mini dersler", "Kelime oyunu", "Kelime desteleri"]);
+  expect(headings).toEqual(["Karışık deste", "Mini dersler", "Okuma ve dinleme", "Kelime oyunu", "Kelime desteleri"]);
   const box = screen.getByRole("heading", { name: "Kelime oyunu" }).closest("section")!;
   expect(within(box).getByText("Anlamından kelimeyi bul")).toBeDefined();
   expect(box.querySelector(".dark-box [aria-hidden]")!.textContent).toBe("WOT");

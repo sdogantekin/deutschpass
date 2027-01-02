@@ -1,0 +1,115 @@
+{
+  "slug": "nachricht-der-fahrradwerkstatt",
+  "kind": "listen",
+  "order": 7,
+  "status": "draft",
+  "title": {
+    "de": "Nachricht von der Fahrradwerkstatt",
+    "tr": "Bisiklet tamircisinden mesaj",
+    "en": "Message from the bicycle workshop"
+  },
+  "situation": {
+    "tr": "Herr Costa bisikletini tamire bıraktı. Telesekreterinde bir mesaj var.",
+    "en": "Herr Costa has taken his bicycle to be repaired. There is a message on his voicemail."
+  },
+  "paragraphs": [
+    {
+      "de": "Guten Tag, Herr Costa, hier ist Ewa Lindner von der Fahrradwerkstatt am Kanal. Die Bremsen an Ihrem Rad haben wir repariert, wie besprochen. Dabei haben wir aber gesehen, dass der hintere Reifen schon sehr alt ist. Damit sollten Sie nicht mehr lange fahren.",
+      "tr": "İyi günler Herr Costa, ben Kanal Bisiklet Tamirhanesi'nden Ewa Lindner. Bisikletinizin frenlerini konuştuğumuz gibi tamir ettik. Ama bu sırada arka lastiğin çok eskimiş olduğunu gördük. Bisikleti bu lastikle daha fazla kullanmasanız iyi olur.",
+      "en": "Hello, Herr Costa, this is Ewa Lindner from the bicycle workshop by the canal. We have repaired the brakes on your bike, as discussed. But while doing that, we saw that the back tyre is already very old. You shouldn't ride on it for much longer."
+    },
+    {
+      "de": "Ein neuer Reifen kostet fünfunddreißig Euro, mit der Arbeit zusammen fünfzig. Am Reifen machen wir ohne Ihre Antwort natürlich nichts. Rufen Sie mich bitte heute noch an, wir sind bis achtzehn Uhr da.",
+      "tr": "Yeni bir lastik otuz beş avro, işçilikle birlikte elli. Sizden cevap almadan lastiğe elbette dokunmayız. Lütfen beni bugün arayın, saat on sekize kadar buradayız.",
+      "en": "A new tyre costs thirty-five euros, fifty including the work. Of course, we won't do anything about the tyre without your answer. Please call me today, we are here until six p.m."
+    },
+    {
+      "de": "Wenn Sie den Reifen möchten, ist das Rad erst am Freitag fertig, sonst können Sie es schon morgen abholen. Das Licht war übrigens auch kaputt. Das haben wir gleich mitgemacht, und Sie müssen dafür nichts bezahlen. Auf Wiederhören!",
+      "tr": "Lastiği isterseniz bisiklet ancak cuma günü hazır olur, istemezseniz yarın alabilirsiniz. Bu arada lambası da bozuktu. Onu da hemen hallettik, bunun için bir şey ödemeniz gerekmiyor. İyi günler!",
+      "en": "If you want the tyre, the bike won't be ready until Friday, otherwise you can pick it up tomorrow. By the way, the light was broken too. We fixed that at the same time, and you don't have to pay anything for it. Goodbye!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nachricht-der-fahrradwerkstatt-1",
+      "kind": "choice",
+      "de": "Was möchte Ewa Lindner von Herrn Costa wissen?",
+      "answer": "Ob sie noch etwas am Rad machen soll",
+      "distractors": ["Ob die Bremsen jetzt gut funktionieren", "Ob er das Rad heute abholen kann"],
+      "proof": [
+        "Am Reifen machen wir ohne Ihre Antwort natürlich nichts. Rufen Sie mich bitte heute noch an"
+      ],
+      "explanation": {
+        "tr": "Yeni lastik için onun kararını bekliyor. [heute] bisikleti almak için değil, aramak için söyleniyor.",
+        "en": "She is waiting for his decision about the new tyre. [heute] is about calling, not about picking up the bike."
+      }
+    },
+    {
+      "id": "nachricht-der-fahrradwerkstatt-2",
+      "kind": "choice",
+      "de": "Herr Costa möchte den neuen Reifen. Wie viel kostet das insgesamt?",
+      "answer": "50 Euro",
+      "distractors": ["35 Euro", "85 Euro"],
+      "proof": ["Ein neuer Reifen kostet fünfunddreißig Euro, mit der Arbeit zusammen fünfzig."],
+      "explanation": {
+        "tr": "[zusammen] toplamı verir: Lastik 35 avro, işçilikle birlikte 50 avro. İki sayıyı toplamana gerek yok.",
+        "en": "[zusammen] gives the total: the tyre is 35 euros, and 50 euros including the work. You don't have to add the two numbers."
+      }
+    },
+    {
+      "id": "nachricht-der-fahrradwerkstatt-3",
+      "kind": "trueFalse",
+      "de": "Ohne den neuen Reifen bekommt Herr Costa sein Rad früher zurück.",
+      "answer": true,
+      "proof": [
+        "Wenn Sie den Reifen möchten, ist das Rad erst am Freitag fertig, sonst können Sie es schon morgen abholen."
+      ],
+      "explanation": {
+        "tr": "[erst am Freitag] “ancak cuma”, [schon morgen] “hemen yarın” demektir. [sonst] burada lastiği istemediği durumu anlatır.",
+        "en": "[erst am Freitag] means “not until Friday”, [schon morgen] “as early as tomorrow”. Here, [sonst] means: if he doesn't want the tyre."
+      }
+    },
+    {
+      "id": "nachricht-der-fahrradwerkstatt-4",
+      "kind": "trueFalse",
+      "de": "Die Werkstatt hat bis jetzt nur die Bremsen repariert.",
+      "answer": false,
+      "proof": ["Das Licht war übrigens auch kaputt. Das haben wir gleich mitgemacht"],
+      "explanation": {
+        "tr": "[auch] ikinci bir arızayı gösterir: Lamba da bozuktu ve onu da ücretsiz tamir ettiler. [mitgemacht] burada “katılmak” değil, “bu arada onu da yapmak” demektir.",
+        "en": "[auch] points to a second problem: the light was broken too, and they fixed it for free. Here, [mitgemacht] does not mean “took part” but “did that as well”."
+      }
+    }
+  ],
+  "words": [
+    { "card": "wohnen-012" },
+    { "card": "arbeit-025" },
+    { "card": "wohnen-011" },
+    {
+      "de": "Werkstatt",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Werkstätten",
+      "tr": "tamirhane, atölye",
+      "en": "workshop, garage"
+    },
+    {
+      "de": "Bremse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bremsen",
+      "tr": "fren",
+      "en": "brake"
+    },
+    {
+      "de": "Reifen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Reifen",
+      "tr": "lastik",
+      "en": "tyre"
+    },
+    { "de": "übrigens", "pos": "adv", "tr": "bu arada, aklıma gelmişken", "en": "by the way" },
+    { "de": "fertig", "pos": "adj", "tr": "hazır, bitmiş", "en": "ready, finished" }
+  ]
+}

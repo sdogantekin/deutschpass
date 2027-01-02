@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { View } from "react-native";
 import { pause, silence, useSilenceAfter } from "../audio";
-import { rightOption, type B1Text } from "../b1-text";
+import { rightOption, type B1Text } from "../../../src/b1/text";
 import { firstTap } from "../first-tap";
 import { vibrate } from "../haptics";
 import { useDirection } from "../movement";

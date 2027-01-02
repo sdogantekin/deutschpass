@@ -15,12 +15,12 @@ export function TextsBox() {
 
   return (
     <Box>
-      <BoxHeading inset={IN_BOX}>{t("app.texts.heading")}</BoxHeading>
+      <BoxHeading inset={IN_BOX}>{t("pages.texts.heading")}</BoxHeading>
       <WholeWords inset={IN_BOX} style={[styles.text, { color: ink }]}>
-        {t("app.texts.subtitle")}
+        {t("pages.texts.subtitle")}
       </WholeWords>
       <View style={styles.button}>
-        <Button onPress={() => firstTap(openTexts)}>{t("app.texts.toList")}</Button>
+        <Button onPress={() => firstTap(openTexts)}>{t("pages.texts.toList")}</Button>
       </View>
     </Box>
   );

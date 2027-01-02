@@ -1,0 +1,116 @@
+{
+  "slug": "podcast-linsensuppe",
+  "kind": "listen",
+  "order": 11,
+  "status": "draft",
+  "title": {
+    "de": "Podcast: Topf und Löffel",
+    "tr": "Podcast: Tencere ve kaşık",
+    "en": "Podcast: Pot and spoon"
+  },
+  "situation": {
+    "tr": "Mutfakta bir yemek podcast'i dinliyorsun. Luca başına gelen bir olayı anlatıyor.",
+    "en": "You are listening to a cooking podcast in the kitchen. Luca tells you what happened to him."
+  },
+  "paragraphs": [
+    {
+      "de": "Hallo, hier ist Luca! Letzten Sonntag hatte ich acht Gäste und wollte Linsensuppe kochen. Die habe ich schon hundertmal gemacht. Aber dann hat meine Schwester angerufen, und beim Telefonieren habe ich zweimal Salz in den Topf getan. Die Suppe war schrecklich!",
+      "tr": "Merhaba, ben Luca! Geçen pazar sekiz misafirim vardı ve mercimek çorbası yapacaktım. Bunu daha önce yüz kere yapmıştım. Ama sonra kız kardeşim aradı ve telefonda konuşurken tencereye iki kez tuz attım. Çorba berbattı!",
+      "en": "Hello, this is Luca! Last Sunday I had eight guests and wanted to make lentil soup. I've made it a hundred times. But then my sister called, and while I was on the phone I put salt in the pot twice. The soup was awful!"
+    },
+    {
+      "de": "Meine Oma sagt in so einem Fall immer: Leg eine Kartoffel hinein. Das habe ich gemacht, aber ich habe überhaupt keinen Unterschied gemerkt. Dann hatte mein Nachbar eine gute Idee. Ich habe schnell noch eine zweite Suppe gekocht, diesmal ganz ohne Salz, und beide gemischt.",
+      "tr": "Anneannem böyle durumlarda hep şöyle der: İçine bir patates koy. Yaptım, ama hiçbir fark hissetmedim. Sonra komşumun aklına iyi bir fikir geldi. Hemen ikinci bir çorba pişirdim, bu kez hiç tuz koymadan, ve ikisini karıştırdım.",
+      "en": "In cases like this, my grandma always says: put a potato in it. I did, but I didn't notice any difference at all. Then my neighbour had a good idea. I quickly made a second soup, this time with no salt at all, and mixed the two."
+    },
+    {
+      "de": "Das hat super geschmeckt! Und jeder Gast hat am Ende noch ein Glas Suppe mit nach Hause genommen. Mein Handy bleibt beim Kochen jetzt aber im Flur.",
+      "tr": "Tadı harika oldu! Üstelik sonunda her misafir eve bir kavanoz da çorba götürdü. Ama artık yemek yaparken telefonum koridorda duruyor.",
+      "en": "It tasted great! And in the end, every guest took a jar of soup home as well. But from now on, my phone stays in the hall when I'm cooking."
+    }
+  ],
+  "questions": [
+    {
+      "id": "podcast-linsensuppe-1",
+      "kind": "choice",
+      "de": "Warum ist die erste Suppe nicht gelungen?",
+      "answer": "Luca hat beim Kochen nicht aufgepasst.",
+      "distractors": [
+        "Luca hat diese Suppe noch nie gekocht.",
+        "Luca hatte nicht genug Zeit zum Kochen."
+      ],
+      "proof": ["beim Telefonieren habe ich zweimal Salz in den Topf getan"],
+      "explanation": {
+        "tr": "Telefonda konuşurken dikkati dağıldı ve tuzu iki kez attı. Çorbayı ise iyi biliyor: [schon hundertmal gemacht].",
+        "en": "He was on the phone, didn't pay attention, and put the salt in twice. But he knows the soup well: [schon hundertmal gemacht]."
+      }
+    },
+    {
+      "id": "podcast-linsensuppe-2",
+      "kind": "trueFalse",
+      "de": "Der Tipp seiner Oma hat Luca geholfen.",
+      "answer": false,
+      "proof": ["Das habe ich gemacht, aber ich habe überhaupt keinen Unterschied gemerkt."],
+      "explanation": {
+        "tr": "[überhaupt keinen Unterschied] “hiçbir fark yok” demektir. İşe yarayan, komşusunun fikriydi.",
+        "en": "[überhaupt keinen Unterschied] means “no difference at all”. It was his neighbour's idea that worked."
+      }
+    },
+    {
+      "id": "podcast-linsensuppe-3",
+      "kind": "choice",
+      "de": "Wie ist die Suppe am Ende doch noch gut geworden?",
+      "answer": "Mit mehr Suppe",
+      "distractors": ["Mit mehr Wasser", "Mit mehr Kartoffeln"],
+      "proof": [
+        "Ich habe schnell noch eine zweite Suppe gekocht, diesmal ganz ohne Salz, und beide gemischt."
+      ],
+      "explanation": {
+        "tr": "[beide gemischt] tuzlu çorbayla tuzsuz çorbanın karıştırıldığını söyler. Patates işe yaramadı, sudan ise hiç söz edilmiyor.",
+        "en": "[beide gemischt] says that he mixed the salty soup with the one without salt. The potato didn't help, and water is never mentioned."
+      }
+    },
+    {
+      "id": "podcast-linsensuppe-4",
+      "kind": "trueFalse",
+      "de": "Es gab mehr Suppe, als die Gäste essen konnten.",
+      "answer": true,
+      "proof": ["Und jeder Gast hat am Ende noch ein Glas Suppe mit nach Hause genommen."],
+      "explanation": {
+        "tr": "İki çorba birleşince çok oldu. Yemekten sonra herkese eve götürecek kadar kaldı.",
+        "en": "Two soups together made a lot. After the meal, there was enough left for everybody to take some home."
+      }
+    }
+  ],
+  "words": [
+    { "card": "essen-001" },
+    { "card": "essen-017" },
+    { "card": "essen-037" },
+    {
+      "de": "Suppe",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Suppen",
+      "tr": "çorba",
+      "en": "soup"
+    },
+    {
+      "de": "Salz",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "tuz",
+      "en": "salt"
+    },
+    { "de": "schrecklich", "pos": "adj", "tr": "berbat, korkunç", "en": "awful, terrible" },
+    { "de": "überhaupt", "pos": "adv", "tr": "hiç (olumsuz cümlede)", "en": "at all" },
+    {
+      "de": "Idee",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ideen",
+      "tr": "fikir",
+      "en": "idea"
+    }
+  ]
+}

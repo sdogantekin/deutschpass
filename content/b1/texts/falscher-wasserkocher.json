@@ -1,0 +1,138 @@
+{
+  "slug": "falscher-wasserkocher",
+  "kind": "read",
+  "order": 11,
+  "status": "draft",
+  "title": {
+    "de": "Zwei E-Mails zu einer Bestellung",
+    "tr": "Bir siparişle ilgili iki e-posta",
+    "en": "Two e-mails about an order"
+  },
+  "situation": {
+    "tr": "David Osei bir internet mağazasına yazıyor. Altında mağazanın cevabını da okuyorsun.",
+    "en": "David Osei writes to an online shop. Below, you can also read the shop's answer."
+  },
+  "paragraphs": [
+    {
+      "de": "Sehr geehrte Damen und Herren,\nvor zwei Wochen habe ich bei Ihnen einen roten Wasserkocher bestellt. Gestern kam das Paket, aber darin war ein grüner. Er funktioniert gut, und ich möchte ihn behalten. In Ihrem Shop kostet das grüne Modell allerdings 12 Euro weniger. Bitte zahlen Sie mir diesen Unterschied zurück.",
+      "tr": "Sayın Yetkili,\niki hafta önce sizden kırmızı bir su ısıtıcısı sipariş ettim. Paket dün geldi, ama içinden yeşil bir tane çıktı. İyi çalışıyor ve bende kalmasını istiyorum. Ancak mağazanızda yeşil model 12 avro daha ucuz. Lütfen bu farkı bana geri ödeyin.",
+      "en": "Dear Sir or Madam,\ntwo weeks ago, I ordered a red kettle from you. The parcel came yesterday, but there was a green one in it. It works well, and I would like to keep it. However, the green model costs 12 euros less in your shop. Please pay me back this difference."
+    },
+    {
+      "de": "Die Farbe ist nicht so schlimm. Viel mehr habe ich mich über Ihren Telefonservice geärgert: Ich habe dreimal angerufen und jedes Mal zwanzig Minuten gewartet, ohne mit jemandem zu sprechen.\nMit freundlichen Grüßen\nDavid Osei",
+      "tr": "Renk o kadar önemli değil. Asıl telefon hizmetinize sinirlendim: Üç kez aradım ve her seferinde kimseyle konuşamadan yirmi dakika bekledim.\nSaygılarımla\nDavid Osei",
+      "en": "The colour is not so bad. I was much more annoyed about your phone service: I called three times and waited twenty minutes each time without speaking to anyone.\nKind regards\nDavid Osei"
+    },
+    {
+      "de": "Sehr geehrter Herr Osei,\nder Fehler tut uns leid. Wir haben zwei Pakete verwechselt. Die 12 Euro sind in wenigen Tagen auf Ihrem Konto.",
+      "tr": "Sayın Osei,\nhata için özür dileriz. İki paketi karıştırmışız. 12 avro birkaç gün içinde hesabınızda olacak.",
+      "en": "Dear Mr Osei,\nwe are sorry about the mistake. We mixed up two parcels. The 12 euros will be in your account in a few days."
+    },
+    {
+      "de": "Auch mit Ihrer Kritik am Telefonservice haben Sie recht. Zurzeit sind dort zwei Kolleginnen krank. Benutzen Sie im Moment besser den Chat auf unserer Seite, dort antworten wir sofort. Als Entschuldigung ist der Versand bei Ihrer nächsten Bestellung kostenlos.\nFreundliche Grüße\nMilena Kraus",
+      "tr": "Telefon konusunda da haklısınız. Şu sıralar orada iki çalışma arkadaşımız hasta. Şimdilik sitemizdeki sohbet bölümünü kullanmanız daha iyi olur, orada hemen cevap veriyoruz. Özür olarak bir sonraki siparişinizde kargo ücretsiz.\nSaygılarımla\nMilena Kraus",
+      "en": "You are right about the phone too. At the moment, two colleagues there are ill. For now, it is better to use the chat on our website, where we answer immediately. As an apology, shipping is free on your next order.\nKind regards\nMilena Kraus"
+    }
+  ],
+  "questions": [
+    {
+      "id": "falscher-wasserkocher-1",
+      "kind": "choice",
+      "de": "Was möchte Herr Osei mit seiner E-Mail erreichen?",
+      "answer": "Er möchte einen Teil des Geldes zurückbekommen.",
+      "distractors": [
+        "Er möchte noch den roten Wasserkocher bekommen.",
+        "Er möchte den grünen Wasserkocher zurückschicken."
+      ],
+      "proof": [
+        "Er funktioniert gut, und ich möchte ihn behalten.",
+        "Bitte zahlen Sie mir diesen Unterschied zurück."
+      ],
+      "explanation": {
+        "tr": "[behalten] “elinde tutmak” demektir, yani ısıtıcıyı geri göndermiyor. Yalnızca 12 avroluk farkı istiyor.",
+        "en": "[behalten] means “to keep”, so he is not sending the kettle back. He only wants the difference of 12 euros."
+      }
+    },
+    {
+      "id": "falscher-wasserkocher-2",
+      "kind": "choice",
+      "de": "Warum hat sich Herr Osei über den Telefonservice geärgert?",
+      "answer": "Er konnte mit niemandem sprechen.",
+      "distractors": [
+        "Das Gespräch hat zwanzig Minuten gedauert.",
+        "Er hat dreimal eine falsche Antwort bekommen."
+      ],
+      "proof": ["Ich habe dreimal angerufen und jedes Mal zwanzig Minuten gewartet, ohne mit jemandem zu sprechen."],
+      "explanation": {
+        "tr": "[ohne ... zu sprechen] “konuşmadan” demektir. Yirmi dakika konuşmanın değil, beklemenin süresi. Üç kez aradı, ama hiç cevap alamadı.",
+        "en": "[ohne ... zu sprechen] means “without speaking”. Twenty minutes is how long he waited, not how long he talked. He called three times and never got an answer."
+      }
+    },
+    {
+      "id": "falscher-wasserkocher-3",
+      "kind": "choice",
+      "de": "Was bekommt Herr Osei vom Shop?",
+      "answer": "12 Euro und später eine Lieferung, die nichts kostet",
+      "distractors": [
+        "12 Euro und dazu einen roten Wasserkocher",
+        "Einen Gutschein über 12 Euro für die nächste Bestellung"
+      ],
+      "proof": [
+        "Die 12 Euro sind in wenigen Tagen auf Ihrem Konto.",
+        "Als Entschuldigung ist der Versand bei Ihrer nächsten Bestellung kostenlos."
+      ],
+      "explanation": {
+        "tr": "Cevap iki yerde: Para kupon olarak değil, hesabına geliyor. Ayrıca bir sonraki siparişte [Versand], yani kargo ücretsiz.",
+        "en": "The answer is in two places: the money goes to his account, not onto a voucher. And [Versand], the shipping, is free with his next order."
+      }
+    },
+    {
+      "id": "falscher-wasserkocher-4",
+      "kind": "trueFalse",
+      "de": "Wer jetzt eine Frage hat, soll dem Shop lieber schreiben als anrufen.",
+      "answer": true,
+      "proof": [
+        "Zurzeit sind dort zwei Kolleginnen krank. Benutzen Sie im Moment besser den Chat auf unserer Seite"
+      ],
+      "explanation": {
+        "tr": "Telefonda iki kişi eksik, sohbette ise hemen cevap geliyor. Sohbet bölümünde yazışılır.",
+        "en": "Two people are missing on the phone, but in the chat you get an answer immediately. In a chat, you write."
+      }
+    }
+  ],
+  "words": [
+    { "card": "einkaufen-013" },
+    { "card": "meinung-012" },
+    { "card": "menschen-016" },
+    {
+      "de": "behalten",
+      "pos": "verb",
+      "forms": "behielt, hat behalten",
+      "tr": "elinde tutmak, geri vermemek",
+      "en": "to keep"
+    },
+    {
+      "de": "zurückzahlen",
+      "pos": "verb",
+      "forms": "zahlte zurück, hat zurückgezahlt",
+      "tr": "geri ödemek",
+      "en": "to pay back"
+    },
+    {
+      "de": "verwechseln",
+      "pos": "verb",
+      "forms": "verwechselte, hat verwechselt",
+      "tr": "karıştırmak",
+      "en": "to mix up, to confuse"
+    },
+    { "de": "zurzeit", "pos": "adv", "tr": "şu sıralar", "en": "at the moment" },
+    {
+      "de": "Versand",
+      "pos": "noun",
+      "article": "der",
+      "only": "singular",
+      "tr": "gönderim, kargo",
+      "en": "shipping"
+    }
+  ]
+}

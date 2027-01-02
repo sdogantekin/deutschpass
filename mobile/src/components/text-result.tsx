@@ -1,8 +1,9 @@
 import { useState, type ReactNode, type Ref } from "react";
 import { StyleSheet, View } from "react-native";
+import { rightOption, type B1Text, type Word } from "../../../src/b1/text";
+import { nextText, wordsOf } from "../../../src/b1/texts";
 import { praiseOf } from "../../../src/b1/praise";
 import { useLanguage, useT } from "../../../src/i18n";
-import { nextText, rightOption, wordsOf, type B1Text, type Word } from "../b1-text";
 import { firstTap } from "../first-tap";
 import { openNextText, useOpenInTab } from "../open";
 import { useTheme } from "../theme";
@@ -46,7 +47,7 @@ export function TextResult({
   const toList = () => openInTab("/b1/texts");
   const goOn = () => (next ? openNextText(next.slug) : toList());
   const again = t("pages.tip.result.again");
-  const onward = t(next ? "app.texts.next" : "app.texts.toList");
+  const onward = t(next ? "pages.text.next" : "pages.texts.toList");
 
   return (
     <Screen
@@ -60,17 +61,17 @@ export function TextResult({
         signs={signs}
         of={answers}
         headingRef={headingRef}
-        praise={t(isFew ? "app.texts.few" : `pages.tip.result.${praise}`)}
+        praise={t(isFew ? "pages.text.few" : `pages.tip.result.${praise}`)}
       />
       <RowBox>
         <PlainRow onPress={isFew ? goOn : onAgain}>{isFew ? onward : again}</PlainRow>
         {next && (
           <PlainRow hasLine onPress={toList}>
-            {t("app.texts.toList")}
+            {t("pages.texts.toList")}
           </PlainRow>
         )}
       </RowBox>
-      <Part heading={t("app.texts.text")}>
+      <Part heading={t("pages.text.text")}>
         {text.kind === "listen" && <ListenBox {...sound} text={text} />}
         <CheckBox
           label={t("question.showTranslation")}
@@ -80,7 +81,7 @@ export function TextResult({
         <GermanText text={text} isTranslated={isTranslated} />
       </Part>
       {text.kind === "listen" && (
-        <Part heading={t("app.texts.answers")}>
+        <Part heading={t("pages.text.answers")}>
           <Box>
             <View style={styles.list}>
               {text.questions.map((question) => (
@@ -109,7 +110,7 @@ export function TextResult({
           </Box>
         </Part>
       )}
-      <Part heading={t("app.texts.words")}>
+      <Part heading={t("pages.text.words")}>
         <Box>
           <View style={styles.list}>
             {wordsOf(text).map((word) => (

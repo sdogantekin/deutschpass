@@ -1,7 +1,7 @@
-import LENGTHS from "../../../content/b1/audio/texts.json";
+import type { B1Text } from "../../../src/b1/text";
+import { secondsOf } from "../../../src/b1/texts";
 import { useT } from "../../../src/i18n";
 import { pause, play, rateOf, seek, setSlow, useIsPlaying, usePlace } from "../audio";
-import type { B1Text } from "../b1-text";
 import { firstTap } from "../first-tap";
 import { Box } from "./box";
 import { Button } from "./button";
@@ -25,7 +25,7 @@ export function ListenBox({
   const t = useT();
   const name = `texts/${slug}`;
   const isPlaying = useIsPlaying(name);
-  const length = (LENGTHS as Record<string, { seconds: number }>)[slug].seconds;
+  const length = secondsOf(slug);
   const at = Math.min(usePlace(name), length);
   const isOpen = at > 0 && at < length; // not at the start or the end
   const rate = rateOf(isSlow);
@@ -44,7 +44,7 @@ export function ListenBox({
   return (
     <Box>
       <Button kind={isMain ? "main" : "normal"} onPress={() => firstTap(handlePress)}>
-        {t(`app.voice.${isPlaying ? "pause" : isOpen ? "resume" : "listen"}`)}
+        {t(`voice.${isPlaying ? "pause" : isOpen ? "resume" : "listen"}`)}
       </Button>
       <PlayBar
         at={at / rate}
@@ -52,7 +52,7 @@ export function ListenBox({
         isPlaying={isPlaying}
         onSeek={(next) => seek(name, next * rate)}
       >
-        <CheckBox label={t("app.voice.slower")} checked={isSlow} onPress={handleSlow} />
+        <CheckBox label={t("voice.slower")} checked={isSlow} onPress={handleSlow} />
       </PlayBar>
     </Box>
   );

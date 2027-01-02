@@ -1,4 +1,4 @@
-import type { B1Text } from "./b1-text";
+import type { B1Text } from "./text";
 
 const files = require.context("../../content/b1/texts", false, /\.json$/);
 

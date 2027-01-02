@@ -1,0 +1,142 @@
+{
+  "slug": "neuer-schichtplan",
+  "kind": "read",
+  "order": 6,
+  "status": "draft",
+  "title": { "de": "Nachricht an das Team", "tr": "Ekibe mesaj", "en": "Message to the team" },
+  "situation": {
+    "tr": "Bir fabrikada çalışıyorsun. Üretim müdürü herkese bir mesaj gönderiyor.",
+    "en": "You work in a factory. The head of production sends a message to everybody."
+  },
+  "paragraphs": [
+    {
+      "de": "Liebe Kolleginnen und Kollegen,",
+      "tr": "Sevgili çalışma arkadaşlarım,",
+      "en": "Dear colleagues,"
+    },
+    {
+      "de": "ab Montag ändern sich für zwei Wochen die Arbeitszeiten. In der Halle wird eine neue Maschine eingebaut. Das geht nur am Vormittag, und in dieser Zeit darf dort niemand arbeiten.",
+      "tr": "pazartesiden itibaren iki haftalığına çalışma saatleri değişiyor. Üretim salonuna yeni bir makine kuruluyor. Bu yalnızca öğleden önce yapılabiliyor ve bu sürede orada kimse çalışamaz.",
+      "en": "from Monday, the working hours will change for two weeks. A new machine is being installed in the hall. This is only possible in the morning, and nobody may work there during that time."
+    },
+    {
+      "de": "Die Frühschicht beginnt deshalb nicht um 6, sondern erst um 12 Uhr und endet um 20 Uhr. Die Spätschicht arbeitet wie bisher von 14 bis 22 Uhr.",
+      "tr": "Bu yüzden sabah vardiyası saat 6'da değil, ancak 12'de başlıyor ve 20'de bitiyor. Akşam vardiyası şimdiye kadar olduğu gibi 14 ile 22 arasında çalışıyor.",
+      "en": "The early shift will therefore not start at 6 a.m. but at 12 noon, and it will end at 8 p.m. The late shift will work from 2 to 10 p.m. as before."
+    },
+    {
+      "de": "Ich weiß, dass das für manche von Ihnen schwierig ist. Wer nachmittags nicht arbeiten kann, hat zwei Möglichkeiten: Sie können vormittags im Büro helfen, dort sind drei Plätze frei. Oder Sie tauschen mit jemandem aus der Nachtschicht. Klären Sie das bitte untereinander, mich müssen Sie nicht fragen. Schreiben Sie dann beide Namen auf die Liste, die in der Kantine hängt. Die Liste hängt dort bis Donnerstag.",
+      "tr": "Bunun bazılarınız için zor olduğunu biliyorum. Öğleden sonra çalışamayanların iki seçeneği var: Sabahları ofiste yardım edebilirsiniz, orada üç kişilik yer var. Ya da gece vardiyasından biriyle değişirsiniz. Lütfen bunu kendi aranızda halledin, bana sormanıza gerek yok. Sonra iki ismi de kantinde asılı olan listeye yazın. Liste perşembeye kadar orada asılı kalacak.",
+      "en": "I know that this is difficult for some of you. If you can't work in the afternoon, you have two options: you can help in the office in the morning, where there are three places free. Or you can swap with someone from the night shift. Please sort this out among yourselves, you don't have to ask me. Then write both names on the list in the canteen. The list will be there until Thursday."
+    },
+    {
+      "de": "Urlaub, der schon genehmigt ist, bleibt natürlich gültig.",
+      "tr": "Onaylanmış izinler elbette geçerli kalıyor.",
+      "en": "Holidays that have already been approved remain valid, of course."
+    },
+    {
+      "de": "Vielen Dank für Ihr Verständnis!\nTuan Pham",
+      "tr": "Anlayışınız için çok teşekkürler!\nTuan Pham",
+      "en": "Thank you for your understanding!\nTuan Pham"
+    }
+  ],
+  "questions": [
+    {
+      "id": "neuer-schichtplan-1",
+      "kind": "choice",
+      "de": "Warum gibt es neue Arbeitszeiten?",
+      "answer": "Die Firma bekommt ein neues Gerät.",
+      "distractors": ["Viele Kollegen sind im Urlaub.", "In der Nachtschicht fehlen Leute."],
+      "proof": [
+        "In der Halle wird eine neue Maschine eingebaut. Das geht nur am Vormittag, und in dieser Zeit darf dort niemand arbeiten."
+      ],
+      "explanation": {
+        "tr": "Makine yalnızca sabahları kurulabiliyor, o sırada salon boş olmalı. İzinler ve gece vardiyası da metinde geçiyor, ama neden olarak değil.",
+        "en": "The machine can only be installed in the morning, when the hall has to be empty. Holidays and the night shift are mentioned too, but not as a reason."
+      }
+    },
+    {
+      "id": "neuer-schichtplan-2",
+      "kind": "trueFalse",
+      "de": "Die Spätschicht fängt in den zwei Wochen später an als sonst.",
+      "answer": false,
+      "proof": ["Die Spätschicht arbeitet wie bisher von 14 bis 22 Uhr."],
+      "explanation": {
+        "tr": "[wie bisher] “şimdiye kadar olduğu gibi” demektir. Yalnızca sabah vardiyası daha geç başlıyor.",
+        "en": "[wie bisher] means “as before”. Only the early shift starts later."
+      }
+    },
+    {
+      "id": "neuer-schichtplan-3",
+      "kind": "trueFalse",
+      "de": "Am Nachmittag arbeiten zwei Schichten gleichzeitig.",
+      "answer": true,
+      "proof": [
+        "Die Frühschicht beginnt deshalb nicht um 6, sondern erst um 12 Uhr und endet um 20 Uhr.",
+        "Die Spätschicht arbeitet wie bisher von 14 bis 22 Uhr."
+      ],
+      "explanation": {
+        "tr": "İki saat bilgisini karşılaştır: Biri 12 ile 20, öbürü 14 ile 22 arasında çalışıyor. Yani 14 ile 20 arasında iki vardiya da orada.",
+        "en": "Compare the two times: one shift works from 12 to 8 p.m., the other from 2 to 10 p.m. So both are there between 2 and 8 p.m."
+      }
+    },
+    {
+      "id": "neuer-schichtplan-4",
+      "kind": "choice",
+      "de": "Zwei Kollegen möchten tauschen. Was müssen sie tun?",
+      "answer": "Sie müssen ihre Namen auf eine Liste schreiben.",
+      "distractors": [
+        "Sie müssen Herrn Pham um Erlaubnis bitten.",
+        "Sie müssen im Büro Bescheid sagen."
+      ],
+      "proof": [
+        "Klären Sie das bitte untereinander, mich müssen Sie nicht fragen. Schreiben Sie dann beide Namen auf die Liste, die in der Kantine hängt."
+      ],
+      "explanation": {
+        "tr": "[mich müssen Sie nicht fragen] Herr Pham'dan izin almanın gerekmediğini söyler. [müssen ... nicht] “gerek yok” demektir, “yasak” değil.",
+        "en": "[mich müssen Sie nicht fragen] says that they don't need Herr Pham's permission. [müssen ... nicht] means “don't have to”, not “must not”."
+      }
+    }
+  ],
+  "words": [
+    { "card": "arbeit-019" },
+    { "card": "arbeit-006" },
+    { "de": "untereinander", "pos": "adv", "tr": "kendi aralarında", "en": "among themselves" },
+    {
+      "de": "einbauen",
+      "pos": "verb",
+      "forms": "baute ein, hat eingebaut",
+      "tr": "monte etmek, kurmak",
+      "en": "to install"
+    },
+    {
+      "de": "tauschen",
+      "pos": "verb",
+      "forms": "tauschte, hat getauscht",
+      "tr": "değiş tokuş etmek",
+      "en": "to swap"
+    },
+    {
+      "de": "klären",
+      "pos": "verb",
+      "forms": "klärte, hat geklärt",
+      "tr": "konuşup çözmek, netleştirmek",
+      "en": "to sort out, to clarify"
+    },
+    {
+      "de": "genehmigen",
+      "pos": "verb",
+      "forms": "genehmigte, hat genehmigt",
+      "tr": "onaylamak",
+      "en": "to approve"
+    },
+    {
+      "de": "Verständnis",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "anlayış",
+      "en": "understanding"
+    }
+  ]
+}

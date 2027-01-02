@@ -1,8 +1,8 @@
 import { useRef, useState, type Ref, type RefObject } from "react";
 import { ScrollView, StyleSheet, type View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { optionsOf, rightOption, type B1Text } from "../../../src/b1/text";
 import { useLanguage, useT } from "../../../src/i18n";
-import { optionsOf, rightOption, type B1Text } from "../b1-text";
 import { firstTap } from "../first-tap";
 import { useShowSolution } from "../scroll";
 import { useTheme } from "../theme";
@@ -111,9 +111,9 @@ function TextButton({ text }: { text: B1Text }) {
 
   return (
     <>
-      <SmallButton onPress={() => firstTap(() => setOpen(true))}>{t("app.texts.show")}</SmallButton>
+      <SmallButton onPress={() => firstTap(() => setOpen(true))}>{t("pages.text.show")}</SmallButton>
       {isOpen && (
-        <Sheet heading={t("app.texts.text")} onClose={() => setOpen(false)}>
+        <Sheet heading={t("pages.text.text")} onClose={() => setOpen(false)}>
           <ScrollView contentContainerStyle={[styles.sheet, { paddingBottom: bottom + 16 }]}>
             <GermanText text={text} />
           </ScrollView>

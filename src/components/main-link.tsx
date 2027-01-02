@@ -13,11 +13,12 @@ const PATHS = {
   b1: "b1",
   cards: "b1/mixed",
   lessons: "b1/lessons",
+  texts: "b1/texts",
   game: "b1/game",
 };
 
-/** One of the pages above, or a single mini lesson. */
-export type MainPage = keyof typeof PATHS | `b1/lessons/${string}`;
+/** One of the pages above, or a single mini lesson or text. */
+export type MainPage = keyof typeof PATHS | `b1/lessons/${string}` | `b1/texts/${string}`;
 
 /** The main thing to do on a page: a filled button. Practice and cards start at once. */
 export function MainLink({

@@ -41,7 +41,7 @@ function Speaker({ name, children }: { name: string; children: string }) {
         collapsable={false}
         accessible
         role="button"
-        aria-label={`${t(isPlaying ? "app.voice.stop" : "app.voice.listen")}: ${text}`}
+        aria-label={`${t(isPlaying ? "voice.stop" : "voice.listen")}: ${text}`}
         // The double tap of VoiceOver and of TalkBack.
         onAccessibilityTap={toggle}
         accessibilityActions={Platform.OS === "android" ? [{ name: "activate" }] : undefined}

@@ -1,8 +1,10 @@
-import { StyleSheet } from "react-native";
-import { TEXTS, type B1Text } from "../b1-text";
+import { StyleSheet, View } from "react-native";
+import { TEXT_KINDS, type B1Text } from "../../../src/b1/text";
+import { TEXTS } from "../../../src/b1/texts";
 import { useLanguage, useT } from "../../../src/i18n";
 import { openText } from "../open";
 import { tint, useTheme } from "../theme";
+import { BoxHeading } from "./box-heading";
 import { Row, RowBox, WithIcon } from "./rows";
 import { Screen } from "./screen";
 import { LISTEN } from "./speaker";
@@ -16,38 +18,35 @@ const PATHS = {
 
 /** All texts to read and to listen to. */
 export function Texts() {
+  const t = useT();
+
   return (
     <Screen>
-      <RowBox>
-        {TEXTS.map((text, index) => (
-          <TextRow key={text.slug} text={text} hasLine={index > 0} />
-        ))}
-      </RowBox>
+      {TEXT_KINDS.map((kind) => (
+        <View key={kind} style={styles.group}>
+          <BoxHeading>{t(`pages.texts.kinds.${kind}`)}</BoxHeading>
+          <RowBox>
+            {TEXTS.filter((text) => text.kind === kind).map((text, index) => (
+              <TextRow key={text.slug} text={text} hasLine={index > 0} />
+            ))}
+          </RowBox>
+        </View>
+      ))}
     </Screen>
   );
 }
 
 function TextRow({ text: { slug, kind, title }, hasLine }: { text: B1Text; hasLine: boolean }) {
-  const t = useT();
   const language = useLanguage();
-  const { ink, muted, link } = useTheme();
+  const { ink, link } = useTheme();
 
   return (
-    <Row
-      aria-label={`${title[language]}, ${t(`app.texts.kinds.${kind}`)}`}
-      hasLine={hasLine}
-      onPress={() => openText(slug)}
-    >
+    <Row aria-label={title[language]} hasLine={hasLine} onPress={() => openText(slug)}>
       <WithIcon icon={<LineIcon path={PATHS[kind]} color={link} />} ground={tint(link)}>
         {(inset) => (
-          <>
-            <WholeWords inset={inset} style={[styles.text, styles.title, { color: ink }]}>
-              {title[language]}
-            </WholeWords>
-            <WholeWords inset={inset} style={[styles.text, { color: muted }]}>
-              {t(`app.texts.kinds.${kind}`)}
-            </WholeWords>
-          </>
+          <WholeWords inset={inset} style={[styles.title, { color: ink }]}>
+            {title[language]}
+          </WholeWords>
         )}
       </WithIcon>
     </Row>
@@ -55,6 +54,6 @@ function TextRow({ text: { slug, kind, title }, hasLine }: { text: B1Text; hasLi
 }
 
 const styles = StyleSheet.create({
-  text: { fontSize: 16, lineHeight: 24 },
-  title: { fontWeight: "700" },
+  group: { gap: 12 },
+  title: { fontSize: 16, lineHeight: 24, fontWeight: "700" },
 });
