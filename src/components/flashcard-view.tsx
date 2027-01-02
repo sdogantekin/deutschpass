@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import type { Card } from "../b1/card";
 import { useT } from "../i18n";
 import { languageFromPath, type Language } from "../i18n/language";
+import { SoundError, Speaker } from "./speaker";
 
 const EXAMPLES = { tr: "exampleTr", en: "exampleEn" } as const;
 
@@ -29,6 +30,7 @@ export function FlashcardView({
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
   const formsId = useId();
+  const wordAudio = `cards/${card.id}-word`;
 
   return (
     // As high as the screen allows, so that the buttons stay in place.
@@ -36,33 +38,47 @@ export function FlashcardView({
       onClick={onClick}
       className={`flex flex-1 flex-col rounded-2xl border-2 border-line bg-card p-4 wrap-break-word low-wide:flex-row low-wide:gap-4 ${flipped ? "" : "cursor-pointer"}`}
     >
-      <h2
-        ref={headingRef}
-        tabIndex={-1}
-        aria-describedby={progressId}
-        className={`flex flex-col outline-none ${flipped ? "low-wide:flex-1" : "flex-1"}`}
-      >
-        <span className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted empty:hidden">
-          {/* "Other" would say nothing. */}
-          {card.pos !== "other" && (
-            <span className="rounded-full border border-muted px-2">
-              {t(`pages.deck.pos.${card.pos}`)}
-            </span>
-          )}
-          {deckTitle && (
-            <>
-              {" "}
-              <span className="min-w-0">{deckTitle}</span>
-            </>
-          )}
-          {isRepeat && (
-            <span aria-hidden="true" className="ml-auto">
-              {t("pages.deck.repeat")}
-            </span>
-          )}
-        </span>{" "}
-        <GermanSide card={card} flipped={flipped} formsId={formsId} />
-      </h2>
+      <div className={`relative flex flex-col ${flipped ? "low-wide:flex-1" : "flex-1"}`}>
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          aria-describedby={progressId}
+          className="flex flex-1 flex-col outline-none"
+        >
+          {/* Room for the speaker, which is outside the heading and in the same place on both
+              sides. */}
+          <span className="mb-2 flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 pr-13 text-sm text-muted">
+            {/* "Other" would say nothing. */}
+            {card.pos !== "other" && (
+              <span className="rounded-full border border-muted px-2">
+                {t(`pages.deck.pos.${card.pos}`)}
+              </span>
+            )}
+            {deckTitle && (
+              <>
+                {" "}
+                <span className="min-w-0">{deckTitle}</span>
+              </>
+            )}
+            {isRepeat && (
+              <span aria-hidden="true" className="ml-auto">
+                {t("pages.deck.repeat")}
+              </span>
+            )}
+          </span>{" "}
+          <GermanSide card={card} flipped={flipped} formsId={formsId} />
+        </h2>
+        <div className="absolute top-0 right-0">
+          <Speaker
+            name={wordAudio}
+            text={[
+              card.article ? `${card.article} ${card.de}` : card.de,
+              ...(card.feminine ? [`die ${card.feminine}`] : []),
+            ].join(", ")}
+          />
+        </div>
+        <SoundError name={wordAudio} />
+      </div>
       {flipped && (
         <div className="mt-3 border-t border-line pt-3 low-wide:mt-0 low-wide:flex-1 low-wide:border-t-0 low-wide:border-l low-wide:pt-0 low-wide:pl-4">
           <h3
@@ -75,10 +91,18 @@ export function FlashcardView({
             <span className="sr-only">{t("pages.deck.meaning")}:</span>{" "}
             <span lang={language}>{card[language]}</span>
           </h3>
-          <Example marked={card.exampleMarked} language={language}>
+          <Example
+            name={`cards/${card.id}-example`}
+            marked={card.exampleMarked}
+            language={language}
+          >
             {card[EXAMPLES[language]]}
           </Example>
-          <Example marked={card.second.marked} language={language}>
+          <Example
+            name={`cards/${card.id}-second`}
+            marked={card.second.marked}
+            language={language}
+          >
             {card.second[language]}
           </Example>
         </div>
@@ -175,25 +199,40 @@ function WordForm({ label, children }: { label: ReactNode; children: ReactNode }
 
 /** The word of the card stands in square brackets and is shown in bold and gold (D44, D65). */
 function Example({
+  name,
   marked,
   language,
   children,
 }: {
+  name: string; // of the recording
   marked: string;
   language: Language;
   children: string; // the translation
 }) {
   return (
     <>
-      <p lang="de" className="mt-3">
-        {/* split() with one capture group puts the marks at the odd positions. */}
-        {marked
-          .split(/\[([^\]]*)\]/)
-          .map((part, index) => (index % 2 === 1 ? <b key={index} className="text-gold-ink">{part}</b> : part))}
-      </p>
-      <p lang={language} className="mt-0.5 text-sm text-muted">
-        {children}
-      </p>
+      {/* With large text, the speaker moves below. */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-2">
+        <div className="min-w-0 flex-[1_1_9rem]">
+          <p lang="de">
+            {/* split() with one capture group puts the marks at the odd positions. */}
+            {marked.split(/\[([^\]]*)\]/).map((part, index) =>
+              index % 2 === 1 ? (
+                <b key={index} className="text-gold-ink">
+                  {part}
+                </b>
+              ) : (
+                part
+              ),
+            )}
+          </p>
+          <p lang={language} className="mt-0.5 text-sm text-muted">
+            {children}
+          </p>
+        </div>
+        <Speaker name={name} text={marked} />
+      </div>
+      <SoundError name={name} />
     </>
   );
 }

@@ -10,7 +10,7 @@ import { track } from "../analytics";
 import { recordPracticeAnswer } from "../citizenship/actions";
 import { activeContentLanguage } from "../citizenship/content-language";
 import {
-  nextPractice,
+  FIRST_OPTIONS,
   selectPractice,
   type PracticeOptions,
 } from "../citizenship/practice";
@@ -19,6 +19,7 @@ import {
   closePracticeSession,
   endPracticeSession,
   goToPracticeQuestion,
+  startNextPractice,
   startPracticeSession,
   usePracticeSession,
   type PracticeSession,
@@ -48,20 +49,11 @@ export function Practice({
   const session = usePracticeSession(progress.state);
   const heading = useRef<HTMLHeadingElement>(null); // of what is on screen
   // Here, so that a new practice starts with the options of the last one.
-  const [options, setOptions] = useState<PracticeOptions>({
-    scope: "mixed",
-    filter: "all",
-    order: "random",
-  });
+  const [options, setOptions] = useState<PracticeOptions>(FIRST_OPTIONS);
 
-  // The user came to start at once. A running session goes on (D46).
+  // The user came to start at once.
   const startIfRequested = useEffectEvent(() => {
-    if (!takeStartRequest("practice")) return;
-    if (session && session.position < session.questionIds.length) return;
-    startPracticeSession(
-      nextPractice(catalog, progress, Math.random),
-      progress.state,
-    );
+    if (takeStartRequest("practice")) startNextPractice(catalog, progress);
   });
   useLayoutEffect(() => startIfRequested(), []);
 

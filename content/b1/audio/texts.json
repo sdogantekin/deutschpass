@@ -1,0 +1,62 @@
+{
+  "durchsage-am-bahnhof": {
+    "text": "Achtung an Gleis vier! Eine Durchsage für alle Fahrgäste nach Kassel: Der Zug um siebzehn Uhr zehn fällt heute leider aus, weil nach dem Sturm ein Baum auf den Gleisen liegt.\n\nBitte nehmen Sie den Bus. Er steht vor dem Haupteingang und fährt um halb sechs ab. Ihre Fahrkarte ist auch dort gültig. Fahrräder können wir im Bus leider nicht mitnehmen.\n\nDer nächste Zug fährt voraussichtlich um neunzehn Uhr. Bitte achten Sie auf weitere Durchsagen.",
+    "voice": "Charon",
+    "seconds": 25.25
+  },
+  "durchsage-im-supermarkt": {
+    "text": "Liebe Kundinnen und Kunden, herzlich willkommen im Talblick Markt! Heute können Sie bei uns drei Sorten Käse aus der Region probieren. Sagen Sie uns danach ehrlich Ihre Meinung, auch wenn sie schlecht ist! Als Dank bekommen Sie von uns einen Kaffee.\n\nUnsere Bäckerei schließt heute schon um sechzehn Uhr, weil der Ofen repariert wird. Brot und Brötchen, die dann noch da sind, finden Sie reduziert neben Kasse eins.\n\nUnd noch ein Hinweis: Am Eingang hat jemand einen blauen Rucksack vergessen. Wenn er Ihnen gehört, kommen Sie bitte auch zu Kasse eins, denn die Information ist heute geschlossen. Unser Markt ist wie immer bis einundzwanzig Uhr geöffnet. Wir wünschen Ihnen einen guten Einkauf!",
+    "voice": "Fenrir",
+    "seconds": 37.9
+  },
+  "fuehrung-im-museum": {
+    "text": "Herzlich willkommen im Spielzeugmuseum! Mein Name ist Anton Weiss. Viele denken, dass hier früher Spielzeug hergestellt wurde. Das stimmt aber nicht. Dieses Haus war eine Fabrik für Schuhe.\n\nNormalerweise beginnen wir hier im Erdgeschoss. Heute gehen wir aber zuerst ganz nach oben, weil hier unten gerade eine Schulklasse ist. Im zweiten Stock sehen Sie unsere ältesten Puppen. Die dürfen Sie bitte nicht anfassen. Danach kommen wir in den ersten Stock. Dort ist es genau umgekehrt: Da sollen Sie alles ausprobieren!\n\nIhre Taschen können Sie hier lassen. Ihre Jacken brauchen Sie aber, denn oben ist es ziemlich kalt. So, dann gehen wir los!",
+    "voice": "Charon",
+    "seconds": 40.98
+  },
+  "nachricht-der-arztpraxis": {
+    "text": "Guten Tag, hier ist die Praxis von Doktor Haddad, mein Name ist Paul Brandt. Es geht um Ihren Termin am Mittwoch um neun Uhr. Frau Doktor Haddad ist an diesem Vormittag leider auf einer Fortbildung.\n\nIch habe Sie stattdessen für Freitag um Viertel nach elf eingetragen. Wenn das für Sie in Ordnung ist, müssen Sie nichts weiter tun. Wenn es nicht passt, rufen Sie uns bitte bis morgen Mittag zurück.\n\nNoch etwas: Uns fehlt die Überweisung von Ihrem Hausarzt. Bitte bringen Sie die am Freitag mit. Und kommen Sie zehn Minuten früher, weil Sie bei uns noch ein Formular ausfüllen müssen. Vielen Dank und auf Wiederhören!",
+    "voice": "Orus",
+    "seconds": 34.45
+  },
+  "nachricht-der-fahrradwerkstatt": {
+    "text": "Guten Tag, Herr Costa, hier ist Ewa Lindner von der Fahrradwerkstatt am Kanal. Die Bremsen an Ihrem Rad haben wir repariert, wie besprochen. Dabei haben wir aber gesehen, dass der hintere Reifen schon sehr alt ist. Damit sollten Sie nicht mehr lange fahren.\n\nEin neuer Reifen kostet fünfunddreißig Euro, mit der Arbeit zusammen fünfzig. Am Reifen machen wir ohne Ihre Antwort natürlich nichts. Rufen Sie mich bitte heute noch an, wir sind bis achtzehn Uhr da.\n\nWenn Sie den Reifen möchten, ist das Rad erst am Freitag fertig, sonst können Sie es schon morgen abholen. Das Licht war übrigens auch kaputt. Das haben wir gleich mitgemacht, und Sie müssen dafür nichts bezahlen. Auf Wiederhören!",
+    "voice": "Leda",
+    "seconds": 36.35
+  },
+  "podcast-erste-woche": {
+    "text": "Hallo, ich bin Tomasz, und heute erzähle ich euch von meiner ersten Woche im neuen Job. Ich arbeite jetzt an der Rezeption in einem großen Hotel.\n\nVor dem Computerprogramm hatte ich große Angst. Aber das habe ich schon am zweiten Tag verstanden. Viel schlimmer waren die Namen, denn im Hotel arbeiten sechzig Leute! Am Mittwoch habe ich eine Frau in der Küche gefragt, ob sie mir ein Brot machen kann. Das hat sie auch getan. Später habe ich erfahren: Das war meine Chefin!\n\nSeitdem schreibe ich jeden Abend die neuen Namen in ein Heft. Und mein Rat für euch? Wartet nicht mit euren Fragen. In der ersten Woche darf man alles fragen, nach einem Jahr ist es peinlich.",
+    "voice": "Puck",
+    "seconds": 39.4
+  },
+  "podcast-linsensuppe": {
+    "text": "Hallo, hier ist Luca! Letzten Sonntag hatte ich acht Gäste und wollte Linsensuppe kochen. Die habe ich schon hundertmal gemacht. Aber dann hat meine Schwester angerufen, und beim Telefonieren habe ich zweimal Salz in den Topf getan. Die Suppe war schrecklich!\n\nMeine Oma sagt in so einem Fall immer: Leg eine Kartoffel hinein. Das habe ich gemacht, aber ich habe überhaupt keinen Unterschied gemerkt. Dann hatte mein Nachbar eine gute Idee. Ich habe schnell noch eine zweite Suppe gekocht, diesmal ganz ohne Salz, und beide gemischt.\n\nDas hat super geschmeckt! Und jeder Gast hat am Ende noch ein Glas Suppe mit nach Hause genommen. Mein Handy bleibt beim Kochen jetzt aber im Flur.",
+    "voice": "Orus",
+    "seconds": 37.76
+  },
+  "radio-leben-ohne-auto": {
+    "text": "Guten Abend, hier ist Birgit Hansen. Ich wohne in einem kleinen Dorf. Vor einem Jahr ist mein Auto kaputtgegangen, und ich habe kein neues gekauft. An die Umwelt habe ich dabei ehrlich gesagt nicht gedacht. Ein neues Auto war mir einfach zu teuer.\n\nAm Anfang habe ich viel geschimpft, denn der Bus kommt nur alle zwei Stunden. Jetzt nimmt mich meine Nachbarin zum Einkaufen mit, und ich passe dafür freitags auf ihre Kinder auf. Früher haben wir uns nur gegrüßt, heute sind wir Freundinnen.\n\nWas mir fehlt, ist das Kino, denn abends fährt kein Bus mehr zurück. Trotzdem möchte ich kein eigenes Auto mehr. Nur im Urlaub miete ich mir eins, und dann freue ich mich über jeden Kilometer!",
+    "voice": "Kore",
+    "seconds": 37.68
+  },
+  "radio-wochenende-ellerbach": {
+    "text": "Hallo Ellerbach, hier ist Mira Jansen mit drei Tipps für Ihr Wochenende. Am Samstag ist Flohmarkt auf dem Marktplatz. Kommen Sie aber nicht zu früh, denn vormittags stehen dort noch die Stände mit Obst und Gemüse. Los geht es erst um vierzehn Uhr.\n\nAm Abend spielt die Gruppe Nordlicht im Stadtpark. Der Eintritt ist frei, Stühle gibt es allerdings kaum. Nehmen Sie also eine Decke mit! Wenn es regnet, spielt die Gruppe in der Sporthalle.\n\nAm schönsten finde ich aber den Sonntag: Die alte Mühle am Fluss ist endlich wieder offen. Um elf und um fünfzehn Uhr gibt es eine Führung. Am Vormittag ist leider schon alles voll, für den Nachmittag bekommen Sie noch Karten. Viel Spaß!",
+    "voice": "Zephyr",
+    "seconds": 38.95
+  },
+  "radiotipp-fenster": {
+    "text": "Guten Morgen, liebe Hörerinnen und Hörer! Hier ist Jana Roth mit dem Tipp des Tages.\n\nViele Menschen lassen im Winter den ganzen Tag ein Fenster ein bisschen offen. Das klingt vernünftig, und ich habe das früher auch gemacht. Aber dann wurde zuerst die Wand hinter meinem Schrank feucht, und später kam noch eine hohe Rechnung für die Heizung.\n\nHeute mache ich es anders: Ich drehe die Heizung aus und öffne morgens und abends alle Fenster ganz weit. Im Winter reichen mir fünf Minuten, im Herbst brauche ich zehn. Nur im Bad warte ich nicht bis zum Abend. Da lüfte ich immer sofort nach dem Duschen.\n\nSo spare ich Geld, und meine Wände bleiben trocken. Probieren Sie es aus! Bis morgen!",
+    "voice": "Kore",
+    "seconds": 38.85
+  },
+  "sprachnachricht-von-katrin": {
+    "text": "Guten Morgen, Stefan, hier ist Katrin. Ich bin leider krank und komme heute und morgen nicht ins Büro. Kannst du bitte zwei Sachen für mich übernehmen?\n\nErstens: Um zehn kommt Frau Silva. Sag den Termin bitte nicht ab, er ist wirklich wichtig. Die Unterlagen dafür habe ich gestern Murat gegeben, weil er sie noch kopieren wollte.\n\nZweitens: Herr Berger wartet auf unseren Brief mit den Preisen. Der liegt fertig auf meinem Tisch, aber eine Zahl stimmt nicht. Schick ihn also bitte nicht ab! Die Zahl ändere ich am Donnerstag selbst. Ruf Herrn Berger nur kurz an und sag ihm, dass es noch zwei Tage dauert. Danke dir!",
+    "voice": "Zephyr",
+    "seconds": 35.82
+  },
+  "sprachnachricht-von-nadia": {
+    "text": "Hallo, hier ist Nadia! Stell dir vor, ich habe endlich eine Wohnung gefunden, und am Samstag ziehe ich um. Hast du Zeit? Die Möbel trägt eine Firma, darum musst du dich nicht kümmern. Aber ich brauche jemanden, der mit mir die alte Wohnung putzt.\n\nUm zwölf kommt nämlich der Vermieter und will die Schlüssel zurück. Kannst du schon um acht da sein? Ich weiß, das ist früh, aber danach lade ich dich zum Essen ein.\n\nAch ja, hast du noch leere Kartons im Keller? Die brauche ich schon am Donnerstag, sonst werde ich mit dem Packen nicht fertig. Am Freitag arbeite ich bis spät und kann nicht telefonieren. Melde dich also am besten heute Abend. Bis dann!",
+    "voice": "Aoede",
+    "seconds": 35.85
+  }
+}

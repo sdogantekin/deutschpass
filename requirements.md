@@ -26,7 +26,7 @@ The product owner has personally passed both the telc B1 exam and the citizenshi
 ### Non-goals for v1
 - No user accounts, no backend, no payments.
 - No AI features yet.
-- No native mobile apps (a responsive web app that works well on phones is enough).
+- No native mobile apps in v1 (a responsive web app that works well on phones is enough). Changed by the human on 2026-12-31: M5 adds one app for iPhone and Android, see D76 in `docs/decisions.md`.
 - No copying of official telc or Goethe exam materials.
 
 ### Important disclaimers (must be visible in the app)
@@ -59,6 +59,8 @@ Routes:
 - `/b1/cards/:deckId` Flashcard session
 - `/b1/lessons` Mini lessons list ("tips" in the code)
 - `/b1/lessons/:slug` Single mini lesson
+- `/b1/texts` Texts to read and to listen to (D82)
+- `/b1/texts/:slug` Single text with questions
 - `/about`, `/impressum`, `/datenschutz` (legal pages, see section 8)
 
 ## 4. Module A: Einbürgerungstest
@@ -256,6 +258,9 @@ Note: Tips are for the B1 exam in general. Exam formats and timings differ betwe
 
 **M4: Polish and launch**
 - PWA and offline, SEO, accessibility pass, Lighthouse check, legal pages filled in (including the analytics description), analytics activation, domain and launch
+
+**M5: Apps for iPhone and Android**
+- One Expo app in `mobile/` with the same content, rules, and saved progress as the site, plus a daily reminder. Plan in `TASKS.md`, structure in D76
 
 ## 11. Working agreements for Claude Code
 

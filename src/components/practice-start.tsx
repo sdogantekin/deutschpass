@@ -1,6 +1,10 @@
 import type { Ref } from "react";
 import {
-  selectPractice,
+  countPractice,
+  emptyReason,
+  FILTERS,
+  ORDERS,
+  SCOPES,
   type PracticeOptions,
 } from "../citizenship/practice";
 import type { Question } from "../citizenship/question";
@@ -8,10 +12,6 @@ import { useT } from "../i18n";
 import type { Progress } from "../progress";
 import { RadioGroup } from "./radio-group";
 import { StateLine } from "./state-line";
-
-const SCOPES = ["mixed", "general", "state"] as const;
-const FILTERS = ["all", "unseen", "wrong", "bookmarked"] as const;
-const ORDERS = ["random", "sequential"] as const;
 
 export function PracticeStart({
   catalog,
@@ -30,21 +30,7 @@ export function PracticeStart({
 }) {
   const t = useT();
   const { scope, filter, order } = options;
-  // Only the number matters here, so nothing is shuffled.
-  const count = selectPractice(
-    catalog,
-    progress,
-    { ...options, order: "sequential" },
-    () => 0,
-  ).length;
-
-  function emptyText(): string {
-    if (scope === "state" && !progress.state) {
-      return t("pages.practice.empty.noState");
-    }
-    // "all" is empty only without a state.
-    return t(`pages.practice.empty.${filter === "all" ? "noState" : filter}`);
-  }
+  const count = countPractice(catalog, progress, options);
 
   return (
     <>
@@ -100,7 +86,9 @@ export function PracticeStart({
           {count > 0 ? (
             <p>{t("pages.practice.count", { number: count })}</p>
           ) : (
-            <p>{emptyText()}</p>
+            <p>
+              {t(`pages.practice.empty.${emptyReason(options, progress.state)}`)}
+            </p>
           )}
         </div>
         {count > 0 && (

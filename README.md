@@ -19,6 +19,7 @@ npm ci
 | `npm run dev` | Starts the app at http://localhost:5173 |
 | `npm run lint` | Runs ESLint |
 | `npm run test` | Runs the tests once |
+| `npm run audio` | Makes the German recordings in `content/b1/audio/` that are missing or outdated (needs `ffmpeg` and a login of Google Cloud, see `scripts/make-audio.ts`) |
 | `npm run validate:content` | Checks the question catalog, the flashcard decks, and the tips in `content/` and lists every problem |
 | `npm run preview` | Serves the finished build at http://localhost:4173 with the redirects and headers of `vercel.json`. Run `npm run build` first. For things that `npm run dev` does not have, such as offline use |
 | `npm run typecheck` | Generates the route types and checks TypeScript |
@@ -83,6 +84,23 @@ A noun without a plural has `"only": "singular"` instead of `plural`. A noun tha
 ## Mini lessons
 
 The code and the content call them tips. Each one is a file, `content/b1/tips/<slug>.json`. The types in `src/b1/tip.ts` describe all fields, and D54 and D55 in `docs/decisions.md` have the rules. To add a tip, copy an existing file, choose a new `slug` (also the file name) and `order`, and set `status` to `draft`. German words in Turkish and English texts stand in `[square brackets]`. Never change or reuse a slug. Then run `npm run validate:content` and restart `npm run dev`.
+
+## App for iPhone and Android
+
+The app is an Expo project of its own in `mobile/`, with its own packages. It shares `content/` and the logic in `src/` with the site (D76). Where a shared file needs the browser, a file with the ending `.native.ts` beside it is for the app. So a change in `src/` or `content/` needs the checks of both.
+
+Run these in `mobile/`, after `npm ci` there:
+
+| Command | What it does |
+|---------|--------------|
+| `npm start` | Starts the app for development. Press `i` for the iPhone simulator, `a` for Android |
+| `npm run android:dev` | Builds the app "Deutschpass Dev" on this Mac, installs it on the connected Android phone beside the real app, and starts Metro. Changes in the code then show on the phone at once. Needs JDK 17 and the Android SDK. Before `npm run android`, delete the folder `mobile/android` that it made |
+| `npm run lint` | Runs ESLint for the app |
+| `npm run typecheck` | Checks TypeScript, also the `.native.ts` files |
+| `npm run test` | Runs the tests of the app once |
+| `npm run bundle` | Bundles the app for both systems into `mobile/dist` and fails if a file is missing |
+
+Expo makes the folders `mobile/ios` and `mobile/android`. Never edit them: settings belong in `mobile/app.config.ts`.
 
 ## Environment variables
 

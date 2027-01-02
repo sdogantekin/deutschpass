@@ -39,12 +39,14 @@ const PLURAL = { en: "Plural", tr: "Çoğul" };
 
 const textsOf = (element: Element, selector: string) =>
   [...element.querySelectorAll(selector)].map((part) => part.textContent);
-const textsIn = (element: Element, language: string) => textsOf(element, `[lang=${language}]`);
+/** Without the names of the speakers, which say the German text again. */
+const textsIn = (element: Element, language: string) =>
+  textsOf(element, `[lang=${language}]:not(button *)`);
 
 /** The text of the app around the content. The content may have any word, also "null". */
 function textAroundContent(article: Element): string {
   const copy = article.cloneNode(true) as Element;
-  copy.querySelectorAll("[lang]").forEach((content) => content.replaceWith(" "));
+  copy.querySelectorAll("[lang], button").forEach((content) => content.replaceWith(" "));
   return copy.textContent!;
 }
 

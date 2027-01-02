@@ -101,6 +101,18 @@
     "noExams": "Henüz bir sınavı tamamlamadın. İlk sınavından sonra burada ortalamanı görürsün.",
     "examAverage_other": "Son {{count}} sınav simülasyonunun ortalaması: {{total}} sorudan {{average}} doğru."
   },
+  "voice": {
+    "listen": "Dinle",
+    "stop": "Durdur",
+    "pause": "Duraklat",
+    "resume": "Dinlemeye devam et",
+    "back": "10 saniye geri",
+    "backName": "10 saniye geri",
+    "slower": "Daha yavaş",
+    "place": "Kayıttaki yer",
+    "time": "Geçen: {{at}} saniye, toplam: {{length}} saniye",
+    "failed": "Ses yüklenemedi. İnternet bağlantını kontrol edip yeniden dene."
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -477,6 +489,27 @@
       "next": "Sıradaki mini ders",
       "start": "Derse başla"
     },
+    "texts": {
+      "title": "Almanca okuma ve dinleme metinleri (B1) | Deutschpass",
+      "description": "Almanca B1 için kısa okuma ve dinleme metinleri: sorular, açıklamalar, Türkçe çeviri ve kelimeler.",
+      "heading": "Okuma ve dinleme",
+      "subtitle": "Kısa Almanca metinler ve her biri için birkaç soru.",
+      "toList": "Tüm metinler",
+      "kinds": {
+        "read": "Okuma",
+        "listen": "Dinleme"
+      }
+    },
+    "text": {
+      "title": "{{text}} | Almanca B1 | Deutschpass",
+      "description": "Soruları, çevirisi ve kelimeleriyle kısa bir Almanca B1 metni. {{description}}",
+      "show": "Metni göster",
+      "text": "Metin",
+      "answers": "Cevaplar metinde nerede?",
+      "words": "Kelimeler",
+      "few": "Metne bir göz at, sonra bir daha dene.",
+      "next": "Sonraki metin"
+    },
     "tip": {
       "title": "{{tip}} | Almanca B1 | Deutschpass",
       "description": "{{description}}",
@@ -649,6 +682,119 @@
       "heading": "Sayfa bulunamadı",
       "text": "Böyle bir sayfa yok. Adres yanlış yazılmış veya sayfa taşınmış olabilir.",
       "link": "Ana sayfaya git"
+    }
+  },
+  "app": {
+    "storageNotice": {
+      "unsaved": "İlerlemen bu telefonda kaydedilemiyor. Devam edebilirsin, ama uygulamayı kapatınca son değişikliklerin kaybolur.",
+      "newer": "İlerlemen Deutschpass'ın daha yeni bir sürümüyle kaydedilmiş. Onu görmek için uygulamayı güncelle. Şu an yaptığın değişiklikler kaydedilmiyor."
+    },
+    "catalogError": "Sorular yüklenemedi. Uygulamayı kapatıp yeniden aç.",
+    "examTime": "60 dakika. Uygulamayı kapatsan da süre işler.",
+    "backupFailed": "Yedek dosyası oluşturulamadı.",
+    "backupNewer": "Bu dosya Deutschpass'ın daha yeni bir sürümünden. Uygulamayı güncelle.",
+    "copyFailed": "Kopyalanamadı.",
+    "settings": "Ayarlar",
+    "backup": {
+      "save": "İlerlemeni yedekle",
+      "load": "Yedekten geri yükle"
+    },
+    "practice": {
+      "new": "Yeni sorular",
+      "all": "Bütün sorular",
+      "detailed": "Ayrıntılı seç"
+    },
+    "studyTitle": "Soruları oku",
+    "translation": "Soruların çevirisi",
+    "share": {
+      "rate": "Uygulamayı değerlendir",
+      "app": "Arkadaşına öner",
+      "appText": "Almanya vatandaşlık testine ve Almanca B1 sınavına Deutschpass ile ücretsiz hazırlanabilirsin:",
+      "result": "Sonucunu paylaş",
+      "resultText": "Vatandaşlık testi deneme sınavında {{total}} soruda {{score}} doğru yaptım. Sen de dene:"
+    },
+    "feedback": {
+      "send": "Görüş bildir",
+      "subject": "Deutschpass: Görüş",
+      "noApp": "E-posta uygulaması açılamadı. Adresimiz:"
+    },
+    "reminder": {
+      "switch": "Her gün 19.00'da hatırlat",
+      "toSettings": "Telefonunun ayarlarını açar.",
+      "channel": "Günlük hatırlatma",
+      "title": "Bugün biraz çalışalım mı?",
+      "body": "Birkaç soru ya da birkaç kelime kartı, sana ne zaman uyarsa."
+    },
+    "privacy": {
+      "heading": "Gizlilik (Datenschutz)",
+      "updated": "Son güncelleme: 1 Ocak 2027",
+      "sections": {
+        "summary": {
+          "heading": "Özet",
+          "text": "Deutschpass ücretsizdir ve hesap açmadan kullanılır. İlerlemen telefonunda saklanır ve bize gönderilmez. Uygulama kullanım verisi toplamaz. Reklam ve veri satışı yoktur."
+        },
+        "controller": {
+          "heading": "Sorumlu kişi",
+          "text": "Serkan Doğantekin, Berlin, Almanya. E-posta: info@serkandogantekin.com"
+        },
+        "storage": {
+          "heading": "Telefonunda saklananlar",
+          "text": "Uygulama telefonunda şunları saklar: ilerlemen (eyaletin, cevapların, kaydettiğin sorular, sınavların, kartların, derslerin ve çalıştığın günler), dil ve çeviri seçimin, hatırlatma ayarın, en son çalıştığın gün ve senden en son ne zaman değerlendirme istediğimiz. Bunlar uygulamanın çalışması ve sana sık sık değerlendirme sorulmaması için gereklidir.\n\nUygulamayı silersen bu veriler telefonundan da silinir."
+        },
+        "backups": {
+          "heading": "iCloud ve Google yedekleri",
+          "text": "Telefonunun yedeklemesi açıksa Apple veya Google, uygulamanın verilerini kendi hesabındaki yedeğe kopyalayabilir. Böylece ilerlemen yeni telefonuna geçebilir. Bu yedeklere biz erişemeyiz. Yedeklemeyi telefonunun ayarlarından kapatabilir, eski yedekleri oradan silebilirsin."
+        },
+        "file": {
+          "heading": "Dosyaya kaydetme",
+          "text": "\"İlerlemem\" ekranında ilerlemeni bir dosyaya kaydedebilirsin. Dosyanın nereye gideceğini sen seçersin. Bu dosya bize gelmez."
+        },
+        "reminder": {
+          "heading": "Günlük hatırlatma",
+          "text": "İzin verirsen uygulama, çalışmadığın günlerde saat 19.00 için bir hatırlatma planlar. Hatırlatmayı telefonun kendisi oluşturur, bunun için bize veya başka bir sunucuya veri gönderilmez. Hatırlatmayı \"İlerlemem\" ekranından veya telefonunun ayarlarından kapatabilirsin."
+        },
+        "sharing": {
+          "heading": "Paylaşma",
+          "text": "Uygulamayı veya sınav sonucunu paylaşırsan metnin kime ve hangi uygulamayla gideceğini sen seçersin. Bu metin bize gelmez."
+        },
+        "stores": {
+          "heading": "App Store ve Google Play",
+          "text": "Uygulamayı Apple veya Google'ın mağazasından indirirsin. Bu sırada verilerini Apple veya Google kendi gizlilik kurallarına göre işler. Mağazalar bize indirme sayısı gibi toplu istatistikler ve telefonunda buna izin verdiysen hata raporları gösterebilir. Bunlarla kim olduğunu göremeyiz. Uygulamayı değerlendirirsen puanın ve yorumun Apple'a veya Google'a gider ve mağazada herkese açık görünebilir."
+        },
+        "links": {
+          "heading": "Bağlantılar ve e-posta",
+          "text": "Uygulamadaki bazı bağlantılar, örneğin BAMF sayfaları, tarayıcında açılır. Orada o sitenin gizlilik kuralları geçerlidir. Bize e-posta yazarsan adresini ve mesajını yalnızca sana cevap vermek için kullanırız. Hukuki dayanak: meşru menfaat (GDPR md. 6(1)(f))."
+        },
+        "rights": {
+          "heading": "Hakların",
+          "text": "GDPR'ye göre verilerine erişme, düzeltme, silme, işlemeyi kısıtlama, itiraz etme ve taşıma hakların var. Bunun için yukarıdaki e-posta adresine yazabilirsin. Telefonundaki ilerlemeni biz göremeyiz, bu yüzden onu yalnızca sen silebilir veya taşıyabilirsin. Ayrıca bir veri koruma kurumuna şikâyette bulunabilirsin, Berlin'de: Berliner Beauftragte für Datenschutz und Informationsfreiheit."
+        },
+        "changes": {
+          "heading": "Değişiklikler",
+          "text": "Bu metin değişirse uygulamanın yeni sürümünde güncellenir ve üstteki tarih değişir."
+        }
+      }
+    },
+    "imprint": {
+      "heading": "Künye (Impressum)",
+      "sections": {
+        "owner": {
+          "heading": "Uygulamanın sahibi",
+          "text": "Serkan Doğantekin\nBerlin, Almanya"
+        },
+        "contact": {
+          "heading": "İletişim",
+          "text": "E-posta: info@serkandogantekin.com"
+        },
+        "responsible": {
+          "heading": "İçerikten sorumlu",
+          "text": "Serkan Doğantekin"
+        },
+        "independent": {
+          "heading": "Bağımsız bir uygulama",
+          "text": "Deutschpass ücretsiz ve bağımsız bir projedir. BAMF ile veya herhangi bir sınav kurumu ya da devlet kurumuyla bağlantısı yoktur."
+        }
+      }
     }
   }
 }

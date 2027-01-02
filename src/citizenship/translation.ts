@@ -16,3 +16,11 @@ export function translationOf(
   const translation = language ? text[language] : undefined;
   return translation === text.de ? undefined : translation;
 }
+
+/** False for a question with only numbers or names. */
+export function hasTranslation(
+  { text, answers }: Question,
+  language: Language,
+): boolean {
+  return [text, ...answers].some((part) => translationOf(part, language));
+}

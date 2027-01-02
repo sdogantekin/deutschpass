@@ -1,5 +1,6 @@
 import type { Ref } from "react";
 import { wordState, type GameRound } from "../b1/game-session";
+import { praiseOf } from "../b1/praise";
 import { useT } from "../i18n";
 import type { Language } from "../i18n/language";
 import { PageHeading } from "./page-heading";
@@ -25,7 +26,6 @@ export function GameResult({
   }));
   const total = words.length;
   const number = words.filter(({ isSolved }) => isSolved).length;
-  const praise = number === total ? "all" : number > total / 2 ? "most" : "few";
 
   return (
     <div className="wrap-break-word">
@@ -35,7 +35,7 @@ export function GameResult({
         <h2 ref={headingRef} tabIndex={-1} className="text-3xl font-bold outline-none">
           {t("pages.game.score", { number, total })}
         </h2>
-        <p className="mt-1 text-lg text-balance">{t(`pages.game.${praise}`)}</p>
+        <p className="mt-1 text-lg text-balance">{t(`pages.game.${praiseOf(number, total)}`)}</p>
         <button
           type="button"
           onClick={onAgain}

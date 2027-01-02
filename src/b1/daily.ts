@@ -1,4 +1,4 @@
-import { addDays } from "../lib/day";
+import { addDays, weekOf } from "../lib/day";
 import type { CardDay, Progress } from "../progress/progress";
 
 /** The goal, for all decks together. The same for everybody (D62). */
@@ -64,4 +64,14 @@ export function isPracticed(
   if (!cardDay) return false;
   const daysBefore = (Date.parse(cardDay.day) - Date.parse(day)) / 86_400_000;
   return daysBefore >= 0 && daysBefore < cardDay.streak;
+}
+
+const WEEKS = 4;
+
+/** The days of this week and of the three before, and the practiced ones of them (D65). */
+export function lastWeeks(progress: Days, today: string): { days: string[]; practiced: string[] } {
+  const days = Array.from({ length: WEEKS }, (_, index) =>
+    weekOf(addDays(today, (index + 1 - WEEKS) * 7)),
+  ).flat();
+  return { days, practiced: days.filter((day) => isPracticed(progress, day)) };
 }

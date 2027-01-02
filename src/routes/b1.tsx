@@ -6,6 +6,7 @@ import { LessonsBox } from "../components/lessons-box";
 import { MixedCards } from "../components/mixed-cards";
 import { PageHeading } from "../components/page-heading";
 import { Streak } from "../components/streak";
+import { TextsBox } from "../components/texts-box";
 import { FACTS } from "../content-facts";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
@@ -43,6 +44,7 @@ export default function B1() {
         <div className="grid gap-5 sm:grid-cols-2">
           <MixedCards />
           <LessonsBox />
+          <TextsBox />
           <GameBox />
         </div>
         <section className="mt-8">

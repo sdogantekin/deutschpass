@@ -4,9 +4,11 @@ import { languageFromPath } from "../i18n/language";
 import { ignoreSecondClick } from "../lib/double-click";
 import type { Section } from "./section-row";
 
+const LISTS = { tips: "lessons", texts: "texts" };
+
 /**
  * "Home › Citizenship test", above the heading of a page below a section (D52),
- * or with `page` also the page above a tip: "Home › German B1 › Mini lessons".
+ * or with `page` also the list above a tip or a text: "Home › German B1 › Mini lessons".
  * The heading names the page itself. Below 48rem, so on phones and with large text,
  * only the last link is there, as the way back: "‹ Mini lessons". CSS decides, so
  * nothing jumps. A second click is ignored like in BackLink.
@@ -16,7 +18,7 @@ export function PagePath({
   page,
 }: {
   section: Section;
-  page?: "tips"; // in the section
+  page?: keyof typeof LISTS; // in the section
 }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
@@ -25,7 +27,7 @@ export function PagePath({
     { to: `/${language}/${section}`, name: t(`pages.${section}.heading`) },
   ];
   if (page) {
-    links.push({ to: `/${language}/${section}/lessons`, name: t(`pages.${page}.heading`) });
+    links.push({ to: `/${language}/${section}/${LISTS[page]}`, name: t(`pages.${page}.heading`) });
   }
 
   return (

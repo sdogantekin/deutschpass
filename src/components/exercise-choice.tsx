@@ -1,33 +1,34 @@
-import type { Exercise } from "../b1/tip";
-import { optionsOf } from "../b1/tip-answer";
 import { useT } from "../i18n";
 import { Sign } from "./sign";
 
 const OPTION =
   "relative block min-h-12 w-full rounded-xl border-2 bg-card py-2.5 pr-11 pl-4 text-left";
 
-/** A gap to fill or a reply to choose. The first tap is the answer. */
+/** German answers to choose from. The first tap is the answer. */
 export function ExerciseChoice({
-  exercise,
+  options,
+  right,
   answer,
   onAnswer,
 }: {
-  exercise: Extract<Exercise, { kind: "gap" | "reply" }>;
+  options: string[];
+  right: string;
   answer: string | undefined;
-  onAnswer: (answer: string) => void;
+  // By key: with the keyboard or a screen reader.
+  onAnswer: (answer: string, isByKey: boolean) => void;
 }) {
   const t = useT();
 
   return (
     <ul className="mt-4 space-y-2">
-      {optionsOf(exercise).map((option) => {
+      {options.map((option) => {
         if (answer === undefined) {
           return (
             <li key={option}>
               <button
                 type="button"
                 lang="de"
-                onClick={() => onAnswer(option)}
+                onClick={({ detail }) => onAnswer(option, detail === 0)}
                 className={`${OPTION} cursor-pointer border-muted hover:border-ink hover:ring-2 hover:ring-ink`}
               >
                 {option}
@@ -35,7 +36,7 @@ export function ExerciseChoice({
             </li>
           );
         }
-        const isRight = option === exercise.answer;
+        const isRight = option === right;
         const isMarked = isRight || option === answer;
         const color = isRight ? "border-correct" : "border-wrong";
         return (

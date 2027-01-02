@@ -1,0 +1,14 @@
+.expo
+ios
+android
+dist
+expo-env.d.ts
+
+# Keys for signing and for the stores. Never commit them.
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+credentials.json
+*service-account*.json

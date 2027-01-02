@@ -42,6 +42,19 @@ export function elapsedSec(exam: RunningExam, now: number): number {
   return Math.floor((DURATION_MS - remainingMs(exam, now)) / 1000);
 }
 
+const ANNOUNCED_MINUTES = [10, 5, 1];
+const ANNOUNCEMENT_SECONDS = 10; // how long the text stays, so that it is never outdated
+
+/** The minutes left that a screen reader should say now, if any. */
+export function minutesToAnnounce(seconds: number | null): number | undefined {
+  return ANNOUNCED_MINUTES.find(
+    (value) =>
+      seconds !== null &&
+      seconds <= value * 60 &&
+      seconds > value * 60 - ANNOUNCEMENT_SECONDS,
+  );
+}
+
 /** False if a question of the exam is no longer in the catalog. */
 export function isIntact(exam: RunningExam, all: Question[]): boolean {
   const ids = new Set(all.map((question) => question.id));

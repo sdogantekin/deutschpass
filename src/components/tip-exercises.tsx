@@ -82,7 +82,12 @@ export function TipExercises({
           <Task exercise={exercise} answer={answer} language={language} />
         </h2>
         {(exercise.kind === "gap" || exercise.kind === "reply") && (
-          <ExerciseChoice exercise={exercise} answer={answer} onAnswer={onAnswer} />
+          <ExerciseChoice
+            options={optionsOf(exercise)}
+            right={exercise.answer}
+            answer={answer}
+            onAnswer={onAnswer}
+          />
         )}
         {exercise.kind === "mistake" && (
           <ExerciseMistake exercise={exercise} answer={answer} onAnswer={onAnswer} />

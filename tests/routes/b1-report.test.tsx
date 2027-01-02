@@ -111,7 +111,12 @@ const report = () =>
         ? `${element.querySelector("dt")!.textContent} ${element.querySelector("dd")!.textContent}`
         : (element.querySelector("[aria-hidden]") ?? element).textContent, // as on screen
   );
-const buttons = () => within(main()).queryAllByRole("button").map((one) => one.textContent);
+/** Without the speakers of the card. */
+const buttons = () =>
+  within(main())
+    .queryAllByRole("button")
+    .filter((one) => !one.closest("article"))
+    .map((one) => one.textContent);
 const nextStepSent = () =>
   events()
     .filter(([name]) => name === "flashcard_session_completed")

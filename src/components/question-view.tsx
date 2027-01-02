@@ -1,7 +1,9 @@
 import { useId, type ReactNode, type Ref } from "react";
 import { useLocation } from "react-router";
+import { markOf, type Mark } from "../citizenship/mark";
 import type { Question } from "../citizenship/question";
 import {
+  hasTranslation,
   translationLanguage,
   translationOf,
 } from "../citizenship/translation";
@@ -41,9 +43,6 @@ export function QuestionView({
   const uiLanguage = languageFromPath(useLocation().pathname) ?? "en";
   const translateTo = translationLanguage(contentLanguage);
   const translation = translationOf(question.text, translateTo);
-  const hasTranslation = [question.text, ...question.answers].some((text) =>
-    translationOf(text, uiLanguage),
-  );
   const headingId = useId();
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const canChange = onChoose && chosen !== undefined;
@@ -68,7 +67,7 @@ export function QuestionView({
           {translation}
         </p>
       )}
-      {hasTranslation && (
+      {hasTranslation(question, uiLanguage) && (
         <TranslationToggle
           isShown={translateTo !== null}
           hideText={t("question.hideTranslation")}
@@ -117,19 +116,6 @@ export function QuestionView({
       )}
     </article>
   );
-}
-
-type Mark = "correctAnswer" | "yourAnswerCorrect" | "yourAnswerWrong";
-
-function markOf(
-  index: number,
-  question: Question,
-  chosen: number | null | undefined,
-): Mark | undefined {
-  if (index === question.correctIndex) {
-    return index === chosen ? "yourAnswerCorrect" : "correctAnswer";
-  }
-  return index === chosen ? "yourAnswerWrong" : undefined;
 }
 
 const BOX = "rounded-xl border-2 bg-card px-4 py-3 wrap-break-word";

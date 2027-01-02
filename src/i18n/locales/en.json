@@ -101,6 +101,18 @@
     "noExams": "You have not finished an exam yet. After your first exam, you will see your average here.",
     "examAverage_other": "Average of your last {{count}} exam simulations: {{average}} of {{total}} correct."
   },
+  "voice": {
+    "listen": "Listen",
+    "stop": "Stop",
+    "pause": "Pause",
+    "resume": "Continue listening",
+    "back": "Back 10 sec",
+    "backName": "Back 10 seconds",
+    "slower": "Slower",
+    "place": "Place in the recording",
+    "time": "{{at}} of {{length}} seconds",
+    "failed": "The sound could not be loaded. Check your internet connection and try again."
+  },
   "pages": {
     "languageRedirect": {
       "title": "Deutschpass",
@@ -477,6 +489,27 @@
       "next": "Your next mini lesson",
       "start": "Start the lesson"
     },
+    "texts": {
+      "title": "German B1 reading and listening texts | Deutschpass",
+      "description": "Short texts to read and listen to for German B1: questions, explanations, English translations, and words.",
+      "heading": "Reading and listening",
+      "subtitle": "Short German texts with a few questions each.",
+      "toList": "All texts",
+      "kinds": {
+        "read": "Reading",
+        "listen": "Listening"
+      }
+    },
+    "text": {
+      "title": "{{text}} | German B1 | Deutschpass",
+      "description": "A short German B1 text with questions, a translation, and words. {{description}}",
+      "show": "Show the text",
+      "text": "Text",
+      "answers": "Where are the answers in the text?",
+      "words": "Words",
+      "few": "Take another look at the text, then try again.",
+      "next": "Next text"
+    },
     "tip": {
       "title": "{{tip}} | German B1 | Deutschpass",
       "description": "{{description}}",
@@ -649,6 +682,119 @@
       "heading": "Page not found",
       "text": "This page does not exist. The address may be wrong, or the page may have moved.",
       "link": "Go to the home page"
+    }
+  },
+  "app": {
+    "storageNotice": {
+      "unsaved": "Your progress cannot be saved on this phone. You can go on, but your latest changes will be lost when you close the app.",
+      "newer": "Your progress was saved by a newer version of Deutschpass. Update the app to see it. Changes you make now are not saved."
+    },
+    "catalogError": "The questions could not be loaded. Close the app and open it again.",
+    "examTime": "60 minutes. The time keeps running if you close the app.",
+    "backupFailed": "The backup file could not be created.",
+    "backupNewer": "This file is from a newer version of Deutschpass. Update the app.",
+    "copyFailed": "Copying did not work.",
+    "settings": "Settings",
+    "backup": {
+      "save": "Back up your progress",
+      "load": "Restore from a backup"
+    },
+    "practice": {
+      "new": "New questions",
+      "all": "All questions",
+      "detailed": "More options"
+    },
+    "studyTitle": "Read questions",
+    "translation": "Translation of the questions",
+    "share": {
+      "rate": "Rate the app",
+      "app": "Recommend to a friend",
+      "appText": "You can prepare for the German citizenship test and the B1 exam for free with Deutschpass:",
+      "result": "Share your result",
+      "resultText": "I got {{score}} out of {{total}} right in a practice test for German citizenship. Try it yourself:"
+    },
+    "feedback": {
+      "send": "Send feedback",
+      "subject": "Deutschpass: Feedback",
+      "noApp": "No email app could be opened. Our address:"
+    },
+    "reminder": {
+      "switch": "Daily reminder at 19:00",
+      "toSettings": "Opens the settings of your phone.",
+      "channel": "Daily reminder",
+      "title": "Time for a little practice?",
+      "body": "A few questions or word cards, whenever it suits you."
+    },
+    "privacy": {
+      "heading": "Privacy (Datenschutz)",
+      "updated": "Last updated: 1 January 2027",
+      "sections": {
+        "summary": {
+          "heading": "Summary",
+          "text": "Deutschpass is free and works without an account. Your progress is stored on your phone and is not sent to us. The app does not collect usage data. There are no ads and no selling of data."
+        },
+        "controller": {
+          "heading": "Controller",
+          "text": "Serkan Doğantekin, Berlin, Germany. Email: info@serkandogantekin.com"
+        },
+        "storage": {
+          "heading": "Stored on your phone",
+          "text": "The app stores on your phone: your progress (your state, answers, saved questions, exams, cards, lessons, and the days you practiced), your language and translation choice, your reminder setting, the last day you practiced, and the day we last asked you for a rating. The app needs this to work and to avoid asking you often.\n\nIf you delete the app, this data is deleted from your phone too."
+        },
+        "backups": {
+          "heading": "iCloud and Google backups",
+          "text": "If backups are turned on for your phone, Apple or Google may copy the data of the app to the backup in your own account. This is how your progress can move to a new phone. We cannot access these backups. You can turn them off, or delete old ones, in the settings of your phone."
+        },
+        "file": {
+          "heading": "Saving to a file",
+          "text": "On the \"My progress\" screen you can save your progress to a file. You choose where the file goes. It does not come to us."
+        },
+        "reminder": {
+          "heading": "Daily reminder",
+          "text": "If you allow it, the app plans a reminder for 19:00 on days when you have not practiced. Your phone creates the reminder itself, and no data is sent to us or to another server for it. You can turn it off on the \"My progress\" screen or in the settings of your phone."
+        },
+        "sharing": {
+          "heading": "Sharing",
+          "text": "If you share the app or an exam result, you choose who gets the text and with which app. It does not come to us."
+        },
+        "stores": {
+          "heading": "App Store and Google Play",
+          "text": "You download the app from the store of Apple or Google. They process your data under their own privacy rules. The stores may show us combined statistics, such as the number of downloads, and crash reports if you allowed this on your phone. We cannot see from them who you are. If you rate the app, your rating and review go to Apple or Google and can be public in the store."
+        },
+        "links": {
+          "heading": "Links and email",
+          "text": "Some links in the app, such as pages of BAMF, open in your browser. The privacy rules of that site apply there. If you write us an email, we use your address and message only to answer you. Legal basis: legitimate interest (GDPR Art. 6(1)(f))."
+        },
+        "rights": {
+          "heading": "Your rights",
+          "text": "Under the GDPR you have the right to access, correct, delete, restrict, object to, and take with you your data. Write to the email address above. We cannot see the progress on your phone, so only you can delete it or move it. You can also complain to a data protection authority, in Berlin: Berliner Beauftragte für Datenschutz und Informationsfreiheit."
+        },
+        "changes": {
+          "heading": "Changes",
+          "text": "If this text changes, it is updated in a new version of the app and the date at the top changes."
+        }
+      }
+    },
+    "imprint": {
+      "heading": "Legal notice (Impressum)",
+      "sections": {
+        "owner": {
+          "heading": "App owner",
+          "text": "Serkan Doğantekin\nBerlin, Germany"
+        },
+        "contact": {
+          "heading": "Contact",
+          "text": "Email: info@serkandogantekin.com"
+        },
+        "responsible": {
+          "heading": "Responsible for the content",
+          "text": "Serkan Doğantekin"
+        },
+        "independent": {
+          "heading": "An independent app",
+          "text": "Deutschpass is a free, independent project. It has no connection to BAMF, any exam provider, or any government office."
+        }
+      }
     }
   }
 }

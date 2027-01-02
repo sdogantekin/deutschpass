@@ -191,7 +191,7 @@ function cardProblems(card: Fields, deckId: string | undefined): string[] {
 }
 
 /** Checks the fields that depend on the part of speech. */
-function wordProblems({ de, pos, article, plural, only, feminine, forms }: Fields): string[] {
+export function wordProblems({ de, pos, article, plural, only, feminine, forms }: Fields): string[] {
   const problems: string[] = [];
   if (plural !== undefined) problems.push(...textProblems("plural", plural));
   if (feminine !== undefined) problems.push(...textProblems("feminine", feminine));

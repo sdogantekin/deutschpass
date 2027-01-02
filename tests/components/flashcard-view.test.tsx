@@ -59,7 +59,7 @@ test("the back of a verb: kind, word, two past forms, meaning, two examples", ()
     ...VERB,
     second: { marked: "Sie [hat] es [getestet].", tr: "İki.", en: "Two." },
   });
-  const parts = [...card.querySelectorAll("[lang], h2 > span:first-child")]
+  const parts = [...card.querySelectorAll("[lang]:not(button *), h2 > span:first-child")]
     .filter((part) => part.querySelector("[lang]") === null)
     .map((part) => part.textContent);
   expect(parts).toEqual([

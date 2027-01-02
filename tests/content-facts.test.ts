@@ -1,8 +1,10 @@
 import { expect, test } from "vitest";
 import catalog from "../content/citizenship/questions.json";
-import { compareTips } from "../scripts/content-facts";
+import { compareTips, readTexts } from "../scripts/content-facts";
 import { ALL_CARDS, DECKS } from "../src/b1/decks";
 import { mixDecks, selectCards } from "../src/b1/selection";
+import { compareTexts, TEXT_KINDS } from "../src/b1/text";
+import { nextText, secondsOf, TEXTS, wordsOf } from "../src/b1/texts";
 import { TIPS } from "../src/b1/tips";
 import { STATE_CODES } from "../src/citizenship/question";
 import { CARD_IDS, FACTS, questionTotal } from "../src/content-facts";
@@ -54,6 +56,23 @@ test("the facts have a summary of every tip, sorted by group and order", () => {
     expect(summary).toEqual({ slug, group, order, title, description });
   }
   expect(FACTS.tips).toEqual([...FACTS.tips].sort(compareTips));
+});
+
+test("the facts have every text with its recording, in the order of the list", () => {
+  expect(FACTS.texts.length).toBeGreaterThan(0);
+  expect(FACTS.texts).toEqual(
+    TEXTS.map(({ slug, kind, title: { tr, en } }) => ({ slug, kind, title: { tr, en } })),
+  );
+  expect(TEXTS).toEqual([...TEXTS].sort(compareTexts));
+  expect(readTexts().map(({ slug }) => slug).sort()).toEqual(TEXTS.map(({ slug }) => slug).sort());
+  for (const text of TEXTS) {
+    if (text.kind === "listen") expect(secondsOf(text.slug)).toBeGreaterThan(10);
+    expect(wordsOf(text)).toHaveLength(text.words.length);
+  }
+  for (const kind of TEXT_KINDS) {
+    const group = TEXTS.filter((text) => text.kind === kind);
+    expect(group.map(nextText)).toEqual([...group.slice(1), undefined]);
+  }
 });
 
 test("the group counts more than the order", () => {

@@ -1,0 +1,131 @@
+{
+  "slug": "schwimmbad-ohne-bargeld",
+  "kind": "read",
+  "order": 2,
+  "status": "draft",
+  "title": {
+    "de": "Neues aus dem Schwimmbad Auental",
+    "tr": "Auental Yüzme Havuzu'ndan haberler",
+    "en": "News from the Auental swimming pool"
+  },
+  "situation": {
+    "tr": "Yerel gazetede yüzme havuzuyla ilgili bir haber okuyorsun.",
+    "en": "You are reading an article about the swimming pool in the local newspaper."
+  },
+  "paragraphs": [
+    {
+      "de": "Ab dem 1. Mai kann man an der Kasse im Schwimmbad Auental nur noch mit Karte oder Handy bezahlen. Scheine und Münzen nimmt das Personal dann nicht mehr an. Die Stadt will das ein Jahr lang testen und danach neu entscheiden.",
+      "tr": "1 Mayıs'tan itibaren Auental Yüzme Havuzu'nun gişesinde yalnızca kartla ya da cep telefonuyla ödeme yapılabilecek. Personel artık kâğıt ve madeni para kabul etmeyecek. Belediye bunu bir yıl deneyecek, sonra yeniden karar verecek.",
+      "en": "From 1 May, you can only pay by card or phone at the ticket desk of the Auental swimming pool. Staff will no longer accept notes and coins. The town wants to test this for a year and then make a new decision."
+    },
+    {
+      "de": "Für Bernd Falk, der das Schwimmbad leitet, gibt es vor allem einen Grund: „Im letzten Sommer standen die Leute an heißen Tagen bis zu vierzig Minuten in der Schlange. Mit Karte geht es viel schneller.“ Außerdem muss sein Team abends kein Geld mehr zählen.",
+      "tr": "Havuzun müdürü Bernd Falk'a göre bunun başlıca bir nedeni var: “Geçen yaz sıcak günlerde insanlar kırk dakikaya kadar kuyrukta bekledi. Kartla çok daha hızlı oluyor.” Ayrıca ekibi artık akşamları para saymak zorunda kalmayacak.",
+      "en": "For Bernd Falk, who runs the pool, there is one main reason: “Last summer, people stood in the queue for up to forty minutes on hot days. It is much faster by card.” His team will also no longer have to count money in the evening."
+    },
+    {
+      "de": "Nicht alle Gäste sind mit der Änderung einverstanden. Ingrid Wolter, 74, kommt oft mit ihren Enkeln. „Ich habe eine Karte, aber die Kinder nicht. Sollen sie zu Hause bleiben, wenn ich nicht mitkomme?“, fragt sie. Der Student Deniz Kaya findet die Idee dagegen praktisch. Eine Sorge hat er aber: „Was passiert, wenn das Internet nicht funktioniert?“",
+      "tr": "Her ziyaretçi bu değişikliği onaylamıyor. 74 yaşındaki Ingrid Wolter sık sık torunlarıyla geliyor. “Benim kartım var, ama çocukların yok. Ben gelmezsem evde mi kalsınlar?” diye soruyor. Üniversite öğrencisi Deniz Kaya ise fikri pratik buluyor. Yine de bir endişesi var: “İnternet çalışmazsa ne olacak?”",
+      "en": "Not all visitors agree with the change. Ingrid Wolter, 74, often comes with her grandchildren. “I have a card, but the children don't. Should they stay at home if I don't come along?” she asks. Deniz Kaya, a student, on the other hand, finds the idea practical. But he has one worry: “What happens if the internet isn't working?”"
+    },
+    {
+      "de": "Für Kinder und für Menschen ohne Konto hat die Stadt eine Lösung gefunden: Sie können im Rathaus Gutscheine kaufen und dort auch bar bezahlen.",
+      "tr": "Belediye, çocuklar ve banka hesabı olmayanlar için bir çözüm buldu: Belediye binasından giriş kuponu alabilir ve orada nakit de ödeyebilirler.",
+      "en": "The town has found a solution for children and for people without a bank account: they can buy vouchers at the town hall and pay in cash there too."
+    }
+  ],
+  "questions": [
+    {
+      "id": "schwimmbad-ohne-bargeld-1",
+      "kind": "choice",
+      "de": "Worum geht es in dem Artikel?",
+      "answer": "Um eine neue Regel beim Bezahlen und um Meinungen dazu",
+      "distractors": [
+        "Um höhere Preise im Schwimmbad und um Kritik daran",
+        "Um neue Öffnungszeiten im Sommer und um die Gründe dafür"
+      ],
+      "proof": [
+        "Scheine und Münzen nimmt das Personal dann nicht mehr an.",
+        "Nicht alle Gäste sind mit der Änderung einverstanden."
+      ],
+      "explanation": {
+        "tr": "Haber önce yeni kuralı anlatıyor, sonra müdür ve iki ziyaretçi ne düşündüğünü söylüyor. Fiyatların arttığından ya da açılış saatlerinden hiç söz edilmiyor.",
+        "en": "The article first explains the new rule, then the manager and two visitors say what they think. It says nothing about higher prices or opening times."
+      }
+    },
+    {
+      "id": "schwimmbad-ohne-bargeld-2",
+      "kind": "choice",
+      "de": "Was ist für Herrn Falk der wichtigste Grund?",
+      "answer": "Die Gäste müssen nicht mehr so lange warten.",
+      "distractors": ["Sein Team hat abends weniger Arbeit.", "Das Schwimmbad verdient mehr Geld."],
+      "proof": [
+        "Im letzten Sommer standen die Leute an heißen Tagen bis zu vierzig Minuten in der Schlange. Mit Karte geht es viel schneller."
+      ],
+      "explanation": {
+        "tr": "[vor allem] en önemli nedeni gösterir: uzun kuyruklar. Ekibin işinin azalması [Außerdem] ile geliyor, yani ek bir neden.",
+        "en": "[vor allem] points to the main reason: the long queues. Less work for the team comes after [Außerdem], so it is only an extra reason."
+      }
+    },
+    {
+      "id": "schwimmbad-ohne-bargeld-3",
+      "kind": "trueFalse",
+      "de": "Deniz Kaya ist gegen die neue Regel.",
+      "answer": false,
+      "proof": ["Der Student Deniz Kaya findet die Idee dagegen praktisch."],
+      "explanation": {
+        "tr": "[dagegen] burada “karşı” değil, “ise, buna karşılık” demektir. Deniz fikri beğeniyor, yalnızca internet konusunda endişeli.",
+        "en": "Here, [dagegen] does not mean “against it” but “on the other hand”. Deniz likes the idea, he is only worried about the internet."
+      }
+    },
+    {
+      "id": "schwimmbad-ohne-bargeld-4",
+      "kind": "trueFalse",
+      "de": "Wer kein Konto hat, kann trotzdem weiter ins Schwimmbad gehen.",
+      "answer": true,
+      "proof": [
+        "Für Kinder und für Menschen ohne Konto hat die Stadt eine Lösung gefunden: Sie können im Rathaus Gutscheine kaufen und dort auch bar bezahlen."
+      ],
+      "explanation": {
+        "tr": "Hesabı olmayanlar belediye binasından nakit parayla kupon alabilir.",
+        "en": "People without an account can buy vouchers with cash at the town hall."
+      }
+    }
+  ],
+  "words": [
+    { "card": "einkaufen-017" },
+    { "card": "einkaufen-023" },
+    { "card": "meinung-002" },
+    {
+      "de": "Personal",
+      "pos": "noun",
+      "article": "das",
+      "only": "singular",
+      "tr": "personel, çalışanlar",
+      "en": "staff"
+    },
+    {
+      "de": "annehmen",
+      "pos": "verb",
+      "forms": "nahm an, hat angenommen",
+      "tr": "kabul etmek",
+      "en": "to accept"
+    },
+    {
+      "de": "Änderung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Änderungen",
+      "tr": "değişiklik",
+      "en": "change"
+    },
+    {
+      "de": "Gutschein",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gutscheine",
+      "tr": "kupon, hediye çeki",
+      "en": "voucher"
+    }
+  ]
+}

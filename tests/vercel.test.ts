@@ -23,7 +23,7 @@ const headersOf = (path: string) =>
 // then keep the 404. The service worker keeps the files anyway.
 test("nothing has a long time in the cache of the browser (D74)", () => {
   expect(headersOf("/sw.js")["Cache-Control"]).toBe("no-cache");
-  for (const path of ["/", "/tr/test", "/assets/home-1.js", "/images/questions/gen-021.webp", "/tr.webmanifest"]) {
+  for (const path of ["/", "/tr/test", "/assets/home-1.js", "/images/questions/gen-021.webp", "/audio/cards/wohnen-001-word.m4a", "/tr.webmanifest"]) {
     expect(headersOf(path), path).not.toHaveProperty("Cache-Control");
   }
 });

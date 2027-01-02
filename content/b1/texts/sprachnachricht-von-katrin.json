@@ -1,0 +1,122 @@
+{
+  "slug": "sprachnachricht-von-katrin",
+  "kind": "listen",
+  "order": 10,
+  "status": "draft",
+  "title": {
+    "de": "Sprachnachricht von Katrin",
+    "tr": "Katrin'den sesli mesaj",
+    "en": "Voice message from Katrin"
+  },
+  "situation": {
+    "tr": "Adın Stefan. Sabah iş arkadaşın Katrin'den sesli bir mesaj geliyor.",
+    "en": "Your name is Stefan. In the morning, you get a voice message from your colleague Katrin."
+  },
+  "paragraphs": [
+    {
+      "de": "Guten Morgen, Stefan, hier ist Katrin. Ich bin leider krank und komme heute und morgen nicht ins Büro. Kannst du bitte zwei Sachen für mich übernehmen?",
+      "tr": "Günaydın Stefan, ben Katrin. Maalesef hastayım, bugün ve yarın ofise gelemiyorum. Lütfen benim yerime iki işi üstlenebilir misin?",
+      "en": "Good morning, Stefan, it's Katrin. Unfortunately, I'm ill and won't be in the office today or tomorrow. Could you please take over two things for me?"
+    },
+    {
+      "de": "Erstens: Um zehn kommt Frau Silva. Sag den Termin bitte nicht ab, er ist wirklich wichtig. Die Unterlagen dafür habe ich gestern Murat gegeben, weil er sie noch kopieren wollte.",
+      "tr": "Birincisi: Saat onda Frau Silva geliyor. Lütfen randevuyu iptal etme, gerçekten önemli. Gerekli belgeleri dün Murat'a verdim, çünkü fotokopilerini çekmek istiyordu.",
+      "en": "First: Frau Silva is coming at ten. Please don't cancel the appointment, it's really important. I gave the documents for it to Murat yesterday because he still wanted to copy them."
+    },
+    {
+      "de": "Zweitens: Herr Berger wartet auf unseren Brief mit den Preisen. Der liegt fertig auf meinem Tisch, aber eine Zahl stimmt nicht. Schick ihn also bitte nicht ab! Die Zahl ändere ich am Donnerstag selbst. Ruf Herrn Berger nur kurz an und sag ihm, dass es noch zwei Tage dauert. Danke dir!",
+      "tr": "İkincisi: Herr Berger fiyatların yazdığı mektubumuzu bekliyor. Mektup masamda hazır duruyor, ama bir rakam yanlış. Bu yüzden lütfen gönderme! Rakamı perşembe günü ben kendim düzelteceğim. Yalnızca Herr Berger'i kısaca ara ve iki gün daha süreceğini söyle. Teşekkürler!",
+      "en": "Second: Herr Berger is waiting for our letter with the prices. It is lying on my desk, finished, but one number is wrong. So please don't send it! I'll change the number myself on Thursday. Just give Herr Berger a quick call and tell him it will take another two days. Thank you!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sprachnachricht-von-katrin-1",
+      "kind": "choice",
+      "de": "Was soll Stefan um zehn Uhr tun?",
+      "answer": "Er soll für Katrin mit Frau Silva sprechen.",
+      "distractors": [
+        "Er soll den Termin mit Frau Silva verschieben.",
+        "Er soll Frau Silva anrufen, weil Katrin krank ist."
+      ],
+      "proof": [
+        "Kannst du bitte zwei Sachen für mich übernehmen?",
+        "Um zehn kommt Frau Silva. Sag den Termin bitte nicht ab"
+      ],
+      "explanation": {
+        "tr": "[übernehmen] burada “onun yerine yapmak” demektir. Randevu iptal edilmiyor, Frau Silva saat onda geliyor. Telefon edilecek kişi ise Herr Berger.",
+        "en": "Here, [übernehmen] means doing it in her place. The appointment is not cancelled, and Frau Silva comes at ten. The person to call is Herr Berger."
+      }
+    },
+    {
+      "id": "sprachnachricht-von-katrin-2",
+      "kind": "trueFalse",
+      "de": "Die Unterlagen für Frau Silva liegen auf Katrins Tisch.",
+      "answer": false,
+      "proof": [
+        "Die Unterlagen dafür habe ich gestern Murat gegeben",
+        "Der liegt fertig auf meinem Tisch"
+      ],
+      "explanation": {
+        "tr": "Belgeler Murat'ta. Masada duran ise Herr Berger'e gidecek mektup: [Der] burada [der Brief] yerine geçer.",
+        "en": "Murat has the documents. What is lying on the desk is the letter to Herr Berger: here, [Der] stands for [der Brief]."
+      }
+    },
+    {
+      "id": "sprachnachricht-von-katrin-3",
+      "kind": "choice",
+      "de": "Was soll Stefan mit dem Brief an Herrn Berger machen?",
+      "answer": "Er soll ihn liegen lassen.",
+      "distractors": ["Er soll ihn heute zur Post bringen.", "Er soll die falsche Zahl ändern."],
+      "proof": [
+        "eine Zahl stimmt nicht. Schick ihn also bitte nicht ab! Die Zahl ändere ich am Donnerstag selbst."
+      ],
+      "explanation": {
+        "tr": "[selbst] işi Katrin'in kendisinin yapacağını gösterir. Stefan yalnızca telefon edip haber veriyor.",
+        "en": "[selbst] shows that Katrin will do it herself. Stefan only has to call and let him know."
+      }
+    },
+    {
+      "id": "sprachnachricht-von-katrin-4",
+      "kind": "trueFalse",
+      "de": "Katrin möchte am Donnerstag wieder arbeiten.",
+      "answer": true,
+      "proof": [
+        "Ich bin leider krank und komme heute und morgen nicht ins Büro.",
+        "Die Zahl ändere ich am Donnerstag selbst."
+      ],
+      "explanation": {
+        "tr": "Yalnızca bugün ve yarın gelmiyor, mektubu ise perşembe günü kendisi halletmek istiyor.",
+        "en": "She is only away today and tomorrow, and she wants to deal with the letter herself on Thursday."
+      }
+    }
+  ],
+  "words": [
+    { "card": "arbeit-029" },
+    { "card": "alltag-017" },
+    { "card": "behoerden-005" },
+    { "de": "erstens", "pos": "adv", "tr": "birincisi, ilk olarak", "en": "first, firstly" },
+    {
+      "de": "stimmen",
+      "pos": "verb",
+      "forms": "stimmte, hat gestimmt",
+      "tr": "doğru olmak",
+      "en": "to be right, to be correct"
+    },
+    {
+      "de": "abschicken",
+      "pos": "verb",
+      "forms": "schickte ab, hat abgeschickt",
+      "tr": "göndermek",
+      "en": "to send off"
+    },
+    { "de": "selbst", "pos": "adv", "tr": "kendi, kendisi", "en": "myself, yourself, oneself" },
+    {
+      "de": "dauern",
+      "pos": "verb",
+      "forms": "dauerte, hat gedauert",
+      "tr": "sürmek",
+      "en": "to take (time), to last"
+    }
+  ]
+}

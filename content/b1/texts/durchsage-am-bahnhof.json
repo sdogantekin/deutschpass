@@ -1,0 +1,113 @@
+{
+  "slug": "durchsage-am-bahnhof",
+  "kind": "listen",
+  "order": 1,
+  "status": "draft",
+  "title": { "de": "Am Bahnhof", "tr": "Tren istasyonunda", "en": "At the station" },
+  "situation": {
+    "tr": "Kassel'e gitmek istiyorsun ve 4. peronda bekliyorsun. Bir anons duyuyorsun.",
+    "en": "You want to go to Kassel and are waiting on platform 4. You hear an announcement."
+  },
+  "paragraphs": [
+    {
+      "de": "Achtung an Gleis vier! Eine Durchsage für alle Fahrgäste nach Kassel: Der Zug um siebzehn Uhr zehn fällt heute leider aus, weil nach dem Sturm ein Baum auf den Gleisen liegt.",
+      "tr": "4. perondaki yolcuların dikkatine! Kassel'e gidecek tüm yolcular için bir anons: Saat on yedi onda kalkması gereken tren bugün maalesef iptal edildi, çünkü fırtınadan sonra rayların üzerine bir ağaç devrildi.",
+      "en": "Attention on platform four! An announcement for all passengers to Kassel: Unfortunately, the ten past five train is cancelled today because there is a tree on the tracks after the storm."
+    },
+    {
+      "de": "Bitte nehmen Sie den Bus. Er steht vor dem Haupteingang und fährt um halb sechs ab. Ihre Fahrkarte ist auch dort gültig. Fahrräder können wir im Bus leider nicht mitnehmen.",
+      "tr": "Lütfen otobüse binin. Otobüs ana girişin önünde bekliyor ve beş buçukta kalkıyor. Biletiniz orada da geçerli. Maalesef otobüse bisiklet alamıyoruz.",
+      "en": "Please take the bus. It is waiting outside the main entrance and leaves at half past five. Your ticket is valid there too. Unfortunately, we cannot take bicycles on the bus."
+    },
+    {
+      "de": "Der nächste Zug fährt voraussichtlich um neunzehn Uhr. Bitte achten Sie auf weitere Durchsagen.",
+      "tr": "Bir sonraki trenin saat on dokuzda kalkması bekleniyor. Lütfen sonraki anonsları takip edin.",
+      "en": "The next train is expected to leave at seven p.m. Please listen for further announcements."
+    }
+  ],
+  "questions": [
+    {
+      "id": "durchsage-am-bahnhof-1",
+      "kind": "choice",
+      "de": "Was ist die wichtigste Information?",
+      "answer": "Ein Zug fährt nicht, aber es gibt einen Ersatz.",
+      "distractors": [
+        "Ein Zug fährt heute von einem anderen Gleis ab.",
+        "Ein Zug kommt zwanzig Minuten später."
+      ],
+      "proof": ["Der Zug um siebzehn Uhr zehn fällt heute leider aus", "Bitte nehmen Sie den Bus."],
+      "explanation": {
+        "tr": "[fällt aus] trenin hiç gelmeyeceğini söyler, yani bu bir gecikme değildir. Onun yerine otobüs var.",
+        "en": "[fällt aus] means that the train does not run at all, so it is not a delay. There is a bus instead."
+      }
+    },
+    {
+      "id": "durchsage-am-bahnhof-2",
+      "kind": "choice",
+      "de": "Wann fährt der Bus ab?",
+      "answer": "Um 17:30 Uhr",
+      "distractors": ["Um 17:10 Uhr", "Um 18:30 Uhr"],
+      "proof": ["Er steht vor dem Haupteingang und fährt um halb sechs ab."],
+      "explanation": {
+        "tr": "Dikkat: [halb sechs] altı buçuk değil, beş buçuktur. Almanca bir sonraki saate doğru sayar. 17:10 ise iptal edilen trenin saati.",
+        "en": "Careful: [halb sechs] is half past five, not half past six. German counts towards the next hour. 17:10 is the time of the cancelled train."
+      }
+    },
+    {
+      "id": "durchsage-am-bahnhof-3",
+      "kind": "trueFalse",
+      "de": "Die Fahrt mit dem Bus kostet nichts extra.",
+      "answer": true,
+      "proof": ["Ihre Fahrkarte ist auch dort gültig."],
+      "explanation": {
+        "tr": "[gültig] “geçerli” demektir. Tren biletin otobüste de geçiyor, yeni bilet almana gerek yok.",
+        "en": "[gültig] means “valid”. You can use your train ticket on the bus, so you don't need a new one."
+      }
+    },
+    {
+      "id": "durchsage-am-bahnhof-4",
+      "kind": "trueFalse",
+      "de": "Wer sein Fahrrad dabeihat, kann damit in den Bus einsteigen.",
+      "answer": false,
+      "proof": ["Fahrräder können wir im Bus leider nicht mitnehmen."],
+      "explanation": {
+        "tr": "[leider nicht] duyunca olumsuz bir bilgi geldiğini anlarsın: Otobüse bisiklet alınmıyor.",
+        "en": "[leider nicht] tells you that the answer is no: bicycles can't go on the bus."
+      }
+    }
+  ],
+  "words": [
+    {
+      "de": "Durchsage",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Durchsagen",
+      "tr": "anons",
+      "en": "announcement"
+    },
+    { "card": "reisen-008" },
+    { "card": "reisen-004" },
+    { "card": "behoerden-018" },
+    {
+      "de": "Haupteingang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Haupteingänge",
+      "tr": "ana giriş",
+      "en": "main entrance"
+    },
+    {
+      "de": "mitnehmen",
+      "pos": "verb",
+      "forms": "nahm mit, hat mitgenommen",
+      "tr": "yanına almak, beraberinde götürmek",
+      "en": "to take along"
+    },
+    {
+      "de": "voraussichtlich",
+      "pos": "adv",
+      "tr": "tahminen, büyük ihtimalle",
+      "en": "probably, expected to"
+    }
+  ]
+}

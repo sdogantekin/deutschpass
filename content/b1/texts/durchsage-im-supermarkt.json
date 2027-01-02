@@ -1,0 +1,134 @@
+{
+  "slug": "durchsage-im-supermarkt",
+  "kind": "listen",
+  "order": 5,
+  "status": "draft",
+  "title": { "de": "Im Supermarkt", "tr": "Süpermarkette", "en": "At the supermarket" },
+  "situation": {
+    "tr": "Öğleden sonra alışveriş yapıyorsun. Hoparlörden bir anons geliyor.",
+    "en": "You are shopping in the afternoon. An announcement comes over the loudspeaker."
+  },
+  "paragraphs": [
+    {
+      "de": "Liebe Kundinnen und Kunden, herzlich willkommen im Talblick Markt! Heute können Sie bei uns drei Sorten Käse aus der Region probieren. Sagen Sie uns danach ehrlich Ihre Meinung, auch wenn sie schlecht ist! Als Dank bekommen Sie von uns einen Kaffee.",
+      "tr": "Değerli müşterilerimiz, Talblick Market'e hoş geldiniz! Bugün bölgemizden üç çeşit peynirin tadına bakabilirsiniz. Sonra bize dürüstçe fikrinizi söyleyin, olumsuz olsa bile! Teşekkür olarak size bir kahve ikram ediyoruz.",
+      "en": "Dear customers, welcome to Talblick Market! Today you can try three kinds of cheese from the region. Afterwards, tell us honestly what you think, even if it is bad! As a thank-you, you get a coffee from us."
+    },
+    {
+      "de": "Unsere Bäckerei schließt heute schon um sechzehn Uhr, weil der Ofen repariert wird. Brot und Brötchen, die dann noch da sind, finden Sie reduziert neben Kasse eins.",
+      "tr": "Fırın bölümümüz bugün saat on altıda kapanıyor, çünkü fırın tamir edilecek. O saatte kalan ekmek ve küçük ekmekleri indirimli olarak bir numaralı kasanın yanında bulabilirsiniz.",
+      "en": "Our bakery closes at four p.m. today because the oven is being repaired. You will find any bread and rolls that are left then at a reduced price next to checkout one."
+    },
+    {
+      "de": "Und noch ein Hinweis: Am Eingang hat jemand einen blauen Rucksack vergessen. Wenn er Ihnen gehört, kommen Sie bitte auch zu Kasse eins, denn die Information ist heute geschlossen. Unser Markt ist wie immer bis einundzwanzig Uhr geöffnet. Wir wünschen Ihnen einen guten Einkauf!",
+      "tr": "Bir duyurumuz daha var: Girişte biri mavi bir sırt çantası unutmuş. Çanta sizinse lütfen yine bir numaralı kasaya gelin, çünkü danışma bugün kapalı. Marketimiz her zamanki gibi saat yirmi bire kadar açık. İyi alışverişler dileriz!",
+      "en": "And one more notice: someone has left a blue backpack at the entrance. If it belongs to you, please also come to checkout one, because the information desk is closed today. Our market is open until nine p.m. as always. We hope you enjoy your shopping!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "durchsage-im-supermarkt-1",
+      "kind": "trueFalse",
+      "de": "Den Kaffee bekommt man auch, wenn einem der Käse nicht schmeckt.",
+      "answer": true,
+      "proof": [
+        "Sagen Sie uns danach ehrlich Ihre Meinung, auch wenn sie schlecht ist! Als Dank bekommen Sie von uns einen Kaffee."
+      ],
+      "explanation": {
+        "tr": "[auch wenn sie schlecht ist] “olumsuz olsa bile” demektir. Kahve, peyniri beğendiğin için değil, fikrini söylediğin için veriliyor.",
+        "en": "[auch wenn sie schlecht ist] means “even if it is bad”. You get the coffee for giving your opinion, not for liking the cheese."
+      }
+    },
+    {
+      "id": "durchsage-im-supermarkt-2",
+      "kind": "choice",
+      "de": "Was ist heute anders als sonst?",
+      "answer": "Ein Teil des Supermarkts schließt früher.",
+      "distractors": [
+        "Der ganze Supermarkt schließt früher.",
+        "Am Nachmittag gibt es kein Brot mehr."
+      ],
+      "proof": [
+        "Unsere Bäckerei schließt heute schon um sechzehn Uhr",
+        "Unser Markt ist wie immer bis einundzwanzig Uhr geöffnet."
+      ],
+      "explanation": {
+        "tr": "[schon] saatin normalden erken olduğunu gösterir, ama bu yalnızca fırın bölümü için geçerli. Market [wie immer], yani her zamanki gibi açık.",
+        "en": "[schon] shows that this is earlier than normal, but only for the bakery. The market is open [wie immer], so as always."
+      }
+    },
+    {
+      "id": "durchsage-im-supermarkt-3",
+      "kind": "choice",
+      "de": "Was passiert nach sechzehn Uhr mit dem Brot?",
+      "answer": "Man kann es an einem anderen Platz billiger kaufen.",
+      "distractors": [
+        "Man kann es erst am nächsten Tag wieder kaufen.",
+        "Man kann es an der Information abholen."
+      ],
+      "proof": ["Brot und Brötchen, die dann noch da sind, finden Sie reduziert neben Kasse eins."],
+      "explanation": {
+        "tr": "[reduziert] “indirimli” demektir. Kalan ekmekler fırın bölümünde değil, kasanın yanında duruyor. Danışma ise bugün kapalı.",
+        "en": "[reduziert] means “reduced in price”. The bread that is left is next to the checkout, not in the bakery. The information desk is closed today."
+      }
+    },
+    {
+      "id": "durchsage-im-supermarkt-4",
+      "kind": "trueFalse",
+      "de": "Das reduzierte Brot und den Rucksack findet man an der gleichen Kasse.",
+      "answer": true,
+      "proof": [
+        "finden Sie reduziert neben Kasse eins",
+        "Wenn er Ihnen gehört, kommen Sie bitte auch zu Kasse eins"
+      ],
+      "explanation": {
+        "tr": "İki bilgiyi birleştirmen gerekiyor: Ekmek de çanta da bir numaralı kasada. [auch] bunun ikinci kez söylendiğini gösteriyor.",
+        "en": "You have to put two pieces of information together: both the bread and the backpack are at checkout one. [auch] shows that this place comes up a second time."
+      }
+    }
+  ],
+  "words": [
+    { "card": "essen-010" },
+    { "card": "einkaufen-020" },
+    { "card": "einkaufen-004" },
+    {
+      "de": "Sorte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sorten",
+      "tr": "çeşit, tür",
+      "en": "kind, variety"
+    },
+    {
+      "de": "Hinweis",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hinweise",
+      "tr": "bilgi, uyarı",
+      "en": "notice, tip"
+    },
+    {
+      "de": "Eingang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Eingänge",
+      "tr": "giriş",
+      "en": "entrance"
+    },
+    {
+      "de": "Rucksack",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rucksäcke",
+      "tr": "sırt çantası",
+      "en": "backpack"
+    },
+    {
+      "de": "gehören",
+      "pos": "verb",
+      "forms": "gehörte, hat gehört",
+      "tr": "(birine) ait olmak",
+      "en": "to belong to"
+    }
+  ]
+}

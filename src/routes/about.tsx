@@ -3,12 +3,7 @@ import { MarkGerman } from "../components/mark-german";
 import { PageHeading } from "../components/page-heading";
 import { useT } from "../i18n";
 import { pageMeta } from "../lib/page-meta";
-
-// Both are recorded in docs/sources.md.
-const BAMF_URL =
-  "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html";
-const CATALOG_URL =
-  "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.html";
+import { BAMF_URL, CATALOG_URL } from "../lib/sources";
 
 export function meta({ location }: MetaArgs) {
   return pageMeta(location.pathname, "about");

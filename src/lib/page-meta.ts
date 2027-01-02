@@ -23,7 +23,7 @@ const LOCALES: Record<Language, string> = { tr: "tr_TR", en: "en_US" };
 export function pageMeta(
   pathname: string,
   page: Page,
-  values: { deck?: string; tip?: string; description?: string } = {},
+  values: { deck?: string; tip?: string; text?: string; description?: string } = {},
 ): MetaDescriptor[] {
   const pathLanguage = languageFromPath(pathname);
   const language = pathLanguage ?? "en";

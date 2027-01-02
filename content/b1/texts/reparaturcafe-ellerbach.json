@@ -1,0 +1,134 @@
+{
+  "slug": "reparaturcafe-ellerbach",
+  "kind": "read",
+  "order": 12,
+  "status": "draft",
+  "title": {
+    "de": "Ein Nachmittag im Reparaturcafé",
+    "tr": "Tamir kafede bir öğleden sonra",
+    "en": "An afternoon at the repair café"
+  },
+  "situation": {
+    "tr": "Yerel gazetede Ellerbach'taki bir buluşmayla ilgili bir haber okuyorsun.",
+    "en": "You are reading an article in the local newspaper about an event in Ellerbach."
+  },
+  "paragraphs": [
+    {
+      "de": "Einmal im Monat wird die alte Turnhalle in Ellerbach zur Werkstatt. Dann kommen Menschen mit Lampen, Radios oder Hosen, die kaputt sind. Wer sein Gerät nur abgeben und später abholen will, hat aber Pech. Hier bekommt jeder Gast selbst einen Schraubenzieher oder eine Nadel in die Hand.",
+      "tr": "Ellerbach'taki eski spor salonu ayda bir kez tamirhaneye dönüşüyor. O gün insanlar bozuk lambalarını, radyolarını ya da yırtık pantolonlarını getiriyor. Ama eşyasını bırakıp sonra almak isteyenin şansı yok. Burada her ziyaretçinin eline bir tornavida ya da iğne veriliyor.",
+      "en": "Once a month, the old gym in Ellerbach turns into a workshop. People then come with lamps, radios, or trousers that are broken or torn. But if you just want to drop off your things and pick them up later, you are out of luck. Here, every guest is handed a screwdriver or a needle."
+    },
+    {
+      "de": "„Am Anfang sind manche enttäuscht“, sagt Rosa Lindqvist, die das Café gegründet hat. „Aber am Ende sind sie stolz, weil sie es geschafft haben.“ Das gelingt nicht immer: Ungefähr die Hälfte der Geräte funktioniert danach wieder. Bei den anderen fehlt ein Ersatzteil, oder die Reparatur ist zu gefährlich.",
+      "tr": "Kafeyi kuran Rosa Lindqvist, “Başta bazıları hayal kırıklığına uğruyor” diyor. “Ama sonunda başardıkları için gurur duyuyorlar.” Bu her zaman olmuyor: Cihazların yaklaşık yarısı sonra yeniden çalışıyor. Öbürlerinde ya yedek parça eksik ya da tamir fazla tehlikeli.",
+      "en": "“At first, some people are disappointed,” says Rosa Lindqvist, who founded the café. “But in the end they are proud because they have done it.” It doesn't always work out: about half of the devices work again afterwards. With the others, a spare part is missing, or the repair is too dangerous."
+    },
+    {
+      "de": "Der jüngste Helfer heißt Amir und ist sechzehn. Er repariert Handys und hat schon drei älteren Kollegen gezeigt, wie man einen Bildschirm wechselt.",
+      "tr": "En genç gönüllünün adı Amir, on altı yaşında. Cep telefonu tamir ediyor ve ekranın nasıl değiştirildiğini kendinden büyük üç arkadaşına da gösterdi.",
+      "en": "The youngest helper is called Amir and is sixteen. He repairs mobile phones and has already shown three older colleagues how to change a screen."
+    },
+    {
+      "de": "Die Gäste zahlen nur, was sie möchten. Geld hat der Verein trotzdem genug. Was fehlt, ist Platz: Beim letzten Mal standen achtzig Leute in der Halle. Darum öffnet das Café ab Herbst zweimal im Monat.",
+      "tr": "Ziyaretçiler yalnızca istedikleri kadar ödüyor. Derneğin yine de yeterince parası var. Eksik olan yer: Geçen sefer salonda seksen kişi vardı. Bu yüzden kafe sonbahardan itibaren ayda iki kez açılacak.",
+      "en": "Guests only pay what they want. The association has enough money all the same. What is missing is space: last time, there were eighty people in the hall. That is why the café will open twice a month from autumn."
+    }
+  ],
+  "questions": [
+    {
+      "id": "reparaturcafe-ellerbach-1",
+      "kind": "choice",
+      "de": "Jemand möchte sein kaputtes Radio nur abgeben. Was passiert?",
+      "answer": "Das geht hier nicht.",
+      "distractors": [
+        "Er bekommt es einen Monat später zurück.",
+        "Er muss für die Reparatur mehr bezahlen."
+      ],
+      "proof": [
+        "Wer sein Gerät nur abgeben und später abholen will, hat aber Pech. Hier bekommt jeder Gast selbst einen Schraubenzieher oder eine Nadel in die Hand."
+      ],
+      "explanation": {
+        "tr": "[hat Pech] burada “bu mümkün değil” demektir. Her ziyaretçi tamire kendisi katılıyor: [selbst].",
+        "en": "Here, [hat Pech] means that it is not possible. All guests help with the repair themselves: [selbst]."
+      }
+    },
+    {
+      "id": "reparaturcafe-ellerbach-2",
+      "kind": "trueFalse",
+      "de": "Ungefähr jedes zweite Gerät bleibt kaputt.",
+      "answer": true,
+      "proof": [
+        "Ungefähr die Hälfte der Geräte funktioniert danach wieder. Bei den anderen fehlt ein Ersatzteil, oder die Reparatur ist zu gefährlich."
+      ],
+      "explanation": {
+        "tr": "Yarısı yeniden çalışıyorsa öbür yarısı bozuk kalıyor demektir. [jedes zweite] “her iki taneden biri” anlamına gelir.",
+        "en": "If half of them work again, the other half stays broken. [jedes zweite] means “every second one”."
+      }
+    },
+    {
+      "id": "reparaturcafe-ellerbach-3",
+      "kind": "trueFalse",
+      "de": "Amir hat von älteren Helfern gelernt, wie man einen Bildschirm wechselt.",
+      "answer": false,
+      "proof": [
+        "Er repariert Handys und hat schon drei älteren Kollegen gezeigt, wie man einen Bildschirm wechselt."
+      ],
+      "explanation": {
+        "tr": "Tam tersi: [gezeigt] gösterenin Amir olduğunu söyler. [drei älteren Kollegen] burada öğrenen kişilerdir.",
+        "en": "It is the other way round: [gezeigt] says that Amir did the teaching. Here, [drei älteren Kollegen] are the ones who learned."
+      }
+    },
+    {
+      "id": "reparaturcafe-ellerbach-4",
+      "kind": "choice",
+      "de": "Warum soll es bald zwei Termine im Monat geben?",
+      "answer": "Es kommen zu viele Leute auf einmal.",
+      "distractors": [
+        "Der Verein braucht mehr Geld.",
+        "Viele Gäste haben am Nachmittag keine Zeit."
+      ],
+      "proof": [
+        "Was fehlt, ist Platz: Beim letzten Mal standen achtzig Leute in der Halle. Darum öffnet das Café ab Herbst zweimal im Monat."
+      ],
+      "explanation": {
+        "tr": "[Darum] nedeni bir önceki cümleye bağlar: Salonda seksen kişi vardı, yer yetmiyor. Para ise yeterli.",
+        "en": "[Darum] links back to the reason: there were eighty people in the hall, and there is not enough space. Money is not the problem."
+      }
+    }
+  ],
+  "words": [
+    { "card": "menschen-023" },
+    { "card": "menschen-022" },
+    { "card": "freizeit-006" },
+    {
+      "de": "gründen",
+      "pos": "verb",
+      "forms": "gründete, hat gegründet",
+      "tr": "kurmak",
+      "en": "to found, to set up"
+    },
+    {
+      "de": "schaffen",
+      "pos": "verb",
+      "forms": "schaffte, hat geschafft",
+      "tr": "başarmak",
+      "en": "to manage"
+    },
+    {
+      "de": "Hälfte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Hälften",
+      "tr": "yarı, yarısı",
+      "en": "half"
+    },
+    { "de": "gefährlich", "pos": "adj", "tr": "tehlikeli", "en": "dangerous" },
+    {
+      "de": "wechseln",
+      "pos": "verb",
+      "forms": "wechselte, hat gewechselt",
+      "tr": "değiştirmek",
+      "en": "to change"
+    }
+  ]
+}

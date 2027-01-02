@@ -117,7 +117,7 @@ test.each([
   expect(box()).toEqual(texts);
   expect(
     screen.getAllByRole("heading", { level: 2 }).map((h2) => h2.textContent),
-  ).toEqual([title, ...(url === "/tr/b1" ? ["Mini dersler", "Kelime oyunu"] : ["Mini lessons", "Word game"]), choose]);
+  ).toEqual([title, ...(url === "/tr/b1" ? ["Mini dersler", "Okuma ve dinleme", "Kelime oyunu"] : ["Mini lessons", "Reading and listening", "Word game"]), choose]);
   expect(track).not.toHaveBeenCalled();
 });
 

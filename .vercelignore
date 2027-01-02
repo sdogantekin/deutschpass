@@ -1,4 +1,4 @@
-# The Vercel CLI uploaded git-ignored files (M2-13), so repeat .gitignore here. The last two are in git, but the build does not need them.
+# The Vercel CLI uploaded git-ignored files (M2-13), so repeat .gitignore here. The last three are in git, but the build does not need them.
 .DS_Store
 node_modules
 dist
@@ -10,3 +10,4 @@ build
 .sources
 .claude
 reviews
+mobile

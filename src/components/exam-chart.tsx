@@ -5,12 +5,12 @@ import {
   PASS_SCORE,
   STATE_COUNT,
 } from "../citizenship/exam";
+import { CHART_EXAMS } from "../citizenship/stats";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { formatDate } from "../lib/format-time";
 import type { ExamAttempt } from "../progress";
 
-const MAX_EXAMS = 8;
 const MIN_SCORE_FOR_LABEL = 6;
 const height = (score: number) => `${(score / (GENERAL_COUNT + STATE_COUNT)) * 100}%`;
 
@@ -18,7 +18,7 @@ const height = (score: number) => `${(score / (GENERAL_COUNT + STATE_COUNT)) * 1
 export function ExamChart({ attempts }: { attempts: ExamAttempt[] }) {
   const t = useT();
   const language = languageFromPath(useLocation().pathname) ?? "en";
-  const last = attempts.slice(-MAX_EXAMS);
+  const last = attempts.slice(-CHART_EXAMS);
 
   return (
     <>

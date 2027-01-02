@@ -14,6 +14,8 @@ A task is done only if all of these pass and the required reviewers return `APPR
 - `npm run validate:content` (once it exists)
 - `npm run build`
 
+For the app in `mobile/` (D76), run in that folder: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run bundle`. A change in `src/` or `content/` needs the gates of both.
+
 If a script does not exist yet, the task that creates it comes first.
 
 ## Project-specific agents

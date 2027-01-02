@@ -1,0 +1,116 @@
+{
+  "slug": "radio-leben-ohne-auto",
+  "kind": "listen",
+  "order": 12,
+  "status": "draft",
+  "title": {
+    "de": "Hörer erzählen",
+    "tr": "Dinleyiciler anlatıyor",
+    "en": "Listeners tell their stories"
+  },
+  "situation": {
+    "tr": "Akşam radyoda bir dinleyici programa bağlanıyor ve otomobilsiz hayatını anlatıyor.",
+    "en": "In the evening, a listener calls a radio programme and talks about her life without a car."
+  },
+  "paragraphs": [
+    {
+      "de": "Guten Abend, hier ist Birgit Hansen. Ich wohne in einem kleinen Dorf. Vor einem Jahr ist mein Auto kaputtgegangen, und ich habe kein neues gekauft. An die Umwelt habe ich dabei ehrlich gesagt nicht gedacht. Ein neues Auto war mir einfach zu teuer.",
+      "tr": "İyi akşamlar, ben Birgit Hansen. Küçük bir köyde oturuyorum. Bir yıl önce arabam bozuldu ve yenisini almadım. Açıkçası bunu yaparken çevreyi düşünmedim. Yeni araba bana çok pahalı geldi, hepsi bu.",
+      "en": "Good evening, this is Birgit Hansen. I live in a small village. A year ago, my car broke down, and I didn't buy a new one. To be honest, I wasn't thinking of the environment. A new car was simply too expensive for me."
+    },
+    {
+      "de": "Am Anfang habe ich viel geschimpft, denn der Bus kommt nur alle zwei Stunden. Jetzt nimmt mich meine Nachbarin zum Einkaufen mit, und ich passe dafür freitags auf ihre Kinder auf. Früher haben wir uns nur gegrüßt, heute sind wir Freundinnen.",
+      "tr": "Başlarda çok söylendim, çünkü otobüs ancak iki saatte bir geliyor. Şimdi komşum beni alışverişe götürüyor, ben de karşılığında cuma günleri çocuklarına bakıyorum. Eskiden yalnızca selamlaşırdık, bugün arkadaşız.",
+      "en": "At first I complained a lot, because the bus only comes every two hours. Now my neighbour takes me shopping with her, and in return I look after her children on Fridays. We used to just say hello, today we are friends."
+    },
+    {
+      "de": "Was mir fehlt, ist das Kino, denn abends fährt kein Bus mehr zurück. Trotzdem möchte ich kein eigenes Auto mehr. Nur im Urlaub miete ich mir eins, und dann freue ich mich über jeden Kilometer!",
+      "tr": "Özlediğim şey sinema, çünkü akşamları dönüş otobüsü yok. Yine de artık kendi arabamın olmasını istemiyorum. Yalnızca tatilde bir araba kiralıyorum, o zaman da her kilometrenin tadını çıkarıyorum!",
+      "en": "What I miss is the cinema, because there is no bus back in the evening. Still, I don't want a car of my own any more. Only on holiday do I hire one, and then I enjoy every kilometre!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "radio-leben-ohne-auto-1",
+      "kind": "choice",
+      "de": "Warum hat Birgit Hansen kein neues Auto gekauft?",
+      "answer": "Sie wollte nicht so viel Geld ausgeben.",
+      "distractors": ["Sie wollte etwas für die Umwelt tun.", "Sie konnte mit ihrer Nachbarin mitfahren."],
+      "proof": ["Ein neues Auto war mir einfach zu teuer."],
+      "explanation": {
+        "tr": "[ehrlich gesagt] ile çevreyi düşünmediğini açıkça söylüyor. Komşusuyla alışverişe gitmeye ise sonradan başladı: önce [Am Anfang], sonra [Jetzt].",
+        "en": "With [ehrlich gesagt], she openly says that she wasn't thinking of the environment. The trips with her neighbour only came later: first [Am Anfang], then [Jetzt]."
+      }
+    },
+    {
+      "id": "radio-leben-ohne-auto-2",
+      "kind": "trueFalse",
+      "de": "Früher hatten Birgit Hansen und ihre Nachbarin nur wenig Kontakt.",
+      "answer": true,
+      "proof": [
+        "Früher haben wir uns nur gegrüßt, heute sind wir Freundinnen."
+      ],
+      "explanation": {
+        "tr": "[uns nur gegrüßt] “yalnızca selamlaştık” demektir. Arkadaşlık, birbirlerine yardım etmeye başlayınca gelişti.",
+        "en": "[uns nur gegrüßt] means “only said hello to each other”. The friendship came when they started to help each other."
+      }
+    },
+    {
+      "id": "radio-leben-ohne-auto-3",
+      "kind": "trueFalse",
+      "de": "Ins Kino fährt sie jetzt mit dem Bus.",
+      "answer": false,
+      "proof": ["Was mir fehlt, ist das Kino, denn abends fährt kein Bus mehr zurück."],
+      "explanation": {
+        "tr": "[Was mir fehlt] “özlediğim şey” demektir. Akşam dönüş otobüsü olmadığı için sinemaya gidemiyor.",
+        "en": "[Was mir fehlt] means “what I miss”. She can't go to the cinema because there is no bus back in the evening."
+      }
+    },
+    {
+      "id": "radio-leben-ohne-auto-4",
+      "kind": "trueFalse",
+      "de": "Im Urlaub ist Birgit Hansen ohne Auto unterwegs.",
+      "answer": false,
+      "proof": ["Nur im Urlaub miete ich mir eins, und dann freue ich mich über jeden Kilometer!"],
+      "explanation": {
+        "tr": "[eins] burada [ein Auto] yerine geçer. Kendi arabası yok, ama tatilde bir tane kiralıyor ve kullanmaktan keyif alıyor.",
+        "en": "Here, [eins] stands for [ein Auto]. She doesn't own a car, but she hires one on holiday and enjoys driving it."
+      }
+    }
+  ],
+  "words": [
+    { "card": "umwelt-001" },
+    { "card": "wohnen-008" },
+    { "card": "meinung-019" },
+    {
+      "de": "Dorf",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Dörfer",
+      "tr": "köy",
+      "en": "village"
+    },
+    {
+      "de": "schimpfen",
+      "pos": "verb",
+      "forms": "schimpfte, hat geschimpft",
+      "tr": "söylenmek, kızmak",
+      "en": "to complain, to scold"
+    },
+    {
+      "de": "aufpassen",
+      "pos": "verb",
+      "forms": "passte auf, hat aufgepasst",
+      "tr": "dikkat etmek, (çocuğa) bakmak",
+      "en": "to look after, to pay attention"
+    },
+    { "de": "eigen", "pos": "adj", "tr": "kendi", "en": "own" },
+    {
+      "de": "mieten",
+      "pos": "verb",
+      "forms": "mietete, hat gemietet",
+      "tr": "kiralamak",
+      "en": "to rent, to hire"
+    }
+  ]
+}

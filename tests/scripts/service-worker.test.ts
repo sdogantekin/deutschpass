@@ -317,7 +317,7 @@ const BUILD = [
 ];
 
 test("the list has the scripts, pages by their address, and pictures, and nothing else", () => {
-  const paths = [...offlineFiles(BUILD).keys()];
+  const paths = [...offlineFiles([...BUILD, "audio/cards/x-word.m4a"]).keys()];
   expect(paths).toEqual([
     "/assets/a.js", "/assets/root.css", "/", "/tr", "/tr/test", "/images/questions/x.webp",
   ]);

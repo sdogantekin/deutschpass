@@ -29,3 +29,24 @@ jobs:
       - run: npm run test
       - run: npm run validate:content
       - run: npm run build
+
+  app:
+    name: App gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      # Only here, so that the app cannot use a package of the site (D76).
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run bundle

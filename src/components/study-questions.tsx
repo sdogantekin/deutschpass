@@ -3,7 +3,7 @@ import { useLocation } from "react-router";
 import { chooseStudyScope, goToStudyQuestion } from "../citizenship/actions";
 import { activeContentLanguage } from "../citizenship/content-language";
 import type { Question } from "../citizenship/question";
-import { questionsFor } from "../citizenship/questions";
+import { studyPlace } from "../citizenship/questions";
 import { useT } from "../i18n";
 import { languageFromPath } from "../i18n/language";
 import { changeAndFocus } from "../lib/change-and-focus";
@@ -26,10 +26,8 @@ export function StudyQuestions({
   progress: Progress;
 }) {
   const t = useT();
-  const { scope, positions } = progress.study;
-  const questions = questionsFor(catalog, progress.state).filter(
-    (question) => question.scope === scope,
-  );
+  const { scope } = progress.study;
+  const { questions, position } = studyPlace(catalog, progress);
 
   return (
     <>
@@ -50,8 +48,7 @@ export function StudyQuestions({
       {questions.length > 0 ? (
         <Browser
           questions={questions}
-          // The catalog can have fewer questions than when the place was saved.
-          position={Math.min(positions[scope], questions.length - 1)}
+          position={position}
           savedLanguage={progress.contentLanguage}
         />
       ) : (

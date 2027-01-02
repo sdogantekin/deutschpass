@@ -6,6 +6,7 @@ import { localDay } from "../lib/day";
 import { updateProgress, type Progress } from "../progress";
 import type { Rating } from "./card";
 import { afterRating } from "./daily";
+import { isDayDone } from "./selection";
 import { isDue, rate } from "./srs";
 
 /**
@@ -34,6 +35,18 @@ export function rateCard(cardId: string, rating: Rating): Progress {
     return after;
   });
   return after;
+}
+
+/** Celebrates if a rating finished the cards of today, out of all decks. The report shows it. */
+export function celebrateDoneDay(
+  cards: { id: string }[],
+  before: Progress,
+  after: Progress,
+  today: string,
+): void {
+  if (!isDayDone(cards, before, today) && isDayDone(cards, after, today)) {
+    celebrate(`goal ${today}`);
+  }
 }
 
 /**
